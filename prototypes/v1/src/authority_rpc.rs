@@ -9,6 +9,7 @@ mod scope;
 mod seal;
 pub mod server;
 pub mod startup;
+pub(crate) mod storage_verify;
 
 pub use client::AuthorityClient;
 pub use provider::RemoteAuthorityProvider;

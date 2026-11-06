@@ -7,7 +7,7 @@ use crate::object_store::{ObjectStore, PutCondition};
 
 use super::recovery::RecoveryPlan;
 
-const KEY: &str = "authority-control/single-authority-seal";
+pub(super) const KEY: &str = "authority-control/single-authority-seal";
 
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -35,7 +35,9 @@ impl Seal {
         Self::acquire_with_recovery(store, None)
     }
 
-    #[cfg(test)]
+    /// Read-only observation used by the recovery planner and the offline
+    /// verifier. It never writes, and it accepts only the seal version this
+    /// binary can interpret.
     pub(super) fn observe(store: &dyn ObjectStore) -> Result<Option<SealObservation>> {
         let Some(previous) = store.get(KEY)? else {
             return Ok(None);
@@ -194,18 +196,19 @@ mod tests {
         previous.mark_clean()?;
         let observed = Seal::observe(store.as_ref())?.expect("seal");
         let mut evidence = crate::authority_rpc::recovery::RecoveryEvidence {
-            version: 1,
+            version: crate::authority_rpc::recovery::RECOVERY_EVIDENCE_VERSION,
             generation: "generation".into(),
             backend: BackendKind::Local,
             readiness: Readiness::Announced,
             previous_authority: Some(crate::authority_rpc::recovery::PreviousAuthority {
                 owner: observed.owner,
-                etag: "not-the-live-etag".into(),
+                etag: "b".repeat(64),
             }),
             local_process: None,
             remote_terminal: None,
             operations: Default::default(),
             preserved_snapshot: None,
+            storage_digest: "c".repeat(64),
         };
         // Make every structural step irrelevant: this test exercises the seal
         // binding, not the operation plan.
