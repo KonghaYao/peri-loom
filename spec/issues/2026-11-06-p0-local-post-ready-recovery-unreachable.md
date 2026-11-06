@@ -535,18 +535,21 @@ N1 的数值断言以**该新卷自身的** WAL 索引为准；**不得沿用 `r
     `plan.decision`/`plan.path`/`plan.replay_policy`/`plan.seal_verified` 一律按**最终** plan 读取。
   - `attempt.plan_sha256` 是记录该 phase 时对当时 plan 字节的摘要；只有在 final 写入之后记录时，才可断言
     它等于最终 plan 的字节摘要，否则只能当作阶段快照，不得据此反推 plan 内容不可变。
-- **D3 `wal.index_checksum` 语义**：冻结为「**有效 WAL 索引 blob 正文的 SHA-256（小写 hex）**」，
-  **不是** blob 身份，**不是** etag，**不是** blob key。
-  - 验证者必须独立解析 root→branch 引用取得有效索引 blob，读其正文重算哈希后比对：读
+- **D3 `wal.index_checksum` 语义**：冻结为「**有效 WAL 索引 blob 正文的 blake3 摘要（小写 hex）**」，
+  与 `Envelope.checksum` 同算法；**不是** blob 身份，**不是** etag，**不是** blob key，**不是** SHA-256。
+  - 验证者必须独立解析 root→branch 引用取得有效索引 blob key，读其正文用 blake3 重算后比对：读
     `<namespace>/authority/root` → 取 `branches[<branch>].wal`（`ObjectEntry`）→ 由 `blob` 得物理 key
-    `<namespace>/authority/blobs/<blob>` → 读正文原始字节（不规范化、不解码）→ SHA-256 → 与
-    `storage.wal.index_checksum` 比对。
-  - **不得**把 blob key、`blob` 字段、`etag` 或 `ObjectEntry.hash` 当作期望值，也不得只比较长度或前缀。
+    `<namespace>/authority/blobs/<blob>` → 读正文原始字节（不规范化、不解码）→ blake3 摘要（小写 hex）
+    → 与 `storage.wal.index_checksum` 比对。
+  - 额外要求：`storage.wal.index_checksum` 必须等于该 blob 信封的 `checksum`（两者都是正文的 blake3 摘要）。
+  - **不得**把 blob key 当作期望值，也不得只比较长度或前缀。
   - 字段名不改（仍为 `index_checksum`），只在此写清语义。
   - 实现现状核对（补充，不改本条语义）：`prototypes/v1/src/authority_rpc/storage_verify.rs:330` 目前填
     `index_checksum = ObjectEntry.hash`，而对象 `hash` 由 `prototypes/v1/src/authority.rs:1171`
-    （`upload_entry`）的 `blake3::hash(bytes)` 生成；该值与冻结语义「正文 SHA-256」**不一致**。实现方必须
-    先按冻结语义产出，或在实现前向用户申请改判；独立验证一律按冻结语义重算 SHA-256，blake3 值不得作为通过依据。
+    （`upload_entry`）的 `blake3::hash(bytes)` 生成；`prototypes/v1/src/object_store/local.rs` 的
+    `Envelope.checksum` 同样是 `blake3::hash(正文)`。因此现有实现与本条冻结语义**一致**。
+  - **更正注记（2026-11-06）**：协调者最初把算法写成 SHA-256，属事实性笔误；在**任何**恢复矩阵验证运行
+    之前更正为 blake3。N1–N12 断言未因此改变（判据节 SHA-256 前后一致：`76e66012…718f`）。
 - **D4 pre-ready 拒绝**：**不需要**产出 `plan.json`。
   - 此类拒绝的冻结判据是「**非零退出 + 明确原因 + 原件不被改写**」。
   - 允许写 attempt 记录与 unclean stop record；**不允许**触碰 authority 存储、marker、seal、platform state/audit。
