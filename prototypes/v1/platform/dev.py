@@ -267,6 +267,28 @@ def local_object_any_etag(backend_directory, key):
     return candidate, payload, True, etag
 
 
+def local_object_envelope_key(path):
+    """Read only an envelope's leading key.
+
+    Local object bodies can be large, and post-recovery recovery must identify
+    the seal and root objects without decoding every payload. The store writes
+    `key` first and object keys are URL-safe ASCII, so a bounded prefix is
+    exact; the verifier still recomputes every checksum.
+    """
+    try:
+        with path.open("rb") as stream:
+            prefix = stream.read(4096)
+        match = re.match(rb'^\{"key":"([^"]+)"', prefix)
+    except (OSError, UnicodeError):
+        return None
+    if match is None:
+        return None
+    try:
+        return match.group(1).decode("ascii")
+    except UnicodeDecodeError:
+        return None
+
+
 def canonical_json_text(value):
     """The cross-language digest encoding frozen by the issue.
 
@@ -1760,8 +1782,7 @@ class Project:
             self.recovery_session = {"attempt": attempt_record["attempt"],
                                      "directory": attempt_directory,
                                      "evidence_path": evidence_path,
-                                     "plan_path": attempt_directory / "plan.json",
-                                     "pre_seal_etag": pre["seal"]["etag"]}
+                                     "plan_path": attempt_directory / "plan.json"}
             # The recovery run needs a startup intent of its own to record the
             # exact authority argv/pid for its stop record. The pre-recovery
             # intent was copied above and is never rewritten.
@@ -1871,49 +1892,97 @@ class Project:
             "storage_digest": storage["storage_digest"],
         }
 
-    def post_seal_facts(self):
-        path, payload, reliable, etag = local_object_any_etag(self.directory / "backend", LOCAL_SEAL_KEY)
-        if not reliable or path is None or payload is None or etag is None:
-            raise RuntimeError("authority seal is unavailable after takeover")
-        seal = json.loads(payload, object_pairs_hook=unique_object)
-        if not isinstance(seal, dict) or seal.get("version") != 1 or not isinstance(seal.get("owner"), str):
-            raise RuntimeError("authority seal record is invalid")
-        return {"owner": seal["owner"], "etag": etag,
-                "sha256": hashlib.sha256(payload).hexdigest()}
+    def verified_post_facts(self):
+        """Read post-recovery facts through the authoritative verifier.
 
-    def post_root_facts(self):
-        state_path = self.directory / "platform/state.json"
+        The Rust verifier recomputes the local store checksums and takes the
+        authority state-dir lock, so it cannot run against a live authority.
+        Verify an immutable hard-link snapshot instead and bind the report to
+        the live seal/root bytes: a rewrite between the snapshot and the bind
+        is refused rather than recorded. The snapshot uses the same verifier,
+        so the post facts never come from an unverified envelope scan.
+        """
+        if self.launch["backend"] != "local":
+            raise RuntimeError("post-recovery storage verification is local-backend only")
+        scratch = self.directory / (".post-verify-" + secrets.token_hex(8))
+        private_directory(scratch)
+        store = scratch / "store"
+        state = scratch / "state"
+        private_directory(store)
+        private_directory(state)
         try:
-            envelope = json.loads(state_path.read_bytes(), object_pairs_hook=unique_object)
-            payload = envelope["payload"]
-            databases = payload.get("databases", {})
-            first = next(iter(databases.values()))
-            namespace = first["id"]["namespace"]
-            key = str(namespace["tenant"]) + "/" + str(namespace["database"]) + "/authority/root"
-        except (OSError, KeyError, StopIteration, TypeError, ValueError, UnicodeError):
-            return None
-        path, root_payload, reliable, _ = local_object_any_etag(self.directory / "backend", key)
-        if not reliable or path is None or root_payload is None:
-            return None
-        try:
-            root = json.loads(root_payload, object_pairs_hook=unique_object)
-            revision = root["root"]["revision"]
-            checksum = root["checksum"]
-        except (KeyError, TypeError, ValueError, UnicodeError):
-            return None
-        if type(revision) is not int or not is_sha256(checksum):
-            return None
-        return {"revision": revision, "checksum": checksum}
+            names = []
+            for path in sorted((self.directory / "backend").glob("*.obj")):
+                if path.is_symlink() or not path.is_file():
+                    raise RuntimeError("authority backend object must be a regular file")
+                snapshot = store / path.name
+                try:
+                    os.link(path, snapshot)
+                except OSError:
+                    private_copy(path, snapshot)
+                names.append(path.name)
+            seal_name = None
+            root_names = []
+            for name in names:
+                key = local_object_envelope_key(store / name)
+                if key == LOCAL_SEAL_KEY:
+                    if seal_name is not None:
+                        raise RuntimeError("authority seal object is duplicated")
+                    seal_name = name
+                elif key is not None and key.endswith("/authority/root"):
+                    root_names.append(name)
+            if seal_name is None:
+                raise RuntimeError("authority seal object is missing")
+            try:
+                envelope = json.loads((store / seal_name).read_bytes(), object_pairs_hook=unique_object)
+            except (OSError, ValueError, TypeError, UnicodeError, RuntimeError) as error:
+                raise RuntimeError("authority seal envelope is invalid") from error
+            seal_payload = decode_local_envelope(envelope, LOCAL_SEAL_KEY)
+            seal_record = decode_seal_record(seal_payload) if seal_payload is not None else None
+            seal_etag = envelope.get("etag")
+            if (seal_record is None or not isinstance(seal_etag, str) or not 0 < len(seal_etag.encode()) <= 256):
+                raise RuntimeError("authority seal envelope is invalid")
+            bindings = {name: file_sha256(store / name) for name in (seal_name, *root_names)}
+            # The verifier needs a state directory of its own; the real one is
+            # held by the authority whose bytes the snapshot froze.
+            (state / "authority.lock").write_bytes(b"dirty\n")
+            os.chmod(state / "authority.lock", 0o600)
+            report_path = scratch / "storage.json"
+            report, error = self.run_recovery_tool(
+                [str(self.rust), "authority-verify", "--store", str(store),
+                 "--state-dir", str(state), "--out", str(report_path)],
+                report_path, "post-recovery storage verification")
+            if error is not None:
+                raise error
+            if not self.report_digest_valid(report, "storage_digest"):
+                raise RuntimeError("post-recovery storage verification digest does not bind its own facts")
+            seal = report.get("seal")
+            root = report.get("root")
+            if not isinstance(seal, dict) or seal.get("present") is not True:
+                raise RuntimeError("post-recovery storage verification has no authority seal")
+            for name in ("owner", "etag", "sha256"):
+                if not is_sha256(seal.get(name)):
+                    raise RuntimeError("post-recovery seal " + name + " is missing or malformed")
+            if (seal["owner"] != seal_record.get("owner") or seal["etag"] != seal_etag
+                    or seal["sha256"] != hashlib.sha256(seal_payload).hexdigest()):
+                raise RuntimeError("post-recovery seal does not match the live seal object")
+            if (not isinstance(root, dict) or type(root.get("revision")) is not int
+                    or root["revision"] <= 0 or not is_sha256(root.get("checksum"))):
+                raise RuntimeError("post-recovery storage verification has no authority root")
+            for name, digest in bindings.items():
+                live = self.directory / "backend" / name
+                if live.is_symlink() or not live.is_file() or file_sha256(live) != digest:
+                    raise RuntimeError("authority backend changed during post-recovery verification")
+            return {"seal": {"owner": seal["owner"], "etag": seal["etag"], "sha256": seal["sha256"]},
+                    "root": {"revision": root["revision"], "checksum": root["checksum"]}}
+        finally:
+            shutil.rmtree(scratch, ignore_errors=True)
 
     def complete_recovery_authority_ready(self):
         if self.recovery_attempt is None or self.recovery_session is None:
             return
-        post = {"seal": self.post_seal_facts(),
-                "authority_pid": self.processes["authority"].pid,
-                "ready": True}
-        root = self.post_root_facts()
-        if root is not None:
-            post["root"] = root
+        post = {"authority_pid": self.processes["authority"].pid, "ready": True}
+        post.update(self.verified_post_facts())
         changes = {"phase": "authority_ready", "post": post}
         plan_path = self.recovery_session.get("plan_path")
         if plan_path is not None and plan_path.is_file():
@@ -1928,13 +1997,11 @@ class Project:
             return
         record = self.recovery_attempt["record"]
         post = record.get("post") if isinstance(record.get("post"), dict) else {}
-        try:
-            post["seal"] = self.post_seal_facts()
-        except (OSError, ValueError, TypeError, UnicodeError, RuntimeError):
-            pass
-        root = self.post_root_facts()
-        if root is not None:
-            post["root"] = root
+        if not isinstance(post.get("seal"), dict) or not isinstance(post.get("root"), dict):
+            # The authority is stopped here, so a missing ready-time snapshot
+            # can be re-derived from the verifier instead of being admitted
+            # unverified.
+            post.update(self.verified_post_facts())
         post["ready"] = True
         record["post"] = post
         record["phase"] = "stopped"
@@ -1978,6 +2045,23 @@ class Project:
         if isinstance(record.get("result"), dict) and record["result"].get("outcome") == "clean":
             return
         phase = record.get("phase", "prepared")
+        if phase in ("authority_starting", "authority_ready"):
+            post = record.get("post") if isinstance(record.get("post"), dict) else {}
+            if not isinstance(post.get("seal"), dict):
+                # A recovery authority that took over the seal but never became
+                # ready still owes the next attempt its post seal. The verifier
+                # runs after cleanup, so the killed authority no longer holds
+                # the state directory. A verifier failure keeps the attempt
+                # failed without inventing facts.
+                try:
+                    post.update(self.verified_post_facts())
+                except (OSError, ValueError, TypeError, UnicodeError, RuntimeError):
+                    post = record.get("post") if isinstance(record.get("post"), dict) else {}
+                if post:
+                    if "authority_pid" not in post and "authority" in self.processes:
+                        post["authority_pid"] = self.processes["authority"].pid
+                    post.setdefault("ready", False)
+                    record["post"] = post
         record["phase"] = "failed"
         record["result"] = {
             "outcome": "failed" if phase in ("authority_starting", "authority_ready") else "refused",
@@ -2989,29 +3073,15 @@ class Project:
         threading.Thread(target=read_output, daemon=True).start()
         event = None
         deadline = time.monotonic() + 15
-        observed_takeover = False
         while time.monotonic() < deadline:
             try:
                 line = ready.get(timeout=0.05)
             except queue.Empty:
-                if (name == "authority" and self.recovery_session is not None
-                        and not observed_takeover):
-                    # The seal is replaced before readiness. Record the exact
-                    # takeover etag while the authority is still starting, so a
-                    # SIGKILL in this window leaves attempt-N.post.seal for the
-                    # next attempt to compare.
-                    try:
-                        seal = self.post_seal_facts()
-                    except (OSError, ValueError, TypeError, UnicodeError, RuntimeError):
-                        seal = None
-                    if seal is not None and seal["etag"] != self.recovery_session.get("pre_seal_etag"):
-                        try:
-                            self.write_recovery_attempt(
-                                self.config["owned_stop_proof"],
-                                post={"seal": seal, "authority_pid": process.pid, "ready": False})
-                        except OSError:
-                            pass
-                        observed_takeover = True
+                # Post facts are only recorded after the authoritative verifier
+                # can read the store. A takeover observed here is not evidence:
+                # the live authority holds the state directory, and an envelope
+                # scan does not recompute its checksum. The failure path records
+                # the same seal through the verifier once cleanup has joined it.
                 continue
             try:
                 event = json.loads(line)
