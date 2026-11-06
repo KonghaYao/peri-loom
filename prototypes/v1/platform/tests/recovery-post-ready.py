@@ -292,7 +292,12 @@ def run_scenario(arguments):
         returncode = recovery.terminate()
         recovery.close_pipes()
     require(returncode == 0, "recovery launcher did not stop cleanly")
-    stop = json.loads((run_directory / "launcher-stop.json").read_text())
+    # launcher-stop.json is a signed envelope; reading its payload through the
+    # launcher's verifier keeps the signature check instead of trusting the raw
+    # file shape.
+    configuration = json.loads((run_directory / "platform.json").read_text())["owned_stop_proof"]
+    stop = dev.read_signed_private_at(run_directory / "launcher-stop.json", configuration,
+                                      "launcher stop record")
     require(stop.get("outcome") == "clean", "recovery stop is not clean")
     authority_stage = next(stage for stage in stop["stages"] if stage.get("name") == "authority")
     require(authority_stage.get("joined") is True, "authority stage did not join")
