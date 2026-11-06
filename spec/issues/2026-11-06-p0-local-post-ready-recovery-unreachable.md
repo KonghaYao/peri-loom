@@ -732,3 +732,209 @@ N1 的数值断言以**该新卷自身的** WAL 索引为准；**不得沿用 `r
 - `run-a` 的 `launcher-stop.json`、`authority/authority.lock`、`launcher-startup-attempt.json`（如有）
   与 `--recovery-plan-out` 的 JSON 应在每轮实验中一并采集归档；P0 验收场景按「冻结验收判据」的
   通用规则保留 `recovery/attempt-*`、`plan.json`、`launcher-terminal.json`、seal 对象与两份报告。
+
+## 验证结果（2026-11-06）
+
+**总体判定：PARTIAL —— P0 未达成，不得宣称通过。**
+
+本节只汇总三份独立验证报告与 N12 旧 epoch 定向验证的验收事实（只读引用，原报告字节未改），
+不修改上文任何冻结判据、裁决或接口契约，也不放宽任何断言；与「冻结验收判据」冲突时一律以
+N1–N12 为准。
+
+### 1. 判据未被事后修改
+
+- 判据节第 363–403 行（含末尾空行）SHA-256：
+  `76e660121cee6ed497113a1e6dc5321f3b4c86a911d7ad94f03e6c490446718f`；本节追加前后一致。
+- 同一区间在 `896fbcf`（冻结判据）、`982916c`（D3 更正）、`34f2c91`（当前 HEAD）三个提交中哈希完全一致。
+- N12 判据行位于 `:385`。
+- 追加前全文件 SHA-256：
+  `c4faadb1c58c745b1c27928713b7e30ffb211b15806db1b975996881e21af126`（734 行）。
+
+### 2. 场景结果
+
+| 场景 | 冻结要求 | 实际 | 结果 | 来源 |
+|---|---|---|---|---|
+| N1 post-ready 两行 ACK 后 SIGKILL Authority | 5 卷 | 5 卷 | **PASS**（57 项检查/卷，`failed=[]`） | g2a §4 |
+| N2 pre-ready SIGKILL | 3 卷 | 3 卷 | **PASS** | g2b §5 |
+| N4 recovery Authority 写 dirty 前失败 | 3 卷 | 3 卷 | **PASS** | g2b §5 |
+| N5 接管后未 ready 时 SIGKILL | 3 卷 | 3 卷 | **PASS** | g2b §3 |
+| N6 recovery ready 后 SIGKILL | 3 卷 | 3 卷 | **PASS**（34 项检查/卷） | g2a §5 |
+| N11 clean restart 回归 | 5 卷 | 5 卷 | **PASS** | g2b §5 |
+| N12 旧 argv flock + 旧 etag 拒绝（seal/marker 不变） | 2 卷 | 2 卷 | **PASS**（E2E 2/2） | g2b §4 |
+| N12 storage 拒绝旧 epoch | 2 卷 | 0 卷（目标卷未注入） | **UNVERIFIED** | W1-i |
+
+- 本节只汇总这三份报告覆盖的场景；N3、N7–N10 不在这三份报告范围内，本节既不据此判 PASS
+  也不据此判 FAIL。
+- N12 整体按 g2b 判为 **PARTIAL**：三条并列不变式中两条 E2E 通过，第三条仍为 UNVERIFIED。
+  **不得把 N12 记作整体 PASS。**
+
+### 3. 来源报告与哈希
+
+| 报告 | SHA-256 | 覆盖 |
+|---|---|---|
+| `.peri/plans/p0-recovery-g2a-verification.md` | `602595fbabda5d92f1525697c9f8722f0c92c84156c2c39bb3ac97256b8b6f29` | N1（5 卷）、N6（3 卷） |
+| `.peri/plans/p0-recovery-g2b-verification.md` | `424bb97f1a8250bf10f767514cd88562821c038b4bb036001e2a1e1ebc3e6285` | N5、N12 与 N2/N4/N11 回归 |
+| `.peri/plans/n12-epoch-verification.md` | `16b2483a348969976fb214a6556296386d312809cb4bdd38a99ba3bfff8f18ac` | W1-i：N12 旧 epoch 定向验证 |
+
+前两份哈希与任务书给定值一致（本轮复核）。第三份任务书未给哈希，上值为本轮计算。
+本轮未修改任何一份报告。
+
+### 4. g2a 关键断言与数字（N1 5 卷、N6 3 卷）
+
+N1（每卷 57 项检查、5 卷 `failed=[]`，卷目录 `/private/tmp/peri-g2a-n1-{1..5}`）：
+
+- `plan` 四字段 5/5：`decision=start_restricted`、`path=post_ready_crash`、`replay_policy=never`、
+  `seal_verified=true`。
+- `storage_digest` 五卷各自独立重算，且 attempt.pre == evidence == storage == 独立 `authority-verify`：
+
+| 卷 | `storage_digest` |
+|---|---|
+| n1-1 | `5fd521724034dc7caf3e756f00a934b2ee1576798b315e533bf68b52677a5b01` |
+| n1-2 | `b1953f417029b6e44b62926a330881d766f8e23c91653a5315627c3f7cabe47a` |
+| n1-3 | `d8d3cbcd3f42b9ff52ffe874c44f326c5d03a0934b971b0ff7da9e1d04b30c32` |
+| n1-4 | `6028fc25865dfbfe0880c541461b283423738f7211a00e41e9e418b921775fc2` |
+| n1-5 | `ac926caea0239cfc36ce5fe7d5a0b63b6c24c8597ce66c65a799de00dd93d7b1` |
+
+- WAL：每卷 `commit_lsn=4`、`frame_count=4`，由该卷自身
+  `root → branches.main.wal → authority/blobs/<blob>` 独立解码所得；五卷 `index_checksum` 互不相同
+  （`a25f4d0c…`、`2eec0b8b…`、`6e985fa5…`、`41935237…`、`9846682a…`），证明逐卷读取而非沿用历史数字。
+- operations：`known=5`、`unknown=[]`（恢复前后一致，`terminal_sha256` 相同）。
+- 审计链：15 → 17 条，崩溃态与恢复后两次 `verified=true`；恢复只追加 2 条。
+- `authority.lock` 时间线：ready 前 dirty → crash dirty → recovery ready dirty → **干净停止后 clean**
+  → 正常启动 dirty → 正常停止 clean。
+- 读回：`[[1,"ack-before-crash"],[2,"second-row"]]`（5/5）。
+- `attempt.pre.seal` == 崩溃前 live seal（kill 前 / kill 后 / attempt.pre 三处 owner/etag/sha256 全等）；
+  `attempt.post.seal` 与 pre 不同，且 == 恢复 ready 时 live seal == 独立 `authority-verify`。
+- `launcher-stop.json` authority stage `joined=true`、`exit_code=0`、`ack=true`。
+
+N6（3 卷，卷目录 `/private/tmp/peri-g2a-n6-{2,3,4}`）：
+
+- `attempt-2.pre.seal`（owner/etag/sha256）== `attempt-1.post.seal`，3/3 全等。
+- evidence 未复用（`previous_authority` 与 `local_process` 均已更新）。
+- 平台 state revision/floor/checkpoint 11 → 13；audit 15 → 17；无 quarantine 文件。
+- `known=5`、`unknown=[]`，`terminal_sha256` 前后完全一致（未改判）。
+- 两行读回一致；干净停止 `joined=true`。
+
+### 5. N1 n1-4 `post.seal.etag` 报告差异的定性
+
+- 结论：**笔误，不影响 N1 断言；N1 该条 PASS 成立。**
+- 依据（报告 SHA-256 `602595fb…`）：第 210 行（attempt-1 ready 阶段）与第 218 行（post 断言表）
+  对 n1-4 均记 `dddc5b47…a4b9ce84`，全文不存在「→实际」之类的替换标记；第 218 行标注「三处相等」，
+  按同表 N1-1 的完整表述，即 post.seal 的 owner/etag/sha256 与 ready 时 live seal 完全相等，
+  并与独立 `authority-verify` 报告一致。
+- 因此该值唯一、与 attempt 记录及独立 ready-verify 同值，不存在两个互相矛盾的 etag；
+  「post 与 pre 不同且 post 等于 ready 时 live seal」的 N1 断言成立。
+
+### 6. g2b 关键断言与数字（N5、N12 与 N2/N4/N11 回归）
+
+N5 3/3：
+
+- attempt-1：`phase=failed`、exit 1、`plan.seal_verified=null`（pre-seal plan，证明未 ready）、
+  `post.ready=false`、attempt-1 五文件不可变。
+- attempt-2 `pre.seal` 与 attempt-1 `post.seal` 的 owner/etag/sha256 **全等**：
+  - n5-1：owner `795a3daee277974f677e7b34c2745cc6f523bc7b708c6ac84bb67374b42cf0dc`、
+    etag `431a6f2a8e9ff1d88fe36c88a7194df54735b8954d2791263b7f82c550e97ae1`、
+    sha256 `fc8d322aa1e4e08c875fa03153429400af234a10fecd8bdd7759ec41a327912d`。
+  - n5-2：`97c7d5b3…` / `50c07689…` / `3206c155…`；n5-3：`d20ad9ea…` / `83bbda54…` / `dfa4f8c2…`
+    （报告 §3 给出完整值）。
+- evidence 未复用（n5-1 `a7f0e9…` vs `0d85f9…`）；attempt-2 `phase=stopped`、`result.outcome=clean`、
+  recovery ready 后干净停止 exit 0。
+
+N12 E2E 2/2（判据 `:385`；旧 etag 探针在隔离副本上运行）：
+
+- 旧 argv Authority：exit **1**，
+  `authority state directory already exclusively locked: lock acquisition failed because the operation would block`（2/2）。
+- 旧 etag evidence：exit **1**，
+  `authority seal owner/etag changed after the recovery evidence was produced`（2/2）；
+  plan `start_restricted`、`seal_verified=null`。
+- seal 文件 SHA-256 前后不变（n12-1 `67a5f691…`、n12-2 `6d2340f2…`）；marker `dirty→dirty`。
+- 边界：旧 etag E2E 只覆盖 `seal.rs:86-93` 的 expectation 检查，不覆盖 `seal.rs:114-119` 的字面
+  `PutCondition::Match(previous.etag)`。
+
+N12 第三子项（storage 拒绝旧 epoch）：**UNVERIFIED**（详见第 7 节）。
+
+N2 3/3：
+
+- pre-ready SIGKILL（签名 startup intent `ready=false`），recovery 按 `not_announced`/`refused` 处理：
+  exit 1、`attempt.phase=failed`、`readiness=not_announced`、`outcome=refused`。
+- seal/marker/backend 全部不变；未启动 recovery Authority。
+- 无 `plan.json`（Authority 未启动），失败步骤记录在 `attempt.result.error`——按协调者裁决 D4 属等价载体。
+
+N4 3/3：
+
+- 篡改 `evidence.storage_digest` 首字符，真实 Authority 在 storage 复算阶段拒绝：
+  `authority storage facts do not match the recovery evidence`；plan `operator_required`，
+  失败步骤 `storage_evidence_match=failed`。
+- seal 文件 SHA-256 前后相同；marker `dirty→dirty`；`backend_unchanged=true`；launcher exit 1。
+- 注入副作用已记录：`attempt.evidence_sha256` 绑定的是篡改前的 evidence 文件，与被篡改文件当前
+  哈希不等，属注入本身造成，不是产品行为。
+
+N11 5/5：
+
+- 3 卷纯 clean restart + 2 卷植入真实 attempt 副本（来自 n5-1 的 `attempt-0001/0002`）。
+- 均无需 `--recover`、两行可读、正常 ready（非 recovery 服务）、干净停止、植入文件未被改写。
+
+### 7. N12 旧 epoch 子项（W1-i）详细事实
+
+- 目标卷：`/private/tmp/peri-g2b-runs/n12-1`、`n12-2`。两卷 WAL 索引 `epoch=1`、`commit_lsn=4`、
+  `frame_count=4`，`epoch>0` 前提成立；两卷 `authority/authority.lock` 均为 `clean`。
+- 目标卷只读比对前后完全不变：18 个 `.obj`、0 新增 / 0 删除 / 0 内容变化；root 与 wal/index 的
+  envelope checksum 与文件 SHA-256 均不变：
+
+| 卷 | root envelope checksum | root 文件 SHA-256 | wal/index envelope checksum | wal/index 文件 SHA-256 |
+|---|---|---|---|---|
+| n12-1 | `6aea7a7209d8d903e8d132e6da217890349c02c39c0689f75383fab44a2e3a25` | `5003da451b6e772ff506247976afe744298e98a80e1ae1d7b51c9f10e38490a6` | `a78e64eed6d1291145405d37de8a97b3a65534eb371809382dc99347142296a2` | `d58539be9b85c1efc9a0fd04fe205ad36446010e77bc673ccf78d32183c6f9fe` |
+| n12-2 | `459a6aeeb5f7f13dd2d6b1d4d5ea4b903bdf21ce90ab08bdd6f7b121c4b8c07c` | `fccd00a42ff2b647403762c873fd81f36849c5567fb935fbceb1d842645d30a4` | `a2decde5b9c0714c46e471b9e76da8005e0a698ba356aa75c4b47d1779851e15` | `5562cd5b38f010100b18984d36c8e35ba61f9a65bd38caaf58d6d61cbe1c9d55` |
+
+- **任务书指定的 `exec` 入口（字节一致副本预演）**：exit 1，
+  `SQL execution not entered: prepare remote SQL statement: Parse error: no such table: recovery_probe`；
+  写入 +2 对象（`local_default/demo/HEAD`、
+  `local_default/demo/manifests/5ecfec6d47e0bbf8dff403d038dc74186539ba79b86cf56125c62fa1d16f86e8`），
+  原 18 个对象不变、root/wal checksum 不变。说明 `exec` 不读 authority WAL 索引（plain store 无
+  `wal/index`），**不是正确注入入口**。
+- **真正到达 WAL floor 的 `branch-exec`（字节一致副本预演）**：exit 1 `stale WAL epoch`（拒绝成立），
+  但先写 root reader pin：root revision 19→23；n12-1 envelope checksum
+  `6aea7a72…`→`d68155336be8a53397268d4765a153f10181299ccd14b4dd109bad869970dc6a`、
+  文件 SHA `5003da45…`→`2da923a8…`；n12-2 `459a6aee…`→
+  `701712f261729477fb1a8d9f3bc31b0cfd8fbe4a89df0ef7c75ab57a08e4d9f4`、
+  文件 SHA `fccd00a4…`→`d230f29f…`；wal/index 不变、无文件增删。违反「root 完全不变」，
+  **因此未在目标卷执行**。
+- 目标卷未被本轮修改；`stale WAL epoch` 只在字节一致副本上复现。
+- 结论：N12 第三子项 **UNVERIFIED**，不得以副本结果冒充目标卷 PASS，也不得改写成 PASS。
+
+### 8. 未闭合项
+
+1. **N12「storage 拒绝旧 epoch」目标卷 E2E 注入缺失**：没有同时满足「到达 WAL floor」与
+   「root 字节不变」的零凭据入口；该项保持 UNVERIFIED。
+2. **被取代的 lease epoch 未覆盖**：只覆盖「持久 WAL 索引 floor 拒绝更旧 epoch（0）」，不覆盖被取代的
+   lease epoch。
+3. **ownership/lease 身份层只有机制级单测**：`local_binding_rejects_wrong_epoch_namespace_and_stale_wal`
+   属 unit 级证据，不能替代 E2E 旧 epoch 写入。
+4. **真实掉电 / 机器崩溃未测**：所有 kill 均为进程级 `SIGKILL`，页缓存与设备屏障语义不在本轮范围。
+5. **g2b 未重跑 Rust/Go 全量**（本轮无代码变更，g2b 只跑定向 `--lib` 子集与定向用例）。g2a 跑了
+   Rust `--lib` 与 Go 全量：Rust 697 passed / 1 failed / 10 ignored，失败为 fd 上限环境问题
+   （`ulimit -n 92160` 后单跑通过）；Go 全量通过；Python launcher 的失败集合与父提交 `982916c`
+   逐条相同。
+6. **N12 字面 `Match(old_etag)` 分支仍无仓库单测**：只有真实二进制的并发接管探针（20 次：20/20
+   恰好 1 个存活 + 1 个非零退出，19/20 stderr 为 `object store precondition failed`，1/20 因读到
+   dirty seal 被拒）；现有 seal 单测覆盖的是 `mark_dirty` 的 CAS 与 expectation 检查。
+7. **g2a 自述残留**：post 绑定的窄竞态窗口未做故障注入；
+   `authority backend changed during post-recovery verification` 分支只经代码审阅；
+   N6 的非空 `unknown` 分支未被构造（场景内 `unknown=[]`）。
+8. **g2b 自述流程偏差**：4 个被丢弃注入样本的运行目录未按「全部保留」纪律保留，关键事实来自当时的
+   工具输出。
+
+### 9. 合入判断（协调者裁决；用户未裁决，按更严格默认）
+
+- **实现分支可以合入 `main`，但 P0 保持 PARTIAL**：合入不等于 P0 通过，也不等于 N12 全部通过。
+- **合入由后续独立任务执行；本任务不 merge、不 push、不打 tag。**
+- 理由：所有能在不改写卷的前提下注入的恢复/拒绝场景通过（N1 5/5、N2 3/3、N4 3/3、N5 3/3、
+  N6 3/3、N11 5/5、N12 两条 E2E 2/2）；N12 第三子项是**证据注入路径缺失**，不是实现缺陷；
+  但该缺口必须保留 UNVERIFIED 并列入发布说明，不得据本节宣称 P0 达成。
+- 本判断不构成对冻结判据的放宽授权；N12 判据原文与「storage 拒绝旧 epoch」的断言均未修改。
+
+### 10. W1-i 边界声明（原样引用，不得改写为 PASS）
+
+> 本条只证明「持久 WAL 索引 floor 拒绝更旧 epoch（0）的实际写入尝试」；**不**覆盖「被取代的 lease epoch」、**不**覆盖 ownership/lease 身份层，二者只有机制级单测。
+>
+> 补充（本轮事实）：上述「拒绝」在目标卷上未执行，仅在字节一致副本上以真实二进制复现；目标卷保持未修改。因此本报告不能宣称 N12 旧 epoch 子项 E2E PASS。
