@@ -297,7 +297,43 @@ fn encode_envelope(envelope: &EnvelopeRef<'_>, payload_len: usize) -> Result<Vec
     Ok(encoded)
 }
 
+/// One verified body read by the offline verifier. The verifier never opens the
+/// writable store: `key` is proven by the canonical filename, and `checksum` is
+/// recomputed from the decoded body instead of trusted.
+pub(crate) struct ReadOnlyObject {
+    pub key: String,
+    pub bytes: Vec<u8>,
+    pub etag: String,
+}
+
 impl LocalObjectStore {
+    /// Open an existing local store without creating, locking, flushing or
+    /// repairing anything. Packed volumes are refused: their opening path writes
+    /// staging state, and P0 recovery only covers the legacy per-key layout.
+    pub fn open_read_only(root: impl AsRef<Path>) -> Result<Self> {
+        let root = root.as_ref();
+        let metadata = fs::symlink_metadata(root)
+            .with_context(|| format!("local object store {} is unavailable", root.display()))?;
+        ensure!(
+            metadata.is_dir() && !metadata.file_type().is_symlink(),
+            "local object store root must be a real directory"
+        );
+        let marker = root.join(pack::MARKER);
+        match fs::read(&marker) {
+            Ok(_) => anyhow::bail!(
+                "packed local object stores are outside the P0 read-only verification scope"
+            ),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(error.into()),
+        }
+        Ok(Self {
+            root: root.canonicalize()?,
+            packed: false,
+            physical: pack::Counters::default(),
+            physical_diagnostics: None,
+        })
+    }
+
     pub fn open(root: impl AsRef<Path>) -> Result<Self> {
         let requested = match std::env::var("PERI_LOCAL_OBJECT_PACK") {
             Ok(value) if value == "1" => true,
@@ -871,6 +907,64 @@ impl LocalObjectStore {
             etag: envelope.etag,
         }))
     }
+}
+
+/// Read and verify every legacy `.obj` body in a closed store. This is an
+/// integrity walk over the physical files, not a key index: the caller must
+/// still resolve every logical reference through the authority root.
+pub(crate) fn scan_objects_read_only(root: &Path) -> Result<Vec<ReadOnlyObject>> {
+    let metadata = fs::symlink_metadata(root)
+        .with_context(|| format!("local object store {} is unavailable", root.display()))?;
+    ensure!(
+        metadata.is_dir() && !metadata.file_type().is_symlink(),
+        "local object store root must be a real directory"
+    );
+    let marker = root.join(pack::MARKER);
+    match fs::read(&marker) {
+        Ok(_) => anyhow::bail!(
+            "packed local object stores are outside the P0 read-only verification scope"
+        ),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+        Err(error) => return Err(error.into()),
+    }
+    let mut names = fs::read_dir(root)?
+        .map(|entry| entry.map(|entry| entry.file_name()))
+        .collect::<std::io::Result<Vec<_>>>()?;
+    names.sort();
+    let mut objects = Vec::new();
+    for name in names {
+        let Some(name) = name.to_str() else {
+            continue;
+        };
+        if !name.ends_with(".obj") {
+            continue;
+        }
+        let path = root.join(name);
+        let info = fs::symlink_metadata(&path)?;
+        ensure!(
+            info.is_file() && !info.file_type().is_symlink(),
+            "nonregular local object file rejected"
+        );
+        let encoded = fs::read(&path)?;
+        let envelope: Envelope =
+            serde_json::from_slice(&encoded).context("invalid local object envelope")?;
+        let expected = format!("{}.obj", blake3::hash(envelope.key.as_bytes()).to_hex());
+        ensure!(
+            name == expected,
+            "local object filename does not name its key"
+        );
+        ensure!(
+            envelope.checksum == blake3::hash(&envelope.bytes).to_hex().as_str(),
+            "local object checksum mismatch"
+        );
+        ensure!(!envelope.etag.is_empty(), "missing local object etag");
+        objects.push(ReadOnlyObject {
+            key: envelope.key,
+            bytes: envelope.bytes,
+            etag: envelope.etag,
+        });
+    }
+    Ok(objects)
 }
 
 impl Drop for LocalObjectStore {

@@ -8,6 +8,7 @@ mod signing;
 mod transport;
 mod xml;
 
+pub(crate) use local::scan_objects_read_only;
 pub use local::LocalObjectStore;
 pub use memory::MemoryObjectStore;
 pub use s3::{S3Config, S3ObjectStore};

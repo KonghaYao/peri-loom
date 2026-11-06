@@ -12,9 +12,10 @@ use crate::authority_rpc::{
     auth::AuthConfig,
     client::AuthorityClient,
     provider::RemoteAuthorityProvider,
-    recovery::{BackendKind, RecoveryEvidence},
+    recovery::{self, BackendKind, RecoveryEvidence},
     server::Server,
-    startup::{AuthorityStartup, RecoveryRequest},
+    startup::{LockedStateDir, RecoveryRequest},
+    storage_verify,
 };
 use crate::ownership::{OwnershipRuntime, SystemLeaseClock};
 use crate::runtime::WorkerLimits;
@@ -23,18 +24,96 @@ use crate::worker_rpc::server::WorkerServer;
 pub fn handles(command: &str) -> bool {
     matches!(
         command,
-        "authority" | "owned-worker" | "stage-image" | "publish-image" | "import-control"
+        "authority"
+            | "authority-verify"
+            | "owned-worker"
+            | "stage-image"
+            | "publish-image"
+            | "import-control"
     )
 }
 
 pub fn run(arguments: &[String]) -> Result<()> {
     match arguments.first().map(String::as_str) {
         Some("authority") => authority(arguments),
+        Some("authority-verify") => authority_verify(arguments),
         Some("owned-worker") => worker(arguments),
         Some("stage-image" | "publish-image") => crate::import_cli::run(arguments),
         Some("import-control") => crate::import_control_cli::run(arguments),
         _ => anyhow::bail!("unknown service command"),
     }
+}
+
+const AUTHORITY_VERIFY_USAGE: &str =
+    "usage: peri-loom-v1 authority-verify --store STORE --state-dir DIR --out FILE";
+
+fn flag_value(arguments: &[String], index: &mut usize, flag: &str) -> Result<String> {
+    *index += 1;
+    Ok(arguments
+        .get(*index)
+        .with_context(|| format!("{flag} requires a value"))?
+        .clone())
+}
+
+fn authority_verify(arguments: &[String]) -> Result<()> {
+    let mut store: Option<String> = None;
+    let mut state_dir: Option<PathBuf> = None;
+    let mut out: Option<PathBuf> = None;
+    let mut index = 1;
+    while index < arguments.len() {
+        match arguments[index].as_str() {
+            "--store" => {
+                ensure!(store.is_none(), "--store specified more than once");
+                store = Some(flag_value(arguments, &mut index, "--store")?);
+            }
+            "--state-dir" => {
+                ensure!(state_dir.is_none(), "--state-dir specified more than once");
+                state_dir = Some(flag_value(arguments, &mut index, "--state-dir")?.into());
+            }
+            "--out" => {
+                ensure!(out.is_none(), "--out specified more than once");
+                out = Some(flag_value(arguments, &mut index, "--out")?.into());
+            }
+            other => anyhow::bail!("{AUTHORITY_VERIFY_USAGE}; unknown argument {other}"),
+        }
+        index += 1;
+    }
+    let store = store.context(AUTHORITY_VERIFY_USAGE)?;
+    let state_dir = state_dir.context(AUTHORITY_VERIFY_USAGE)?;
+    let out = out.context(AUTHORITY_VERIFY_USAGE)?;
+    let _lock = match LockedStateDir::acquire_existing(&state_dir) {
+        Ok(lock) => lock,
+        Err(error) => {
+            let report =
+                storage_verify::StorageVerification::failed("state_dir", format!("{error:#}"));
+            storage_verify::write_report(&out, &report)?;
+            anyhow::bail!("{}", report.failure_message().unwrap_or_default());
+        }
+    };
+    if store == "s3" {
+        let report = storage_verify::StorageVerification::failed(
+            "backend",
+            "S3 storage verification is outside the P0 read-only recovery scope",
+        );
+        storage_verify::write_report(&out, &report)?;
+        anyhow::bail!("{}", report.failure_message().unwrap_or_default());
+    }
+    let store_path = PathBuf::from(store.as_str());
+    let store = match storage_verify::open_read_only_store(&store_path) {
+        Ok(store) => store,
+        Err(error) => {
+            let report =
+                storage_verify::StorageVerification::failed("open_store", format!("{error:#}"));
+            storage_verify::write_report(&out, &report)?;
+            anyhow::bail!("{}", report.failure_message().unwrap_or_default());
+        }
+    };
+    let report = storage_verify::verify_local(store, &store_path, recovery::MarkerState::Dirty);
+    storage_verify::write_report(&out, &report)?;
+    if let Some(message) = report.failure_message() {
+        anyhow::bail!("{message}");
+    }
+    Ok(())
 }
 
 fn authority(arguments: &[String]) -> Result<()> {
@@ -101,16 +180,45 @@ fn authority(arguments: &[String]) -> Result<()> {
         Some(path) => Some(read_recovery_evidence(path)?),
         None => None,
     };
-    let startup = AuthorityStartup::acquire_with_recovery(
-        Path::new(&arguments[3]),
-        RecoveryRequest {
-            backend,
-            evidence,
-            confirmed_quiescence: reconciled,
-            plan_out,
-        },
-    )?;
+    // Take the state-directory fence before touching the backend: opening a
+    // local store creates its lock and flushes directories, which must not
+    // happen while a live authority still owns this state directory.
+    let locked = LockedStateDir::acquire(&arguments[3])?;
+    if backend == BackendKind::Local {
+        if let Some(evidence) = evidence.as_ref() {
+            // Re-derive the facts through a read-only handle. A failed
+            // comparison must leave the backend exactly as it was, including
+            // its lock file and directory timestamps.
+            let read_only = storage_verify::open_read_only_store(Path::new(&arguments[1]))?;
+            let verification =
+                storage_verify::verify_local(read_only, Path::new(&arguments[1]), locked.marker());
+            let mismatch = match verification.storage_digest.as_deref() {
+                Some(digest) => recovery::storage_matches_evidence(evidence, digest).err(),
+                None => Some(anyhow::anyhow!(
+                    "{}",
+                    verification
+                        .failure_message()
+                        .unwrap_or_else(|| "storage verification failed".into())
+                )),
+            };
+            if let Some(error) = mismatch {
+                let mut plan =
+                    recovery::evaluate(locked.marker(), backend, Some(evidence), reconciled, true);
+                plan.reject_storage(format!("{error:#}"));
+                if let Some(path) = &plan_out {
+                    crate::authority_rpc::startup::write_plan_file(path, &plan)?;
+                }
+                anyhow::bail!("{}", plan.refusal_message());
+            }
+        }
+    }
     let store = crate::config::authority_backend(&arguments[1])?;
+    let startup = locked.into_startup(RecoveryRequest {
+        backend,
+        evidence,
+        confirmed_quiescence: reconciled,
+        plan_out,
+    })?;
     let store = Arc::new(
         crate::object_store::metrics::MetricsObjectStore::new(
             store,

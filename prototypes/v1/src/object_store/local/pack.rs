@@ -22,7 +22,7 @@ pub(super) fn stage_group(
     staging::stage_group(store, writes, phase)
 }
 
-const MARKER: &str = ".peri-local-object-format";
+pub(super) const MARKER: &str = ".peri-local-object-format";
 const FORMAT: &[u8] = b"pack-v1\n";
 const STAGING: &str = ".pack-staging";
 const MAX_ENTRIES: usize = 32;

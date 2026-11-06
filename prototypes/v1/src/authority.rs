@@ -67,6 +67,13 @@ pub struct Authority {
     recovery_retention: RecoveryRetention,
 }
 
+/// A root loaded by the offline verifier. The checksum is the envelope checksum
+/// the codec validated, which is what `storage.json` reports.
+pub(crate) struct ReadOnlyAuthority {
+    pub authority: Arc<Authority>,
+    pub checksum: String,
+}
+
 /// Which mutation rules a publication must satisfy. Routine statements keep the head's
 /// version, ownership and receipt representation fixed; the one-way local migration is the
 /// single path allowed to rewrite them, and it does so in one durability group.
@@ -472,6 +479,47 @@ impl Authority {
             result
                 .err()
                 .unwrap_or_else(|| anyhow::anyhow!("authority root missing after initialization"))
+        })
+    }
+
+    /// Read-only counterpart of [`Self::from_loaded_local`] for the offline
+    /// verifier. It never migrates the root, never publishes a reader pin and
+    /// never writes to the store; an unknown root version fails closed instead
+    /// of being upgraded to the local shape.
+    ///
+    /// P0 recovery supports platform-shaped version 5 roots only. Version 6 is
+    /// the live local-root schema, but accepting it here would silently widen
+    /// the recovery contract beyond the frozen issue.
+    pub(crate) fn from_loaded_read_only(
+        store: Arc<dyn ObjectStore>,
+        namespace: Namespace,
+        object: crate::object_store::StoredObject,
+    ) -> Result<ReadOnlyAuthority> {
+        let key = namespace.key("authority/root")?;
+        let (root, checksum) = decode_head_with_digest(&store, &namespace, &object.bytes)?;
+        ensure!(
+            root.namespace == namespace,
+            "authority root namespace mismatch"
+        );
+        ensure!(
+            root.version == 5,
+            "unsupported authority root version {}; P0 read-only verification supports version 5 only",
+            root.version
+        );
+        let authority = Arc::new(Self {
+            store,
+            namespace,
+            incarnation: root.incarnation.clone(),
+            guard: None,
+            live_pins: Arc::new(std::sync::Mutex::new(BTreeSet::new())),
+            recovery_retention: RecoveryRetention::default(),
+        });
+        authority.verify_deep(&root)?;
+        authority.verify_recovery_indexes(&root)?;
+        authority.remember(&key, &root, &checksum);
+        Ok(ReadOnlyAuthority {
+            authority,
+            checksum,
         })
     }
 
