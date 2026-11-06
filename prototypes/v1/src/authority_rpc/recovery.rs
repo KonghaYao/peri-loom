@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 
 use super::protocol::AuthorityCommand;
 
-pub const RECOVERY_EVIDENCE_VERSION: u32 = 1;
+pub const RECOVERY_EVIDENCE_VERSION: u32 = 2;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -90,6 +90,12 @@ pub struct OperationsEvidence {
     /// inferred from a timeout, close or read-back.
     #[serde(default)]
     pub readback_verified: bool,
+    /// The local backend proves that the committed WAL prefix is structurally
+    /// replayable; it does not prove that every acknowledged row is readable
+    /// before an engine replay. Row read-back is a post-recovery acceptance
+    /// step, not a recovery-evidence boolean.
+    #[serde(default)]
+    pub durable_prefix_replayed: bool,
     pub operations_checkpoint: u64,
     pub floor_revision: u64,
     pub root_revision: u64,
@@ -125,6 +131,11 @@ pub struct RecoveryEvidence {
     pub operations: OperationsEvidence,
     #[serde(default)]
     pub preserved_snapshot: Option<PreservedSnapshot>,
+    /// Digest of the launcher-observed storage facts. The authority re-derives
+    /// the same facts from the backend before the seal takeover and refuses the
+    /// evidence when the two differ.
+    #[serde(default)]
+    pub storage_digest: String,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
@@ -176,7 +187,7 @@ struct SealExpectation {
     etag: String,
 }
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug)]
 pub struct RecoveryPlan {
     version: u32,
     path: RecoveryPath,
@@ -278,7 +289,50 @@ impl RecoveryPlan {
     }
 
     pub fn to_json_pretty(&self) -> Result<String> {
-        Ok(serde_json::to_string_pretty(self)?)
+        Ok(serde_json::to_string_pretty(&self.to_json_value()?)?)
+    }
+
+    /// The frozen plan contract asks the verifier to read a top-level
+    /// `decision` string. `RecoveryDecision` stays available under
+    /// `decision_detail` so the pending-unknown set and operator actions are
+    /// not flattened away.
+    fn to_json_value(&self) -> Result<serde_json::Value> {
+        Ok(serde_json::json!({
+            "version": self.version,
+            "decision": decision_label(&self.decision),
+            "decision_detail": self.decision,
+            "path": self.path,
+            "backend": self.backend,
+            "replay_policy": self.replay_policy,
+            "steps": self.steps,
+            "operator_actions": self.operator_actions,
+            "seal_expectation": self.seal_expectation,
+            "seal_verified": self.seal_verified,
+        }))
+    }
+
+    /// Records a failure of the authority's storage re-derivation. The plan
+    /// still exists so the operator sees the failed step, but it can no longer
+    /// authorize a marker write or a seal takeover.
+    pub(crate) fn reject_storage(&mut self, detail: String) {
+        const ACTION: &str = "retain the volume and regenerate the recovery evidence from the current backend state; never delete or rewrite the seal or the startup marker";
+        self.steps.push(RecoveryStep {
+            id: "storage_evidence_match".into(),
+            evidence: "authority re-derived storage facts".into(),
+            outcome: StepOutcome::Failed,
+            detail,
+            operator_action: Some(ACTION.into()),
+        });
+        if !self
+            .operator_actions
+            .iter()
+            .any(|existing| existing == ACTION)
+        {
+            self.operator_actions.push(ACTION.into());
+        }
+        self.decision = RecoveryDecision::OperatorRequired {
+            actions: self.operator_actions.clone(),
+        };
     }
 }
 
@@ -581,6 +635,21 @@ pub fn evaluate(
     }
 }
 
+/// Compares the launcher's storage digest with the facts this authority
+/// re-derived from the backend. A mismatch is never a warning: the evidence
+/// may describe another volume or another term, so the seal takeover stops.
+pub fn storage_matches_evidence(evidence: &RecoveryEvidence, derived: &str) -> Result<()> {
+    ensure!(
+        valid_digest(&evidence.storage_digest),
+        "recovery evidence storage digest is missing or malformed"
+    );
+    ensure!(
+        evidence.storage_digest == derived,
+        "authority storage facts do not match the recovery evidence"
+    );
+    Ok(())
+}
+
 fn check_header(plan: &mut PlanBuilder, evidence: &RecoveryEvidence, backend: BackendKind) -> bool {
     let mut ok = true;
     if evidence.version != RECOVERY_EVIDENCE_VERSION {
@@ -672,6 +741,46 @@ fn check_post_ready(
         );
     }
 
+    match backend {
+        BackendKind::Local if valid_digest(&evidence.storage_digest) => {
+            plan.passed(
+                "storage_evidence",
+                "launcher storage facts re-derived by the authority",
+                "the local storage digest is present; the authority compared it with its own derivation before evaluating this plan",
+            );
+        }
+        BackendKind::Local => {
+            plan.failed(
+                "storage_evidence",
+                "launcher storage facts re-derived by the authority",
+                "the local storage digest is missing or malformed",
+                "rerun the launcher recovery inspection against this volume and never hand-edit the storage facts",
+            );
+        }
+        BackendKind::S3 => {
+            plan.not_applicable(
+                "storage_evidence",
+                "launcher storage facts",
+                "S3 storage facts are not re-derived by P0; the remote terminal proof remains the backend gate",
+            );
+        }
+    }
+
+    if operations.durable_prefix_replayed {
+        plan.passed(
+            "durable_prefix_replayed",
+            "WAL committed prefix",
+            "the committed WAL prefix is structurally replayable; row read-back remains a post-recovery acceptance step",
+        );
+    } else {
+        plan.failed(
+            "durable_prefix_replayed",
+            "WAL committed prefix",
+            "the committed WAL prefix was not proven replayable",
+            "retain the volume and regenerate the storage verification; never replay SQL or edit the WAL by hand",
+        );
+    }
+
     if operations.audit_verified && valid_digest(&operations.audit_head) {
         plan.passed(
             "audit_reconciled",
@@ -687,19 +796,29 @@ fn check_post_ready(
         );
     }
 
-    if operations.readback_verified {
-        plan.passed(
-            "confirmed_writes_readable",
-            "launcher read-back of acknowledged writes",
-            "every confirmed successful write was read back from the recovered state",
-        );
-    } else {
-        plan.failed(
-            "confirmed_writes_readable",
-            "launcher read-back of acknowledged writes",
-            "acknowledged writes were not read back",
-            "read back every confirmed successful write from the recovered database; an unknown outcome must remain pending and must never be inferred from a timeout, close or read-back",
-        );
+    match backend {
+        BackendKind::Local => {
+            plan.not_applicable(
+                "confirmed_writes_readable",
+                "local backend evidence",
+                "local evidence proves the WAL committed prefix is replayable; row read-back is a mandatory post-recovery acceptance step, not a recovery-evidence boolean",
+            );
+        }
+        BackendKind::S3 if operations.readback_verified => {
+            plan.passed(
+                "confirmed_writes_readable",
+                "launcher read-back of acknowledged writes",
+                "every confirmed successful write was read back from the recovered state",
+            );
+        }
+        BackendKind::S3 => {
+            plan.failed(
+                "confirmed_writes_readable",
+                "launcher read-back of acknowledged writes",
+                "acknowledged writes were not read back",
+                "read back every confirmed successful write from the recovered database; an unknown outcome must remain pending and must never be inferred from a timeout, close or read-back",
+            );
+        }
     }
 
     match validate_operation_ids(operations) {
@@ -760,7 +879,7 @@ fn check_post_ready(
     }
 
     match &evidence.previous_authority {
-        Some(previous) if !previous.owner.trim().is_empty() && !previous.etag.trim().is_empty() => {
+        Some(previous) if valid_digest(&previous.owner) && valid_digest(&previous.etag) => {
             plan.passed(
                 "old_authority_term",
                 "seal owner and etag recorded before the crash",
@@ -913,7 +1032,10 @@ fn validate_operation_ids(
 }
 
 fn valid_digest(value: &str) -> bool {
-    value.len() == 64 && value.bytes().all(|byte| byte.is_ascii_hexdigit())
+    value.len() == 64
+        && value
+            .bytes()
+            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
 }
 
 #[cfg(test)]
@@ -936,13 +1058,13 @@ mod tests {
 
     fn evidence(backend: BackendKind, readiness: Readiness) -> RecoveryEvidence {
         RecoveryEvidence {
-            version: 1,
+            version: RECOVERY_EVIDENCE_VERSION,
             generation: "generation-1".into(),
             backend,
             readiness,
             previous_authority: Some(PreviousAuthority {
-                owner: "old-owner".into(),
-                etag: "old-etag".into(),
+                owner: digest('f'),
+                etag: digest('0'),
             }),
             local_process: Some(LocalProcessEvidence {
                 joined: true,
@@ -950,9 +1072,9 @@ mod tests {
                 argv_sha256: digest('a'),
             }),
             remote_terminal: (backend == BackendKind::S3).then(|| RemoteTerminalEvidence {
-                owner: "old-owner".into(),
-                etag: "old-etag".into(),
-                readback_etag: "old-etag".into(),
+                owner: digest('f'),
+                etag: digest('0'),
+                readback_etag: digest('0'),
                 readback_sha256: digest('b'),
                 observed_at: "2026-10-20T00:00:00Z".into(),
             }),
@@ -962,6 +1084,7 @@ mod tests {
                 audit_head: digest('e'),
                 audit_verified: true,
                 readback_verified: true,
+                durable_prefix_replayed: true,
                 operations_checkpoint: 7,
                 floor_revision: 7,
                 root_revision: 9,
@@ -969,6 +1092,7 @@ mod tests {
                 unknown: vec!["op-unknown".into()],
             },
             preserved_snapshot: None,
+            storage_digest: digest('9'),
         }
     }
 
@@ -994,6 +1118,57 @@ mod tests {
             .expect("seeded seal");
         assert!(!observation.clean);
         (seal, observation.owner, observation.etag)
+    }
+
+    #[test]
+    fn plan_json_exposes_a_top_level_decision_string() -> Result<()> {
+        let plan = evaluate(MarkerState::Clean, BackendKind::Local, None, false, true);
+        let json = plan.to_json_pretty()?;
+        println!("{json}");
+        let parsed: serde_json::Value = serde_json::from_str(&json)?;
+        assert_eq!(parsed["decision"], "start_normal");
+        assert_eq!(parsed["decision_detail"]["decision"], "start_normal");
+        assert_eq!(parsed["path"], "clean");
+        assert_eq!(parsed["backend"], "local");
+        assert_eq!(parsed["replay_policy"], "never");
+        Ok(())
+    }
+
+    #[test]
+    fn dirty_marker_with_clean_seal_takes_over_once_with_bound_evidence() -> Result<()> {
+        let store: Arc<dyn ObjectStore> = Arc::new(MemoryObjectStore::default());
+        let mut clean = super::super::seal::Seal::acquire(store.clone())?;
+        clean.mark_clean()?;
+        let observed = super::super::seal::Seal::observe(store.as_ref())?.expect("clean seal");
+        assert!(observed.clean);
+        let mut evidence = evidence(BackendKind::Local, Readiness::Announced);
+        evidence.previous_authority = Some(PreviousAuthority {
+            owner: observed.owner.clone(),
+            etag: observed.etag.clone(),
+        });
+        let plan = evaluate(
+            MarkerState::Dirty,
+            BackendKind::Local,
+            Some(&evidence),
+            false,
+            true,
+        );
+        assert_eq!(plan.path(), RecoveryPath::PostReadyCrash);
+        assert!(plan.may_start());
+        assert!(matches!(
+            plan.decision(),
+            RecoveryDecision::StartRestricted { .. }
+        ));
+        let _takeover =
+            super::super::seal::Seal::acquire_with_recovery(store.clone(), Some(&plan))?;
+        let after = super::super::seal::Seal::observe(store.as_ref())?.expect("takeover seal");
+        assert!(!after.clean);
+        assert_ne!(after.owner, observed.owner);
+        assert_ne!(after.etag, observed.etag);
+        // Evidence is one-shot: the same plan still expects the old etag and
+        // cannot take the new seal over again.
+        assert!(super::super::seal::Seal::acquire_with_recovery(store, Some(&plan)).is_err());
+        Ok(())
     }
 
     #[test]
@@ -1024,10 +1199,10 @@ mod tests {
     }
 
     #[test]
-    fn post_ready_requires_audit_readback_and_materialized_revisions() -> Result<()> {
+    fn post_ready_requires_audit_durable_prefix_and_materialized_revisions() -> Result<()> {
         let mut evidence = evidence(BackendKind::Local, Readiness::Announced);
         evidence.operations.audit_verified = false;
-        evidence.operations.readback_verified = false;
+        evidence.operations.durable_prefix_replayed = false;
         evidence.operations.floor_revision = 0;
         evidence.operations.root_revision = 0;
         let plan = evaluate(
@@ -1040,7 +1215,7 @@ mod tests {
         assert!(!plan.may_start());
         for step in [
             "audit_reconciled",
-            "confirmed_writes_readable",
+            "durable_prefix_replayed",
             "floor_and_root",
         ] {
             assert!(
@@ -1051,6 +1226,11 @@ mod tests {
                 "missing failed step {step}"
             );
         }
+        assert!(plan
+            .steps
+            .iter()
+            .any(|candidate| candidate.id == "confirmed_writes_readable"
+                && candidate.outcome == StepOutcome::NotApplicable));
         Ok(())
     }
 
@@ -1073,7 +1253,7 @@ mod tests {
     #[test]
     fn evidence_version_is_checked() -> Result<()> {
         let mut evidence = evidence(BackendKind::Local, Readiness::Announced);
-        evidence.version = 2;
+        evidence.version = 1;
         let plan = evaluate(
             MarkerState::Dirty,
             BackendKind::Local,
@@ -1432,7 +1612,11 @@ mod tests {
             b"dirty\n"
         );
         let plan: serde_json::Value = serde_json::from_slice(&std::fs::read(plan_path)?)?;
-        assert_eq!(plan["decision"]["decision"], "operator_required");
+        assert_eq!(plan["decision"], "operator_required");
+        assert_eq!(
+            plan["decision_detail"]["decision"], "operator_required",
+            "the tagged enum remains available under decision_detail"
+        );
         let steps = plan["steps"].as_array().expect("steps");
         assert!(steps
             .iter()
@@ -1459,7 +1643,7 @@ mod tests {
             },
         )?;
         let before: serde_json::Value = serde_json::from_slice(&std::fs::read(&plan_path)?)?;
-        assert_eq!(before["decision"]["decision"], "start_restricted");
+        assert_eq!(before["decision"], "start_restricted");
         assert_eq!(before["replay_policy"], "never");
         assert_eq!(before["seal_verified"], serde_json::Value::Null);
         let authority = OwnershipAuthority::new(store, Arc::new(SystemLeaseClock));
@@ -1471,7 +1655,7 @@ mod tests {
         server.write_recovery_plan()?;
         let after: serde_json::Value = serde_json::from_slice(&std::fs::read(&plan_path)?)?;
         assert_eq!(after["seal_verified"], true);
-        assert_eq!(after["decision"]["decision"], "start_restricted");
+        assert_eq!(after["decision"], "start_restricted");
         Ok(())
     }
 
