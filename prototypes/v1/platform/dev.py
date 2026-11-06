@@ -217,6 +217,14 @@ def local_object_any(backend_directory, key):
     Proof recovery must hash the dirty seal this startup attempt wrote, so it
     cannot use local_object_path, which deliberately rejects dirty records.
     """
+    path, payload, reliable, _ = local_object_any_etag(backend_directory, key)
+    return path, payload, reliable
+
+
+def local_object_any_etag(backend_directory, key):
+    """As local_object_any, but also returns the envelope etag when the layout
+    carries one. P0 recovery needs the exact etag for the seal CAS; a pack
+    directory is out of scope and returns None."""
     try:
         import blake3
     except ImportError:
@@ -232,18 +240,67 @@ def local_object_any(backend_directory, key):
                 continue
             payload = decode_local_envelope(envelope, key)
             if payload is not None:
-                matches.append((candidate, payload))
+                etag = envelope.get("etag")
+                if not isinstance(etag, str) or not 0 < len(etag.encode()) <= 256:
+                    etag = None
+                matches.append((candidate, payload, etag))
         if len(matches) == 1:
-            return matches[0][0], matches[0][1], False
-        return None, None, False
+            return matches[0][0], matches[0][1], False, matches[0][2]
+        return None, None, False, None
     candidate = backend_directory / (blake3.blake3(key.encode()).hexdigest() + ".obj")
     if not candidate.is_file():
-        return None, None, True
+        return None, None, True, None
     try:
         payload = read_local_payload(candidate, key, blake3)
+        raw = candidate.read_bytes()
     except (OSError, ValueError, TypeError, UnicodeError, RuntimeError):
-        return None, None, False
-    return candidate, payload, True
+        return None, None, False, None
+    etag = None
+    if not raw.startswith(b"PLPACK1\0"):
+        try:
+            envelope = json.loads(raw, object_pairs_hook=unique_object)
+        except (ValueError, TypeError, UnicodeError):
+            return None, None, False, None
+        value = envelope.get("etag") if isinstance(envelope, dict) else None
+        if isinstance(value, str) and 0 < len(value.encode()) <= 256:
+            etag = value
+    return candidate, payload, True, etag
+
+
+def canonical_json_text(value):
+    """The cross-language digest encoding frozen by the issue.
+
+    Sorted UTF-8 keys, integers only, booleans as "true"/"false", no nulls and
+    no insignificant whitespace. It must match the Rust and Go encoders byte
+    for byte, or a digest comparison would fail for a formatting difference.
+    """
+    if isinstance(value, bool):
+        return '"true"' if value else '"false"'
+    if type(value) is int:
+        return str(value)
+    if isinstance(value, str):
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    if isinstance(value, list):
+        return "[" + ",".join(canonical_json_text(item) for item in value) + "]"
+    if isinstance(value, dict):
+        if not all(isinstance(key, str) for key in value):
+            raise ValueError("canonical JSON keys must be strings")
+        return "{" + ",".join(
+            json.dumps(key, ensure_ascii=False, separators=(",", ":")) + ":" + canonical_json_text(value[key])
+            for key in sorted(value, key=lambda item: item.encode("utf-8"))) + "}"
+    raise ValueError("unsupported canonical JSON value")
+
+
+def canonical_sha256(value):
+    return hashlib.sha256(canonical_json_text(value).encode("utf-8")).hexdigest()
+
+
+def argv_sha256(argv):
+    return canonical_sha256(list(argv))
+
+
+def is_sha256(value):
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -343,6 +400,25 @@ def fsync_directory(path):
         os.fsync(descriptor)
     finally:
         os.close(descriptor)
+
+
+def flock_is_free(path):
+    """Prove no live service holds an advisory lock file, without writing it."""
+    if not path.exists():
+        return True
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return True
+    except OSError as error:
+        if error.errno in (errno.EAGAIN, errno.EWOULDBLOCK):
+            return False
+        raise
+    finally:
+        try:
+            fcntl.flock(descriptor, fcntl.LOCK_UN)
+        finally:
+            os.close(descriptor)
 
 
 def file_sha256(path):
@@ -1026,6 +1102,14 @@ class Project:
         # Set before teardown of a failed restart so diagnostics never overwrite the
         # previous clean launcher-stop.json, even when the failure record is lost.
         self.preserve_clean_evidence = False
+        # Post-ready recovery attempt. `recovery_attempt` owns the mutable
+        # attempt.json record; `recovery_session` carries the evidence/plan paths
+        # from prepare() into run_recovery().
+        self.recovery_attempt = None
+        self.recovery_session = None
+        # A surviving service refuses recovery before any attempt artifact is
+        # written; the operator must stop it first and the scene stays untouched.
+        self.recovery_refusal_untouched = False
 
     def begin_shutdown(self):
         if self.shutdown_deadline is None:
@@ -1144,6 +1228,11 @@ class Project:
         if not path.exists():
             return False
         attempt = self.read_signed_private(path, configuration, "startup attempt intent")
+        if attempt.get("recovery_attempt") is True:
+            # This intent was written by a previous --recover run. It is not a
+            # pre-ready startup attempt, so the startup-rollback branch must not
+            # consume it; the post-ready evidence path owns the next attempt.
+            return False
         if (attempt.get("version") != 1 or attempt.get("generation") != configuration["generation"]
                 or attempt.get("kind") != "launcher_startup_attempt"):
             raise RuntimeError("startup attempt identity invalid")
@@ -1172,8 +1261,14 @@ class Project:
                     and failed_at >= created_at):
                 # 同一进程已经处理过这次失败：走既有 recovery 路径，不回滚。
                 return False
+        if attempt.get("ready") is True:
+            # Readiness was announced. This is not a startup-rollback candidate;
+            # the post-ready recovery path owns the dirty authority marker and its
+            # seal evidence. Returning False (instead of raising) keeps the new
+            # attempt from blocking --recover before it can inspect the volume.
+            return False
         if attempt.get("ready") is not False:
-            raise RuntimeError("readiness was announced; use normal unclean-stop recovery, not startup rollback")
+            raise RuntimeError("startup attempt readiness is invalid; operator recovery required")
         staging_text = attempt.get("staging")
         staging_root = (self.directory / "launcher-restart-staging").resolve()
         if not isinstance(staging_text, str) or not staging_text:
@@ -1413,6 +1508,12 @@ class Project:
         dirty authority without such proof needs its remote terminal proven
         first; starting it here would be the takeover the authority refuses.
         """
+        if self.recovery:
+            try:
+                self.verify_no_surviving_services()
+            except Exception:
+                self.recovery_refusal_untouched = True
+                raise
         try:
             recovered = self.recover_interrupted_startup(configuration)
         except Exception as error:
@@ -1433,11 +1534,14 @@ class Project:
                 self.recovered_dead_workers = dead
             authority = self.directory / "authority/authority.lock"
             if authority.is_symlink() or not authority.is_file() or authority.read_bytes() != b"clean\n":
-                # A dirty marker means the authority term was not fenced. Neither
-                # --recover nor a later normal start may take it over: only S05
-                # evidence, proven against the backend, can. Say that instead of
-                # repeating the clean-restart gate the operator already failed.
-                raise RuntimeError("recovery refused: it requires a clean authority startup marker, but the previous authority term is not provably fenced; keep the volume isolated and supply the S05 authority recovery evidence (this launcher does not generate it); markers and proofs were left untouched")
+                # A dirty marker means the authority term was not fenced. The
+                # local backend can now produce and verify the post-ready
+                # evidence the authority re-derives; every other backend and the
+                # packed layout keep the historical explicit refusal.
+                if self.launch["backend"] == "local" and not self.launch.get("local_object_pack", False):
+                    self.prepare_post_ready_recovery(configuration)
+                else:
+                    raise RuntimeError("recovery refused: it requires a clean authority startup marker, but the previous authority term is not provably fenced; keep the volume isolated and supply the S05 authority recovery evidence; markers and proofs were left untouched")
         try:
             verify_clean_terminal(self.directory, configuration)
             verify_no_unresolved_operations(self.directory, configuration)
@@ -1466,6 +1570,423 @@ class Project:
         if archive.exists():
             return
         atomic_private_json(archive, json.loads(path.read_bytes(), object_pairs_hook=unique_object))
+
+    def recovery_attempt_root(self):
+        root = self.directory / "recovery"
+        private_directory(root)
+        return root
+
+    def begin_recovery_attempt(self, configuration):
+        root = self.recovery_attempt_root()
+        used = []
+        for entry in root.iterdir():
+            match = re.fullmatch(r"attempt-(\d{4})", entry.name)
+            if entry.is_dir() and match:
+                used.append(int(match.group(1)))
+        number = max(used, default=0) + 1
+        if number > 9999:
+            raise RuntimeError("recovery attempt numbering exhausted")
+        directory = root / ("attempt-" + f"{number:04d}")
+        private_directory(directory)
+        record = {
+            "version": 1,
+            "kind": "launcher_recovery_attempt",
+            "generation": configuration["generation"],
+            "attempt": number,
+            "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "phase": "prepared",
+            "readiness": {"value": "unknown", "source": "unknown"},
+            "pre": {"marker": self.authority_lock_status()},
+        }
+        self.recovery_attempt = {"directory": directory, "record": record}
+        self.write_recovery_attempt(configuration)
+        return record
+
+    def write_recovery_attempt(self, configuration, **changes):
+        if self.recovery_attempt is None:
+            return
+        record = self.recovery_attempt["record"]
+        record.update(changes)
+        atomic_private_json(self.recovery_attempt["directory"] / "attempt.json", record)
+
+    def read_optional_signed(self, path, configuration, label):
+        if not path.is_file():
+            return None
+        try:
+            return self.read_signed_private(path, configuration, label)
+        except RuntimeError:
+            return None
+
+    def run_recovery_tool(self, argv, out_path, label):
+        """Run a read-only inspector and return (report, error).
+
+        The report is parsed whenever the tool wrote one, including a failure
+        report, so the attempt keeps the failing step. Neither stdout nor
+        stderr is copied into durable evidence.
+        """
+        try:
+            completed = subprocess.run(argv, capture_output=True, text=True, timeout=300,
+                                       env=safe_environment())
+        except (OSError, subprocess.SubprocessError) as error:
+            return None, RuntimeError(label + " unavailable: " + type(error).__name__)
+        report = None
+        if out_path.is_file():
+            try:
+                report = json.loads(out_path.read_bytes(), object_pairs_hook=unique_object)
+            except (OSError, ValueError, TypeError, UnicodeError) as error:
+                return None, RuntimeError(label + " output is invalid: " + str(error))
+        if completed.returncode != 0:
+            detail = (completed.stderr or "").strip().replace("\n", " ")[-1024:]
+            return report, RuntimeError(label + " failed" + (": " + detail if detail else ""))
+        if report is None:
+            return None, RuntimeError(label + " produced no report")
+        if report.get("failure") is not None:
+            failure = report["failure"]
+            if not isinstance(failure, dict):
+                return report, RuntimeError(label + " produced an invalid failure")
+            return report, RuntimeError(label + " failed: " + str(failure.get("step", "unknown"))
+                                        + ": " + str(failure.get("message", ""))[:1024])
+        return report, None
+
+    def recovery_readiness(self, startup_attempt, platform):
+        total = 0
+        if isinstance(platform, dict) and isinstance(platform.get("operations"), dict):
+            value = platform["operations"].get("total")
+            if type(value) is int and value >= 0:
+                total = value
+        if startup_attempt is not None and startup_attempt.get("ready") is True:
+            return {"value": "announced", "source": "launcher_attempt"}
+        if total > 0:
+            # The frozen platform.json has no operation-source field. A
+            # non-empty operation view is the conservative superset of "a
+            # gateway SQL operation": it can only make recovery stricter by
+            # treating the crash as post-ready.
+            return {"value": "announced", "source": "operations_inference"}
+        if startup_attempt is not None and startup_attempt.get("ready") is False:
+            return {"value": "not_announced", "source": "launcher_attempt"}
+        return {"value": "unknown", "source": "unknown"}
+
+    def verify_no_surviving_services(self):
+        attempt = self.read_optional_signed(self.directory / "launcher-startup-attempt.json",
+                                            self.config["owned_stop_proof"], "startup attempt intent")
+        if attempt is not None:
+            table = self.process_table()
+            for name in ("authority", "platform", "worker-a", "worker-b"):
+                try:
+                    argv = recorded_argv(attempt, name)
+                except RuntimeError:
+                    continue
+                if match_recorded_argv(table, argv):
+                    raise RuntimeError("a recorded " + name
+                                       + " process is still running; send SIGTERM, wait for the joined exit, then rerun --recover")
+        for path in (self.directory / "authority/authority.lock",
+                     self.directory / "platform/state.json.lock",
+                     self.directory / "audit/events.json.head.lock"):
+            if not flock_is_free(path):
+                raise RuntimeError("a live service still holds " + str(path.relative_to(self.directory))
+                                   + "; stop it with the launcher shutdown path before recovery")
+        addresses = [self.launch["listen"], self.launch["authority"], self.config["broker_listen"]]
+        addresses += [worker["address"] for worker in self.launch["workers"].values()]
+        verify_addresses_available(addresses)
+
+    def report_digest_valid(self, report, field):
+        if not isinstance(report, dict) or report.get("failure") is not None:
+            return False
+        body = {key: value for key, value in report.items() if key not in (field, "failure")}
+        try:
+            return canonical_sha256(body) == report.get(field)
+        except (TypeError, ValueError):
+            return False
+
+    def prepare_post_ready_recovery(self, configuration):
+        """Build an attempt, evidence and plan paths for a dirty local volume.
+
+        This never lifts fail-closed: it only produces the inputs the authority
+        re-derives and compares. Any missing or mismatched fact refuses the
+        recovery and leaves every marker, seal and business byte untouched.
+        """
+        if self.launch["backend"] != "local":
+            raise RuntimeError("post-ready evidence recovery is local-backend only in P0")
+        if self.launch.get("local_object_pack", False):
+            raise RuntimeError("local object packs are outside the P0 recovery scope")
+        if self.launch.get("completion_journal", False):
+            raise RuntimeError("the v2 completion journal is outside the P0 recovery scope")
+        try:
+            self.preserve_previous_stop_record(configuration)
+            stop_path = self.directory / "launcher-stop.json"
+            stop_record = self.read_signed_private(stop_path, configuration, "previous launcher stop record")
+            archive_path = self.directory / "launcher-stop.pre-recovery.json"
+            if stop_record.get("generation") != configuration["generation"]:
+                raise RuntimeError("launcher stop generation does not match this run")
+            original_attempt_path = self.directory / "launcher-startup-attempt.json"
+            preserved_attempt = self.directory / "launcher-startup-attempt.pre-recovery.json"
+            startup_attempt = self.read_optional_signed(original_attempt_path, configuration,
+                                                        "startup attempt intent")
+            if original_attempt_path.is_file() and not preserved_attempt.exists():
+                private_copy(original_attempt_path, preserved_attempt)
+                fsync_directory(self.directory)
+            attempt_record = self.begin_recovery_attempt(configuration)
+            attempt_directory = self.recovery_attempt["directory"]
+            platform_path = attempt_directory / "platform.json"
+            platform, platform_error = self.run_recovery_tool(
+                [str(self.go), "recovery-inspect", "--state-dir", str(self.directory / "platform"),
+                 "--out", str(platform_path)], platform_path, "platform recovery inspection")
+            readiness = self.recovery_readiness(startup_attempt, platform)
+            self.write_recovery_attempt(configuration, readiness=readiness)
+            if platform_error is not None:
+                raise platform_error
+            if not self.report_digest_valid(platform, "platform_digest"):
+                raise RuntimeError("platform inspection digest does not bind its own facts")
+            if readiness["value"] != "announced":
+                raise RuntimeError("recovery evidence requires announced readiness (got "
+                                   + readiness["value"] + "); keep the volume isolated")
+            storage_path = attempt_directory / "storage.json"
+            storage, storage_error = self.run_recovery_tool(
+                [str(self.rust), "authority-verify", "--store", str(self.directory / "backend"),
+                 "--state-dir", str(self.directory / "authority"), "--out", str(storage_path)],
+                storage_path, "storage verification")
+            if storage_error is not None:
+                raise storage_error
+            if not self.report_digest_valid(storage, "storage_digest"):
+                raise RuntimeError("storage verification digest does not bind its own facts")
+            self.write_recovery_attempt(configuration, phase="inspected")
+            pre, extras = self.recovery_pre_facts(stop_path, archive_path, stop_record, platform, storage)
+            evidence = self.recovery_evidence(configuration, pre, extras, platform, storage)
+            evidence_path = attempt_directory / "evidence.json"
+            atomic_private_json(evidence_path, evidence)
+            evidence_sha256 = file_sha256(evidence_path)
+            self.write_recovery_attempt(configuration, phase="evidence_ready",
+                                        evidence_sha256=evidence_sha256, pre=pre)
+            self.recovery_session = {"attempt": attempt_record["attempt"],
+                                     "directory": attempt_directory,
+                                     "evidence_path": evidence_path,
+                                     "plan_path": attempt_directory / "plan.json",
+                                     "pre_seal_etag": pre["seal"]["etag"]}
+            # The recovery run needs a startup intent of its own to record the
+            # exact authority argv/pid for its stop record. The pre-recovery
+            # intent was copied above and is never rewritten.
+            self.startup_intent = {"version": 1, "kind": "launcher_startup_attempt",
+                                   "generation": configuration["generation"], "ready": False,
+                                   "recovery_attempt": True,
+                                   "services_started": [], "pids": {}, "starting": None,
+                                   "commands": {}, "staging": "", "terminal_sha256": None,
+                                   "evidence": None, "state_hashes": self.startup_state_hashes(),
+                                   "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+            self.write_startup_intent(configuration)
+        except Exception as error:
+            self.fail_recovery_attempt(error)
+            raise RuntimeError("post-ready recovery evidence refused: " + str(error)
+                               + "; markers, seal and business bytes were left untouched") from error
+
+    def recovery_pre_facts(self, stop_path, archive_path, stop_record, platform, storage):
+        stages = stop_record.get("stages")
+        if not isinstance(stages, list):
+            raise RuntimeError("launcher stop record has no stages")
+        authority_stage = next((stage for stage in stages
+                                if isinstance(stage, dict) and stage.get("name") == "authority"), None)
+        if authority_stage is None:
+            raise RuntimeError("launcher stop record has no authority stage")
+        if authority_stage.get("joined") is not True:
+            raise RuntimeError("authority join was not observed; this pre-recovery volume cannot be auto-recovered")
+        pid = authority_stage.get("pid")
+        argv_digest = authority_stage.get("argv_sha256")
+        if type(pid) is not int or pid <= 0 or not is_sha256(argv_digest):
+            raise RuntimeError("authority pid/argv evidence is missing; this pre-recovery volume cannot be auto-recovered")
+        if not archive_path.is_file():
+            raise RuntimeError("pre-recovery stop record archive is missing")
+        seal = storage.get("seal") if isinstance(storage, dict) else None
+        if not isinstance(seal, dict) or seal.get("present") is not True:
+            raise RuntimeError("storage verification has no authority seal")
+        for name in ("owner", "etag", "sha256"):
+            if not is_sha256(seal.get(name)):
+                raise RuntimeError("authority seal " + name + " is missing or malformed")
+        wal = storage.get("wal") if isinstance(storage, dict) else None
+        if not isinstance(wal, dict) or wal.get("receipts_verified") is not True:
+            raise RuntimeError("storage verification did not prove the WAL committed prefix")
+        commit_lsn = wal.get("commit_lsn")
+        if type(commit_lsn) is not int or commit_lsn < 1:
+            raise RuntimeError("the WAL has no committed prefix; P0 evidence cannot authorize a takeover")
+        operations = platform.get("operations") if isinstance(platform, dict) else None
+        state = platform.get("state") if isinstance(platform, dict) else None
+        if not isinstance(operations, dict) or not isinstance(state, dict):
+            raise RuntimeError("platform inspection is incomplete")
+        known = operations.get("known")
+        unknown = operations.get("unknown")
+        if (not isinstance(known, list) or not isinstance(unknown, list)
+                or not all(isinstance(item, str) and item for item in known + unknown)):
+            raise RuntimeError("platform operation lists are invalid")
+        checkpoint_text = state.get("operations_checkpoint")
+        if not isinstance(checkpoint_text, str) or not re.fullmatch(r"\d+", checkpoint_text):
+            raise RuntimeError("platform operation checkpoint is invalid")
+        root_revision = storage.get("root", {}).get("revision")
+        if type(root_revision) is not int or root_revision <= 0:
+            raise RuntimeError("storage verification has no authority root revision")
+        return {
+            "marker": "dirty",
+            "stop_record_sha256": file_sha256(stop_path),
+            "stop_record_archive_sha256": file_sha256(archive_path),
+            "seal": {"owner": seal["owner"], "etag": seal["etag"],
+                     "sha256": seal["sha256"], "clean": seal.get("clean") is True},
+            "authority": {"pid": pid, "argv_sha256": argv_digest, "joined": True},
+            "storage_digest": storage["storage_digest"],
+            "operations_digest": canonical_sha256(operations),
+            "known": list(known),
+            "unknown": list(unknown),
+        }, {"operations_checkpoint": int(checkpoint_text), "root_revision": root_revision}
+
+    def recovery_evidence(self, configuration, pre, extras, platform, storage):
+        operations = platform["operations"]
+        state = platform["state"]
+        if not is_sha256(operations.get("terminal_sha256")):
+            raise RuntimeError("platform terminal digest is missing")
+        if not is_sha256(platform.get("journal", {}).get("sha256")):
+            raise RuntimeError("platform journal digest is missing")
+        if not is_sha256(platform.get("audit", {}).get("head")):
+            raise RuntimeError("platform audit head is missing")
+        if platform.get("journal", {}).get("verified") is not True or platform.get("audit", {}).get("verified") is not True:
+            raise RuntimeError("platform journal/audit chain was not verified")
+        wal = storage.get("wal", {})
+        return {
+            "version": 2,
+            "generation": configuration["generation"],
+            "backend": "local",
+            "readiness": "announced",
+            "previous_authority": {"owner": pre["seal"]["owner"], "etag": pre["seal"]["etag"]},
+            "local_process": dict(pre["authority"]),
+            "operations": {
+                "journal_sha256": platform["journal"]["sha256"],
+                "terminal_sha256": operations["terminal_sha256"],
+                "audit_head": platform["audit"]["head"],
+                "audit_verified": True,
+                "readback_verified": False,
+                "durable_prefix_replayed": bool(wal.get("receipts_verified") is True
+                                                and type(wal.get("commit_lsn")) is int
+                                                and wal.get("commit_lsn") >= 1),
+                "operations_checkpoint": extras["operations_checkpoint"],
+                "floor_revision": state.get("floor_revision"),
+                "root_revision": extras["root_revision"],
+                "known": list(operations["known"]),
+                "unknown": list(operations["unknown"]),
+            },
+            "storage_digest": storage["storage_digest"],
+        }
+
+    def post_seal_facts(self):
+        path, payload, reliable, etag = local_object_any_etag(self.directory / "backend", LOCAL_SEAL_KEY)
+        if not reliable or path is None or payload is None or etag is None:
+            raise RuntimeError("authority seal is unavailable after takeover")
+        seal = json.loads(payload, object_pairs_hook=unique_object)
+        if not isinstance(seal, dict) or seal.get("version") != 1 or not isinstance(seal.get("owner"), str):
+            raise RuntimeError("authority seal record is invalid")
+        return {"owner": seal["owner"], "etag": etag,
+                "sha256": hashlib.sha256(payload).hexdigest()}
+
+    def post_root_facts(self):
+        state_path = self.directory / "platform/state.json"
+        try:
+            envelope = json.loads(state_path.read_bytes(), object_pairs_hook=unique_object)
+            payload = envelope["payload"]
+            databases = payload.get("databases", {})
+            first = next(iter(databases.values()))
+            namespace = first["id"]["namespace"]
+            key = str(namespace["tenant"]) + "/" + str(namespace["database"]) + "/authority/root"
+        except (OSError, KeyError, StopIteration, TypeError, ValueError, UnicodeError):
+            return None
+        path, root_payload, reliable, _ = local_object_any_etag(self.directory / "backend", key)
+        if not reliable or path is None or root_payload is None:
+            return None
+        try:
+            root = json.loads(root_payload, object_pairs_hook=unique_object)
+            revision = root["root"]["revision"]
+            checksum = root["checksum"]
+        except (KeyError, TypeError, ValueError, UnicodeError):
+            return None
+        if type(revision) is not int or not is_sha256(checksum):
+            return None
+        return {"revision": revision, "checksum": checksum}
+
+    def complete_recovery_authority_ready(self):
+        if self.recovery_attempt is None or self.recovery_session is None:
+            return
+        post = {"seal": self.post_seal_facts(),
+                "authority_pid": self.processes["authority"].pid,
+                "ready": True}
+        root = self.post_root_facts()
+        if root is not None:
+            post["root"] = root
+        changes = {"phase": "authority_ready", "post": post}
+        plan_path = self.recovery_session.get("plan_path")
+        if plan_path is not None and plan_path.is_file():
+            changes["plan_sha256"] = file_sha256(plan_path)
+        try:
+            self.write_recovery_attempt(self.config["owned_stop_proof"], **changes)
+        except OSError:
+            pass
+
+    def complete_recovery_attempt(self):
+        if self.recovery_attempt is None:
+            return
+        record = self.recovery_attempt["record"]
+        post = record.get("post") if isinstance(record.get("post"), dict) else {}
+        try:
+            post["seal"] = self.post_seal_facts()
+        except (OSError, ValueError, TypeError, UnicodeError, RuntimeError):
+            pass
+        root = self.post_root_facts()
+        if root is not None:
+            post["root"] = root
+        post["ready"] = True
+        record["post"] = post
+        record["phase"] = "stopped"
+        terminal = self.directory / "launcher-terminal.json"
+        stop = self.directory / "launcher-stop.json"
+        record["result"] = {"outcome": "clean",
+                            "terminal_sha256": file_sha256(terminal) if terminal.is_file() else None,
+                            "stop_sha256": file_sha256(stop) if stop.is_file() else None}
+        self.write_recovery_attempt(self.config["owned_stop_proof"])
+
+    def record_recovery_refusal(self, error):
+        """Leave an auditable attempt even when the launcher refuses before it
+        can start an authority. The platform inspection is still read-only; a
+        failure report is kept as the plan-equivalent failed step."""
+        if not self.recovery or self.recovery_attempt is not None:
+            return
+        configuration = getattr(self, "config", {}).get("owned_stop_proof")
+        if not configuration or not hasattr(self, "launch") or not hasattr(self, "go"):
+            return
+        self.begin_recovery_attempt(configuration)
+        attempt_directory = self.recovery_attempt["directory"]
+        platform = None
+        try:
+            platform, _ = self.run_recovery_tool(
+                [str(self.go), "recovery-inspect", "--state-dir", str(self.directory / "platform"),
+                 "--out", str(attempt_directory / "platform.json")],
+                attempt_directory / "platform.json", "platform recovery inspection")
+        except Exception:
+            platform = None
+        startup_attempt = self.read_optional_signed(
+            self.directory / "launcher-startup-attempt.json", configuration,
+            "startup attempt intent")
+        readiness = self.recovery_readiness(startup_attempt, platform)
+        self.write_recovery_attempt(configuration, readiness=readiness)
+        self.fail_recovery_attempt(error)
+
+    def fail_recovery_attempt(self, error):
+        if self.recovery_attempt is None:
+            return
+        record = self.recovery_attempt["record"]
+        if isinstance(record.get("result"), dict) and record["result"].get("outcome") == "clean":
+            return
+        phase = record.get("phase", "prepared")
+        record["phase"] = "failed"
+        record["result"] = {
+            "outcome": "failed" if phase in ("authority_starting", "authority_ready") else "refused",
+            "error": str(error)[:2048],
+        }
+        try:
+            self.write_recovery_attempt(self.config["owned_stop_proof"])
+        except (OSError, RuntimeError):
+            pass
 
     def begin_restart_failure(self, error):
         if not self.processes and self.clean_evidence is None:
@@ -1522,7 +2043,8 @@ class Project:
             hashes["authority_seal"] = file_sha256(seal) if seal else None
             hashes["authority_seal_reliable"] = reliable
         for name in ("launch.json", "platform.json", "launcher-terminal.json", "launcher-stop.json"):
-            hashes[name] = file_sha256(self.directory / name)
+            path = self.directory / name
+            hashes[name] = file_sha256(path) if path.is_file() else None
         return hashlib.sha256(json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
     def write_startup_intent(self, configuration, **changes):
@@ -1757,8 +2279,6 @@ class Project:
         terminal = self.directory / "launcher-terminal.json"
         if terminal.exists():
             os.replace(terminal, pathlib.Path(evidence["staging"]) / "launcher-terminal.json")
-        if hasattr(self, "startup_intent"):
-            self.write_startup_intent(self.config["owned_stop_proof"], ready=True)
         fsync_directory(self.directory)
         self.clean_evidence = None
 
@@ -2363,6 +2883,17 @@ class Project:
         private_json(self.directory / "authority-workers.json", worker_auth)
         private_json(self.directory / "platform.json", self.config)
         private_json(launch_path, self.launch)
+        # A fresh volume needs the same startup fact a restart carries: without
+        # it a crash before readiness leaves no attempt to classify and no exact
+        # argv/pid to prove the old authority joined.
+        self.startup_intent = {"version": 1, "kind": "launcher_startup_attempt",
+                               "generation": self.config["owned_stop_proof"]["generation"],
+                               "ready": False, "services_started": [], "pids": {},
+                               "starting": None, "commands": {}, "staging": "",
+                               "terminal_sha256": None, "evidence": None,
+                               "state_hashes": self.startup_state_hashes(),
+                               "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+        self.write_startup_intent(self.config["owned_stop_proof"])
 
     def verify_listener_availability(self):
         # 常见端口冲突在 Authority 改变持久状态前拒绝；bind 的竞态仍由启动失败门禁兜底。
@@ -2456,10 +2987,39 @@ class Project:
                 if ready.empty():
                     ready.put(line)
         threading.Thread(target=read_output, daemon=True).start()
-        try:
-            event = json.loads(ready.get(timeout=15))
-        except (queue.Empty, ValueError):
-            raise RuntimeError(name + " did not become ready; inspect private logs") from None
+        event = None
+        deadline = time.monotonic() + 15
+        observed_takeover = False
+        while time.monotonic() < deadline:
+            try:
+                line = ready.get(timeout=0.05)
+            except queue.Empty:
+                if (name == "authority" and self.recovery_session is not None
+                        and not observed_takeover):
+                    # The seal is replaced before readiness. Record the exact
+                    # takeover etag while the authority is still starting, so a
+                    # SIGKILL in this window leaves attempt-N.post.seal for the
+                    # next attempt to compare.
+                    try:
+                        seal = self.post_seal_facts()
+                    except (OSError, ValueError, TypeError, UnicodeError, RuntimeError):
+                        seal = None
+                    if seal is not None and seal["etag"] != self.recovery_session.get("pre_seal_etag"):
+                        try:
+                            self.write_recovery_attempt(
+                                self.config["owned_stop_proof"],
+                                post={"seal": seal, "authority_pid": process.pid, "ready": False})
+                        except OSError:
+                            pass
+                        observed_takeover = True
+                continue
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            break
+        if event is None:
+            raise RuntimeError(name + " did not become ready; inspect private logs")
         if not event.get("ready"):
             raise RuntimeError(name + " readiness rejected")
         self.ready_services.add(name)
@@ -2569,7 +3129,15 @@ class Project:
                 if not os.environ.get(name):
                     raise RuntimeError(name + " is required for the authority only")
             authority_environment.update({name: value for name, value in os.environ.items() if name.startswith("S3_")})
-        self.start("authority", [str(self.rust), "authority", backend, self.launch["authority"], str(self.directory / "authority")], authority_environment)
+        authority_command = [str(self.rust), "authority", backend, self.launch["authority"], str(self.directory / "authority")]
+        if self.recovery_session is not None:
+            authority_command += ["--recovery-evidence", str(self.recovery_session["evidence_path"]),
+                                  "--recovery-plan-out", str(self.recovery_session["plan_path"])]
+        if self.recovery_attempt is not None:
+            self.write_recovery_attempt(self.config["owned_stop_proof"], phase="authority_starting")
+        self.start("authority", authority_command, authority_environment)
+        if self.recovery_attempt is not None:
+            self.complete_recovery_authority_ready()
         platform_environment = safe_environment()
         platform_environment["PERI_COMPLETION_JOURNAL"] = "1" if self.launch.get("completion_journal", False) else "0"
         if self.launch["dev_sql_timeout_seconds"] != 30:
@@ -2688,6 +3256,11 @@ class Project:
         # it, any failure must keep ordinary unclean-stop semantics.
         terminal_sha256 = self.verified_reuse_terminal
         self.phase = "running"
+        # Readiness must be durable before the line that lets clients work. The
+        # reverse order leaves a window where a crash is a startup failure for
+        # the launcher but an admitted workload for the client.
+        if hasattr(self, "startup_intent"):
+            self.write_startup_intent(self.config["owned_stop_proof"], ready=True)
         print(json.dumps({"ready": True, "service": "local-project", "address": endpoint, "connection_file": str(connection_path), "topology_file": str(topology_path)}), flush=True)
         if terminal_sha256 is not None:
             self.supersede_restart_failure(terminal_sha256)
@@ -2729,6 +3302,7 @@ class Project:
             while process.poll() is None and time.monotonic() < deadline:
                 time.sleep(0.01)
         stage["exit_code"] = process.poll()
+        stage["joined"] = stage["exit_code"] is not None
         if stage["exit_code"] is None:
             self.shutdown_survivors.add(name)
         self.write_stop_record()
@@ -2742,8 +3316,18 @@ class Project:
             process = self.processes.get(name)
             if process is None:
                 continue
-            stage = {"name": name, "cap_ms": cap * 1000, "waited_ms": 0,
-                     "exit_code": process.poll(), "ack": False,
+            recorded = None
+            if hasattr(self, "startup_intent"):
+                try:
+                    recorded = recorded_argv(self.startup_intent, name)
+                except RuntimeError:
+                    recorded = None
+            exit_code = process.poll()
+            stage = {"name": name, "pid": process.pid,
+                     "argv_sha256": argv_sha256(recorded) if recorded else None,
+                     "joined": exit_code is not None,
+                     "cap_ms": cap * 1000, "waited_ms": 0,
+                     "exit_code": exit_code, "ack": False,
                      "authority_lock": self.authority_lock_status(), "waits": []}
             if configuration and name in configuration["workers"]:
                 # A joined exit is evidence only for the incarnation the stage saw.
@@ -2777,6 +3361,7 @@ class Project:
                     timeout = self.remaining(deadline)
                     stage["waits"].append({"operation": "join", "timeout_ms": timeout * 1000})
                     stage["exit_code"] = process.wait(timeout=timeout)
+                    stage["joined"] = True
                     if self.remaining(deadline) <= 0:
                         raise subprocess.TimeoutExpired(name, timeout)
                     if not local_failures and stage["ack"] and stage["exit_code"] == 0 and name in self.owned_identities:
@@ -2844,6 +3429,12 @@ class Project:
         self.write_stop_record("unclean" if failures else None, "; ".join(failures) if failures else None)
 
     def cleanup(self):
+        if self.recovery and not self.processes:
+            # A refusal before the recovery launcher started any service must
+            # not overwrite launcher-stop.json: that record is the operator's
+            # evidence, not this attempt's teardown.
+            self.cleanup_complete = True
+            return
         self.begin_shutdown()
         self.write_stop_record("unclean" if self.shutdown_failure else None, self.shutdown_failure)
         if self.maintenance is not None:
@@ -2888,6 +3479,14 @@ class Project:
                 self.verify_clean_evidence()
                 self.verify_clean_stop_record(configuration)
                 self.supersede_restart_failure(file_sha256(self.directory / "launcher-terminal.json"))
+            if self.recovery and self.recovery_attempt is not None:
+                try:
+                    self.complete_recovery_attempt()
+                except OSError:
+                    # The clean terminal and stop record already landed; a
+                    # diagnostic attempt rewrite must not turn that into an
+                    # unclean stop.
+                    pass
         except Exception as error:
             # 诊断要能区分“未物化”和“未解析”，否则 launcher-stop.json 只留下同一句话。
             self.write_stop_record("unclean", ("terminal_proof_unavailable: " + str(error))[:512])
@@ -2936,7 +3535,7 @@ def main():
             # A failed restart before readiness never admitted workload, so its
             # teardown diagnostics go to the restart-failure record and the last
             # clean stop/terminal stay untouched (restored or preserved for audit).
-            startup_failure = failure is not None and project.phase != "running" and project.restart_attempt
+            startup_failure = failure is not None and project.phase != "running" and project.restart_attempt and not project.recovery
             teardown_error = None
             processes_stopped = True
             if startup_failure:
@@ -2970,7 +3569,8 @@ def main():
                         project.last_clean_evidence_outcome = outcome
                 project.write_failure_record_unavailable(original_failure)
             else:
-                project.write_stop_record("unclean", "launcher_failed_before_cleanup")
+                if not (project.recovery and not project.processes and project.stop_record is None):
+                    project.write_stop_record("unclean", "launcher_failed_before_cleanup")
         except Exception as error:
             if original_failure is not None:
                 failure = RuntimeError(f"{original_failure}; launcher cleanup failed: {error}")
@@ -2979,6 +3579,15 @@ def main():
         finally:
             if failure is not None and project.restart_failure_error is not None:
                 failure = RuntimeError(f"{failure}; restart failure record unavailable: {project.restart_failure_error}")
+            if project.recovery and failure is not None:
+                try:
+                    if project.recovery_attempt is None and not project.recovery_refusal_untouched:
+                        project.record_recovery_refusal(failure)
+                    project.fail_recovery_attempt(failure)
+                except Exception:
+                    # The original failure is the operator-facing result; a
+                    # diagnostic write must not replace it.
+                    pass
             project.release_run_lock()
     if failure:
         print("project stopped: " + str(failure), file=sys.stderr)
