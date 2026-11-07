@@ -1,0 +1,63 @@
+{
+  "round": "R75",
+  "slug": "session-validation-local",
+  "frozen_at_utc": "2026-11-07T11:57:59Z",
+  "base_commit": "174cfc3a28d69296ad09ef68b94fcafbef2b1d70",
+  "hypothesis": "把 ContextStore::validate_session / validate_transaction 改为本地校验（generation + context.check，保留 lease deadline 与 draining 拒绝新事务），移除会话打开与每请求的 authority validate RPC；真实读写仍经 FencedStore::check_binding 由存储做最终 fencing。预期 F1.select-1 两种协议中位延迟下降 >=20%。",
+  "prior_evidence": {
+    "R41_partial_local_validate": "F1 json 0.764->0.629ms (-17.6%), pb 0.714->0.582ms (-18.4%), 6/6 rounds same direction; Gate0 validate_session 40->20 per 20 requests",
+    "R44_probeB_full_local_validate": "F1 0.50 -> 0.34/0.36ms (-28%~-32%)",
+    "R44_probeC": "worker RPC 207us/call; authority check_binding ~84us/call; ownership_view ~85us/call",
+    "R74_stageB": "validate_authority p50 151.3us = 88.0% of open_session; F1 p50 on image stack 1.0968ms",
+    "caveat": "R41/R44 不在当前 main 栈上测得；本轮必须同窗口重测基线，不得复用旧绝对值"
+  },
+  "design": {
+    "main_scenario": {"id": "F1.select-1", "protocols": ["json-pipeline", "protobuf-pipeline"]},
+    "secondary_reported": [{"id": "L1.list-20", "protocols": ["json-pipeline"]}],
+    "pairs": 6,
+    "legs_per_pair": 4,
+    "order": "A/B/B/A within each pair",
+    "samples_per_leg": "1 warmup + 125 timed",
+    "fresh": "每腿独立 stack + 全新卷 + 重新导入同一 fixture",
+    "fixture": {"threads": 201, "messages": 8625, "chars": 20177069},
+    "quota": "默认：max_sessions=16, max_concurrent=100, rps=500, max_result_bytes=4MiB",
+    "observers": "全程关闭 PERI_DURABILITY_OBSERVER 与 SQL open observer",
+    "binary_source": "A 与 B 的 platform 二进制相同（同一 base commit 构建）；A/B 仅 worker 二进制不同；验证者必须从已提交源码自行构建并记录 SHA-256",
+    "measurement_window": "所有基线数字必须同窗口现测；不得引用历史窗口绝对值"
+  },
+  "acceptance": {
+    "main_rule": "每个必需协议分别判定：6 对 p50 比值（B/A）的中位 <= 0.80；且 >=5/6 对 < 1.00；样本级 Mann-Whitney 双侧 p < 0.01；按腿重采样 10000 次的合并 p50 比值 bootstrap 95% CI 上界 < 0.90",
+    "secondary_rule": "L1 只报告比值与样本统计，不设主门槛；L1 同时受回归门 <= 1.10 保护",
+    "interim_futility": "完成前 3 对后，若任一必需协议的中位比值 > 0.85，立即停止并判方向关闭（上限未达 <10ms 场景 20% 门槛），不再补足 6 对；若 <= 0.85 则继续补足 6 对",
+    "no_exception": "不设例外；未达门槛不合入"
+  },
+  "regression_gate": [
+    {"scenario": "W1.insert", "protocols": ["json-pipeline"], "max_ratio": 1.10},
+    {"scenario": "B1.batch-20", "protocols": ["json-pipeline", "protobuf-pipeline"], "max_ratio": 1.10},
+    {"scenario": "X1.concurrency", "level": "c8", "metric": "qps", "min_ratio": 0.90},
+    {"scenario": "sustained-c8", "metric": "qps", "min_ratio": 0.90},
+    {"scenario": "H1.content-20mb", "protocols": ["json-cursor"], "max_ratio": 1.10},
+    {"scenario": "F1.select-1", "protocols": ["json-pipeline", "protobuf-pipeline"], "max_ratio": 1.10},
+    {"scenario": "L1.list-20", "protocols": ["json-pipeline"], "max_ratio": 1.10}
+  ],
+  "regression_design": "2 轮 x A/B/B/A，每腿 1 warmup + 5 timed；同一对二进制",
+  "invariants": {
+    "wire_bytes": {"F1.json": 312, "F1.protobuf": 40, "L1.json": 15627, "B1.json": "4900-5050（query_duration_ms 位数）", "B1.protobuf": 686, "H1.json": 20608525, "H1.protobuf": 20272006},
+    "rows": {"F1": 1, "L1": 40, "H1": 8625},
+    "audit_chain": "连续且 head==tail",
+    "seats_permits": "结束时 session_seats=0, active_permits=0, unknown_held_permits=0",
+    "durability_counters": "journal_appends/syncs 与 audit fsync 每请求与基线差异 <= 10%",
+    "errors": "0 x 429, 0 outcome_unknown, 0 audit_unavailable, 0 session_moved, 0 x 502/503",
+    "launcher_stop": "clean, terminal_proof_written, unresolved_operations=false",
+    "fixture": "complete threads=201 messages=8625 chars=20177069"
+  },
+  "correctness_and_security": {
+    "gate0": "B 侧 worker 的 authority validate_session 计数必须低于 A 侧（预期 2->0 或 2->1，以实测为准）；PERI_SESSION_VALIDATION_LOCAL=0 时必须回落到 A 侧计数与行为；计数探针在正式测量前移除",
+    "kill_switch": "PERI_SESSION_VALIDATION_LOCAL=0 恢复完整 authority 校验；计数与延迟与基线等价（噪声内）",
+    "storage_fencing": "证明本地校验后真实读写仍经 FencedStore::check_binding：代码路径证据 + 单元/集成测试（陈旧 binding 在首次数据操作被拒绝，不得静默成功）",
+    "crash_restart_smoke": "kill 平台进程后重启：已 ack 写可读、审计链连续、无可疑状态",
+    "tests": "本地校验语义单测（合法通过 / deadline 过期拒绝 / draining 拒绝新事务 / generation 不匹配拒绝）；flag 关闭等价测试"
+  },
+  "invalidation": ["任何非 200", "outcome_unknown/session_moved/audit_unavailable/502/503", "审计链断裂", "fixture 不完整", "二进制 SHA 或镜像 digest 与记录不符", "观测器未关闭", "环境异常（启动失败、端口冲突、磁盘不足、遗留压测进程）"],
+  "verdict_rule": "主指标达标且回归门与不变量全部通过、fencing 证据成立 -> 合入 main 并写 CLAUDE.md；否则 reset 实验分支，保留失败证据与 reset 前 commit sha"
+}
