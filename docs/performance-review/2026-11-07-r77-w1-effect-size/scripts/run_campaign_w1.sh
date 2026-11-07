@@ -34,7 +34,7 @@ blocks = json.load(open(sys.argv[1], encoding="utf-8"))
 start = int(sys.argv[2])
 end = int(sys.argv[3])
 for block in blocks:
-    number = int(block["block"][2:])
+    number = int(block["block"][3:])
     if not (start <= number <= end):
         continue
     for leg in block["legs"]:
