@@ -180,24 +180,33 @@ python3 "$SNAP" "$conn" "$legdir/metrics-before.json"
 
 run_harness() {
   local scenario=$1 protocol=$2 samples=$3 name=$4
-  set +e
+  local status=0
   python3 "$RUN_PY" --connection-file "$conn" --out "$legdir/harness-$name" \
     --container "$container" --scenario "$scenario" --protocol "$protocol" \
-    --rounds 1 --warmup 1 --samples "$samples" > "$legdir/driver-$name.txt" 2>&1
-  local status=$?
-  set -e
+    --rounds 1 --warmup 1 --samples "$samples" > "$legdir/driver-$name.txt" 2>&1 || status=$?
   printf '{"driver": %d}\n' "$status" > "$legdir/exit-code-$name.json"
   return 0
 }
 
+# The harness returns 1 for ordinary target misses and for concurrency-level
+# failures; capture every exit code and let reg_check.py apply the gate rules.
+# (The script must keep running so the c8 driver, settle and evidence capture
+# always execute.)
 set +e
 scenario_status=0
-run_harness B1.batch-20 json-pipeline 5 b1-json; [ "$(python3 -c "import json;print(json.load(open('$legdir/exit-code-b1-json.json'))['driver'])")" = 0 ] || scenario_status=1
-run_harness B1.batch-20 protobuf-pipeline 5 b1-pb; [ "$(python3 -c "import json;print(json.load(open('$legdir/exit-code-b1-pb.json'))['driver'])")" = 0 ] || scenario_status=1
-run_harness H1.content-20mb json-cursor 5 h1-json; [ "$(python3 -c "import json;print(json.load(open('$legdir/exit-code-h1-json.json'))['driver'])")" = 0 ] || scenario_status=1
-run_harness F1.select-1 json-pipeline 5 f1-json; [ "$(python3 -c "import json;print(json.load(open('$legdir/exit-code-f1-json.json'))['driver'])")" = 0 ] || scenario_status=1
-run_harness F1.select-1 protobuf-pipeline 5 f1-pb; [ "$(python3 -c "import json;print(json.load(open('$legdir/exit-code-f1-pb.json'))['driver'])")" = 0 ] || scenario_status=1
-run_harness L1.list-20 json-pipeline 5 l1-json; [ "$(python3 -c "import json;print(json.load(open('$legdir/exit-code-l1-json.json'))['driver'])")" = 0 ] || scenario_status=1
+for spec in "B1.batch-20 json-pipeline b1-json" \
+            "B1.batch-20 protobuf-pipeline b1-pb" \
+            "H1.content-20mb json-cursor h1-json" \
+            "F1.select-1 json-pipeline f1-json" \
+            "F1.select-1 protobuf-pipeline f1-pb" \
+            "L1.list-20 json-pipeline l1-json"; do
+  set -- $spec
+  run_harness "$1" "$2" 5 "$3"
+done
+for name in b1-json b1-pb h1-json f1-json f1-pb l1-json; do
+  code=$(python3 -c "import json;print(json.load(open('$legdir/exit-code-$name.json'))['driver'])")
+  [ "$code" = 0 ] || scenario_status=1
+done
 
 sleep 5
 python3 "$RUN_PY" --connection-file "$conn" --out "$legdir/harness-x1" \

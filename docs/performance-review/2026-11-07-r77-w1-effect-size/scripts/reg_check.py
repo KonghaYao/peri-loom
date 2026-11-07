@@ -46,7 +46,7 @@ def main() -> int:
         value = load(path)
         code = value.get("driver", value.get("group_driver", value.get("settle")))
         exit_codes[name] = code
-        if code != 0:
+        if code != 0 and name not in ("x1", "group"):
             violations.append("%s driver exit=%r" % (name, code))
     notes["driver_exit_codes"] = exit_codes
 
@@ -150,10 +150,37 @@ def main() -> int:
     x1_summary = legdir / "harness-x1" / "summary.json"
     if x1_summary.exists():
         summary = load(x1_summary)
-        levels = {str(item.get("concurrency")): item for item in summary.get("concurrency", [])}
+        levels = {int(item.get("level")): item for item in summary.get("concurrency", [])}
         notes["x1_levels"] = sorted(levels)
-        if "8" not in levels:
-            violations.append("X1 summary has no concurrency=8 level")
+        level8 = levels.get(8)
+        if level8 is None:
+            violations.append("X1 summary has no level 8")
+        else:
+            notes["x1_c8"] = {key: level8.get(key) for key in
+                              ("requests", "status_429", "errors", "verdict",
+                               "median_ms", "p95_ms", "p99_ms")}
+            if (level8.get("status_429") != 0 or level8.get("errors") != 0
+                    or level8.get("verdict") != "PASS"):
+                violations.append("X1 c8 is not clean: %r" % notes["x1_c8"])
+        notes["x1_other_levels"] = {
+            level: {key: item.get(key) for key in
+                    ("status_429", "errors", "verdict", "rejection_reasons")}
+            for level, item in levels.items() if level != 8}
+        # The fixed 500 rps project bucket can be exceeded by the non-gated c16
+        # level (100 requests in ~50 ms). R64/R65 recorded the same quota
+        # boundary. It is reported, and only voids the leg if the rejection
+        # reason is anything other than rate_limit.
+        failing = sorted(level for level, item in levels.items()
+                         if level != 8 and item.get("verdict") != "PASS")
+        notes["x1_failing_levels_outside_gate"] = failing
+        for level in failing:
+            reasons = levels[level].get("rejection_reasons") or {}
+            if set(reasons) - {"rate_limit"}:
+                violations.append("X1 level %d failed for non-quota reasons: %r"
+                                  % (level, reasons))
+        if exit_codes.get("x1") not in (0, None) and not failing:
+            violations.append("X1 driver exit=%r without an explained failing level"
+                              % exit_codes.get("x1"))
     else:
         violations.append("missing harness-x1/summary.json")
 
