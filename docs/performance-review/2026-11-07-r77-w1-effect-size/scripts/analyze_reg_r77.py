@@ -25,10 +25,16 @@ import re
 import statistics
 import sys
 
-LEGS = {
-    "r1": ("reg-r1-a1", "reg-r1-b1", "reg-r1-b2", "reg-r1-a2"),
-    "r2": ("reg-r2-a1", "reg-r2-b1", "reg-r2-b2", "reg-r2-a2"),
-}
+DEFAULT_PREFIX = "reg"
+
+
+def leg_names(prefix: str) -> dict:
+    return {
+        "r1": ("%s-r1-a1" % prefix, "%s-r1-b1" % prefix,
+               "%s-r1-b2" % prefix, "%s-r1-a2" % prefix),
+        "r2": ("%s-r2-a1" % prefix, "%s-r2-b1" % prefix,
+               "%s-r2-b2" % prefix, "%s-r2-a2" % prefix),
+    }
 HARNESS = {
     "B1.batch-20/json": "b1-json",
     "B1.batch-20/protobuf": "b1-pb",
@@ -86,9 +92,15 @@ def ratio(metric: str, a_values: list[float], b_values: list[float]) -> float:
 
 
 def main() -> int:
-    evidence = pathlib.Path(sys.argv[1])
+    arguments = sys.argv[1:]
+    prefix = DEFAULT_PREFIX
+    if "--prefix" in arguments:
+        prefix = arguments[arguments.index("--prefix") + 1]
+        arguments = [a for a in arguments if a != "--prefix" and a != prefix]
+    evidence = pathlib.Path(arguments[0])
+    legs_map = leg_names(prefix)
     legs = {round_name: [evidence / "legs" / "reg" / leg for leg in names]
-            for round_name, names in LEGS.items()}
+            for round_name, names in legs_map.items()}
     for paths in legs.values():
         for path in paths:
             if not (path / "leg-validity.json").exists():
@@ -105,25 +117,25 @@ def main() -> int:
                       timed_median(legs[round_name][3], harness)],
                 "b": [timed_median(legs[round_name][1], harness),
                       timed_median(legs[round_name][2], harness)],
-            } for round_name in LEGS}
+            } for round_name in legs_map}
     metrics["X1.concurrency/c8-qps"] = {
         round_name: {
             "a": [x1_c8_qps(legs[round_name][0]), x1_c8_qps(legs[round_name][3])],
             "b": [x1_c8_qps(legs[round_name][1]), x1_c8_qps(legs[round_name][2])],
-        } for round_name in LEGS}
+        } for round_name in legs_map}
     metrics["sustained-c8/qps"] = {
         round_name: {
             "a": [c8_qps(legs[round_name][0]), c8_qps(legs[round_name][3])],
             "b": [c8_qps(legs[round_name][1]), c8_qps(legs[round_name][2])],
-        } for round_name in LEGS}
+        } for round_name in legs_map}
 
     document = {"legs": {k: [str(p) for p in v] for k, v in legs.items()}, "metrics": {}}
     for name, rounds in metrics.items():
-        all_a = [value for round_name in LEGS for value in rounds[round_name]["a"]]
-        all_b = [value for round_name in LEGS for value in rounds[round_name]["b"]]
+        all_a = [value for round_name in legs_map for value in rounds[round_name]["a"]]
+        all_b = [value for round_name in legs_map for value in rounds[round_name]["b"]]
         round_ratios = {round_name: statistics.fmean(rounds[round_name]["b"])
                         / statistics.fmean(rounds[round_name]["a"])
-                        for round_name in LEGS}
+                        for round_name in legs_map}
         merged = ratio(name, all_a, all_b)
         direction, threshold = THRESHOLD[name]
         passed = merged <= threshold if direction == "max" else merged >= threshold
@@ -137,7 +149,7 @@ def main() -> int:
             "pass": passed,
         }
 
-    out = evidence / "invariants" / "reg-results.json"
+    out = evidence / "invariants" / ("reg-results.json" if prefix == DEFAULT_PREFIX else "%s-results.json" % prefix)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(document, indent=2, sort_keys=True) + "\n")
     for name, entry in document["metrics"].items():
