@@ -140,6 +140,48 @@ scripts/p0-gate.sh
   运行与安全边界以 `prototypes/v1/platform/README.md` 和 `prototypes/v1/stress/CAPACITY.md` 为准。
   单机 Issue 28 基线与实验协议见下节，仍不构成容量或 SLA 证明。
 
+## P0 本地 post-ready 崩溃恢复（2026-11-06，PARTIAL）
+
+- **交付与合入**：分支 `feat/p0-post-ready-recovery` 已合入 `main`，merge commit
+  `7d453796b8e67d795ebf5dccdb402d9fb78230fa`（双父 `d79b7f4bba133a8dff5bb03dbaf65ae381557e27` +
+  `7309d1b44a3f538ae345ef8f0961b893a393dfe5`）；相对 `d79b7f4` 改 20 个路径、`+4,679/−104`；
+  未 push、未打 tag，`origin/main` 仍为 `d79b7f4`
+- **契约冻结**：`spec/issues/2026-11-06-p0-local-post-ready-recovery-unreachable.md` 共 940 行，
+  整文件 SHA-256 `c74f5de53ea19266e35f6f1abd0e6eb0d921a1166778647dc9716c33160eb938`；冻结判据节
+  第 363–403 行 SHA-256 `76e660121cee6ed497113a1e6dc5321f3b4c86a911d7ad94f03e6c490446718f`，
+  N12 判据行在 `:385`
+- **新增能力**：三条冻结 CLI——
+  `peri-platform recovery-inspect --state-dir <DIR> --out <FILE>`（Go，只读解码
+  state/floor/journal/audit/operations）、
+  `peri-loom-v1 authority-verify --store <STORE> --state-dir <DIR> --out <FILE>`（Rust，只读校验
+  root/manifest/segment/WAL/seal）、
+  `peri-loom-v1 authority STORE LISTEN STATE_DIR [--reconciled] --recovery-evidence <FILE> --recovery-plan-out <FILE>`
+  （受控接管的唯一入口）；每次尝试落盘 `recovery/attempt-*`（`attempt.json` 是 attempt 生命周期的
+  唯一权威）与 `plan.json`（pre/final 可写两次，不参与任何准入判断）；seal 接管按 attempt/decision
+  状态机推进，`--reconciled` 对脏 seal 继续 fail-closed
+- **证据生产与启动链路**：`dev.py --recover` 串起 inspect → verify → evidence → 接管；证据生产不再
+  依赖 Python `blake3`，post 事实改由 `authority-verify` 在不可变快照上生成，
+  `verified_post_facts` 取代 `post_seal_facts`（`69c7677`），不再走 Python 侧信封扫描
+- **验收矩阵**：N1 5/5、N5 3/3、N6 3/3、N2 3/3、N4 3/3、N11 5/5 PASS；N12 的 E2E 2/2 PASS，
+  但「storage 拒绝被取代的 lease epoch」子项 **UNVERIFIED** ⇒ N12 PARTIAL ⇒ **P0 整体 PARTIAL，
+  不得宣称达成**
+- **必须随发布说明保留的边界**：
+  - 旧 epoch 只证到「WAL 索引 floor 拒绝更旧 epoch（0）的写入尝试」，**不**覆盖「被取代的
+    lease epoch」，**不**覆盖 ownership/lease 身份层（仅机制级单测）；该拒绝在目标卷上未执行，
+    仅在字节一致副本上以真实二进制复现，目标卷零内容变化
+  - 本地卷证据只证到「WAL 已提交前缀可重放」；`confirmed_writes_readable` 记 `not_applicable`、
+    `readback_verified=false`；行级回读是恢复后的强制验收项，不写进证据布尔值
+  - 修复前旧卷（含 `/private/tmp/peri-r75/run-a`）缺 attempt/joined/pid/argv，P0 内不能自动恢复，
+    保持明确拒绝并原样留证；未引入任何 legacy 豁免或 `--accept-legacy-stop-proof`
+  - 未做真实掉电、未做长期容量测试；`local_object_pack`、S3 证据生产、v2 completion journal、
+    seal v2／后端 owner lock／跨宿主恢复、v7/v8 fixture 均不在 P0 范围
+- **残余风险**：接管 CAS 失败分支（`src/authority_rpc/seal.rs` 的 `Match(old_etag)`）仓库内无单测
+  覆盖，只有真实二进制的并发接管探针；失败恢复后 attempt 不完整；W1-i 的卷外缓存副本
+  `/tmp/n12-prefight/cache-*` 因「禁止删除文件」纪律未清理
+- **证据位置**：`docs/performance-review/2026-11-06-p0-recovery-verification/`（`e1` 77 文件 +
+  `e2` 170 文件，密钥扫描 0 命中、`redaction_total: 0`），当前未跟踪、未提交，属他人证据树，
+  不得 add、不得修改、不得删除
+
 ## Issue 28 性能基线（2026-10-30）
 
 纯 peri-loom 黑盒基线：不经 peri 客户端、TS SDK 或本地 SQLite，直接驱动 Hrana v3 JSON/protobuf
