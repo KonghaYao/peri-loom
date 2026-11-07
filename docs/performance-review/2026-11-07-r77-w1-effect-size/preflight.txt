@@ -1,0 +1,65 @@
+R77 preflight — 2026-11-07T14:28:36Z
+
+== disk (df -h /) ==
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1   460Gi    12Gi   188Gi     6%    459k  2.0G    0%   /
+
+== docker ==
+server=29.4.0 client=29.4.0
+
+== memory ==
+hw.memsize=25769803776
+Pageouts: 393012 
+
+System-wide memory free percentage: 82%
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     5295.
+Pages active:                                 630587.
+Pages inactive:                               623725.
+Pages speculative:                              7060.
+Pages throttled:                                   0.
+Pages wired down:                             137392.
+Pages purgeable:                                3247.
+
+== host ==
+Darwin 25.5.0 arm64
+ProductName:		macOS
+ProductVersion:		26.5.1
+BuildVersion:		25F80
+
+== running containers (names) ==
+peri-rust-build-r76-base
+peri-rust-build-r76-cand
+peri-rust-build2
+peri-r71-diag
+fenix-hindsight
+peri-loom
+fenix-forgejo
+fenix-peri-fuse
+coze-web
+coze-server
+open-compute-ocd-1
+coze-redis
+coze-milvus
+coze-nsqadmin
+coze-nsqd
+coze-nsqlookupd
+coze-etcd
+coze-elasticsearch
+ragflow-ragflow-1
+ragflow-gotenberg-1
+ragflow-ragflow-rustfs-1
+ragflow-ragflow-redis-1
+ragflow-infinity-1
+agent-sites-agent-sites-1
+fenix-npm-registry
+fenix-litellm
+fenix-postgres-1
+fenix-redis-1
+fenix-mysql-1
+fenix-rustfs-1
+forgejo
+forgejo-runner
+
+== port 19600-19699 listeners ==
+(scan done)

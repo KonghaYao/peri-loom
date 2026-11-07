@@ -1,0 +1,115 @@
+{
+  "round": "R77",
+  "slug": "session-validation-local-w1",
+  "title": "用高功效设计复测同一候选（a655fa8）的 W1.insert：3 臂 × 40 腿 × 每腿 20 样本 + 按样本序号分层",
+  "frozen_at_utc": "<由协调者在首条测量腿之前填写>",
+  "legs_at_freeze": 0,
+  "candidate": {
+    "commit": "a655fa88f4be2a98365b494518c50e47d2f759f1",
+    "branch": "perf/r75-session-validation-local",
+    "code_change_allowed": false,
+    "rule": "R77 不修改候选代码、不新增提交。候选 commit 与 R75/R76 完全相同。"
+  },
+  "base_commit": "174cfc3a28d69296ad09ef68b94fcafbef2b1d70",
+  "why_this_round": {
+    "R76_verdict": "FAIL（W1.insert 合并比值 1.1429 > 1.10），判决不变、不改写。",
+    "defect_r77_addresses": "R76 的 W1 门是 2 腿/臂 × 每腿 5 样本。用 24 条历史 W1 腿（R75-reg 8 + R75-retest 8 + R76-reg 8）构造经验零分布后测得：在「候选零回归」下该门有 29% 概率判 FAIL、观测到的 1.1429 有 21% 概率出现。1.1429 与噪声不可区分。",
+    "mechanism_note": "候选 diff 只删掉 worker 的 authority validate RPC；该 RPC 位于 query_duration_ms 计时窗口内（session/execution.rs:196-218 → RemoteWal::check_writer/index → RemoteSession::validate_session）。改动只可能降低该窗口的时间，而 R76 观测到 +7.7%，方向相反。",
+    "goal": "用假 FAIL 率 ≤0.1%、对 ≥15% 真实回归检出率 ≥95% 的设计，一次问清 W1 是否存在真实回归。"
+  },
+  "design": {
+    "scenario": "W1.insert",
+    "protocol": "json-pipeline",
+    "leg_group": "w1",
+    "leg_definition": "一条腿 = 一个独立 stack（独立容器 + 全新卷 + 重新导入同一 fixture），只执行 W1.insert：1 个 warmup + 20 个 timed 样本。",
+    "arms": {
+      "a": "baseline worker 二进制（worker_base_sha256 固定）",
+      "b": "候选 worker 二进制，PERI_SESSION_VALIDATION_LOCAL 未设置（默认本地校验）",
+      "b0": "候选 worker 二进制，PERI_SESSION_VALIDATION_LOCAL=0（关掉改动；同二进制的因果对照）"
+    },
+    "legs_per_arm": 40,
+    "legs_total": 120,
+    "samples_per_leg": {"warmup": 1, "timed": 20},
+    "block_structure": "20 个块 × 每块 6 腿，每块恰含 a/a/b/b/b0/b0 各 2 条；块内顺序由固定种子 20261106 生成的置换决定，脚本 r77_block_order.py 可在冻结前复算，结果写入 r77-block-order.json 并随判据一起提交。",
+    "arm_order": "见 r77-block-order.json（120 条腿的 leg 名、arm、块内序号）",
+    "fixture": {"threads": 201, "messages": 8625, "chars": 20177069, "focus_messages": 8625},
+    "quota": "平台默认：max_sessions=16, max_concurrent=100, requests_per_second=500, max_result_bytes=4MiB",
+    "observers": "全程关闭 PERI_DURABILITY_OBSERVER / PERI_SQL_OPEN_OBSERVER / PERI_COMPLETION_JOURNAL（binaries.txt 需给出 /proc/<pid>/environ 证明）",
+    "platform_binary": "三臂使用同一 platform 二进制（同一 base commit 构建，SHA-256 逐字节相同）",
+    "worker_binaries": "a 与 b0 为各自二进制；a 为 baseline，b/b0 为候选（同一 SHA-256，仅进程环境不同）",
+    "binaries_rule": "验证者必须从已提交源码自行构建并记录三个二进制与镜像 digest 的 SHA-256；任一腿的 SHA 与首腿不一致 => 该腿作废并重跑。"
+  },
+  "estimator": {
+    "sample_universe": "只取 phase=timed 且 concurrency 为 0 的样本；每条腿必须恰好 20 个，样本序号 j=1..20 与 raw.jsonl 的 sample_index 一一对应。",
+    "primary": "R = exp( mean_{j=1..20} [ mean_{leg in B} ln(t_{leg,j}) - mean_{leg in A} ln(t_{leg,j}) ] )",
+    "primary_note": "即按样本序号分层的对数比值（等价于 log t ~ arm + sample_index 的固定效应估计）。它精确消掉两臂共有的样本序号剖面：第 1 个样本偏慢、第 4 个样本的周期性停顿（24/24 条历史腿都存在，落在 worker query_duration_ms 内，与候选无关）。",
+    "control": "R0 = 用同一公式把 B 换成 B0 得到的比值（B0/A）。",
+    "secondary_reported_only": [
+      "腿级 bootstrap 95% CI：按腿重采样（A/B 各 40 条，有放回），每次重算 R，10000 次，取 2.5%/97.5% 分位（固定种子 20261106）。",
+      "Mann-Whitney 双侧 p（样本级，20×40 vs 20×40，正态近似 + 并列校正 + 连续性校正）。",
+      "逐样本序号比值 ratio_j = mean_B(t_j)/mean_A(t_j)，j=1..20，用于展示剖面是否被消掉。",
+      "query_ms 与 duration_ms-query_ms 的分解（每腿 summary 的 query_ms 中位，按臂取中位后再取比值）。",
+      "块内配对估计：每个 6 腿块内算一次 R_block，再对 20 个块取几何平均。"
+    ]
+  },
+  "acceptance": {
+    "w1_gate": "R <= 1.10 => PASS；R > 1.10 => FAIL。不设显著性豁免、不设噪声豁免、不设复测豁免。",
+    "w1_gate_strictness": "P(FAIL | 真实比值 1.00) ≈ 0.0001；| 1.05 ≈ 0.03；| 1.08 ≈ 0.24；| 1.10 = 0.50；| 1.15 ≈ 0.96（两分量模型，已用 24 条历史腿的经验零分布校准）。",
+    "control_gate": "R0 必须落在 [0.90, 1.10]；否则整个 W1 战役判 INVALID（不是 PASS/FAIL），允许且只允许重跑一次（新的 120 腿）；第二次仍 INVALID => 判 FAIL（fail-closed：无法证明无回归）。",
+    "control_note": "R0 衡量「同一份候选源码重新编译出的二进制」相对 baseline 的差异。若 R0 越界，说明测量被腿级/宿主状态污染，或二进制布局差异本身就有量级相当的效应；两种情况都不能用 R 的数值做判决。",
+    "no_interim_peeking": "不得在中途增删腿、不得在看到部分结果后调整样本量或阈值。块的执行顺序必须严格按 r77-block-order.json。",
+    "optional_stricter_variant": "若协调者希望分辨 ~7% 量级的真实回归，可把阈值从 1.10 改为 1.05（则该设计的 P(FAIL|1.00)=0.027、|1.05=0.50、|1.08=0.87、|1.10=0.96）。二者只能选一个，且必须在首条腿之前写入并冻结；同时必须记录所选阈值及理由。"
+  },
+  "leg_validity": {
+    "invalid_if_any": [
+      "该腿 timed 样本数 != 20",
+      "任一 timed 样本 status != 200 或 outcome != 'ok' 或 rows_written != 1",
+      "任一 timed 样本 response_bytes 不在 [240, 280]（query_duration_ms 浮点位数导致的小幅差异）",
+      "该腿出现 429 / outcome_unknown / session_moved / audit_unavailable / 502 / 503",
+      "fixture 校验非 complete=true 或四项检查任一失败",
+      "结束时 session_seats != 0 或 active_permits != 0 或 unknown_held_permits != 0",
+      "审计链 chain_ok != true 或 head != tail",
+      "launcher-stop 不是 clean / terminal_proof_written / unresolved_operations=false",
+      "观测器环境变量任一非 0",
+      "任一二进制 SHA-256 与首腿记录不一致"
+    ],
+    "invalid_leg_handling": "作废并原序号重跑；作废腿及其重跑都必须记录在同一块的目录下（leg-void-*/ 与 leg-retry-*/），不允许静默替换。若某块出现 >=2 条作废腿，整块重跑（6 条腿全部重来）。"
+  },
+  "w1_campaign_cost": {
+    "per_leg_wall_clock_seconds": 16,
+    "basis": "R75 W1 重测腿实测：leg.txt→stop-seconds.txt 约 16 秒（容器启动 ~1s + seed ~10s + sleep 2 + W1 harness + wait_settled + docker stop 0.27s）。",
+    "total_legs": 120,
+    "wall_clock_minutes": 32,
+    "with_25pct_overhead_minutes": 40,
+    "disk_per_leg_mb": "150-250（20MB 库 + WAL/segment），120 腿需边跑边删卷或准备 >=30GB"
+  },
+  "other_gates_reused_from_R76": {
+    "note": "R77 的主指标、其余回归门、耐久条款与不变量沿用 R76 的 criteria.json（SHA-256 1f449460c1d0123006320ba0b6149ec8d94f53a5064c156129c05467591c23be）原文，只把 W1 一项替换为本文件。",
+    "main_metric": "F1.select-1 json-pipeline / protobuf-pipeline：6 对，每对 A/B/B/A，每腿 1 warmup + 125 timed；每对 p50 比值中位 <= 0.80，>=5/6 对 < 1.00，样本级 MW p < 0.01，按腿重采样 bootstrap 95% CI 上界 < 0.90。",
+    "regression_gate": [
+      {"scenario": "B1.batch-20", "protocols": ["json-pipeline", "protobuf-pipeline"], "max_ratio": 1.10},
+      {"scenario": "X1.concurrency", "level": "c8", "metric": "qps", "min_ratio": 0.90},
+      {"scenario": "sustained-c8", "metric": "qps", "min_ratio": 0.90},
+      {"scenario": "H1.content-20mb", "protocols": ["json-cursor"], "max_ratio": 1.10},
+      {"scenario": "F1.select-1", "protocols": ["json-pipeline", "protobuf-pipeline"], "max_ratio": 1.10},
+      {"scenario": "L1.list-20", "protocols": ["json-pipeline"], "max_ratio": 1.10}
+    ],
+    "regression_design": "2 轮 x A/B/B/A，每腿 1 warmup + 5 timed；W1 不再出现在 reg 腿里（改由本文件的 120 腿战役承担）。",
+    "durability_invariant": "沿用 R76 的 a-g 七条（记录级 B/A ∈ [0.90,1.10]，屏障次数 B/A <= 1.10，单次屏障成本 B/A >= 0.90，每屏障记录数 B/A >= 1.00，diff 不含 authority/journal/audit 路径）。",
+    "invariants": "wire bytes / rows / audit chain / seats-permits / launcher stop / fixture / observers / binaries / errors 全部沿用 R76 原文。"
+  },
+  "verdict_rule": "全部门通过才合入；任一硬门 FAIL 即不合入。R77 只回答「同一候选是否在 W1 上有真实回归」，不改写 R75/R76 的 FAIL 记录。",
+  "possible_outcomes": {
+    "R_<=_1.10_and_R0_in_band": "PASS：W1 无 >=10% 回归的证据充分（假 FAIL 0.01%）；候选可进入合入流程。",
+    "R_>_1.10_and_R0_in_band": "FAIL：W1 存在 >10% 回归，需查 worker 侧分段（该二进制在 W1 的 query_duration_ms 上的真实差异）。",
+    "R0_out_of_band": "INVALID：测量被腿级/宿主状态或二进制布局污染，重跑一次；第二次仍 INVALID 判 FAIL。",
+    "R_in_(1.05,1.10]": "PASS，但必须在报告里写明「W1 的 worker 原生段可能存在 <=10% 的慢化」及 CI，交由发布决策记录风险。"
+  },
+  "open_risks": [
+    "index-4 周期性停顿的根因未定性（W1 特有、落在 worker query_duration_ms 内、每腿一次、4.6-47ms）。分层估计量对它免疫，但要求两臂的样本序号集合完全一致（已由 leg_validity 强制）。",
+    "腿间方差只有约 30% 可由 seed 期平均 put/fsync 延迟解释；若 R77 实测腿间 sd > 0.105，SE 会按比例变大，必要时把腿数升到 56/臂（112*3=168 腿，约 45 分钟）。",
+    "b0 臂是本轮首次用于计时对照，历史上没有它的性能基线；R0 越界的处理已写为 INVALID+重跑。",
+    "120 腿意味着 120 个全新卷；必须边跑边清理并保留证据文件，否则会撞磁盘上限（R76 的 39MiB 证据目录 + 全部卷未清理）。",
+    "本设计的功效数字来自 24 条历史腿的两分量模型（腿间 0.105 / 腿内 0.195），参数本身有约 +-20% 的不确定性。"
+  ]
+}
