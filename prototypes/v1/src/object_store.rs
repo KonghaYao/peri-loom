@@ -97,6 +97,14 @@ pub trait ObjectStore: Send + Sync {
         Ok(())
     }
 
+    /// Every `validate_session` check that needs no authority round trip. The default
+    /// forwards to the full validation, so a store without a cheaper local path keeps
+    /// its existing behaviour; only stores that front an authority (see
+    /// `ownership::provider::ContextStore`) can answer it locally.
+    fn validate_session_local(&self) -> Result<()> {
+        self.validate_session()
+    }
+
     fn validate_local(&self) -> Result<()> {
         self.validate_session()
     }
@@ -107,6 +115,13 @@ pub trait ObjectStore: Send + Sync {
 
     fn validate_transaction(&self, _in_transaction: bool) -> Result<()> {
         self.validate_session()
+    }
+
+    /// Local half of `validate_transaction`, keeping the transaction-state rule
+    /// (a draining database still rejects a new transaction). Defaults to the full
+    /// validation for the same reason as [`Self::validate_session_local`].
+    fn validate_transaction_local(&self, in_transaction: bool) -> Result<()> {
+        self.validate_transaction(in_transaction)
     }
 
     fn checked_get(&self, key: &str) -> Result<Option<StoredObject>> {

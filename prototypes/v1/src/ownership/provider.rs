@@ -1,5 +1,5 @@
 use std::collections::BTreeMap;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, OnceLock};
 
 use anyhow::{anyhow, ensure, Context, Result};
 
@@ -11,6 +11,29 @@ use super::context::LeaseContext;
 use super::types::AccessRole;
 
 pub(super) type Contexts = Arc<Mutex<BTreeMap<DatabaseId, Arc<LeaseContext>>>>;
+
+/// Kill switch for authority-backed session validation.
+///
+/// `PERI_SESSION_VALIDATION_LOCAL=0` restores the authority round trip exactly as it was
+/// before this switch existed. Unset, `1`, or any unrecognised value keeps the local
+/// checks, which is the default because the checks below are advisory: the authority
+/// re-checks the binding on every operation it serves and the head CAS is the final
+/// fence, so a stale binding is still refused on its first real read or write. Read once;
+/// the worker never flips it at runtime.
+fn session_validation_local_enabled() -> bool {
+    static ENABLED: OnceLock<bool> = OnceLock::new();
+    *ENABLED.get_or_init(|| {
+        session_validation_local_for(
+            std::env::var("PERI_SESSION_VALIDATION_LOCAL")
+                .ok()
+                .as_deref(),
+        )
+    })
+}
+
+pub(super) fn session_validation_local_for(value: Option<&str>) -> bool {
+    !matches!(value, Some("0"))
+}
 
 pub(super) struct ContextProvider {
     pub remote: Arc<RemoteAuthorityProvider>,
@@ -75,6 +98,47 @@ impl ContextStore {
         );
         self.validate_local()
     }
+
+    /// The session checks that need no authority round trip: the scoped generation, the
+    /// local lease (deadline, mode, and the draining rule for a new transaction), and the
+    /// generation again afterwards. The order matches the full path around the authority
+    /// call, so a revoked context reports the same local refusal either way.
+    fn check_session_local(&self, transaction: Option<bool>) -> Result<()> {
+        self.generation()?;
+        self.context.check(transaction)?;
+        self.generation()
+    }
+
+    /// Testable form of [`ObjectStore::validate_session`]: `local` selects the local half
+    /// instead of the process-wide switch, so a test can exercise both branches without
+    /// mutating the environment.
+    pub(crate) fn validate_session_with(&self, local: bool) -> Result<()> {
+        if local {
+            return self.check_session_local(None);
+        }
+        self.generation()?;
+        self.context.check(None)?;
+        self.inner.validate_session()?;
+        self.context.check(None)?;
+        self.generation()
+    }
+
+    /// Testable form of [`ObjectStore::validate_transaction`]; see
+    /// [`Self::validate_session_with`].
+    pub(crate) fn validate_transaction_with(
+        &self,
+        in_transaction: bool,
+        local: bool,
+    ) -> Result<()> {
+        if local {
+            return self.check_session_local(Some(in_transaction));
+        }
+        self.generation()?;
+        self.context.check(Some(in_transaction))?;
+        self.inner.validate_transaction(in_transaction)?;
+        self.context.check(Some(in_transaction))?;
+        self.generation()
+    }
 }
 
 impl ObjectStore for ContextStore {
@@ -103,25 +167,23 @@ impl ObjectStore for ContextStore {
     }
 
     fn validate_local(&self) -> Result<()> {
-        self.generation()?;
-        self.context.check(None)?;
-        self.generation()
+        self.check_session_local(None)
     }
 
     fn validate_session(&self) -> Result<()> {
-        self.generation()?;
-        self.context.check(None)?;
-        self.inner.validate_session()?;
-        self.context.check(None)?;
-        self.generation()
+        self.validate_session_with(session_validation_local_enabled())
+    }
+
+    fn validate_session_local(&self) -> Result<()> {
+        self.check_session_local(None)
     }
 
     fn validate_transaction(&self, in_transaction: bool) -> Result<()> {
-        self.generation()?;
-        self.context.check(Some(in_transaction))?;
-        self.inner.validate_transaction(in_transaction)?;
-        self.context.check(Some(in_transaction))?;
-        self.generation()
+        self.validate_transaction_with(in_transaction, session_validation_local_enabled())
+    }
+
+    fn validate_transaction_local(&self, in_transaction: bool) -> Result<()> {
+        self.check_session_local(Some(in_transaction))
     }
 
     fn get(&self, key: &str) -> Result<Option<StoredObject>> {
