@@ -311,6 +311,7 @@ localhost、无 TLS；201 threads / 8,625 messages / 20,177,069 chars；配额 `
 | R74 | 探针分支 `probe/r74-session-connect-ceiling` @ `74cd04f`（探针代码 `674aa14`，未合入） | worker `open_session` connect 预热（预建连接池）上限探针 | 判据 `criteria.json` SHA256 `6e185c8b…`、冻结 `2026-11-05T11:28:35Z`（测量腿 0）。Stage A（v1.2.8 镜像，零代码）：`open` 动作均值 **0.6196ms**（n=127）、`statement` 0.1074ms、`close` 0.0649ms，客户端 F1 p50 **1.0968ms**（n=125）。Stage B 分段（n=1000）：`validate_authority` p50 **151.3µs = `open_session` 的 88.0%**；非 authority 合计 **20.6µs = F1 p50 的 1.88%**；连接池可移除的 `connect+configure` 仅 10.5µs（0.96%）。直接上限臂（池命中 99.9%）：r1 A 1.7981 / B 1.8225ms（**−1.36%**）、r2 A 1.8542 / B 1.9696ms（**−6.22%**），两轮均未达 10%；回归观察 L1 A 1.3726 / B 1.2953ms、X1 c8 A p50 3.06 / B 5.05ms；8/8 腿 `session_seats=0`、`active_permits=0`、审计链连续、clean stop、无 502/503/`outcome_unknown` | 方向关闭，不实现，探针分支留证 |
 | R75 | `perf/r75-session-validation-local` / `a655fa8`（**未合入，留证**） | 会话与事务校验本地化：`ContextStore::validate_session`/`validate_transaction` 改为本地 `generation` + `context.check`（保留 lease deadline 与 draining 拒新事务），去掉 authority validate 往返；`PERI_SESSION_VALIDATION_LOCAL=0` 回退 | 判据 `22b9d272…`、冻结 `2026-11-07T11:57:59Z`（测量腿 0）。Gate 0：20 条 `[execute, close]` 的 authority `validate_session` A **20** / B **0** / B+`=0` **20**（flag 经 `/proc/<pid>/environ` 证明）。主指标 F1 json **0.8855→0.5144ms（6 对中位比值 0.5739，6/6，MW p=3.69e-122，CI 上界 0.6920）**、pb **0.7818→0.4814ms（0.6201，6/6，p=2.66e-153，CI 上界 0.6734）**；futility 未触发。回归门全 PASS（W1 1.0122、B1 json 0.5832/pb 0.5902、H1 0.8881、X1 c8 1.0211、sustained-c8 0.9994）。不变量 51/51 PASS，唯 **判据 §6「每请求 sync 差 ≤10%」字面 FAIL：`journal_syncs` 0.7416、audit fsync 0.6620**，而记录级 `journal_appends`/audit records 逐腿 **1.0000/1.0000**（每腿 1152 条） | **FAIL（不合入）**：该条款把「屏障次数/请求」双向卡死，在屏障合并存在时任何提速都会机械降低它；R75 判决不改写，R76 用测量前重新冻结的耐久口径重测同一候选 |
 | R76 | `perf/r75-session-validation-local` / `a655fa8`（**未合入，留证**） | 会话与事务校验本地化（同一候选在修正耐久判据下重测；R75 判 FAIL 后按 R62→R64 先例新开轮） | F1 json 中位 **0.7138**（6/6，MW p=1.216e-97，CI 0.6283–0.7722）、pb **0.6351**（6/6，p=1.138e-145，CI 0.5338–0.7165），双协议均过 <10ms 场景 20% 门槛；Gate 0 20/0/20；耐久条款 a–g 全 PASS（journal appends/action 与 audit records/action 两侧均 1.0000、journal_syncs/action 0.7671、audit fsync/action 0.6852、单次屏障成本 1.1188/1.0974）；不变量 47/47；fencing 与 kill 恢复 PASS；**回归门唯一 FAIL：W1.insert 合并 1.1429（两轮 1.1856 / 1.0882）> 1.10** | **FAIL（不合入）**：W1 冻结门槛单否决；MW p=0.2853、差异主体为 `query_ms`（worker 原生 SQL，本轮 diff 不进入该路径），按判据不得豁免；分支留证 |
+| R77 | `perf/r77-w1-effect-size` / `dfbbe5b`…`1ee118e`（merge `a21d0c2`） | W1 效应量复测（120 腿 × 3 臂，判据先冻结） | `R=1.00386（95% CI 0.95785–1.05373）、R0=1.01846（CI 0.97293–1.06682）、MW p=0.919；120/120 腿有效；回归门 B1 pb 1.108（复测 1.194）判「不可确认」` | 合入：W1 无 ≥10% 回退证据；R76 FAIL 保持原样（判据功效不足） |
 
 - R1 的 H1 主指标为 −8.5%，未达 10%；同路径 H3 达 −11.2%，且消除了“protobuf 比 JSON 慢”的回归。
   wire 字节 H1 25,162,268/23,600,883、H2 336,595/60,440、H3 25,300,319/23,635,410 与基线逐字节一致；
@@ -3578,6 +3579,108 @@ R75 的 FAIL 判决不改写、不复用为收益。W1 是本轮唯一否决项�
 `invariants/audit-raw-manifest.txt`（47/47 重新独立核验通过）。48 份 `connection.json` 全部删除，目录内
 数量为 0；凭据扫描（`Bearer <token>`、`api_key`、`launch_token`、私钥头，**含 gzip 内容**）零命中。
 入库时 4 个 `.log`（1 个非空、3 个空）因仓库 `.gitignore` 含 `*.log` 改名为 `.txt`，逐一 SHA-256 不变。
+
+#### R77：W1 效应量战役与候选合入（2026-11-07，合入）
+
+**背景与目的**：R76 的唯一失败项是 `W1.insert` 合并比值 **1.1429 > 1.10**，该判决在 R76 冻结判据下有效。
+R77 用更高功效设计回答同一个问题：这个 FAIL 是否由判据功效不足造成。R77 不重复判定主指标，只把
+W1 一项换成新估计量，其余条款沿用 R76 冻结原文；**R75/R76 的 FAIL 判决与记录保持原样，本轮不改写**。
+
+**候选与改动边界**：`perf/r75-session-validation-local` @ `a655fa8`（父提交 `36d402e`），**4 个文件、
+479+/16−**：`object_store.rs`、`object_store/metrics.rs`、`ownership/provider.rs`、`ownership/tests.rs`。
+`ContextStore::validate_session`/`validate_transaction` 改为本地 `generation()` → `context.check()` →
+`generation()`，去掉会话打开与每请求的 authority validate RPC；真实读写仍走 `FencedStore::check_binding`，
+存储仍是最终 fencing authority；flag `PERI_SESSION_VALIDATION_LOCAL` 默认启用、`=0` 精确回退。
+
+**设计与冻结**：20 块 × 6 腿（块内 `a/a/b/b/b0/b0`），**40 腿/臂、120 腿**，每腿 1 warmup + 20 timed，
+`W1.insert` / `json-pipeline`，观测器全程关（120 腿逐腿 `/proc/<pid>/environ` 证明）。三份冻结文件：
+`criteria.json` `f2cbf741…`、`protocol.md` `b631e6d5…`、`r77-block-order.json` `d1bdb382…`，
+`frozen_at_utc 2026-11-07T14:31:00Z`、**冻结时测量腿 0**，战役期间未改；块序由 `r77_block_order.py`
+复算 + 端口单调性（19600–19719 按腿序递增）双证。
+
+**Gate 0**：实测 `{a:40, b:0, b0:40}`，冻结预期 `{a:20, b:0, b0:20}`。判据的 `gate0.shape` 是 W1 写形态
+（每请求 2 次 `validate_session`），`expected` 却按 R76 的 F1 读形态（每请求 1 次）推导 —— 属**预期值
+口径缺陷**。协调者裁决 `8933221`（14:43:27Z）早于首条 W1 腿（14:46:07Z），裁决时测量腿 0，未改任何
+冻结文件、未跳过 Gate 0。`b=0` 与 `a=b0=40` 同时证明机制生效与 kill switch 精确回退。
+
+**主结果**（`verdict.json`、`analysis.json`）：
+
+| 统计量 | 值 | 判定 |
+|---|---:|---|
+| `R`（B/A，按样本序号分层） | **1.00386** | ≤1.10 → PASS |
+| `R` bootstrap 95% CI（10,000 次，按腿重采样） | [0.95785, 1.05373] | — |
+| `R0`（B0/A，同候选二进制 + `=0`） | **1.01846** | ∈[0.90,1.10] → 对照有效 |
+| `R0` 95% CI | [0.97293, 1.06682] | — |
+| Mann-Whitney p（B vs A / B0 vs A） | 0.9194 / 0.0648 | — |
+| 腿中位 A / B / B0 | 17.311 / 16.981 / 17.676 ms | — |
+
+120/120 腿有效、0 作废、0 重跑；审计链 120/120 `chain_ok` 且 `head==tail`（647 条/腿，共 77,640 条）；
+`response_bytes` 249–261；`dropped_total=0`、seats/permits 非零腿 0、2,520 个样本（含 warmup）全 200/ok。
+三份二进制 SHA（platform `c4d227c7…`、基线 worker `00f642d3…`、候选 worker `1282a2e7…`）与 R76 逐字节相同。
+
+**单点敏感性**：B 臂 `w1b13-l5` 的第 18 个样本 221.392 ms（该腿其余 19 个 12–37 ms）贡献约 +0.33pp；
+验证者独立重算：剔除该单点 `R = 1.000555`、剔除整腿 `R = 1.000539`。**诚实表述是 `R ≈ 1.00`
+（1.0006–1.0039）**，不成立「候选更快」（`b/b0 = 0.9857` 只说明关掉改动不比打开更快）。CI 上界 1.0537
+意味着**不能排除最多约 5% 的慢化**，本轮通过的只是冻结的 10% 非劣门。
+
+**判定**：`R ≤ 1.10` **PASS**、`R0 ∈ [0.90,1.10]` 对照有效，未触发 INVALID、未重跑。R76 在其冻结判据下
+的 FAIL **保持原样**；R77 只说明该 FAIL 在更高功效设计下不可复现（R76 为 20 样本/臂、MW p=0.2853；
+只读归因给出 24 腿经验零分布 P(≥1.10)=0.29、P(≥1.1429)=0.22）。
+
+**回归门**（参照项，非 W1 判决的一部分；8 腿 = 2 轮 × A/B/B/A，另加 8 腿同设计补充复测）：
+
+| 场景 | 主回归门合并 | 补充复测合并 | 合并 16 腿中位 | 归类 |
+|---|---:|---:|---:|---|
+| B1.batch-20 / json | 1.0205 | 0.851 | 0.986 | 无回归 |
+| B1.batch-20 / protobuf | **1.1078** | **1.194** | **1.083** | **不可确认（最弱）** |
+| F1.select-1 / json | 0.9430 | 0.547 | — | 无回归 |
+| F1.select-1 / protobuf | **1.9250** | 0.644 | 0.847 | 未复现（方向翻转） |
+| H1.content-20mb / json-cursor | 0.8962 | 0.880 | — | 无回归 |
+| L1.list-20 / json | **1.2450** | 0.889 | 0.994 | 未复现（方向翻转） |
+| X1.concurrency c8（qps） | 1.2377 | 0.978 | — | 无回归 |
+| sustained-c8（qps） | 0.9945 | 0.971 | — | 无回归 |
+
+三项 >1.10 均**不是通过**：两轮方向相反（B1 pb 0.855→1.314、F1 pb 0.440→3.951、L1 0.870→2.217），
+瞬态落在中间 B 腿、A 腿在前后都很快，属窗口/位置效应；L1 均值被两个 B 离群腿（4.19/3.13 ms）拉动。
+机制核对：B1 的 worker `query_ms` A 0.681 → B 0.203 ms（0.30，方向与删掉 authority RPC 一致），
+F1 pb 0.95、L1 1.12（绝对差 0.02 ms），worker 段无法解释任何 >10% 的端到端慢化。**因此不得把
+「R77 PASS」写成「回归门全绿」**；**B1 protobuf 是最弱信号**（合并 16 腿中位 1.083、4 个轮比值几何平均
+1.050），后续发布级 A/B 若再现抬升应优先复核候选与平台审计的交互。
+
+**崩溃恢复 E2E**（候选臂 b）：写入 `r77-acked` 并 ACK → SIGSTOP launcher → SIGKILL platform → 同卷直接
+重启 → 读回 `[["r77-acked"]]`，审计链 459 条 `chain_ok`、`head==tail`；容器最终 `stop-exit=137` 是场景
+预期（launcher 被 SIGSTOP 后由 `docker stop` 强制终止）。**未覆盖**：租约撤销/迁移后旧 session 的读写行为、
+错误分类变化（不得变成 `outcome_unknown`）、真实掉电、旧 epoch 写拒绝演练；fencing/耐久其余部分按
+「源码同一 + 二进制逐字节相同」沿用 R76 证据，**未重跑矩阵**。
+
+**偏差与口径（D1–D8）**：① Gate 0 预期值口径缺陷（见上，模板级问题）；② `leg_check.py` 冻结后对齐
+`invalid_if_any`（`ada0d53`，`warnings` 非空不再作废；120 腿 `warnings` 全空，实测影响 0）；③
+`run_campaign_w1.sh`/`run_all_blocks_r77.sh` 三处单行修复（块号解析、两处 `bash` 调用，均在首块之前，
+修复前未执行任何测量腿）；④ `reg_check.py` 在回归门**中途**放宽（`f67770f`：允许驱动非零退出、观测器
+正则接受 `PERI_X=0`、证据文件名），放宽后 16/16 条 reg 腿都依赖它（每条腿 c16 都超 500 rps 桶）——
+对 W1 判决非阻断，对回归门结论属需声明的口径变化；⑤ `results.md §9.4` 两处序号/计数失真（样本序号
+写 95/97/98/99 实为 96/98/99/100；「同档 rate_limit=4」无逐档快照可复算）；⑥ `freeze-addendum.txt`
+声明 `14:36:00Z` 晚于其提交时间 `14:33:40Z`，自相矛盾（不影响冻结内容）；⑦ 实测 B 腿间
+sd(ln 腿中位)=0.1115 > 设计 0.105，未升到 56 腿/臂（条款要求「看结果前决定」，事后升级反而违规；
+代价是实际 SE 大约 6%，CI 宽度已反映）；⑧ `analysis.json` 无生成时间戳、`input` 记为相对路径 `"."`。
+
+**剩余风险**：CI 上界 1.0537 不能排除 ≤5% 慢化；`R0≈1.019` 说明同一份候选源码重建的二进制本身可有
+~2% 量级差异，会污染任何 <2% 的效应量讨论；W1 点估计对单点敏感；**安全语义**——候选删掉的是会话打开
+与只读探测上的 authority 校验，租约撤销后错误分类可能从语句级 503 变为 `outcome_unknown`，且撤销后若
+命中引擎页缓存，读可能短暂返回缓存结果（写与任何 store 访问仍被 `FencedStore` 拒绝），这三条均
+**未做针对性对抗测试**；Gate 0 判据模板必须改为由 `gate0.shape` 推导预期值，下轮不应再依赖人工裁决；
+X1 c16 永远超 500 rps 桶、回归门 X1 设计（降每档请求数或加配额）待改；宿主共享 30+ 无关容器，
+噪声量级未单独测量。
+
+**独立验证**：验证者判 **PASS**，报告已入库
+`docs/performance-review/2026-11-07-r77-w1-effect-size/verification.md`；其独立重算 `R`/`R0`/CI 与执行者
+逐位一致、120 腿 0 违规，同时给出上述 8 项非阻断偏离与风险。证据树
+`docs/performance-review/2026-11-07-r77-w1-effect-size/`（`criteria.json`、`protocol.md`、
+`r77-block-order.json`、`results.md`、`verdict.json`、`analysis.json`、`legs/`、`gate0/`、`invariants/`、
+`attribution/`、`binaries.txt`、`scripts/`，4,538 文件）。合入后质量门：`cargo fmt --check` exit 0、
+`cargo check --locked` exit 0（仅上游 `turso_core` 9 条既有警告）、`go build ./cmd/peri-platform ./cmd/peri`
+exit 0、`go vet ./...` exit 0。产品代码自 R76 起未变，**未重跑** `cargo test`——R76 已在逐字节相同的候选上
+跑过 `cargo test --lib` 705 passed / 0 failed / 10 ignored，本轮按二进制同一性引用该证据。
 
 ## 代码约定
 
