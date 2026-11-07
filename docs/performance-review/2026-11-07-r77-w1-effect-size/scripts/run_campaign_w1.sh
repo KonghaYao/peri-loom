@@ -63,7 +63,7 @@ while read -r block leg arm order; do
     continue
   fi
   echo "=== $block $leg arm=$arm order=$order port=$port ==="
-  "$RUN" --arm "$arm" --leg-id "$leg" --port "$port" --block "$block" --order "$order"
+  bash "$RUN" --arm "$arm" --leg-id "$leg" --port "$port" --block "$block" --order "$order"
   ran=$((ran + 1))
   if ! python3 -c "import json,sys;sys.exit(0 if json.load(open(sys.argv[1]))['valid'] else 1)" "$legdir/leg-validity.json"; then
     echo "INVALID leg: $legdir (see leg-validity.json)" >&2
