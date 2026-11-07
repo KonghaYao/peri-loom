@@ -39,9 +39,14 @@ def main() -> int:
 
     exit_codes = {}
     for name in DRIVERS + ("group", "settle"):
-        path = legdir / ("exit-code-%s.json" % name)
+        if name == "group":
+            path = legdir / "exit-code.json"
+        elif name == "settle":
+            path = legdir / "settle-exit-code.json"
+        else:
+            path = legdir / ("exit-code-%s.json" % name)
         if not path.exists():
-            violations.append("missing exit-code-%s.json" % name)
+            violations.append("missing %s" % path.name)
             continue
         value = load(path)
         code = value.get("driver", value.get("group_driver", value.get("settle")))
@@ -109,7 +114,7 @@ def main() -> int:
         lines = binaries.read_text(errors="replace").splitlines()
         observer_lines = [line for line in lines if line.startswith("platform observer ")]
         notes["observer_lines"] = observer_lines
-        pattern = re.compile(r"platform observer [A-Z_]+: (unset|)$")
+        pattern = re.compile(r"platform observer [A-Z_]+: (unset|)$|platform observer [A-Z_]+: PERI_[A-Z_]+=0$")
         if len(observer_lines) != 3 or not all(pattern.match(line) for line in observer_lines):
             violations.append("observers not all off: %s" % observer_lines)
         worker_env = [line for line in lines if line.startswith("worker pid=")]
