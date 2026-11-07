@@ -33,3 +33,14 @@ Gate 0 的机制目的已满足（机制核验要素：新路径命中计数 > 0
 - 不改动任何冻结文件；A/B 判据（`R <= 1.10`、`R0 ∈ [0.90,1.10]`、INVALID 重跑规则）完全不变。
 - 本裁决发生在 W1 测量腿 0 时，尚未见到任何性能数据。
 - 本裁决只针对 Gate 0 机制核验；R77 的最终判决仍由独立验证者复核原始证据后给出。
+
+## 复核（裁决提交之后、首条 W1 腿之前）
+
+```
+$ shasum -a 256 criteria.json protocol.md r77-block-order.json
+f2cbf7419aa7bb44263baa0d5840a74a201890f2e2e2898ac927641a25fc2ae0  criteria.json
+b631e6d5891256d7c7419c62c8bf3a404c5708497ee0316bae95822e74828929  protocol.md
+d1bdb3826bcb5085f69fbdb084309d2c28a759281d0fb0134569fa5bd251719f  r77-block-order.json
+```
+
+三条记录值与上方冻结值逐一相同；W1 测量腿数仍为 0（`legs/` 目录尚不存在）。
