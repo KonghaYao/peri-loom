@@ -1,0 +1,82 @@
+{
+  "R": 1.0038626290699573,
+  "R0": 1.0184568006388361,
+  "R0_bootstrap_95ci": [
+    0.9729321470709895,
+    1.0668238459062276
+  ],
+  "R_bootstrap_95ci": [
+    0.9578499292327358,
+    1.0537300215734096
+  ],
+  "baseline_commit": "82e3954b571cf0641837cf5b8c5bb4fc179e4957",
+  "binaries_sha256": {
+    "baseline_worker": "00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d",
+    "candidate_worker": "1282a2e75ec27e9649a6c29452ab9474c9fa5e14761d72af19b898fc8b5e0b49",
+    "platform": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d"
+  },
+  "bootstrap": {
+    "iterations": 10000,
+    "seed": 20261106,
+    "unit": "leg"
+  },
+  "candidate_commit": "a655fa88f4be2a98365b494518c50e47d2f759f1",
+  "evidence_paths": [
+    "docs/performance-review/2026-11-07-r77-w1-effect-size/results.md",
+    "docs/performance-review/2026-11-07-r77-w1-effect-size/analysis.json",
+    "docs/performance-review/2026-11-07-r77-w1-effect-size/legs/progress.json",
+    "docs/performance-review/2026-11-07-r77-w1-effect-size/legs/w1b01..w1b20/",
+    "docs/performance-review/2026-11-07-r77-w1-effect-size/invariants/w1-invariants.json",
+    "docs/performance-review/2026-11-07-r77-w1-effect-size/gate0/coordinator-decision.md",
+    "docs/performance-review/2026-11-07-r77-w1-effect-size/binaries.txt",
+    "docs/performance-review/2026-11-07-r77-w1-effect-size/scripts/analyze_r77.py"
+  ],
+  "failed_items": [],
+  "frozen_block_order_sha256": "d1bdb3826bcb5085f69fbdb084309d2c28a759281d0fb0134569fa5bd251719f",
+  "frozen_criteria_sha256": "f2cbf7419aa7bb44263baa0d5840a74a201890f2e2e2898ac927641a25fc2ae0",
+  "frozen_protocol_sha256": "b631e6d5891256d7c7419c62c8bf3a404c5708497ee0316bae95822e74828929",
+  "invariants": {
+    "active_permits_nonzero_legs": 0,
+    "audit_chain_ok_and_head_eq_tail_legs": 120,
+    "audit_dropped_total_values": {
+      "0": 120
+    },
+    "audit_records_total": 77640,
+    "non_200_samples": 0,
+    "non_ok_outcomes": 0,
+    "response_bytes_range": [
+      249,
+      261
+    ],
+    "session_seats_nonzero_legs": 0,
+    "unknown_held_permits_nonzero_legs": 0
+  },
+  "mann_whitney_p": {
+    "b0_vs_a": 0.06483637369378403,
+    "b_vs_a": 0.9194035214621668
+  },
+  "n": {
+    "legs_per_arm": 40,
+    "legs_total": 120,
+    "legs_valid": 120,
+    "samples_per_arm": 800,
+    "timed_samples_per_leg": 20
+  },
+  "reference_only": {
+    "crash_recovery": "docs/performance-review/2026-11-07-r77-w1-effect-size/invariants/crash-recovery/",
+    "r76_carry_over": "binary-identical to R76; R76 verdict (FAIL) unchanged",
+    "regression_gate": "docs/performance-review/2026-11-07-r77-w1-effect-size/invariants/reg-results.json",
+    "regression_gate_supplement": "docs/performance-review/2026-11-07-r77-w1-effect-size/invariants/reg2-results.json"
+  },
+  "round": "R77",
+  "slug": "w1-effect-size",
+  "thresholds": {
+    "control_band": [
+      0.9,
+      1.1
+    ],
+    "w1_gate_max": 1.1
+  },
+  "verdict_scope": "W1.insert only; no merge decision; R75/R76 records unchanged",
+  "w1_gate": "PASS"
+}

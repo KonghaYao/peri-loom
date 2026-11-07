@@ -1,0 +1,15 @@
+git diff --stat 36d402e..a655fa8
+ prototypes/v1/src/object_store.rs         |  15 ++
+ prototypes/v1/src/object_store/metrics.rs |   8 +
+ prototypes/v1/src/ownership/provider.rs   |  90 +++++--
+ prototypes/v1/src/ownership/tests.rs      | 382 +++++++++++++++++++++++++++++-
+ 4 files changed, 479 insertions(+), 16 deletions(-)
+
+name-only:
+prototypes/v1/src/object_store.rs
+prototypes/v1/src/object_store/metrics.rs
+prototypes/v1/src/ownership/provider.rs
+prototypes/v1/src/ownership/tests.rs
+
+forbidden path scan:
+NONE (clause f PASS)

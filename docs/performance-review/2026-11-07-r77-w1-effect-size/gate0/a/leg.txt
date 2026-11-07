@@ -1,0 +1,16 @@
+campaign=r77
+group=gate0
+leg=g0-a
+arm=a
+port=19690
+container=peri-r77-gate0-a
+volume=peri-r77-gate0-a-data
+platform_sha256=c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d
+worker_base_sha256=00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d
+worker_cand_sha256=1282a2e75ec27e9649a6c29452ab9474c9fa5e14761d72af19b898fc8b5e0b49
+side_worker_sha256=00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d
+launcher_sha256=bf98a64ed1938889666fbda2f3af740aa555720efdcc845a8dcb122f0a6777c3
+gate0_driver_sha256=cb613a52c83076010f75ef9db8dc24d74190d6477447799fb68c6cc084887cfa
+gate0_script_sha256=264eac45a5056c52b8ecc7dd2ff1f640dfc7080e077f5ccc0331806d21c8c464
+image=ghcr.io/konghayao/peri-loom:v1.2.8
+observers=diag only (PERI_DIAG_SLOW=1, PERI_DIAG_RPC_LINK=1)

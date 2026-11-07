@@ -1,0 +1,53 @@
+R77 freeze record
+=================
+
+frozen_at_utc          : 2026-11-07T14:31:00Z
+measurement_legs_at_freeze : 0
+branch                 : perf/r77-w1-effect-size
+freeze_base_commit     : 82e3954b571cf0641837cf5b8c5bb4fc179e4957 (main)
+candidate_commit       : a655fa88f4be2a98365b494518c50e47d2f759f1
+candidate_parent       : 36d402e5b17e4a73906afe0301765d3da1298b20
+
+Frozen decision artifacts (must not change after this commit)
+-------------------------------------------------------------
+f2cbf7419aa7bb44263baa0d5840a74a201890f2e2e2898ac927641a25fc2ae0  criteria.json
+b631e6d5891256d7c7419c62c8bf3a404c5708497ee0316bae95822e74828929  protocol.md
+d1bdb3826bcb5085f69fbdb084309d2c28a759281d0fb0134569fa5bd251719f  r77-block-order.json
+0be1ff6ceec380c7e4355e03cde0d653ae1a965cc3fe894af72e543d75f5a078  scripts/r77_block_order.py
+
+Frozen support scripts (listed for provenance; may be superseded only by a new commit)
+-------------------------------------------------------------------------------------
+bf98a64ed1938889666fbda2f3af740aa555720efdcc845a8dcb122f0a6777c3  scripts/dev_r77.py
+839b2065b87e5be535f88f7a8be2a07808c4f9eb45fd02271d6370bb574c7477  scripts/dev_r77.diff
+cb613a52c83076010f75ef9db8dc24d74190d6477447799fb68c6cc084887cfa  scripts/gate0_w1_driver.py
+a30779e26854c99bff74b119184589232db4559b36a65b42c391526250e11719  scripts/leg_check.py
+092c2ad78024084cc9364de6b7710276e2fd04a03a552cc61dd1699f86626210  scripts/seed_fixture.py
+046f913673bf718b36d4c31e5a3166692f7df2367216027d290746a7cb8a9855  scripts/snap_metrics.py
+6f7a09dbca3079e2a24fa4053ad78f0a0f196f542f74d83106621043f95bf0e6  scripts/verify_audit.py
+1ec6542632ca0178809e832546dc76c4eca30660550e11713f59abba9cd8acaa  scripts/wait_settled.py
+76c6a8271e888627686afae63c2e05ca13112ff3fdf22d4f4190d222bb9d9032  scripts/run_campaign_w1.sh
+264eac45a5056c52b8ecc7dd2ff1f640dfc7080e077f5ccc0331806d21c8c464  scripts/run_gate0_w1.sh
+d46579e078e53a679ed29e80f780be375cbef36a22ea2c25edc70f8d797a8e98  scripts/run_leg_w1.sh
+b06e92508076ea8a2f9c1205231d02a2a9a37a067cc231c1394b021d9f6869b1  scripts/rust-dispatch.sh
+
+Attribution inputs
+------------------
+source: /private/tmp/peri-r77-attribution/  (25 files)
+copy  : attribution/                        (25 files, SHA-256 identical one-for-one)
+verification: `(cd src && shasum -a 256 *)` vs `(cd attribution && shasum -a 256 *)` -> zero diff.
+
+Candidate source identity
+-------------------------
+git diff --stat 36d402e..a655fa8:
+  prototypes/v1/src/object_store.rs         |  15 ++
+  prototypes/v1/src/object_store/metrics.rs |   8 +
+  prototypes/v1/src/ownership/provider.rs   |  90 +++++--
+  prototypes/v1/src/ownership/tests.rs      | 382 +++++++++++++++++++++++++++++-
+  4 files changed, 479 insertions(+), 16 deletions(-)
+
+Baseline source identity
+------------------------
+git diff 174cfc3..82e3954 -- prototypes/v1/platform prototypes/v1/src prototypes/v1/controller scripts
+  -> empty (platform/worker source unchanged since R76's base).
+
+This commit contains no measurement results and no binaries.

@@ -1,0 +1,194 @@
+{
+  "legs": {
+    "r1": [
+      "legs/reg/reg2-r1-a1",
+      "legs/reg/reg2-r1-b1",
+      "legs/reg/reg2-r1-b2",
+      "legs/reg/reg2-r1-a2"
+    ],
+    "r2": [
+      "legs/reg/reg2-r2-a1",
+      "legs/reg/reg2-r2-b1",
+      "legs/reg/reg2-r2-b2",
+      "legs/reg/reg2-r2-a2"
+    ]
+  },
+  "metrics": {
+    "B1.batch-20/json": {
+      "a_leg_values": [
+        3.313583,
+        4.370959,
+        5.598792,
+        4.009125
+      ],
+      "b_leg_values": [
+        2.626166,
+        5.969125,
+        2.135291,
+        4.501708
+      ],
+      "direction": "max",
+      "merged_ratio": 0.8505730968806519,
+      "pass": true,
+      "round_ratios": {
+        "r1": 1.1185170176700185,
+        "r2": 0.6907843812555832
+      },
+      "threshold": 1.1
+    },
+    "B1.batch-20/protobuf": {
+      "a_leg_values": [
+        3.174459,
+        3.664,
+        2.977917,
+        4.788209
+      ],
+      "b_leg_values": [
+        2.79925,
+        4.224834,
+        3.940542,
+        4.237375
+      ],
+      "direction": "max",
+      "merged_ratio": 1.1940374286078195,
+      "pass": false,
+      "round_ratios": {
+        "r1": 1.0271442732931497,
+        "r2": 1.0530239916272284
+      },
+      "threshold": 1.1
+    },
+    "F1.select-1/json": {
+      "a_leg_values": [
+        0.62775,
+        3.120417,
+        2.03325,
+        1.562541
+      ],
+      "b_leg_values": [
+        0.729833,
+        1.123625,
+        1.431167,
+        0.844375
+      ],
+      "direction": "max",
+      "merged_ratio": 0.5473065592521924,
+      "pass": true,
+      "round_ratios": {
+        "r1": 0.49449717688672884,
+        "r2": 0.6328348894582584
+      },
+      "threshold": 1.1
+    },
+    "F1.select-1/protobuf": {
+      "a_leg_values": [
+        2.790458,
+        2.525792,
+        1.560583,
+        1.543333
+      ],
+      "b_leg_values": [
+        1.692083,
+        1.341416,
+        0.965833,
+        1.289125
+      ],
+      "direction": "max",
+      "merged_ratio": 0.6437346058548223,
+      "pass": true,
+      "round_ratios": {
+        "r1": 0.570608793792617,
+        "r2": 0.7264880879508339
+      },
+      "threshold": 1.1
+    },
+    "H1.content-20mb/json-cursor": {
+      "a_leg_values": [
+        63.110792,
+        66.635916,
+        62.000666,
+        59.930125
+      ],
+      "b_leg_values": [
+        54.615791,
+        57.615333,
+        55.516167,
+        54.601584
+      ],
+      "direction": "max",
+      "merged_ratio": 0.8802707582546117,
+      "pass": true,
+      "round_ratios": {
+        "r1": 0.8650017077889945,
+        "r2": 0.9031168427341704
+      },
+      "threshold": 1.1
+    },
+    "L1.list-20/json": {
+      "a_leg_values": [
+        1.906541,
+        1.710917,
+        1.74475,
+        1.974042
+      ],
+      "b_leg_values": [
+        1.2335,
+        1.06775,
+        3.134,
+        2.014167
+      ],
+      "direction": "max",
+      "merged_ratio": 0.88945718103542,
+      "pass": true,
+      "round_ratios": {
+        "r1": 0.6361511315404353,
+        "r2": 1.3843654068310354
+      },
+      "threshold": 1.1
+    },
+    "X1.concurrency/c8-qps": {
+      "a_leg_values": [
+        1960.7843137254904,
+        2000.0,
+        2222.222222222222,
+        2173.913043478261
+      ],
+      "b_leg_values": [
+        2040.816326530612,
+        2040.816326530612,
+        2564.102564102564,
+        1694.9152542372883
+      ],
+      "direction": "min",
+      "merged_ratio": 0.977891156462585,
+      "pass": true,
+      "round_ratios": {
+        "r1": 1.0305112143867448,
+        "r2": 0.9688095476882961
+      },
+      "threshold": 0.9
+    },
+    "sustained-c8/qps": {
+      "a_leg_values": [
+        1474.98,
+        1596.304,
+        1655.03,
+        1509.851
+      ],
+      "b_leg_values": [
+        1599.857,
+        1498.985,
+        1505.643,
+        1511.467
+      ],
+      "direction": "min",
+      "merged_ratio": 0.97133272486402,
+      "pass": true,
+      "round_ratios": {
+        "r1": 1.0089727944403708,
+        "r2": 0.953309144956793
+      },
+      "threshold": 0.9
+    }
+  }
+}

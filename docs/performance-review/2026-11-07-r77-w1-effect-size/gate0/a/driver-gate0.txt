@@ -1,0 +1,59 @@
+{
+  "commands": {
+    "append_wal": 20,
+    "validate_lease": 1,
+    "validate_session": 40
+  },
+  "diag_after": {
+    "/data/peri/diag/rust-slow-12.jsonl": 0,
+    "/data/peri/diag/rust-slow-26.jsonl": 978,
+    "/data/peri/diag/rust-slow-31.jsonl": 0
+  },
+  "diag_before": {
+    "/data/peri/diag/rust-slow-12.jsonl": 0,
+    "/data/peri/diag/rust-slow-26.jsonl": 917,
+    "/data/peri/diag/rust-slow-31.jsonl": 0
+  },
+  "dropped": {
+    "dropped_events": 0,
+    "write_errors": 0
+  },
+  "elapsed_ms": 400.559,
+  "per_file": {
+    "rust-slow-12.jsonl": {
+      "appended": 0,
+      "commands": {}
+    },
+    "rust-slow-26.jsonl": {
+      "appended": 61,
+      "commands": {
+        "append_wal": 20,
+        "validate_lease": 1,
+        "validate_session": 40
+      }
+    },
+    "rust-slow-31.jsonl": {
+      "appended": 0,
+      "commands": {}
+    }
+  },
+  "requests": 20,
+  "rows_written_outcomes": {
+    "1/ok": 20
+  },
+  "setup_status": 200,
+  "shape": "[execute(INSERT INTO \"w1_gate0\" (payload) VALUES ('issue28')), close] json-pipeline",
+  "status_counts": {
+    "200": 20
+  },
+  "warmup": {
+    "outcome": "ok",
+    "rows_written": 1,
+    "status": 200
+  },
+  "worker_env": [
+    "pid=12 exe=/usr/local/bin/peri-loom-v1-base PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 ",
+    "pid=26 exe=/usr/local/bin/peri-loom-v1-side PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 ",
+    "pid=31 exe=/usr/local/bin/peri-loom-v1-side PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 "
+  ]
+}

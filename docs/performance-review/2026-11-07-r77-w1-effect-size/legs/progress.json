@@ -1,0 +1,332 @@
+{
+  "blocks": [
+    {
+      "block": "w1b01",
+      "missing_legs": [],
+      "number": 1,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b01-l1",
+        "w1b01-l2",
+        "w1b01-l3",
+        "w1b01-l4",
+        "w1b01-l5",
+        "w1b01-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b02",
+      "missing_legs": [],
+      "number": 2,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b02-l1",
+        "w1b02-l2",
+        "w1b02-l3",
+        "w1b02-l4",
+        "w1b02-l5",
+        "w1b02-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b03",
+      "missing_legs": [],
+      "number": 3,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b03-l1",
+        "w1b03-l2",
+        "w1b03-l3",
+        "w1b03-l4",
+        "w1b03-l5",
+        "w1b03-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b04",
+      "missing_legs": [],
+      "number": 4,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b04-l1",
+        "w1b04-l2",
+        "w1b04-l3",
+        "w1b04-l4",
+        "w1b04-l5",
+        "w1b04-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b05",
+      "missing_legs": [],
+      "number": 5,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b05-l1",
+        "w1b05-l2",
+        "w1b05-l3",
+        "w1b05-l4",
+        "w1b05-l5",
+        "w1b05-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b06",
+      "missing_legs": [],
+      "number": 6,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b06-l1",
+        "w1b06-l2",
+        "w1b06-l3",
+        "w1b06-l4",
+        "w1b06-l5",
+        "w1b06-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b07",
+      "missing_legs": [],
+      "number": 7,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b07-l1",
+        "w1b07-l2",
+        "w1b07-l3",
+        "w1b07-l4",
+        "w1b07-l5",
+        "w1b07-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b08",
+      "missing_legs": [],
+      "number": 8,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b08-l1",
+        "w1b08-l2",
+        "w1b08-l3",
+        "w1b08-l4",
+        "w1b08-l5",
+        "w1b08-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b09",
+      "missing_legs": [],
+      "number": 9,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b09-l1",
+        "w1b09-l2",
+        "w1b09-l3",
+        "w1b09-l4",
+        "w1b09-l5",
+        "w1b09-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b10",
+      "missing_legs": [],
+      "number": 10,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b10-l1",
+        "w1b10-l2",
+        "w1b10-l3",
+        "w1b10-l4",
+        "w1b10-l5",
+        "w1b10-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b11",
+      "missing_legs": [],
+      "number": 11,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b11-l1",
+        "w1b11-l2",
+        "w1b11-l3",
+        "w1b11-l4",
+        "w1b11-l5",
+        "w1b11-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b12",
+      "missing_legs": [],
+      "number": 12,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b12-l1",
+        "w1b12-l2",
+        "w1b12-l3",
+        "w1b12-l4",
+        "w1b12-l5",
+        "w1b12-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b13",
+      "missing_legs": [],
+      "number": 13,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b13-l1",
+        "w1b13-l2",
+        "w1b13-l3",
+        "w1b13-l4",
+        "w1b13-l5",
+        "w1b13-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b14",
+      "missing_legs": [],
+      "number": 14,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b14-l1",
+        "w1b14-l2",
+        "w1b14-l3",
+        "w1b14-l4",
+        "w1b14-l5",
+        "w1b14-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b15",
+      "missing_legs": [],
+      "number": 15,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b15-l1",
+        "w1b15-l2",
+        "w1b15-l3",
+        "w1b15-l4",
+        "w1b15-l5",
+        "w1b15-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b16",
+      "missing_legs": [],
+      "number": 16,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b16-l1",
+        "w1b16-l2",
+        "w1b16-l3",
+        "w1b16-l4",
+        "w1b16-l5",
+        "w1b16-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b17",
+      "missing_legs": [],
+      "number": 17,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b17-l1",
+        "w1b17-l2",
+        "w1b17-l3",
+        "w1b17-l4",
+        "w1b17-l5",
+        "w1b17-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b18",
+      "missing_legs": [],
+      "number": 18,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b18-l1",
+        "w1b18-l2",
+        "w1b18-l3",
+        "w1b18-l4",
+        "w1b18-l5",
+        "w1b18-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b19",
+      "missing_legs": [],
+      "number": 19,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b19-l1",
+        "w1b19-l2",
+        "w1b19-l3",
+        "w1b19-l4",
+        "w1b19-l5",
+        "w1b19-l6"
+      ],
+      "void_legs": []
+    },
+    {
+      "block": "w1b20",
+      "missing_legs": [],
+      "number": 20,
+      "retry_legs": [],
+      "status": "complete",
+      "valid_legs": [
+        "w1b20-l1",
+        "w1b20-l2",
+        "w1b20-l3",
+        "w1b20-l4",
+        "w1b20-l5",
+        "w1b20-l6"
+      ],
+      "void_legs": []
+    }
+  ],
+  "blocks_total": 20,
+  "campaign": "r77",
+  "first_incomplete_block": null,
+  "legs_total": 120,
+  "legs_valid": 120,
+  "retries": [],
+  "updated_at_utc": "2026-11-07T15:21:39Z",
+  "void_attempts": []
+}

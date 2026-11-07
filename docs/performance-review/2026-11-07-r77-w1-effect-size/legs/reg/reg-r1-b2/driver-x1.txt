@@ -1,0 +1,12 @@
+fixture: threads=201 messages=8625 content_chars=20177069 content_bytes=20177069 complete=True
+  threads          expected=201 actual=201 OK
+  messages         expected=8625 actual=8625 OK
+  content_chars    expected=20177069 actual=20177069 OK
+  focus_messages   expected=8625 actual=8625 OK
+plan: 1 scenarios
+  X1.concurrency           concurrency json-pipeline
+  X1 concurrency=1  n=100/100 elapsed=147ms p50=0.94ms p95=3.55ms p99=4.32ms 429=0
+  X1 concurrency=4  n=100/100 elapsed=50ms p50=1.21ms p95=4.86ms p99=6.16ms 429=0
+  X1 concurrency=8  n=100/100 elapsed=47ms p50=2.78ms p95=7.99ms p99=10.83ms 429=0
+  X1 concurrency=16 n=100/100 elapsed=67ms p50=8.31ms p95=20.66ms p99=27.58ms 429=56
+wrote /Users/kk/code/peri-loom/docs/performance-review/2026-11-07-r77-w1-effect-size/legs/reg/reg-r1-b2/harness-x1/summary.md and /Users/kk/code/peri-loom/docs/performance-review/2026-11-07-r77-w1-effect-size/legs/reg/reg-r1-b2/harness-x1/summary.json
