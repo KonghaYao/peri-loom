@@ -1,0 +1,117 @@
+{
+  "arm": "a",
+  "leg": "reg-r2-a1",
+  "notes": {
+    "active_permits": 0,
+    "arm": "a",
+    "audit": {
+      "chain_ok": true,
+      "errors": [],
+      "head_matches_tail": true,
+      "records": 14143
+    },
+    "audit_dropped_total": 0,
+    "b1-json_timed": 5,
+    "b1-pb_timed": 5,
+    "c8": {
+      "timed": {
+        "error_codes": {},
+        "failures": 0,
+        "first_failure": null,
+        "max_ms": 49.0523,
+        "mean_ms": 4.9654,
+        "min_ms": 0.5376,
+        "p50_ms": 3.1324,
+        "p95_ms": 13.0928,
+        "requests": 3200,
+        "status_counts": {
+          "200": 3200
+        },
+        "throughput_qps": 1548.869,
+        "wall_ms": 2066.023957
+      },
+      "warmup": {
+        "failures": 0,
+        "requests": 800
+      }
+    },
+    "driver_exit_codes": {
+      "b1-json": 0,
+      "b1-pb": 0,
+      "c8": 0,
+      "f1-json": 0,
+      "f1-pb": 0,
+      "group": 1,
+      "h1-json": 0,
+      "l1-json": 0,
+      "settle": 0,
+      "x1": 1
+    },
+    "f1-json_timed": 5,
+    "f1-pb_timed": 5,
+    "fixture_ok": true,
+    "h1-json_timed": 5,
+    "l1-json_timed": 5,
+    "launcher_stop": {
+      "outcome": "clean",
+      "reason": "terminal_proof_written",
+      "unresolved_operations": false
+    },
+    "leg": "reg-r2-a1",
+    "observer_lines": [
+      "platform observer PERI_DURABILITY_OBSERVER: PERI_DURABILITY_OBSERVER=0",
+      "platform observer PERI_SQL_OPEN_OBSERVER: PERI_SQL_OPEN_OBSERVER=0",
+      "platform observer PERI_COMPLETION_JOURNAL: PERI_COMPLETION_JOURNAL=0"
+    ],
+    "session_seats": 0,
+    "stop_exit": "0",
+    "unknown_held_permits": 0,
+    "worker_env_lines": [
+      "",
+      "",
+      ""
+    ],
+    "x1_c8": {
+      "errors": 0,
+      "median_ms": 3.4847710000000003,
+      "p95_ms": 8.84675,
+      "p99_ms": 10.166042,
+      "requests": 100,
+      "status_429": 0,
+      "verdict": "PASS"
+    },
+    "x1_failing_levels_outside_gate": [
+      16
+    ],
+    "x1_levels": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "x1_other_levels": {
+      "1": {
+        "errors": 0,
+        "rejection_reasons": {},
+        "status_429": 0,
+        "verdict": "PASS"
+      },
+      "4": {
+        "errors": 0,
+        "rejection_reasons": {},
+        "status_429": 0,
+        "verdict": "PASS"
+      },
+      "16": {
+        "errors": 70,
+        "rejection_reasons": {
+          "rate_limit": 70
+        },
+        "status_429": 56,
+        "verdict": "FAIL"
+      }
+    }
+  },
+  "valid": true,
+  "violations": []
+}

@@ -1,0 +1,44 @@
+{
+  "arm": "b",
+  "leg": "w1b04-l3",
+  "notes": {
+    "active_permits": 0,
+    "arm": "b",
+    "audit": {
+      "chain_ok": true,
+      "errors": [],
+      "head_matches_tail": true,
+      "records": 647
+    },
+    "audit_dropped_total": 0,
+    "block": "w1b04",
+    "fixture_complete": true,
+    "harness_fatal": "",
+    "harness_warnings": [],
+    "launcher_stop": {
+      "outcome": "clean",
+      "reason": "terminal_proof_written",
+      "unresolved_operations": false
+    },
+    "leg": "w1b04-l3",
+    "observer_lines": [
+      "platform observer PERI_DURABILITY_OBSERVER: PERI_DURABILITY_OBSERVER=0",
+      "platform observer PERI_SQL_OPEN_OBSERVER: PERI_SQL_OPEN_OBSERVER=0",
+      "platform observer PERI_COMPLETION_JOURNAL: PERI_COMPLETION_JOURNAL=0"
+    ],
+    "order_in_block": "3",
+    "raw_samples": 21,
+    "session_seats": 0,
+    "stop_exit": "0",
+    "timed_samples": 20,
+    "unknown_held_permits": 0,
+    "warmup_samples": 1,
+    "worker_env_lines": [
+      "",
+      "",
+      ""
+    ]
+  },
+  "valid": true,
+  "violations": []
+}

@@ -1,0 +1,58 @@
+{
+  "active_permits_nonzero_legs": 0,
+  "arms": {
+    "a": 40,
+    "b": 40,
+    "b0": 40
+  },
+  "audit": {
+    "chain_ok_and_head_eq_tail": 120,
+    "records_max": 647,
+    "records_min": 647,
+    "records_total": 77640
+  },
+  "audit_dropped_total_values": {
+    "0": 120
+  },
+  "binary_combinations": {
+    "platform=c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d worker_a=00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d worker_b=1282a2e75ec27e9649a6c29452ab9474c9fa5e14761d72af19b898fc8b5e0b49": 120
+  },
+  "container_log_pattern_hits": {},
+  "fixture_complete_legs": 120,
+  "legs_total": 120,
+  "legs_valid": 120,
+  "observer_values": {
+    "PERI_COMPLETION_JOURNAL=0": 120,
+    "PERI_DURABILITY_OBSERVER=0": 120,
+    "PERI_SQL_OPEN_OBSERVER=0": 120
+  },
+  "query_ms_present_samples": 2520,
+  "response_bytes": [
+    249,
+    250,
+    251,
+    252,
+    253,
+    260,
+    261
+  ],
+  "sample_outcome_counts": {
+    "ok": 2520
+  },
+  "sample_status_counts": {
+    "200": 2520
+  },
+  "session_seats_nonzero_legs": 0,
+  "stop_exit_values": {
+    "0": 120
+  },
+  "timed_sample_counts": {
+    "20": 120
+  },
+  "unknown_held_permits_nonzero_legs": 0,
+  "violations": [],
+  "worker_env_values": {
+    "": 240,
+    "PERI_SESSION_VALIDATION_LOCAL=0": 120
+  }
+}
