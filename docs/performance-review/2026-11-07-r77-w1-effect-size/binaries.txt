@@ -1,0 +1,130 @@
+R77 binary provenance and identity
+==================================
+
+Build date (UTC): 2026-11-07
+Host: macOS 26.5.1 arm64, 24 GiB RAM; Docker 29.4.0 (linux/arm64 VM).
+Repo HEAD at build time: perf/r77-w1-effect-size @ ada0d53 (freeze + leg-check addendum).
+No measurement leg had been run when these binaries were built.
+
+Source trees
+------------
+base worktree : /private/tmp/r77-base-wt   -> 82e3954b571cf0641837cf5b8c5bb4fc179e4957
+cand worktree : /private/tmp/r77-cand-wt   -> a655fa88f4be2a98365b494518c50e47d2f759f1
+Both are `git worktree add --detach` checkouts of the project repository; `git status
+--porcelain` was empty in both before the build. The main worktree was not modified.
+
+Turso submodule (bind-mounted read-only at /src/prototypes/p0/turso in every build
+container): /Users/kk/code/peri-loom/prototypes/p0/turso @ gitlink
+24a3a4609683b73935888f8bc30b47727d100aa8.
+
+Source identity checks
+----------------------
+git diff 174cfc3..82e3954 -- prototypes/v1/platform prototypes/v1/src prototypes/v1/controller scripts  -> empty
+git diff --stat 36d402e..a655fa8 -> 4 files (object_store.rs +15, object_store/metrics.rs +8,
+ownership/provider.rs +90/-?, ownership/tests.rs +382/-?)
+Candidate container source bytes equal the candidate worktree and the a655fa8 git blobs:
+  056364e1ef480babc40cbebd02e6e2ac2c9e1925f83b7c401697d6be52269370  provider.rs (cand)
+  a4f4f415dd0547657853f5c950e80ecdfe1d3677a4a3074e2b658c18ec1ad5cf  tests.rs (cand)
+  64446bdaf5688a206342fe9e6168715eb80dce581993a327704b9c5b39905c8b  Cargo.lock (both commits)
+
+Toolchains
+----------
+Go      : go1.27.3 darwin/arm64
+Rust    : rustc 1.98.1 (48a229cea 2026-09-01), cargo 1.98.1 (797e8a9bc 2026-08-05)
+Rust image: rust:1.98-bookworm, image id
+            sha256:93ce27a88655056a51dbdd8f5f2d7ddc071c7b0070fb288a37b5a285fc83971e
+RUSTUP_TOOLCHAIN=1.98.1-aarch64-unknown-linux-gnu, CARGO_HOME=/cargo
+(volume peri-v1-cargo-registry-r2), CARGO_TARGET_DIR=/target (volume peri-rust-target).
+
+Runtime image (all stacks): ghcr.io/konghayao/peri-loom:v1.2.8
+digest sha256:2efe4f813b43ac3b8146296eac206b862c4cd207cd00a73a864b3db96928fe9d
+
+Identity (SHA-256)
+------------------
+platform (all three arms):
+  c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d
+  expected c4d227c7... -> MATCH
+
+baseline worker (a arm):
+  00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d
+  expected 00f642d3... -> MATCH
+
+candidate worker (b and b0 arms):
+  1282a2e75ec27e9649a6c29452ab9474c9fa5e14761d72af19b898fc8b5e0b49
+  expected a3eb90c5.../1282a2e7... -> COMPUTED THIS ROUND; equals R76's candidate SHA.
+  The value was not copied from R76: the package artifacts were deleted and the
+  binary was recompiled in this round (see "candidate rebuild" below).
+
+Build commands
+--------------
+platform (chosen build):
+  cd prototypes/v1/platform && GOOS=linux GOARCH=arm64 CGO_ENABLED=0 \
+    go build -trimpath -o <out> ./cmd/peri-platform
+  built in a clean `git clone --shared` checked out at 174cfc3 (see "platform note").
+
+baseline worker:
+  docker exec peri-rust-build-r77-base sh -c \
+    'cd /src/prototypes/v1 && CARGO_TARGET_DIR=/target \
+     cargo build --release --locked --offline --bin peri-loom-v1'
+
+candidate worker (forced rebuild of the package):
+  docker exec peri-rust-build-r77-cand sh -c \
+    'rm -rf /target/release/peri-loom-v1 /target/release/deps/peri_loom_v1-* \
+            /target/release/.fingerprint/peri-loom-v1-*; \
+     cd /src/prototypes/v1 && CARGO_TARGET_DIR=/target \
+     cargo build --release --locked --offline --bin peri-loom-v1'
+  transcript: "Compiling peri-loom-v1 v1.2.8 (/src/prototypes/v1) ... Finished
+  `release` profile [optimized] target(s) in 16.53s".
+
+Candidate identity proof (host side)
+------------------------------------
+  strings peri-loom-v1-base | grep -c PERI_SESSION_VALIDATION_LOCAL  -> 0
+  strings peri-loom-v1-cand | grep -c PERI_SESSION_VALIDATION_LOCAL  -> 1
+  strings peri-loom-v1-base | grep -c validate_session_local         -> 0
+  strings peri-loom-v1-cand | grep -c validate_session_local         -> 8
+
+Platform note (expected SHA reproduced, and why the first attempt differed)
+--------------------------------------------------------------------------
+Three platform builds with the same command and the same source content:
+
+  checkout / build context                          SHA-256
+  project worktree @ dfbbe5b (vcs.modified=true)     55eca93c5be3a742f13638d98ff3205a9238d198fe663223611dab5d21c551f0
+  clean clone @ 82e3954 (vcs.modified=false)         78ce112f152f182b1ec6dbadcad61e22f1aeff133225f154862027d60ca743a2
+  clean clone @ 174cfc3 (vcs.modified=false)         c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d  <- chosen
+
+Cause: Go 1.27 stamps VCS metadata into the binary. The worktree build embeds
+vcs.revision=dfbbe5b and vcs.modified=true (the untracked
+2026-11-06-p0-recovery-verification/ directory makes `git status` non-empty).
+The 82e3954 build embeds a different revision. Platform/worker source is provably
+identical between 174cfc3 and 82e3954 (empty git diff for platform/src/controller/
+scripts), so the chosen binary is behaviourally the same code with the R76-pinned
+VCS stamp. No build flag was changed.
+
+Rust worker build reproducibility (measured, not assumed)
+---------------------------------------------------------
+Two builds of the SAME baseline source, same container, same toolchain, only
+CARGO_TARGET_DIR differing, produced different binaries:
+
+  CARGO_TARGET_DIR=/target/r77-base    c9071eeeb7db8c3b1c4f134d2ad22365ce212b767061756d4befabfade275b2c
+  CARGO_TARGET_DIR=/target/r77-base2   4e2e26bfad9d5ce4bfc5d4fce31b8abd90eeae8911b70049230652e8fa415a06
+
+`strings` diff of the two shows only LLVM module-hash suffixes on turso_core
+symbols (e.g. `.llvm.11003120819735949691` vs `.llvm.3585341217692692558`), i.e.
+the build directory path leaks into internal symbol naming. The turso_core rlib
+file names are the same (libturso_core-1b0959434ef65e0c.rlib) but their bytes differ:
+  /target/release/deps/libturso_core-1b0959434ef65e0c.rlib        3d6894de...  (R76-era)
+  /target/r77-base/release/deps/libturso_core-1b0959434ef65e0c.rlib 130e918c...  (fresh 2026-11-07 build)
+
+Building the baseline with CARGO_TARGET_DIR=/target (the path R76 used, so the
+existing R76-era turso rlib is reused) reproduced 00f642d3 exactly. That build is
+the one used for the a arm. The candidate was then built against the same shared
+turso rlib, which also reproduced R76's candidate SHA 1282a2e7.
+
+Deviation to record: `cargo clean -p peri-loom-v1` did not force a recompile.
+The first invocation reported "Removed 1094 files, 1.4GiB total" but left
+/target/release/.../peri_loom_v1-* in place; a following build finished in 0.06s
+and left the baseline binary untouched. A second invocation reported "Removed 0
+files". The candidate was therefore rebuilt by deleting the package's binary,
+deps and fingerprint entries explicitly (command above), after which cargo
+printed "Compiling peri-loom-v1" and took 16.53s. The candidate binary contains
+the candidate-only symbols listed above, so the rebuild is genuine.
