@@ -310,6 +310,7 @@ localhost、无 TLS；201 threads / 8,625 messages / 20,177,069 chars；配额 `
 | R73 | 无代码改动（发布门禁，`main@03d9b87`） | v1.2.7（A）vs `main@03d9b87`（B）发布级 endpoint A/B：8 对 F1/L1 + 8 腿 X1/持续 c8/W1/H1，共 64 条 campaign 腿，判据冻结 `77bdd4bc…` | F1 p50 0.43146（CI 0.34547–0.91512）/p95 0.70225；L1 p50 0.66461/p95 0.73686；X1 c8 1.11948；持续 c8 1.07755；W1 0.99552；H1 1.00802；64/64 腿有效、0 `outcome_unknown`/502/503/`session_moved`/`audit_unavailable`、审计链 64/64 连续、clean stop 64/64；T8/T1 PASS | 作为 v1.2.8 发布门禁 |
 | R74 | 探针分支 `probe/r74-session-connect-ceiling` @ `74cd04f`（探针代码 `674aa14`，未合入） | worker `open_session` connect 预热（预建连接池）上限探针 | 判据 `criteria.json` SHA256 `6e185c8b…`、冻结 `2026-11-05T11:28:35Z`（测量腿 0）。Stage A（v1.2.8 镜像，零代码）：`open` 动作均值 **0.6196ms**（n=127）、`statement` 0.1074ms、`close` 0.0649ms，客户端 F1 p50 **1.0968ms**（n=125）。Stage B 分段（n=1000）：`validate_authority` p50 **151.3µs = `open_session` 的 88.0%**；非 authority 合计 **20.6µs = F1 p50 的 1.88%**；连接池可移除的 `connect+configure` 仅 10.5µs（0.96%）。直接上限臂（池命中 99.9%）：r1 A 1.7981 / B 1.8225ms（**−1.36%**）、r2 A 1.8542 / B 1.9696ms（**−6.22%**），两轮均未达 10%；回归观察 L1 A 1.3726 / B 1.2953ms、X1 c8 A p50 3.06 / B 5.05ms；8/8 腿 `session_seats=0`、`active_permits=0`、审计链连续、clean stop、无 502/503/`outcome_unknown` | 方向关闭，不实现，探针分支留证 |
 | R75 | `perf/r75-session-validation-local` / `a655fa8`（**未合入，留证**） | 会话与事务校验本地化：`ContextStore::validate_session`/`validate_transaction` 改为本地 `generation` + `context.check`（保留 lease deadline 与 draining 拒新事务），去掉 authority validate 往返；`PERI_SESSION_VALIDATION_LOCAL=0` 回退 | 判据 `22b9d272…`、冻结 `2026-11-07T11:57:59Z`（测量腿 0）。Gate 0：20 条 `[execute, close]` 的 authority `validate_session` A **20** / B **0** / B+`=0` **20**（flag 经 `/proc/<pid>/environ` 证明）。主指标 F1 json **0.8855→0.5144ms（6 对中位比值 0.5739，6/6，MW p=3.69e-122，CI 上界 0.6920）**、pb **0.7818→0.4814ms（0.6201，6/6，p=2.66e-153，CI 上界 0.6734）**；futility 未触发。回归门全 PASS（W1 1.0122、B1 json 0.5832/pb 0.5902、H1 0.8881、X1 c8 1.0211、sustained-c8 0.9994）。不变量 51/51 PASS，唯 **判据 §6「每请求 sync 差 ≤10%」字面 FAIL：`journal_syncs` 0.7416、audit fsync 0.6620**，而记录级 `journal_appends`/audit records 逐腿 **1.0000/1.0000**（每腿 1152 条） | **FAIL（不合入）**：该条款把「屏障次数/请求」双向卡死，在屏障合并存在时任何提速都会机械降低它；R75 判决不改写，R76 用测量前重新冻结的耐久口径重测同一候选 |
+| R76 | `perf/r75-session-validation-local` / `a655fa8`（**未合入，留证**） | 会话与事务校验本地化（同一候选在修正耐久判据下重测；R75 判 FAIL 后按 R62→R64 先例新开轮） | F1 json 中位 **0.7138**（6/6，MW p=1.216e-97，CI 0.6283–0.7722）、pb **0.6351**（6/6，p=1.138e-145，CI 0.5338–0.7165），双协议均过 <10ms 场景 20% 门槛；Gate 0 20/0/20；耐久条款 a–g 全 PASS（journal appends/action 与 audit records/action 两侧均 1.0000、journal_syncs/action 0.7671、audit fsync/action 0.6852、单次屏障成本 1.1188/1.0974）；不变量 47/47；fencing 与 kill 恢复 PASS；**回归门唯一 FAIL：W1.insert 合并 1.1429（两轮 1.1856 / 1.0882）> 1.10** | **FAIL（不合入）**：W1 冻结门槛单否决；MW p=0.2853、差异主体为 `query_ms`（worker 原生 SQL，本轮 diff 不进入该路径），按判据不得豁免；分支留证 |
 
 - R1 的 H1 主指标为 −8.5%，未达 10%；同路径 H3 达 −11.2%，且消除了“protobuf 比 JSON 慢”的回归。
   wire 字节 H1 25,162,268/23,600,883、H2 336,595/60,440、H3 25,300,319/23,635,410 与基线逐字节一致；
@@ -3465,6 +3466,118 @@ kill switch 延迟 A 0.7200ms vs B0 0.7267ms（比值 1.0094，噪声内）。�
 耐久口径，然后用**完全相同的候选 commit**（`a655fa88f4be2a98365b494518c50e47d2f759f1`，零代码改动、
 零二进制改动）重跑 R75 的同一设计，回答「去掉伪约束后该候选是否达标」。判据见
 `docs/performance-review/2026-11-06-r76-session-validation-local/`。
+
+#### R76：会话校验本地化——主指标大幅达标，回归门被 W1 单否决（2026-11-06）
+
+**性质与来由**：独立验证**已完成并判 FAIL（不合入）**；本轮**无代码改动、无产品代码变更**，证据由验证者
+产出，本节只做入库。R76 是**同一候选 `a655fa8` 的第二次独立验证**：R75 因判据 §6「每请求屏障次数与基线差
+≤10%」判 FAIL，该条款被判定为口径缺陷——每请求屏障次数是吞吐的函数，屏障合并存在时任何降延迟改动都会
+机械降低该比值（R11/R12/R24/R30/R31 都把同类下降记为收益）。按 R62→R64 先例，**R75 的 FAIL 判决不改写**，
+新开 R76 并在**测量之前**冻结修正后的耐久条款；冻结时测量腿 0。
+
+**判据**：`docs/performance-review/2026-11-06-r76-session-validation-local/criteria.json` SHA-256
+`1f449460c1d0123006320ba0b6149ec8d94f53a5064c156129c05467591c23be`；`protocol.md` SHA-256
+`c9e96f10eb2fde87c206c2ec1a6db29317295993e7a52f9e23f2a00a6f3c926c`；`frozen_at_utc 2026-11-07T13:22:18Z`，
+冻结时测量腿 0，测量开始与结束两次复算哈希一致。修正后的耐久条款：`journal_appends/action` ∈[0.90,1.10]、
+audit records/action ∈[0.90,1.10]、`journal_syncs/action` ≤1.10、audit fsync/action ≤1.10、
+**单次屏障成本 B/A ≥0.90 为硬门**（上界仅作解释变量——依据 R75 实测该比值本就 1.1048/1.0668，属
+「变快→合批更多」的机械结果）、记录被跳过或屏障被移除而记录在途 ⇒ FAIL、diff 禁入 `src/authority/` 与
+journal/audit/durability 路径。保护目标不弱于 R75 §6（新增了记录数双向约束与「记录在途」禁令）。
+
+**二进制**（两侧同一构建容器、`--release --locked --offline`）：平台两侧同一
+`c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d`；基线 worker
+`00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d`（与 R75 逐字节一致，含 `.text`/`.rodata`）；
+候选 worker `1282a2e75ec2…e0b49`。**候选 SHA 与 R75 的 `a3eb90c5…` 不同，已完整归因**：R75 先建候选再建基线，
+基线构建重新编译并覆盖了候选链接所用的 turso rlib；本轮基线重建精确复现 `00f642d3`，候选在共享 rlib 下
+两次 `cargo clean -p` 重编一致；`strings` 差异 710 行全是 turso 的 `.llvm.<hash>` 符号后缀；
+`PERI_SESSION_VALIDATION_LOCAL` 计数候选=1、基线=0。因此 fencing/崩溃/测试全部**重跑**，未沿用 R75 证据。
+
+**Gate 0**：20 条 `[execute(SELECT 1), close]`，A 基线 **20** / B 候选默认 **0**（另有 1 次 `validate_lease`，
+非会话校验）/ B2 候选 `=0` **20**；三臂 20/20 HTTP 200、`dropped_events=0`、clean stop、审计链各 515 条连续；
+`/proc/<pid>/environ` 证明 B2 注入。
+
+**主指标**（6 对 × A/B/B/A，每腿 1 warmup + 125 timed，两协议）：
+
+| 协议 | 6 对 B/A | 中位 | A p50 → B p50 | MW 双侧 p | bootstrap 95% CI | 判定 |
+|---|---|---:|---|---:|---|---|
+| json-pipeline | 0.6405 / 0.7541 / 0.5524 / 0.7318 / 0.7477 / 0.6957 | **0.7138** | 0.6669–0.9727 → 0.4784–0.5807ms | 1.216e-97 | [0.6283, 0.7722] | PASS（6/6 <1） |
+| protobuf-pipeline | 0.6188 / 0.6635 / 0.7616 / 0.6444 / 0.4665 / 0.6257 | **0.6351** | 0.6836–1.0534 → 0.4775–0.5909ms | 1.138e-145 | [0.5338, 0.7165] | PASS（6/6 <1） |
+| L1.list-20（次要） | — | 0.9594 | 1.2759 → 1.1994ms | — | — | 只报告；回归门 ≤1.10 满足 |
+
+双协议均过 `<10ms` 场景 20% 门槛（效应量约 −28.6% / −36.5%）。futility 未触发（前 3 对 json 0.6405、
+pb 0.6635，均 ≤0.85），按规则补足 6 对。**冻结判据实际比任务书写得更严**（中位 ≤0.80、CI 上界 <0.90），
+验证者按 `protocol.md` 第 13 行「冲突以 `criteria.json` 为准」执行。
+
+**回归门**（2 轮 × A/B/B/A；F1/L1 直接用 24 条主测量腿）：
+
+| 场景 | 第 1 轮 | 第 2 轮 | 合并 | 门槛 | 判定 |
+|---|---:|---:|---:|---|---|
+| B1.batch-20 / json | 0.9863 | 0.9459 | **0.9844** | ≤1.10 | PASS |
+| B1.batch-20 / protobuf | 0.9221 | 0.7562 | **0.7807** | ≤1.10 | PASS |
+| H1.content-20mb / json-cursor | 0.9071 | 0.8933 | **0.8940** | ≤1.10 | PASS |
+| **W1.insert / json** | **1.1856** | **1.0882** | **1.1429** | ≤1.10 | **FAIL** |
+| X1.concurrency c8（qps） | — | — | **1.1877** | ≥0.90 | PASS |
+| sustained-c8（qps） | — | — | **1.0131** | ≥0.90 | PASS |
+
+**W1 是唯一否决项**：A p50 20.179ms → B p50 23.063ms（20/20 样本），两轮同向。MW 双侧 **p=0.2853（不显著）**；
+分解显示 `query_ms`（worker 原生 SQL）B/A=**1.0767** 是差异主体，而本轮 diff 只改会话/事务校验、不进入
+SQL 执行路径；残差项 1.1662（含写语句 intent 屏障等待）。同一批 8 条回归腿中 B1/H1/X1/sustained 都是候选
+更快，只有 W1 更慢。但冻结判据是**比值单否决**，`protocol.md` §6 只允许在**方向不一致**时复测（本轮两轮
+同向，事后追加腿会违反冻结声明），且判据明确「已知环境敏感项不作豁免理由」⇒ W1 越界，本轮不合入。
+X1 c16 共 **462 次 429** 全部落在 c16（c1/c4/c8 全 0），按冻结例外从任何中位/qps 计算中排除、原样报告。
+
+**耐久条款 a–g 全 PASS**（24 条主测量腿，两侧动作数各 13,824）：
+
+| # | 条款 | 基线 A | 候选 B | B/A | 门槛 | 结果 |
+|---|---|---|---:|---:|---|---|
+| a | `journal_appends` / action | 0.661458 | 0.661458 | **1.0000** | ∈[0.90,1.10] | PASS |
+| b | audit records / action | 1.000000 | 1.000000 | **1.0000** | ∈[0.90,1.10] | PASS |
+| c | `journal_syncs` / action | 0.325448 | 0.249638 | **0.7671** | ≤1.10 | PASS（允许更少） |
+| d | audit fsync / action | 0.207031 | 0.141855 | **0.6852** | ≤1.10 | PASS（允许更少） |
+| e | 单次屏障成本 journal（pooled） | 1.4063ms | 1.5734ms | **1.1188** | ≥0.90 硬门 | PASS（上界仅解释） |
+| e | 单次屏障成本 audit（pooled） | 1.4172ms | 1.5552ms | **1.0974** | ≥0.90 硬门 | PASS（上界仅解释） |
+| g | 每屏障记录数 journal / audit | 2.032 / 4.830 | 2.650 / 7.049 | 1.3037 / 1.4595 | ≥1.00 | PASS（+30.4% / +45.9%，合批加深） |
+
+diff 仅 **4 文件**（`object_store.rs`、`object_store/metrics.rs`、`ownership/provider.rs`、`ownership/tests.rs`），
+不含 `src/authority/` 与 journal/audit/durability 路径；记录级计数两侧**逐腿完全相等**（24/24 腿
+`journal_appends/action` 均 0.661458、audit records/action 均 1.0000），不存在记录被跳过或「屏障被移除而
+记录在途」。单次屏障成本 B/A >1.10 的方向是「更贵」而非「更便宜」，不掩盖耐久违规。解释变量：
+`deferred_durability.pending_max` A 中位 96.5（47–175）/ B 154.0（125–196），两侧 `inline_total=0`。
+
+**不变量 47/47**（35 条冻结设计腿 + 12 条 kill-switch 补充腿）：wire bytes F1 json 312 / pb 40、L1 15627、
+B1 json 4940–5021 / pb 686、H1 20608525；rows 1 / 40 / 20 / 8625；审计链 47/47 **独立重算 payload SHA-256 +
+previous 指针**通过、`head==tail`（515–14,177 条）；`session_seats=0`、`active_permits=0`、
+`unknown_held_permits=0`；launcher stop 47/47 `clean` + `terminal_proof_written` + `unresolved_operations=false`，
+docker stop exit 0（47/47）；fixture 47/47 `complete`（threads=201 / messages=8625 / chars=20177069）；观测器
+三开关全 0；0 `outcome_unknown` / `session_moved` / `audit_unavailable` / 502 / 503（唯一拒绝类是 X1 c16 的 429）。
+
+**fencing 与崩溃恢复**：候选集成测试
+`ownership::tests::local_validation_passing_does_not_bypass_the_storage_fence` **PASS**——真实
+`LocalObjectStore` + `OwnershipAuthority` + `FencedStore`，撤销后本地校验仍通过但 `get`/`put`/`INSERT`
+全部被 `Fenced` 拒绝，新 lease `count(*)=0`。崩溃恢复：写入并 ACK → SIGSTOP launcher、SIGKILL 平台 →
+同卷直接重启 → 读回 `r76-acked`，审计链 459 条连续且 head==tail。撤销后分类：短语表 + Go 分类单测 PASS
+（→503 `sql_unavailable`），**真实 lease 撤销的端到端 HTTP 分类未演练**。
+
+**测试**：`cargo fmt --check` exit 0；`cargo clippy --all-targets --no-deps -D warnings` exit 0（仅上游
+`turso_core` 9 条警告）；`cargo test --lib` **705 passed / 0 failed / 10 ignored**；`ownership::tests`
+**16/16**（含 7 个新语义用例）；Go `TestSQLFailureClassification/ownership_fence` PASS。
+
+**判决**：**FAIL，不合入 `main`**。分支 `perf/r75-session-validation-local` @ `a655fa8` 保持未合入作为证据。
+R75 的 FAIL 判决不改写、不复用为收益。W1 是本轮唯一否决项，且其证据本身提示可能是测量功效问题
+（p=0.2853、差异在 diff 之外的 `query_ms`、W1 历史区间 0.83–1.45），但**冻结判据不含显著性豁免，不得由
+协调者推翻**；是否开新一轮高功效判据需另行归因。
+
+**未测 / 不可确认**：① 真实掉电未测（仅进程级 SIGKILL，页缓存不丢）；② 真实 lease 撤销的端到端 HTTP
+分类未演练；③ kill switch 延迟等价性不可确认（3 块的合并 p50 比值 0.786 / 0.718 / 1.129，换位即翻转，
+腿序效应主导；计数等价 20/20 是硬证据，也不宣称等价）；④ X1 c8 方差大（单腿 1,887–2,941 qps），不宣称
+并发收益；⑤ 单机 macOS + OrbStack、localhost、无 TLS，不构成容量/SLA 证明。
+
+**证据与清理**：`docs/performance-review/2026-11-06-r76-session-validation-local/`，约 39 MiB / 1,787 文件
+（`results.md`、`verdict.json`、`binaries.txt`、`gate0/`、`legs/`、`invariants/`、`fencing/`、`scripts/`）；
+其中 `criteria.json` / `protocol.md` 已在 `a215d35` 单独提交、本次未改动。审计原文 gzip + SHA 清单
+`invariants/audit-raw-manifest.txt`（47/47 重新独立核验通过）。48 份 `connection.json` 全部删除，目录内
+数量为 0；凭据扫描（`Bearer <token>`、`api_key`、`launch_token`、私钥头，**含 gzip 内容**）零命中。
+入库时 4 个 `.log`（1 个非空、3 个空）因仓库 `.gitignore` 含 `*.log` 改名为 `.txt`，逐一 SHA-256 不变。
 
 ## 代码约定
 

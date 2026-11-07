@@ -1,0 +1,58 @@
+[
+  {
+    "bytes": 323,
+    "duration_ns": 6020208,
+    "error": "",
+    "ok": true,
+    "status": 200
+  },
+  {
+    "bytes": 310,
+    "duration_ns": 5627000,
+    "error": "",
+    "ok": true,
+    "status": 200
+  },
+  {
+    "bytes": 312,
+    "duration_ns": 5984750,
+    "error": "",
+    "ok": true,
+    "status": 200
+  },
+  {
+    "bytes": 312,
+    "duration_ns": 5951917,
+    "error": "",
+    "ok": true,
+    "status": 200
+  },
+  {
+    "bytes": 324,
+    "duration_ns": 5822250,
+    "error": "",
+    "ok": true,
+    "status": 200
+  },
+  {
+    "bytes": 311,
+    "duration_ns": 6148250,
+    "error": "",
+    "ok": true,
+    "status": 200
+  },
+  {
+    "bytes": 312,
+    "duration_ns": 5943292,
+    "error": "",
+    "ok": true,
+    "status": 200
+  },
+  {
+    "bytes": 312,
+    "duration_ns": 5962708,
+    "error": "",
+    "ok": true,
+    "status": 200
+  }
+]

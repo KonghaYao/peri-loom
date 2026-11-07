@@ -1,0 +1,38 @@
+=== RUN   TestSQLFailureClassification
+=== RUN   TestSQLFailureClassification/duration_budget_settled
+=== RUN   TestSQLFailureClassification/duration_budget_rejected
+=== RUN   TestSQLFailureClassification/compute_budget
+=== RUN   TestSQLFailureClassification/result_row_budget
+=== RUN   TestSQLFailureClassification/result_byte_budget
+=== RUN   TestSQLFailureClassification/statement_byte_budget
+=== RUN   TestSQLFailureClassification/constraint
+=== RUN   TestSQLFailureClassification/parse_error
+=== RUN   TestSQLFailureClassification/writer_conflict
+=== RUN   TestSQLFailureClassification/admission_queue_full
+=== RUN   TestSQLFailureClassification/cold_load_over_budget
+=== RUN   TestSQLFailureClassification/session_capacity
+=== RUN   TestSQLFailureClassification/worker_session_capacity
+=== RUN   TestSQLFailureClassification/ownership_fence
+=== RUN   TestSQLFailureClassification/read_only
+=== RUN   TestSQLFailureClassification/unclassified_settled
+=== RUN   TestSQLFailureClassification/unclassified_rejected
+--- PASS: TestSQLFailureClassification (0.00s)
+    --- PASS: TestSQLFailureClassification/duration_budget_settled (0.00s)
+    --- PASS: TestSQLFailureClassification/duration_budget_rejected (0.00s)
+    --- PASS: TestSQLFailureClassification/compute_budget (0.00s)
+    --- PASS: TestSQLFailureClassification/result_row_budget (0.00s)
+    --- PASS: TestSQLFailureClassification/result_byte_budget (0.00s)
+    --- PASS: TestSQLFailureClassification/statement_byte_budget (0.00s)
+    --- PASS: TestSQLFailureClassification/constraint (0.00s)
+    --- PASS: TestSQLFailureClassification/parse_error (0.00s)
+    --- PASS: TestSQLFailureClassification/writer_conflict (0.00s)
+    --- PASS: TestSQLFailureClassification/admission_queue_full (0.00s)
+    --- PASS: TestSQLFailureClassification/cold_load_over_budget (0.00s)
+    --- PASS: TestSQLFailureClassification/session_capacity (0.00s)
+    --- PASS: TestSQLFailureClassification/worker_session_capacity (0.00s)
+    --- PASS: TestSQLFailureClassification/ownership_fence (0.00s)
+    --- PASS: TestSQLFailureClassification/read_only (0.00s)
+    --- PASS: TestSQLFailureClassification/unclassified_settled (0.00s)
+    --- PASS: TestSQLFailureClassification/unclassified_rejected (0.00s)
+PASS
+ok  	peri-loom/platform	0.239s

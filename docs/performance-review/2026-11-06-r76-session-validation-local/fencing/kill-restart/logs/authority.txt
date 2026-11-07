@@ -1,0 +1,2 @@
+level=info event=namespace_init namespace=Namespace { tenant: "local_default", database: "demo" } phase=PreflightFencing disposition=None state=Initializing
+level=info event=namespace_init namespace=Namespace { tenant: "local_default", database: "demo" } phase=ServiceBuild disposition=Committed state=Ready

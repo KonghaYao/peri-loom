@@ -1,0 +1,7 @@
+ownership::tests::local_session_validation_accepts_a_live_scoped_context: test
+ownership::tests::local_session_validation_refuses_a_revoked_generation: test
+ownership::tests::local_session_validation_refuses_an_expired_lease: test
+ownership::tests::local_transaction_validation_keeps_the_draining_rule: test
+ownership::tests::local_validation_passing_does_not_bypass_the_storage_fence: test
+ownership::tests::session_validation_kill_switch_restores_the_authority_round_trip: test
+ownership::tests::the_session_validation_switch_only_accepts_an_explicit_zero: test

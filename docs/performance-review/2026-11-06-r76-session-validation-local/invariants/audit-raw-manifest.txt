@@ -1,0 +1,16 @@
+# Audit record files after gzip: path sha256 lines bytes (verify_audit re-run below)
+legs/gate0/g0-a/audit/events.json d9f04aa03a453e2871290c813e0c188f72226d632b4b9e422bbec3d83cdb2764 515 202153
+legs/gate0/g0-b/audit/events.json 8ffbcb643cc78c3fc7640f733f2f39e858ceb50b54ac074ff1b8d2d1df2de089 515 202153
+legs/gate0/g0-b0/audit/events.json 3e3a99a71bc57d4a16ea765744e3a31bccaa6c7eaa9742b9d00160b9310e251c 515 202153
+legs/ks/k1-a1/audit/events.json 1478ea3ac0907258068d0c2c01717fd1f35f980a55629c139073254afd7ccd6c 836 328620
+legs/ks/k1-a2/audit/events.json b8b27e3e73af3c69508e038400de1e123a3fb101a231f1eac1b9d8a53881235a 836 328620
+legs/ks/k1-b1/audit/events.json 8c342c1abea02fe1c89a2f0040f4be1bcac518903b52ef8821e7846224cf49ea 836 328620
+legs/ks/k1-b2/audit/events.json e0eb2708904ffb9efabc4688ebb71099ab835044f121f3efce0a567f01b4127d 836 328620
+legs/ks/k2-a1/audit/events.json ab464b16e1692b767884a7ef52387ae24d48235c8947e765bd47e031a374f828 836 328620
+legs/ks/k2-a2/audit/events.json 08a72ab7b76334dbc5c662b1a346bbc24965ad1c31e8acbd3fcb760187055016 836 328620
+legs/ks/k2-b1/audit/events.json bd5d1eb83053a1da00355892b046cdab83f5a16088c7d7f8df99f9467542d4d7 836 328620
+legs/ks/k2-b2/audit/events.json 51f70a4871d1d9943541a22fbd4056e75116baf351883685ed73c48767f1f54f 836 328620
+legs/ks/k3-a1/audit/events.json de0fbf7c3acde17cae35df154f4ad66edff4b3b668c9bcbaa28aaa57709f5e01 836 328620
+legs/ks/k3-a2/audit/events.json dd16bf4706c5d3a9f77117ccb0a48014db84ab0d48c0cce7348546c5c8ee8714 836 328620
+legs/ks/k3-b1/audit/events.json e0713e11e30a786ffb08c2ea3906f1887f8122a35240c6da09e1921e60a72b8a 836 328620
+legs/ks/k3-b2/audit/events.json 62c05e591efba3437f0604c787f83c95eeca71ed6aa25abe184a21f637168567 836 328620

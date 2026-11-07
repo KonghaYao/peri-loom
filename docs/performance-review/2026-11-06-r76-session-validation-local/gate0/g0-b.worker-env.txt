@@ -1,0 +1,3 @@
+pid=12 exe=/usr/local/bin/peri-loom-v1-base PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 
+pid=27 exe=/usr/local/bin/peri-loom-v1-side PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 
+pid=32 exe=/usr/local/bin/peri-loom-v1-side PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 

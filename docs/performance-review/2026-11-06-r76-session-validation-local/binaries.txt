@@ -1,0 +1,77 @@
+R76 binary provenance and identity
+==================================
+
+Build date (UTC): 2026-11-07
+Host: macOS 26.5.1 arm64, 24 GiB RAM; Docker VM 10 CPU / 12 GiB.
+Repo HEAD at verification start: a215d35 (R76 criteria freeze commit).
+
+Source trees (exported with `git archive`, never checked out in the project worktree):
+
+  base  : git archive 174cfc3a28d69296ad09ef68b94fcafbef2b1d70 -> /private/tmp/r76-src-base
+  cand  : git archive a655fa88f4be2a98365b494518c50e47d2f759f1 -> /private/tmp/r76-src-cand
+
+Turso submodule: /Users/kk/code/peri-loom/prototypes/p0/turso at gitlink
+24a3a4609683b73935888f8bc30b47727d100aa8 (verified with `git -C ... rev-parse HEAD`),
+bind-mounted read-only into each build container at /src/prototypes/p0/turso.
+
+Rust build container: image rust:1.98-bookworm (same image R75 used),
+CARGO_HOME=/cargo (volume peri-v1-cargo-registry-r2),
+CARGO_TARGET_DIR=/target (volume peri-rust-target),
+RUSTUP_TOOLCHAIN=1.98.1-aarch64-unknown-linux-gnu,
+`cargo build --release --locked --offline --bin peri-loom-v1`.
+
+Go platform build: go1.27.3 darwin/arm64 toolchain, target linux/arm64,
+`CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath ./cmd/peri-platform`,
+built from a `git clone --shared` of the repository checked out at 174cfc3
+(/private/tmp/r76-git-base) so the Go VCS stamping is present
+(`vcs.revision=174cfc3a28d69296ad09ef68b94fcafbef2b1d70`, `vcs.modified=false`).
+A build from the `git archive` tree (no .git) produced 88ad6a1a... and does not
+carry the VCS stamp; it was rejected in favour of the stamped build.
+
+Identity (SHA-256)
+------------------
+
+  platform (both arms) : c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d
+                         expected c4d227c7...  -> MATCH
+  baseline worker      : 00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d
+                         expected 00f642d3...  -> MATCH (byte-identical to R75's base binary,
+                         including .text and .rodata section hashes)
+  candidate worker     : 1282a2e75ec27e9649a6c29452ab9474c9fa5e14761d72af19b898fc8b5e0b49
+                         expected a3eb90c5...  -> DIFFERENT (see below)
+
+Why the candidate SHA differs from R75's a3eb90c5...
+----------------------------------------------------
+
+R75 built the candidate first (binary timestamp 12:26 UTC) and the baseline
+after it (12:27 UTC) in the same /target volume. The baseline build recompiled
+`turso_core` and replaced `libturso_core-1b0959434ef65e0c.rlib` (mtime
+2026-11-07 12:27:22 UTC), so R75's candidate binary was linked against an
+earlier, now-overwritten turso rlib. Rebuilding the candidate today links
+against the current rlib.
+
+Evidence that this is the whole story:
+  * rebuilding the baseline today reproduces 00f642d3... byte-for-byte,
+    including identical .text and .rodata section hashes -> the build
+    environment (toolchain, flags, path /src/prototypes/v1) matches R75's;
+  * candidate rebuild is deterministic given the same dependency rlibs: two
+    independent `cargo clean -p peri-loom-v1 --release` + rebuild runs against
+    the shared /target produced 1282a2e7... both times (17.01 s and 16.15 s);
+    one earlier build from a *fresh* target directory (which recompiled
+    turso_core) produced yet another hash (70917f2c...), confirming the hash
+    follows the dependency compilation rather than the candidate source;
+  * `strings` diff between R75's candidate and this candidate has 710
+    differing lines, all of which are turso_core monomorphisation symbols
+    carrying `.llvm.<hash>` suffixes (the dependency compilation's internal
+    symbol hash); no other string differs;
+  * `strings | grep -c PERI_SESSION_VALIDATION_LOCAL` = 0 for the baseline,
+    1 for the candidate (expected).
+
+Per the R76 criteria §8.6, a candidate SHA that differs from R75's means the
+fencing / crash-restart / test evidence may NOT be carried over by binary
+identity. Those items are therefore re-run in this round (see fencing/ and
+results.md §7).
+
+Per-leg identity: every leg records the container-side `sha256sum` of the
+platform, the baseline worker and the side worker in legs/<group>/<leg>/binaries.txt;
+collect_invariants.py fails any leg whose worker/platform SHA differs from the
+values above.

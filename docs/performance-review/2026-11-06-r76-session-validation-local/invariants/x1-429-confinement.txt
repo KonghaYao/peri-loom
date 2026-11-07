@@ -1,0 +1,10 @@
+leg x1_rejected leg_rejected c8_429 reasons verdict
+r1-a1 66 66 0 {'rate_limit': 66} OK
+r1-b1 93 93 0 {'rate_limit': 93} OK
+r1-b2 81 81 0 {'rate_limit': 81} OK
+r1-a2 66 66 0 {'rate_limit': 66} OK
+r2-a1 57 57 0 {'rate_limit': 57} OK
+r2-b1 86 86 0 {'rate_limit': 86} OK
+r2-b2 82 82 0 {'rate_limit': 82} OK
+r2-a2 70 70 0 {'rate_limit': 70} OK
+ALL_REJECTIONS_CONFINED_TO_X1_C16: True

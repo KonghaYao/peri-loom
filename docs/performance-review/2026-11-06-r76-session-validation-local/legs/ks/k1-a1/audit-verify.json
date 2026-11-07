@@ -1,0 +1,19 @@
+{
+  "chain_ok": true,
+  "errors": [],
+  "files": [
+    "events.json"
+  ],
+  "first_previous": "0000000000000000000000000000000000000000000000000000000000000000",
+  "head": {
+    "hash": "665f212d2a0392efdc4cbd45f3bcd22b96f740748998a897f0c0953a8a723f81",
+    "sequence": 836,
+    "version": 1
+  },
+  "head_matches_tail": true,
+  "last": {
+    "hash": "665f212d2a0392efdc4cbd45f3bcd22b96f740748998a897f0c0953a8a723f81",
+    "sequence": 836
+  },
+  "records": 836
+}

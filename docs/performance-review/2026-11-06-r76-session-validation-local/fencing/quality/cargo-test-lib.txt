@@ -1,0 +1,6 @@
+test wal::truncate_tests::three_hundred_legacy_receipts_still_accept_an_ordinary_append ... ok
+test runtime::tests::concurrent_openers_split_on_the_load_budget ... ok
+test authority::branch::tests::archived_receipt_pages_survive_gc_and_old_index_readers ... ok
+
+test result: ok. 705 passed; 0 failed; 10 ignored; 0 measured; 0 filtered out; finished in 79.24s
+

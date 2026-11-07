@@ -1,0 +1,36 @@
+legs: 35 bad: []
+groups: {'gate0': 3, 'main': 24, 'reg': 8}
+
+response bytes / rows / verdict per scenario-protocol (leg counts):
+  ('B1.batch-20', 'json-pipeline') bytes {5021: 1, 4975: 1, 4993: 1, 4940: 1, 4973: 2, 5012: 1, 4944: 1} rows {20: 8} verdict {'PASS': 8}
+  ('B1.batch-20', 'protobuf-pipeline') bytes {686: 8} rows {20: 8} verdict {'PASS': 8}
+  ('F1.select-1', 'json-pipeline') bytes {312: 24} rows {1: 24} verdict {'PASS': 24}
+  ('F1.select-1', 'protobuf-pipeline') bytes {40: 24} rows {1: 24} verdict {'PASS': 24}
+  ('H1.content-20mb', 'json-cursor') bytes {20608525: 8} rows {8625: 8} verdict {'PASS': 8}
+  ('L1.list-20', 'json-pipeline') bytes {15627: 24} rows {40: 24} verdict {'PASS': 24}
+  ('W1.insert', 'json-pipeline') bytes {252: 8} rows {0: 8} verdict {'—': 8}
+
+audit chains:
+  legs with audit: 35 all chain_ok: True all head==tail: True
+  records min/max: 515 14177
+
+seats/permits:
+  all zero: True
+
+stops: {'clean': 35} unresolved false: True
+stop exits: {('g0-a', '0'): 1, ('g0-b', '0'): 1, ('g0-b0', '0'): 1, ('p1-a1', '0'): 1, ('p1-a2', '0'): 1, ('p1-b1', '0'): 1, ('p1-b2', '0'): 1, ('p2-a1', '0'): 1, ('p2-a2', '0'): 1, ('p2-b1', '0'): 1, ('p2-b2', '0'): 1, ('p3-a1', '0'): 1, ('p3-a2', '0'): 1, ('p3-b1', '0'): 1, ('p3-b2', '0'): 1, ('p4-a1', '0'): 1, ('p4-a2', '0'): 1, ('p4-b1', '0'): 1, ('p4-b2', '0'): 1, ('p5-a1', '0'): 1, ('p5-a2', '0'): 1, ('p5-b1', '0'): 1, ('p5-b2', '0'): 1, ('p6-a1', '0'): 1, ('p6-a2', '0'): 1, ('p6-b1', '0'): 1, ('p6-b2', '0'): 1, ('r1-a1', '0'): 1, ('r1-a2', '0'): 1, ('r1-b1', '0'): 1, ('r1-b2', '0'): 1, ('r2-a1', '0'): 1, ('r2-a2', '0'): 1, ('r2-b1', '0'): 1, ('r2-b2', '0'): 1}
+
+observers: {(('PERI_COMPLETION_JOURNAL', '0'), ('PERI_DURABILITY_OBSERVER', '0'), ('PERI_SQL_OPEN_OBSERVER', '0')): 35}
+
+rejections:
+  reg r1-a1 rejected 66 errors {'quota_exceeded': 66} reasons {'rate_limit': 66} x1 429 55
+  reg r1-a2 rejected 66 errors {'quota_exceeded': 66} reasons {'rate_limit': 66} x1 429 45
+  reg r1-b1 rejected 93 errors {'quota_exceeded': 93} reasons {'rate_limit': 93} x1 429 80
+  reg r1-b2 rejected 81 errors {'quota_exceeded': 81} reasons {'rate_limit': 81} x1 429 62
+  reg r2-a1 rejected 57 errors {'quota_exceeded': 57} reasons {'rate_limit': 57} x1 429 33
+  reg r2-a2 rejected 70 errors {'quota_exceeded': 70} reasons {'rate_limit': 70} x1 429 56
+  reg r2-b1 rejected 86 errors {'quota_exceeded': 86} reasons {'rate_limit': 86} x1 429 65
+  reg r2-b2 rejected 82 errors {'quota_exceeded': 82} reasons {'rate_limit': 82} x1 429 66
+
+fixture complete: True
+warnings: []

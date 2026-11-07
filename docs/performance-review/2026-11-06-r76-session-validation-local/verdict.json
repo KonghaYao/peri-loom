@@ -1,0 +1,393 @@
+{
+  "base_commit": "174cfc3a28d69296ad09ef68b94fcafbef2b1d70",
+  "binaries": {
+    "base_worker_sha256": "00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d",
+    "candidate_matches_r75_expected": false,
+    "candidate_worker_sha256": "1282a2e75ec27e9649a6c29452ab9474c9fa5e14761d72af19b898fc8b5e0b49",
+    "mismatch_reason": "R75 candidate linked an earlier turso_core rlib that its later baseline build overwrote; this round links both arms against the current rlib. Baseline rebuild reproduces 00f642d3 byte-identically; candidate rebuild deterministic (two runs 1282a2e7). Strings diff vs R75 candidate is 710 turso .llvm.<hash> suffixes only. Per criteria 8.6 fencing/crash/tests were re-run.",
+    "platform_sha256": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d"
+  },
+  "candidate_commit": "a655fa88f4be2a98365b494518c50e47d2f759f1",
+  "criteria": {
+    "criteria_json_sha256": "1f449460c1d0123006320ba0b6149ec8d94f53a5064c156129c05467591c23be",
+    "frozen_at_utc": "2026-11-07T13:22:18Z",
+    "legs_at_freeze": 0,
+    "protocol_md_sha256": "c9e96f10eb2fde87c206c2ec1a6db29317295993e7a52f9e23f2a00a6f3c926c",
+    "task_brief_expected_rule": "brief said <=0.90 and CI upper <1; frozen criteria say <=0.80 and CI upper <0.90; frozen text used"
+  },
+  "durability": {
+    "all_pass": true,
+    "clauses": {
+      "a_journal_appends_per_action": {
+        "a": 0.6614583333333334,
+        "b": 0.6614583333333334,
+        "pass": true,
+        "ratio": 1.0
+      },
+      "b_audit_records_per_action": {
+        "a": 1.0,
+        "b": 1.0,
+        "pass": true,
+        "ratio": 1.0
+      },
+      "c_journal_syncs_per_action": {
+        "a": 0.32544849537037035,
+        "b": 0.24963831018518517,
+        "pass": true,
+        "ratio": 0.7670593465214492
+      },
+      "d_audit_fsync_per_action": {
+        "a": 0.20703125,
+        "b": 0.14185474537037038,
+        "pass": true,
+        "ratio": 0.6851851851851852
+      },
+      "e_per_barrier_cost": {
+        "audit": {
+          "a_ms": 1.4171723717679945,
+          "b_ms": 1.5551777302396737,
+          "ratio": 1.0973807853024333
+        },
+        "journal": {
+          "a_ms": 1.4062516190264502,
+          "b_ms": 1.5733532381918283,
+          "ratio": 1.1188276812659335
+        },
+        "pass": true
+      },
+      "g_records_per_barrier": {
+        "audit": {
+          "a": 4.830188679245283,
+          "b": 7.049464558898521,
+          "ratio": 1.4594594594594594
+        },
+        "journal": {
+          "a": 2.0324516559235386,
+          "b": 2.6496667632570268,
+          "ratio": 1.3036800927267458
+        },
+        "pass": true
+      }
+    },
+    "deferred_pending_max": {
+      "a_median": 96.5,
+      "a_range": [
+        47,
+        175
+      ],
+      "b_median": 154.0,
+      "b_range": [
+        125,
+        196
+      ],
+      "inline_total": 0
+    },
+    "per_action": {
+      "a_audit_fsyncs": 0.20703125,
+      "a_audit_records": 1.0,
+      "a_journal_appends": 0.6614583333333334,
+      "a_journal_syncs": 0.32544849537037035,
+      "b_audit_fsyncs": 0.14185474537037038,
+      "b_audit_records": 1.0,
+      "b_journal_appends": 0.6614583333333334,
+      "b_journal_syncs": 0.24963831018518517
+    }
+  },
+  "evidence_dir": "docs/performance-review/2026-11-06-r76-session-validation-local/",
+  "failed_items": [
+    "regression_gate.W1.insert (ratio 1.1429 > 1.10)"
+  ],
+  "fencing": {
+    "code_path": "fencing/code-path.txt",
+    "e2e_revoke_classification": "not exercised (no external revoke entry point); covered by phrase table + Go TestSQLFailureClassification/ownership_fence PASS",
+    "integration_test": "ownership::tests::local_validation_passing_does_not_bypass_the_storage_fence PASS",
+    "kill_restart": "acked row readable after SIGKILL; audit chain 459 records head==tail; seats/permits 0",
+    "kill_switch_count": "candidate flag=0 20 == baseline 20",
+    "kill_switch_latency": "inconclusive: block ratios 0.786/0.718/1.129 flip with leg order; per-block first legs 1.03-1.24ms vs later 0.64-0.79ms"
+  },
+  "gate0": {
+    "g0-a": {
+      "commands": {
+        "validate_session": 20
+      },
+      "requests": 20,
+      "status": {
+        "200": 20
+      },
+      "validate_session": 20,
+      "worker_env": [
+        "pid=12 exe=/usr/local/bin/peri-loom-v1-base PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 ",
+        "pid=27 exe=/usr/local/bin/peri-loom-v1-side PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 ",
+        "pid=32 exe=/usr/local/bin/peri-loom-v1-side PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 "
+      ]
+    },
+    "g0-b": {
+      "commands": {
+        "validate_lease": 1
+      },
+      "requests": 20,
+      "status": {
+        "200": 20
+      },
+      "validate_session": 0,
+      "worker_env": [
+        "pid=12 exe=/usr/local/bin/peri-loom-v1-base PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 ",
+        "pid=27 exe=/usr/local/bin/peri-loom-v1-side PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 ",
+        "pid=32 exe=/usr/local/bin/peri-loom-v1-side PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 "
+      ]
+    },
+    "g0-b0": {
+      "commands": {
+        "validate_session": 20
+      },
+      "requests": 20,
+      "status": {
+        "200": 20
+      },
+      "validate_session": 20,
+      "worker_env": [
+        "pid=12 exe=/usr/local/bin/peri-loom-v1-base PERI_SESSION_VALIDATION_LOCAL=0 PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 ",
+        "pid=26 exe=/usr/local/bin/peri-loom-v1-side PERI_SESSION_VALIDATION_LOCAL=0 PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 ",
+        "pid=31 exe=/usr/local/bin/peri-loom-v1-side PERI_SESSION_VALIDATION_LOCAL=0 PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 "
+      ]
+    }
+  },
+  "invariants": {
+    "all_pass": true,
+    "bad": [],
+    "legs_frozen_design": 35,
+    "legs_total_including_killswitch": 47
+  },
+  "main": {
+    "L1.list-20/json-pipeline": {
+      "a_p50_ms": 1.275896,
+      "b_p50_ms": 1.1993749999999999,
+      "bootstrap_95ci": [
+        0.8749342001576045,
+        1.0241677414770498
+      ],
+      "futility_median_first3": 0.9731818286235893,
+      "mann_whitney_p": 2.3040413033694014e-12,
+      "median_ratio": 0.959417358983427,
+      "pair_ratios": [
+        0.9731818286235893,
+        1.013997105945179,
+        0.877395790523877,
+        0.9456528893432646,
+        0.8174628412575193,
+        1.0650746895893026
+      ],
+      "pairs_below_one": 4
+    },
+    "json-pipeline": {
+      "a_p50_ms": 0.7560005,
+      "b_p50_ms": 0.5294165,
+      "bootstrap_95ci": [
+        0.6283273793979468,
+        0.7721946591707659
+      ],
+      "futility_median_first3": 0.6405315036398628,
+      "mann_whitney_p": 1.2164686639198308e-97,
+      "median_ratio": 0.713753785432644,
+      "pair_ratios": [
+        0.6405315036398628,
+        0.7541083411433928,
+        0.5524192491334949,
+        0.7317708279486518,
+        0.7476579854687232,
+        0.6957367429166362
+      ],
+      "pairs_below_one": 6,
+      "verdict": {
+        "checks": {
+          "at_least_5_of_6_below_1.00": true,
+          "bootstrap_upper_lt_0.90": true,
+          "mann_whitney_p_lt_0.01": true,
+          "median_le_0.80": true
+        },
+        "pass": true
+      }
+    },
+    "protobuf-pipeline": {
+      "a_p50_ms": 0.818521,
+      "b_p50_ms": 0.5082705000000001,
+      "bootstrap_95ci": [
+        0.5337814695219282,
+        0.7165065077737982
+      ],
+      "futility_median_first3": 0.6634697379936934,
+      "mann_whitney_p": 1.1383258056677022e-145,
+      "median_ratio": 0.6350703280605939,
+      "pair_ratios": [
+        0.6188100770578122,
+        0.6634697379936934,
+        0.7615806993586007,
+        0.6444453891405829,
+        0.4664679759558608,
+        0.625695266980605
+      ],
+      "pairs_below_one": 6,
+      "verdict": {
+        "checks": {
+          "at_least_5_of_6_below_1.00": true,
+          "bootstrap_upper_lt_0.90": true,
+          "mann_whitney_p_lt_0.01": true,
+          "median_le_0.80": true
+        },
+        "pass": true
+      }
+    }
+  },
+  "main_pass": true,
+  "overall": "FAIL",
+  "quality": {
+    "cargo_test_lib": "705 passed / 0 failed / 10 ignored",
+    "clippy_exit": 0,
+    "fmt_exit": 0,
+    "go_sql_failure": "PASS",
+    "ownership_tests": "16 passed / 0 failed"
+  },
+  "r75_verdict_unchanged": true,
+  "regression": {
+    "scenarios": {
+      "B1.batch-20/json": {
+        "a_p50": 3.870292,
+        "a_samples": 20,
+        "b_p50": 3.8101045,
+        "b_samples": 20,
+        "per_round": {
+          "r1": 0.9863416088538474,
+          "r2": 0.9458923979778681
+        },
+        "ratio": 0.9844488477871953
+      },
+      "B1.batch-20/protobuf": {
+        "a_p50": 3.9773545,
+        "a_samples": 20,
+        "b_p50": 3.105104,
+        "b_samples": 20,
+        "per_round": {
+          "r1": 0.9221368387416357,
+          "r2": 0.7562385615809227
+        },
+        "ratio": 0.7806958117512532
+      },
+      "H1.content-20mb/json-cursor": {
+        "a_p50": 61.0144375,
+        "a_samples": 20,
+        "b_p50": 54.546563,
+        "b_samples": 20,
+        "per_round": {
+          "r1": 0.9071298625057498,
+          "r2": 0.8932721866033756
+        },
+        "ratio": 0.8939943599414483
+      },
+      "W1.insert/json": {
+        "a_p50": 20.1794585,
+        "a_samples": 20,
+        "b_p50": 23.0627085,
+        "b_samples": 20,
+        "per_round": {
+          "r1": 1.185567008672784,
+          "r2": 1.0882144200236952
+        },
+        "ratio": 1.1428804444876457
+      },
+      "X1.concurrency/c8-qps": {
+        "a_median_qps": 2086.9565217391305,
+        "a_qps": [
+          2000.0,
+          2941.176470588235,
+          1960.7843137254904,
+          2173.913043478261
+        ],
+        "b_median_qps": 2478.5801713586293,
+        "b_qps": [
+          2631.5789473684213,
+          1886.7924528301887,
+          2941.176470588235,
+          2325.5813953488373
+        ],
+        "c16_429": {
+          "r1-a1": 55,
+          "r1-a2": 45,
+          "r1-b1": 80,
+          "r1-b2": 62,
+          "r2-a1": 33,
+          "r2-a2": 56,
+          "r2-b1": 65,
+          "r2-b2": 66
+        },
+        "c8_ratio": 1.1876529987760098
+      },
+      "sustained-c8/qps": {
+        "a_median_qps": 1544.417,
+        "b_median_qps": 1564.6970000000001,
+        "legs": {
+          "r1-a1": {
+            "failures": 0,
+            "qps": 1540.363,
+            "status": {
+              "200": 3200
+            }
+          },
+          "r1-a2": {
+            "failures": 0,
+            "qps": 1539.893,
+            "status": {
+              "200": 3200
+            }
+          },
+          "r1-b1": {
+            "failures": 0,
+            "qps": 1562.218,
+            "status": {
+              "200": 3200
+            }
+          },
+          "r1-b2": {
+            "failures": 0,
+            "qps": 1583.923,
+            "status": {
+              "200": 3200
+            }
+          },
+          "r2-a1": {
+            "failures": 0,
+            "qps": 1548.471,
+            "status": {
+              "200": 3200
+            }
+          },
+          "r2-a2": {
+            "failures": 0,
+            "qps": 1549.327,
+            "status": {
+              "200": 3200
+            }
+          },
+          "r2-b1": {
+            "failures": 0,
+            "qps": 1567.176,
+            "status": {
+              "200": 3200
+            }
+          },
+          "r2-b2": {
+            "failures": 0,
+            "qps": 1524.527,
+            "status": {
+              "200": 3200
+            }
+          }
+        },
+        "ratio": 1.0131311685898305
+      }
+    },
+    "w1_fail": true,
+    "w1_note": "pooled ratio 1.1429 > 1.10 (rounds 1.1856/1.0882 same direction); MW p=0.2853; worker query_ms +7.7% dominates; frozen gate has no significance/noise exemption; no retest (protocol only authorises retest on direction inconsistency)."
+  },
+  "round": "R76",
+  "slug": "session-validation-local"
+}

@@ -1,0 +1,3685 @@
+{
+  "bad": [
+    "p4-a1"
+  ],
+  "durability": {
+    "main": {
+      "a": {
+        "appends_per_action": 0.6614583333333334,
+        "audit_fsync_per_action": 0.1957465277777778,
+        "audit_records_per_action": 1.0,
+        "legs": 6,
+        "syncs_per_action": 0.3159722222222222
+      },
+      "b": {
+        "appends_per_action": 0.6614583333333334,
+        "audit_fsync_per_action": 0.1449652777777778,
+        "audit_records_per_action": 1.0,
+        "legs": 6,
+        "syncs_per_action": 0.2534722222222222
+      },
+      "ratios": {
+        "appends_per_action": 1.0,
+        "audit_fsync_per_action": 0.7405764966740577,
+        "audit_records_per_action": 1.0,
+        "syncs_per_action": 0.8021978021978022
+      }
+    },
+    "reg": {
+      "a": {
+        "appends_per_action": null,
+        "audit_fsync_per_action": null,
+        "audit_records_per_action": null,
+        "legs": 0,
+        "syncs_per_action": null
+      },
+      "b": {
+        "appends_per_action": null,
+        "audit_fsync_per_action": null,
+        "audit_records_per_action": null,
+        "legs": 0,
+        "syncs_per_action": null
+      }
+    }
+  },
+  "legs": [
+    {
+      "arm": "a",
+      "audit": {
+        "chain_ok": true,
+        "errors": [],
+        "files": [
+          "events.json"
+        ],
+        "first_previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": {
+          "hash": "fe8ca5e531e9aae879bd16132c4cae7551c49eccdfb8539f9bd335f79b60180a",
+          "sequence": 515,
+          "version": 1
+        },
+        "head_matches_tail": true,
+        "last": {
+          "hash": "fe8ca5e531e9aae879bd16132c4cae7551c49eccdfb8539f9bd335f79b60180a",
+          "sequence": 515
+        },
+        "records": 515
+      },
+      "driver_status": {
+        "exit-code-gate0": 0
+      },
+      "errors": [],
+      "group": "gate0",
+      "leg": "g0-a",
+      "metrics": {
+        "actions_delta": 63,
+        "active_permits": 0,
+        "appends_per_action": 0.6666666666666666,
+        "audit_fsync_delta": 15,
+        "audit_fsync_per_action": 0.23809523809523808,
+        "audit_records_delta": 63,
+        "audit_records_per_action": 1.0,
+        "deferred_durability": {
+          "enqueued_total": 110,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 25,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 21,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 1,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "errors_after": {},
+        "journal_appends_delta": 42,
+        "journal_syncs_delta": 20,
+        "rejected_after": 0,
+        "rejections_after": {},
+        "session_seats": 0,
+        "syncs_per_action": 0.31746031746031744,
+        "unknown_held_permits": 0
+      },
+      "observers": {
+        "PERI_COMPLETION_JOURNAL": "0",
+        "PERI_DURABILITY_OBSERVER": "0",
+        "PERI_SQL_OPEN_OBSERVER": "0"
+      },
+      "platform_sha": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d",
+      "quota_429_x1": 0,
+      "quota_rejections": 0,
+      "rows": [],
+      "settle_status": 0,
+      "stop": {
+        "deadline_ms": 2632634584,
+        "generation": "c23adcca503eebc08d97dba6b4da7df78d96ffdc97a1a6ac2e9166937860b9a9",
+        "outcome": "clean",
+        "reason": "terminal_proof_written",
+        "stages": [
+          {
+            "ack": true,
+            "argv_sha256": "73270b54a8e2ec29a417d7dc54d4ff35d86ffc6cd31debe4f1475ccb581bda6c",
+            "authority_lock": "dirty",
+            "cap_ms": 15000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "platform",
+            "pid": 17,
+            "waited_ms": 41.304769925773144,
+            "waits": [
+              {
+                "operation": "join",
+                "timeout_ms": 14996.651599183679
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "ffcc1133c014c8f1539fdfadf064d3f406af24d1c840df3907044d49ab12769c",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "0914b7d5209a1c54cd4377e5c2635381230f083a57c0980b85f2be233281a772",
+            "joined": true,
+            "name": "worker-a",
+            "pid": 27,
+            "waited_ms": 53.400568664073944,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12991.651854012161
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12991.646395996213
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "98d9e60844e85afde04845d58296241c7b96fcb02fc7331dd43dcf782680f615",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "681d461430c8ccb74a05e4f43951926f3b302ff9b5d98c6aa87a84d5cad4a3b3",
+            "joined": true,
+            "name": "worker-b",
+            "pid": 32,
+            "waited_ms": 134.9082668311894,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12991.5112699382
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12991.422227118164
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "dff6e21ef1bc15f6dc9a84323d10411938f0df5d8136343abca0a11d8dd0ef70",
+            "authority_lock": "clean",
+            "cap_ms": 12000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "authority",
+            "pid": 12,
+            "waited_ms": 16.245623119175434,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 11995.821677148342
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 11995.023170951754
+              }
+            ]
+          }
+        ],
+        "unresolved_operations": false,
+        "version": 1
+      },
+      "worker_sha": "00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d",
+      "x1_levels": {},
+      "x1_quota_artifact": false
+    },
+    {
+      "arm": "b",
+      "audit": {
+        "chain_ok": true,
+        "errors": [],
+        "files": [
+          "events.json"
+        ],
+        "first_previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": {
+          "hash": "a805b6ed8d675cd47cb555e21c6d930e5f30a03cdc9c27a7ecd45435c947ebbc",
+          "sequence": 515,
+          "version": 1
+        },
+        "head_matches_tail": true,
+        "last": {
+          "hash": "a805b6ed8d675cd47cb555e21c6d930e5f30a03cdc9c27a7ecd45435c947ebbc",
+          "sequence": 515
+        },
+        "records": 515
+      },
+      "driver_status": {
+        "exit-code-gate0": 0
+      },
+      "errors": [],
+      "group": "gate0",
+      "leg": "g0-b",
+      "metrics": {
+        "actions_delta": 63,
+        "active_permits": 0,
+        "appends_per_action": 0.6666666666666666,
+        "audit_fsync_delta": 16,
+        "audit_fsync_per_action": 0.25396825396825395,
+        "audit_records_delta": 63,
+        "audit_records_per_action": 1.0,
+        "deferred_durability": {
+          "enqueued_total": 110,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 20,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 21,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 1,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "errors_after": {},
+        "journal_appends_delta": 42,
+        "journal_syncs_delta": 18,
+        "rejected_after": 0,
+        "rejections_after": {},
+        "session_seats": 0,
+        "syncs_per_action": 0.2857142857142857,
+        "unknown_held_permits": 0
+      },
+      "observers": {
+        "PERI_COMPLETION_JOURNAL": "0",
+        "PERI_DURABILITY_OBSERVER": "0",
+        "PERI_SQL_OPEN_OBSERVER": "0"
+      },
+      "platform_sha": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d",
+      "quota_429_x1": 0,
+      "quota_rejections": 0,
+      "rows": [],
+      "settle_status": 0,
+      "stop": {
+        "deadline_ms": 2632656243,
+        "generation": "bb9aa704547c106eeaace2abc6624dee1d1e39f6bbb64b5397c2760ec96dc3f4",
+        "outcome": "clean",
+        "reason": "terminal_proof_written",
+        "stages": [
+          {
+            "ack": true,
+            "argv_sha256": "73270b54a8e2ec29a417d7dc54d4ff35d86ffc6cd31debe4f1475ccb581bda6c",
+            "authority_lock": "dirty",
+            "cap_ms": 15000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "platform",
+            "pid": 17,
+            "waited_ms": 36.32377414032817,
+            "waits": [
+              {
+                "operation": "join",
+                "timeout_ms": 14996.923518832773
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "0e5b21aa0916b6647f4320c75fed63c3855b46971a1088610d22fa55f07a9fd9",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "f97a10e77fe090f765f8a62bab6adc32316a7ccd8983a81d4cff8c32748769ed",
+            "joined": true,
+            "name": "worker-a",
+            "pid": 27,
+            "waited_ms": 133.36033886298537,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12994.09762211144
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12994.09312196076
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "fe6a69b38af4369075fbdca2ebb8d019540e8d7b01df1395d05d408d772c1c42",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "5e9af46c4e56c4f5e42f9beb01098057681536dfc115d5668982c09121dc3836",
+            "joined": true,
+            "name": "worker-b",
+            "pid": 32,
+            "waited_ms": 136.05352584272623,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12994.018620811403
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12993.768495041877
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "a034365b74fe8cc64c82c217b3d314aedcb493ef75816f34bd5d9c244c72ed81",
+            "authority_lock": "clean",
+            "cap_ms": 12000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "authority",
+            "pid": 12,
+            "waited_ms": 7.650431711226702,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 11996.794435195625
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 11996.332181151956
+              }
+            ]
+          }
+        ],
+        "unresolved_operations": false,
+        "version": 1
+      },
+      "worker_sha": "1282a2e75ec27e9649a6c29452ab9474c9fa5e14761d72af19b898fc8b5e0b49",
+      "x1_levels": {},
+      "x1_quota_artifact": false
+    },
+    {
+      "arm": "b0",
+      "audit": {
+        "chain_ok": true,
+        "errors": [],
+        "files": [
+          "events.json"
+        ],
+        "first_previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": {
+          "hash": "9e103819abb1197dbd3a39b4ecea198efc0a4033082450cb64cdbd3a623e0520",
+          "sequence": 515,
+          "version": 1
+        },
+        "head_matches_tail": true,
+        "last": {
+          "hash": "9e103819abb1197dbd3a39b4ecea198efc0a4033082450cb64cdbd3a623e0520",
+          "sequence": 515
+        },
+        "records": 515
+      },
+      "driver_status": {
+        "exit-code-gate0": 0
+      },
+      "errors": [],
+      "group": "gate0",
+      "leg": "g0-b0",
+      "metrics": {
+        "actions_delta": 63,
+        "active_permits": 0,
+        "appends_per_action": 0.6666666666666666,
+        "audit_fsync_delta": 19,
+        "audit_fsync_per_action": 0.30158730158730157,
+        "audit_records_delta": 63,
+        "audit_records_per_action": 1.0,
+        "deferred_durability": {
+          "enqueued_total": 110,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 25,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 21,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 1,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "errors_after": {},
+        "journal_appends_delta": 42,
+        "journal_syncs_delta": 26,
+        "rejected_after": 0,
+        "rejections_after": {},
+        "session_seats": 0,
+        "syncs_per_action": 0.4126984126984127,
+        "unknown_held_permits": 0
+      },
+      "observers": {
+        "PERI_COMPLETION_JOURNAL": "0",
+        "PERI_DURABILITY_OBSERVER": "0",
+        "PERI_SQL_OPEN_OBSERVER": "0"
+      },
+      "platform_sha": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d",
+      "quota_429_x1": 0,
+      "quota_rejections": 0,
+      "rows": [],
+      "settle_status": 0,
+      "stop": {
+        "deadline_ms": 2632672984,
+        "generation": "8adb02dde05c22591ccecb6464dcd8441c189401147215f591b18e0719b7233e",
+        "outcome": "clean",
+        "reason": "terminal_proof_written",
+        "stages": [
+          {
+            "ack": true,
+            "argv_sha256": "73270b54a8e2ec29a417d7dc54d4ff35d86ffc6cd31debe4f1475ccb581bda6c",
+            "authority_lock": "dirty",
+            "cap_ms": 15000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "platform",
+            "pid": 17,
+            "waited_ms": 37.59416006505489,
+            "waits": [
+              {
+                "operation": "join",
+                "timeout_ms": 14996.621598955244
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "6aded104323fd27de499cf0d683588f83262ad652880f23a9c485fea9f178d63",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "2854a0e02ab75c292f78deff563f9825bdaa910abb841142354377f7b359e052",
+            "joined": true,
+            "name": "worker-a",
+            "pid": 26,
+            "waited_ms": 47.70381934940815,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12993.688452988863
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12993.683702778071
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "c4cbe61d8d090a8f07a6c074cf0e462b34ad42803cb7a3db4b4acae985685b0b",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "38601265b7de84113621e161b934b83bdaf7b03270ba37ed4744e4467aea1f08",
+            "joined": true,
+            "name": "worker-b",
+            "pid": 31,
+            "waited_ms": 81.10782224684954,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12993.609244003892
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12993.484617676586
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "3d80e34ce09fa63ed089b8dd309e6387d5b17e6483818cd6854aeeb8d70a73fc",
+            "authority_lock": "clean",
+            "cap_ms": 12000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "authority",
+            "pid": 12,
+            "waited_ms": 11.808964889496565,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 11996.056095231324
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 11995.614175219089
+              }
+            ]
+          }
+        ],
+        "unresolved_operations": false,
+        "version": 1
+      },
+      "worker_sha": "1282a2e75ec27e9649a6c29452ab9474c9fa5e14761d72af19b898fc8b5e0b49",
+      "x1_levels": {},
+      "x1_quota_artifact": false
+    },
+    {
+      "arm": "a",
+      "audit": {
+        "chain_ok": true,
+        "errors": [],
+        "files": [
+          "events.json"
+        ],
+        "first_previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": {
+          "hash": "3ab47cf0347eec82b292015e693110e69138059a50d479b0cd3c1a59524ff281",
+          "sequence": 1604,
+          "version": 1
+        },
+        "head_matches_tail": true,
+        "last": {
+          "hash": "3ab47cf0347eec82b292015e693110e69138059a50d479b0cd3c1a59524ff281",
+          "sequence": 1604
+        },
+        "records": 1604
+      },
+      "driver_status": {
+        "exit-code-f1-json": 0,
+        "exit-code-f1-pb": 0,
+        "exit-code-l1-json": 0
+      },
+      "errors": [],
+      "group": "main",
+      "leg": "p1-a1",
+      "metrics": {
+        "actions_delta": 1152,
+        "active_permits": 0,
+        "appends_per_action": 0.6614583333333334,
+        "audit_fsync_delta": 263,
+        "audit_fsync_per_action": 0.2282986111111111,
+        "audit_records_delta": 1152,
+        "audit_records_per_action": 1.0,
+        "deferred_durability": {
+          "enqueued_total": 1919,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 93,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 378,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 2,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "errors_after": {},
+        "journal_appends_delta": 762,
+        "journal_syncs_delta": 406,
+        "rejected_after": 0,
+        "rejections_after": {},
+        "session_seats": 0,
+        "syncs_per_action": 0.3524305555555556,
+        "unknown_held_permits": 0
+      },
+      "observers": {
+        "PERI_COMPLETION_JOURNAL": "0",
+        "PERI_DURABILITY_OBSERVER": "0",
+        "PERI_SQL_OPEN_OBSERVER": "0"
+      },
+      "platform_sha": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d",
+      "quota_429_x1": 0,
+      "quota_rejections": 0,
+      "rows": [
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 6.14125,
+          "median_ms": 0.677334,
+          "min_ms": 0.487,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.657041,
+          "protocol": "json-pipeline",
+          "query_ms": 0.014792,
+          "response_bytes": 312,
+          "round_medians_ms": [
+            0.677334
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 4.471333,
+          "median_ms": 1.0385,
+          "min_ms": 0.527,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.643917,
+          "protocol": "protobuf-pipeline",
+          "query_ms": 0.015916000000000003,
+          "response_bytes": 40,
+          "round_medians_ms": [
+            1.0385
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 8.4535,
+          "median_ms": 1.189458,
+          "min_ms": 0.801458,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.86125,
+          "protocol": "json-pipeline",
+          "query_ms": 0.110084,
+          "response_bytes": 15627,
+          "round_medians_ms": [
+            1.189458
+          ],
+          "rows": 40,
+          "samples": 125,
+          "scenario": "L1.list-20",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u5217\u8868 20 \u884c\uff08cwd \u547d\u4e2d\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        }
+      ],
+      "settle_status": 0,
+      "stop": {
+        "deadline_ms": 2632721474,
+        "generation": "8550e0946d49ca78d32bdf9d3bb023ea274185b020eea895257a3c25601661ee",
+        "outcome": "clean",
+        "reason": "terminal_proof_written",
+        "stages": [
+          {
+            "ack": true,
+            "argv_sha256": "73270b54a8e2ec29a417d7dc54d4ff35d86ffc6cd31debe4f1475ccb581bda6c",
+            "authority_lock": "dirty",
+            "cap_ms": 15000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "platform",
+            "pid": 16,
+            "waited_ms": 37.84399526193738,
+            "waits": [
+              {
+                "operation": "join",
+                "timeout_ms": 14996.388722676784
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "db1af17b0abed53db10d265a4dc8df4798cb07d169214ea9303207d75d8eb6e7",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "11232e3f6d7c8f184ac8459685364dd74bffd4a454957dbd521b445713f88a9a",
+            "joined": true,
+            "name": "worker-a",
+            "pid": 26,
+            "waited_ms": 85.92998376116157,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12992.227233015
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12992.220608051866
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "cddc4ae235833a8d24c98226ebbc2fe8f2228b4dde44eddd598095083b8eac8c",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "7fd5fb2f917838a3649869044f5b213805e76711ac48ad7d556fb63286dcd950",
+            "joined": true,
+            "name": "worker-b",
+            "pid": 31,
+            "waited_ms": 129.8417327925563,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12992.120065260679
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12991.906479932368
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "1f95c13a6dd49a48d6f743706b421581e99d01decb0e3544dae3e4178f9c7908",
+            "authority_lock": "clean",
+            "cap_ms": 12000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "authority",
+            "pid": 12,
+            "waited_ms": 7.6615577563643456,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 11997.010393999517
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 11996.400265023112
+              }
+            ]
+          }
+        ],
+        "unresolved_operations": false,
+        "version": 1
+      },
+      "worker_sha": "00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d",
+      "x1_levels": {},
+      "x1_quota_artifact": false
+    },
+    {
+      "arm": "a",
+      "audit": {
+        "chain_ok": true,
+        "errors": [],
+        "files": [
+          "events.json"
+        ],
+        "first_previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": {
+          "hash": "9d5bc4474f2c41b31aa91e3c4c2ef9f0a4487d59cdd29e3738e52b166ae8e824",
+          "sequence": 1604,
+          "version": 1
+        },
+        "head_matches_tail": true,
+        "last": {
+          "hash": "9d5bc4474f2c41b31aa91e3c4c2ef9f0a4487d59cdd29e3738e52b166ae8e824",
+          "sequence": 1604
+        },
+        "records": 1604
+      },
+      "driver_status": {
+        "exit-code-f1-json": 0,
+        "exit-code-f1-pb": 0,
+        "exit-code-l1-json": 0
+      },
+      "errors": [],
+      "group": "main",
+      "leg": "p1-a2",
+      "metrics": {
+        "actions_delta": 1152,
+        "active_permits": 0,
+        "appends_per_action": 0.6614583333333334,
+        "audit_fsync_delta": 222,
+        "audit_fsync_per_action": 0.19270833333333334,
+        "audit_records_delta": 1152,
+        "audit_records_per_action": 1.0,
+        "deferred_durability": {
+          "enqueued_total": 1919,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 100,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 378,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 2,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "errors_after": {},
+        "journal_appends_delta": 762,
+        "journal_syncs_delta": 355,
+        "rejected_after": 0,
+        "rejections_after": {},
+        "session_seats": 0,
+        "syncs_per_action": 0.3081597222222222,
+        "unknown_held_permits": 0
+      },
+      "observers": {
+        "PERI_COMPLETION_JOURNAL": "0",
+        "PERI_DURABILITY_OBSERVER": "0",
+        "PERI_SQL_OPEN_OBSERVER": "0"
+      },
+      "platform_sha": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d",
+      "quota_429_x1": 0,
+      "quota_rejections": 0,
+      "rows": [
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 5.971416,
+          "median_ms": 0.767708,
+          "min_ms": 0.49875,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 4.744125,
+          "protocol": "json-pipeline",
+          "query_ms": 0.016,
+          "response_bytes": 312,
+          "round_medians_ms": [
+            0.767708
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 5.8915,
+          "median_ms": 0.710083,
+          "min_ms": 0.484334,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.640583,
+          "protocol": "protobuf-pipeline",
+          "query_ms": 0.015041,
+          "response_bytes": 40,
+          "round_medians_ms": [
+            0.710083
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 6.815375,
+          "median_ms": 1.152209,
+          "min_ms": 0.796791,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.926208,
+          "protocol": "json-pipeline",
+          "query_ms": 0.118626,
+          "response_bytes": 15627,
+          "round_medians_ms": [
+            1.152209
+          ],
+          "rows": 40,
+          "samples": 125,
+          "scenario": "L1.list-20",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u5217\u8868 20 \u884c\uff08cwd \u547d\u4e2d\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        }
+      ],
+      "settle_status": 0,
+      "stop": {
+        "deadline_ms": 2632795393,
+        "generation": "4fb4ce1036fb210221052b8da0c4299264dc94697a609072c5ed360365307e5f",
+        "outcome": "clean",
+        "reason": "terminal_proof_written",
+        "stages": [
+          {
+            "ack": true,
+            "argv_sha256": "73270b54a8e2ec29a417d7dc54d4ff35d86ffc6cd31debe4f1475ccb581bda6c",
+            "authority_lock": "dirty",
+            "cap_ms": 15000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "platform",
+            "pid": 16,
+            "waited_ms": 38.90488017350435,
+            "waits": [
+              {
+                "operation": "join",
+                "timeout_ms": 14996.627762913704
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "d9e50c905d574f0f5d5dd14a1f9fc747565b054649b4731c6114c7dcc6eeb7da",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "dd031c4fd276f424ca7a6c772f2014a94c2ba201a34e0f0d07065ff3deb4a199",
+            "joined": true,
+            "name": "worker-a",
+            "pid": 24,
+            "waited_ms": 137.12031999602914,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12991.884470917284
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12991.877888329327
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "4a4e4bf029a8cbcaf4d9b2a6eefc031d00797d187cb55968c93119028c0ac93b",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "c4c553aa6b744070bb08e1d9281cd34413b3296e229de8b95792a9efcc07fce7",
+            "joined": true,
+            "name": "worker-b",
+            "pid": 29,
+            "waited_ms": 48.80038369446993,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12991.736720316112
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12991.590051911771
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "c43cf43e63eaeddc8709feb8abc424f9d1361aa0ac0bad03fd6b776323801d2e",
+            "authority_lock": "clean",
+            "cap_ms": 12000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "authority",
+            "pid": 12,
+            "waited_ms": 11.220805812627077,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 11996.827389113605
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 11996.289384085685
+              }
+            ]
+          }
+        ],
+        "unresolved_operations": false,
+        "version": 1
+      },
+      "worker_sha": "00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d",
+      "x1_levels": {},
+      "x1_quota_artifact": false
+    },
+    {
+      "arm": "b",
+      "audit": {
+        "chain_ok": true,
+        "errors": [],
+        "files": [
+          "events.json"
+        ],
+        "first_previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": {
+          "hash": "1209bc9e57328706ead3c6ac9f56c1cafea54f60470bb8b39a2e35847b14b345",
+          "sequence": 1604,
+          "version": 1
+        },
+        "head_matches_tail": true,
+        "last": {
+          "hash": "1209bc9e57328706ead3c6ac9f56c1cafea54f60470bb8b39a2e35847b14b345",
+          "sequence": 1604
+        },
+        "records": 1604
+      },
+      "driver_status": {
+        "exit-code-f1-json": 0,
+        "exit-code-f1-pb": 0,
+        "exit-code-l1-json": 0
+      },
+      "errors": [],
+      "group": "main",
+      "leg": "p1-b1",
+      "metrics": {
+        "actions_delta": 1152,
+        "active_permits": 0,
+        "appends_per_action": 0.6614583333333334,
+        "audit_fsync_delta": 205,
+        "audit_fsync_per_action": 0.1779513888888889,
+        "audit_records_delta": 1152,
+        "audit_records_per_action": 1.0,
+        "deferred_durability": {
+          "enqueued_total": 1919,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 183,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 378,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 2,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "errors_after": {},
+        "journal_appends_delta": 762,
+        "journal_syncs_delta": 328,
+        "rejected_after": 0,
+        "rejections_after": {},
+        "session_seats": 0,
+        "syncs_per_action": 0.2847222222222222,
+        "unknown_held_permits": 0
+      },
+      "observers": {
+        "PERI_COMPLETION_JOURNAL": "0",
+        "PERI_DURABILITY_OBSERVER": "0",
+        "PERI_SQL_OPEN_OBSERVER": "0"
+      },
+      "platform_sha": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d",
+      "quota_429_x1": 0,
+      "quota_rejections": 0,
+      "rows": [
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 5.988792,
+          "median_ms": 0.425375,
+          "min_ms": 0.311167,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.46425,
+          "protocol": "json-pipeline",
+          "query_ms": 0.014584,
+          "response_bytes": 312,
+          "round_medians_ms": [
+            0.425375
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 4.799417,
+          "median_ms": 0.585333,
+          "min_ms": 0.356875,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 2.762958,
+          "protocol": "protobuf-pipeline",
+          "query_ms": 0.015583,
+          "response_bytes": 40,
+          "round_medians_ms": [
+            0.585333
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 3.695416,
+          "median_ms": 1.089625,
+          "min_ms": 0.69975,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 2.742834,
+          "protocol": "json-pipeline",
+          "query_ms": 0.113459,
+          "response_bytes": 15627,
+          "round_medians_ms": [
+            1.089625
+          ],
+          "rows": 40,
+          "samples": 125,
+          "scenario": "L1.list-20",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u5217\u8868 20 \u884c\uff08cwd \u547d\u4e2d\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        }
+      ],
+      "settle_status": 0,
+      "stop": {
+        "deadline_ms": 2632745810,
+        "generation": "c620b2d031f2720586ad9004f5d8883dd5bf7b4cc764ea5b298c3157e067c001",
+        "outcome": "clean",
+        "reason": "terminal_proof_written",
+        "stages": [
+          {
+            "ack": true,
+            "argv_sha256": "73270b54a8e2ec29a417d7dc54d4ff35d86ffc6cd31debe4f1475ccb581bda6c",
+            "authority_lock": "dirty",
+            "cap_ms": 15000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "platform",
+            "pid": 16,
+            "waited_ms": 37.46353415772319,
+            "waits": [
+              {
+                "operation": "join",
+                "timeout_ms": 14996.819892898202
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "36c2b31a764c1f640b5585d2c8b977f357724aac23292f31dd71c4a69b8ae1db",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "d592219c671ef778ac7f5dd55b8457085e4ba173bdf2a3f28b7277182f3a0265",
+            "joined": true,
+            "name": "worker-a",
+            "pid": 25,
+            "waited_ms": 82.1434548124671,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12991.427602246404
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12991.420685313642
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "b8b2c64c6884f64c11be3bf34f0315d3155ec69af0459b82a2722788de524fea",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "349a61ab22a23e3c44fb1eade3eadd429b0d414719fd1553ac1eb7a075c41034",
+            "joined": true,
+            "name": "worker-b",
+            "pid": 30,
+            "waited_ms": 83.39000679552555,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12991.170933004469
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12991.165183018893
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "4ddf2cb48ceee19bcaba653c499eef846c0911a570222f12da4b89abf0c3378d",
+            "authority_lock": "clean",
+            "cap_ms": 12000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "authority",
+            "pid": 12,
+            "waited_ms": 12.61230418458581,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 11995.965427719057
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 11995.604341849685
+              }
+            ]
+          }
+        ],
+        "unresolved_operations": false,
+        "version": 1
+      },
+      "worker_sha": "1282a2e75ec27e9649a6c29452ab9474c9fa5e14761d72af19b898fc8b5e0b49",
+      "x1_levels": {},
+      "x1_quota_artifact": false
+    },
+    {
+      "arm": "b",
+      "audit": {
+        "chain_ok": true,
+        "errors": [],
+        "files": [
+          "events.json"
+        ],
+        "first_previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": {
+          "hash": "9395b9e814554d9803a253425c8ec0bea1add3cfd7aaeee15a08dba781171f0f",
+          "sequence": 1604,
+          "version": 1
+        },
+        "head_matches_tail": true,
+        "last": {
+          "hash": "9395b9e814554d9803a253425c8ec0bea1add3cfd7aaeee15a08dba781171f0f",
+          "sequence": 1604
+        },
+        "records": 1604
+      },
+      "driver_status": {
+        "exit-code-f1-json": 0,
+        "exit-code-f1-pb": 0,
+        "exit-code-l1-json": 0
+      },
+      "errors": [],
+      "group": "main",
+      "leg": "p1-b2",
+      "metrics": {
+        "actions_delta": 1152,
+        "active_permits": 0,
+        "appends_per_action": 0.6614583333333334,
+        "audit_fsync_delta": 171,
+        "audit_fsync_per_action": 0.1484375,
+        "audit_records_delta": 1152,
+        "audit_records_per_action": 1.0,
+        "deferred_durability": {
+          "enqueued_total": 1919,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 185,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 378,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 2,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "errors_after": {},
+        "journal_appends_delta": 762,
+        "journal_syncs_delta": 287,
+        "rejected_after": 0,
+        "rejections_after": {},
+        "session_seats": 0,
+        "syncs_per_action": 0.24913194444444445,
+        "unknown_held_permits": 0
+      },
+      "observers": {
+        "PERI_COMPLETION_JOURNAL": "0",
+        "PERI_DURABILITY_OBSERVER": "0",
+        "PERI_SQL_OPEN_OBSERVER": "0"
+      },
+      "platform_sha": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d",
+      "quota_429_x1": 0,
+      "quota_rejections": 0,
+      "rows": [
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 4.740708,
+          "median_ms": 0.527791,
+          "min_ms": 0.356417,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 2.525792,
+          "protocol": "json-pipeline",
+          "query_ms": 0.014375,
+          "response_bytes": 312,
+          "round_medians_ms": [
+            0.527791
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 5.091458,
+          "median_ms": 0.481125,
+          "min_ms": 0.348958,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.084625,
+          "protocol": "protobuf-pipeline",
+          "query_ms": 0.013791999999999999,
+          "response_bytes": 40,
+          "round_medians_ms": [
+            0.481125
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 8.077542,
+          "median_ms": 1.143417,
+          "min_ms": 0.675792,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.411208,
+          "protocol": "json-pipeline",
+          "query_ms": 0.114084,
+          "response_bytes": 15627,
+          "round_medians_ms": [
+            1.143417
+          ],
+          "rows": 40,
+          "samples": 125,
+          "scenario": "L1.list-20",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u5217\u8868 20 \u884c\uff08cwd \u547d\u4e2d\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        }
+      ],
+      "settle_status": 0,
+      "stop": {
+        "deadline_ms": 2632770058,
+        "generation": "544ab3dc6424f376270e728e9d1780c5331254af795a572e8a328e8426573a42",
+        "outcome": "clean",
+        "reason": "terminal_proof_written",
+        "stages": [
+          {
+            "ack": true,
+            "argv_sha256": "73270b54a8e2ec29a417d7dc54d4ff35d86ffc6cd31debe4f1475ccb581bda6c",
+            "authority_lock": "dirty",
+            "cap_ms": 15000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "platform",
+            "pid": 16,
+            "waited_ms": 40.279594250023365,
+            "waits": [
+              {
+                "operation": "join",
+                "timeout_ms": 14996.343263890594
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "d413fcb3eeb4a180b8cae015aa050e89ff5c53eb9c397734bff4a6ff595338e5",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "ca65ede67f569ce93753ab61101a12046c3e2e91d245b38af21e3cee3ad19240",
+            "joined": true,
+            "name": "worker-a",
+            "pid": 25,
+            "waited_ms": 133.32783291116357,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12991.45085318014
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12991.445186082274
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "e135cf24b393df5700a60abc1dd8acf9381dadb4a144bfa730ff47236f0539b6",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "2717850d242df5a685d0f04fc6dc9de896f0ba15b3f165e00f80a63f9f11c2de",
+            "joined": true,
+            "name": "worker-b",
+            "pid": 30,
+            "waited_ms": 29.13713501766324,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12991.209851112217
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12991.206726059318
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "de0cd48b24d5e35278edcb4c1eb5dce5821075390fe53a63a859aaa7c726a8bd",
+            "authority_lock": "clean",
+            "cap_ms": 12000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "authority",
+            "pid": 12,
+            "waited_ms": 12.371551245450974,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 11995.845135767013
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 11995.467132888734
+              }
+            ]
+          }
+        ],
+        "unresolved_operations": false,
+        "version": 1
+      },
+      "worker_sha": "1282a2e75ec27e9649a6c29452ab9474c9fa5e14761d72af19b898fc8b5e0b49",
+      "x1_levels": {},
+      "x1_quota_artifact": false
+    },
+    {
+      "arm": "a",
+      "audit": {
+        "chain_ok": true,
+        "errors": [],
+        "files": [
+          "events.json"
+        ],
+        "first_previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": {
+          "hash": "d52c420c4027888871246754f395fc1ea35d0eddee746293890cbe398809b379",
+          "sequence": 1604,
+          "version": 1
+        },
+        "head_matches_tail": true,
+        "last": {
+          "hash": "d52c420c4027888871246754f395fc1ea35d0eddee746293890cbe398809b379",
+          "sequence": 1604
+        },
+        "records": 1604
+      },
+      "driver_status": {
+        "exit-code-f1-json": 0,
+        "exit-code-f1-pb": 0,
+        "exit-code-l1-json": 0
+      },
+      "errors": [],
+      "group": "main",
+      "leg": "p2-a1",
+      "metrics": {
+        "actions_delta": 1152,
+        "active_permits": 0,
+        "appends_per_action": 0.6614583333333334,
+        "audit_fsync_delta": 229,
+        "audit_fsync_per_action": 0.1987847222222222,
+        "audit_records_delta": 1152,
+        "audit_records_per_action": 1.0,
+        "deferred_durability": {
+          "enqueued_total": 1919,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 95,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 378,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 2,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "errors_after": {},
+        "journal_appends_delta": 762,
+        "journal_syncs_delta": 361,
+        "rejected_after": 0,
+        "rejections_after": {},
+        "session_seats": 0,
+        "syncs_per_action": 0.3133680555555556,
+        "unknown_held_permits": 0
+      },
+      "observers": {
+        "PERI_COMPLETION_JOURNAL": "0",
+        "PERI_DURABILITY_OBSERVER": "0",
+        "PERI_SQL_OPEN_OBSERVER": "0"
+      },
+      "platform_sha": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d",
+      "quota_429_x1": 0,
+      "quota_rejections": 0,
+      "rows": [
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 6.500083,
+          "median_ms": 0.66775,
+          "min_ms": 0.458958,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 4.223792,
+          "protocol": "json-pipeline",
+          "query_ms": 0.015667,
+          "response_bytes": 312,
+          "round_medians_ms": [
+            0.66775
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 6.056208,
+          "median_ms": 0.941375,
+          "min_ms": 0.5065,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 2.983667,
+          "protocol": "protobuf-pipeline",
+          "query_ms": 0.015333000000000001,
+          "response_bytes": 40,
+          "round_medians_ms": [
+            0.941375
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 9.056834,
+          "median_ms": 1.228375,
+          "min_ms": 0.760625,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.494458,
+          "protocol": "json-pipeline",
+          "query_ms": 0.112126,
+          "response_bytes": 15627,
+          "round_medians_ms": [
+            1.228375
+          ],
+          "rows": 40,
+          "samples": 125,
+          "scenario": "L1.list-20",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u5217\u8868 20 \u884c\uff08cwd \u547d\u4e2d\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        }
+      ],
+      "settle_status": 0,
+      "stop": {
+        "deadline_ms": 2632820650,
+        "generation": "25f2f39a746bd5245e869cd88a455b70edadd8f0be974cf775597fd127cbd022",
+        "outcome": "clean",
+        "reason": "terminal_proof_written",
+        "stages": [
+          {
+            "ack": true,
+            "argv_sha256": "73270b54a8e2ec29a417d7dc54d4ff35d86ffc6cd31debe4f1475ccb581bda6c",
+            "authority_lock": "dirty",
+            "cap_ms": 15000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "platform",
+            "pid": 16,
+            "waited_ms": 36.46290069445968,
+            "waits": [
+              {
+                "operation": "join",
+                "timeout_ms": 14996.575179044157
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "b3d99f0d0a4213f4d8e0260d04d4b448c7afff9958b1c2e87132eff993c2518f",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "2eddf0684e5c0f4dbcd6576ea1248a0606ba2a33f57812d9aaa7c318b915a69f",
+            "joined": true,
+            "name": "worker-a",
+            "pid": 25,
+            "waited_ms": 89.86353315412998,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12991.646885871887
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12991.640343796462
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "a368eca4f382d9a589394928579c5a722ca0f3f8afbb0bc14819a079aafddf57",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "e4f0006a9eed4705564fd46099c882e83127b6e9ab49a767e1cbd569262013ff",
+            "joined": true,
+            "name": "worker-b",
+            "pid": 30,
+            "waited_ms": 88.38993730023503,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12991.561260074377
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12991.556217893958
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "942c377e429386556e043e06159c13bc5cb87988bea4555d32b91ace4d1c629e",
+            "authority_lock": "clean",
+            "cap_ms": 12000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "authority",
+            "pid": 12,
+            "waited_ms": 17.630986869335175,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 11996.177590917796
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 11995.61021104455
+              }
+            ]
+          }
+        ],
+        "unresolved_operations": false,
+        "version": 1
+      },
+      "worker_sha": "00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d",
+      "x1_levels": {},
+      "x1_quota_artifact": false
+    },
+    {
+      "arm": "a",
+      "audit": {
+        "chain_ok": true,
+        "errors": [],
+        "files": [
+          "events.json"
+        ],
+        "first_previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": {
+          "hash": "715f65d901622a4bc9e6f23bd02b5e05cc62729aa2d2f7a92e898dcb8c78684e",
+          "sequence": 1604,
+          "version": 1
+        },
+        "head_matches_tail": true,
+        "last": {
+          "hash": "715f65d901622a4bc9e6f23bd02b5e05cc62729aa2d2f7a92e898dcb8c78684e",
+          "sequence": 1604
+        },
+        "records": 1604
+      },
+      "driver_status": {
+        "exit-code-f1-json": 0,
+        "exit-code-f1-pb": 0,
+        "exit-code-l1-json": 0
+      },
+      "errors": [],
+      "group": "main",
+      "leg": "p2-a2",
+      "metrics": {
+        "actions_delta": 1152,
+        "active_permits": 0,
+        "appends_per_action": 0.6614583333333334,
+        "audit_fsync_delta": 172,
+        "audit_fsync_per_action": 0.14930555555555555,
+        "audit_records_delta": 1152,
+        "audit_records_per_action": 1.0,
+        "deferred_durability": {
+          "enqueued_total": 1919,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 175,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 378,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 1,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "errors_after": {},
+        "journal_appends_delta": 762,
+        "journal_syncs_delta": 302,
+        "rejected_after": 0,
+        "rejections_after": {},
+        "session_seats": 0,
+        "syncs_per_action": 0.2621527777777778,
+        "unknown_held_permits": 0
+      },
+      "observers": {
+        "PERI_COMPLETION_JOURNAL": "0",
+        "PERI_DURABILITY_OBSERVER": "0",
+        "PERI_SQL_OPEN_OBSERVER": "0"
+      },
+      "platform_sha": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d",
+      "quota_429_x1": 0,
+      "quota_rejections": 0,
+      "rows": [
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 9.257125,
+          "median_ms": 0.664583,
+          "min_ms": 0.479291,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 4.665084,
+          "protocol": "json-pipeline",
+          "query_ms": 0.014957999999999999,
+          "response_bytes": 312,
+          "round_medians_ms": [
+            0.664583
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 8.307166,
+          "median_ms": 0.835167,
+          "min_ms": 0.535584,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 6.132,
+          "protocol": "protobuf-pipeline",
+          "query_ms": 0.015917,
+          "response_bytes": 40,
+          "round_medians_ms": [
+            0.835167
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 7.787167,
+          "median_ms": 1.707375,
+          "min_ms": 0.828167,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 5.437334,
+          "protocol": "json-pipeline",
+          "query_ms": 0.111501,
+          "response_bytes": 15627,
+          "round_medians_ms": [
+            1.707375
+          ],
+          "rows": 40,
+          "samples": 125,
+          "scenario": "L1.list-20",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u5217\u8868 20 \u884c\uff08cwd \u547d\u4e2d\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        }
+      ],
+      "settle_status": 0,
+      "stop": {
+        "deadline_ms": 2632896497,
+        "generation": "2b1ad61031873a01ba16b386e646dd865d63433774ae5a0a80a6b63fc3da3a1b",
+        "outcome": "clean",
+        "reason": "terminal_proof_written",
+        "stages": [
+          {
+            "ack": true,
+            "argv_sha256": "73270b54a8e2ec29a417d7dc54d4ff35d86ffc6cd31debe4f1475ccb581bda6c",
+            "authority_lock": "dirty",
+            "cap_ms": 15000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "platform",
+            "pid": 16,
+            "waited_ms": 38.11174910515547,
+            "waits": [
+              {
+                "operation": "join",
+                "timeout_ms": 14996.48388568312
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "c12c718f3c3fb7d720f7dffccc813a899deb8b15adf79362d235b9c0c7386662",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "c891edb31c46ddffcfad53a056d9303c117530d12e091d25034ee52aba74722d",
+            "joined": true,
+            "name": "worker-a",
+            "pid": 27,
+            "waited_ms": 135.4518891312182,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12991.527010221034
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12991.522135213017
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "2a24257e7fe69763e0412ac284c6401ac046c18248082c2a09980a2381e7f98e",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "b79ee689c77d74d9b23d6845a36da745405eb4b19e57cf8da84816d53703be12",
+            "joined": true,
+            "name": "worker-b",
+            "pid": 32,
+            "waited_ms": 50.62419082969427,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12991.431592032313
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12991.276508197188
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "566b55ebd4b8f16a87da867d6cf46a8a28d49dee4c1e66c15bbeb0df45dfa101",
+            "authority_lock": "clean",
+            "cap_ms": 12000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "authority",
+            "pid": 12,
+            "waited_ms": 16.443060245364904,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 11996.317218057811
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 11995.50362676382
+              }
+            ]
+          }
+        ],
+        "unresolved_operations": false,
+        "version": 1
+      },
+      "worker_sha": "00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d",
+      "x1_levels": {},
+      "x1_quota_artifact": false
+    },
+    {
+      "arm": "b",
+      "audit": {
+        "chain_ok": true,
+        "errors": [],
+        "files": [
+          "events.json"
+        ],
+        "first_previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": {
+          "hash": "87eb7abdf6b158b944b74a3c10d6c4b7864bfb4e292f0799cbdeb5774821b44f",
+          "sequence": 1604,
+          "version": 1
+        },
+        "head_matches_tail": true,
+        "last": {
+          "hash": "87eb7abdf6b158b944b74a3c10d6c4b7864bfb4e292f0799cbdeb5774821b44f",
+          "sequence": 1604
+        },
+        "records": 1604
+      },
+      "driver_status": {
+        "exit-code-f1-json": 0,
+        "exit-code-f1-pb": 0,
+        "exit-code-l1-json": 0
+      },
+      "errors": [],
+      "group": "main",
+      "leg": "p2-b1",
+      "metrics": {
+        "actions_delta": 1152,
+        "active_permits": 0,
+        "appends_per_action": 0.6614583333333334,
+        "audit_fsync_delta": 163,
+        "audit_fsync_per_action": 0.14149305555555555,
+        "audit_records_delta": 1152,
+        "audit_records_per_action": 1.0,
+        "deferred_durability": {
+          "enqueued_total": 1919,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 168,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 378,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 2,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "errors_after": {},
+        "journal_appends_delta": 762,
+        "journal_syncs_delta": 292,
+        "rejected_after": 0,
+        "rejections_after": {},
+        "session_seats": 0,
+        "syncs_per_action": 0.2534722222222222,
+        "unknown_held_permits": 0
+      },
+      "observers": {
+        "PERI_COMPLETION_JOURNAL": "0",
+        "PERI_DURABILITY_OBSERVER": "0",
+        "PERI_SQL_OPEN_OBSERVER": "0"
+      },
+      "platform_sha": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d",
+      "quota_429_x1": 0,
+      "quota_rejections": 0,
+      "rows": [
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 6.597667,
+          "median_ms": 0.525,
+          "min_ms": 0.373792,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.693167,
+          "protocol": "json-pipeline",
+          "query_ms": 0.014709,
+          "response_bytes": 312,
+          "round_medians_ms": [
+            0.525
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 5.777208,
+          "median_ms": 0.563042,
+          "min_ms": 0.383833,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 4.096167,
+          "protocol": "protobuf-pipeline",
+          "query_ms": 0.016167,
+          "response_bytes": 40,
+          "round_medians_ms": [
+            0.563042
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 6.206,
+          "median_ms": 1.425209,
+          "min_ms": 0.680333,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.900292,
+          "protocol": "json-pipeline",
+          "query_ms": 0.111001,
+          "response_bytes": 15627,
+          "round_medians_ms": [
+            1.425209
+          ],
+          "rows": 40,
+          "samples": 125,
+          "scenario": "L1.list-20",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u5217\u8868 20 \u884c\uff08cwd \u547d\u4e2d\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        }
+      ],
+      "settle_status": 0,
+      "stop": {
+        "deadline_ms": 2632845576,
+        "generation": "0cb97ef27d0ad1e96a890b9a7f83c2496460ca50db2fc7e0df64f1d8756bf20c",
+        "outcome": "clean",
+        "reason": "terminal_proof_written",
+        "stages": [
+          {
+            "ack": true,
+            "argv_sha256": "73270b54a8e2ec29a417d7dc54d4ff35d86ffc6cd31debe4f1475ccb581bda6c",
+            "authority_lock": "dirty",
+            "cap_ms": 15000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "platform",
+            "pid": 16,
+            "waited_ms": 39.78259675204754,
+            "waits": [
+              {
+                "operation": "join",
+                "timeout_ms": 14997.0031818375
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "78f72d9b177019d7eb709d9d2ec39413546d16dab251917262ab9452b8fbf88d",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "34a654d71aef32b404b9725e0560a0669e38799df89710e748685d78c863f2c4",
+            "joined": true,
+            "name": "worker-a",
+            "pid": 26,
+            "waited_ms": 84.87453125417233,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12992.669352795929
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12992.66285309568
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "7eaead7d9082843b6c63ce88edd06c9d30321a6f1e35b500721c461a29fd5ea6",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "79f298047b6fb7be96b80de4c33af7b8903b7cdab76b626c665220741b9d87ec",
+            "joined": true,
+            "name": "worker-b",
+            "pid": 31,
+            "waited_ms": 31.028854195028543,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12992.432142142206
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12992.42830881849
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "88fffc84548649f0a24783018ad4783d7b2bec4e48537b17bd9204034f8e5de7",
+            "authority_lock": "clean",
+            "cap_ms": 12000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "authority",
+            "pid": 12,
+            "waited_ms": 13.987788930535316,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 11996.556011028588
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 11996.078548952937
+              }
+            ]
+          }
+        ],
+        "unresolved_operations": false,
+        "version": 1
+      },
+      "worker_sha": "1282a2e75ec27e9649a6c29452ab9474c9fa5e14761d72af19b898fc8b5e0b49",
+      "x1_levels": {},
+      "x1_quota_artifact": false
+    },
+    {
+      "arm": "b",
+      "audit": {
+        "chain_ok": true,
+        "errors": [],
+        "files": [
+          "events.json"
+        ],
+        "first_previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": {
+          "hash": "2d6dee4997143c31a7ee958940ce08d719d5a19a3a822e496191ce4d999c5f1e",
+          "sequence": 1604,
+          "version": 1
+        },
+        "head_matches_tail": true,
+        "last": {
+          "hash": "2d6dee4997143c31a7ee958940ce08d719d5a19a3a822e496191ce4d999c5f1e",
+          "sequence": 1604
+        },
+        "records": 1604
+      },
+      "driver_status": {
+        "exit-code-f1-json": 0,
+        "exit-code-f1-pb": 0,
+        "exit-code-l1-json": 0
+      },
+      "errors": [],
+      "group": "main",
+      "leg": "p2-b2",
+      "metrics": {
+        "actions_delta": 1152,
+        "active_permits": 0,
+        "appends_per_action": 0.6614583333333334,
+        "audit_fsync_delta": 190,
+        "audit_fsync_per_action": 0.16493055555555555,
+        "audit_records_delta": 1152,
+        "audit_records_per_action": 1.0,
+        "deferred_durability": {
+          "enqueued_total": 1919,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 135,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 378,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 2,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "errors_after": {},
+        "journal_appends_delta": 762,
+        "journal_syncs_delta": 310,
+        "rejected_after": 0,
+        "rejections_after": {},
+        "session_seats": 0,
+        "syncs_per_action": 0.2690972222222222,
+        "unknown_held_permits": 0
+      },
+      "observers": {
+        "PERI_COMPLETION_JOURNAL": "0",
+        "PERI_DURABILITY_OBSERVER": "0",
+        "PERI_SQL_OPEN_OBSERVER": "0"
+      },
+      "platform_sha": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d",
+      "quota_429_x1": 0,
+      "quota_rejections": 0,
+      "rows": [
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 5.454291,
+          "median_ms": 0.493875,
+          "min_ms": 0.32375,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.375209,
+          "protocol": "json-pipeline",
+          "query_ms": 0.017209000000000002,
+          "response_bytes": 312,
+          "round_medians_ms": [
+            0.493875
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 4.8315,
+          "median_ms": 0.603459,
+          "min_ms": 0.35375,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.336709,
+          "protocol": "protobuf-pipeline",
+          "query_ms": 0.016667,
+          "response_bytes": 40,
+          "round_medians_ms": [
+            0.603459
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 6.192917,
+          "median_ms": 1.1895,
+          "min_ms": 0.713917,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.625,
+          "protocol": "json-pipeline",
+          "query_ms": 0.11887600000000001,
+          "response_bytes": 15627,
+          "round_medians_ms": [
+            1.1895
+          ],
+          "rows": 40,
+          "samples": 125,
+          "scenario": "L1.list-20",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u5217\u8868 20 \u884c\uff08cwd \u547d\u4e2d\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        }
+      ],
+      "settle_status": 0,
+      "stop": {
+        "deadline_ms": 2632870717,
+        "generation": "1180033b5a9e60baa286b45f17fe6a432f7b30b7ef4badf43a0d8342418d2548",
+        "outcome": "clean",
+        "reason": "terminal_proof_written",
+        "stages": [
+          {
+            "ack": true,
+            "argv_sha256": "73270b54a8e2ec29a417d7dc54d4ff35d86ffc6cd31debe4f1475ccb581bda6c",
+            "authority_lock": "dirty",
+            "cap_ms": 15000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "platform",
+            "pid": 16,
+            "waited_ms": 39.5553451962769,
+            "waits": [
+              {
+                "operation": "join",
+                "timeout_ms": 14996.718554757535
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "da4d7c4b65787eebb8b940a6897d46dcac3b606377fb047587b0ed5cd025eb73",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "9d1b92ba65359d797c392b039d4a4aba9db77ca7d44d6c1ce6e490d4300442ef",
+            "joined": true,
+            "name": "worker-a",
+            "pid": 26,
+            "waited_ms": 134.5265470445156,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12993.03885595873
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12993.03168989718
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "0098d34b20c076078ad76a9dc9329188d28273d4c7c4cb24b9a5a60df852a979",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "226765627a6927d680010b37b095265210f9b10053c57aa0a84fb7f9a28d0f86",
+            "joined": true,
+            "name": "worker-b",
+            "pid": 31,
+            "waited_ms": 83.03422294557095,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12992.891272064298
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12992.657395079732
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "f9579067421f34afb25578fe3c70d53c8af80dd01735728930483d620175a20d",
+            "authority_lock": "clean",
+            "cap_ms": 12000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "authority",
+            "pid": 12,
+            "waited_ms": 10.75300993397832,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 11997.022516094148
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 11996.578846126795
+              }
+            ]
+          }
+        ],
+        "unresolved_operations": false,
+        "version": 1
+      },
+      "worker_sha": "1282a2e75ec27e9649a6c29452ab9474c9fa5e14761d72af19b898fc8b5e0b49",
+      "x1_levels": {},
+      "x1_quota_artifact": false
+    },
+    {
+      "arm": "a",
+      "audit": {
+        "chain_ok": true,
+        "errors": [],
+        "files": [
+          "events.json"
+        ],
+        "first_previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": {
+          "hash": "492d68e96c3652976b3b49200ad7d1f90a526c41c97e7e96db7289fe00c4795b",
+          "sequence": 1604,
+          "version": 1
+        },
+        "head_matches_tail": true,
+        "last": {
+          "hash": "492d68e96c3652976b3b49200ad7d1f90a526c41c97e7e96db7289fe00c4795b",
+          "sequence": 1604
+        },
+        "records": 1604
+      },
+      "driver_status": {
+        "exit-code-f1-json": 0,
+        "exit-code-f1-pb": 0,
+        "exit-code-l1-json": 0
+      },
+      "errors": [],
+      "group": "main",
+      "leg": "p3-a1",
+      "metrics": {
+        "actions_delta": 1152,
+        "active_permits": 0,
+        "appends_per_action": 0.6614583333333334,
+        "audit_fsync_delta": 207,
+        "audit_fsync_per_action": 0.1796875,
+        "audit_records_delta": 1152,
+        "audit_records_per_action": 1.0,
+        "deferred_durability": {
+          "enqueued_total": 1919,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 98,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 378,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 1,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "errors_after": {},
+        "journal_appends_delta": 762,
+        "journal_syncs_delta": 367,
+        "rejected_after": 0,
+        "rejections_after": {},
+        "session_seats": 0,
+        "syncs_per_action": 0.3185763888888889,
+        "unknown_held_permits": 0
+      },
+      "observers": {
+        "PERI_COMPLETION_JOURNAL": "0",
+        "PERI_DURABILITY_OBSERVER": "0",
+        "PERI_SQL_OPEN_OBSERVER": "0"
+      },
+      "platform_sha": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d",
+      "quota_429_x1": 0,
+      "quota_rejections": 0,
+      "rows": [
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 8.280083,
+          "median_ms": 0.9245,
+          "min_ms": 0.48875,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 4.967458,
+          "protocol": "json-pipeline",
+          "query_ms": 0.014875000000000001,
+          "response_bytes": 312,
+          "round_medians_ms": [
+            0.9245
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 4.612,
+          "median_ms": 0.624334,
+          "min_ms": 0.483875,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.045083,
+          "protocol": "protobuf-pipeline",
+          "query_ms": 0.013875,
+          "response_bytes": 40,
+          "round_medians_ms": [
+            0.624334
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 4.690417,
+          "median_ms": 1.317958,
+          "min_ms": 0.798625,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.045083,
+          "protocol": "json-pipeline",
+          "query_ms": 0.112043,
+          "response_bytes": 15627,
+          "round_medians_ms": [
+            1.317958
+          ],
+          "rows": 40,
+          "samples": 125,
+          "scenario": "L1.list-20",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u5217\u8868 20 \u884c\uff08cwd \u547d\u4e2d\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        }
+      ],
+      "settle_status": 0,
+      "stop": {
+        "deadline_ms": 2632922053,
+        "generation": "8728f4dc85d3fdf179eae2d7ff32847e544cfaa10019e77d668ae1cb81cba338",
+        "outcome": "clean",
+        "reason": "terminal_proof_written",
+        "stages": [
+          {
+            "ack": true,
+            "argv_sha256": "73270b54a8e2ec29a417d7dc54d4ff35d86ffc6cd31debe4f1475ccb581bda6c",
+            "authority_lock": "dirty",
+            "cap_ms": 15000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "platform",
+            "pid": 16,
+            "waited_ms": 39.77315407246351,
+            "waits": [
+              {
+                "operation": "join",
+                "timeout_ms": 14996.899605728686
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "acd2366b755f7885318a5bfe195a61d16fc4ff87191e4b55ae9ac8167476756a",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "568174e0d82660071c6b8647ddfa9b8566da7d31a45b34c05fe3b2856f2bb1e5",
+            "joined": true,
+            "name": "worker-a",
+            "pid": 26,
+            "waited_ms": 138.11341486871243,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12992.201472166926
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12992.195764090866
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "c3d5cf09856cc3a4c577c63cb9499510c5ad4577dca56d51d1d148c7930d9540",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "fa5b88972d294ab50c853720692dbfdf8fcd555692534ea1c5e861b5e2db9aa9",
+            "joined": true,
+            "name": "worker-b",
+            "pid": 31,
+            "waited_ms": 84.91558069363236,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12992.018926888704
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12992.016593925655
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "cd80451c6d97cc1378b11066542440317d0aef824943e2ce87545d4cd0c16a08",
+            "authority_lock": "clean",
+            "cap_ms": 12000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "authority",
+            "pid": 12,
+            "waited_ms": 10.703459847718477,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 11996.075172908604
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 11995.47828687355
+              }
+            ]
+          }
+        ],
+        "unresolved_operations": false,
+        "version": 1
+      },
+      "worker_sha": "00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d",
+      "x1_levels": {},
+      "x1_quota_artifact": false
+    },
+    {
+      "arm": "a",
+      "audit": {
+        "chain_ok": true,
+        "errors": [],
+        "files": [
+          "events.json"
+        ],
+        "first_previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": {
+          "hash": "d72bd0dc7c8d4ee75653dc7dc420619c100f95d192ed1139db38f5f68148eaab",
+          "sequence": 1604,
+          "version": 1
+        },
+        "head_matches_tail": true,
+        "last": {
+          "hash": "d72bd0dc7c8d4ee75653dc7dc420619c100f95d192ed1139db38f5f68148eaab",
+          "sequence": 1604
+        },
+        "records": 1604
+      },
+      "driver_status": {
+        "exit-code-f1-json": 0,
+        "exit-code-f1-pb": 0,
+        "exit-code-l1-json": 0
+      },
+      "errors": [],
+      "group": "main",
+      "leg": "p3-a2",
+      "metrics": {
+        "actions_delta": 1152,
+        "active_permits": 0,
+        "appends_per_action": 0.6614583333333334,
+        "audit_fsync_delta": 271,
+        "audit_fsync_per_action": 0.23524305555555555,
+        "audit_records_delta": 1152,
+        "audit_records_per_action": 1.0,
+        "deferred_durability": {
+          "enqueued_total": 1919,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 47,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 378,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 2,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "errors_after": {},
+        "journal_appends_delta": 762,
+        "journal_syncs_delta": 417,
+        "rejected_after": 0,
+        "rejections_after": {},
+        "session_seats": 0,
+        "syncs_per_action": 0.3619791666666667,
+        "unknown_held_permits": 0
+      },
+      "observers": {
+        "PERI_COMPLETION_JOURNAL": "0",
+        "PERI_DURABILITY_OBSERVER": "0",
+        "PERI_SQL_OPEN_OBSERVER": "0"
+      },
+      "platform_sha": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d",
+      "quota_429_x1": 0,
+      "quota_rejections": 0,
+      "rows": [
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 5.190333,
+          "median_ms": 1.034042,
+          "min_ms": 0.475334,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.923959,
+          "protocol": "json-pipeline",
+          "query_ms": 0.015375999999999999,
+          "response_bytes": 312,
+          "round_medians_ms": [
+            1.034042
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 7.399875,
+          "median_ms": 0.9095,
+          "min_ms": 0.512125,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.308625,
+          "protocol": "protobuf-pipeline",
+          "query_ms": 0.01475,
+          "response_bytes": 40,
+          "round_medians_ms": [
+            0.9095
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 5.780667,
+          "median_ms": 1.2345,
+          "min_ms": 0.765458,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.714834,
+          "protocol": "json-pipeline",
+          "query_ms": 0.114544,
+          "response_bytes": 15627,
+          "round_medians_ms": [
+            1.2345
+          ],
+          "rows": 40,
+          "samples": 125,
+          "scenario": "L1.list-20",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u5217\u8868 20 \u884c\uff08cwd \u547d\u4e2d\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        }
+      ],
+      "settle_status": 0,
+      "stop": {
+        "deadline_ms": 2632997281,
+        "generation": "19bef4a04d89321395f9d47264e8fd3270fc1febf8627ac3d478f04988edea3f",
+        "outcome": "clean",
+        "reason": "terminal_proof_written",
+        "stages": [
+          {
+            "ack": true,
+            "argv_sha256": "73270b54a8e2ec29a417d7dc54d4ff35d86ffc6cd31debe4f1475ccb581bda6c",
+            "authority_lock": "dirty",
+            "cap_ms": 15000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "platform",
+            "pid": 16,
+            "waited_ms": 35.728533286601305,
+            "waits": [
+              {
+                "operation": "join",
+                "timeout_ms": 14996.746269986033
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "2bff58968f81e0c99e8d8d9a4af745f3e07d2e9eb73c8f2b0b31df7dd4be79a9",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "892fe037892eb00360037aa6a2f6e7016ce39a02f4d4235f95edd964ce3b58d6",
+            "joined": true,
+            "name": "worker-a",
+            "pid": 26,
+            "waited_ms": 141.74186158925295,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12991.320663131773
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12991.31628824398
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "92d558f37099620db6dcdd0448608c1dbf6a1d9b133fa37ec5e72e7ff2e17c6f",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "e28f58f6726a4c31137979a9fdc0dd56113be244e47e017d8ab730bdeea7708e",
+            "joined": true,
+            "name": "worker-b",
+            "pid": 31,
+            "waited_ms": 87.92326459661126,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12991.228036116809
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12991.038366220891
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "b54641f6f7e3de9fed61e6efeb7b4466c5a294c073b9c32eadd0121fb6b92d80",
+            "authority_lock": "clean",
+            "cap_ms": 12000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "authority",
+            "pid": 12,
+            "waited_ms": 10.50324784591794,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 11996.275469195098
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 11995.579622220248
+              }
+            ]
+          }
+        ],
+        "unresolved_operations": false,
+        "version": 1
+      },
+      "worker_sha": "00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d",
+      "x1_levels": {},
+      "x1_quota_artifact": false
+    },
+    {
+      "arm": "b",
+      "audit": {
+        "chain_ok": true,
+        "errors": [],
+        "files": [
+          "events.json"
+        ],
+        "first_previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": {
+          "hash": "e7f70562800fd870c67276069a27c7b19b9b73a626c122f9319bc9be9890bc38",
+          "sequence": 1604,
+          "version": 1
+        },
+        "head_matches_tail": true,
+        "last": {
+          "hash": "e7f70562800fd870c67276069a27c7b19b9b73a626c122f9319bc9be9890bc38",
+          "sequence": 1604
+        },
+        "records": 1604
+      },
+      "driver_status": {
+        "exit-code-f1-json": 0,
+        "exit-code-f1-pb": 0,
+        "exit-code-l1-json": 0
+      },
+      "errors": [],
+      "group": "main",
+      "leg": "p3-b1",
+      "metrics": {
+        "actions_delta": 1152,
+        "active_permits": 0,
+        "appends_per_action": 0.6614583333333334,
+        "audit_fsync_delta": 156,
+        "audit_fsync_per_action": 0.13541666666666666,
+        "audit_records_delta": 1152,
+        "audit_records_per_action": 1.0,
+        "deferred_durability": {
+          "enqueued_total": 1919,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 196,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 378,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 2,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "errors_after": {},
+        "journal_appends_delta": 762,
+        "journal_syncs_delta": 288,
+        "rejected_after": 0,
+        "rejections_after": {},
+        "session_seats": 0,
+        "syncs_per_action": 0.25,
+        "unknown_held_permits": 0
+      },
+      "observers": {
+        "PERI_COMPLETION_JOURNAL": "0",
+        "PERI_DURABILITY_OBSERVER": "0",
+        "PERI_SQL_OPEN_OBSERVER": "0"
+      },
+      "platform_sha": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d",
+      "quota_429_x1": 0,
+      "quota_rejections": 0,
+      "rows": [
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 6.810875,
+          "median_ms": 0.523458,
+          "min_ms": 0.338208,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.347834,
+          "protocol": "json-pipeline",
+          "query_ms": 0.014751,
+          "response_bytes": 312,
+          "round_medians_ms": [
+            0.523458
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 4.603875,
+          "median_ms": 0.493167,
+          "min_ms": 0.364541,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 2.367083,
+          "protocol": "protobuf-pipeline",
+          "query_ms": 0.013667,
+          "response_bytes": 40,
+          "round_medians_ms": [
+            0.493167
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 4.780708,
+          "median_ms": 1.017292,
+          "min_ms": 0.5975,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.633625,
+          "protocol": "json-pipeline",
+          "query_ms": 0.11875200000000001,
+          "response_bytes": 15627,
+          "round_medians_ms": [
+            1.017292
+          ],
+          "rows": 40,
+          "samples": 125,
+          "scenario": "L1.list-20",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u5217\u8868 20 \u884c\uff08cwd \u547d\u4e2d\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        }
+      ],
+      "settle_status": 0,
+      "stop": {
+        "deadline_ms": 2632947621,
+        "generation": "ba9fd2fc5a417b931855e1e1ad14259b1ba6f4bcb7df0efe037cbe337068ac55",
+        "outcome": "clean",
+        "reason": "terminal_proof_written",
+        "stages": [
+          {
+            "ack": true,
+            "argv_sha256": "73270b54a8e2ec29a417d7dc54d4ff35d86ffc6cd31debe4f1475ccb581bda6c",
+            "authority_lock": "dirty",
+            "cap_ms": 15000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "platform",
+            "pid": 16,
+            "waited_ms": 37.428649608045816,
+            "waits": [
+              {
+                "operation": "join",
+                "timeout_ms": 14997.129652183503
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "ac26becd1a1638112c4ee87cffba406486a8125a343be4a387e7f56387dd5e60",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "8cc4f63630fc32277381067089f3f6e9b49d8c5f997f7ebb3f684cd87dda5b29",
+            "joined": true,
+            "name": "worker-a",
+            "pid": 27,
+            "waited_ms": 85.29792167246342,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12991.037241183221
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12991.030949167907
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "cec89f326338b50a60d702f06af5eecb196ecad2f277437562120b3f0e82443a",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "c7f2d08455632258652aecd8e5bac542e29adb28e5201442dc8928fe632d274a",
+            "joined": true,
+            "name": "worker-b",
+            "pid": 32,
+            "waited_ms": 47.86714678630233,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12990.862196311355
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12990.707275923342
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "c2967a2b148868fe4733a5e9047b78f8d4ac93fb9102e7ea98e9b0d8344c7e50",
+            "authority_lock": "clean",
+            "cap_ms": 12000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "authority",
+            "pid": 12,
+            "waited_ms": 14.514450915157795,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 11996.384970843792
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 11995.922877918929
+              }
+            ]
+          }
+        ],
+        "unresolved_operations": false,
+        "version": 1
+      },
+      "worker_sha": "1282a2e75ec27e9649a6c29452ab9474c9fa5e14761d72af19b898fc8b5e0b49",
+      "x1_levels": {},
+      "x1_quota_artifact": false
+    },
+    {
+      "arm": "b",
+      "audit": {
+        "chain_ok": true,
+        "errors": [],
+        "files": [
+          "events.json"
+        ],
+        "first_previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": {
+          "hash": "4457b6ab3ec984dc14753e36bed2b1696d1aa5e55239d169a9d5ebbbf5ec55a4",
+          "sequence": 1604,
+          "version": 1
+        },
+        "head_matches_tail": true,
+        "last": {
+          "hash": "4457b6ab3ec984dc14753e36bed2b1696d1aa5e55239d169a9d5ebbbf5ec55a4",
+          "sequence": 1604
+        },
+        "records": 1604
+      },
+      "driver_status": {
+        "exit-code-f1-json": 0,
+        "exit-code-f1-pb": 0,
+        "exit-code-l1-json": 0
+      },
+      "errors": [],
+      "group": "main",
+      "leg": "p3-b2",
+      "metrics": {
+        "actions_delta": 1152,
+        "active_permits": 0,
+        "appends_per_action": 0.6614583333333334,
+        "audit_fsync_delta": 149,
+        "audit_fsync_per_action": 0.1293402777777778,
+        "audit_records_delta": 1152,
+        "audit_records_per_action": 1.0,
+        "deferred_durability": {
+          "enqueued_total": 1919,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 153,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 378,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 2,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "errors_after": {},
+        "journal_appends_delta": 762,
+        "journal_syncs_delta": 292,
+        "rejected_after": 0,
+        "rejections_after": {},
+        "session_seats": 0,
+        "syncs_per_action": 0.2534722222222222,
+        "unknown_held_permits": 0
+      },
+      "observers": {
+        "PERI_COMPLETION_JOURNAL": "0",
+        "PERI_DURABILITY_OBSERVER": "0",
+        "PERI_SQL_OPEN_OBSERVER": "0"
+      },
+      "platform_sha": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d",
+      "quota_429_x1": 0,
+      "quota_rejections": 0,
+      "rows": [
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 6.942792,
+          "median_ms": 0.539667,
+          "min_ms": 0.393,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.769208,
+          "protocol": "json-pipeline",
+          "query_ms": 0.018000000000000002,
+          "response_bytes": 312,
+          "round_medians_ms": [
+            0.539667
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 6.8625,
+          "median_ms": 0.547833,
+          "min_ms": 0.352875,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 3.443708,
+          "protocol": "protobuf-pipeline",
+          "query_ms": 0.015583,
+          "response_bytes": 40,
+          "round_medians_ms": [
+            0.547833
+          ],
+          "rows": 1,
+          "samples": 125,
+          "scenario": "F1.select-1",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u56fa\u5b9a\u5f00\u9500 select 1\uff08\u8fd4\u56de 1 \u884c\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        },
+        {
+          "error_codes": {},
+          "fixture_complete": true,
+          "kind": "read",
+          "max_ms": 5.255084,
+          "median_ms": 1.287541,
+          "min_ms": 0.629334,
+          "outcomes": {
+            "ok": 125
+          },
+          "p95_ms": 4.037583,
+          "protocol": "json-pipeline",
+          "query_ms": 0.119961,
+          "response_bytes": 15627,
+          "round_medians_ms": [
+            1.287541
+          ],
+          "rows": 40,
+          "samples": 125,
+          "scenario": "L1.list-20",
+          "status_counts": {
+            "200": 125
+          },
+          "title": "\u5217\u8868 20 \u884c\uff08cwd \u547d\u4e2d\uff09",
+          "verdict": "PASS",
+          "verdict_detail": "",
+          "warnings": []
+        }
+      ],
+      "settle_status": 0,
+      "stop": {
+        "deadline_ms": 2632971992,
+        "generation": "359f09cd8e6afe5eeeb19729681c096b8334b36bb07f02fee24f445f6ca6eefc",
+        "outcome": "clean",
+        "reason": "terminal_proof_written",
+        "stages": [
+          {
+            "ack": true,
+            "argv_sha256": "73270b54a8e2ec29a417d7dc54d4ff35d86ffc6cd31debe4f1475ccb581bda6c",
+            "authority_lock": "dirty",
+            "cap_ms": 15000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "platform",
+            "pid": 16,
+            "waited_ms": 35.62882402911782,
+            "waits": [
+              {
+                "operation": "join",
+                "timeout_ms": 14996.498555876315
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "df00fc228da2b25d8e519643292a1add3c51c80bf0eaaa9fde3efde8da006ef1",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "4db17ca3b737ac1913dfc5461b3cc9e1f8f057af9cdc8cd01922e6e17cb193a9",
+            "joined": true,
+            "name": "worker-a",
+            "pid": 26,
+            "waited_ms": 135.19614981487393,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12992.518061771989
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12992.513394914567
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "21f234d979d92b01c52122005bedb5cf3290bfaedf69faa584ee54c2fe3688ee",
+            "authority_lock": "dirty",
+            "cap_ms": 13000,
+            "exit_code": 0,
+            "identity_sha256": "2b98841a33e8c350a96df438c587fd8f865743af9f48a04c21018d3b3cae75b5",
+            "joined": true,
+            "name": "worker-b",
+            "pid": 31,
+            "waited_ms": 52.95391287654638,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 12992.438935209066
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 12992.30051599443
+              }
+            ]
+          },
+          {
+            "ack": true,
+            "argv_sha256": "f35685cb662d66ac1a781f3571e4891ad4402e03f9aa02380319c274ae53bb69",
+            "authority_lock": "clean",
+            "cap_ms": 12000,
+            "exit_code": 0,
+            "joined": true,
+            "name": "authority",
+            "pid": 12,
+            "waited_ms": 14.090192969888449,
+            "waits": [
+              {
+                "operation": "rpc",
+                "timeout_ms": 11996.340970043093
+              },
+              {
+                "operation": "join",
+                "timeout_ms": 11995.786501094699
+              }
+            ]
+          }
+        ],
+        "unresolved_operations": false,
+        "version": 1
+      },
+      "worker_sha": "1282a2e75ec27e9649a6c29452ab9474c9fa5e14761d72af19b898fc8b5e0b49",
+      "x1_levels": {},
+      "x1_quota_artifact": false
+    },
+    {
+      "arm": "a",
+      "audit": null,
+      "driver_status": {},
+      "errors": [
+        "settle None",
+        "stop None",
+        "unresolved None",
+        "audit chain",
+        "seat/permit leak"
+      ],
+      "group": "main",
+      "leg": "p4-a1",
+      "metrics": {},
+      "observers": {
+        "PERI_COMPLETION_JOURNAL": "0",
+        "PERI_DURABILITY_OBSERVER": "0",
+        "PERI_SQL_OPEN_OBSERVER": "0"
+      },
+      "platform_sha": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d",
+      "quota_429_x1": 0,
+      "quota_rejections": 0,
+      "rows": [],
+      "settle_status": null,
+      "stop": {},
+      "worker_sha": "00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d",
+      "x1_levels": {},
+      "x1_quota_artifact": false
+    }
+  ]
+}

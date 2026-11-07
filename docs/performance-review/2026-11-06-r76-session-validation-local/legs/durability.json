@@ -1,0 +1,410 @@
+{
+  "clauses": {
+    "a_journal_appends_per_action": {
+      "a": 0.6614583333333334,
+      "b": 0.6614583333333334,
+      "pass": true,
+      "ratio": 1.0
+    },
+    "b_audit_records_per_action": {
+      "a": 1.0,
+      "b": 1.0,
+      "pass": true,
+      "ratio": 1.0
+    },
+    "c_journal_syncs_per_action": {
+      "a": 0.32544849537037035,
+      "b": 0.24963831018518517,
+      "pass": true,
+      "ratio": 0.7670593465214492
+    },
+    "d_audit_fsync_per_action": {
+      "a": 0.20703125,
+      "b": 0.14185474537037038,
+      "pass": true,
+      "ratio": 0.6851851851851852
+    },
+    "e_per_barrier_cost": {
+      "audit": {
+        "a_ms": 1.4171723717679945,
+        "b_ms": 1.5551777302396737,
+        "ratio": 1.0973807853024333
+      },
+      "journal": {
+        "a_ms": 1.4062516190264502,
+        "b_ms": 1.5733532381918283,
+        "ratio": 1.1188276812659335
+      },
+      "pass": true
+    },
+    "g_records_per_barrier": {
+      "audit": {
+        "a": 4.830188679245283,
+        "b": 7.049464558898521,
+        "ratio": 1.4594594594594594
+      },
+      "journal": {
+        "a": 2.0324516559235386,
+        "b": 2.6496667632570268,
+        "ratio": 1.3036800927267458
+      },
+      "pass": true
+    }
+  },
+  "per_leg": {
+    "a": [
+      {
+        "actions": 1152,
+        "arm": "a",
+        "audit_fsync_ns": 328720309,
+        "audit_fsyncs": 263,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 93,
+        "journal_appends": 762,
+        "journal_sync_ns": 496061449,
+        "journal_syncs": 406,
+        "leg": "p1-a1"
+      },
+      {
+        "actions": 1152,
+        "arm": "a",
+        "audit_fsync_ns": 337097965,
+        "audit_fsyncs": 222,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 100,
+        "journal_appends": 762,
+        "journal_sync_ns": 524671212,
+        "journal_syncs": 355,
+        "leg": "p1-a2"
+      },
+      {
+        "actions": 1152,
+        "arm": "a",
+        "audit_fsync_ns": 293201882,
+        "audit_fsyncs": 229,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 95,
+        "journal_appends": 762,
+        "journal_sync_ns": 486254955,
+        "journal_syncs": 361,
+        "leg": "p2-a1"
+      },
+      {
+        "actions": 1152,
+        "arm": "a",
+        "audit_fsync_ns": 396800415,
+        "audit_fsyncs": 172,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 175,
+        "journal_appends": 762,
+        "journal_sync_ns": 698789961,
+        "journal_syncs": 302,
+        "leg": "p2-a2"
+      },
+      {
+        "actions": 1152,
+        "arm": "a",
+        "audit_fsync_ns": 279103671,
+        "audit_fsyncs": 207,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 98,
+        "journal_appends": 762,
+        "journal_sync_ns": 478902437,
+        "journal_syncs": 367,
+        "leg": "p3-a1"
+      },
+      {
+        "actions": 1152,
+        "arm": "a",
+        "audit_fsync_ns": 352897168,
+        "audit_fsyncs": 271,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 47,
+        "journal_appends": 762,
+        "journal_sync_ns": 502344426,
+        "journal_syncs": 417,
+        "leg": "p3-a2"
+      },
+      {
+        "actions": 1152,
+        "arm": "a",
+        "audit_fsync_ns": 349432370,
+        "audit_fsyncs": 180,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 164,
+        "journal_appends": 762,
+        "journal_sync_ns": 594091547,
+        "journal_syncs": 330,
+        "leg": "p4-a1"
+      },
+      {
+        "actions": 1152,
+        "arm": "a",
+        "audit_fsync_ns": 342466705,
+        "audit_fsyncs": 276,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 90,
+        "journal_appends": 762,
+        "journal_sync_ns": 494467870,
+        "journal_syncs": 389,
+        "leg": "p4-a2"
+      },
+      {
+        "actions": 1152,
+        "arm": "a",
+        "audit_fsync_ns": 327104954,
+        "audit_fsyncs": 238,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 115,
+        "journal_appends": 762,
+        "journal_sync_ns": 518741741,
+        "journal_syncs": 376,
+        "leg": "p5-a1"
+      },
+      {
+        "actions": 1152,
+        "arm": "a",
+        "audit_fsync_ns": 382773163,
+        "audit_fsyncs": 295,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 50,
+        "journal_appends": 762,
+        "journal_sync_ns": 532510864,
+        "journal_syncs": 415,
+        "leg": "p5-a2"
+      },
+      {
+        "actions": 1152,
+        "arm": "a",
+        "audit_fsync_ns": 333046592,
+        "audit_fsyncs": 209,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 100,
+        "journal_appends": 762,
+        "journal_sync_ns": 518150363,
+        "journal_syncs": 351,
+        "leg": "p6-a1"
+      },
+      {
+        "actions": 1152,
+        "arm": "a",
+        "audit_fsync_ns": 333302134,
+        "audit_fsyncs": 300,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 50,
+        "journal_appends": 762,
+        "journal_sync_ns": 481739209,
+        "journal_syncs": 430,
+        "leg": "p6-a2"
+      }
+    ],
+    "b": [
+      {
+        "actions": 1152,
+        "arm": "b",
+        "audit_fsync_ns": 232383394,
+        "audit_fsyncs": 205,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 183,
+        "journal_appends": 762,
+        "journal_sync_ns": 373376605,
+        "journal_syncs": 328,
+        "leg": "p1-b1"
+      },
+      {
+        "actions": 1152,
+        "arm": "b",
+        "audit_fsync_ns": 247096075,
+        "audit_fsyncs": 171,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 185,
+        "journal_appends": 762,
+        "journal_sync_ns": 432433167,
+        "journal_syncs": 287,
+        "leg": "p1-b2"
+      },
+      {
+        "actions": 1152,
+        "arm": "b",
+        "audit_fsync_ns": 287453792,
+        "audit_fsyncs": 163,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 168,
+        "journal_appends": 762,
+        "journal_sync_ns": 485928308,
+        "journal_syncs": 292,
+        "leg": "p2-b1"
+      },
+      {
+        "actions": 1152,
+        "arm": "b",
+        "audit_fsync_ns": 257873577,
+        "audit_fsyncs": 190,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 135,
+        "journal_appends": 762,
+        "journal_sync_ns": 423427770,
+        "journal_syncs": 310,
+        "leg": "p2-b2"
+      },
+      {
+        "actions": 1152,
+        "arm": "b",
+        "audit_fsync_ns": 199871086,
+        "audit_fsyncs": 156,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 196,
+        "journal_appends": 762,
+        "journal_sync_ns": 395791722,
+        "journal_syncs": 288,
+        "leg": "p3-b1"
+      },
+      {
+        "actions": 1152,
+        "arm": "b",
+        "audit_fsync_ns": 252738088,
+        "audit_fsyncs": 149,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 153,
+        "journal_appends": 762,
+        "journal_sync_ns": 481492775,
+        "journal_syncs": 292,
+        "leg": "p3-b2"
+      },
+      {
+        "actions": 1152,
+        "arm": "b",
+        "audit_fsync_ns": 273671135,
+        "audit_fsyncs": 136,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 146,
+        "journal_appends": 762,
+        "journal_sync_ns": 525791487,
+        "journal_syncs": 264,
+        "leg": "p4-b1"
+      },
+      {
+        "actions": 1152,
+        "arm": "b",
+        "audit_fsync_ns": 229602534,
+        "audit_fsyncs": 161,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 133,
+        "journal_appends": 762,
+        "journal_sync_ns": 412048244,
+        "journal_syncs": 273,
+        "leg": "p4-b2"
+      },
+      {
+        "actions": 1152,
+        "arm": "b",
+        "audit_fsync_ns": 236381600,
+        "audit_fsyncs": 162,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 125,
+        "journal_appends": 762,
+        "journal_sync_ns": 411546982,
+        "journal_syncs": 302,
+        "leg": "p5-b1"
+      },
+      {
+        "actions": 1152,
+        "arm": "b",
+        "audit_fsync_ns": 257929160,
+        "audit_fsyncs": 180,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 136,
+        "journal_appends": 762,
+        "journal_sync_ns": 435228831,
+        "journal_syncs": 292,
+        "leg": "p5-b2"
+      },
+      {
+        "actions": 1152,
+        "arm": "b",
+        "audit_fsync_ns": 298284183,
+        "audit_fsyncs": 138,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 155,
+        "journal_appends": 762,
+        "journal_sync_ns": 568572036,
+        "journal_syncs": 268,
+        "leg": "p6-b1"
+      },
+      {
+        "actions": 1152,
+        "arm": "b",
+        "audit_fsync_ns": 276418905,
+        "audit_fsyncs": 150,
+        "audit_records": 1152,
+        "deferred_inline_total": 0,
+        "deferred_pending_max": 196,
+        "journal_appends": 762,
+        "journal_sync_ns": 484004098,
+        "journal_syncs": 255,
+        "leg": "p6-b2"
+      }
+    ]
+  },
+  "pooled": {
+    "a": {
+      "actions": 13824,
+      "audit_fsync_cost_ms": 1.4171723717679945,
+      "audit_fsync_ns": 4055947328,
+      "audit_fsync_per_action": 0.20703125,
+      "audit_fsyncs": 2862,
+      "audit_records": 13824,
+      "audit_records_per_action": 1.0,
+      "journal_appends": 9144,
+      "journal_appends_per_action": 0.6614583333333334,
+      "journal_sync_cost_ms": 1.4062516190264502,
+      "journal_sync_ns": 6326726034,
+      "journal_syncs": 4499,
+      "journal_syncs_per_action": 0.32544849537037035,
+      "legs": 12,
+      "records_per_audit_barrier": 4.830188679245283,
+      "records_per_journal_barrier": 2.0324516559235386
+    },
+    "b": {
+      "actions": 13824,
+      "audit_fsync_cost_ms": 1.5551777302396737,
+      "audit_fsync_ns": 3049703529,
+      "audit_fsync_per_action": 0.14185474537037038,
+      "audit_fsyncs": 1961,
+      "audit_records": 13824,
+      "audit_records_per_action": 1.0,
+      "journal_appends": 9144,
+      "journal_appends_per_action": 0.6614583333333334,
+      "journal_sync_cost_ms": 1.5733532381918283,
+      "journal_sync_ns": 5429642025,
+      "journal_syncs": 3451,
+      "journal_syncs_per_action": 0.24963831018518517,
+      "legs": 12,
+      "records_per_audit_barrier": 7.049464558898521,
+      "records_per_journal_barrier": 2.6496667632570268
+    }
+  }
+}

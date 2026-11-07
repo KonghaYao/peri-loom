@@ -1,0 +1,47 @@
+# R76 fencing code-path evidence (re-derived from candidate a655fa8)
+
+## 1. ContextStore only short-circuits validate_session/validate_transaction
+106:    fn check_session_local(&self, transaction: Option<bool>) -> Result<()> {
+115:    pub(crate) fn validate_session_with(&self, local: bool) -> Result<()> {
+128:    pub(crate) fn validate_transaction_with(
+173:    fn validate_session(&self) -> Result<()> {
+177:    fn validate_session_local(&self) -> Result<()> {
+181:    fn validate_transaction(&self, in_transaction: bool) -> Result<()> {
+185:    fn validate_transaction_local(&self, in_transaction: bool) -> Result<()> {
+
+## 2. Data operations in ContextStore still delegate to inner (authority) store
+145:    fn append_wal(&self, request: &crate::wal::WalAppendRequest) -> Result<Option<u64>> {
+189:    fn get(&self, key: &str) -> Result<Option<StoredObject>> {
+196:    fn put(&self, key: &str, bytes: &[u8], condition: PutCondition) -> Result<String> {
+203:    fn delete(&self, key: &str, expected: Option<&str>) -> Result<()> {
+209:    fn list(&self, prefix: &str) -> Result<Vec<String>> {
+
+## 3. FencedStore re-checks the binding on every data operation
+63:        self.service.check_binding(&self.binding)?;
+73:        self.service.check_binding(&self.binding)?;
+88:        self.service.check_binding(&self.binding)?;
+118:        self.service.check_binding(&self.binding)?;
+125:        self.service.check_binding(&self.binding)?;
+206:        self.service.check_binding(&self.binding)?;
+
+## 4. Candidate diff file list (36d402e..a655fa8)
+ prototypes/v1/src/object_store.rs         |  15 ++
+ prototypes/v1/src/object_store/metrics.rs |   8 +
+ prototypes/v1/src/ownership/provider.rs   |  90 +++++--
+ prototypes/v1/src/ownership/tests.rs      | 382 +++++++++++++++++++++++++++++-
+ 4 files changed, 479 insertions(+), 16 deletions(-)
+
+## 5. Fenced/ownership refusal texts map to sqlFailureRefused -> 503
+76:	{"local ownership revoked or detached", sqlFailureRefused},
+77-	{"local ownership epoch mismatch", sqlFailureRefused},
+78-	{"scoped store generation revoked", sqlFailureRefused},
+79:	{"Fenced lease unavailable", sqlFailureRefused},
+80-	{"Fenced lease identity", sqlFailureRefused},
+81-	{"Fenced root identity", sqlFailureRefused},
+82:	{"Fenced ownership identity", sqlFailureRefused},
+83-	{"LeaseExpired", sqlFailureRefused},
+84-	{"lease clock moved backwards", sqlFailureRefused},
+--
+138:	case sqlFailureRefused:
+139-		return outcome(503, "sql_unavailable", "worker refused the statement before execution (admission, ownership or shutdown)")
+140-	case sqlFailureSyntax:

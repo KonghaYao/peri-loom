@@ -1,0 +1,21 @@
+host: Darwin 25.5.0 arm64
+image: ghcr.io/konghayao/peri-loom:v1.2.8
+image id: sha256:2efe4f813b43ac3b8146296eac206b862c4cd207cd00a73a864b3db96928fe9d
+repo digest: ghcr.io/konghayao/peri-loom@sha256:2efe4f813b43ac3b8146296eac206b862c4cd207cd00a73a864b3db96928fe9d
+platform host sha256=c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d
+worker base sha256=00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d
+worker cand sha256=1282a2e75ec27e9649a6c29452ab9474c9fa5e14761d72af19b898fc8b5e0b49
+side worker sha256=1282a2e75ec27e9649a6c29452ab9474c9fa5e14761d72af19b898fc8b5e0b49 (/private/tmp/r76-verify/bin/peri-loom-v1-cand)
+launcher sha256=75ad5116377ed7d965e1648c56f26c2dd2ae5583c590210191414a6ca6798834
+dispatcher sha256=b06e92508076ea8a2f9c1205231d02a2a9a37a067cc231c1394b021d9f6869b1
+c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d  /usr/local/bin/peri-platform
+00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d  /usr/local/bin/peri-loom-v1-base
+1282a2e75ec27e9649a6c29452ab9474c9fa5e14761d72af19b898fc8b5e0b49  /usr/local/bin/peri-loom-v1-side
+b06e92508076ea8a2f9c1205231d02a2a9a37a067cc231c1394b021d9f6869b1  /usr/local/bin/rust-dispatch
+75ad5116377ed7d965e1648c56f26c2dd2ae5583c590210191414a6ca6798834  /app/prototypes/v1/platform/dev.py
+worker pid=12 exe=/usr/local/bin/peri-loom-v1-base env=
+worker pid=27 exe=/usr/local/bin/peri-loom-v1-side env=
+worker pid=32 exe=/usr/local/bin/peri-loom-v1-side env=
+platform observer PERI_DURABILITY_OBSERVER: PERI_DURABILITY_OBSERVER=0
+platform observer PERI_SQL_OPEN_OBSERVER: PERI_SQL_OPEN_OBSERVER=0
+platform observer PERI_COMPLETION_JOURNAL: PERI_COMPLETION_JOURNAL=0
