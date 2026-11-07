@@ -1,0 +1,14 @@
+{
+  "f1-json": {
+    "A1_vs_B1": 0.47334683766078256,
+    "A2_vs_B2": 0.7354386500547556,
+    "slowest_A_legtype_vs_fastest_B_legtype": null,
+    "min_A_leg_median_over_max_B_leg_median": 0.9125067096081587
+  },
+  "f1-pb": {
+    "A1_vs_B1": 0.6182539032086218,
+    "A2_vs_B2": 0.6380860760213842,
+    "slowest_A_legtype_vs_fastest_B_legtype": null,
+    "min_A_leg_median_over_max_B_leg_median": 1.2368359466417038
+  }
+}

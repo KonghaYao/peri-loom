@@ -1,0 +1,80 @@
+# R75 fencing code-path evidence
+
+## 1. Worker ContextStore only short-circuits validate_*
+
+106:    fn check_session_local(&self, transaction: Option<bool>) -> Result<()> {
+173:    fn validate_session(&self) -> Result<()> {
+177:    fn validate_session_local(&self) -> Result<()> {
+181:    fn validate_transaction(&self, in_transaction: bool) -> Result<()> {
+185:    fn validate_transaction_local(&self, in_transaction: bool) -> Result<()> {
+
+## 2. ContextStore data operations still delegate to the authority session store (unchanged in the diff)
+
+    fn put(&self, key: &str, bytes: &[u8], condition: PutCondition) -> Result<String> {
+        self.mutation()?;
+        let etag = self.inner.checked_put(key, bytes, condition)?;
+        self.validate_local()?;
+        Ok(etag)
+    }
+
+    fn delete(&self, key: &str, expected: Option<&str>) -> Result<()> {
+        self.mutation()?;
+        self.inner.checked_delete(key, expected)?;
+        self.validate_local()
+    }
+
+    fn list(&self, prefix: &str) -> Result<Vec<String>> {
+        self.validate_local()?;
+        let keys = self.inner.checked_list(prefix)?;
+        self.validate_local()?;
+        Ok(keys)
+    }
+}
+
+## 3. RemoteStore implements every data operation as an authority Session RPC
+
+6:212-            serde_json::from_value(self.call(SessionOperation::UploadSegments {
+24:230-        let reply = self.call(SessionOperation::RegisterSegments {
+31:237-    fn append_wal(&self, request: &crate::wal::WalAppendRequest) -> Result<Option<u64>> {
+40:246-            let lsn: u64 = serde_json::from_value(self.call(SessionOperation::AppendWal {
+
+## 4. Authority session dispatch uses the session's FencedStore for every data operation
+
+1469:                    SessionOperation::AppendWal { request } => {
+1486:                    SessionOperation::Get { key } => {
+1487:                        let object = selected.store.get(&key)?;
+1493:                    SessionOperation::Put {
+1497:                    } => Ok(json!(selected.store.put(&key, &bytes, condition)?)),
+1498:                    SessionOperation::PutGroup { writes } => {
+1514:                        Ok(serde_json::to_value(selected.store.put_group(&writes)?)?)
+
+## 5. FencedStore re-checks the binding on every data operation
+
+63:        self.service.check_binding(&self.binding)?;
+73:        self.service.check_binding(&self.binding)?;
+79:    fn append_wal(&self, request: &crate::wal::WalAppendRequest) -> Result<Option<u64>> {
+88:        self.service.check_binding(&self.binding)?;
+118:        self.service.check_binding(&self.binding)?;
+122:    fn get(&self, key: &str) -> Result<Option<StoredObject>> {
+125:        self.service.check_binding(&self.binding)?;
+129:    fn put(&self, key: &str, bytes: &[u8], condition: PutCondition) -> Result<String> {
+206:        self.service.check_binding(&self.binding)?;
+279:    fn get(&self, key: &str) -> Result<Option<StoredObject>> {
+293:    fn put(&self, key: &str, bytes: &[u8], condition: PutCondition) -> Result<String> {
+
+## 6. The diff does not touch fenced_store.rs or any data-path function
+
+ prototypes/v1/src/object_store.rs         |  15 ++
+ prototypes/v1/src/object_store/metrics.rs |   8 +
+ prototypes/v1/src/ownership/provider.rs   |  90 +++++--
+ prototypes/v1/src/ownership/tests.rs      | 382 +++++++++++++++++++++++++++++-
+ 4 files changed, 479 insertions(+), 16 deletions(-)
+
+## 7. Platform phrase table classifies the local refusal texts as sqlFailureRefused (503 sql_unavailable when the reply proves rejection)
+
+76:	{"local ownership revoked or detached", sqlFailureRefused},
+77:	{"local ownership epoch mismatch", sqlFailureRefused},
+78:	{"scoped store generation revoked", sqlFailureRefused},
+84:	{"lease clock moved backwards", sqlFailureRefused},
+85:	{"draining rejects new transactions", sqlFailureRefused},
+138:	case sqlFailureRefused:

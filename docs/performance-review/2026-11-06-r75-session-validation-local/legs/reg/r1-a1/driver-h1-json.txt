@@ -1,0 +1,9 @@
+fixture: threads=201 messages=8625 content_chars=20177069 content_bytes=20177069 complete=True
+  threads          expected=201 actual=201 OK
+  messages         expected=8625 actual=8625 OK
+  content_chars    expected=20177069 actual=20177069 OK
+  focus_messages   expected=8625 actual=8625 OK
+plan: 1 scenarios
+  H1.content-20mb          read       json-cursor
+  H1.content-20mb          json-cursor        n=5   median=  61.36ms p95=  64.01ms
+wrote /Users/kk/code/peri-loom/docs/performance-review/2026-11-06-r75-session-validation-local/legs/reg/r1-a1/harness-h1-json/summary.md and /Users/kk/code/peri-loom/docs/performance-review/2026-11-06-r75-session-validation-local/legs/reg/r1-a1/harness-h1-json/summary.json

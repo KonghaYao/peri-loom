@@ -1,0 +1,22 @@
+--- /private/tmp/r75-base-worker/prototypes/v1/platform/dev.py	2026-11-07 20:26:01
++++ docs/performance-review/2026-11-06-r75-session-validation-local/scripts/dev_r75.py	2026-11-07 20:29:10
+@@ -1007,12 +1007,18 @@
+     prepare_slow_diagnostic_directory, while the group-phase switch writes to stderr only.
+     All-call RPC links use the same existing slow sink and private directory. Forwarding
+     that literal name does not enable the sink without PERI_DIAG_SLOW=1.
++
++    R75 verification deviation: PERI_SESSION_VALIDATION_LOCAL is forwarded by this
++    copy only. prototypes/v1/platform/dev.py does not forward it, so the candidate
++    kill switch could not otherwise reach the worker process. Both sides of every
++    R75 A/B use this same launcher copy; the only edit is this forwarding name.
+     """
+     for name, value in os.environ.items():
+         # Temporary diagnostic forwarding: remove these names and their guard once slow
+         # diagnostics become a supported flag or are no longer needed.
+         if (name in ("PERI_WORK_METRICS", "PERI_WORKER_DB_IDLE_UNLOAD_MS", "PERI_ADMISSION_TRACE",
+-                     "PERI_DIAG_SLOW", "PERI_DIAG_DIR", "PERI_DIAG_GROUP_PHASE", "PERI_DIAG_RPC_LINK", "PERI_REQUEST_READ_TRACE")
++                     "PERI_DIAG_SLOW", "PERI_DIAG_DIR", "PERI_DIAG_GROUP_PHASE", "PERI_DIAG_RPC_LINK",
++                     "PERI_SESSION_VALIDATION_LOCAL", "PERI_REQUEST_READ_TRACE")
+                 or (maintenance and name.startswith("PERI_MAINTENANCE_"))):
+             environment[name] = value
+     return environment

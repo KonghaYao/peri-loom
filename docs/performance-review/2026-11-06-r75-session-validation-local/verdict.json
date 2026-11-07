@@ -1,0 +1,67 @@
+{
+  "round": "R75",
+  "overall": "FAIL",
+  "reason": "frozen durability invariant literal bound not met (journal_syncs 0.7416, audit fsync 0.6620); record-level durability identical; all other gates pass",
+  "candidate_head": "a655fa88f4be2a98365b494518c50e47d2f759f1",
+  "binaries": {
+    "worker_base": "00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d",
+    "worker_candidate": "a3eb90c5e76a5ffd5666c448c3f68b90678d27c3d6c89c95f87d68987e9cf068",
+    "platform": "c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d"
+  },
+  "gate0": {
+    "A_validate_session": 20,
+    "B_validate_session": 0,
+    "B0_validate_session": 20,
+    "requests": 20
+  },
+  "main": {
+    "json-pipeline": {
+      "median_ratio": 0.5739190620470325,
+      "pairs_below_one": 6,
+      "mw_p": 3.6853249075582374e-122,
+      "bootstrap_upper": 0.6920317617866005,
+      "pass": true
+    },
+    "protobuf-pipeline": {
+      "median_ratio": 0.6200790243662017,
+      "pairs_below_one": 6,
+      "mw_p": 2.6564699024161763e-153,
+      "bootstrap_upper": 0.673448664116541,
+      "pass": true
+    },
+    "L1": {
+      "median_ratio": 0.8422533638221782,
+      "note": "secondary report only"
+    }
+  },
+  "regression": {
+    "W1": 1.0121715568656737,
+    "B1_json": 0.583248769160948,
+    "B1_pb": 0.5902183242281159,
+    "H1": 0.8880674029955629,
+    "X1_c8_qps": 1.0210836553556333,
+    "sustained_c8_qps": 0.9994359553361621,
+    "W1_retest_combined": 1.024747508924924
+  },
+  "invariants": {
+    "legs_checked": 51,
+    "bad": [],
+    "audit_chain_ok": 51,
+    "durability_records_ratio": 1.0,
+    "durability_barriers": {
+      "journal_syncs_ratio": 0.7416,
+      "audit_fsync_ratio": 0.662,
+      "literal_pass": false
+    }
+  },
+  "kill_switch": {
+    "counts_equal": true,
+    "latency_ratio": 1.009404708743629
+  },
+  "tests": {
+    "cargo_lib": "705 passed / 0 failed / 10 ignored",
+    "ownership_tests": "16 passed / 0 failed",
+    "fmt": 0,
+    "clippy": 0
+  }
+}

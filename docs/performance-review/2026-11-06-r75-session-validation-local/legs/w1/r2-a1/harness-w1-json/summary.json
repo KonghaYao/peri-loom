@@ -1,0 +1,146 @@
+{
+  "metadata": {
+    "target": {
+      "endpoint": "http://127.0.0.1:22504",
+      "database": {
+        "namespace": {
+          "tenant": "local_default",
+          "database": "demo"
+        },
+        "branch": "main"
+      },
+      "tls": false
+    },
+    "python": "3.14.7",
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "git_revision": "a655fa88f4be2a98365b494518c50e47d2f759f1",
+    "connection_file": "provided (redacted)",
+    "container": "peri-r75v-w1-r2-a1",
+    "image": "ghcr.io/konghayao/peri-loom:v1.2.8",
+    "peri_image_version": "v1.2.8",
+    "peri_image_revision": "518c40dc0aa041f1b297f6a30111bdb9d206ef55",
+    "platform_label": "HEAD a655fa8 / rust v1.2.8",
+    "quota_max_sessions": 16,
+    "quota_max_concurrent": 100,
+    "quota_requests_per_second": 500,
+    "quota_max_result_bytes": 4194304,
+    "started_utc": "2026-11-07T13:01:01.016411+00:00",
+    "ended_utc": "2026-11-07T13:01:01.402912+00:00",
+    "duration_seconds": 0.387,
+    "rounds": 1,
+    "warmup": 1,
+    "samples": 5,
+    "concurrency_requests": 100,
+    "resource_before": {
+      "mem_usage": "164.9MiB / 11.73GiB",
+      "cpu_percent": "0.89%",
+      "memory_stat": {
+        "anon": 167706624,
+        "file": 152567808,
+        "file_dirty": 139264,
+        "file_writeback": 0,
+        "inactive_file": 148733952,
+        "active_file": 3837952,
+        "slab": 0,
+        "pgfault": 62503,
+        "pgmajfault": 24
+      }
+    },
+    "resource_after": {
+      "mem_usage": "165.2MiB / 11.73GiB",
+      "cpu_percent": "0.65%",
+      "memory_stat": {
+        "anon": 167350272,
+        "file": 155705344,
+        "file_dirty": 139264,
+        "file_writeback": 0,
+        "inactive_file": 151871488,
+        "active_file": 3837952,
+        "slab": 0,
+        "pgfault": 63727,
+        "pgmajfault": 24
+      }
+    },
+    "resource_after_idle": {}
+  },
+  "fixture": {
+    "threads": 201,
+    "messages": 8625,
+    "content_chars": 20177069,
+    "content_bytes": 20177069,
+    "focus_thread": "issue28-focus",
+    "focus_messages": 8625,
+    "focus_content_bytes": 20177069,
+    "list_cwd": "/workspace/issue28",
+    "list_threads": 40,
+    "empty_cwd": "/workspace/issue28/__issue28_missing__",
+    "projection_non_null": 0,
+    "projection_bytes": 0,
+    "quotas": {
+      "max_databases": 8,
+      "max_sessions": 16,
+      "max_concurrent": 100,
+      "requests_per_second": 500,
+      "max_sql_bytes": 65536,
+      "max_result_bytes": 4194304
+    },
+    "complete": true,
+    "checks": [
+      {
+        "name": "threads",
+        "expected": 201,
+        "actual": 201,
+        "ok": true
+      },
+      {
+        "name": "messages",
+        "expected": 8625,
+        "actual": 8625,
+        "ok": true
+      },
+      {
+        "name": "content_chars",
+        "expected": 20177069,
+        "actual": 20177069,
+        "ok": true
+      },
+      {
+        "name": "focus_messages",
+        "expected": 8625,
+        "actual": 8625,
+        "ok": true
+      }
+    ]
+  },
+  "rows": [
+    {
+      "scenario": "W1.insert",
+      "title": "写入 insert table",
+      "protocol": "json-pipeline",
+      "kind": "write",
+      "samples": 5,
+      "median_ms": 19.21875,
+      "p95_ms": 43.007833,
+      "min_ms": 17.917666,
+      "max_ms": 43.007833,
+      "round_medians_ms": [
+        19.21875
+      ],
+      "rows": 0,
+      "response_bytes": 252,
+      "query_ms": 13.833382,
+      "status_counts": {
+        "200": 5
+      },
+      "error_codes": {},
+      "outcomes": {
+        "ok": 5
+      },
+      "verdict": "—",
+      "verdict_detail": ""
+    }
+  ],
+  "concurrency": [],
+  "warnings": [],
+  "fatal": ""
+}

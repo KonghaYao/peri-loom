@@ -1,0 +1,237 @@
+{
+  "L1.list-20/json-pipeline": {
+    "bootstrap": {
+      "lower": 0.8169320048942492,
+      "median": 0.8726243037216346,
+      "samples": 10000,
+      "upper": 0.9321246898692946
+    },
+    "futility_median_first3": 0.8498733840304183,
+    "mann_whitney": {
+      "p": 6.722535764886265e-23,
+      "u": 891301.0,
+      "z": -9.851952163858254
+    },
+    "median_ratio": 0.8422533638221782,
+    "note": "secondary report only; regression gate <=1.10",
+    "pairs": [
+      {
+        "a_p50_ms": 1.4184165,
+        "a_samples": 250,
+        "b_p50_ms": 1.174146,
+        "b_samples": 250,
+        "pair": "p1",
+        "ratio": 0.8277864787951916
+      },
+      {
+        "a_p50_ms": 1.2327705,
+        "a_samples": 250,
+        "b_p50_ms": 1.1159375,
+        "b_samples": 250,
+        "pair": "p2",
+        "ratio": 0.9052272908866654
+      },
+      {
+        "a_p50_ms": 1.315,
+        "a_samples": 250,
+        "b_p50_ms": 1.1175835,
+        "b_samples": 250,
+        "pair": "p3",
+        "ratio": 0.8498733840304183
+      },
+      {
+        "a_p50_ms": 1.439604,
+        "a_samples": 250,
+        "b_p50_ms": 1.2015414999999998,
+        "b_samples": 250,
+        "pair": "p4",
+        "ratio": 0.834633343613938
+      },
+      {
+        "a_p50_ms": 1.524875,
+        "a_samples": 250,
+        "b_p50_ms": 1.1802505,
+        "b_samples": 250,
+        "pair": "p5",
+        "ratio": 0.7739981965734897
+      },
+      {
+        "a_p50_ms": 1.3075625,
+        "a_samples": 250,
+        "b_p50_ms": 1.2731875000000001,
+        "b_samples": 250,
+        "pair": "p6",
+        "ratio": 0.9737106256871088
+      }
+    ],
+    "pairs_below_one": 6,
+    "pooled_a_p50_ms": 1.346937,
+    "pooled_a_samples": 1500,
+    "pooled_b_p50_ms": 1.1768545000000001,
+    "pooled_b_samples": 1500,
+    "pooled_ratio": 0.8737264623363974,
+    "protocol": "l1-json"
+  },
+  "json-pipeline": {
+    "bootstrap": {
+      "lower": 0.5055333992138351,
+      "median": 0.5771672210049326,
+      "samples": 10000,
+      "upper": 0.6920317617866005
+    },
+    "futility_median_first3": 0.5871086637597757,
+    "mann_whitney": {
+      "p": 3.6853249075582374e-122,
+      "u": 567453.0,
+      "z": -23.5043079280701
+    },
+    "median_ratio": 0.5739190620470325,
+    "pairs": [
+      {
+        "a_p50_ms": 0.6964375,
+        "a_samples": 250,
+        "b_p50_ms": 0.491021,
+        "b_samples": 250,
+        "pair": "p1",
+        "ratio": 0.7050467558108229
+      },
+      {
+        "a_p50_ms": 0.882042,
+        "a_samples": 250,
+        "b_p50_ms": 0.5178545,
+        "b_samples": 250,
+        "pair": "p2",
+        "ratio": 0.5871086637597757
+      },
+      {
+        "a_p50_ms": 1.156062,
+        "a_samples": 250,
+        "b_p50_ms": 0.48616649999999995,
+        "b_samples": 250,
+        "pair": "p3",
+        "ratio": 0.4205367013187874
+      },
+      {
+        "a_p50_ms": 0.871521,
+        "a_samples": 250,
+        "b_p50_ms": 0.4886875,
+        "b_samples": 250,
+        "pair": "p4",
+        "ratio": 0.5607294603342892
+      },
+      {
+        "a_p50_ms": 0.9083334999999999,
+        "a_samples": 250,
+        "b_p50_ms": 0.6233329999999999,
+        "b_samples": 250,
+        "pair": "p5",
+        "ratio": 0.6862380392223781
+      },
+      {
+        "a_p50_ms": 0.9573125,
+        "a_samples": 250,
+        "b_p50_ms": 0.532583,
+        "b_samples": 250,
+        "pair": "p6",
+        "ratio": 0.5563313964875629
+      }
+    ],
+    "pairs_below_one": 6,
+    "pooled_a_p50_ms": 0.8855415,
+    "pooled_a_samples": 1500,
+    "pooled_b_p50_ms": 0.514354,
+    "pooled_b_samples": 1500,
+    "pooled_ratio": 0.5808355678418233,
+    "protocol": "f1-json",
+    "verdict": {
+      "checks": {
+        "at_least_5_of_6_below_1.00": true,
+        "bootstrap_upper_lt_0.90": true,
+        "mann_whitney_p_lt_0.01": true,
+        "median_le_0.80": true
+      },
+      "pass": true
+    }
+  },
+  "protobuf-pipeline": {
+    "bootstrap": {
+      "lower": 0.5745354800840995,
+      "median": 0.6181458419982491,
+      "samples": 10000,
+      "upper": 0.673448664116541
+    },
+    "futility_median_first3": 0.6220607942354587,
+    "mann_whitney": {
+      "p": 2.6564699024161763e-153,
+      "u": 499358.5,
+      "z": -26.374945793385468
+    },
+    "median_ratio": 0.6200790243662017,
+    "pairs": [
+      {
+        "a_p50_ms": 0.9250415000000001,
+        "a_samples": 250,
+        "b_p50_ms": 0.47552099999999997,
+        "b_samples": 250,
+        "pair": "p1",
+        "ratio": 0.5140536938072507
+      },
+      {
+        "a_p50_ms": 0.6895625,
+        "a_samples": 250,
+        "b_p50_ms": 0.499521,
+        "b_samples": 250,
+        "pair": "p2",
+        "ratio": 0.7244027916251247
+      },
+      {
+        "a_p50_ms": 0.8193539999999999,
+        "a_samples": 250,
+        "b_p50_ms": 0.5096879999999999,
+        "b_samples": 250,
+        "pair": "p3",
+        "ratio": 0.6220607942354587
+      },
+      {
+        "a_p50_ms": 0.7261875,
+        "a_samples": 250,
+        "b_p50_ms": 0.4488545,
+        "b_samples": 250,
+        "pair": "p4",
+        "ratio": 0.6180972544969446
+      },
+      {
+        "a_p50_ms": 0.7253955000000001,
+        "a_samples": 250,
+        "b_p50_ms": 0.498021,
+        "b_samples": 250,
+        "pair": "p5",
+        "ratio": 0.6865509918382454
+      },
+      {
+        "a_p50_ms": 0.8789374999999999,
+        "a_samples": 250,
+        "b_p50_ms": 0.480313,
+        "b_samples": 250,
+        "pair": "p6",
+        "ratio": 0.5464700277323473
+      }
+    ],
+    "pairs_below_one": 6,
+    "pooled_a_p50_ms": 0.7818335,
+    "pooled_a_samples": 1500,
+    "pooled_b_p50_ms": 0.48143800000000003,
+    "pooled_b_samples": 1500,
+    "pooled_ratio": 0.6157807256915956,
+    "protocol": "f1-pb",
+    "verdict": {
+      "checks": {
+        "at_least_5_of_6_below_1.00": true,
+        "bootstrap_upper_lt_0.90": true,
+        "mann_whitney_p_lt_0.01": true,
+        "median_le_0.80": true
+      },
+      "pass": true
+    }
+  }
+}

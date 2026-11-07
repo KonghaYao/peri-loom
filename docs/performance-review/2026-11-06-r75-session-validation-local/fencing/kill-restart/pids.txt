@@ -1,0 +1,2 @@
+dev_pid=6 platform_pid=16
+restarted_platform_pid=1821

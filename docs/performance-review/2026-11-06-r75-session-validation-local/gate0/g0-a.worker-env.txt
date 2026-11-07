@@ -1,0 +1,3 @@
+worker pid=12 exe=/usr/local/bin/peri-loom-v1-base env=PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 
+worker pid=27 exe=/usr/local/bin/peri-loom-v1-side env=PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 
+worker pid=32 exe=/usr/local/bin/peri-loom-v1-side env=PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 

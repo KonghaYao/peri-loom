@@ -1,0 +1,21 @@
+block 00 warmup n=200 82.5ms 2424.3 qps failures=0
+block 01 warmup n=200 138.9ms 1440.4 qps failures=0
+block 02 warmup n=200 132.5ms 1509.7 qps failures=0
+block 03 warmup n=200 96.3ms 2077.8 qps failures=0
+block 04 timed n=200 108.5ms 1843.3 qps failures=0
+block 05 timed n=200 125.1ms 1598.6 qps failures=0
+block 06 timed n=200 97.6ms 2048.7 qps failures=0
+block 07 timed n=200 118.4ms 1689.5 qps failures=0
+block 08 timed n=200 179.7ms 1112.9 qps failures=0
+block 09 timed n=200 111.9ms 1788.0 qps failures=0
+block 10 timed n=200 125.0ms 1600.3 qps failures=0
+block 11 timed n=200 137.7ms 1452.2 qps failures=0
+block 12 timed n=200 105.0ms 1904.9 qps failures=0
+block 13 timed n=200 125.5ms 1593.9 qps failures=0
+block 14 timed n=200 130.7ms 1530.4 qps failures=0
+block 15 timed n=200 96.1ms 2080.1 qps failures=0
+block 16 timed n=200 184.9ms 1081.5 qps failures=0
+block 17 timed n=200 122.0ms 1639.6 qps failures=0
+block 18 timed n=200 114.3ms 1749.4 qps failures=0
+block 19 timed n=200 188.8ms 1059.6 qps failures=0
+{"leg": "r2-a1", "timed": {"requests": 3200, "failures": 0, "first_failure": null, "wall_ms": 2071.154377, "throughput_qps": 1545.032, "p50_ms": 3.1941, "p95_ms": 14.2838, "mean_ms": 4.9878, "min_ms": 0.5909, "max_ms": 55.4091, "status_counts": {"200": 3200}, "error_codes": {}}, "warmup": {"requests": 800, "failures": 0}, "deferred": {"enqueued_total": 3915, "inline_total": 85, "failed_total": 0, "retried_total": 0, "unresolved_total": 0, "flushed_total": 0, "pending": 0, "pending_max": 4, "maximum": 256, "per_database_maximum": 4, "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger"}}

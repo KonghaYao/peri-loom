@@ -1,0 +1,42 @@
+{
+  "commands": {
+    "validate_session": 20
+  },
+  "diag_after": {
+    "/data/peri/diag/rust-slow-12.jsonl": 0,
+    "/data/peri/diag/rust-slow-26.jsonl": 932,
+    "/data/peri/diag/rust-slow-31.jsonl": 0
+  },
+  "diag_before": {
+    "/data/peri/diag/rust-slow-12.jsonl": 0,
+    "/data/peri/diag/rust-slow-26.jsonl": 912,
+    "/data/peri/diag/rust-slow-31.jsonl": 0
+  },
+  "elapsed_ms": 35.224,
+  "per_file": {
+    "rust-slow-12.jsonl": {
+      "appended": 0,
+      "commands": {}
+    },
+    "rust-slow-26.jsonl": {
+      "appended": 20,
+      "commands": {
+        "validate_session": 20
+      }
+    },
+    "rust-slow-31.jsonl": {
+      "appended": 0,
+      "commands": {}
+    }
+  },
+  "requests": 20,
+  "status_counts": {
+    "200": 20
+  },
+  "warmup_status": 200,
+  "worker_env": [
+    "pid=12 exe=/usr/local/bin/peri-loom-v1-base PERI_SESSION_VALIDATION_LOCAL=0 PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 ",
+    "pid=26 exe=/usr/local/bin/peri-loom-v1-side PERI_SESSION_VALIDATION_LOCAL=0 PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 ",
+    "pid=31 exe=/usr/local/bin/peri-loom-v1-side PERI_SESSION_VALIDATION_LOCAL=0 PERI_DIAG_RPC_LINK=1 PERI_DIAG_SLOW=1 "
+  ]
+}

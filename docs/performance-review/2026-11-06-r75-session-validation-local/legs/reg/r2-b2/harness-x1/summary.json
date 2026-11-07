@@ -1,0 +1,200 @@
+{
+  "metadata": {
+    "target": {
+      "endpoint": "http://127.0.0.1:22306",
+      "database": {
+        "namespace": {
+          "tenant": "local_default",
+          "database": "demo"
+        },
+        "branch": "main"
+      },
+      "tls": false
+    },
+    "python": "3.14.7",
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "git_revision": "a655fa88f4be2a98365b494518c50e47d2f759f1",
+    "connection_file": "provided (redacted)",
+    "container": "peri-r75v-reg-r2-b2",
+    "image": "ghcr.io/konghayao/peri-loom:v1.2.8",
+    "peri_image_version": "v1.2.8",
+    "peri_image_revision": "518c40dc0aa041f1b297f6a30111bdb9d206ef55",
+    "platform_label": "HEAD a655fa8 / rust v1.2.8",
+    "quota_max_sessions": 16,
+    "quota_max_concurrent": 100,
+    "quota_requests_per_second": 500,
+    "quota_max_result_bytes": 4194304,
+    "started_utc": "2026-11-07T12:57:14.355040+00:00",
+    "ended_utc": "2026-11-07T12:57:14.629941+00:00",
+    "duration_seconds": 0.275,
+    "rounds": 3,
+    "warmup": 1,
+    "samples": 5,
+    "concurrency_requests": 100,
+    "resource_before": {
+      "mem_usage": "240.1MiB / 11.73GiB",
+      "cpu_percent": "1.03%",
+      "memory_stat": {
+        "anon": 238546944,
+        "file": 36761600,
+        "file_dirty": 135168,
+        "file_writeback": 0,
+        "inactive_file": 26230784,
+        "active_file": 10534912,
+        "slab": 0,
+        "pgfault": 89236,
+        "pgmajfault": 282
+      }
+    },
+    "resource_after": {
+      "mem_usage": "233.5MiB / 11.73GiB",
+      "cpu_percent": "1.08%",
+      "memory_stat": {
+        "anon": 230432768,
+        "file": 38158336,
+        "file_dirty": 135168,
+        "file_writeback": 0,
+        "inactive_file": 27607040,
+        "active_file": 10555392,
+        "slab": 0,
+        "pgfault": 92180,
+        "pgmajfault": 283
+      }
+    },
+    "resource_after_idle": {}
+  },
+  "fixture": {
+    "threads": 201,
+    "messages": 8625,
+    "content_chars": 20177069,
+    "content_bytes": 20177069,
+    "focus_thread": "issue28-focus",
+    "focus_messages": 8625,
+    "focus_content_bytes": 20177069,
+    "list_cwd": "/workspace/issue28",
+    "list_threads": 40,
+    "empty_cwd": "/workspace/issue28/__issue28_missing__",
+    "projection_non_null": 0,
+    "projection_bytes": 0,
+    "quotas": {
+      "max_databases": 8,
+      "max_sessions": 16,
+      "max_concurrent": 100,
+      "requests_per_second": 500,
+      "max_sql_bytes": 65536,
+      "max_result_bytes": 4194304
+    },
+    "complete": true,
+    "checks": [
+      {
+        "name": "threads",
+        "expected": 201,
+        "actual": 201,
+        "ok": true
+      },
+      {
+        "name": "messages",
+        "expected": 8625,
+        "actual": 8625,
+        "ok": true
+      },
+      {
+        "name": "content_chars",
+        "expected": 20177069,
+        "actual": 20177069,
+        "ok": true
+      },
+      {
+        "name": "focus_messages",
+        "expected": 8625,
+        "actual": 8625,
+        "ok": true
+      }
+    ]
+  },
+  "rows": [],
+  "concurrency": [
+    {
+      "level": 1,
+      "requests": 100,
+      "planned": 100,
+      "median_ms": 0.481375,
+      "p95_ms": 3.2165,
+      "p99_ms": 4.140541,
+      "min_ms": 0.346708,
+      "max_ms": 5.850917,
+      "status_429": 0,
+      "errors": 0,
+      "active_permits": 0,
+      "unknown_held_permits": 0,
+      "session_seats": 0,
+      "rejected_delta": 0,
+      "rejection_reasons": {},
+      "drain_ms": 2.6738750748336315,
+      "verdict": "PASS"
+    },
+    {
+      "level": 4,
+      "requests": 100,
+      "planned": 100,
+      "median_ms": 0.9861875,
+      "p95_ms": 3.7905,
+      "p99_ms": 4.447208,
+      "min_ms": 0.48425,
+      "max_ms": 5.285334,
+      "status_429": 0,
+      "errors": 0,
+      "active_permits": 0,
+      "unknown_held_permits": 0,
+      "session_seats": 0,
+      "rejected_delta": 0,
+      "rejection_reasons": {},
+      "drain_ms": 2.930500078946352,
+      "verdict": "PASS"
+    },
+    {
+      "level": 8,
+      "requests": 100,
+      "planned": 100,
+      "median_ms": 2.5845415000000003,
+      "p95_ms": 7.703084,
+      "p99_ms": 16.982459,
+      "min_ms": 0.573417,
+      "max_ms": 18.375,
+      "status_429": 0,
+      "errors": 3,
+      "active_permits": 0,
+      "unknown_held_permits": 0,
+      "session_seats": 0,
+      "rejected_delta": 3,
+      "rejection_reasons": {
+        "rate_limit": 3
+      },
+      "drain_ms": 2.4593332782387733,
+      "verdict": "FAIL"
+    },
+    {
+      "level": 16,
+      "requests": 100,
+      "planned": 100,
+      "median_ms": 4.9828335,
+      "p95_ms": 8.235375,
+      "p99_ms": 9.637375,
+      "min_ms": 0.772583,
+      "max_ms": 10.740958,
+      "status_429": 80,
+      "errors": 92,
+      "active_permits": 0,
+      "unknown_held_permits": 0,
+      "session_seats": 0,
+      "rejected_delta": 92,
+      "rejection_reasons": {
+        "rate_limit": 95
+      },
+      "drain_ms": 5.677208304405212,
+      "verdict": "FAIL"
+    }
+  ],
+  "warnings": [],
+  "fatal": ""
+}
