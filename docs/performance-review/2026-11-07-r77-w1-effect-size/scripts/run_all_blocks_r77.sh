@@ -32,7 +32,7 @@ for number in $(seq "$from_block" "$to_block"); do
   fi
   start_port=$((19600 + (number - 1) * 6))
   echo "=== block $number start_port=$start_port $(date -u +%Y-%m-%dT%H:%M:%SZ) ==="
-  "$CAMPAIGN" --start-block "$number" --end-block "$number" --start-port "$start_port"
+  bash "$CAMPAIGN" --start-block "$number" --end-block "$number" --start-port "$start_port"
   rc=$?
   python3 "$PROGRESS" "$EVID" --write
   if [ "$rc" -ne 0 ]; then
