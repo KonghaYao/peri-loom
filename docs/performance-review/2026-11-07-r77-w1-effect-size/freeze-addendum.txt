@@ -1,0 +1,26 @@
+R77 freeze addendum 1
+=====================
+
+Date (UTC): 2026-11-07T14:36:00Z
+Measurement legs executed so far: 0
+Frozen decision artifacts unchanged:
+
+  f2cbf7419aa7bb44263baa0d5840a74a201890f2e2e2898ac927641a25fc2ae0  criteria.json
+  b631e6d5891256d7c7419c62c8bf3a404c5708497ee0316bae95822e74828929  protocol.md
+  d1bdb3826bcb5085f69fbdb084309d2c28a759281d0fb0134569fa5bd251719f  r77-block-order.json
+
+Changed support script (supersedes the SHA recorded in freeze.txt):
+
+  a30779e26854c99bff74b119184589232db4559b36a65b42c391526250e11719  scripts/leg_check.py (freeze commit)
+  f01f4a71c1d71c09ebbbdb105928f7402c64950ff162e53190d1de0905597aa8  scripts/leg_check.py (this commit)
+
+Reason: the first version treated any non-empty harness `warnings` array as a leg
+invalidation. criteria.json does not list harness warnings as an invalidation
+condition, and the harness uses warnings for benign events (for example a failed
+DROP TABLE during per-sample cleanup) that do not affect the 20 timed samples.
+The checker now records `harness_warnings` in its notes but only fails on a
+non-empty `fatal`, which means the harness aborted (and would already fail the
+20-sample check). This narrows the checker back to the frozen criteria; no
+threshold, estimator, arm definition, block order or leg count was changed.
+
+No measurement has been run at this point.

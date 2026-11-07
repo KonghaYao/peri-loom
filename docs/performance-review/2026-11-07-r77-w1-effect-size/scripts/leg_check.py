@@ -116,8 +116,11 @@ def main() -> int:
         checks = fixture.get("checks") or []
         if not all(item.get("ok") for item in checks):
             violations.append("fixture checks failed: %s" % [c for c in checks if not c.get("ok")])
-        if summary.get("warnings"):
-            violations.append("harness warnings: %s" % summary["warnings"][:3])
+        # Harness warnings are recorded but are not an invalidation condition in
+        # criteria.json. A real transport/decode problem already fails the sample
+        # checks above; a benign cleanup/snapshot warning must not void a leg.
+        notes["harness_warnings"] = summary.get("warnings") or []
+        notes["harness_fatal"] = summary.get("fatal") or ""
         if summary.get("fatal"):
             violations.append("harness fatal: %s" % summary["fatal"])
     else:
