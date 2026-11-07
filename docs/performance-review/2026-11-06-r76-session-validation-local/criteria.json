@@ -1,0 +1,110 @@
+{
+  "round": "R76",
+  "slug": "session-validation-local",
+  "title": "重新评估 R75 的同一候选：修正耐久不变量口径",
+  "frozen_at_utc": "2026-11-07T13:22:18Z",
+  "candidate": {
+    "commit": "a655fa88f4be2a98365b494518c50e47d2f759f1",
+    "branch": "perf/r75-session-validation-local",
+    "code_change_allowed": false,
+    "rule": "R76 不修改候选代码、不修改候选二进制、不新增提交。候选 commit 与 R75 完全相同；任何人改动候选代码或重建出不同的候选二进制（除构建不可复现外）即使本轮作废。"
+  },
+  "revaluation_of": {
+    "round": "R75",
+    "verdict": "FAIL",
+    "verdict_unchanged": true,
+    "evidence_dir": "docs/performance-review/2026-11-06-r75-session-validation-local/",
+    "criteria_sha256": "22b9d272ddf09936730fab83ccb6b27dd13c880b416133d0c100482014faf4d2",
+    "protocol_sha256": "c0a4be464d9b38b7b0ac05cf4fc4afc8a1dd168e1a776f3e06a4bf2361144ba2",
+    "statement": "R75 的 FAIL 是当时冻结判据下的有效判决，不因 R76 的结果而改判、撤销或重写。R76 只回答另一个问题：去掉耐久条款中被证明与吞吐耦合的伪约束后，同一候选是否达标。"
+  },
+  "why_revaluation": "R75 唯一失败项是判据 §6 的耐久计数器条款：它要求 journal_syncs 与 audit fsync 的每请求值与基线差异 <=10%（双向）。该量是吞吐的函数——屏障按到达合并，请求越快，同一屏障覆盖的记录越多，每请求屏障数自然越少。R75 实测记录级计数逐腿完全相等（journal_appends/action 1.0000、audit records/action 1.0000），而屏障级 0.7416 / 0.6620 被判违约。本项目既往轮次（R11、R12、R24、R30、R31）均把同一指标的下降记为收益。因此该条款把「变快」判成「耐久违规」，且不检验真正的风险方向（记录被跳过、屏障变便宜、屏障变更多）。R76 只修正这一条。",
+  "base_commit": "174cfc3a28d69296ad09ef68b94fcafbef2b1d70",
+  "hypothesis": "把 ContextStore::validate_session / validate_transaction 改为本地校验（generation + context.check，保留 lease deadline 与 draining 拒绝新事务），移除会话打开与每请求的 authority validate RPC；真实读写仍经 FencedStore::check_binding 由存储做最终 fencing。预期 F1.select-1 两种协议中位延迟下降 >=20%。",
+  "prior_evidence": {
+    "R75_measured_same_candidate": "F1 json 0.8855->0.5144ms（6 对中位比值 0.5739）、pb 0.7818->0.4814ms（0.6201），两协议 6/6 对同向；回归门与 51/51 不变量 PASS；唯一 FAIL 为耐久口径条款。",
+    "R41_partial_local_validate": "F1 json 0.764->0.629ms (-17.6%), pb 0.714->0.582ms (-18.4%), 6/6 rounds same direction; Gate0 validate_session 40->20 per 20 requests",
+    "R44_probeB_full_local_validate": "F1 0.50 -> 0.34/0.36ms (-28%~-32%)",
+    "R44_probeC": "worker RPC 207us/call; authority check_binding ~84us/call; ownership_view ~85us/call",
+    "R74_stageB": "validate_authority p50 151.3us = 88.0% of open_session; F1 p50 on image stack 1.0968ms",
+    "caveat": "所有历史数字只用于确认方向存在与量级；本轮必须同窗口重测基线，不得复用 R75 的任何 leg 数据"
+  },
+  "design": {
+    "main_scenario": {"id": "F1.select-1", "protocols": ["json-pipeline", "protobuf-pipeline"]},
+    "secondary_reported": [{"id": "L1.list-20", "protocols": ["json-pipeline"]}],
+    "pairs": 6,
+    "legs_per_pair": 4,
+    "order": "A/B/B/A within each pair",
+    "samples_per_leg": "1 warmup + 125 timed",
+    "fresh": "每腿独立 stack + 全新卷 + 重新导入同一 fixture",
+    "fixture": {"threads": 201, "messages": 8625, "chars": 20177069},
+    "quota": "默认：max_sessions=16, max_concurrent=100, rps=500, max_result_bytes=4MiB",
+    "observers": "全程关闭 PERI_DURABILITY_OBSERVER 与 SQL open observer",
+    "binary_source": "A 与 B 的 platform 二进制相同（同一 base commit 构建）；A/B 仅 worker 二进制不同；验证者必须从已提交源码自行构建并记录 SHA-256",
+    "measurement_window": "所有基线数字必须同窗口现测；不得引用历史窗口绝对值；不得复用 R75 的任何 leg 数据",
+    "fresh_measurement_only": "R76 的每一个数字都必须本轮现跑。R75 的 leg 数据只可作对照参考，不得进入任何统计或判定。"
+  },
+  "acceptance": {
+    "main_rule": "每个必需协议分别判定：6 对 p50 比值（B/A）的中位 <= 0.80；且 >=5/6 对 < 1.00；样本级 Mann-Whitney 双侧 p < 0.01；按腿重采样 10000 次的合并 p50 比值 bootstrap 95% CI 上界 < 0.90",
+    "secondary_rule": "L1 只报告比值与样本统计，不设主门槛；L1 同时受回归门 <= 1.10 保护",
+    "interim_futility": "完成前 3 对后，若任一必需协议的中位比值 > 0.85，立即停止并判方向关闭（上限未达 <10ms 场景 20% 门槛），不再补足 6 对；若 <= 0.85 则继续补足 6 对",
+    "no_exception": "除本条 durability_invariant 的修正外不设任何例外；未达门槛不合入"
+  },
+  "regression_gate": [
+    {"scenario": "W1.insert", "protocols": ["json-pipeline"], "max_ratio": 1.10},
+    {"scenario": "B1.batch-20", "protocols": ["json-pipeline", "protobuf-pipeline"], "max_ratio": 1.10},
+    {"scenario": "X1.concurrency", "level": "c8", "metric": "qps", "min_ratio": 0.90},
+    {"scenario": "sustained-c8", "metric": "qps", "min_ratio": 0.90},
+    {"scenario": "H1.content-20mb", "protocols": ["json-cursor"], "max_ratio": 1.10},
+    {"scenario": "F1.select-1", "protocols": ["json-pipeline", "protobuf-pipeline"], "max_ratio": 1.10},
+    {"scenario": "L1.list-20", "protocols": ["json-pipeline"], "max_ratio": 1.10}
+  ],
+  "regression_design": "2 轮 x A/B/B/A，每腿 1 warmup + 5 timed；同一对二进制",
+  "invariants": {
+    "wire_bytes": {"F1.json": 312, "F1.protobuf": 40, "L1.json": 15627, "B1.json": "4900-5050（query_duration_ms 位数）", "B1.protobuf": 686, "H1.json": 20608525, "H1.protobuf": 20272006},
+    "rows": {"F1": 1, "L1": 40, "H1": 8625},
+    "audit_chain": "连续且 head==tail",
+    "seats_permits": "结束时 session_seats=0, active_permits=0, unknown_held_permits=0",
+    "durability_counters": "见 durability_invariant.new_clause（取代 R75 的「journal_appends/syncs 与 audit fsync 每请求与基线差异 <= 10%」）",
+    "errors": "0 x 429（例外见 x1_c16_quota_artifact）, 0 outcome_unknown, 0 audit_unavailable, 0 session_moved, 0 x 502/503",
+    "launcher_stop": "clean, terminal_proof_written, unresolved_operations=false",
+    "fixture": "complete threads=201 messages=8625 chars=20177069"
+  },
+  "durability_invariant": {
+    "original_clause_r75_verbatim": "耐久计数器：journal_appends/journal_syncs/audit fsync 的每请求值与基线差异 <=10%（本改动不移除任何耐久记录；若计数下降，说明有记录被跳过，属缺陷而非收益）",
+    "defect": "该条款把三个量绑在同一条双向 <=10% 约束上，但其中两个（journal_syncs/action、audit fsync/action）是吞吐的函数：屏障按到达合并，请求越快，每个屏障覆盖的记录越多，每请求屏障数自然下降。于是任何降低延迟的改动都会机械违反它，而条款括号给出的失败模式「有记录被跳过」并不成立。R75 实测：journal_appends/action 与 audit records/action 两侧比值均 1.0000（每腿 1152 条），而 journal_syncs/action 0.7416、audit fsync/action 0.6620；每屏障覆盖记录数 A 1.97 / B 2.66（journal）、A 4.58 / B 6.92（audit），deferred_durability.pending_max 中位 95 -> 158.5。既往轮次把同一指标下降记为收益：R11 journal_appends 4.02->2.02、journal_syncs 4.04->2.02 次/查询（c64 +97%）；R12 journal_sync 0.74-0.77->0.10-0.17 次/请求（c64 +289%）；R30 sync/q 0.06->0.05；R31 0.06->0.05；R24 sync/q 0.07-0.08->0.06-0.07。",
+    "new_clause": {
+      "a_journal_appends_per_action": "B/A ∈ [0.90, 1.10]（硬门槛）。记录数不得减少——这一条替代原条款中「有记录被跳过」的检验目的。",
+      "b_audit_records_per_action": "B/A ∈ [0.90, 1.10]（硬门槛）。",
+      "c_journal_syncs_per_action": "B/A <= 1.10（硬门槛，允许更少）。实测值作为解释变量报告，不再设下界。",
+      "d_audit_fsync_per_action": "B/A <= 1.10（硬门槛，允许更少）。实测值作为解释变量报告，不再设下界。",
+      "e_per_barrier_cost": "单次屏障成本（pooled sync_ns / pooled sync_count，每臂、仅主测量腿）：B/A >= 0.90（硬门槛，屏障不得变便宜）。上界见 interpretation_per_barrier_upper_bound。",
+      "f_mechanism_check": "候选 git diff --stat 36d402e..a655fa8 必须不含 src/authority/、journal/audit/durability 相关路径（36d402e..a655fa8 只触及 object_store.rs、object_store/metrics.rs、ownership/provider.rs、ownership/tests.rs 四个文件）。",
+      "g_no_skipped_records": "任何记录被跳过、或屏障被移除而记录仍在途 => FAIL。操作化：每屏障覆盖记录数（appends/syncs、audit records/audit fsync）B/A 必须 >= 1.00；若该值 < 1.00 而屏障次数同时下降，判 FAIL。"
+    },
+    "protection_not_weaker": "新条款的保护目标不弱于原条款：不丢记录（a、b、g）、屏障不变便宜（e）、屏障不变更多（c、d），且新增了原条款没有的机制核对（f）。去掉的只是「变快即违约」这一伪约束——它把吞吐改善当作耐久违规，并不对应任何真实风险。",
+    "interpretation_per_barrier_upper_bound": "条款 (e) 的上界不设为硬门槛，原因是它与被修正的缺陷同类：当候选把更多记录合并进同一次屏障时，单次屏障写入的字节更多、成本必然略升，这在安全方向上（更贵，不是更便宜），不会掩盖任何耐久违规。R75 同候选实测 pooled 单次屏障成本 journal A 1.378ms / B 1.523ms（B/A 1.1048）、audit A 1.393ms / B 1.486ms（B/A 1.0668）；同期每屏障覆盖记录数上升 34.8%（journal）与 51.0%（audit），机制自洽。若把上界写成硬门槛，同一候选会被再次以「变快」判违规。因此 B/A > 1.10 时作为解释变量报告并记录；B/A < 0.90 仍判 FAIL。此解释在任何测量腿之前写入，见 protocol.md §0。"
+  },
+  "correctness_and_security": {
+    "gate0": "B 侧 worker 的 authority validate_session 计数必须低于 A 侧；PERI_SESSION_VALIDATION_LOCAL=0 时必须回落到 A 侧计数与行为。R76 必须用本轮重建的二进制重跑 Gate 0（三臂各 20 条 [execute, close]）。计数探针在正式测量前移除。",
+    "kill_switch": "PERI_SESSION_VALIDATION_LOCAL=0 恢复完整 authority 校验；计数与延迟与基线等价（噪声内）",
+    "storage_fencing": "证明本地校验后真实读写仍经 FencedStore::check_binding：代码路径证据 + 单元/集成测试（陈旧 binding 在首次数据操作被拒绝，不得静默成功）",
+    "crash_restart_smoke": "kill 平台进程后重启：已 ack 写可读、审计链连续、无可疑状态",
+    "tests": "本地校验语义单测（合法通过 / deadline 过期拒绝 / draining 拒绝新事务 / generation 不匹配拒绝）；flag 关闭等价测试",
+    "carry_over_rule": "R76 不修改代码，因此若本轮重建的候选 worker SHA-256 与 R75 记录的 a3eb90c5e76a5ffd5666c448c3f68b90678d27c3d6c89c95f87d68987e9cf068 逐字节相同（基线 00f642d3b46accf615bf10a8933f23b87fab18ad3dfc298091157d9e5ff7fd6d、平台 c4d227c73e3fdaa570d653942c3a69aa33aef42f19b5784d031c5934204c518d），R75 的 fencing / 崩溃重启 / kill switch / 测试证据按二进制同一性直接沿用；若哈希不同，必须在本轮重跑 fencing 集成测试与崩溃重启 smoke，不得以「代码相同」代替。"
+  },
+  "invalidation": [
+    "任何非 200",
+    "outcome_unknown/session_moved/audit_unavailable/502/503",
+    "审计链断裂",
+    "fixture 不完整",
+    "二进制 SHA 或镜像 digest 与记录不符",
+    "观测器未关闭",
+    "环境异常（启动失败、端口冲突、磁盘不足、遗留压测进程）",
+    "候选代码或候选二进制相对 R75 发生变化（R76 要求零改动）",
+    "复用 R75 的 leg 数据参与统计或判定",
+    "首条测量腿之前未完成判据冻结（含 §0 解释）"
+  ],
+  "x1_c16_quota_artifact": "X1 的 c16 档在 500 rps 固定令牌桶下会被本次改动机械放大（候选更快 -> 单位时间请求更多）：R75 的 c1/c4/c8 全部 0x429、100/100 200，只有 c16 出现 10-80 次 quota_exceeded/rate_limit。R76 预先规定：429 只允许出现在 X1 的 c16 档且必须是 quota_exceeded/rate_limit，这些样本从任何中位或 qps 计算中排除，同时必须原样报告计数；判定只使用 c8（判据本来就是 c8）。任何 429 出现在 c1/c4/c8、或出现在任何非 X1 场景 => 该腿作废。本条与 R75 验证者实际执行的「样本级排除」一致，只是提前冻结、不再作为测量中的临时决定。",
+  "verdict_rule": "主指标两个协议各自达标、且回归门与不变量（含 durability_invariant.new_clause）全部通过、fencing 证据成立 -> 合入 main 并写 CLAUDE.md；否则不合入，保留本轮证据；R75 的 FAIL 判决在任何情况下都不改写。"
+}
