@@ -3713,24 +3713,44 @@ exit 0、`go vet ./...` exit 0。产品代码自 R76 起未变，**未重跑** `
 **缺陷 A（中等，客户端契约退化，未修）**：默认（本地校验启用）下，租约已撤销/被取代的旧会话
 写语句返回 `{"ok":false,"error":"current SQL operation outcome is unsettled: … Fenced …","result":null}`，
 **缺失 `execution_completed`**；平台 `prototypes/v1/platform/sql_upstream.go:53-66` 只把缺键判为
-`Ambiguous: true`，由 `prototypes/v1/platform/gateway_sessions.go:803` 的 `upstreamFailure` 交给
-`gateway.unknown`（`:765`）产出 502 `outcome_unknown`。`PERI_SESSION_VALIDATION_LOCAL=0` 下同一失败返回
-`execution_completed:false` + `SQL execution not entered: authority operation rejected`，是确定性拒绝。
-机制：`src/session/execution.rs:965-1002` 的 abort 分支在 `abort_noncommitting()` 失败时
-`.context(UnsettledSqlOutcome)`（`:999`，该行号准确），`src/session/evidence.rs:46-48` 让未定结果
+`Ambiguous: true`，由 `prototypes/v1/platform/gateway_sessions.go:800` 的 `upstreamFailure`
+（决定性分支在 `:803`）交给 `gateway.unknown`（`:765`）产出 502 `outcome_unknown`。
+`PERI_SESSION_VALIDATION_LOCAL=0` 下同一失败返回 `execution_completed:false` +
+`SQL execution not entered: authority operation rejected`，是确定性拒绝。
+机制：fence 在**提交路径**上，**不在** `src/session/execution.rs:1024`——该行在默认配置下走
+`validate_transaction` → `validate_transaction_with(…, local)` 的本地分支
+（`src/ownership/provider.rs:128-135`），只读本地 `LeaseContext`，租约撤销/取代不会反映到这里，
+因此放行。写语句的调用链是 `session::execution::query` → `run`（`:918`，`:934` 调 `run_steps`）
+→ `run_steps`（`:1007`）；引擎真正提交时走 `src/io/files.rs:133` 的 `RemoteFile::sync` →
+`src/io.rs:494` 的 `sync_wal` → `src/wal.rs:984` 的 `append_commit` →
+`src/ownership/provider.rs:145` 的 `ContextStore::append_wal` →
+`src/authority/fenced_store.rs:79-105` 的 `FencedStore::append_wal`（`:88` 发布前 `check_binding`、
+`:103` 发布后 `live()`）。因此拒绝发生在**语句已经 step 之后**（`deadline.evidence.enter()` 已调用，
+`entered=true`），随后 `src/session/execution.rs:965-1002` 的 abort 分支在 `abort_noncommitting()`
+失败时 `.context(UnsettledSqlOutcome)`（`:999`，该行号准确），`src/session/evidence.rs:46-48` 让未定结果
 遮蔽 `SqlEvidence`、`:52-56` 才补 `Settled`/`NotExecuted`；`src/worker_rpc/outcome.rs:7-15` 只是两个
-谓词，真正的 `None` 省略在 `:31-38`。影响：**写入未落地，不是数据损坏**；但客户端从确定性 503
-降级为 Unknown，叠加「Unknown 结果保留、禁止自动重放 SQL」的合同会放大运维影响（平台可能据此
-隔离命名空间）。**行号更正**：`src/session/lane.rs:294` 是 `query` 的 `.map_err(...)`，不是
-`validate_session` 调用点；调用点在 `:265`、`:704`、`:720`、`:736`。
+谓词，真正的 `None` 省略在 `:31-38`。影响：该 fixture 观测到未落地（supersede 分支的 T2 `visible=0`），
+但**存储层拒绝不构成「未发布」的证明**——`fenced_store.rs:103` 的 `live()` 在 `append_using` 之后
+执行，租约在 append 期间到期即可在「已写入」之后返回错误（`src/wal.rs:1080-1141` 的 publish 后
+重读 index 也有同类路径）。所以**不能**把这种回复改判成 `execution_completed=false`：
+`sql_upstream.go:59-67` 会解成 `EvidenceFromDirections(false, true, false)` → `Rejected` →
+`sql_failure.go:138-139` 映射为 503 `sql_unavailable` + `may_have_committed=false` + 操作记录
+`not_executed` + 不隔离，等于把**可能已提交**的写报成「可安全重试」。行为保持不变（Unknown + 隔离 +
+操作员释放路径 `operations/decision` → `operations/retire-local` → `isolation/release`，或
+`peri recover`），本轮只更正文档表述；推理与三条反例见
+`.peri/plans/r79-defect-a-fenced-write-evidence.md`。客户端侧的代价不变：从确定性 503 降级为
+Unknown，叠加「Unknown 结果保留、禁止自动重放 SQL」的合同会放大运维影响（平台会据此隔离命名空间）。
+**行号更正**：`src/session/lane.rs:294` 是 `query` 的 `.map_err(...)`，不是 `validate_session`
+调用点；调用点在 `:265`、`:704`、`:720`、`:736`。
 
 **缺陷 B（中等，读侧 fence 缺口，未修）**：撤销后同会话 `SELECT id FROM items` 仍返回 `rows:7`
 （引擎页缓存命中），而同会话 `store.get`/`store.put`、新会话打开、后续写入全部被
 `Fenced lease unavailable` 拒绝；决定性因果对照：`PERI_SESSION_VALIDATION_LOCAL=0` 时同一撤销后读
 返回 `SQL execution not entered: Fenced lease unavailable` ⇒ 缺口与 R75 的本地校验直接相关。机制：
 读路径是 `Session::query` → `execution::query` → `run_steps` → `src/session/execution.rs:1024` 的
-`store.validate_transaction(...)`（`run_guarded` 的守卫只读语句路径在 `:443`），由 R75 的
-`validate_transaction_local` 本地化；写路径 `src/session/lane.rs:265` 的 `validate_session()` 同样已本地化。
+`store.validate_transaction(...)`（`run_guarded` 的守卫只读语句路径在 `:443`），由
+`validate_transaction` → `validate_transaction_with(…, local)` 的本地分支（默认 flag）本地化；写路径
+`src/session/lane.rs:265` 的 `validate_session()` 同样已本地化。
 两者的缓存命中都不触达 `src/ownership/provider.rs:189-194` →
 `src/authority/fenced_store.rs:118`/`:125` 的 `check_binding`（分别在 `validate_session` 与 `get` 内）；
 `src/ownership/provider.rs:15-22` 注释「stale binding is still refused on its first real read or write」
@@ -3741,7 +3761,10 @@ exit 0、`go vet ./...` exit 0。产品代码自 R76 起未变，**未重跑** `
 实测 + `sql_upstream.go` 代码阅读）；未做真实掉电（本分支不改耐久时点）；真实 placement migration
 未构造（epoch 取代覆盖同一 `live_binding` 校验）；`validate_session_local`/`validate_transaction_local`
 无独立覆盖（仅间接）；native `Execute` 路径（`lane.rs:265` 预校验失败分类）未覆盖；测试注释引用的
-R77 报告（`docs/performance-review/2026-11-07-r77-w1-effect-size/`）不含这两处缺口的记录（未修，以免改动已验证 SHA）。
+R77 报告（`docs/performance-review/2026-11-07-r77-w1-effect-size/`）已在 `verification.md:324`
+（「`outcome_unknown` 映射未被本轮测试覆盖」）与 `:493`（建议补「这些路径失败时的错误分类，不得变成
+`outcome_unknown`」）把该类风险列为未测项与建议，但**未记录** `rows:7` 与缺 `execution_completed`
+这两个具体事实（未改报告，以免改动已验证 SHA）。
 
 **风险**：测试**固定了当前缺陷行为**（`rows:7` 与缺失 `execution_completed` 都是断言），修复任一
 缺陷必须同步更新断言；绿色套件可能被误读为「无缺口」。另一方面**不能宣称全量稳定全绿**：首次
