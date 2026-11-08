@@ -16,12 +16,12 @@ supersedes_frozen_at_utc=2026-11-08T09:25:17Z
 supersedes_commit=39c7fbca912596f25e798d03413b39908e2040ab
 revision_reason=independent verification of revision 3 FAIL (10 blockers + non-reproducible check system), before any measurement
 
-frozen_at_utc=2026-11-08T10:22:15Z
+frozen_at_utc=2026-11-08T10:25:09Z
 frozen_by=执行（execution）agent，docs-only 提交
 
 criteria.json    sha256=3a6c994a3e995c8a21b490efc6b4e6b8d598f3fc20ea703ec1f2375f3937e4ff  lines=2301  bytes=202759
 protocol.md      sha256=d39f2929b864403dc0af6d0bf1176921fd1ee7197f700a8d04bc46b6d16cb4f6  lines=286  bytes=20468
-gate0.md         sha256=d5fc64675471fe8c312a7441b5b4e4943f655f8cab605a6ecc530c23cb381970  lines=282  bytes=19377
+gate0.md         sha256=c1e037bb626ef75eb81f80d82184ac58fbf3e46071805076d82907b4ac6b5010  lines=282  bytes=19536
 adversarial.md   sha256=f708ce23b7235413e3e208e397c3cd994a6e8670e5b8f1876cbc6179c6007629  lines=438  bytes=35249
 
 measurement_legs_at_freeze=0

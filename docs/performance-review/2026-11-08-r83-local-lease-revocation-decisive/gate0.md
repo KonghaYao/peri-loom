@@ -112,7 +112,7 @@ trace 行本身没有时间戳。需要时点时，用同一 pass 的 `get_datab
           `@@ -4 +4,3 @@`（3+/1−，import 改写）与 `@@ -122,0 +125,25 @@`（25+/0−，覆盖 125–149；
           125 空行、126–131 doc、132 签名、149 闭合），合计 28 条 `+`、1 条 `-`；
           除 import 的 3 条外其余 `+` 行全在 125–149；
-     (c) `git diff --stat … -- src/ownership/provider.rs src/ownership/context.rs src/session` 为空。
+     (c) `git diff --stat … -- prototypes/v1/src/ownership/provider.rs prototypes/v1/src/ownership/context.rs prototypes/v1/src/session` 为空（必须用完整路径：相对路径从仓库根执行会因路径不存在而给出空输出，形成假通过）。
 - **窗口性风险与处理**：`validate_lease` 有第二个调用点——`open_store`
   （`src/authority_rpc/provider.rs:163`[cand]；base `e7242ea0` 为 `:136`）也会调它，而 sink 的 parent 取自线程局部
   `CONTEXT.request_id`（`src/slow_diagnostics/rpc_link.rs:84-87`），所以加载期间发生的
