@@ -1,0 +1,18 @@
+  [v6] rule text (NP-TAIL segment):
+      ...slow_rate 比 <= 1.20 通过；> 1.50 且单侧 Fisher p < 0.01 判 FAIL（灾难闸，B4 先于归约）；其余 slow_rate 比 > 1.20（含 > 1.50 但单侧 Fisher p >= 0.01）一律记 NOT_PROVEN(NP-TAIL)，该带没有上界（v6 报告项 R1）。c1/c4/c16 只报告（X1L.ladder）。
+      parsed: pass_le=1.2  catastrophe=(slow>1.5 and p<0.01)  band=(1.2, inf]
+=== H4: 28 rows x evaluation orders ===
+  order ('B2B3', 'B6B7', 'C1C2') 28/28 match=True  mismatches=[]
+  order ('B2B3', 'B6B7', 'C2C1') 28/28 match=True  mismatches=[]
+  order ('B2B3', 'B7B6', 'C1C2') 28/28 match=True  mismatches=[]
+  order ('B2B3', 'B7B6', 'C2C1') 28/28 match=True  mismatches=[]
+  order ('B3B2', 'B6B7', 'C1C2') 28/28 match=True  mismatches=[]
+  order ('B3B2', 'B6B7', 'C2C1') 28/28 match=True  mismatches=[]
+  order ('B3B2', 'B7B6', 'C1C2') 28/28 match=True  mismatches=[]
+  order ('B3B2', 'B7B6', 'C2C1') 28/28 match=True  mismatches=[]
+
+=== H5: fuzz ===
+  seed=20261108  n=20000  order-conflicts=0  reporting_ok=false-but-PASS=0
+  seed=20261109  n=20000  order-conflicts=0  reporting_ok=false-but-PASS=0
+
+  (doc claims 20,000 x 2, 0 conflicts, 5 invariants)

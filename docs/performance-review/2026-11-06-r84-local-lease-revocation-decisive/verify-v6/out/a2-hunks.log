@@ -1,0 +1,128 @@
+hunks (non-equal opcodes) = 20
+
+===== HUNK 01  replace  v5[1..1) -> v6[1..1)  del=1 ins=1
+  -# r84 判据增量修订版 v5
+  +# r84 判据增量修订版 v6
+
+===== HUNK 02  insert  v5[4..3) -> v6[4..12)  del=0 ins=9
+  +>
+  +> 修订基线（v6）：v5 `/private/tmp/r84-spec/r84-criteria-delta-v5.md`（2,525 行 / 215,541 B /
+  +> sha256 `260f49b8c14e12d3f3d7f6b880a37cb44c0f73edc71e659d1b7225e09aba083a`）。
+  +> **v6 只修 v5-audit 的 6 条报告项 R1–R6**（0 阻断）。其中 R1 是判据仪器的实质缺陷：
+  +> NP-TAIL 的「带」写成 `∈(1.20,1.50]`，与 §6.2 真值表第 6 行（`slow=1.60, p=0.02` ⇒ NP-TAIL）
+  +> 冲突——按字面实现会给 +60% 的 slow_rate 恶化判 **PASS**。v6 只让散文向真值表对齐：
+  +> 不改任何阈值（1.20/1.50/0.01 保持原值）、不改样本量/腿数/口径、不改 §6.2 真值表、
+  +> 不回退 v4/v5 的任何成果、不新增也不复活任何批准通道。逐条落点见 §0.1.2 与同批的
+  +> `v6-changelog.md`；证据在 `v6-selfcheck/out/`。
+
+===== HUNK 03  insert  v5[82..81) -> v6[91..114)  del=0 ins=24
+  +
+  +### 0.1.2 相对 v5，这版改了什么（v6；0 阻断 + v5-audit 的 6 条报告项）
+  +
+  +**只修报告项，不改门槛，不动 §6.2 真值表。** v5 的独立审计是
+  +`/private/tmp/r84-spec/verify-v5/v5-audit.md`（266 行 / 25,148 B / `c42c3794…`）：**0 阻断、6 条报告项**。
+  +v6 逐条处置这 6 条，没有任何其它语义改动；每条都落成可执行检查（证据在 `v6-selfcheck/out/`）。
+  +
+  +| # | 位置（v5 行） | 问题 | v6 处置 | 证据（v6-selfcheck/out/） |
+  +|---|---|---|---|---|
+  +| R1 | §4.0.4 / §4.1（581/615/669/1772/1795；op 值 2106/2351） | `NP-TAIL` 的带写成 `∈(1.20,1.50]`，与 §6.2 第 6 行（`slow=1.60, p=0.02` ⇒ `NP-TAIL`）冲突；按字面实现会给 +60% 的 slow_rate 恶化判 **PASS** | 改成「`slow > 1.20` 且**未触发**灾难闸（`slow > 1.50` 且 `p < 0.01`，由 `X1-F5` 在 B4 先判 FAIL）」；阈值 1.20/1.50/0.01 **一个不改**；§6.2 真值表**一字未动** | `r1-nptail.log`（v6 字面实现 28/28；v5 原文实现 27/28，唯一差第 6 行） |
+  +| R2 | 断言 A21（2504/2505） | `desc` 说「优先序唯一」，但 `check` 是集合相等 + 长度，对顺序不敏感（对调 `NP-TAIL`/`NP-EFFICACY` 仍 True） | 改为**有序字面列表**相等；三门闭集改成 `reason_priority` 的过滤子序列（顺序与 B6 的 `priority.index` 同源，不出现第二处定义） | `r2-priority.log`（仅换序 ⇒ False；正确值 ⇒ True；全树无第二处排序定义） |
+  +| R3 | op08 `sample_count_check`（1992） | `×` 被 ASCII 化成 `x`（E6 只修了 P48） | 恢复 `×`（4 处），数字与语义不变 | `r3-typography.log`（`×` 计数与 R83 一致；manifest 59/59 零悬空） |
+  +| R4 | §1.2 的 E3 注释（250） | 写「跨 4 腿 12 块」，但 R83 每格只有 **2 腿 6 块**；4 腿读法复现不出 §2.1 的四个值 | 改为 `2 腿 × 3 块`，并写明数据源（哪 8 条腿、哪些块）与 r84 的 4 腿/12 块的区别 | `r4-e3.log`（0.8675/0.8913/0.9124/0.9048 逐位命中；4 腿读法得 0.8902/0.8977） |
+  +| R5 | 断言 A03 + `assertion_eval_contract`（2414/2415/2523） | 若 `THRESHOLDS_JSON` 取成合并树里的阈值，A03 退化成 `x == x` | A03 改成与**内联的 40 项字面量表**比较（再与 `THRESHOLDS_JSON` 比较）；契约把来源钉死为「随文档冻结的字面量表 / R83+op 重放」，并**禁止从 `root` 取值** | `r5-threshold-source.log`（改坏任一阈值 ⇒ False；即使把 `THRESHOLDS_JSON` 绑成 `root` 也 ⇒ False） |
+  +| R6 | §9（1188/1205） | 「1,415 s」没写数据来源；`meta.*_utc` 整秒戳给 1,409.0 s | 写明来源 = `legs/campaign.log` 腿边界，并标注与 `meta.*_utc` 的 6.0 s 差异及原因（72 腿中 66 条相等、6 条一端差 1 s，整秒截断累计） | `r6-cost.log`（1,415.0 s / 26.100 min / 2.517 min / 71 间隔中位 2.00 s；meta 1,409.0 s） |
+  +
+  +**不变量（v6 未触碰）**：`0.90 / 0.80 / 1.10 / 1.35 / 1.30 / 1.20 / 1.50` 与 40 项 `thresholds` 逐项不变；
+  +B1 20→60、2→4 腿不变；X1 p50/slow、B1 p50/p75/tail 三闸不变；`soak.pacing_rule` 不变；
+  +两条 NOT_PROVEN 批准通道仍为「已删除」状态（未复活、未新增）；`retest_rule` / `void_conditions` /
+  +`fail_conditions` / `retention` / `round_rules[0..5,7,8]` / H1 / W1 逐字不变；§6.2 的 28 行真值表
+  +与 §4.0.1 的四阶段（A→B→C→D）**一字未动**（R1 只让散文向真值表对齐）。
+  +
+  +**证据指针**：正文里形如 `v5-selfcheck/…` 的引用保留为 **v5** 的证据出处（历史）；v6 的同名检查与
+  +全部新证据在 `v6-selfcheck/out/`，脚本一一对应，逐条映射见 `v6-changelog.md` 第 1 节与第 4 节。
+
+===== HUNK 04  replace  v5[250..250) -> v6[283..288)  del=1 ins=6
+  -# E3 = mean(最后 3 个计时块 throughput_qps，跨 4 腿 12 块) / mean(最前 3 个，同 12 块)
+  +# E3 = mean(最后 3 个计时块 throughput_qps，跨 2 腿 6 块) / mean(最前 3 个，同 6 块)
+  +#      口径（v6 报告项 R4）：R83 每个 (arm, round) 格只有 2 腿 —— C-r1 = 腿 1,4、F-r1 = 2,3、
+  +#      C-r2 = 2,3、F-r2 = 1,4；计时块 = block 4..19，前 3 块 = 4,5,6、后 3 块 = 17,18,19，故每格 6 块。
+  +#      数据源 = legs/soak-json-pipeline-<arm>-r<round>-<idx>/soak/summary.json 的 blocks[].throughput_qps。
+  +#      按这 2 腿 × 3 块口径复算得到 §2.1 的 0.8675 / 0.8913 / 0.9124 / 0.9048（v6-selfcheck/r4_e3.py）；
+  +#      若误读成「4 腿 12 块」（那是 r84 的设计，§4.2 estimators.E3），R83 数据会得到 0.8902 / 0.8977，复现不出。
+
+===== HUNK 05  replace  v5[581..581) -> v6[619..619)  del=1 ins=1
+  -| `NP-TAIL` | 尾部统计量落在无结论带（`slow_rate` 比 ∈(1.20,1.50]；B1 尾率差 ≥+5pp 但 Fisher p ≥0.05） | B6 的归约 |
+  +| `NP-TAIL` | 尾部统计量落在无结论带（`slow_rate` 比 **> 1.20** 且**未触发**灾难闸「> 1.50 且单侧 Fisher p < 0.01」——该闸由 `X1-F5` 在 B4 先判 FAIL；B1 尾率差 ≥+5pp 但 Fisher p ≥0.05） | B6 的归约 |
+
+===== HUNK 06  replace  v5[615..615) -> v6[653..653)  del=1 ins=1
+  -| `slow_rate` 比 ∈ (1.20,1.50] 或 B1 尾率差 ≥+5pp 但 p ≥0.05 | `NP-TAIL` |
+  +| `slow_rate` 比 > 1.20（含 > 1.50 但 Fisher p ≥ 0.01；> 1.50 且 p < 0.01 由 `X1-F5` 判 FAIL，先于归约）或 B1 尾率差 ≥+5pp 但 p ≥0.05 | `NP-TAIL` |
+
+===== HUNK 07  replace  v5[650..650) -> v6[688..688)  del=1 ins=1
+  -    "version": "r84-stats-v5",
+  +    "version": "r84-stats-v6",
+
+===== HUNK 08  replace  v5[669..669) -> v6[707..707)  del=1 ins=1
+  -      "NP-TAIL": "slow_rate 比 ∈(1.20,1.50]；B1 尾率差 >=+5pp 但 Fisher p >=0.05（B6）",
+  +      "NP-TAIL": "slow_rate 比 >1.20 且未触发灾难闸（>1.50 且单侧 Fisher p <0.01，由 X1-F5 在 B4 先判 FAIL；含 >1.50 但 p >=0.01）；B1 尾率差 >=+5pp 但 Fisher p >=0.05（B6）",
+
+===== HUNK 09  insert  v5[1190..1189) -> v6[1228..1236)  del=0 ins=9
+  +**数据来源与口径（v6，报告项 R6）**：上面三个数字**只**从 `legs/campaign.log` 的腿边界复现——
+  +逐腿 `leg#N <scenario>` 行到同号 `leg#N rc=0` 行的时间差求和 = **1,415.0 s**；首腿起点
+  +`2026-11-08T19:22:45Z` 到末腿终点 `2026-11-08T19:48:51Z` = **1,566.0 s = 26.100 min**；差值
+  +**151.0 s = 2.517 min**（≈ 表中 2.52 min）即 71 个腿间间隔（中位 2.00 s，实测区间 2–3 s，合计 151.0 s）。
+  +**不得改用 `legs/*/meta.json` 的 `start_utc`/`end_utc`**：两者都是**整秒**戳（无小数秒）。逐腿对照
+  +72 条腿：**66 条完全相等，6 条在某一端相差 1 s**（4 条起点、2 条终点），逐腿求和得 **1,409.0 s**，
+  +与腿边界口径差 **6.0 s**——这是整秒截断在 72 条腿上的累计，不是测量误差，也不能把两个口径混用。
+  +v6 与 `v6-selfcheck/r6_cost.py` 一律以 `campaign.log` 腿边界为准。
+  +
+
+===== HUNK 10  replace  v5[1205..1205) -> v6[1252..1252)  del=1 ins=1
+  -固定开销按 R83 的实测结构外推：R83 是 72 腿、腿内 1,415 s（23.58 min）、首腿到末腿墙钟 26.10 min，
+  +固定开销按 R83 的实测结构外推：R83 是 72 腿、腿内 1,415 s（23.58 min）、首腿到末腿墙钟 26.10 min（三者都是 `legs/campaign.log` 腿边界口径，见本节首段；`meta.*_utc` 的整秒戳逐腿求和为 1,409.0 s，差 6 s），
+
+===== HUNK 11  replace  v5[1652..1652) -> v6[1699..1699)  del=1 ins=1
+  -  "merge_version": "r84-v5",
+  +  "merge_version": "r84-v6",
+
+===== HUNK 12  replace  v5[1772..1772) -> v6[1819..1819)  del=1 ins=1
+  -        "rule": "主统计量 R_round = tp_arm(F)/tp_arm(C)（warmup=false 的计时块）；两轮都 >= 0.90；吞吐的 4 腿 cluster-bootstrap 95% CI 下界 >= 0.80（X1-P2，v5 报告项 E7 补回该字面）。p95 比 <= 1.10 且其 4 腿 cluster-bootstrap 95% CI 上界 <= 1.35；p95 比 > 1.10 无条件 FAIL。p50 比 <= 1.10 且 CI 上界 <= 1.20。slow_rate 比 <= 1.20 通过；(1.20,1.50] 记 NOT_PROVEN(NP-TAIL)；> 1.50 且单侧 Fisher p < 0.01 判 FAIL。c1/c4/c16 只报告（X1L.ladder）。",
+  +        "rule": "主统计量 R_round = tp_arm(F)/tp_arm(C)（warmup=false 的计时块）；两轮都 >= 0.90；吞吐的 4 腿 cluster-bootstrap 95% CI 下界 >= 0.80（X1-P2，v5 报告项 E7 补回该字面）。p95 比 <= 1.10 且其 4 腿 cluster-bootstrap 95% CI 上界 <= 1.35；p95 比 > 1.10 无条件 FAIL。p50 比 <= 1.10 且 CI 上界 <= 1.20。slow_rate 比 <= 1.20 通过；> 1.50 且单侧 Fisher p < 0.01 判 FAIL（灾难闸，B4 先于归约）；其余 slow_rate 比 > 1.20（含 > 1.50 但单侧 Fisher p >= 0.01）一律记 NOT_PROVEN(NP-TAIL)，该带没有上界（v6 报告项 R1）。c1/c4/c16 只报告（X1L.ladder）。",
+
+===== HUNK 13  replace  v5[1795..1795) -> v6[1842..1842)  del=1 ins=1
+  -          "middle": "1.20 < 比 <= 1.50 => 记入 unmet 的 NP-TAIL；与 NP-EFFICACY 同时命中时按 4.0.4 序取 NP-TAIL",
+  +          "middle": "比 > 1.20 且未触发灾难闸（> 1.50 且单侧 Fisher p < 0.01 判 FAIL，B4 先于 B6）=> 记入 unmet 的 NP-TAIL（该带无上界；含 > 1.50 但 p >= 0.01）；与 NP-EFFICACY 同时命中时按 4.0.4 序取 NP-TAIL",
+
+===== HUNK 14  replace  v5[1992..1992) -> v6[2039..2039)  del=1 ins=1
+  -      "value": "F1 每臂 500 个 timed 样本（2 轮 x 2 leg x 125）。H1 每臂每轮 40 个（2 leg x 20，revision 3 由 5 上调到 20，见 revision_3.changes）。**B1 每臂每轮 4 leg x 60 = 240 个 timed 样本**（r84 由 20 上调到 60，见 revision_4.numeric_authority.sample_sizes.note）；**X1S 每腿 4,000 条记录、其中计时 3,200 条、16 个计时块**。R67 已证明 <5ms 场景不能用腿中位数做验收；主统计量用合并样本的 trimmed mean，CI 用 cluster bootstrap 反映 leg 的不确定度。「成本为 0」的证据由 Gate 0 的机制核验承担。"
+  +      "value": "F1 每臂 500 个 timed 样本（2 轮 × 2 leg × 125）。H1 每臂每轮 40 个（2 leg × 20，revision 3 由 5 上调到 20，见 revision_3.changes）。**B1 每臂每轮 4 leg × 60 = 240 个 timed 样本**（r84 由 20 上调到 60，见 revision_4.numeric_authority.sample_sizes.note）；**X1S 每腿 4,000 条记录、其中计时 3,200 条、16 个计时块**。R67 已证明 <5ms 场景不能用腿中位数做验收；主统计量用合并样本的 trimmed mean，CI 用 cluster bootstrap 反映 leg 的不确定度。「成本为 0」的证据由 Gate 0 的机制核验承担。"
+
+===== HUNK 15  replace  v5[2087..2087) -> v6[2134..2134)  del=1 ins=1
+  -        "version": "r84-stats-v5",
+  +        "version": "r84-stats-v6",
+
+===== HUNK 16  replace  v5[2106..2106) -> v6[2153..2153)  del=1 ins=1
+  -          "NP-TAIL": "slow_rate 比 ∈(1.20,1.50]；B1 尾率差 >=+5pp 但 Fisher p >=0.05（B6）",
+  +          "NP-TAIL": "slow_rate 比 >1.20 且未触发灾难闸（>1.50 且单侧 Fisher p <0.01，由 X1-F5 在 B4 先判 FAIL；含 >1.50 但 p >=0.01）；B1 尾率差 >=+5pp 但 Fisher p >=0.05（B6）",
+
+===== HUNK 17  replace  v5[2351..2351) -> v6[2398..2398)  del=1 ins=1
+  -        "slow_rate 比 ∈ (1.20,1.50] 或 B1 尾率差 >= +5pp 但 p >= 0.05 => NOT_PROVEN(NP-TAIL)",
+  +        "slow_rate 比 > 1.20（含 > 1.50 但 p >= 0.01；> 1.50 且 p < 0.01 先由 X1-F5 判 FAIL）或 B1 尾率差 >= +5pp 但 p >= 0.05 => NOT_PROVEN(NP-TAIL)",
+
+===== HUNK 18  replace  v5[2414..2415) -> v6[2461..2462)  del=2 ins=2
+  -      "desc": "performance.thresholds 与 thresholds.json 逐项相等",
+  -      "check": "root['performance']['thresholds'] == THRESHOLDS_JSON"
+  +      "desc": "performance.thresholds 与冻结的字面量表（附录 C 的 thresholds 块 = thresholds.json）逐项相等；比较对象是内联字面量，不得从合并树回填（v6 报告项 R5）",
+  +      "check": "root['performance']['thresholds'] == {'x1_throughput_floor': 0.9, 'x1_ci_lower': 0.8, 'x1_p95_ceiling': 1.1, 'x1_p95_ci_upper': 1.35, 'x1_p95_hard_fail': 1.3, 'x1_p50_ceiling': 1.1, 'x1_p50_ci_upper': 1.2, 'x1_slow_rate_ratio': 1.2, 'x1_slow_rate_fail': 1.5, 'x1_slow_rate_alpha': 0.01, 'soak_decay_floor': 0.9, 'soak_fc_floor': 0.9, 'b1_tm10_ceiling': 1.1, 'b1_ci_upper': 1.2, 'b1_p50_ceiling': 1.1, 'b1_p50_ci_upper': 1.2, 'b1_p75_ceiling': 1.1, 'b1_p50_hard_fail': 1.3, 'b1_tail_delta_pp': 5.0, 'b1_tail_alpha': 0.05, 'b1_tail_absolute_ms': 4.0, 'gate0_repeat': 0.1, 'gate0_stall': 0.35, 'gate0_idle_gap_max_seconds': 5.0, 'x1s_clients': 8, 'x1s_timed_requests_per_leg': 3200, 'x1s_timed_blocks_per_leg': 16, 'x1s_records_per_leg': 4000, 'x1s_legs_per_arm_per_round': 4, 'b1_samples_per_leg': 60, 'b1_legs_per_arm_per_round': 4, 'f1_l1_tm_ratio': 1.1, 'f1_l1_ci_upper': 1.2, 'h1_tm_ratio': 1.1, 'h1_ci_upper': 1.25, 'w1_platform_ratio': 1.1, 'w1_platform_ci_upper': 1.3, 'w1_total_ratio': 1.15, 'retention_floor': 0.9, 'retention_band': 0.1} and root['performance']['thresholds'] == THRESHOLDS_JSON"
+
+===== HUNK 19  replace  v5[2504..2505) -> v6[2551..2552)  del=2 ins=2
+  -      "desc": "6 个 NP ID 齐全、优先序唯一，且 soak 闭集不含 NP-REPORTING/NP-TAIL/NP-EFFICACY",
+  -      "check": "set(root['performance']['statistics_v84']['reason_priority']) == {'NP-REPORTING','NP-VOID','NP-INSTRUMENT','NP-NOT-RUN','NP-TAIL','NP-EFFICACY'} and len(root['performance']['statistics_v84']['reason_priority']) == 6 and root['performance']['statistics_v84']['gate_reason_closure']['soak'] == ['NP-VOID','NP-INSTRUMENT','NP-NOT-RUN']"
+  +      "desc": "6 个 NP ID 齐全、优先序唯一（有序列表逐项相等，顺序敏感），三门闭集与 reason_priority 的过滤子序列同源，且 soak 闭集不含 NP-REPORTING/NP-TAIL/NP-EFFICACY",
+  +      "check": "root['performance']['statistics_v84']['reason_priority'] == ['NP-REPORTING','NP-VOID','NP-INSTRUMENT','NP-NOT-RUN','NP-TAIL','NP-EFFICACY'] and root['performance']['statistics_v84']['gate_reason_closure']['concurrency_x1'] == [x for x in root['performance']['statistics_v84']['reason_priority'] if x in {'NP-VOID','NP-INSTRUMENT','NP-NOT-RUN','NP-TAIL','NP-EFFICACY'}] and root['performance']['statistics_v84']['gate_reason_closure']['non_inferiority_latency'] == [x for x in root['performance']['statistics_v84']['reason_priority'] if x in {'NP-VOID','NP-INSTRUMENT','NP-NOT-RUN','NP-TAIL','NP-EFFICACY'}] and root['performance']['statistics_v84']['gate_reason_closure']['soak'] == [x for x in root['performance']['statistics_v84']['reason_priority'] if x in {'NP-VOID','NP-INSTRUMENT','NP-NOT-RUN'}]"
+
+===== HUNK 20  replace  v5[2523..2523) -> v6[2570..2570)  del=1 ins=1
+  -  "assertion_eval_contract": "每条 check 是一个 Python 表达式，在 globals={__builtins__:{}, json, hashlib, re, norm, root, r83, thr, THRESHOLDS_JSON, NOTFOUND, OPS, apply_seq, apply_indep, paths_with, resolve, safe_resolve, set, len, all, sorted, sum} 下求值，必须为 True；任何表达式抛异常（含 KeyError/NameError）一律按 False 处理。norm(t) = 折叠连续空白 + strip + 追加一个 LF（UTF-8）。THRESHOLDS_JSON = json.load('thresholds.json')['thresholds']（自检时取附录 C 的 thresholds 块）；NOTFOUND = safe_resolve 的缺失哨兵；resolve(path)/safe_resolve(path) 绑定到合并后的 root（单参数，A17 的用法）。"
+  +  "assertion_eval_contract": "每条 check 是一个 Python 表达式，在 globals={__builtins__:{}, json, hashlib, re, norm, root, r83, thr, THRESHOLDS_JSON, NOTFOUND, OPS, apply_seq, apply_indep, paths_with, resolve, safe_resolve, set, len, all, sorted, sum} 下求值，必须为 True；任何表达式抛异常（含 KeyError/NameError）一律按 False 处理。norm(t) = 折叠连续空白 + strip + 追加一个 LF（UTF-8）。THRESHOLDS_JSON 只有一个合法来源：随本文档一同冻结的字面量表——附录 C 的 thresholds 块（等价于 thresholds.json 的 'thresholds' 键，40 项）。**禁止从合并后的 root 取值**（例如 root['performance']['thresholds']）：那会让 A03 退化成 x == x 的恒真式。合法实现只有两种：加载文档时取附录 C 的块；或从 R83 criteria.json + 本清单的 26 个 op 重放（重放结果必须与该字面量表逐项相等，A01/A23 保证 op 序列不变）。任何从 root 取值或从合并树回填的实现都违反本契约，checker 必须报错；NOTFOUND = safe_resolve 的缺失哨兵；resolve(path)/safe_resolve(path) 绑定到合并后的 root（单参数，A17 的用法）。"
+
+TOTAL: hunks=20  deleted_lines=19  inserted_lines=66  net=+47

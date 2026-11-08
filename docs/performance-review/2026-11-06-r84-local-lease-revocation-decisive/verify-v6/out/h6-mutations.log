@@ -1,0 +1,64 @@
+=== H6: mutation testing ===
+  assertions=24 ; mutations=57
+  baseline all True: True
+   A01  duplicate add op (seq fails)                   target=False FLIPPED
+   A01  non-JSON value (tuple) in tree                 target=False FLIPPED
+   A02  extra rule_dispatch key                        target=False FLIPPED
+   A02  rule_dispatch value renamed                    target=False FLIPPED
+   A03  x1_ci_lower 0.80->0.79                         target=False FLIPPED
+   A03  retention_band 0.10->0.12                      target=False FLIPPED
+   A04  CC-6 text +1 char                              target=False FLIPPED
+   A04  block_bytes 1335->1336                         target=False FLIPPED
+   A05  percentile definition changed                  target=False FLIPPED
+   A05  statistics_v84.percentile_definition changed   target=False FLIPPED
+   A06  second nearest-rank inserted                   target=False FLIPPED
+   A06  nearest-rank moved to another key              target=False FLIPPED
+   A07  void_conditions_v84 += 1                       target=False FLIPPED
+   A07  instrument_conditions_v84 deleted              target=False FLIPPED
+   A08  V10 kind -> void                               target=False FLIPPED
+   A08  V10 id -> V11                                  target=False FLIPPED
+   A09  soak.pass_function +1 space                    target=False FLIPPED
+   A09  soak.pass_function word changed                target=False FLIPPED
+   A10  soak.driver changed                            target=False FLIPPED
+   A10  soak.driver truncated                          target=False FLIPPED
+   A11  retest_rule changed                            target=False FLIPPED
+   A11  retest_rule +1 char                            target=False FLIPPED
+   A12  fail_conditions += 1                           target=False FLIPPED
+   A12  void_conditions truncated                      target=False FLIPPED
+   A13  retest_rule_addendum: 不是 void removed          target=False FLIPPED
+   A13  retest_rule_addendum: V10 removed              target=False FLIPPED
+   A14  round_rules[6] regains approval phrase         target=False FLIPPED
+   A14  round_rules[6] loses 不得合入                      target=False FLIPPED
+   A15  scenarios[3].timed_samples_per_leg -> 59       target=False FLIPPED
+   A15  revision_4 B1_timed_per_leg -> 59              target=False FLIPPED
+   A16  superseded_by prefix                           target=False FLIPPED
+   A16  superseded_by emptied                          target=False FLIPPED
+   A17  manifest dangling path                         target=False FLIPPED
+   A17  manifest entry deleted                         target=False FLIPPED
+   A18  superseded_paths replaced                      target=False FLIPPED
+   A18  priority prefix changed                        target=False FLIPPED
+   A19  residual phrase planted in soak.rule           target=False FLIPPED
+   A19  residual phrase planted in cx1.note            target=False FLIPPED
+   A20  cx1.level deleted                              target=False FLIPPED
+   A20  soak.pacing_rule deleted                       target=False FLIPPED
+   A21  swap NP-TAIL/NP-EFFICACY                       target=False FLIPPED
+   A21  soak closure gains NP-TAIL                     target=False FLIPPED
+   A21  one ID deleted                                 target=False FLIPPED
+   A22  cx1 BOGUS                                      target=False FLIPPED
+   A22  soak BOGUS                                     target=False FLIPPED
+   A22  b1 BOGUS                                       target=False FLIPPED
+   A22  cx1 DEL                                        target=False FLIPPED
+   A22  soak DEL                                       target=False FLIPPED
+   A22  b1 DEL                                         target=False FLIPPED
+   A23  extra delete op appended                       target=False FLIPPED
+   A23  one op dropped                                 target=False FLIPPED
+   A24  x1_throughput_floor -> 0.89                    target=False FLIPPED
+   A24  41st threshold added                           target=False FLIPPED
+   A02  applies_to += X9                               target=False FLIPPED
+   A05  percentile tweak                               target=False FLIPPED
+   A18  priority no longer starts with the required prefix target=False FLIPPED
+   A24  x1_slow_rate_fail 1.50 -> 1.45                 target=False FLIPPED
+
+  FLIPPED 57/57 ; coverage 24/24
+  uncovered: []
+  STILL_TRUE: []

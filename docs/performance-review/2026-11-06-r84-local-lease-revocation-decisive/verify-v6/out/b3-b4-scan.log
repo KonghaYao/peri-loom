@@ -1,0 +1,52 @@
+=== B3: residual old-band scan on merged trees ===
+
+  [v5] leaves with old-band patterns: 5
+    performance.conclusion_ceiling_display.items[5].text  -> ['1.20,1.50', '(1.20,1.50]']
+       text: 不能证明：系统整体不衰减。soak 只对 F 臂的绝对衰减 ≥0.90 作断言（三个口径都必须满足），且该门在 R83 观测值附近本身约有 55%–66% 概率因窗口噪声判 FAIL；B1 的 PASS 不能排除 11.03% 的延迟退化；slow_rate 比落在 (1.20,1.50] 时无结论。
+    performance.gates.concurrency_x1.rule  -> ['1.20,1.50', '(1.20,1.50]']
+       text: 主统计量 R_round = tp_arm(F)/tp_arm(C)（warmup=false 的计时块）；两轮都 >= 0.90；吞吐的 4 腿 cluster-bootstrap 95% CI 下界 >= 0.80（X1-P2，v5 报告项 E7 补回该字面）。p95 比 <= 1.10 且其 4 腿 cluster-bootstrap 95% CI 上界 <= 1.35；p95 比 > 1.
+    performance.gates.concurrency_x1.slow_rate_clause.middle  -> ['1.20 < 比']
+       text: 1.20 < 比 <= 1.50 => 记入 unmet 的 NP-TAIL；与 NP-EFFICACY 同时命中时按 4.0.4 序取 NP-TAIL
+    performance.statistics_v84.not_proven_reasons.NP-TAIL  -> ['1.20,1.50', '(1.20,1.50]']
+       text: slow_rate 比 ∈(1.20,1.50]；B1 尾率差 >=+5pp 但 Fisher p >=0.05（B6）
+    performance.verdict_rules.NOT_PROVEN_triggers[6]  -> ['1.20,1.50', '(1.20,1.50]']
+       text: slow_rate 比 ∈ (1.20,1.50] 或 B1 尾率差 >= +5pp 但 p >= 0.05 => NOT_PROVEN(NP-TAIL)
+
+  [v6] leaves with old-band patterns: 1
+    performance.conclusion_ceiling_display.items[5].text  -> ['1.20,1.50', '(1.20,1.50]']
+       text: 不能证明：系统整体不衰减。soak 只对 F 臂的绝对衰减 ≥0.90 作断言（三个口径都必须满足），且该门在 R83 观测值附近本身约有 55%–66% 概率因窗口噪声判 FAIL；B1 的 PASS 不能排除 11.03% 的延迟退化；slow_rate 比落在 (1.20,1.50] 时无结论。
+
+=== B3b: which paths in v6 contain "NOT_PROVEN(NP-TAIL)" / NP-TAIL definitions ===
+  performance.gates.concurrency_x1.not_proven_reasons[3]
+  performance.gates.concurrency_x1.rule
+  performance.gates.concurrency_x1.slow_rate_clause.middle
+  performance.gates.non_inferiority_latency.not_proven_reasons[3]
+  performance.gates.non_inferiority_latency.rule_b1.NOT_PROVEN
+  performance.gates.soak.NOT_PROVEN
+  performance.instrument_conditions_v84[0].not_triggered_by
+  performance.statistics_v84.gate_reason_closure.concurrency_x1[3]
+  performance.statistics_v84.gate_reason_closure.non_inferiority_latency[3]
+  performance.statistics_v84.reason_mapping_from_r83.slow_rate 带内或 B1 尾率差未显著
+  performance.statistics_v84.reason_priority[4]
+  performance.verdict_rules.NOT_PROVEN_triggers[6]
+
+=== B4: CC-6 hash pin ===
+  keys: ['version', 'normalization', 'concat', 'block_sha256', 'block_bytes', 'first_screen_max_lines', 'begin_marker', 'end_marker', 'report_filename', 'gate_ceiling_refs', 'items']
+  block_bytes = 1335
+  block_sha256 = 0c35cbd98c2d79cdfdbbacb9b6cda00e434a9ce4667b3abd1027c6f50071873d
+  items=6
+    CC-1    bytes=None sha=1d3601f40af995d70344deb56d51e15d7156dab70144e27937e150c771a2f0d3
+    CC-2    bytes=None sha=07320b41de1ba67aea91ee0dc927cec5f7e071db057c0f0e4310d04aa125ecbc
+    CC-3    bytes=None sha=633523f7227e6f03377372348bec37c24f33f87a1151bd902843c84808f69395
+    CC-4    bytes=None sha=72511052eafa05b64a8667aa2eabe8fddd5a578b40bfaf78b1b178000477288a
+    CC-5    bytes=None sha=d524095cfac9e52162fcad5eebf33087792d0a30ff882ab3a79385ccf446f3f0
+    CC-6    bytes=None sha=519afc88c06c64666fa5293e9aaf6026a568c4e5b834474386ce54bf3aa88e91
+
+  v5 vs v6 CC block identical: True
+
+=== B4b: CC-6 text as it appears (the disclosed residual) ===
+  {
+  "id": "CC-6",
+  "text": "不能证明：系统整体不衰减。soak 只对 F 臂的绝对衰减 ≥0.90 作断言（三个口径都必须满足），且该门在 R83 观测值附近本身约有 55%–66% 概率因窗口噪声判 FAIL；B1 的 PASS 不能排除 11.03% 的延迟退化；slow_rate 比落在 (1.20,1.50] 时无结论。",
+  "normalized_sha256": "519afc88c06c64666fa5293e9aaf6026a568c4e5b834474386ce54bf3aa88e91"
+}

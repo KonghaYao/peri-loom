@@ -1,0 +1,35 @@
+=== E1: parse the reading FROM the v6 §1.2 comment text (not hardcoded) ===
+  text: # E3 = mean(最后 3 个计时块 throughput_qps，跨 2 腿 6 块) / mean(最前 3 个，同 6 块) # 口径（v6 报告项 R4）：R83 每个 (arm, round) 格只有 2 腿 —— C-r1 = 腿 1,4、F-r1 = 2,3、 # C-r2 = 2,3、F-r2 = 1,4；计时块 = block 4..19，前 3 块 = 4,5,6、后 3 块 = 17,18,19，故每格 6 块。 # 数据源 = legs/soak-json-pipeline-<arm>-r<round>-<idx>/soak/summary.json 的 blocks[].throughput_qps。 # 按这 2 腿 × 3 块口径复算得到 §2.1 的 0.8675 / 0.8913 / 0.9124 / 0.9048（v6-selfcheck/r4_e
+  parsed: legs=2 blocks=6
+  parsed front blocks=[4, 5, 6] back blocks=[17, 18, 19]
+  note: block index in summary.json is 0-based over ALL blocks (0..19);
+        "block 4..19" in the comment = the 16 timed blocks (0-based indices 0..15 of timed).
+
+=== E1b: verify timed block ids are exactly 4..19 ===
+  all block ids: 0..19 (n=20)
+  timed block ids: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] (n=16)
+  timed-array indices: front=[0, 1, 2] back=[13, 14, 15]
+
+=== E1c: 2 legs x 3 blocks per cell (v6 comment reading) ===
+  C-r1 (legs [1, 4]): first n=6 mean=1264.5732  last n=6 mean=1097.0652  E3=0.867538
+  C-r2 (legs [2, 3]): first n=6 mean=1297.9860  last n=6 mean=1184.2205  E3=0.912352
+  F-r1 (legs [2, 3]): first n=6 mean=1396.3818  last n=6 mean=1244.5853  E3=0.891293
+  F-r2 (legs [1, 4]): first n=6 mean=1246.3540  last n=6 mean=1127.7388  E3=0.904830
+  rounded: ['0.8675', '0.9124', '0.8913', '0.9048']
+  target : ['0.8675', '0.9124', '0.8913', '0.9048']
+  ALL MATCH: True
+
+=== E2: 4 legs x 12 blocks per ARM (the r84 design reading) ===
+  C (4 legs): first n=12 mean=1281.2796  last n=12 mean=1140.6428  E3=0.890237 -> 0.8902
+  F (4 legs): first n=12 mean=1321.3679  last n=12 mean=1186.1621  E3=0.897677 -> 0.8977
+  rounded: {'C': 0.8902, 'F': 0.8977}
+  expected per R4 report: {C: 0.8902, F: 0.8977}
+
+=== E2b: do those 4-leg values appear in §2.1? ===
+  C arm 4-leg E3 = 0.8902   appears in §2.1 table: False
+  F arm 4-leg E3 = 0.8977   appears in §2.1 table: False
+  §2.1 E3 column values: 0.8675 / 0.8913 / 0.9124 / 0.9048
+
+=== E3: cross-check E1 / E2 from the same legs ===
+  window keys: ['action_latency_ns_total', 'actions_total', 'active_permits_after', 'admitted_requests_total', 'cleanup_ledger_after', 'close_actions', 'close_latency_mean_us', 'close_latency_ns_total', 'deferred_session_close', 'eligibility_ratio', 'errors_total', 'rejected_requests_total', 'rejection_reasons_total', 'session_seats_after', 'successful_requests_total', 'unknown_held_permits_after']
+  timed keys: ['error_codes', 'failures', 'first_failure', 'max_ms', 'mean_ms', 'min_ms', 'p50_ms', 'p95_ms', 'requests', 'status_counts', 'throughput_qps', 'wall_ms']

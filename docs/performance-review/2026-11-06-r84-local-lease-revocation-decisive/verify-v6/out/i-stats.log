@@ -1,0 +1,31 @@
+=== §2.4 sigma_leg: cell residual (df=4) from log block-wall tp ===
+  SSE(cell residual)=0.01537333  sigma=0.061995 = 6.1995%
+  SE(4 legs) = sigma*sqrt(2/4) = 0.043837 = 4.3837%
+  MDE(2.8xSE) = 0.122743 = 12.2743%
+
+=== §2.4/§E5 additive model (mu + arm + round, df=5) ===
+  SSE(additive) = 0.02641566 (doc 0.026416)
+  sqrt(SSE/5)   = 0.072685 = 7.2685% (doc 7.2685%)
+
+=== §2.4 per-leg p95 CV (3,200 samples per leg) ===
+  C: n=4 mean=30446990.7 sd=1657553.9  CV=5.4441% (doc 5.44%)
+  F: n=4 mean=29298982.3 sd=3322906.1  CV=11.3414% (doc 11.34%)
+
+=== §2.4 r(tp, decay) and bootstrap CI (n=8, seed 20261108, 20k) ===
+  r = -0.093645 (doc -0.0936)
+  bootstrap 95% CI = [-0.8002, 0.8351]  (doc [-0.800, 0.835])
+
+=== §2.4 B1 per-leg CV (8 legs x 20 samples) ===
+  p50  mean=1.3761 sd=0.0239 CV=1.7361%
+  p75  mean=1.4642 sd=0.0457 CV=3.1215%
+  tm10 mean=1.7610 sd=0.1727 CV=9.8082%
+
+=== §2.6 B1 r2 tm10 ratio + cluster bootstrap CI (2000, seed 20261108) ===
+  point estimate = 1.094390 (doc 1.0944 / task 1.094390)
+  bootstrap 95% CI = [0.5614, 1.9663] (doc [0.8834, 1.3255])
+  r1 point = 0.9183 (doc 0.9183)
+
+=== §10 G7 legacy: X1 ladder c8 pooled qps (qps = n/ sum(elapsed)) ===
+  r1  C qps=152.4793 p95=39.6418 | F qps=128.1600 p95=30.0189 | F/C qps=0.8405 p95=0.7573
+  r2  C qps=117.5071 p95=31.3381 | F qps=186.1802 p95=21.5522 | F/C qps=1.5844 p95=0.6877
+  doc: qps 0.8302 / 1.5000 ; p95 0.7573 / 0.6877

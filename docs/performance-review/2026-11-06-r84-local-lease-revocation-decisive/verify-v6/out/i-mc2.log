@@ -1,0 +1,5 @@
+=== MC variant that also bootstraps the 4-leg CI (120 resamples/round, 3000 reps) ===
+  theta=0.9000  P(PASS)=0.2540
+  theta=0.8750  P(PASS)=0.0647
+  theta=0.8706  P(PASS)=0.0523
+  (doc: 24.45%% at 0.90; theta*=0.8706 for 5%%)

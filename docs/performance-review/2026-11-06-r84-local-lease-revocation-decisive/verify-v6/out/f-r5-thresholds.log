@@ -1,0 +1,31 @@
+=== F1a: the contract text (v6) ===
+  THRESHOLDS_JSON, NOTFOUND, OPS, apply_seq, apply_indep, paths_with, resolve, safe_resolve, set, len, all, sorted, sum} 下求值，必须为 True；任何表达式抛异常（含 KeyError/NameError）一律按 False 处理。norm(t) = 折叠连续空白 + strip + 追加一个 LF（UTF-8）。THRESHOLDS_JSON 只有一个合法来源：随本文档一同冻结的字面量表——附录 C 的 thresholds 块（等价于 thresholds.json 的 'thresholds' 键，40 项）。**禁止从合并后的 root 取值**（例如 root['performance']['thresholds']）：那会让 A03 退化成 x == x 的恒真式。合法实现只有两种：加载文档时取附录 C 的块；或从 R83 criteria.json + 本清单的 26 个 op 重放（重放结果必须与该字面量表逐项相等，A01/A23 保证 op 序列不变）。任何从 root 取值或从合并树回填的实现都违反本契约，checker 必须报错；NOTFOUND = safe_resolve 的缺失哨兵；resolve(path)/safe_resolve(path) 绑定到合并后的 root（单参数，A17 的用法）。
+  forbids root: True
+  forbids backfill: True
+  names two legal sources: True / True
+
+=== F1b: A03 inline literal ===
+  inline literal n=40
+  inline literal == appendix-C thresholds block: True
+  inline literal == merged root thresholds     : True
+  A03 still also compares to THRESHOLDS_JSON   : True
+  v5 A03: root['performance']['thresholds'] == THRESHOLDS_JSON
+
+=== F2: 6 threshold mutations ===
+  -- honest binding (THRESHOLDS_JSON := appendix-C block) --
+   x1_ci_lower 0.80 -> 0.79           v6=False v5=False
+   x1_throughput_floor 0.90 -> 0.89   v6=False v5=False
+   x1_p95_ci_upper 1.35 -> 1.40       v6=False v5=False
+   b1_p50_hard_fail 1.30 -> 1.25      v6=False v5=False
+   retention_band 0.10 -> 0.12        v6=False v5=False
+   soak_decay_floor 0.90 -> 0.88      v6=False v5=False
+   honest: v6 6/6 False, v5 6/6 False
+
+  -- VACUOUS binding (THRESHOLDS_JSON := root[performance][thresholds]) --
+   x1_ci_lower 0.80 -> 0.79           v6=False v5=True 
+   x1_throughput_floor 0.90 -> 0.89   v6=False v5=True 
+   x1_p95_ci_upper 1.35 -> 1.40       v6=False v5=True 
+   b1_p50_hard_fail 1.30 -> 1.25      v6=False v5=True 
+   retention_band 0.10 -> 0.12        v6=False v5=True 
+   soak_decay_floor 0.90 -> 0.88      v6=False v5=True 
+   vacuous: v6 flipped False 6/6 (required 6/6), v5 still True 6/6 (required 6/6)

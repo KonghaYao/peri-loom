@@ -1,0 +1,13 @@
+r84-criteria-delta-v6.md                 sha256=b92cc3f7d5948e2f9062ffa3cbb5b14ad39d0b75d6f69911481f9b0e6c5c0bec lines=2572 bytes=224750
+v6-changelog.md                          sha256=4a67b7e11e783135222210bc62da16bb00a40668662f06d858f27047b2bf8139 lines=244 bytes=23383
+r84-criteria-delta-v5.md                 sha256=260f49b8c14e12d3f3d7f6b880a37cb44c0f73edc71e659d1b7225e09aba083a lines=2525 bytes=215541
+v5-changelog.md                          sha256=f8dac8cfb493c3915d5107e8b1f8318818ab4faeefa7d25be17ae2b250a40f69 lines=287 bytes=25645
+r84-criteria-delta-v4.md                 sha256=c0543626c403c51631e74e558e1531a0bb0d41628403f42255975fdfebd10c78 lines=2394 bytes=199251
+verify-v5/v5-audit.md                    sha256=c42c3794bfc116c47ad68afc104f9dd977a67f1897475175233376f27dcc6a53 lines=266 bytes=25148
+---r83-criteria---
+criteria.json                            sha256=9e88918e137409861d82f34b76c44ce69abea7cec37741b813ff080fb5806af3 lines=6319 bytes=356075
+---git---
+HEAD=e5607b143ec2101628c7972a680a6362c9869965
+?? docs/performance-review/2026-11-06-p0-recovery-verification/
+?? docs/performance-review/2026-11-08-r82-local-lease-revocation/
+?? docs/performance-review/2026-11-08-r83-local-lease-revocation-decisive/

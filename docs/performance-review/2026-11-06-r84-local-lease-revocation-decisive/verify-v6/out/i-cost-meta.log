@@ -1,0 +1,15 @@
+legs: 72
+sum per-leg durations = 1415.0 s
+span = 1566.0 s
+
+=== meta.*_utc per-leg comparison (matched by leg dir name) ===
+  diff histogram (campaign leg duration - meta duration) = {0.0: 66, 1.0: 6}
+  equal legs: 66 / 72 ; one-end-1s: 6
+  meta sum = 1409.0 s ; leg-boundary sum = 1415.0 s ; diff = 6.0 s
+  doc: 66 equal, 6 with a 1s difference on one end (4 starts, 2 ends), meta sum 1409.0, diff 6.0
+   leg#16  f1-protobuf-pipeline-F-r1-4  leg=17 meta=16  start_off=1 end_off=0
+   leg#31  l1-json-pipeline-C-r2-3      leg=14 meta=13  start_off=0 end_off=1
+   leg#38  b1-json-pipeline-C-r2-2      leg=15 meta=14  start_off=1 end_off=0
+   leg#44  h1-json-cursor-C-r1-4        leg=17 meta=16  start_off=1 end_off=0
+   leg#47  h1-json-cursor-C-r2-3        leg=17 meta=16  start_off=1 end_off=0
+   leg#55  x1-json-pipeline-C-r2-3      leg=21 meta=20  start_off=0 end_off=1
