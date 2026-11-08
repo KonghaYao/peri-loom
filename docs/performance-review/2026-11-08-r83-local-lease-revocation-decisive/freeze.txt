@@ -19,7 +19,7 @@ revision_reason=independent verification of revision 2 FAIL (10 blockers), befor
 frozen_at_utc=2026-11-08T09:25:17Z
 frozen_by=执行（execution）agent，docs-only 提交
 
-criteria.json    sha256=f4f92a1a0234e67f483752ff973a8a00080e4aac5b26c979bdae1468321d7c7e  lines=1814  bytes=170281
+criteria.json    sha256=c5da0cbf1e2ca158bd83f42164e27fb509e65a9882147c72282199c056af1db8  lines=1814  bytes=170309
 protocol.md      sha256=de43028464f9e14c70dd61394a4d0aae39148e03b24e6dbb90869f9d2a1631bb  lines=275  bytes=18449
 gate0.md         sha256=714f1b3f88cbbf89bd757676b426b121788b5be6ee54eefdf428e2c2ad797fcd  lines=277  bytes=18313
 adversarial.md   sha256=6c6eedca8d8f2a4bce34d6aa7761295c259a2f2ead9db3cfcb0a88f39f2076d2  lines=416  bytes=32618

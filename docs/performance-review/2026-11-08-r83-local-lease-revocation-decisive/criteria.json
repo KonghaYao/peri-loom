@@ -1264,7 +1264,7 @@
             "authority 不可达导致本地撤销（这会制造撤销风暴）",
             "出现 pass_failed",
             "未记录 worker 文本而只记录平台固定文案",
-            "把 `reason=expired` 当作必须出现的文本（本 base 没有它，这不是候选缺陷）"
+            "把 `reason=expired` 当作必须出现的文本（本 base 不存在它，这不是候选缺陷）"
           ],
           "data_source": "worker stderr（含 `NATIVE_LEASE_EXPIRED` 与 lease_revalidation 行）、平台响应体、operation journal、/v1/metrics",
           "pass_function": "五条断言全部成立 ⇒ PASS；状态码按实际文本比对，不得用 503 单独否决。"
@@ -1433,7 +1433,7 @@
           "cr4e_construction": {
             "why_this_route": "revision 2 用 `delay(pass) = I × (800 + sample % 201)/1000` 把击杀点推进调用窗口；但乘数是 `sample % 201`（src/ownership/runtime.rs:83-87[cand]），而 `sample` 来自 `lease_revalidation_sample(pass)`（src/worker_rpc/server.rs:56-62[cand]）= `pass.wrapping_mul(0x9E37_79B9_7F4A_7C15).rotate_left(17) ^ SystemTime::now().subsec_nanos()`，含墙钟纳秒，**无法从 trace 的 `pass` 反推**。因此 revision 2 的窗口在原理上不可计算，`Q̂` 测到的是公式误差。revision 3 不再预测时间，改为**直接观察在途请求**。",
             "invariant": "authority 被 SIGSTOP 时不可能产生响应；因此「worker 在 SIGSTOP 之后发出了一次 authority 请求」+「在下一次 SIGCONT 之前 SIGKILL 该 worker」⇒ 该调用在击杀时刻一定在途，且一定未完成。不依赖任何时延估计。",
-            "what_is_in_flight": "复核 pass 的 authority 命令是 `AuthorityCommand::GetDatabaseState`（src/authority_rpc/provider.rs:132-150[cand] 的 `database_state`；sink 的 `command` 字面量是 `get_database_state`，src/slow_diagnostics/rpc_link.rs:199 附近的 `command_name`）。**不是 `validate_lease`**——`ValidateLease` 只由 `open_store` 发起（provider.rs:163[cand]）。断言与证据一律用 `get_database_state`。",
+            "what_is_in_flight": "复核 pass 的 authority 命令是 `AuthorityCommand::GetDatabaseState`（src/authority_rpc/provider.rs:132-150[cand] 的 `database_state`；sink 的 `command` 字面量是 `get_database_state`，src/slow_diagnostics/rpc_link.rs:199 附近的 `command_name`）。**不是打开存储时的那条租约校验命令**——`ValidateLease` 只由 `open_store` 发起（provider.rs:163[cand]）。断言与证据一律用 `get_database_state`。",
             "observation_primary": "让 authority 成为**唯一可观察的阻塞点**，用系统调用视角看「请求已到达但未被读走」：authority 被 SIGSTOP 期间内核仍会 ACK 并把请求体放进该连接的接收缓冲区，于是 `netstat -an -p tcp` 的 Recv-Q 在 authority 侧那条 ESTABLISHED 连接上 > 0。判定方式（可执行）：(a) t0 = SIGSTOP authority 之后立刻取一次基线 `python3 -c` 脚本对所有 `local address == 127.0.0.1:<AUTH_PORT>` 的 TCP 行求 `sum(Recv-Q)`，记为 `Q0`；(b) 之后每 30 ms 重取一次 `Qn`；(c) **首次出现 `Qn > Q0` 即为触发点**，此刻距该请求被写入内核的时长 ≤ 30 ms + 一次进程启动（≈10 ms），远小于 `CALL_BUDGET = min(I, 250 ms) = 250 ms`，因此 worker 必然仍在这次调用里；(d) 触发后立即 `kill -9 <worker_pid>`，并记录 `Q0`、`Qn`、触发时刻、击杀时刻。",
             "observation_noise_control": "authority 的其它客户端会污染 Recv-Q（Go `platform` 进程内的 controller 每秒对每个库 `planRenew`，KG-8 的 1 s reconcile；key broker 也在同一进程）。两种去噪方式二选一，**必须在 leg 记录里写明用了哪一种**：(P) 在 t0 之前 `kill -STOP <platform_pid>`，使 controller/broker 静默（worker 与 platform 是不同进程，worker 的 revalidation 不受影响；SIGCONT 在击杀之后立即执行）；(A) platform 保持运行，改用**按连接归属**过滤：t0 时 `lsof -nP -p <worker_pid> -a -iTCP -sTCP:ESTABLISHED` 取该 worker 的本地端口集合 W，只统计 `foreign address` 端口 ∈ W 的行。方案 P 更简单且无归属歧义，推荐 P；方案 A 用于不希望冻结 platform 的场合。若用 P，仍要记录 t0 时刻的 `Q0`（可能因 platform 已发出的在途 renew 而 > 0），只以**增量**判定。",
             "calibration": "CP-CR4E 必须在正式击杀之前证明这条观测链可用，且证明它测到的确实是复核调用：见 correctness.construction_probe.items[CP-CR4E]。标定要求连续 3/3 命中，并且每次命中后的 pass 汇总行都满足 `errors ≥ 1`、`revoked = 0`、`elapsed_us ≥ 200000`。",
