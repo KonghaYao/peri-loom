@@ -7,10 +7,15 @@
 
 ## 0. 适用与边界
 
-- 本轮只做**决策关键子集**：性能 A/C/F 三臂、retention、崩溃恢复 CR-1/CR-1r/CR-2/CR-3/CR-4、
-  Gate 0 八项、correctness re-check 子集（AM-1/2/5/9/12）。
+- 本轮只做**决策关键子集**：构造探针、性能 A/C/F 三臂、retention、崩溃恢复
+  CR-1/CR-1r/CR-2/CR-3/CR-4（含 CR-4e）、Gate 0 八项、correctness re-check 子集（AM-1/2/5/9/12）。
+- **执行顺序固定**：构造探针（§13）→ Gate 0（`gate0.md`）→ 性能腿（§4–§8）→ 对抗与崩溃恢复（§12）。
+  构造探针任一项 `CONSTRUCTION_FAILED` 即停止本轮，**不得进入 Gate 0**。
 - AM-11 与缺陷 A′ 明确排除在 pass 条件之外（`criteria.json` 的
-  `scope.excluded_from_pass_conditions`），但必须引用与记录。
+  `scope.excluded_from_pass_conditions`，来自协调者授权），但必须引用与记录。
+  **CR-4e 不在该豁免内**，它是 CR-4 的 pass 条件子项。
+- 范围缩减相对 R82 显式记录在 `criteria.json` 的 `scope.scope_reduction_vs_r82`：
+  AM-3/4/7/8/10 只作报告项、AM-6 只作沿用记录。
 - 不做全对抗矩阵重跑；R82 的其它项保持原结论。
 
 ---
@@ -25,7 +30,8 @@
 | worker 二进制 | `cargo build --release --locked --bin peri-loom-v1`（rustc 1.98.1；`ulimit -n 92160`） |
 | worker 必备符号 | `NATIVE_LEASE_REVALIDATE` ≥1、`PERI_LEASE_REVALIDATE_INTERVAL_MS` ≥1、`lease_revalidation` ≥1 |
 | 对照 worker | 只用于 G0-5；`lease_revalidation` 与 `PERI_LEASE_REVALIDATE_INTERVAL_MS` 必须 0 次出现 |
-| launcher | 候选提交内的 `prototypes/v1/platform/dev.py`（`:1022` 白名单、`:3293` `worker=True`、`:980` 的 `PERI_NATIVE_GATE_TRACE`）；导出副本并记录 sha256；仓库文件不得修改 |
+| launcher | 候选提交内的 `prototypes/v1/platform/dev.py`（**候选行号**：`:1022` 白名单、`:3293` `worker=True`、`:980` 的 `PERI_NATIVE_GATE_TRACE`、`:3577` `--tls`、`:3587` `--recover`）；导出副本并记录 sha256；仓库文件不得修改 |
+| launcher 行号口径 | 凡引用 `dev.py:NNNN` 必须标注提交。base `e7242ea0` 的 `--tls` 在 `:3571`、`--recover` 在 `:3581`；候选 `e5607b14` 因新增 6 行而是 `:3577` / `:3587`。混用会让执行者按错行核对参数或误判副本来源（`criteria.json` 的 `identity.launcher.line_number_policy`） |
 | fixture | `docs/performance-review/2026-11-04-r56-cursor-page-pipeline/fixture/seed_fixture.py`，sha256 `092c2ad78024084cc9364de6b7710276e2fd04a03a552cc61dd1699f86626210`；201 threads / 8,625 messages / 20,177,069 chars / list_threads=40 |
 | 配额 | 平台默认、不放宽：`max_sessions=16`、`max_concurrent=100`、`requests_per_second=500`、`max_result_bytes=4 MiB`、`max_sql_bytes=65536` |
 | 耐久 | `audit_file_v1`；v2 `completion_journal` 不覆盖（KG-12） |
@@ -40,7 +46,8 @@
 
 - 每条腿一个全新 run 目录与全新卷；端口从冻结的区间顺序分配（例如 23000–23199），启动前探测未被占用。
 - `dev.py` 起 authority / platform / worker-a / worker-b / controller / key broker 全栈；
-  **不要传 `--tls=false`**：`--tls` 是 `store_true`（`dev.py:3571`），默认关闭；传 `=false` 会被 argparse 拒绝。
+  **不要传 `--tls=false`**：`--tls` 是 `store_true`（候选 `e5607b14` 的 `dev.py:3577`；
+  base `e7242ea0` 为 `:3571`），默认关闭；传 `=false` 会被 argparse 拒绝。
 - TLS 关闭仅对本地 fixture 有效；不得把该配置外推到其它环境。
 
 ### 2.2 卷与运行目录
@@ -197,13 +204,19 @@ NOT_PROVEN（`void_exhausted`）。**性能数值不达阈值不得通过补跑�
 - 不得宣称容量、SLA、掉电安全、多机或容器结论（KG-9、KG-10）。
 - 不得宣称 v2 `completion_journal` 的行为（KG-12）。
 - 不得把 AM-11 或缺陷 A′ 计成 R83 的否决项（SC-20）。
+- 不得把 `round = NOT_PROVEN` 说成 PASS。**correctness = UNVERIFIED 且 performance = PASS ⇒
+  round = NOT_PROVEN（`correctness_unverified`），不得合入**；构造探针失败同理
+  （`construction_failed`）。
+- 不得把构造探针的耗时或吞吐当作任何性能结论。
 
 ---
 
 ## 12. 对抗与崩溃恢复的执行顺序
 
+0. **构造探针先跑**（§13）：CP-CR2 → CP-CR3 → CP-CR4E。任一项 `CONSTRUCTION_FAILED` 即停止，
+   不进入 Gate 0。
 1. Gate 0 全 PASS 之前不得开始任何性能腿；Gate 0 期间诊断开启，其数字不作性能结论。
-2. 性能腿全部完成并落盘后，再跑对抗子集（AM-1/2/5/9/12）与崩溃恢复（CR-1/1r/2/3/4）。
+2. 性能腿全部完成并落盘后，再跑对抗子集（AM-1/2/5/9/12）与崩溃恢复（CR-1/1r/2/3/4，含 CR-4e）。
    理由：SIGKILL/SIGSTOP 与 revoke 会污染宿主与配额，必须在性能窗口之外。
 3. **CR-2 必做**（`criteria.json` 的 `crash_recovery.items[CR-2]`）：
    - 路径 1：revoke + trace 出现 `outcome=revoked` → SIGSTOP 控制面 → SIGKILL 持有该库的 worker →
@@ -211,6 +224,42 @@ NOT_PROVEN（`void_exhausted`）。**性能数值不达阈值不得通过补跑�
      该绕过只用于构造）→ 控制面仍暂停时执行读。
    - 路径 2：SIGKILL 两个 worker 后同法重启替代 worker，控制面保持暂停。
    - 控制面 SIGCONT 后再验证 re-grant 与旧 session 的确定性拒绝。
-   - 两条路径都不可达 ⇒ CR-2 = UNVERIFIED（KG-15），round 不得为 PASS；不得省略、不得改判报告项。
-4. 每个破坏性用例使用**独立 run 目录与卷**；不复用性能腿的卷。
-5. 结束时核对：无残留进程、端口空闲、`launcher-stop.json` 与 `report.md` 一致。
+   - 两条路径都不可达 ⇒ CR-2 = UNVERIFIED（KG-15）⇒ correctness = UNVERIFIED ⇒
+     round = NOT_PROVEN（`correctness_unverified`）；不得省略、不得改判报告项。
+4. **CR-4e 必做**（`criteria.json` 的 `crash_recovery.items[CR-4].cr4e_construction`）：
+   - `interval=1000` + `PERI_NATIVE_GATE_TRACE=1` + **≥2 个库 resident**；
+   - `SIGSTOP` authority；从最后一条汇总行的 `pass` 与本地时刻 `T_N` 起算，
+     在 `[T_N + delay(pass_N) + 250 ms, T_N + delay(pass_N) + 450 ms]` 内 `SIGKILL` worker，
+     其中 `delay(p) = 1000 × (800 + p % 201) / 1000` ms；
+   - 被判进程的 trace 必须**有 pass N、没有 pass N+1**；
+   - 标定或击杀窗口不成立 ⇒ CR-4e = UNVERIFIED ⇒ round = NOT_PROVEN；
+     **不得**新增延迟注入开关或探针二进制，**不得**改判报告项（只有用户明确授权才能降级）。
+5. 每个破坏性用例使用**独立 run 目录与卷**；不复用性能腿的卷。
+6. 结束时核对：无残留进程、端口空闲、`launcher-stop.json` 与 `report.md` 一致。
+
+---
+
+## 13. 构造探针（construction probe，在 Gate 0 之前）
+
+**性质**：不是性能测量腿。不计入 `measurement_legs_at_freeze`（仍为 0），其耗时与吞吐不得作为
+性能或容量结论。目的是把「构造能不能做出来」与「安全属性是否成立」分开判定。
+
+**顺序**：`CP-CR2` → `CP-CR3` → `CP-CR4E`；每项独立 run-dir 与独立卷。
+
+**失败处理**：任一项 `CONSTRUCTION_FAILED` ⇒ 立即停止本轮：
+- **不得**进入 Gate 0，**不得**跳过该项继续；
+- 把构造命令、原始输出、阻断原因写入 `crash-recovery/CONSTRUCTION/<ID>/`；
+- 对应的对抗/崩溃恢复项记 `UNVERIFIED`；
+- round 按 `criteria.json` 的 `verdict.round_rules` 第 8 条判 **NOT_PROVEN（`construction_failed`）**，
+  不得留空白格，也不得用「没跑」当作通过。
+
+**三项的定义**（命令、成功判据、失败处理见 `adversarial.md` §7 与
+`criteria.json` 的 `correctness.construction_probe.items`）：
+
+| ID | 服务对象 | 成功判据摘要 |
+|---|---|---|
+| CP-CR2 | CR-2 | 替代 worker 在 ≤10 s 内监听；`get_worker_state` 200 且列出目标库；读返回一个确定状态码；SIGSTOP 期间 `renewal_sequence` 不增 |
+| CP-CR3 | CR-3 | 观察到隔离且可归因到 pending open；三条释放命令 exit 0；重启后一次成功读；marker 未被删除 |
+| CP-CR4E | CR-4e | 连续 3 条汇总行 `errors≥1`、`revoked=0`、`elapsed_us ≥ 200000`；`Q̂ ≤ 200 ms`；无 `pass_failed` |
+
+**不可宣称**：构造探针通过只等于「后续的对抗/崩溃恢复项可以开始判」，不等于任何安全属性成立。

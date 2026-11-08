@@ -15,6 +15,18 @@
     "reason": "R80/R82 的证据链（verification/、verification-recheck/、CLAUDE.md 小节、二进制 sha256）全部指向这两个提交；任何移动都会让旧证据不可复算"
   },
   "evidence_dir": "docs/performance-review/2026-11-08-r83-local-lease-revocation-decisive",
+  "freeze_revision": {
+    "revision": 2,
+    "supersedes_freeze_sha256": "d4f1b61fc2d7edefb13e09c43f975fc16489f55526e82c2c69d2740ca396bae5",
+    "supersedes_commit": "34abde9e6e71057faf119678e1091d74897c21b6",
+    "supersedes_frozen_at_utc": "2026-11-08T08:13:20Z",
+    "revision_reason": "independent verification FAIL (2026-11-08) before any measurement",
+    "measurement_legs_at_freeze": 0,
+    "performance_legs_started": false,
+    "gate0_started": false,
+    "note": "revision 1 的冻结件（freeze.txt sha256 见 supersedes_freeze_sha256）被独立验证判 FAIL：5 项阻断 + 8 项非阻断 + 3 处未获授权的放宽。本次是修订后**重新冻结**，不是就地放宽；revision 1 的判决与证据不因本文件而改写。",
+    "change_control": "本文件与同目录 protocol.md、gate0.md、adversarial.md 在 revision 2 冻结后只读；执行期间任何偏离写入 deviations.md 并显式降级。"
+  },
   "owner_decision": "R83 是 R82 判 NOT PASS 之后的**新轮次**，不是对 R82 的重判。本轮只覆盖决策所需的最小子集：(1) 缺陷 B 修复对当前 main 的性能代价（A/C/F 三臂非劣性与 retention）；(2) 崩溃恢复 CR-1/CR-1r/CR-2/CR-3/CR-4（CR-2 是 R82 的实质覆盖缺口，必须补上）；(3) R82 判据里 6 处被证明不可用或写错的条目（AM-2 主语、AM-12 前半、G0-4 renew sink、AM-5 的 503、classification_matrix 缺第三行、Gate 0 状态词表）按可达性重写后的复核。R82 的判决保持原样，不因本轮判据的修改而改变。",
   "user_authorization": {
     "verbatim": "/perf-iteration 不用问我，你能自动执行，就自动执行，所有的能力都授权你执行",
@@ -36,15 +48,29 @@
     "in_scope": [
       "performance：A / C / F 三臂的非劣性（F1 json/protobuf、L1、B1 json、H1 json-cursor、X1 c8、W1、SOAK c8）",
       "retention：retained = (A − F) / (A − C) 的回收率门槛（F1 json/protobuf）",
-      "crash recovery：CR-1、CR-1r、CR-2（必须执行）、CR-3、CR-4",
+      "crash recovery：CR-1、CR-1r、CR-2（必须执行）、CR-3、CR-4（含 CR-4e：复核 pass 在途被杀）",
+      "construction probe：CP-CR2 / CP-CR3 / CP-CR4E（在 Gate 0 之前，仅证明构造可执行；不是性能腿）",
       "Gate 0：8 项机制核验（前置门，PASS|FAIL 二值）",
       "correctness re-check subset：AM-1、AM-2（主语修正）、AM-5（可达分类）、AM-9（座位语义修正）、AM-12（可达构造）"
     ],
     "pass_condition_groups": {
       "G-PERF": "performance.gates 的 non_inferiority_latency / non_inferiority_h1 / concurrency_x1 / soak / write_w1 全部通过",
       "G-RETENTION": "performance.retention 的门槛通过（或按绝对规则判定）",
-      "G-CRASH": "CR-1 / CR-1r / CR-2 / CR-3 / CR-4 全部 PASS",
-      "G-CORRECTNESS-SUBSET": "Gate 0 全 PASS 且 AM-1 / AM-2 / AM-5 / AM-9 / AM-12 全部 PASS"
+      "G-CRASH": "CR-1 / CR-1r / CR-2 / CR-3 / CR-4（含 CR-4e）全部 PASS",
+      "G-CORRECTNESS-SUBSET": "Gate 0 全 PASS 且 AM-1 / AM-2 / AM-5 / AM-9 / AM-12 全部 PASS",
+      "G-CONSTRUCTION": "construction_probe 的三项（CP-CR2 / CP-CR3 / CP-CR4E）全部 CONSTRUCTED；任一项 CONSTRUCTION_FAILED 即阻止进入 Gate 0，并按 verdict.round_rules 的 construction_failed 条给出 round 结论"
+    },
+    "scope_reduction_vs_r82": {
+      "is_a_reduction_not_a_relaxation": true,
+      "what": "AM-3 / AM-4 / AM-7 / AM-8 / AM-10 移出 pass 条件，只作 not_gating_but_must_be_reported；AM-6 只作 carried_over_findings。",
+      "why": "这五项在 R82 已 PASS 且判据无缺陷，重跑不改变 R83 的决策（缺陷 B 的性能代价 + 崩溃恢复 + R82 六处判据缺陷复核），却会让本轮窗口翻倍并引入更多宿主噪声（R66/R67 已证明小场景在低功效下不可判）。AM-6 在 R82 为 PARTIAL（直证缺失），R83 没有新的 harness 用例，重跑只会重复 PARTIAL。",
+      "what_is_not_reduced": [
+        "AM-1 / AM-2 / AM-5 / AM-9 / AM-12 与 Gate 0 八项全部保留在 pass 条件内。",
+        "CR-1 / CR-1r / CR-2 / CR-3 / CR-4（含 CR-4e）全部保留在 pass 条件内。",
+        "AM-11 与 DEFECT-A-PRIME 的排除来自**协调者授权**，不是本次范围缩减。",
+        "CR-4e **没有**被排除——它在 revision 2 里恢复为 CR-4 的 pass 条件子项。"
+      ],
+      "must_be_reported": "报告必须列出这些项的 R82 结论与「本轮未重跑」的事实；不得把它们写成 PASS 或「已覆盖」。"
     },
     "correctness_recheck_subset": {
       "why": "这五项是 R82 判据里被证明写错、不可达或与平台文档语义冲突的条目；不修就不能用来判定，修了就必须在 R83 里真正复核一次。R82 其余对抗项不进入 R83 的 pass 条件（它们要么在 R82 已 PASS 且判据无缺陷，要么是报告缺口）。",
@@ -147,6 +173,142 @@
       "landing": "correctness.gate0.conclusion_format；verdict.rules；gate0.md §结论格式"
     }
   ],
+  "revision_log": {
+    "why": "revision 1（freeze.txt sha256 d4f1b61f…，commit 34abde9e）被独立验证判 FAIL。本节逐条记录 5 项阻断、8 项非阻断发现与 3 处放宽的处理**落点**，供下一轮验证者逐条核对。所有落点都是本目录内的文档字段或行，不含任何测量结果。",
+    "rule": "每条记录的 landing 必须能在本文件或同目录 protocol.md / gate0.md / adversarial.md 中定位；若某条只改了叙述而不改判定函数，必须写明原因。",
+    "blocking": [
+      {
+        "id": "B1",
+        "issue": "G0-3 断言 3 与 AM-1 断言 3 的 epoch+1 是单快照不可满足的合取（同一封包要求 mode=revoked、ttl=0、epoch 已 +1）",
+        "fact": "`stop()` 只 `generation += 1`、`deadline_ms = 0`、`mode = Revoked`，不动 `binding.epoch`（src/ownership/runtime.rs:923-948，候选提交 e5607b14）；authority 的 `revoke` 返回 `request.expected_epoch`（src/authority/lease_commands.rs:211-240）；只有 re-grant 的 `acquire` 把 binding 设为 epoch+1 且 mode=Acquiring（runtime.rs:799-801）。R82 复验证据：revoke 前 epoch=3；first_revoked_sample={t_ms:53.7,mode:\"revoked\",ttl:0,epoch:3}；t=74.9 ms 出现 mode=\"acquiring\",epoch:4（verification-recheck/evidence/g0-3-round2.json）。",
+        "change": "把断言拆成两次独立观测：3a = 某采样点 mode=revoked 且 remaining_ttl_ms=0 且 epoch == revoke 前 epoch；3b = re-grant 之后另一次采样 epoch == revoke 前 epoch + 1。两条各自可达、各自可判；gate0-results 的 assertions[] 必须拆成两行。",
+        "landing": "criteria.json correctness.gate0.gates[G0-3].assert[2] 与 [3]（3a/3b，原断言 4/5 顺延为 5/6）；criteria.json correctness.adversarial.items[AM-1].assert[2] 与 [3]；gate0.md §G0-3 断言 3a/3b；adversarial.md §AM-1 断言 3a/3b；criteria.json known_gaps.KG-14；self_consistency.checked[SC-18]"
+      },
+      {
+        "id": "B2",
+        "issue": "AM-5 断言 5 要求区分 reason=expired，但本 base 不存在该文本",
+        "fact": "`grep -rn \"reason=expired\" prototypes/v1/src prototypes/v1/platform` = 0 命中。本地到期标记是 `NATIVE_LEASE_EXPIRED`（src/ownership/context.rs:74，observer 版本 :118）；复核撤销的 reason 只有 redeemed / superseded（src/ownership/runtime.rs:479-506）。",
+        "change": "改为：本地到期用 `NATIVE_LEASE_EXPIRED` 行判定，复核撤销用 `outcome=revoked reason=<redeemed|superseded>` 判定；两者必须能分别判定，且 `NATIVE_LEASE_EXPIRED` 只在 PERI_NATIVE_GATE_TRACE=1 时打印 ⇒ AM-5 必须开 trace，否则判 PARTIAL（reporting gap）。",
+        "landing": "criteria.json correctness.adversarial.items[AM-5].assert[4]；adversarial.md §AM-5 断言 5；known_gaps.KG-6a（本轮新增）"
+      },
+      {
+        "id": "B3",
+        "issue": "round 规则未定义「correctness=UNVERIFIED 且 performance=PASS」",
+        "fact": "verdict.statuses 已有 UNVERIFIED，但 round_rules 只覆盖 PASS/FAIL/NOT_PROVEN/PARTIAL 四格（原 criteria.json:226-233）。",
+        "change": "新增规则：correctness=UNVERIFIED 且 performance=PASS ⇒ round = NOT_PROVEN，reason = correctness_unverified；round=NOT_PROVEN 不得合入。",
+        "landing": "criteria.json verdict.round_rules（新增第 7 条）；verdict.statuses.UNVERIFIED（补构造探针失败与构造不可达两种来源）；protocol.md §13；adversarial.md §6"
+      },
+      {
+        "id": "B4",
+        "issue": "CR-4e 从 R82 的 pass 条件子项被降级为 known-gap，未获授权（协调者只豁免 AM-11 与缺陷 A′）",
+        "fact": "R82 把 CR-4e 列为 unverified_sub_item 且 R82 criteria.json:304 规定任何 UNVERIFIED ⇒ correctness 不得 PASS；R83 revision 1 把它移出 CR-4 断言只放 KG-6。协调者裁决：不允许降级。",
+        "change": "**恢复 CR-4e 为 CR-4 的 pass 条件子项**（而非降级），并给出不新增任何开关、不使用探针二进制的可达构造：用 SIGSTOP authority 制造「authority 调用在途」，用 pass 预算算术把击杀点放进该调用窗口（详见 CR-4 的 cr4e_construction 与 protocol.md §12.4）。若标定腿 3/3 达不到 elapsed_us ≥ 200000，或击杀窗口无法满足，CR-4e = UNVERIFIED ⇒ correctness = UNVERIFIED ⇒ round = NOT_PROVEN（B3 规则），不得判 PASS。",
+        "landing": "criteria.json correctness.crash_recovery.items[CR-4].assertions（新增 CR-4e 两条）；同项 cr4e_construction；同项 if_unreachable；known_gaps.KG-6（改写为「只有用户明确授权才能降级；当前未授权，因此保留为 pass 条件」）；adversarial.md §CR-4 CR-4e；protocol.md §12.4",
+        "probe_only": false,
+        "no_probe_statement": "本构造不需要任何探针二进制、不需要新增诊断开关、不改生产代码；SIGSTOP 是外部进程控制。因此本文件不声明 probe_only=true。若执行者改用自建探针二进制，必须在该腿 leg 记录里声明 probe_only=true 并写明「探针不得合入生产」，且该腿的结论只能作为构造证据，不得作为性能或耐久结论。"
+      },
+      {
+        "id": "B5",
+        "issue": "CR-2 与 CR-3（以及 B4 的 CR-4e）的构造尚未被证明可达",
+        "fact": "CR-2 的两条路径代码层可支持但 E2E 未证（dev.py:3302 worker 启动命令、dev.py:351 worker 必填字段、dev.py:2975 写 launch.json，候选提交行号）；CR-3 的「会话保持打开 ⇒ 启动恢复隔离」在 platform/state.go:82-104 成立，但「隔离后经受支持路径释放 ⇒ 正常重启可用」正是 CLAUDE.md 明写的未验证缺口。",
+        "change": "在 Gate 0 之前新增**构造探针阶段（construction probe）**：对 CR-2 / CR-3 / CR-4e 各定义构造命令、成功判据与失败处理；失败记 CONSTRUCTION_FAILED 并阻止进入 Gate 0，不得跳过；该阶段不是性能测量腿，measurement_legs_at_freeze 仍为 0。",
+        "landing": "criteria.json correctness.construction_probe（整段）；protocol.md §13；各项的 if_unreachable；verdict.round_rules 第 7 条"
+      }
+    ],
+    "non_blocking": [
+      {
+        "id": "N1",
+        "issue": "G0-4 的 data_source 写错层级：写成「authority get_worker_state」",
+        "fact": "authority 的实际命令是 GetDatabaseState（src/authority_rpc/protocol.rs:114），返回 DatabaseOwnership（binding.renewal_sequence 可读）；`get_worker_state` 是 worker 的嵌套 ownership 命令（src/ownership/types.rs:202）。",
+        "landing": "criteria.json correctness.gate0.gates[G0-4].data_source；gate0.md §G0-4 数据来源"
+      },
+      {
+        "id": "N2",
+        "issue": "把 `unknown worker session` 标为「R80 G0-3 / AM-1 实测形态」",
+        "fact": "R82 复验实际观测文本是 `worker session closing`（verification-recheck/evidence/refusal-text.txt 两处平台日志）；`unknown worker session` 未被观测到，只由候选的代码测试覆盖（tests/statement_worker.rs:2229-2236 允许三种文本之一）。注：R82 的 criteria.json:312 与 adversarial.md:35 是**已冻结文件**，本次不改写它们，只在下游订正。",
+        "landing": "criteria.json correctness.adversarial.classification_matrix.rows[0].on_this_base 与 .attribution_note；adversarial.md §1 表第 1 行的「本 base 可达性」列"
+      },
+      {
+        "id": "N3",
+        "issue": "R82 verdict.md 的行号偏差（criteria.json:490 应为 :493；gate0.md:169 应为 criteria.json:228）",
+        "fact": "已逐条核对 verdict.md 全部 118 处行号引用：只有这两处不匹配。",
+        "landing": "commit 22c58bb1（docs(perf)：订正 R82 判决文档的行号引用与 AM-5 因果链）；本节不重复"
+      },
+      {
+        "id": "N4",
+        "issue": "R82 verdict.md §4.1(4) 的 AM-5 因果链写错（用 revoke 的 stop()→worker.close 解释 AM-5 的 502）",
+        "fact": "AM-5 的真实链条：authority 超时只记 errors（runtime.rs:449-458）→ 本地 deadline 到期置 mode=Revoked（context.rs:69-82）→ watchdog 的 sessions.sweep(&revoked)（server.rs:259-275、sessions.rs:565-566）→ worker session closing。",
+        "landing": "commit 22c58bb1（verdict.md §4.1(4) + 新增「订正说明（AM-5 的因果链）」；CLAUDE.md R82 小节同步订正）"
+      },
+      {
+        "id": "N5",
+        "issue": "dev.py 行号口径混用（base :3571/:3581，候选 e5607b14 :3577/:3587）",
+        "change": "本目录凡引用 dev.py 行号一律标注提交；protocol.md 的 launcher 行改用候选提交的 :3577/:3587，并保留 base 值作对照。",
+        "landing": "criteria.json identity.launcher.line_number_policy；protocol.md §1 的 launcher 行；§2.1 的 --tls 行；adversarial.md §CR-1r 的 --recover 行"
+      },
+      {
+        "id": "N6",
+        "issue": "G0-1 的区间数学不自洽（写「0.8×理论值 25–32」，下界却写 ≥8，而 0.8×25=20）",
+        "change": "改成显式公式：理论下限 N_lo_theory = floor(W/(interval+tick))（tick=100 ms watchdog 步长，server.rs:294），理论上限 N_hi_theory = ceil(W/(0.8×interval))；断言取 [floor(0.8×N_lo_theory), N_hi_theory+1]。代入 W=30 s、interval=1000 ms ⇒ [21, 38]。",
+        "landing": "criteria.json correctness.gate0.gates[G0-1].assert[0] 与 .interval_math；gate0.md §G0-1 断言 1 与 §0.3"
+      },
+      {
+        "id": "N7",
+        "issue": "G0-2 断言 3（validate_lease 与 SQL request id 无交集）有窗口性风险：DB 加载也会调 validate_lease",
+        "fact": "RemoteAuthorityProvider::open_store 在 src/authority_rpc/provider.rs:136 调 self.validate_lease；sink 的 parent 取自线程局部 CONTEXT.request_id（src/slow_diagnostics/rpc_link.rs:84-87），因此加载期间的 validate_lease 会带上 SQL 请求的 parent id。",
+        "change": "把断言改成可核验的两段：(a) 稳定窗口内不得发生 DB 加载（所有库预先激活并保持在位）；(b) 若仍出现 parent 落在 burst SQL request id 上的 validate_lease，该窗口判 void 并换更长预热后重跑，**不判候选 FAIL**。",
+        "landing": "criteria.json correctness.gate0.gates[G0-2].assert[2] 与 .void_on_db_load；同项 fail_if；gate0.md §G0-2 断言 3"
+      },
+      {
+        "id": "N8",
+        "issue": "AM-9 的时序缺口：AM-1 之后若会话未 close，2×interval+500 ms 窗口内只能看到 seats=open_sessions，看不到 5 分钟空闲归零",
+        "change": "二选一并写死：**AM-1 构造的最后一步必须显式 close 会话**，于是 AM-9 在 ≤2×interval+500 ms 窗口内就能断言 seats==0；5 分钟空闲语义只出现在「执行者选择不 close」时，且必须单独跑一条**显式空闲腿**（见 G0-3 断言 5 的 idle_leg），不得只声明「等 5 分钟」而不落盘序列。",
+        "landing": "criteria.json correctness.adversarial.items[AM-1].construction（末步 close）；items[AM-9].construction 与 assert[6]；gate0.md §G0-3 断言 5；adversarial.md §AM-1 与 §AM-9"
+      }
+    ],
+    "relaxations": [
+      {
+        "id": "RL-1",
+        "item": "AM-12 断言 4",
+        "revision_1": "「本轮 diff 不触及 Go 生产代码」（放宽）",
+        "decision": "**恢复为硬判据**：候选与 base 的**平台二进制逐字节相同**（sha256 相等）。候选的 Go 改动只有 dev.py（launcher，不参与平台二进制）、gateway_fenced_write_evidence_test.go、test_dev_sql_observer.py（测试），因此平台二进制本就应逐字节相同。",
+        "landing": "criteria.json correctness.adversarial.items[AM-12].assert[3] 与 .binary_identity_note；adversarial.md §AM-12 断言 4"
+      },
+      {
+        "id": "RL-2",
+        "item": "CR-1r 的 ownership marker 断言",
+        "revision_1": "「哈希必须不变」放宽为「不得删除、内容变化需逐对象归因」",
+        "decision": "**保留放宽**，并写明这是证据驱动的修正：R82 实测 `--recover` 后有两个 backend 对象哈希变化（verification/adversarial-results.md:170 的 `backend/c3d5c072….obj`、`backend/29a6dafa….obj`）。「文件不得删除」仍是硬约束。",
+        "landing": "criteria.json correctness.crash_recovery.items[CR-1r].assert[3] 与 .marker_note；adversarial.md §CR-1r 断言 4"
+      },
+      {
+        "id": "RL-3",
+        "item": "AM-9 / G0-3 的 session_seats 语义",
+        "revision_1": "「2×interval+500 ms 内归零」放宽为「按平台 5 分钟空闲语义」",
+        "decision": "**保留放宽**，并写明这是可达性修正（revoke 不关会话；平台语义见 platform/metrics.go:98、platform/admission.go:342-348；空闲超时见 platform/gateway_native_idle.go:11、platform/hrana_http.go:38）。替代的可观测判据：close 后 ≤2 s 内 seats==0（主判据，AM-1 末步 close 使其可达）；未 close 时必须跑显式空闲腿，采样间隔 ≤10 s、窗口 = close/idle 起点 + 300 s + 30 s 宽限，末次采样 seats==0，整条序列落盘。",
+        "landing": "criteria.json correctness.gate0.gates[G0-3].assert[4]（idle_leg）+ .seats_semantics_note；correctness.adversarial.items[AM-9].assert[6]；gate0.md §G0-3 断言 5"
+      }
+    ],
+    "scope_reduction_vs_r82": {
+      "statement": "R83 相对 R82 **缩减**了 correctness 的覆盖范围，这是范围缩减，不是判据放宽；本节显式记录，避免被误读为「已通过」。",
+      "moved_out_of_pass_conditions": [
+        "AM-3 / AM-4 / AM-7 / AM-8 / AM-10：R82 已 PASS 且判据无缺陷；R83 不重跑，只作 not_gating_but_must_be_reported（顺手跑到就如实报告，不参与判定）。",
+        "AM-6：R82 为 PARTIAL（直证缺失）；R83 只列 carried_over_findings，不设 pass 条件。"
+      ],
+      "reason": "R83 的目标是决策关键子集：缺陷 B 的性能代价 + 崩溃恢复 + R82 判据的 6 处缺陷复核。把无缺陷且已 PASS 的项重跑不会改变决策，却会让本轮窗口翻倍并引入更多宿主噪声（R66/R67 已证明小场景在低功效下不可判）。",
+      "not_reduced": [
+        "AM-1 / AM-2 / AM-5 / AM-9 / AM-12 与 Gate 0 八项全部保留在 pass 条件内。",
+        "CR-1 / CR-1r / CR-2 / CR-3 / CR-4（含 CR-4e）全部保留在 pass 条件内。",
+        "AM-11 与 DEFECT-A-PRIME 的排除来自**协调者授权**（excluded_from_pass_conditions），不是本次范围缩减。",
+        "**CR-4e 没有被排除**：它在本次修订中恢复为 CR-4 的 pass 条件子项（B4）。"
+      ]
+    },
+    "authorization_boundary": {
+      "am11_and_defect_a_prime": "AM-11（重复行）与 DEFECT-A-PRIME（`worker session closing` 未入平台短语表）的排除**来自协调者授权**，逐项记录在 scope.excluded_from_pass_conditions，附原因与证据指针。",
+      "cr4e_not_excluded": "CR-4e **不在**该授权内，因此 revision 2 不得把它降级为 known-gap。",
+      "other_downgrades": "除上述两项外，本修订没有新增任何「移出 pass 条件」的项。"
+    }
+  },
   "identity": {
     "binaries": {
       "platform_candidate": {
@@ -180,10 +342,26 @@
       "file": "prototypes/v1/platform/dev.py",
       "version": "候选提交 e5607b14 内的版本（main 树缺两处 worker 转发）",
       "anchors": [
-        "dev.py:1022（worker 白名单）",
-        "dev.py:3293（worker=True）",
-        "dev.py:980（PERI_NATIVE_GATE_TRACE 显式设置给 worker）"
+        "dev.py:1022（worker 白名单；候选提交行号）",
+        "dev.py:3293（worker=True；候选提交行号）",
+        "dev.py:980（PERI_NATIVE_GATE_TRACE 显式设置给 worker；候选提交行号）",
+        "dev.py:3577（--tls 是 store_true，默认关闭；候选提交行号）",
+        "dev.py:3587（--recover 的帮助文本；候选提交行号）"
       ],
+      "line_number_policy": {
+        "rule": "本目录凡引用 `dev.py:NNNN` 必须标注是哪个提交；未标注即按判据偏离记入 deviations.md。",
+        "why": "候选提交给 dev.py 增加 6 行，argv 解析段落整体下移：base e7242ea0 的 --tls 在 :3571、--recover 在 :3581，候选 e5607b14 分别是 :3577 / :3587。混用会让执行者按错行核对参数，或在核对副本来源时误判。",
+        "base_values": {
+          "commit": "e7242ea028353f050526ce2e5d142de13c010cb9",
+          "--tls": "dev.py:3571",
+          "--recover": "dev.py:3581"
+        },
+        "candidate_values": {
+          "commit": "e5607b143ec2101628c7972a680a6362c9869965",
+          "--tls": "dev.py:3577",
+          "--recover": "dev.py:3587"
+        }
+      },
       "rule": "必须用 `git show e5607b14:prototypes/v1/platform/dev.py` 导出的副本（记录 sha256）；不得手工改副本；仓库内文件不得修改。若 main 与候选的 dev.py 不同，记录两者 sha256。"
     },
     "fixture": {
@@ -220,7 +398,7 @@
       "PASS": "所有 applicable=true 的 Gate 0 项、对抗项、崩溃恢复项、回归钉均达到各自的字面期望，且 performance 也为 PASS。",
       "PARTIAL": "至少一项对抗/崩溃恢复项为 PARTIAL（部分断言未达但安全不变量未破），且无 FAIL。",
       "FAIL": "任一安全不变量被违反：引入隔离、出现 outcome_unknown、may_have_committed=true、已 ack 写丢失或重复、审计链断开。",
-      "UNVERIFIED": "构造在当前环境不可执行，且已知原因已登记在 known_gaps（CR-2 若不可达即属此类，且会阻止 round = PASS）。"
+      "UNVERIFIED": "构造在当前环境不可执行，且已知原因已登记在 known_gaps。本状态有两个来源：(a) 对抗/崩溃恢复项在其声明的可达层不可执行（如 CR-2 的两条路径都失败）；(b) construction probe 阶段判 CONSTRUCTION_FAILED。**UNVERIFIED 不是 PASS**：它会阻止 round = PASS，并与 performance=PASS 组合成 round = NOT_PROVEN（见 round_rules 第 7 条）。"
     },
     "performance_statuses": "见 performance.verdict_rules（PASS / FAIL / NOT_PROVEN）。",
     "round_rules": [
@@ -230,8 +408,25 @@
       "round = PARTIAL 当 correctness = PARTIAL 且 performance = PASS。",
       "NOT_PROVEN 与 PARTIAL 都不得表述为 PASS，也不得汇总成 PASS。",
       "任一 UNVERIFIED 项必须在 round 结论里单列，不得静默省略；UNVERIFIED 不判为 FAIL，但会阻止 round = PASS。",
+      "**round = NOT_PROVEN（reason = correctness_unverified）当 correctness = UNVERIFIED 且 performance = PASS**。这条与第 3 条并列覆盖「performance 已过但 correctness 未证」的格子；两者的区别只在 reason 字段（`performance_not_proven` vs `correctness_unverified`）。**round = NOT_PROVEN 不得合入**（与 performance.verdict_rules.NOT_PROVEN 同一口径：只有协调者显式批准才可合入，且批准必须落在记录里）。",
+      "round = NOT_PROVEN（reason = construction_failed）当 construction probe 任一项 CONSTRUCTION_FAILED 且 performance = PASS；此时不得进入 Gate 0，也不得用「没跑」作为通过理由。",
       "excluded_from_pass_conditions 的两项（AM-11、DEFECT-A-PRIME）不参与任何判定；它们的存在与记录不得改变 round 结论。"
     ],
+    "rule_coverage_matrix": {
+      "note": "冻结前必须保证每一格都有确定结论，不得留空白。行 = correctness，列 = performance。",
+      "cells": [
+        "correctness=PASS + performance=PASS ⇒ round=PASS",
+        "correctness=PASS + performance=FAIL ⇒ round=FAIL",
+        "correctness=PASS + performance=NOT_PROVEN ⇒ round=NOT_PROVEN（performance_not_proven）",
+        "correctness=PARTIAL + performance=PASS ⇒ round=PARTIAL",
+        "correctness=PARTIAL + performance=FAIL ⇒ round=FAIL",
+        "correctness=PARTIAL + performance=NOT_PROVEN ⇒ round=NOT_PROVEN（performance_not_proven）",
+        "correctness=UNVERIFIED + performance=PASS ⇒ round=NOT_PROVEN（correctness_unverified）",
+        "correctness=UNVERIFIED + performance=FAIL ⇒ round=FAIL",
+        "correctness=UNVERIFIED + performance=NOT_PROVEN ⇒ round=NOT_PROVEN（取 perf 与 correctness 两者的 reason，两个都要写）",
+        "correctness=FAIL + 任意 performance ⇒ round=FAIL"
+      ]
+    },
     "verifier_authority": "验证者给出的 FAIL 不得由协调者单方推翻；任何推翻必须由用户裁决并落入记录。",
     "no_post_hoc_downgrade": "冻结后不得把未达的字面期望改写为「报告项」，不得改阈值、样本量、腿序或统计口径；唯一允许的补跑见 performance.verdict_rules.retest_rule。"
   },
@@ -557,7 +752,73 @@
   },
   "correctness": {
     "applicable": true,
-    "scope_note": "只覆盖决策关键子集：Gate 0 八项 + AM-1/2/5/9/12 + CR-1/1r/2/3/4。R82 的其余对抗项不重跑（见 scope.correctness_recheck_subset）。",
+    "scope_note": "只覆盖决策关键子集：Gate 0 八项 + AM-1/2/5/9/12 + CR-1/1r/2/3/4（含 CR-4e）。R82 的其余对抗项不重跑（见 scope.correctness_recheck_subset）。",
+    "construction_probe": {
+      "applicable": true,
+      "position": "在 Gate 0 **之前**、在任何性能腿之前执行；本阶段的产物只用于证明「后面的构造确实做得到」，不产生任何性能数字。",
+      "what_it_is_not": "**不是性能测量腿**：不计入 measurement_legs_at_freeze（仍为 0），不计入 performance 的任何门禁，其耗时与吞吐不得作为性能结论。",
+      "why": "revision 1 把 CR-2/CR-3（以及 revision 1 里被降级的 CR-4e）写成 pass 条件，却没有证明这些构造在本 base 上可执行。独立验证指出 CR-2 的替代 worker 启动、CR-3 的隔离释放都是 E2E 未证的。本阶段把「构造能不能做出来」与「安全属性是否成立」分开：先证明构造，再判安全。",
+      "rule_on_failure": "任一项 CONSTRUCTION_FAILED ⇒ **不得进入 Gate 0**，也不得跳过该项继续跑其它阶段；round 结论按 verdict.round_rules 的 construction_failed 条判定（performance=PASS 时 round=NOT_PROVEN）。失败原因、已尝试命令与原始输出必须原样落盘到 crash-recovery/CONSTRUCTION/<ID>/。",
+      "items": [
+        {
+          "id": "CP-CR2",
+          "targets": "CR-2",
+          "goal": "证明「SIGSTOP 控制面 + 直接启动替代 worker」这条构造真的可执行（只证明可启动与可判读，不断言安全属性）。",
+          "commands": [
+            "1) 用候选 dev.py 正常起栈（interval=50、PERI_NATIVE_GATE_TRACE=1），建立会话读一行，确认 worker-a 持有目标库。",
+            "2) 从 <run-dir>/launch.json 读出该 worker 的 argv 六元组（worker 二进制、`owned-worker`、`http://<authority>`、cache 目录、identity、address）；字段校验见 dev.py:351（worker 必填字段）与 dev.py:3302（worker 启动命令），候选提交行号。",
+            "3) SIGSTOP 控制面进程（阻止 re-grant），并在 <run-dir> 的快照里记录 control pid 与命令。",
+            "4) SIGKILL worker-a；用第 2 步的 argv **直接**启动一个替代 worker（不经过 dev.py 的 clean gate），把它的 stderr 落到 crash-recovery/CONSTRUCTION/CP-CR2/replacement-worker.log。",
+            "5) 用同一 SQL token 打开一次会话：一次读（预期被拒）与一次 `get_worker_state`（预期 200 且能读出库状态）。"
+          ],
+          "success_criteria": [
+            "替代 worker 进程在 ≤10 s 内监听其 address（TCP 可连），且 stderr 不含启动失败文本",
+            "`get_worker_state` 返回 200 且 `databases[]` 里能看到目标库条目（mode 取值记录原样即可，本阶段不判 mode）",
+            "对目标库的那次读返回一个**确定的状态码**（200/403/409/502/503 之一），且响应体被原样保存——本阶段只要求「能判读」，不要求「必须是哪个码」",
+            "SIGSTOP 期间控制面确实没有再 grant（窗口内 renewal_sequence 不增）"
+          ],
+          "on_failure": "任一条不成立 ⇒ CONSTRUCTION_FAILED（CR-2 在 R83 记 UNVERIFIED；round 按 construction_failed 判 NOT_PROVEN）。**不得**改判为报告项，也不得以「由另一 worker 接管」替代（SC-19）。"
+        },
+        {
+          "id": "CP-CR3",
+          "targets": "CR-3",
+          "goal": "证明「会话保持打开 + SIGKILL 平台 ⇒ 启动恢复隔离 ⇒ 经受支持路径释放 ⇒ 正常重启可服务」这条链在本 base 上真的走得通。",
+          "commands": [
+            "1) 起栈（interval=50），**保持会话打开**（不 close），读一行确认数据在。",
+            "2) authority 控制面 revoke；在 worker 复核之前 SIGKILL 平台进程。",
+            "3) 直接重启平台（同一 run-dir）；记录读的状态码与 /v1/metrics 的隔离相关读数。",
+            "4) 按受支持路径释放：`operations/decision` → `operations/retire-local` → `isolation/release`（或 `peri recover`，其帮助文本见 dev.py:3587，候选提交行号）；每一步的 exit code 与输出原样落盘。",
+            "5) 再正常重启一次，做一次成功读。"
+          ],
+          "success_criteria": [
+            "第 3 步观察到**隔离确实发生**（HTTP 409 database_isolated 或 /v1/metrics 的隔离记录），且能归因到「pending open 未结算」这一既有规则（platform/state.go:82-104：operationNeedsRecovery ⇒ quarantined / may_have_committed=true）",
+            "第 4 步的三条命令（或 peri recover）全部 exit 0，且输出被完整保存",
+            "第 5 步的正常重启返回**一次成功读**（HTTP 200 且行内容正确）",
+            "ownership marker 目录在整条链上没有被删除（内容哈希变化允许，但必须逐对象记录）"
+          ],
+          "on_failure": "任一条不成立 ⇒ CONSTRUCTION_FAILED。注意：CLAUDE.md 明写「隔离释放后正常重启」的端到端验证尚未跑通，因此**本项失败是已知可能结果**；失败时 CR-3 不能记 PASS（记 UNVERIFIED），round 按 construction_failed 判 NOT_PROVEN，并把失败点写进 known_gaps。**不得**为了让它通过而清理 marker 或跳过 clean gate。"
+        },
+        {
+          "id": "CP-CR4E",
+          "targets": "CR-4e",
+          "goal": "标定「SIGSTOP authority 时，一个 revalidation pass 在 authority 调用里阻塞多久」，用于判定击杀点是否落在调用窗口内。",
+          "commands": [
+            "1) 起栈（interval=1000 = 默认值，PERI_NATIVE_GATE_TRACE=1），**至少 2 个库**被 acquire 并 resident（提高 pass 内的调用占比，见 CR-4.cr4e_construction）。",
+            "2) SIGSTOP authority（不杀 worker）。",
+            "3) 收集连续 ≥3 条 NATIVE_LEASE_REVALIDATE 汇总行，记录 pass、errors、revoked、elapsed_us 与本地收到该行的单调时刻。",
+            "4) 计算每个 pass 的 `delay(pass) = 1000 × (800 + pass % 201) / 1000` ms（src/ownership/runtime.rs:83-87），以及 `q = (T_{n+1} − T_n) − delay(pass_n) − elapsed_us(pass_n)`（tick 量化与循环体开销）。",
+            "5) SIGCONT authority，恢复栈。"
+          ],
+          "success_criteria": [
+            "连续 3 条汇总行满足 `errors ≥ 1`、`revoked = 0`、`elapsed_us ≥ 200000`（证明每个 pass 在 authority 调用里阻塞 ≥200 ms；call budget 上限 250 ms，见 src/ownership/runtime.rs:33-35、:395-396、:448）",
+            "从 3 个样本算出的 `q` 的最大值 `Q̂ ≤ 200 ms`（击杀窗口可容纳 tick 量化）",
+            "标定期间没有出现 pass_failed 行"
+          ],
+          "on_failure": "任一条不成立 ⇒ CONSTRUCTION_FAILED ⇒ CR-4e = UNVERIFIED（round 按 construction_failed 判 NOT_PROVEN）。**不得**用「找不到击杀时机」当作 PASS，也不得为此新增任何延迟注入开关（那会越过「不改生产代码」的边界）。"
+        }
+      ],
+      "ordering_note": "三项的顺序固定为 CP-CR2 → CP-CR3 → CP-CR4E；每项独立 run-dir 与独立卷，不复用性能腿的栈。任一项失败即停止本阶段。"
+    },
     "gate0": {
       "applicable": true,
       "note": "Gate 0 必须在任何 A/B 腿之前完成并落盘；Gate 0 期间开启诊断，绝对数值不得作为性能结论。Gate 0 未全 PASS 之前不得开始 performance。",
@@ -574,15 +835,25 @@
           "title": "周期真实存在且与 interval 一致",
           "instrument": "PERI_NATIVE_GATE_TRACE=1，单 worker 单库，F 臂（interval=1000），窗口 ≥ 10×interval",
           "assert": [
-            "窗口内 NATIVE_LEASE_REVALIDATE 行数 ≥ 8（30 s 窗口、interval 1000 的理论值 25–32；下限按 0.8×理论值）",
+            "窗口内 NATIVE_LEASE_REVALIDATE 行数 ∈ [floor(0.8 × N_lo_theory), N_hi_theory + 1]（公式见 interval_math；代入 W=30 s、interval=1000 ms ⇒ [21, 38]）",
             "pass 字段从 1 起严格连续 +1，无缺号、无重复",
             "相邻 pass 的时间代理间隔 ∈ [0.80×interval − 25 ms, interval + min(interval,500 ms) + 100 ms]（interval=1000 时为 [775,1600] ms）",
             "每行 interval_ms 等于注入值",
             "每行包含全部 9 个字段且字段名逐字匹配"
           ],
+          "interval_math": {
+            "why": "revision 1 的「0.8×理论值 25–32 ⇒ 下限 8」自相矛盾（0.8×25=20）。本修订把两边都写成可复算的公式，避免手算。",
+            "symbols": "W = trace 窗口时长（ms）；I = 注入的 interval（ms）；tick = 100（watchdog 每轮 sleep 100 ms，src/worker_rpc/server.rs:294）；jitter 乘数 ∈ [0.800, 1.000]（src/ownership/runtime.rs:83-87，permille = 800 + sample % 201）。",
+            "n_lo_theory": "floor(W / (I + tick))——每个周期最长 = jitter 上限（= I） + 一次 tick 越过（≤ tick）。",
+            "n_hi_theory": "1 + floor(W / (0.8 × I))——每个周期最短 = jitter 下限（= 0.8×I），+1 是 t0 时刻的立即 pass（revalidation_due 初始化为 Instant::now()，server.rs:235）。",
+            "assert_range": "[floor(0.8 × n_lo_theory), n_hi_theory]",
+            "substituted": "W=30000、I=1000、tick=100 ⇒ n_lo_theory=floor(30000/1100)=27、n_hi_theory=1+floor(30000/800)=38 ⇒ 断言区间 [floor(0.8×27)=21, 38]；R82 实测 32.006 s 窗口 33 行落在区间内（CLAUDE.md R82 小节 G0-1 行）。",
+            "window_rule": "窗口必须由 trace 自身的首末行时间代理算出实测 W 再代入，不得直接假设 30 s；实测 W < 10×I 时该窗口不作为 G0-1 证据（延长时间重跑，不判候选 FAIL）。"
+          },
           "fail_if": [
             "出现 pass_failed 行",
-            "任何间隔短于 0.80×interval − 25 ms"
+            "任何间隔短于 0.80×interval − 25 ms",
+            "行数落在 assert 区间之外（先核实测 W 与 n_lo_theory/n_hi_theory 的代入值，再判）"
           ],
           "data_source": "worker stderr（gate0/raw/g0-1-trace.log）+ 同一 pass 的 get_database_state 事件 ts_unix_ms（PERI_DIAG_RPC_LINK 的 sink 输出）",
           "pass_function": "逐行解析 trace → 校验字段/连续性/间隔；全部断言成立 ⇒ PASS，否则 FAIL。"
@@ -594,11 +865,16 @@
           "assert": [
             "窗口内 detail.command=get_database_state 的事件数 = 该窗口所有 NATIVE_LEASE_REVALIDATE 行的 polled 之和（±10%）",
             "F 臂 detail.command=validate_session 事件数 = 0",
-            "detail.command=validate_lease 只出现在 acquire/renew 上下文，且与 SQL 请求的 request id 交集为空",
+            "detail.command=validate_lease **在稳定窗口内全部来自 acquire/renew 上下文**：判定方式是 (a) 窗口内**不得发生数据库加载**（所有参与 burst 的库在窗口开始前已 acquire 并保持 resident，`open_store` 不再被调用）；(b) 每个 validate_lease 事件的 `parent_id_status` 为 `absent`（控制面路径，不在请求线程里），或该事件的 parent 不在 burst 的 SQL request id 集合内",
             "A 臂在同一 burst（20 条 F1）下 validate_session ≈ 1.0/请求（±10%），证明仪器有效",
             "get_database_state 的 duration_ns：p50 ≤ 10 ms、p95 ≤ 50 ms、result=ok ≥99%",
             "候选 diff 的文件清单不含 execution.rs、ownership/provider.rs、ownership/context.rs 的 validate_local 与 lease_window"
           ],
+          "void_on_db_load": {
+            "why": "validate_lease 有第二条调用点：RemoteAuthorityProvider::open_store 在 src/authority_rpc/provider.rs:136 调 self.validate_lease；sink 的 parent 取自线程局部 CONTEXT.request_id（src/slow_diagnostics/rpc_link.rs:84-87），所以加载期间发生的 validate_lease 会带上 SQL 请求的 parent id，使「与 SQL request id 无交集」失败，而这与复核无关。",
+            "rule": "若窗口内出现 parent 落在 burst SQL request id 上的 validate_lease，或从 worker 日志/指标看到期间发生过 DB 加载，则该窗口**作废**（按 void 处理），延长预热使全部目标库保持 resident 后重跑；**不得判候选 FAIL**。",
+            "evidence_requirement": "每条腿的 leg 记录里必须写出「窗口内是否发生加载」的判定依据（激活计数/加载日志），缺失即 PARTIAL。"
+          },
           "fail_if": [
             "F 臂负载窗口出现任何 validate_session",
             "get_database_state 事件数与 polled 之和不符"
@@ -613,17 +889,29 @@
           "assert": [
             "revoke 后 ≤ 2×interval + 300 ms（=400 ms）内出现一行 level=warn … outcome=revoked database=<tenant>/<database> reason=redeemed",
             "下一个汇总行 revoked=1、mismatch=0",
-            "**worker get_worker_state 显示该库 mode=revoked、remaining_ttl_ms=0、epoch 较 revoke 前 +1**（不再要求 generation：该接口不导出该字段，见 known_gaps.KG-14）",
-            "**平台 session_seats 按文档语义判定**：已 close 的会话在 1 个采样周期（≤2 s）内归零；未 close 的会话按 5 分钟空闲超时归零（platform/gateway_native_idle.go:11、hrana_http.go:38）。判定函数：`seats_after_close == 0`，或 `seats_after_close == open_sessions 且 5 分钟窗口内归零`；**不得**把 revoke 前的读数当作基线",
+            "**3a 撤销不改 epoch（观测点 A）**：`get_worker_state` 的采样序列中存在一个采样点，同时满足 `mode=revoked`、`remaining_ttl_ms=0`、且 `epoch == revoke 前的 epoch`。依据：`stop()` 只做 `generation += 1`、`deadline_ms = 0`、`mode = Revoked`，**不动 `binding.epoch`**（src/ownership/runtime.rs:923-948，候选提交 e5607b14）；authority 的 `revoke` 返回 `request.expected_epoch`（src/authority/lease_commands.rs:211-240）",
+            "**3b re-grant 才 +1（观测点 B）**：re-grant 之后的另一次采样满足 `epoch == revoke 前的 epoch + 1`，且该点 `mode` 为 `acquiring` 或更高。依据：只有 re-grant 的 `acquire` 把 `state.binding` 设为新 lease 并把 `mode` 置 `Acquiring`（src/ownership/runtime.rs:799-801）",
+            "**平台 session_seats 按文档语义判定（可达性修正，不是放宽）**：主判据 = AM-1 的构造末步已显式 close ⇒ `seats == 0` 且在 ≤2 s 内观察到（采样间隔 ≤500 ms）；次判据 = 若执行者选择不 close，必须跑显式空闲腿 idle_leg（窗口 = 末次 open + 300 s + 30 s 宽限，采样间隔 ≤10 s，序列逐点落盘，末次采样为 0）。判定函数：`seats_after_close == 0`，或 `idle_leg` 存在且其末次采样为 0；**不得**把 revoke 前的读数当作基线，也不得只声明「等 5 分钟」而没有序列",
             "撤销只影响被撤销的库：多库场景下其他库的 ok 计数不减、未出现其 revoked 行"
           ],
+          "epoch_observation_rule": {
+            "note": "3a 与 3b 是**两次独立观测**，各自判定，不得要求同一个 worker state 快照同时成立。R82 复验证据（docs/performance-review/2026-11-08-r82-local-lease-revocation/verification-recheck/evidence/g0-3-round2.json）：revoke 前 epoch=3；first_revoked_sample={t_ms:53.7, mode:\"revoked\", ttl:0, epoch:3}；t=74.9 ms 才出现 mode=\"acquiring\", epoch:4。",
+            "results_format": "gate0/gate0-results.json 里 G0-3 的 assertions[] 必须把 3a 与 3b 拆成两行，各自有 observed 与 pass；只写一行合并判定的结果视为不合格，按判据偏离记入 deviations.md。",
+            "why_split": "revision 1 把「mode=revoked 且 ttl=0」与「epoch+1」写成同一快照的合取，在候选的单快照序列上不可满足——epoch+1 只在 re-grant 的 acquire 之后出现，而那时 mode 已不是 revoked。这是 revision 1 的判据缺陷（B1），不是候选缺陷。"
+          },
+          "seats_semantics_note": {
+            "why_relaxed": "这是**可达性修正**，不是判据放宽：revoke 不关闭会话，因此 revoke 之后立刻要求 seats 归零在平台语义下不可能成立。",
+            "platform_semantics": "session_seats = 未关闭的会话座位（platform/metrics.go:98 的 session_seats_semantics；实现注释 platform/admission.go:342-348）；空闲超时 5 分钟（platform/gateway_native_idle.go:11、platform/hrana_http.go:38）。",
+            "alternative_observable": "主判据：AM-1 的构造末步显式 close 会话，于是 close 后 ≤2 s 内 seats==0（采样间隔 ≤500 ms）。次判据（仅当执行者选择不 close）：必须单独跑一条显式空闲腿 idle_leg——从最后一个会话 open 时刻起算，窗口 = 300 s + 30 s 宽限，采样间隔 ≤10 s，序列逐点落盘，末次采样 seats==0；缺任一采样点即 PARTIAL（reporting gap）。"
+          },
           "fail_if": [
             "撤销后同一会话仍返回旧行（缓存读未失效）",
             "撤销扩散到未被撤销的库",
-            "采样序列中没有一次采到 mode=revoked（此时必须把完整采样序列落盘，按判据缺陷处理而不是直接判候选 FAIL）"
+            "采样序列中没有一次采到 mode=revoked（此时必须把完整采样序列落盘，按判据缺陷处理而不是直接判候选 FAIL）",
+            "3a 与 3b 里任一条在完整采样序列中找不到对应采样点（此时先按「判据/采样缺陷」回协调者，不得直接判候选 FAIL）"
           ],
           "data_source": "worker stderr trace（outcome=revoked 行）、worker get_worker_state 轮询序列（gate0/raw/g0-3-polls.json）、平台 /v1/metrics 的 result.session_seats",
-          "pass_function": "按时间线逐项比对；断言 1–3、5 必须成立；断言 4 按上述判定函数成立 ⇒ PASS。"
+          "pass_function": "按时间线逐项比对；断言 1、2、5、6 必须成立；断言 3（3a）与断言 4（3b）必须**分别**成立 ⇒ PASS。"
         },
         {
           "id": "G0-4",
@@ -640,7 +928,8 @@
             "出现任何 revoked/superseded 行",
             "renewal_sequence 增量 <10（则该窗口不作为 G0-4 的证据，换更长窗口或更多库；不得判候选 FAIL）"
           ],
-          "data_source": "worker stderr trace + authority get_worker_state 的 binding.renewal_sequence（窗口前后各一次）+ sink 的 validate_lease 事件",
+          "data_source": "worker stderr trace + **authority 的 `AuthorityCommand::GetDatabaseState`**（src/authority_rpc/protocol.rs:114）返回的 `DatabaseOwnership.binding.renewal_sequence`（窗口前后各一次）+ sink 的 validate_lease 事件",
+          "data_source_level_note": "revision 1 把它写成「authority get_worker_state」，层级与命令名都错：`get_worker_state` 是 **worker** 的嵌套 ownership 命令（`OwnershipCommand::GetWorkerState`，src/ownership/types.rs:202），authority 侧没有这个命令；`binding.renewal_sequence` 只能从 authority 的 `get_database_state` 读（返回 `DatabaseOwnership`，binding 是 `LeaseBinding`，含 renewal_sequence：src/ownership/types.rs:42/:155-161）。worker 的 `get_worker_state` 只用于 G0-3/AM-1/AM-12 的本地租约状态观测，不用于续租计数。",
           "pass_function": "断言 1/2/5 必须成立；断言 3（增量 ≥10）与断言 4（validate_lease 事件 ≥1 且无交集）成立 ⇒ PASS。"
         },
         {
@@ -720,7 +1009,7 @@
         "PASS": "该条在**其声明的可达层**上的全部字面断言都达到。",
         "PARTIAL": "该条在其声明的可达层上部分断言未达，但安全不变量（不引入隔离、无 outcome_unknown、may_have_committed=false、无数据丢失）未破。",
         "FAIL": "任一安全不变量被破。",
-        "UNVERIFIED": "该条声明的可达层在当前环境也不可执行；必须写清阻断原因与需要什么才能执行。"
+        "UNVERIFIED": "该条声明的可达层在当前环境也不可执行；必须写清阻断原因与需要什么才能执行。来源包括：其对应的 construction probe 项 CONSTRUCTION_FAILED（CP-CR2 → CR-2、CP-CR3 → CR-3、CP-CR4E → CR-4e）。UNVERIFIED 阻止 correctness = PASS，并与 performance=PASS 组合成 round = NOT_PROVEN（correctness_unverified）。"
       },
       "rule": "只在声明层判定；任何一条为 PARTIAL/FAIL/UNVERIFIED，correctness 就不得为 PASS。excluded_from_pass_conditions 的两项不参与判定。",
       "classification_matrix": {
@@ -731,7 +1020,9 @@
             "expected_http": 502,
             "expected_code": "upstream_rejected",
             "occurrence": "会话已被既有 sweep 回收后再到达语句",
-            "on_this_base": "可达"
+            "on_this_base": "代码层可达（src/worker_rpc/sessions.rs:324、:443 的 `unknown worker session`），但 **R83 不要求观测到它**",
+            "attribution_note": "revision 1 把本行标成「R80 G0-3 / AM-1 实测形态」，这是**归因错误**：R82 复验实际观测到的撤销后拒绝文本是 `worker session closing`（docs/performance-review/2026-11-08-r82-local-lease-revocation/verification-recheck/evidence/refusal-text.txt，两处平台日志同形）。`unknown worker session` 在 R82 复验中**没有被观测到**，只由候选的代码测试覆盖——tests/statement_worker.rs:2229-2236 的断言允许 `local ownership revoked or detached` / `worker session closing` / `unknown worker session` 三者之一（注释说明 swept 与 pass 在同一 tick 竞争，谁先赢是时序）。因此本行只能作为「若出现则按此期望判定」的一条，不得当作已实测形态。",
+            "r82_source_frozen": "R82 的 criteria.json:312 与 adversarial.md:35 含同一处错误归因，但那两份是**已冻结文件**，本次不改写；订正只落在 R83 侧。"
           },
           {
             "worker_text_contains": "worker session closing",
@@ -764,21 +1055,24 @@
           "id": "AM-1",
           "title": "authority revoke（撤销）",
           "layer": "E2E",
-          "construction": "候选 dev.py 栈 + interval=50 + PERI_NATIVE_GATE_TRACE=1；建立会话读一行（N 行）；authority 控制面 revoke(expected_epoch=当前)；get_worker_state 以 ≤10 ms 间隔轮询",
+          "construction": "候选 dev.py 栈 + interval=50 + PERI_NATIVE_GATE_TRACE=1；建立会话读一行（N 行）；authority 控制面 revoke(expected_epoch=当前)；get_worker_state 以 ≤10 ms 间隔轮询；**最后一步必须显式 close 该会话**（这是 AM-9 时序判据的前提，见 N8/AM-9 的 construction）",
           "assert": [
             "≤400 ms 内出现 outcome=revoked reason=redeemed 行",
             "下一条语句被拒；四元组（worker 文本、HTTP、code、audit outcome）原样落盘，并按 classification_matrix 取期望",
-            "worker mode=revoked、remaining_ttl_ms=0、epoch +1",
-            "平台 session_seats 按 G0-3 断言 4 的语义归零（close 后 ≤2 s，或未 close 时 5 分钟空闲超时）",
+            "**3a 撤销不改 epoch**：采样序列中存在一个点同时满足 `mode=revoked`、`remaining_ttl_ms=0`、`epoch == revoke 前的 epoch`（`stop()` 不动 binding.epoch：src/ownership/runtime.rs:923-948；authority revoke 返回 expected_epoch：src/authority/lease_commands.rs:211-240）",
+            "**3b re-grant 才 +1**：re-grant 之后的另一次采样满足 `epoch == revoke 前的 epoch + 1`（src/ownership/runtime.rs:799-801）。3a 与 3b 是两个不同采样点，不得要求同一快照同时成立",
+            "平台 session_seats 按 G0-3 断言 5 的语义归零：构造末步已 close ⇒ `seats == 0` 且 ≤2 s 内观察到（采样间隔 ≤500 ms）",
             "不隔离、无 outcome_unknown、may_have_committed=false"
           ],
+          "epoch_observation_rule": "同 G0-3.epoch_observation_rule：3a 与 3b 在 adversarial-results 的 assertions[] 里必须拆成两行、各自 pass。R82 复验证据 g0-3-round2.json 显示 revoke 前 epoch=3、revoked 采样点 epoch=3、re-grant 后 epoch=4 且 mode=acquiring。",
           "fail_if": [
             "失效后仍返回旧行",
             "出现隔离、outcome_unknown 或 may_have_committed=true",
-            "状态码与文本在 classification_matrix 中不一致"
+            "状态码与文本在 classification_matrix 中不一致",
+            "3a 或 3b 在完整采样序列中找不到对应采样点（先按判据/采样缺陷处理，不直接判候选 FAIL）"
           ],
           "data_source": "worker stderr、平台 /v1/sql/execute 的响应体与头、operation journal（terminal/not_executed）、/v1/metrics",
-          "pass_function": "五条断言全部成立 ⇒ PASS；否则按 status_function 判 PARTIAL/FAIL。"
+          "pass_function": "六条断言全部成立（3a 与 3b 各自成立）⇒ PASS；否则按 status_function 判 PARTIAL/FAIL。"
         },
         {
           "id": "AM-2",
@@ -809,27 +1103,32 @@
           "id": "AM-5",
           "title": "authority 不可达（不撤销）",
           "layer": "E2E",
-          "construction": "SIGSTOP authority 进程（或让 worker 指向不可达地址）",
+          "construction": "SIGSTOP authority 进程（或让 worker 指向不可达地址）；**必须开 PERI_NATIVE_GATE_TRACE=1**（否则 `NATIVE_LEASE_EXPIRED` 不打印，断言 5 无法判定，本条直接判 PARTIAL/reporting gap）",
           "assert": [
             "复核 pass 全部报 errors>0 且 revoked=0",
             "ledger 每库只打印一条 outcome=error，且不出现 pass_failed 行",
             "同一会话的读在本地 deadline 前继续成功",
             "**本地 deadline 到期后的拒绝必须按 classification_matrix 记录**：先记 worker 文本，再取期望（本 base 实际文本是 `worker session closing` → 502 upstream_rejected；503 只在窄窗口可达，不单独作为 pass 条件）",
-            "必须能区分 reason=expired 与 outcome=revoked"
+            "**必须能分别判定「本地到期」与「复核撤销」**：(i) 本地到期由 `NATIVE_LEASE_EXPIRED` 行标识（src/ownership/context.rs:74；`mode != Revoked` 且 trace 开启时才打印），且该行出现后 `mode` 变为 `Revoked`；(ii) 复核撤销由 `event=lease_revalidation outcome=revoked reason=<redeemed|superseded>` 标识（src/ownership/runtime.rs:479-506）。**本条不得要求 `reason=expired`**——本 base 不存在该文本（全仓 0 命中），本地到期的唯一标记是 `NATIVE_LEASE_EXPIRED`"
           ],
+          "expiry_marker_note": {
+            "why": "revision 1 的断言 5 要求区分 `reason=expired` 与 `outcome=revoked`，但 `reason=expired` 在本 base 不存在（`grep -rn \"reason=expired\" prototypes/v1/src prototypes/v1/platform` = 0 命中）。复核的 reason 只有 redeemed / superseded（runtime.rs:479-506），本地到期走的是 context.check() 的 expiry 分支。",
+            "two_readings": "两条必须都出现在同一条腿的证据里，且能对应到不同的时间点：`NATIVE_LEASE_EXPIRED`（本地到期，发生在最后一条 renewal 的 deadline 之后）与 `outcome=revoked`（复核撤销，发生在 authority 回答了「已撤销/已取代」之后）。AM-5 的构造里**只期望前者出现**，后者出现即违反断言 1。"
+          },
           "fail_if": [
             "authority 不可达导致本地撤销（这会制造撤销风暴）",
             "出现 pass_failed",
-            "未记录 worker 文本而只记录平台固定文案"
+            "未记录 worker 文本而只记录平台固定文案",
+            "把 `reason=expired` 当作必须出现的文本（本 base 没有它，这不是候选缺陷）"
           ],
-          "data_source": "worker stderr、平台响应体、operation journal、/v1/metrics",
+          "data_source": "worker stderr（含 `NATIVE_LEASE_EXPIRED` 与 lease_revalidation 行）、平台响应体、operation journal、/v1/metrics",
           "pass_function": "五条断言全部成立 ⇒ PASS；状态码按实际文本比对，不得用 503 单独否决。"
         },
         {
           "id": "AM-9",
           "title": "会话回收与资源归零",
           "layer": "E2E",
-          "construction": "AM-1 之后等 ≤2×interval + 500 ms，采集平台与 worker 两侧；session_seats 的判定按 G0-3 断言 4（close 后归零，或未 close 时按 5 分钟空闲超时）",
+          "construction": "AM-1 之后等 ≤2×interval + 500 ms（interval=50 ⇒ ≤600 ms），采集平台与 worker 两侧。**时序前提**：AM-1 的构造末步必须已经显式 close 会话（N8），因此本项的 session_seats 主判据是 `close 后 ≤2 s 内 seats==0`（采样间隔 ≤500 ms），不需要等 5 分钟。**只有在执行者选择不 close 会话时**，才必须额外跑一条显式空闲腿：从最后一个会话 open 时刻起算，窗口 = 300 s + 30 s 宽限，采样间隔 ≤10 s，序列逐点落盘，末次采样 seats==0；该腿的产物放 adversarial/AM-9/idle-leg.json。5 分钟空闲语义见 platform/gateway_native_idle.go:11、hrana_http.go:38；座位语义见 platform/metrics.go:98、admission.go:342-348。",
           "assert": [
             "全部命名信号已采集（缺一即 PARTIAL，reporting gap）",
             "active_permits=0、unknown_held_permits=0",
@@ -837,16 +1136,16 @@
             "worker sessions=0；retirement 的 retiring/quarantined/tombstones/pending_statements/pending_io/retained_engines/retained_connections 全为 0；native_instances == len(instances)",
             "worker ownership_failures == []",
             "deferred_durability.maximum=4096 且 inline_total 不因复核增长",
-            "session_seats 满足 G0-3 断言 4 的 close/idle 语义"
+            "session_seats 满足 G0-3 断言 5 的 close/idle 语义：AM-1 已 close ⇒ 本轮窗口内 `seats == 0`；若执行者选择不 close，则必须存在 idle-leg 序列且末次采样为 0（**不得只声明「等 5 分钟」而没有序列**）"
           ],
           "required_signals": [
             "平台 GET /v1/metrics：active_permits、unknown_held_permits、deferred_session_close.{pending,pending_max,maximum,per_database_maximum,enqueued_total,inline_total,failed_total,retried_total,unresolved_total,flushed_total}（键名见 session_close_deferred.go:403-413）",
-            "平台 session_seats：若会话已 close 则必须为 0；若未 close 则记录 open 数量并按 G0-3 判定",
+            "平台 session_seats：AM-1 已 close ⇒ 必须为 0（≤2 s）；若未 close ⇒ 记录 open 数量 + 整条 idle-leg 采样序列（间隔 ≤10 s，末次为 0），并按 G0-3 断言 5 判定",
             "worker POST /control get_metrics：retirement.available=true、retiring_databases=0、quarantined_databases=0、quarantine_tombstones=0、pending_statements=0、pending_io=0、retained_engines=0、retained_connections=0、native_instances 与 instances 一致、sessions=0",
             "worker ownership_failures 为空数组（复核失败不得进入该字段）",
             "平台 deferred_durability.maximum=4096 且 inline_total 不因复核增长"
           ],
-          "status_rule": "全部命名信号必须采集到；未采集即 PARTIAL（reporting gap）。active_permits/unknown_held_permits/worker retirement/sessions/deferred_session_close/deferred_durability 必须全为 0/空；session_seats 按 G0-3 断言 4 判定。",
+          "status_rule": "全部命名信号必须采集到；未采集即 PARTIAL（reporting gap）。active_permits/unknown_held_permits/worker retirement/sessions/deferred_session_close/deferred_durability 必须全为 0/空；session_seats 按 G0-3 断言 5 判定（AM-1 已 close ⇒ 本轮窗口内为 0；未 close ⇒ 必须有 idle-leg 序列且末次为 0）。",
           "fail_if": [
             "任一计数非 0 且不能归因于尚未完成的既有 sweep 或未关闭会话",
             "ownership_failures 非空"
@@ -863,16 +1162,22 @@
             "INSERT 在派发前被拒：502 upstream_rejected（按 classification_matrix 第 2 行）、execution_completed=false、may_have_committed=false、journal terminal/not_executed、无 outcome_unknown",
             "读回结果只包含插入前的行（窗口内的写没有落库）",
             "后半：提交期落定的未知结果仍为 502 outcome_unknown + execution_completed=false + may_have_committed=false，且既有隔离规则不变",
-            "本轮 diff 不触及 Go 生产代码"
+            "**平台二进制逐字节相同**：base e7242ea0 与候选 e5607b14 各构建一次 `GOOS=darwin GOARCH=arm64 CGO_ENABLED=1 go build -trimpath ./cmd/peri-platform`（同一 go1.27.3、同一 `-trimpath`），两次产物的 sha256 必须**相等**"
           ],
+          "binary_identity_note": {
+            "why": "revision 1 把这条放宽成「本轮 diff 不触及 Go 生产代码」，验证者指出这是放宽。恢复为硬判据是可行的：候选的 Go 改动只有 `dev.py`（launcher 脚本，不参与平台二进制）、`gateway_fenced_write_evidence_test.go` 与 `test_dev_sql_observer.py`（测试文件，不参与二进制），因此 base 与候选的平台二进制本就应当逐字节相同。",
+            "how": "两次 `git archive`/worktree 检出后各构建一次，比较 sha256 并把两个值写进 adversarial/AM-12/binaries.json；任一为空或不等即 FAIL（不是 UNVERIFIED——这是可复现的本地构建）。",
+            "not_relaxed_again": "若执行时发现两次构建不等，先按「构建不可复现」归因（工具链/环境），记录后回协调者；**不得**就地改回「diff 不触及 Go 生产代码」。"
+          },
           "fail_if": [
             "写语句在撤销后仍被派发",
             "窗口内的写落库",
-            "提交期未知结果的分类或隔离行为变化"
+            "提交期未知结果的分类或隔离行为变化",
+            "base 与候选的平台二进制 sha256 不等"
           ],
           "e2e_gap": "「失效恰好落在提交期」的 fence 半场在 E2E 不可构造（Go 侧无 append_wal 门），降为 Go 单元层（KG-5）；这是可达性限制，不是实现缺陷。",
-          "data_source": "E2E 响应体、读回 SQL 结果、operation journal、Go 单元输出",
-          "pass_function": "前半四条与后半两条全部成立 ⇒ PASS。"
+          "data_source": "E2E 响应体、读回 SQL 结果、operation journal、Go 单元输出、两次平台构建的 sha256",
+          "pass_function": "四条断言全部成立 ⇒ PASS（断言 1–2 = 前半 E2E；断言 3 = 后半 Go 单元；断言 4 = 平台二进制逐字节相同）。"
         }
       ]
     },
@@ -902,21 +1207,26 @@
           "id": "CR-1r",
           "title": "`--recover` 受支持路径（独立用例）",
           "layer": "E2E",
-          "construction": "在同一 run-dir 上执行 `dev.py --recover`（或 `peri recover`），然后做一次正常重启",
+          "construction": "在同一 run-dir 上执行 `dev.py --recover`（该模式以 **SQL disabled** 启动，帮助文本见 dev.py:3587，候选提交行号；base e7242ea0 为 :3581），然后做一次正常重启",
           "assert": [
             "恢复命令退出码与输出原样落盘",
             "恢复实例报告 `sql: disabled`（记录该事实，不要求它提供读）",
             "**恢复后的正常重启（clean）能服务一次成功读**",
-            "ownership marker 目录中的文件不得被删除；若内容哈希变化，必须逐对象给出 diff 与归因（既有恢复规则允许的写入 vs 复核引入），无法归因即 FAIL",
+            "ownership marker 目录中的文件**不得被删除**；若内容哈希变化，必须逐对象给出 diff 与归因（既有恢复规则允许的写入 vs 复核引入），无法归因即 FAIL",
             "审计链在恢复后仍连续"
           ],
+          "marker_note": {
+            "relaxation_kept": "「哈希必须不变」→「不得删除 + 内容变化需逐对象归因」是**证据驱动的修正**，不是为了让候选通过而放宽。",
+            "evidence": "R82 实测 `--recover` 之后有两个 backend 对象的内容发生变化：`backend/c3d5c072….obj` 与 `backend/29a6dafa….obj`（docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/adversarial-results.md:170；同结论见 verification/report.md:40）。在既有恢复规则下这些写入是允许的，因此「哈希必须不变」在本 base 上不可满足。",
+            "hard_constraint_kept": "「文件不得删除」仍是硬约束，违反即 FAIL。归因方法：恢复前后各做一次 marker 目录的全量 sha256 清单（含路径），逐对象比对；任何无法对应到「既有恢复写入」的变化即 FAIL。"
+          },
           "independence": "CR-1r 的通过与否独立于 CR-1 的 unclean 断言；不得用 CR-1 的 unclean 否定 CR-1r，也不得用 CR-1r 的通过改写 CR-1 的 unclean 记录。",
           "fail_if": [
             "恢复后无法通过任何受支持路径回到可服务状态",
             "marker 文件被删除",
             "存在无法归因的 marker 哈希变化"
           ],
-          "data_source": "recover 输出、launcher-stop.json、重启后的读结果、marker 目录哈希清单、audit 链",
+          "data_source": "recover 输出、launcher-stop.json、重启后的读结果、marker 目录哈希清单（前后各一次）、audit 链",
           "pass_function": "五条断言全部成立 ⇒ PASS。"
         },
         {
@@ -935,7 +1245,7 @@
             "重启后读到撤销前的行",
             "重启后、re-grant 前返回 200"
           ],
-          "if_unreachable": "两条路径都不可执行时，必须把阻断原因与已尝试的命令原样落盘，CR-2 判 UNVERIFIED 并登记 known_gaps（KG-15）；此时 round 不得为 PASS。不得把 CR-2 静默省略或改成报告项。",
+          "if_unreachable": "两条路径都不可执行时（含 CP-CR2 CONSTRUCTION_FAILED），必须把阻断原因与已尝试的命令原样落盘，CR-2 判 UNVERIFIED 并登记 known_gaps（KG-15）；correctness 因此为 UNVERIFIED ⇒ round = NOT_PROVEN（construction_failed 或 correctness_unverified，按失败点取值）。不得把 CR-2 静默省略或改成报告项。",
           "data_source": "worker stderr、控制面暂停期间读的响应码/响应体、re-grant 后的响应码、audit 链",
           "pass_function": "三条断言全部成立 ⇒ PASS。"
         },
@@ -949,14 +1259,15 @@
             "重启后读被确定性拒绝，不得返回撤销前的行",
             "**隔离确实发生**（HTTP 409 database_isolated 或 /v1/metrics 的隔离记录），且记录为既有规则的结果而不是复核的结果",
             "隔离只能经受支持路径释放：operations/decision → operations/retire-local → isolation/release，或 peri recover；释放后服务可用",
-            "释放过程不删除 ownership marker，且 marker 哈希保持不变",
+            "释放过程不删除 ownership marker；若 marker 内容哈希变化，必须逐对象归因（与 CR-1r.marker_note 同口径：evidence-driven 的放宽，`文件不得删除` 仍是硬约束）",
             "不得出现 outcome_unknown 作为复核的后果（若出现，必须能归因到既有的 pending-open 规则并单列）"
           ],
           "fail_if": [
             "隔离无法经受支持路径释放（卷进入无路可走的状态）",
-            "marker 哈希变化",
+            "marker 文件被删除，或存在无法归因的 marker 内容变化",
             "返回撤销前的旧行"
           ],
+          "if_unreachable": "受支持路径释放后仍无法正常重启（CP-CR3 的 CONSTRUCTION_FAILED，或正式腿在第 4–5 步失败）⇒ CR-3 判 UNVERIFIED 并登记 known_gaps（KG-16）；correctness 因此为 UNVERIFIED ⇒ round = NOT_PROVEN（construction_failed 或 correctness_unverified，按失败点取值）。**不得**通过清理 marker 或绕过 clean gate 让它变绿，也不得改判报告项。",
           "data_source": "平台响应码、/v1/metrics 隔离记录、operations/decision 等命令输出、marker 哈希、audit 链",
           "pass_function": "五条断言全部成立 ⇒ PASS。"
         },
@@ -964,19 +1275,45 @@
           "id": "CR-4",
           "title": "复核 pass 期间的 worker 崩溃",
           "layer": "E2E",
-          "kill_point": "period=50 放大窗口后 SIGKILL worker（在 revoke 之后、读之前）",
+          "kill_point": "period=50 放大窗口后 SIGKILL worker（在 revoke 之后、读之前）；CR-4e 用另一套 kill point（见 cr4e_construction）",
           "assertions": [
             "CR-4a：崩溃后服务仍可用（替代 worker 接管或重启成功），下一次 acquire 正常",
             "CR-4b：本地状态可丢弃——重启后不从本地缓存复活已撤销库的会话或行（未 re-grant 前 0 次 200）",
             "CR-4c：崩溃栈的 launcher-stop.json 为 unclean 且 reason 含 `exited without a clean proof`（与 CR-1 同口径）",
-            "CR-4d：审计链连续、已 ack 写恰好 1 份"
+            "CR-4d：审计链连续、已 ack 写恰好 1 份",
+            "**CR-4e：复核 pass 在途被杀**——击杀发生在 worker 处于 `revalidate_leases` 的 authority 调用（`provider.database_state`）期间；构造、判定与不可达处理见 cr4e_construction。CR-4e 是 CR-4 的 **pass 条件子项**，不是 known-gap（协调者只豁免 AM-11 与 DEFECT-A-PRIME）",
+            "CR-4e 的崩溃后断言与 CR-4a..d 同口径：服务可恢复、无旧行复活、launcher-stop unclean、审计链连续且写恰好 1 份"
           ],
+          "cr4e_construction": {
+            "why_this_route": "revision 1 把 CR-4e 判为不可达，理由是「没有可配置的 authority 延迟注入」。那只证明了**不能用改代码的方式**造延迟；用 SIGSTOP 在外部冻结 authority 进程同样能让 `get_database_state` 调用悬停（TCP 已连、响应不来），不需要任何探针二进制或新开关。",
+            "budget_arithmetic": "每个 pass 的 authority 调用受 `deadline = pass_deadline.min(now + call_budget)` 约束：`LEASE_REVALIDATE_PASS_BUDGET = 500 ms`、`LEASE_REVALIDATE_CALL_BUDGET = 250 ms`（src/ownership/runtime.rs:33-35），`call_budget = interval.min(CALL_BUDGET)`、`pass_deadline = started + interval.min(PASS_BUDGET)`（:395-396、:448）。interval=1000 ⇒ 单次调用最多阻塞 250 ms；**持有 ≥2 个库时同一 pass 的连续调用合计最多占用 pass_deadline = 500 ms**（第一个调用吃掉 250 ms 后，第二个调用的 deadline 变成 pass_deadline，仍可阻塞 250 ms）。",
+            "schedule": "watchdog 每个 pass 结束后把下一次 due 设为 `now + interval × permille`，`permille = 800 + pass % 201`（src/ownership/runtime.rs:83-87），因此 `delay(pass) = interval × (800 + pass % 201) / 1000`、取值 ∈ [0.8×interval, interval]；watchdog 每轮 sleep 100 ms（src/worker_rpc/server.rs:294），所以下一个 pass 的实际开始时刻 = 汇总行时刻 + delay + q，q ∈ [0, Q] 是 tick 量化 + 循环体开销。",
+            "kill_window": "从**最后一条汇总行**的本地单调时刻 T_N 起算，在 `[delay(pass_N) + 250 ms, delay(pass_N) + 450 ms]` 内 SIGKILL worker。理由：pass 在 `delay + q` 开始，从 `delay+q` 到 `delay+q+500` 都在 authority 调用里（≥2 库时的连续两段 250 ms）；取 q ∈ [0, 200] 时上述窗口恒落在调用内。Q 由 CP-CR4E 标定（要求 Q̂ ≤ 200 ms）。",
+            "commands": [
+              "1) 起栈（interval=1000、PERI_NATIVE_GATE_TRACE=1），**至少 2 个库**被 acquire 并 resident；预热到干净 pass。",
+              "2) 跑 CP-CR4E 标定（SIGSTOP authority → 3 条 errors≥1 的汇总行 → 计算 delay 与 Q̂ → SIGCONT），确认 `elapsed_us ≥ 200000` 且 `Q̂ ≤ 200 ms`。",
+              "3) 正式腿：SIGSTOP authority；读取最后一条汇总行的 pass 值与本地时刻 T_N；按 kill_window 计算击杀时刻。",
+              "4) SIGKILL worker；把击杀时刻、T_N、delay(pass_N)、实际偏移量一并落盘到 crash-recovery/CR-4/CR-4e/kill.json。",
+              "5) 判定被杀 worker 的 stderr：**必须含 pass N 的汇总行、不含 pass N+1 的汇总行**（证明死亡发生在 pass N+1 之内）。",
+              "6) SIGCONT authority；按 CR-4a..d 同口径验证重启后的行为。"
+            ],
+            "assertions": [
+              "CP-CR4E 的标定条件成立（3/3 行 errors≥1、elapsed_us≥200000、Q̂≤200 ms）",
+              "击杀偏移量落在 kill_window 内，且实际偏移被原样记录（含使用的 pass 值与 delay 计算式）",
+              "被杀 worker 的 trace 有 pass N、无 pass N+1",
+              "重启后的 CR-4a..d 全部成立"
+            ],
+            "if_unreachable": "分两种情形，不得混写：(1) **标定不成立**（elapsed_us 达不到 200 ms、或 Q̂ > 200 ms、或 pass 值读不到）⇒ 这是 CP-CR4E 的 CONSTRUCTION_FAILED，round 按 construction_failed 判 NOT_PROVEN；(2) **标定成立但击杀没打中**（偏移越界、或被杀进程的 trace 出现了 pass N+1）⇒ CR-4e 记 UNVERIFIED（reason = correctness_unverified ⇒ round = NOT_PROVEN），允许新栈新卷重试，上限 3 次尝试（与 performance.verdict_rules.retest_rule 同口径），3 次都打不中才落 UNVERIFIED。两种情形都要登记 known_gaps.KG-6。**不得**把 CR-4e 改成报告项，也**不得**为此新增延迟注入开关或探针二进制（那会越过「不改生产代码」的边界）。",
+            "probe_only": false,
+            "evidence": "crash-recovery/CR-4/CR-4e/{calibration.json,kill.json,killed-worker.log,restart.json}"
+          },
           "fail_if": [
             "重启后读到撤销前的行",
-            "审计链断开或写重复"
+            "审计链断开或写重复",
+            "CR-4e 的击杀点不在 authority 调用窗口内（偏移量越界、或被杀进程的 trace 里出现了 pass N+1 的汇总行）"
           ],
-          "data_source": "launcher-stop.json、读结果、audit 链",
-          "pass_function": "CR-4a..d 全部成立 ⇒ PASS。"
+          "data_source": "launcher-stop.json、读结果、audit 链、worker stderr（pass 汇总行）、CR-4e 的 kill.json",
+          "pass_function": "CR-4a..e 全部成立 ⇒ PASS。任一项 UNVERIFIED ⇒ 该项记 UNVERIFIED（correctness 不得 PASS）。"
         }
       ],
       "invariants": [
@@ -1066,9 +1403,16 @@
     },
     {
       "id": "KG-6",
-      "title": "CR-4e「复核 pass 在途」不可证",
-      "fact": "没有慢 authority 注入开关：src/slow_diagnostics/ 只记录事件不加延迟，rpc_link.rs 的 AuthorityRpcLink::begin 只有 ENABLED 一个 OnceLock。",
-      "consequence": "不使用未合入的探针分支构造；CR-4e 不进入 R83 的 pass 条件，需要诊断用延迟注入后另开轮次。"
+      "title": "CR-4e 的构造余量有限（不是降级理由）",
+      "fact": "CR-4e 用 SIGSTOP authority 制造「authority 调用在途」，不需要任何延迟注入开关或探针二进制；但击杀窗口依赖 pass 预算算术：单次调用 ≤ LEASE_REVALIDATE_CALL_BUDGET=250 ms（src/ownership/runtime.rs:33-35），持有 ≥2 个库时同一 pass 的连续调用合计 ≤ LEASE_REVALIDATE_PASS_BUDGET=500 ms，watchdog 的 100 ms tick（src/worker_rpc/server.rs:294）带来 Q ≤ 约 100–200 ms 的量化。",
+      "consequence": "CR-4e **是本轮 CR-4 的 pass 条件子项**。CP-CR4E 标定不成立 ⇒ construction_failed；标定成立但 3 次击杀都没打中 ⇒ CR-4e = UNVERIFIED（correctness_unverified）。两种情形都使 correctness = UNVERIFIED ⇒ round = NOT_PROVEN。**只有用户明确授权**才能把 CR-4e 移入 known-gap；当前未授权，因此不得以 KG 形式移除。",
+      "why_revision_1_was_wrong": "revision 1 认为「没有可配置的单次调用延迟注入 ⇒ 不可达」，那只覆盖了改代码的路径；外部 SIGSTOP 同样能让调用悬停，且不改生产代码。"
+    },
+    {
+      "id": "KG-6a",
+      "title": "本 base 不存在 `reason=expired`",
+      "fact": "`grep -rn \"reason=expired\" prototypes/v1/src prototypes/v1/platform` = 0 命中。本地到期的唯一标记是 `NATIVE_LEASE_EXPIRED`（src/ownership/context.rs:74；observer 版本 :118），且只在 PERI_NATIVE_GATE_TRACE=1 且 mode != Revoked 时打印；复核撤销的 reason 只有 redeemed / superseded（src/ownership/runtime.rs:479-506）。",
+      "consequence": "AM-5 的断言 5 用 `NATIVE_LEASE_EXPIRED` 判「本地到期」、用 `outcome=revoked reason=<redeemed|superseded>` 判「复核撤销」；不得要求 `reason=expired`（revision 1 的写法在本 base 不可满足）。"
     },
     {
       "id": "KG-7",
@@ -1116,17 +1460,23 @@
       "id": "KG-14",
       "title": "get_worker_state 不导出 generation",
       "fact": "worker 库条目的键集是 {binding, database, epoch, mode, remaining_ttl_ms}；DatabaseOwnership 无 generation 字段（src/ownership/types.rs:155-165），generation 只在 runtime 内部用于竞态校验。",
-      "consequence": "R83 的 G0-3/AM-1 用 epoch +1 代替 generation +1。"
+      "consequence": "R83 的 G0-3/AM-1 用 **epoch 的两点观测**代替 generation：3a 要求 revoke 后的采样点 epoch 等于 revoke 前（stop() 不改 binding.epoch），3b 要求 re-grant 之后的采样点 epoch = revoke 前 +1。两条是不同采样点，不得写成同一快照的合取（revision 1 的错误）。"
     },
     {
       "id": "KG-15",
       "title": "CR-2 的两条构造路径都可能不可达",
-      "fact": "launcher 不自动重启 worker；正常重启被 dirty 门禁拒绝；`--recover` 以 SQL disabled 启动。",
-      "consequence": "CR-2 的三条断言只有在替代 worker 能直接启动时才可判；若两条路径都失败，CR-2 记 UNVERIFIED 并阻止 round = PASS（不得静默省略）。"
+      "fact": "launcher 不自动重启 worker；正常重启被 dirty 门禁拒绝；`--recover` 以 SQL disabled 启动。替代 worker 的启动命令与必填字段见 dev.py:3302 / :351（候选提交行号），launch.json 由 :2975 写出。",
+      "consequence": "CR-2 的三条断言只有在替代 worker 能直接启动时才可判；由 CP-CR2 先证可达。若失败，CR-2 记 UNVERIFIED ⇒ correctness = UNVERIFIED ⇒ round = NOT_PROVEN（不得静默省略，不得改用「另一 worker 接管」替代）。"
+    },
+    {
+      "id": "KG-16",
+      "title": "隔离释放后正常重启的端到端链路未验证",
+      "fact": "CLAUDE.md 的「当前交付缺口」明写：「原数据库在 Unknown 后已有有证明条件的隔离释放路径（operations/decision → operations/retire-local → isolation/release，也可由 peri recover 一步执行）……但「释放后正常重启」的端到端验证尚未跑通」。启动恢复隔离本身在 platform/state.go:82-104 成立。",
+      "consequence": "CR-3 的断言 3–5 依赖这条链路；由 CP-CR3 先证可达。若走不通，CR-3 记 UNVERIFIED ⇒ round = NOT_PROVEN（construction_failed 或 correctness_unverified）。修复属耐久/recovery 语义变更，不在本轮授权内。"
     }
   ],
   "self_consistency": {
-    "note": "冻结前逐条核对内部无互斥表述；每项裁定同时写入 freeze.txt。SC-1…SC-15 沿用 R82，SC-16…SC-20 为本轮新增。",
+    "note": "冻结前逐条核对内部无互斥表述；每项裁定同时写入 freeze.txt。SC-1…SC-15 沿用 R82；SC-16…SC-20 为 revision 1 新增；SC-21…SC-24 为 revision 2 新增（B3/B4/B5 与三处放宽的处置）。",
     "checked": [
       {
         "id": "SC-1",
@@ -1151,7 +1501,7 @@
       {
         "id": "SC-5",
         "conflict": "AM-9 记 PASS 还是 PARTIAL",
-        "ruling": "以**信号完整性 + 判定函数**为准：全部命名信号采集到且满足 status_rule ⇒ PASS；未采集 ⇒ PARTIAL（reporting gap）并阻止 correctness=PASS。session_seats 按 G0-3 断言 4 的 close/idle 语义判定，不再要求 revoke 后立刻归零。"
+        "ruling": "以**信号完整性 + 判定函数**为准：全部命名信号采集到且满足 status_rule ⇒ PASS；未采集 ⇒ PARTIAL（reporting gap）并阻止 correctness=PASS。session_seats 按 G0-3 断言 5 的 close/idle 语义判定，不再要求 revoke 后立刻归零：AM-1 末步 close 使主判据（≤2 s 内 seats==0）可达；只在选择不 close 时才需要 idle-leg 序列。"
       },
       {
         "id": "SC-6",
@@ -1211,12 +1561,32 @@
       {
         "id": "SC-17",
         "conflict": "session_seats 的期望到底是 1→0 还是可以保持",
-        "ruling": "按平台文档语义（metrics.go:98、admission.go:342-348）与 5 分钟空闲超时（gateway_native_idle.go:11、hrana_http.go:38）判定：已 close 的会话必须在 ≤2 s 内归零；未 close 的会话按空闲超时归零。revoke 前的读数不得当作基线。"
+        "ruling": "按平台文档语义（metrics.go:98、admission.go:342-348）与 5 分钟空闲超时（gateway_native_idle.go:11、hrana_http.go:38）判定：已 close 的会话必须在 ≤2 s 内归零；未 close 的会话按空闲超时归零。revoke 前的读数不得当作基线。**可达性修正（不是放宽）**：revoke 不关闭会话，因此主判据要求 AM-1 的构造末步显式 close，使「close 后 ≤2 s 内 seats==0」可达；只有执行者选择不 close 时才跑显式 idle_leg（采样间隔 ≤10 s、窗口 300 s + 30 s、末次为 0），不得只声明「等 5 分钟」。落点：G0-3.assert[4] + seats_semantics_note、AM-9.assert[6]、AM-1.construction。"
       },
       {
         "id": "SC-18",
-        "conflict": "G0-3/AM-1 是否要求 generation +1",
-        "ruling": "不要求：get_worker_state 不导出 generation（KG-14），改用 epoch +1；generation 的语义由 G0-5 的「关掉即旧行为」与行为断言间接覆盖。"
+        "conflict": "G0-3/AM-1 是否要求 generation +1，以及 epoch 该怎么断言",
+        "ruling": "不要求 generation（get_worker_state 不导出该字段，KG-14）。epoch 也**不能**写成「同一快照里 revoked 且 +1」：`stop()` 不改 binding.epoch（runtime.rs:923-948），只有 re-grant 的 acquire 才置 epoch+1（runtime.rs:799-801）。revision 2 把它拆成两点观测 3a（epoch == revoke 前）与 3b（re-grant 后 epoch == revoke 前 +1），两点各自判、不得合取。落点：G0-3.assert[2]/[3] + epoch_observation_rule、AM-1.assert[2]/[3]。"
+      },
+      {
+        "id": "SC-21",
+        "conflict": "correctness=UNVERIFIED 且 performance=PASS 时 round 该是什么",
+        "ruling": "round = NOT_PROVEN，reason = correctness_unverified；NOT_PROVEN 不得合入（与 performance 的 NOT_PROVEN 同口径：只有协调者显式批准才可合入，且批准必须落在记录里）。落点：verdict.round_rules 第 7 条与 rule_coverage_matrix。"
+      },
+      {
+        "id": "SC-22",
+        "conflict": "CR-4e 能不能以 known-gap 的形式移出 pass 条件",
+        "ruling": "不能。协调者的豁免只覆盖 AM-11 与 DEFECT-A-PRIME；CR-4e 恢复为 CR-4 的 pass 条件子项（B4），用 SIGSTOP 构造（不新增开关、不用探针二进制）。只有用户明确授权才能降级；当前未授权。落点：CR-4.assertions 第 5/6 条 + cr4e_construction、KG-6。"
+      },
+      {
+        "id": "SC-23",
+        "conflict": "构造没做出来时，能不能先跑 Gate 0 再说",
+        "ruling": "不能。construction probe 在 Gate 0 **之前**，任一项 CONSTRUCTION_FAILED 即停止本阶段，不得进入 Gate 0，也不得把「没跑」当作通过。round 按 construction_failed 判 NOT_PROVEN（performance=PASS 时）。落点：correctness.construction_probe.rule_on_failure、verdict.round_rules 第 8 条、protocol.md §13。"
+      },
+      {
+        "id": "SC-24",
+        "conflict": "三处「放宽」是否都得到了处置",
+        "ruling": "逐条处置且都写进 revision_log.relaxations：AM-12 断言 4 **恢复**为「平台二进制逐字节相同」（放宽被撤回）；CR-1r 的 marker 断言**保留**放宽但写明是证据驱动（R82 实测两个 backend 对象变化），「文件不得删除」仍是硬约束；AM-9/G0-3 的 seats 语义**保留**放宽并写明是可达性修正 + 给出替代可观测判据（close 后 ≤2 s / 显式 idle_leg 序列）。落点：revision_log.relaxations[RL-1..RL-3]。"
       },
       {
         "id": "SC-19",
@@ -1231,13 +1601,18 @@
     ]
   },
   "freeze": {
+    "revision": 2,
+    "supersedes_freeze_sha256": "d4f1b61fc2d7edefb13e09c43f975fc16489f55526e82c2c69d2740ca396bae5",
+    "revision_reason": "independent verification FAIL (2026-11-08) before any measurement",
     "frozen_before_measurement": true,
     "measurement_legs_at_freeze": 0,
     "performance_legs_started": false,
     "gate0_started": false,
+    "construction_probe_started": false,
     "must_record_at_freeze": {
       "recorded_in": "freeze.txt",
-      "note": "四份内容文件（criteria.json、protocol.md、gate0.md、adversarial.md）的 sha256/行数/字节数记录于同目录 freeze.txt；freeze.txt 自身 sha256 由协调者与验证者独立回查（文件不能包含自身哈希）。"
+      "note": "四份内容文件（criteria.json、protocol.md、gate0.md、adversarial.md）的 sha256/行数/字节数记录于同目录 freeze.txt；freeze.txt 自身 sha256 由协调者与验证者独立回查（文件不能包含自身哈希）。freeze.txt 必须同时记录 revision=2、supersedes_freeze_sha256 与 revision_reason。",
+      "construction_probe_is_not_a_measurement_leg": "construction probe 的产物只用于证明构造可执行，不计入 measurement_legs；它不是 performance 腿，其数字不得作为性能结论（protocol.md §13）。"
     },
     "must_record_at_measurement_start": {
       "recorded_in": "每条腿的 leg.txt（字段见 protocol.md §6）",
