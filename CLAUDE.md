@@ -313,7 +313,7 @@ localhost、无 TLS；201 threads / 8,625 messages / 20,177,069 chars；配额 `
 | R76 | `perf/r75-session-validation-local` / `a655fa8`（**未合入，留证**） | 会话与事务校验本地化（同一候选在修正耐久判据下重测；R75 判 FAIL 后按 R62→R64 先例新开轮） | F1 json 中位 **0.7138**（6/6，MW p=1.216e-97，CI 0.6283–0.7722）、pb **0.6351**（6/6，p=1.138e-145，CI 0.5338–0.7165），双协议均过 <10ms 场景 20% 门槛；Gate 0 20/0/20；耐久条款 a–g 全 PASS（journal appends/action 与 audit records/action 两侧均 1.0000、journal_syncs/action 0.7671、audit fsync/action 0.6852、单次屏障成本 1.1188/1.0974）；不变量 47/47；fencing 与 kill 恢复 PASS；**回归门唯一 FAIL：W1.insert 合并 1.1429（两轮 1.1856 / 1.0882）> 1.10** | **FAIL（不合入）**：W1 冻结门槛单否决；MW p=0.2853、差异主体为 `query_ms`（worker 原生 SQL，本轮 diff 不进入该路径），按判据不得豁免；分支留证 |
 | R77 | `perf/r77-w1-effect-size` / `dfbbe5b`…`1ee118e`（merge `a21d0c2`） | W1 效应量复测（120 腿 × 3 臂，判据先冻结） | `R=1.00386（95% CI 0.95785–1.05373）、R0=1.01846（CI 0.97293–1.06682）、MW p=0.919；120/120 腿有效；回归门 B1 pb 1.108（复测 1.194）判「不可确认」` | 合入：W1 无 ≥10% 回退证据；R76 FAIL 保持原样（判据功效不足） |
 | R78 | `test/r77-session-validation-adversarial` / `34b4ff30`（merge `d87ec178`） | R75 会话校验本地化的安全对抗测试：4 类断言（authority 不可达、撤销/取代、错误分类、flag 语义）+ 两处独立变异 | 无性能 A/B。`cargo test --lib` 709 passed / 0 failed / 12 ignored（首次全量 708/1/12，失败为已知 flaky，单跑 3/3 通过后第二次全量 709/0/12）；`cargo test --test statement_worker` 44 passed / 1 ignored；`cargo fmt --check` 与 `clippy -D warnings` 退码 0；独立验证 PASS（两处变异「变异后 FAIL、还原后 PASS」均独立复现） | 合入 `main`；暴露的两个缺陷记为已知缺口、未修（见 R78 小节） |
-| R79 | `fix/r79-fenced-write-evidence`（7 提交，基于 `3b9d7caa`） | R78 缺陷 A 的文档更正 + native execute 预派发拒绝附加 `NotExecuted` 证据；新增 3 个测试（1 Rust / 2 Go）与 2 次变异验证 | 非性能轮，无 A/B。平台分类实测：缺 `execution_completed` → 502 `outcome_unknown`、`may_have_committed=true`、隔离（`/v1/sql/open` → 409）；`execution_completed=false` + 本地撤销文本 → 503 `sql_unavailable`；+ `authority operation rejected` → 502 `upstream_rejected`；两者 `terminal/not_executed`、不隔离。独立验证 PASS；`cargo test --lib` 710/0/12、`statement_worker` 44/0/1、`go test .` ok 180.509s | 本次修复（分支待合入） |
+| R79 | `fix/r79-fenced-write-evidence`（8 提交，基于 `3b9d7caa`；merge `5348596b`） | R78 缺陷 A 的文档更正 + native execute 预派发拒绝附加 `NotExecuted` 证据；新增 3 个测试（1 Rust / 2 Go）与 2 次变异验证 | 非性能轮，无 A/B。平台分类实测：缺 `execution_completed` → 502 `outcome_unknown`、`may_have_committed=true`、隔离（`/v1/sql/open` → 409）；`execution_completed=false` + 本地撤销文本 → 503 `sql_unavailable`；+ `authority operation rejected` → 502 `upstream_rejected`；两者 `terminal/not_executed`、不隔离。独立验证 PASS；`cargo test --lib` 710/0/12、`statement_worker` 44/0/1、`go test .` ok 180.509s | 本次修复（已合入 `main`，merge `5348596b`） |
 
 - R1 的 H1 主指标为 −8.5%，未达 10%；同路径 H3 达 −11.2%，且消除了“protobuf 比 JSON 慢”的回归。
   wire 字节 H1 25,162,268/23,600,883、H2 336,595/60,440、H3 25,300,319/23,635,410 与基线逐字节一致；
@@ -3778,12 +3778,13 @@ R77 报告（`docs/performance-review/2026-11-07-r77-w1-effect-size/`）已在 `
 退码 0（仅上游 `turso_core` 9 条）；`cargo test --test statement_worker` 44 passed / 1 ignored；
 `cargo test --lib` 见上。
 
-#### R79：缺陷 A 的文档更正与 native execute 预派发拒绝的 NotExecuted 证据（2026-11-08，非性能轮，待合入）
+#### R79：缺陷 A 的文档更正与 native execute 预派发拒绝的 NotExecuted 证据（2026-11-08，非性能轮，合入）
 
-**性质**：分支 `fix/r79-fenced-write-evidence`（base `main` @ `3b9d7caa`），7 个提交：
+**性质**：分支 `fix/r79-fenced-write-evidence`（base `main` @ `3b9d7caa`，merge `5348596b`），8 个提交：
 `95124a69`（更正 R78 缺陷 A 的机制归属与「未落地」表述）、`97492938`（两处测试内联注释）、
 `e6e4c288`（P1 生产代码）、`3289f0b7`（Rust 预派发测试）、`40315e4a`（Go 平台分类测试）、
-`79a0f30b`（把「行为不变」限定在该缺陷本身）、`2ff4ebfe`（authority 拒绝文本的分类臂）。
+`79a0f30b`（把「行为不变」限定在该缺陷本身）、`2ff4ebfe`（authority 拒绝文本的分类臂）、
+`bb39bac6`（补 R79 记录并移除被 gitignore 的引用）。
 这是 R78 的后续，**不是性能轮**：无 A/B 数字、无容量结论。P0 零行为变更（R78 文档与两处测试注释）；
 P1 只改 `prototypes/v1/src/session/lane.rs`（+9/−1）；P2 新增 3 个测试函数。
 
