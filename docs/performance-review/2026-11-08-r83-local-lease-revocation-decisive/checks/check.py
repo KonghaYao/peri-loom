@@ -795,7 +795,7 @@ def c19():
         for f in FRM_FORBIDDEN:
             if _forbidden_hits(s, f):
                 bad.append(f"{name}: formal carries calibration threshold {f!r}")
-        if form == "full" and not re.search(r"revoke[\s（(]", s):
+        if form == "full" and not re.search(r"revoke[（(]", s):
             bad.append(f"{name}: formal signature lacks the revoke action")
         if form == "full":
             k9 = s.find("kill -9")
