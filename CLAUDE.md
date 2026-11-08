@@ -3712,8 +3712,9 @@ exit 0、`go vet ./...` exit 0。产品代码自 R76 起未变，**未重跑** `
 
 **缺陷 A（中等，客户端契约退化，未修）**：默认（本地校验启用）下，租约已撤销/被取代的旧会话
 写语句返回 `{"ok":false,"error":"current SQL operation outcome is unsettled: … Fenced …","result":null}`，
-**缺失 `execution_completed`**；平台 `prototypes/v1/platform/sql_upstream.go:53-66` 明确按
-「缺键即 ambiguous」判 502 `outcome_unknown`。`PERI_SESSION_VALIDATION_LOCAL=0` 下同一失败返回
+**缺失 `execution_completed`**；平台 `prototypes/v1/platform/sql_upstream.go:53-66` 只把缺键判为
+`Ambiguous: true`，由 `prototypes/v1/platform/gateway_sessions.go:803` 的 `upstreamFailure` 交给
+`gateway.unknown`（`:765`）产出 502 `outcome_unknown`。`PERI_SESSION_VALIDATION_LOCAL=0` 下同一失败返回
 `execution_completed:false` + `SQL execution not entered: authority operation rejected`，是确定性拒绝。
 机制：`src/session/execution.rs:965-1002` 的 abort 分支在 `abort_noncommitting()` 失败时
 `.context(UnsettledSqlOutcome)`（`:999`，该行号准确），`src/session/evidence.rs:46-48` 让未定结果
@@ -3727,8 +3728,11 @@ exit 0、`go vet ./...` exit 0。产品代码自 R76 起未变，**未重跑** `
 （引擎页缓存命中），而同会话 `store.get`/`store.put`、新会话打开、后续写入全部被
 `Fenced lease unavailable` 拒绝；决定性因果对照：`PERI_SESSION_VALIDATION_LOCAL=0` 时同一撤销后读
 返回 `SQL execution not entered: Fenced lease unavailable` ⇒ 缺口与 R75 的本地校验直接相关。机制：
-`src/session/lane.rs:265` 的 `validate_session()` 已本地化，缓存命中不触达
-`src/ownership/provider.rs:189-194` → `src/authority/fenced_store.rs:122` 的 `check_binding`；
+读路径是 `Session::query` → `execution::query` → `run_steps` → `src/session/execution.rs:1024` 的
+`store.validate_transaction(...)`（`run_guarded` 的守卫只读语句路径在 `:443`），由 R75 的
+`validate_transaction_local` 本地化；写路径 `src/session/lane.rs:265` 的 `validate_session()` 同样已本地化。
+两者的缓存命中都不触达 `src/ownership/provider.rs:189-194` →
+`src/authority/fenced_store.rs:118`/`:125` 的 `check_binding`（分别在 `validate_session` 与 `get` 内）；
 `src/ownership/provider.rs:15-22` 注释「stale binding is still refused on its first real read or write」
 对 SQL 级缓存读**不成立**（被拒的是对象存储读）。附带观察：该未定写之后同会话再读得到
 `err:writer admission quarantine`。
@@ -3737,7 +3741,7 @@ exit 0、`go vet ./...` exit 0。产品代码自 R76 起未变，**未重跑** `
 实测 + `sql_upstream.go` 代码阅读）；未做真实掉电（本分支不改耐久时点）；真实 placement migration
 未构造（epoch 取代覆盖同一 `live_binding` 校验）；`validate_session_local`/`validate_transaction_local`
 无独立覆盖（仅间接）；native `Execute` 路径（`lane.rs:265` 预校验失败分类）未覆盖；测试注释引用的
-“R77 report” 在提交树中不存在，属悬空文档引用（未修，以免改动已验证 SHA）。
+R77 报告（`docs/performance-review/2026-11-07-r77-w1-effect-size/`）不含这两处缺口的记录（未修，以免改动已验证 SHA）。
 
 **风险**：测试**固定了当前缺陷行为**（`rows:7` 与缺失 `execution_completed` 都是断言），修复任一
 缺陷必须同步更新断言；绿色套件可能被误读为「无缺口」。另一方面**不能宣称全量稳定全绿**：首次
