@@ -1,0 +1,15 @@
+R80 判据冻结清单
+
+base_commit=944c9d4b6ec51d9597cfa81da89918271ade0ea7
+frozen_at_utc=2026-11-08T02:40:29Z
+draft_sha256=03fa64830f2fbf4884ba3ed7c8cdb4b3e88c794e52b731fffccce52fbac92d98
+
+criteria.json    sha256=3f54ca7e4c522f9e4ccd568dd5d5ea973a869e0105efd06139865269801a1bae  lines=211  bytes=20170
+protocol.md      sha256=60b41bccf8cb30eb65cfc0c9ed335e41c4f7069eb7431d73ac34e75f1353d013  lines=98   bytes=6625
+gate0.md         sha256=5845515ec77157cd2766f2cbdd4fea5b6dd8d677c63b8251d3ea0c5a3641e5f7  lines=83   bytes=4539
+adversarial.md   sha256=1145f627af3ceae61a82b9341b144a2e40c6b781d100f5e717feef854a2b78a6  lines=111  bytes=6525
+
+criteria.json 内 `must_record_at_freeze` 的占位由本文件承接，因为文件不能包含自身哈希。
+
+来源：/private/tmp/r80-criteria-draft.md 的四段围栏内容逐字节落盘（不含围栏行，保留原有换行与结尾换行）。
+criteria.json 顶层键 13 个：round、title、branch、base_commit、evidence_dir、owner_decision、semantics、gate0、adversarial_matrix、performance、retention、crash_recovery_e2e、freeze。
