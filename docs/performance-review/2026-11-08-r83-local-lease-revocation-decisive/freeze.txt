@@ -28,7 +28,7 @@ protocol.md    sha256=bf3051fca8db4c77e2d4bf85772e24b6ffbd3d7d350c1b5ed5c190906f
 gate0.md    sha256=a72df6846ad4d4366e417b9207854b65eebf9f313e8df25405a3f420c979a952  lines=288  bytes=19744
 adversarial.md    sha256=e1aaabc5ba41d5ed14afcaf25b23c922eb8700e9f93ad77e092116ed97510d21  lines=480  bytes=37839
 
-checker check.py sha256=14599879210cf666c3d5ca831ae67c1f86e9ad62d885eb9faad5075aaabfebfc  lines=2337  bytes=108309
+checker check.py sha256=6c68f1c24a15c29e032e8aac17e95843937771888993e139bc6e626bff7ac818  lines=2352  bytes=109154
 checker checks.sh sha256=d7905f2fa61779e48308dc7e87b2f078dac5aa34faf3adb84b92348a0820caaa  lines=26  bytes=932
 checker README.md sha256=a3d1bf5a31c505d2846c16e825380308ed83e3675f88f48c366135d985ba5e60  lines=136  bytes=17757
 checker registered=44

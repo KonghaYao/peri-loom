@@ -305,17 +305,21 @@ def _md_keep(sentence, tokens):
     return _cjk_len(sentence) >= 8 or any(t and t in sentence for t in tokens)
 
 
-def _md_sentences(doc, tokens=()):
+def _md_in_ranges(line_no, ranges):
+    return any(lo <= line_no <= hi for lo, hi in ranges)
+
+
+def _md_sentences(doc, tokens=(), ranges=()):
     out = []
-    for ln in _clean_doc(doc).split("\n"):
+    for i, ln in enumerate(_clean_doc(doc).split("\n"), 1):
         for part in re.split(r"[。；]", ln):
             p = _norm(part)
-            if p and _md_keep(p, tokens):
+            if p and (_md_keep(p, tokens) or _md_in_ranges(i, ranges)):
                 out.append((p, ln))
     return out
 
 
-def _md_sentence_lines(doc, tokens=()):
+def _md_sentence_lines(doc, tokens=(), ranges=()):
     """[(line_no, sentence)] with 1-based line numbers, markers excluded."""
     out = []
     for i, ln in enumerate(doc.split("\n"), 1):
@@ -323,7 +327,7 @@ def _md_sentence_lines(doc, tokens=()):
             continue
         for part in re.split(r"[。；]", ln):
             p = _norm(part)
-            if p and _md_keep(p, tokens):
+            if p and (_md_keep(p, tokens) or _md_in_ranges(i, ranges)):
                 out.append((i, p))
     return out
 
@@ -499,15 +503,17 @@ def _sentence_set_eval(crit, docs, base_crit, base_docs):
             continue
         bad.append(f"unclassified criteria {path}: {sent[:40]}")
     md_maps = _md_block_line_map(docs, _clause_items(crit))
+    base_md_maps = _md_block_line_map(base_docs, _clause_items(crit))
     rec_ranges = _revision_block_ranges(docs["freeze.txt"])
     tokens = [p.get("token") or "" for p in (crit.get("clauses") or {}).get("pinned") or []]
     for name in DOCS:
         if name == "criteria.json":
             continue
-        base_sent = Counter(s for s, _ in _md_sentences(base_docs[name], tokens))
+        base_ranges = base_md_maps.get(name, [])
+        base_sent = Counter(s for s, _ in _md_sentences(base_docs[name], tokens, base_ranges))
         budget = dict(base_sent)
         ranges = md_maps.get(name, [])
-        for line_no, sent in _md_sentence_lines(docs[name], tokens):
+        for line_no, sent in _md_sentence_lines(docs[name], tokens, ranges):
             if budget.get(sent, 0) > 0:
                 budget[sent] -= 1
                 continue
@@ -586,7 +592,7 @@ def _polarity_negated(sentence, start):
     return any(m in back for m in POLARITY_NEG_MARKERS)
 
 
-def _polarity_eval(crit):
+def _polarity_eval(crit, docs=None):
     bad = []
     cl = crit.get("clauses") or {}
     pol = cl.get("polarity") or {}
@@ -598,6 +604,15 @@ def _polarity_eval(crit):
     by_id = {r.get("id"): r for r in recs}
     for r in recs:
         rid = r.get("id", "?")
+        if docs is not None:
+            if r.get("source"):
+                hay = _norm(docs[r["source"]["file"]])
+            elif r.get("file") == "criteria.json" and r.get("path"):
+                hay = _norm(_textify(jget(crit, r["path"])))
+            else:
+                hay = _norm(docs[r["file"]])
+            if hay.count(_norm(r.get("sentence") or "")) != r.get("occurrences"):
+                bad.append(f"{rid}: sentence is not present in {r.get('file')}")
         polarity = r.get("polarity")
         if polarity not in POLARITY_TOKENS:
             bad.append(f"{rid}: unknown polarity {polarity!r}")
@@ -2304,7 +2319,7 @@ def c44():
     cl = crit.get("clauses") or {}
     if not (cl.get("pinned") or []):
         return False, "criteria.clauses.pinned missing (revision < 6 tree)"
-    bad = _polarity_eval(crit)
+    bad = _polarity_eval(crit, {n: text(n) for n in DOCS})
     detail = f"records={len(cl.get('pinned') or [])} bad={len(bad)}"
     if bad:
         detail += " || " + " ; ".join(bad[:20])
