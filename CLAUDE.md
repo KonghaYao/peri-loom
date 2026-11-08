@@ -313,6 +313,7 @@ localhost、无 TLS；201 threads / 8,625 messages / 20,177,069 chars；配额 `
 | R76 | `perf/r75-session-validation-local` / `a655fa8`（**未合入，留证**） | 会话与事务校验本地化（同一候选在修正耐久判据下重测；R75 判 FAIL 后按 R62→R64 先例新开轮） | F1 json 中位 **0.7138**（6/6，MW p=1.216e-97，CI 0.6283–0.7722）、pb **0.6351**（6/6，p=1.138e-145，CI 0.5338–0.7165），双协议均过 <10ms 场景 20% 门槛；Gate 0 20/0/20；耐久条款 a–g 全 PASS（journal appends/action 与 audit records/action 两侧均 1.0000、journal_syncs/action 0.7671、audit fsync/action 0.6852、单次屏障成本 1.1188/1.0974）；不变量 47/47；fencing 与 kill 恢复 PASS；**回归门唯一 FAIL：W1.insert 合并 1.1429（两轮 1.1856 / 1.0882）> 1.10** | **FAIL（不合入）**：W1 冻结门槛单否决；MW p=0.2853、差异主体为 `query_ms`（worker 原生 SQL，本轮 diff 不进入该路径），按判据不得豁免；分支留证 |
 | R77 | `perf/r77-w1-effect-size` / `dfbbe5b`…`1ee118e`（merge `a21d0c2`） | W1 效应量复测（120 腿 × 3 臂，判据先冻结） | `R=1.00386（95% CI 0.95785–1.05373）、R0=1.01846（CI 0.97293–1.06682）、MW p=0.919；120/120 腿有效；回归门 B1 pb 1.108（复测 1.194）判「不可确认」` | 合入：W1 无 ≥10% 回退证据；R76 FAIL 保持原样（判据功效不足） |
 | R78 | `test/r77-session-validation-adversarial` / `34b4ff30`（merge `d87ec178`） | R75 会话校验本地化的安全对抗测试：4 类断言（authority 不可达、撤销/取代、错误分类、flag 语义）+ 两处独立变异 | 无性能 A/B。`cargo test --lib` 709 passed / 0 failed / 12 ignored（首次全量 708/1/12，失败为已知 flaky，单跑 3/3 通过后第二次全量 709/0/12）；`cargo test --test statement_worker` 44 passed / 1 ignored；`cargo fmt --check` 与 `clippy -D warnings` 退码 0；独立验证 PASS（两处变异「变异后 FAIL、还原后 PASS」均独立复现） | 合入 `main`；暴露的两个缺陷记为已知缺口、未修（见 R78 小节） |
+| R79 | `fix/r79-fenced-write-evidence`（7 提交，基于 `3b9d7caa`） | R78 缺陷 A 的文档更正 + native execute 预派发拒绝附加 `NotExecuted` 证据；新增 3 个测试（1 Rust / 2 Go）与 2 次变异验证 | 非性能轮，无 A/B。平台分类实测：缺 `execution_completed` → 502 `outcome_unknown`、`may_have_committed=true`、隔离（`/v1/sql/open` → 409）；`execution_completed=false` + 本地撤销文本 → 503 `sql_unavailable`；+ `authority operation rejected` → 502 `upstream_rejected`；两者 `terminal/not_executed`、不隔离。独立验证 PASS；`cargo test --lib` 710/0/12、`statement_worker` 44/0/1、`go test .` ok 180.509s | 本次修复（分支待合入） |
 
 - R1 的 H1 主指标为 −8.5%，未达 10%；同路径 H3 达 −11.2%，且消除了“protobuf 比 JSON 慢”的回归。
   wire 字节 H1 25,162,268/23,600,883、H2 336,595/60,440、H3 25,300,319/23,635,410 与基线逐字节一致；
@@ -3713,24 +3714,45 @@ exit 0、`go vet ./...` exit 0。产品代码自 R76 起未变，**未重跑** `
 **缺陷 A（中等，客户端契约退化，未修）**：默认（本地校验启用）下，租约已撤销/被取代的旧会话
 写语句返回 `{"ok":false,"error":"current SQL operation outcome is unsettled: … Fenced …","result":null}`，
 **缺失 `execution_completed`**；平台 `prototypes/v1/platform/sql_upstream.go:53-66` 只把缺键判为
-`Ambiguous: true`，由 `prototypes/v1/platform/gateway_sessions.go:803` 的 `upstreamFailure` 交给
-`gateway.unknown`（`:765`）产出 502 `outcome_unknown`。`PERI_SESSION_VALIDATION_LOCAL=0` 下同一失败返回
-`execution_completed:false` + `SQL execution not entered: authority operation rejected`，是确定性拒绝。
-机制：`src/session/execution.rs:965-1002` 的 abort 分支在 `abort_noncommitting()` 失败时
-`.context(UnsettledSqlOutcome)`（`:999`，该行号准确），`src/session/evidence.rs:46-48` 让未定结果
+`Ambiguous: true`，由 `prototypes/v1/platform/gateway_sessions.go:800` 的 `upstreamFailure`
+（决定性分支在 `:803`）交给 `gateway.unknown`（`:765`）产出 502 `outcome_unknown`。
+`PERI_SESSION_VALIDATION_LOCAL=0` 下同一失败返回 `execution_completed:false` +
+`SQL execution not entered: authority operation rejected`，是确定性拒绝。
+机制：fence 在**提交路径**上，**不在** `src/session/execution.rs:1024`——该行在默认配置下走
+`validate_transaction` → `validate_transaction_with(…, local)` 的本地分支
+（`src/ownership/provider.rs:128-135`），只读本地 `LeaseContext`，租约撤销/取代不会反映到这里，
+因此放行。写语句的调用链是 `session::execution::query` → `run`（`:918`，`:934` 调 `run_steps`）
+→ `run_steps`（`:1007`）；引擎真正提交时走 `src/io/files.rs:133` 的 `RemoteFile::sync` →
+`src/io.rs:494` 的 `sync_wal` → `src/wal.rs:984` 的 `append_commit` →
+`src/ownership/provider.rs:145` 的 `ContextStore::append_wal` →
+`src/authority/fenced_store.rs:79-105` 的 `FencedStore::append_wal`（`:88` 发布前 `check_binding`、
+`:103` 发布后 `live()`）。因此拒绝发生在**语句已经 step 之后**（`deadline.evidence.enter()` 已调用，
+`entered=true`），随后 `src/session/execution.rs:965-1002` 的 abort 分支在 `abort_noncommitting()`
+失败时 `.context(UnsettledSqlOutcome)`（`:999`，该行号准确），`src/session/evidence.rs:46-48` 让未定结果
 遮蔽 `SqlEvidence`、`:52-56` 才补 `Settled`/`NotExecuted`；`src/worker_rpc/outcome.rs:7-15` 只是两个
-谓词，真正的 `None` 省略在 `:31-38`。影响：**写入未落地，不是数据损坏**；但客户端从确定性 503
-降级为 Unknown，叠加「Unknown 结果保留、禁止自动重放 SQL」的合同会放大运维影响（平台可能据此
-隔离命名空间）。**行号更正**：`src/session/lane.rs:294` 是 `query` 的 `.map_err(...)`，不是
-`validate_session` 调用点；调用点在 `:265`、`:704`、`:720`、`:736`。
+谓词，真正的 `None` 省略在 `:31-38`。影响：该 fixture 观测到未落地（supersede 分支的 T2 `visible=0`），
+但**存储层拒绝不构成「未发布」的证明**——`fenced_store.rs:103` 的 `live()` 在 `append_using` 之后
+执行，租约在 append 期间到期即可在「已写入」之后返回错误（`src/wal.rs:1080-1141` 的 publish 后
+重读 index 也有同类路径）。所以**不能**把这种回复改判成 `execution_completed=false`：
+`sql_upstream.go:59-67` 会解成 `EvidenceFromDirections(false, true, false)` → `Rejected` →
+`sql_failure.go:138-139` 映射为 503 `sql_unavailable` + `may_have_committed=false` + 操作记录
+`not_executed` + 不隔离，等于把**可能已提交**的写报成「可安全重试」。缺陷 A 本身的行为保持不变
+（Unknown + 隔离 + 操作员释放路径 `operations/decision` → `operations/retire-local` →
+`isolation/release`，或 `peri recover`），本轮只更正它的文档表述；另一条**相邻**的预派发缺口
+（`src/session/lane.rs:265` 的 `validate_session` 失败）已单独修复为 `NotExecuted`——它发生在任何
+prepare/step 之前，与本缺陷的提交路径无关。R79 的机制分析与三条反例见下方 R79 小节。客户端侧的代价不变：从确定性 503 降级为
+Unknown，叠加「Unknown 结果保留、禁止自动重放 SQL」的合同会放大运维影响（平台会据此隔离命名空间）。
+**行号更正**：`src/session/lane.rs:294` 是 `query` 的 `.map_err(...)`，不是 `validate_session`
+调用点；调用点在 `:265`、`:704`、`:720`、`:736`。
 
 **缺陷 B（中等，读侧 fence 缺口，未修）**：撤销后同会话 `SELECT id FROM items` 仍返回 `rows:7`
 （引擎页缓存命中），而同会话 `store.get`/`store.put`、新会话打开、后续写入全部被
 `Fenced lease unavailable` 拒绝；决定性因果对照：`PERI_SESSION_VALIDATION_LOCAL=0` 时同一撤销后读
 返回 `SQL execution not entered: Fenced lease unavailable` ⇒ 缺口与 R75 的本地校验直接相关。机制：
 读路径是 `Session::query` → `execution::query` → `run_steps` → `src/session/execution.rs:1024` 的
-`store.validate_transaction(...)`（`run_guarded` 的守卫只读语句路径在 `:443`），由 R75 的
-`validate_transaction_local` 本地化；写路径 `src/session/lane.rs:265` 的 `validate_session()` 同样已本地化。
+`store.validate_transaction(...)`（`run_guarded` 的守卫只读语句路径在 `:443`），由
+`validate_transaction` → `validate_transaction_with(…, local)` 的本地分支（默认 flag）本地化；写路径
+`src/session/lane.rs:265` 的 `validate_session()` 同样已本地化。
 两者的缓存命中都不触达 `src/ownership/provider.rs:189-194` →
 `src/authority/fenced_store.rs:118`/`:125` 的 `check_binding`（分别在 `validate_session` 与 `get` 内）；
 `src/ownership/provider.rs:15-22` 注释「stale binding is still refused on its first real read or write」
@@ -3741,7 +3763,10 @@ exit 0、`go vet ./...` exit 0。产品代码自 R76 起未变，**未重跑** `
 实测 + `sql_upstream.go` 代码阅读）；未做真实掉电（本分支不改耐久时点）；真实 placement migration
 未构造（epoch 取代覆盖同一 `live_binding` 校验）；`validate_session_local`/`validate_transaction_local`
 无独立覆盖（仅间接）；native `Execute` 路径（`lane.rs:265` 预校验失败分类）未覆盖；测试注释引用的
-R77 报告（`docs/performance-review/2026-11-07-r77-w1-effect-size/`）不含这两处缺口的记录（未修，以免改动已验证 SHA）。
+R77 报告（`docs/performance-review/2026-11-07-r77-w1-effect-size/`）已在 `verification.md:324`
+（「`outcome_unknown` 映射未被本轮测试覆盖」）与 `:493`（建议补「这些路径失败时的错误分类，不得变成
+`outcome_unknown`」）把该类风险列为未测项与建议，但**未记录** `rows:7` 与缺 `execution_completed`
+这两个具体事实（未改报告，以免改动已验证 SHA）。
 
 **风险**：测试**固定了当前缺陷行为**（`rows:7` 与缺失 `execution_completed` 都是断言），修复任一
 缺陷必须同步更新断言；绿色套件可能被误读为「无缺口」。另一方面**不能宣称全量稳定全绿**：首次
@@ -3752,6 +3777,88 @@ R77 报告（`docs/performance-review/2026-11-07-r77-w1-effect-size/`）不含�
 **质量门与工具链**：`cargo fmt --check` 退码 0；`cargo clippy --locked --all-targets --no-deps -- -D warnings`
 退码 0（仅上游 `turso_core` 9 条）；`cargo test --test statement_worker` 44 passed / 1 ignored；
 `cargo test --lib` 见上。
+
+#### R79：缺陷 A 的文档更正与 native execute 预派发拒绝的 NotExecuted 证据（2026-11-08，非性能轮，待合入）
+
+**性质**：分支 `fix/r79-fenced-write-evidence`（base `main` @ `3b9d7caa`），7 个提交：
+`95124a69`（更正 R78 缺陷 A 的机制归属与「未落地」表述）、`97492938`（两处测试内联注释）、
+`e6e4c288`（P1 生产代码）、`3289f0b7`（Rust 预派发测试）、`40315e4a`（Go 平台分类测试）、
+`79a0f30b`（把「行为不变」限定在该缺陷本身）、`2ff4ebfe`（authority 拒绝文本的分类臂）。
+这是 R78 的后续，**不是性能轮**：无 A/B 数字、无容量结论。P0 零行为变更（R78 文档与两处测试注释）；
+P1 只改 `prototypes/v1/src/session/lane.rs`（+9/−1）；P2 新增 3 个测试函数。
+
+**缺陷 A 的机制归属（R78 更正）**：fence 在**提交路径**上，不在 `src/session/execution.rs:1024`
+的预派发校验上；默认配置下该行只读本地 `LeaseContext`，租约撤销/取代不会反映到这里。写语句的
+拒绝发生在**语句已经 step 之后**：`src/authority/fenced_store.rs:79-105` 的 `append_wal` 在
+`append_using`（`:94-102`）**之后**才调用 `live()`（`:103`），租约在 append 期间到期即可在
+「已写入」之后返回错误；`src/session/wal.rs:1080-1141` 的 `append_using` 在 publish 出错后重读
+index 也会走 `GatedWalStore::get → validate_session → live()`。并发 revoke 被 gate 排除只是
+一种**可证子情形**，而错误文本没有「发布前/后」区分。因此**不能**把这条回复改判成
+`execution_completed=false`：`prototypes/v1/platform/sql_upstream.go:59-67` 会解成
+`EvidenceFromDirections(false, true, false)` → `Rejected` →
+`prototypes/v1/platform/sql_failure.go:138-139` 映射为 503 `sql_unavailable` +
+`may_have_committed=false` + 操作记录 `not_executed` + 不隔离，等于把**可能已提交**的写报成
+「可安全重试」。缺陷 A 本身行为不变（Unknown + 隔离 + 操作员释放路径 `operations/decision` →
+`operations/retire-local` → `isolation/release`，或 `peri recover`）。
+
+**R78 文档的更正**：R78 里「写入未落地，不是数据损坏」只在**该 fixture 的观测**上成立
+（supersede 分支的 T2 `visible=0`）；**存储层拒绝不构成「未发布」的证明**（理由见上）。R78 的
+另一条相邻观察——`src/session/lane.rs:265` 的 `validate_session` 失败——与提交路径无关，已在
+P1 单独修复。
+
+**P1（可证明的相邻修复）**：`SessionLane::execute`（`lane.rs:268-274`）在预派发
+`validate_session()` 失败时附加 `SqlEvidence::NotExecuted`：
+`.map_err(|error| error.context(super::SqlEvidence::NotExecuted))?`。**为什么可证明**：该检查位于
+`RequestDeadline::new`（`:275`）、`lock()`（`:276-278`）与 `execution::execute`（`:279-286`，内部才做
+configure / query_runner / prepare / step）之前，失败时语句必然没有进入执行；代码注释写明
+「Keep it ahead of `lock`; behind it the same error may describe a statement the engine already
+stepped」。不改变任何耐久时点、审计写入时点或 fencing 判定。
+
+**客户端可见变化（发布说明必须列出）**：P1 让预派发拒绝从「缺 `execution_completed`」变成确定性
+`execution_completed=false`，平台不再按 Unknown 处理。实测分类（Go 测试，走生产 `sqlDecode`）：
+
+| 场景 | 此前 | 现在 |
+|---|---|---|
+| 缺 `execution_completed`（未定 fence，缺陷 A，行为不变） | 502 `outcome_unknown`、`ambiguous=true`、`may_have_committed=true`、记录 `quarantined/unknown`、**隔离**（后续 `/v1/sql/open` → 409 `database_isolated`） | 同左 |
+| 默认本地校验：预派发本地撤销 | 502 `outcome_unknown` + `may_have_committed=true` + 隔离 | **503 `sql_unavailable`**、`may_have_committed=false`、`terminal/not_executed`、**不隔离**（后续请求 200） |
+| `PERI_SESSION_VALIDATION_LOCAL=0`：authority 拒绝 | 502 `outcome_unknown` + `may_have_committed=true` + 隔离 | **502 `upstream_rejected`**、`may_have_committed=false`、`terminal/not_executed`、**不隔离** |
+
+两类预派发拒绝都携带 `execution_completed=false` 且不再隔离命名空间，这是**发布说明必须列出**的
+行为变化；缺陷 A 的隔离语义不变。
+
+**测试与验证**：P2 新增 **3 个测试函数**——Rust
+`a_predispatch_local_revocation_refuses_the_native_execute_as_not_executed`
+（`src/ownership/tests/session_validation_adversarial.rs`：断言错误含
+`local ownership revoked or detached`、**无** `UnsettledSqlOutcome`、带 `SqlEvidence::NotExecuted`、
+渲染为 `SQL execution not entered`）；Go `TestGatewayPredispatchRefusalReportsNotExecutedWithoutIsolation`
+（表驱动两臂：本地撤销 503 `sql_unavailable`、authority 拒绝 502 `upstream_rejected`，均断言
+`execution_completed=false`、`may_have_committed=false`、记录 `terminal/not_executed`，且后续请求
+200）与 `TestGatewayUnsettledFenceReplyStaysUnknownAndIsolates`（缺键 → 502 `outcome_unknown`、
+`quarantined/unknown`、后续 `/v1/sql/open` → 409 `database_isolated`）。两处变异验证：删掉 P1 的
+`.map_err` → Rust 测试红；关闭 `src/session/evidence.rs:46-48` 的 Unsettled 遮蔽 → 既有 T2/T3 场景
+红；两次均还原，工作区哈希与 HEAD 逐字节一致。独立验证 PASS。
+
+**质量门（独立验证者重跑）**：`cargo fmt --check` 退出 0；`cargo clippy --locked --all-targets
+--no-deps -- -D warnings` 退出 0（仅上游 `turso_core` 9 条）；`cargo test --lib` **710 passed /
+0 failed / 12 ignored**（一次运行，已知 flaky 本次未出现，**不宣称稳定全绿**）；
+`cargo test --test statement_worker` **44/0/1**；`go build ./cmd/peri-platform ./cmd/peri`、
+`go vet ./...` 通过；`go test . -count=1` **ok 180.509s**；`git diff --exit-code 3b9d7caa HEAD --
+prototypes/v1/src/authority prototypes/v1/src/ownership/provider.rs
+prototypes/v1/src/session/lease_window.rs` 退 0（受保护路径未改）。
+
+**未闭合（必须随 R79 一起读）**：
+
+1. native `/v1/sql/execute` 的**原始 worker HTTP 回复未直接抓取**；`execution_completed=false`
+   是组合证明——T-R1 断言 `SqlEvidence::NotExecuted` 且无 `UnsettledSqlOutcome` →
+   `worker_rpc::outcome` 的 `execution_rejected` 两个谓词 → `failure_response` 映射 `Some(false)` →
+   `Option<bool>` 的 `skip_serializing_if`。建议后续补一个 worker 级测试直接断言原始 JSON。
+2. `PERI_SESSION_VALIDATION_LOCAL=0` 下的 native execute authority 臂没有端到端抓取
+   （Go 侧 T-G1 用构造信封 + 生产 `sqlDecode`）。
+3. P1 对**所有** `validate_session` 失败一律附加 `NotExecuted`（含 draining、generation 撤销、
+   storage poison 等）。事实成立（语句确实未进入执行），但属需要承认的语义边界。
+4. 未做容器 E2E 与崩溃恢复：本轮不改耐久时点、审计写入时点与 fencing 判定。
+5. `docs/performance-review/2026-11-06-p0-recovery-verification/` 是他人未跟踪证据树，
+   **禁 add/改/删**。
 
 ## 代码约定
 

@@ -261,8 +261,16 @@ impl SessionLane {
         let _reads = crate::authority::request_reads::Scope::enter();
         // A write must never reach the store in a cycle that has not validated
         // the lease; when the window is already satisfied this is free.
+        // This runs before the connection lock and before any prepare/step, so a
+        // refusal here is a statement that never ran: `NotExecuted` is proven, not
+        // guessed. Keep it ahead of `lock`; behind it the same error may describe a
+        // statement the engine already stepped.
         if !crate::session::lease_window::satisfied() {
-            database.storage().store().validate_session()?;
+            database
+                .storage()
+                .store()
+                .validate_session()
+                .map_err(|error| error.context(super::SqlEvidence::NotExecuted))?;
         }
         let deadline = RequestDeadline::new(budget)?;
         let connection = self

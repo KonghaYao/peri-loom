@@ -37,7 +37,7 @@ use crate::ownership::types::{
     AccessRole, GrantIntent, GrantReply, GrantRequest, LeaseBinding, LeaseIntent, RevokeRequest,
 };
 use crate::runtime::DatabaseId;
-use crate::session::SqlEvidence;
+use crate::session::{SqlEvidence, UnsettledSqlOutcome};
 use crate::wal::{WalAppendRequest, WalBatch, WalOperation};
 
 use super::super::context::{LeaseContext, LeaseState};
@@ -585,6 +585,46 @@ fn a_superseded_epoch_is_advisory_and_the_first_data_operations_are_fenced() {
     );
 }
 
+/// The native `execute` validates the session before it locks a connection or prepares
+/// anything, so a refusal there is a statement that never ran. Without evidence the
+/// reply omits `execution_completed` and the platform has to answer an unknown outcome;
+/// the pre-dispatch check must instead say `NotExecuted`. Reachable only through a local
+/// revocation: an authority-side revoke passes this stale local context on purpose.
+#[test]
+fn a_predispatch_local_revocation_refuses_the_native_execute_as_not_executed() -> Result<()> {
+    let fixture = fenced_fixture()?;
+    fixture
+        .session
+        .execute("CREATE TABLE items(id INTEGER PRIMARY KEY)")?;
+    fixture.store.context.lock()?.mode = OwnershipMode::Revoked;
+
+    let error = fixture
+        .database
+        .execute("INSERT INTO items VALUES (1)")
+        .expect_err("a revoked local lease must stop the native execute before dispatch");
+    let message = format!("{error:#}");
+    assert!(
+        message.contains("local ownership revoked or detached"),
+        "the pre-dispatch refusal reported another cause: {message}"
+    );
+    assert!(
+        error.downcast_ref::<UnsettledSqlOutcome>().is_none(),
+        "a statement that never ran cannot carry an unsettled outcome: {message}"
+    );
+    assert_eq!(
+        error.downcast_ref::<SqlEvidence>(),
+        Some(&SqlEvidence::NotExecuted),
+        "the pre-dispatch refusal lost its not-executed proof: {message}"
+    );
+    // `worker_rpc::outcome::execution_rejected` is exactly these two predicates, so this
+    // is also the reply shape: `execution_completed=false`, never an omitted key.
+    assert!(
+        message.starts_with("SQL execution not entered"),
+        "the refusal did not render as a definite not-executed proof: {message}"
+    );
+    Ok(())
+}
+
 fn assert_fenced_scenario(stdout: &str) {
     let local = marker(stdout, "R77T2 local=").unwrap_or_default();
     assert_eq!(
@@ -623,13 +663,18 @@ fn assert_fenced_scenario(stdout: &str) {
         "the stale session wrote past the fence: {insert}"
     );
     // T3 records the current classification of a fenced write. The statement enters
-    // execution and reaches the store fence, and the native abort cannot be proven while
-    // the authority-facing store is unreachable; `UnsettledSqlOutcome` therefore shadows
-    // `SqlEvidence` (`session/execution.rs` run_steps error arm, and
-    // `session/evidence.rs:44-57`). The reply omits `execution_completed`, so the platform
-    // answers an unknown outcome. This is a recorded gap, not a desired result: the test
-    // pins the behaviour so a fix that attaches definite evidence fails here and forces
-    // the assertion to be updated. See the report for the exact `file:line` chain.
+    // execution and reaches the store fence at commit (`files.rs:133` -> `io.rs:494` ->
+    // `wal.rs:984` -> `ownership/provider.rs:145` -> `authority/fenced_store.rs:79-105`),
+    // so `entered=true` by the time it fails. `fenced_store.rs:103` re-checks `live()`
+    // after `append_using` publishes, so a fence error does not prove the append did not
+    // land. The native abort cannot be proven while the authority-facing store is
+    // unreachable; `UnsettledSqlOutcome` therefore shadows `SqlEvidence`
+    // (`session/execution.rs:999` attaches it, and `session/evidence.rs:46-48` adds the
+    // second copy — that is the doubled prefix on the inner error). The reply omits
+    // `execution_completed`, so the platform answers an unknown outcome. This is a
+    // recorded gap, not a desired result: the test pins the behaviour so a fix that
+    // attaches definite evidence fails here and forces the assertion to be updated —
+    // and that fix must not claim `execution_completed=false` for this path.
     let evidence = marker(stdout, "R77T3 evidence=").unwrap_or_default();
     assert_eq!(
         evidence, "none",
