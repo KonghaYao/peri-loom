@@ -155,7 +155,9 @@ trace 行本身没有时间戳。需要时点时，用同一 pass 的 `get_datab
        时刻起算，窗口 = 300 s + 30 s 宽限，采样间隔 ≤10 s，序列逐点落盘，末次采样为 0。
        **不得**只声明「等 5 分钟」而没有序列（平台语义见 `platform/gateway_native_idle.go:11`、
        `platform/hrana_http.go:38`；座位语义见 `platform/metrics.go:98`、`admission.go:342-348`）；
+<!-- R83-CLAUSE:G03-BASE BEGIN -->
      - **不得**把 revoke 之前的读数当作基线；
+<!-- R83-CLAUSE:G03-BASE END -->
   6. 粒度：多库场景下未被撤销的库 `ok` 计数不减、无其 `revoked` 行。
 - **两点观测规则**：3a 与 3b 是**两次独立观测**，各自判定，**不得要求同一个 worker state 快照
   同时成立**。`gate0/gate0-results.json` 里 G0-3 的 `assertions[]` 必须把 3a 与 3b 拆成两行，
@@ -164,8 +166,10 @@ trace 行本身没有时间戳。需要时点时，用同一 pass 的 `get_datab
   `first_revoked_sample={t_ms:53.7, mode:"revoked", ttl:0, epoch:3}`；`t=74.9 ms` 才出现
   `mode:"acquiring", epoch:4`。
 - FAIL 条件：撤销后同一会话仍返回旧行；撤销扩散到未撤销的库。
+<!-- R83-CLAUSE:G03-VOID BEGIN -->
 - **采样缺口处理**：若完整采样序列里一次都没采到 `mode=revoked`，或 3a/3b 任一条找不到对应
   采样点，必须把序列原样落盘并按「判据/采样缺陷」回到协调者，而不是直接判候选 FAIL。
+<!-- R83-CLAUSE:G03-VOID END -->
 - 数据来源：worker stderr、`gate0/raw/g0-3-polls.json`、平台 `/v1/metrics`。
 
 ---

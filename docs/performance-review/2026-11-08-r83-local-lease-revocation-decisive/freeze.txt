@@ -1,4 +1,4 @@
-R83 判据冻结清单（revision 5）
+R83 判据冻结清单（revision 6）
 
 round=R83
 title=本地租约撤销的决策关键子集：修正 R82 的 6 项判据缺陷后，首次执行性能 A/C/F 三臂、retention 与崩溃恢复 CR-1…CR-4（含 CR-2、CR-4e）
@@ -10,22 +10,35 @@ r80_original_branch=fix/r80-local-lease-revocation
 r80_original_commit=d8f6e20ab742d9146a926ce7709e2a339f1dc9db（必须保持不动）
 r82_verdict=NOT PASS / 不合入（docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/verdict.md；本轮不改写）
 
-revision=5
-supersedes_freeze_sha256=798528747e9c2fc1a31398c034e1cc9ac3af2c8d11d3a308354f6e0f067ef061
-supersedes_frozen_at_utc=2026-11-08T10:25:44Z
-supersedes_commit=d981c0f370019d097a7095a1e4979c95237c28ca
-revision_reason=independent verification of revision 4 FAIL (2 blockers + 4 check gaps + 4 newly found drifts + 2 CR-4e structural gaps), before any measurement
+revision=6
+supersedes_freeze_sha256=e6ff51bca5f2131b332652dd866d920f34d3711d52b0f42ae125e128f4ce6497
+supersedes_frozen_at_utc=2026-11-08T11:12:35Z
+supersedes_commit=2477168fe6520d4e5a548c87fb932197c763b59f
+revision_reason=independent verification of revision 5 FAIL (5 blockers: four token-preserving semantic inversions plus an unverifiable 88-entry exemption set), before any measurement
 
-frozen_at_utc=2026-11-08T11:12:35Z
+pin_base_commit=2477168fe6520d4e5a548c87fb932197c763b59f
+pin_base_report_commit=902bd668a2069411e37a5d3018fb07f24640a307
+pin_model=review-once-then-freeze-bytes: every rev5 sentence must survive verbatim; additions are closed-world
+
+frozen_at_utc=2026-11-08T14:30:00Z
 frozen_by=执行（execution）agent，docs-only 提交
 
-criteria.json    sha256=7370e06e2314c93e4375417b545eeb2085b9454b27b8a8bad285713ce4fb97b3  lines=3797  bytes=272257
-protocol.md      sha256=0709e166880dc0f3eb1a2f581b37b21a2573ff485d98a6c240ba9eca5d8a7289  lines=299  bytes=22567
-gate0.md      sha256=6e59ccd0a7981dbec45a884772919c9cb6c2397b444863404ffac30c25e98429  lines=284  bytes=19608
-adversarial.md      sha256=10c81e715fec30460eb0a07b24103b06990fbd624091c63bcdd9fa07c4f0c08f  lines=466  bytes=37353
+criteria.json    sha256=bcecff168668533a45cdbacf860e873948d533784437876f118c3749e915ae44  lines=1  bytes=297718
+protocol.md    sha256=bf3051fca8db4c77e2d4bf85772e24b6ffbd3d7d350c1b5ed5c190906f6ee21c  lines=0  bytes=22709
+gate0.md    sha256=a72df6846ad4d4366e417b9207854b65eebf9f313e8df25405a3f420c979a952  lines=0  bytes=19744
+adversarial.md    sha256=e1aaabc5ba41d5ed14afcaf25b23c922eb8700e9f93ad77e092116ed97510d21  lines=0  bytes=37839
 
-report verification-revision4.md sha256=2e0dc0524d84bb72953a86912cd0dee889db117ba50414e8e35e0b8258f9c1d0 lines=1070 bytes=58102 status=committed
-expected_report_name=R83-verification-5.md
+checker check.py sha256=553bffd9368c0bc14ab33c65fc5b3f3775efebc1b760349e46d7419da1395e41  lines=42  bytes=107093
+checker checks.sh sha256=d7905f2fa61779e48308dc7e87b2f078dac5aa34faf3adb84b92348a0820caaa  lines=5  bytes=932
+checker README.md sha256=a3d1bf5a31c505d2846c16e825380308ed83e3675f88f48c366135d985ba5e60  lines=0  bytes=17757
+checker registered=44
+checker base_commit=2477168fe6520d4e5a548c87fb932197c763b59f
+checker_delta=C03,C05,C27,C32,C35,C36,C37,C38,C39,C41,C42,C43,C44
+
+report verification-revision3.md sha256=51d1aa5a43acd7838ef4981dc9912dd4b8ec912e4605cf40fa87f069b851a57d lines=2 bytes=45781 status=committed
+report verification-revision4.md sha256=2e0dc0524d84bb72953a86912cd0dee889db117ba50414e8e35e0b8258f9c1d0 lines=2 bytes=58102 status=committed
+report verification-revision5.md sha256=b352fc4d5b4b2919d77c72cdab2651b25127b7df06f35761979597644883646d lines=0 bytes=77327 status=committed
+expected_report_name=R83-verification-6.md
 
 measurement_legs_at_freeze=0
 performance_legs_started=false
@@ -33,13 +46,97 @@ gate0_started=false
 construction_probe_started=false
 
 关于 freeze.txt 自身：文件不能包含自身哈希，因此本文件不列出自己的 sha256 / 行数 / 字节数；
-freeze.txt 的 sha256 由协调者与验证者独立回查（与 R80/R81/R82/R83-rev3 同一处理方式）。
+freeze.txt 的 sha256 由协调者与验证者独立回查（与 R80/R81/R82/R83-rev3/rev4/rev5 同一处理方式）。
 
-================================================================================
-〇、revision 5 修订记录（本次重新冻结的唯一理由）
-================================================================================
+=================================================================================
+〇、revision 6 修订记录（本次重新冻结的唯一理由）
+=================================================================================
 
 [R83-REVISION-RECORD BEGIN]
+revision 6（本记录；条款 CR4E-TARGET、VOID-FAIL、CR4E-CLS、CPCR2-ARGV）。
+- 失败来源：revision 5 被独立复验判 FAIL，5 条阻断，全部发生在任何测量腿之前（measurement_legs_at_freeze=0）。
+- B-1 目标属性（条款 CR4E-TARGET）：三处逐字 pin，新增 polarity=MUST_NOT 与 witness；检查 C41/C39/C38/C44。
+- B-2 VOID-FAIL（条款 VOID-FAIL）：protocol 镜像逐字 pin，新增 scoped forbidden；检查 C41/C39/C38/C44。
+- B-3 CR4E-CLS（条款 CR4E-CLS）：完整短语 required 与 forbidden；检查 C41/C39/C38/C44。
+- B-4 CPCR2-ARGV（条款 CPCR2-ARGV）：structured 逐元素比较与 pinned values；检查 C38/C41。
+- B-5 豁免（条款 AM-PROC、CR3-PROC、CR2-PROC、CR4D-DEF、G03-BASE、G03-VOID、CR2-NO200、RI-PIN、CR4E-POST、PERF-WINDOW）：18 条规范句升为镜像，删除 exempt 机制；检查 C37/C38/C39/C41。
+- 检查器：40 条变 44 条，新增 C41/C42/C43/C44，重写 C37/C38/C39，强化 C05/C06/C32/C35/C36；checker_delta 逐条列出。
+- 散文：四份内容文件的全部 rev5 句子逐字保留；本次只加 clause 标记、记录与检查器。
+- 边界：本判据证明文本没有从已复验的 revision 5 漂移，不证明 revision 5 文本的自然语言含义；后者依赖独立复验的语义审阅。
+[R83-REVISION-RECORD END]
+
+[R83-SENTENCE-PIN BEGIN]
+sentence TGT-ADV file=adversarial.md sha256=81f2ebac2affdcc1c6717ecf9c4e5702b3950c8589a8e95a0fc0b37d79ffc166 occurrences=1 polarity=MUST_NOT token=不得返回陈旧读
+sentence TGT-FRZ file=freeze.txt sha256=81f2ebac2affdcc1c6717ecf9c4e5702b3950c8589a8e95a0fc0b37d79ffc166 occurrences=1 polarity=MUST_NOT token=不得返回陈旧读
+sentence TGT-CRI file=criteria.json sha256=81f2ebac2affdcc1c6717ecf9c4e5702b3950c8589a8e95a0fc0b37d79ffc166 occurrences=1 polarity=MUST_NOT token=不得返回陈旧读
+sentence VF-PRO file=protocol.md sha256=645012eac4f3b2b6095eb23a9bcd66ebd7c7fd74e1ca72e006440c13e2a70d5a occurrences=1 polarity=JUDGMENT_FAIL token=是 FAIL
+sentence VF-RETEST file=criteria.json sha256=74b68f140f22b2fdc962f87d3c9c61296cfe27e79efced66ebc7da83d4949f0d occurrences=1 polarity=JUDGMENT_FAIL token=是 FAIL
+sentence VF-FAIL0 file=criteria.json sha256=69b45b88ecb6a8957abb66de41e1ac7f1b22ee3468fcf49d0c5392a1f0942309 occurrences=1 polarity=JUDGMENT_FAIL token=不是 void
+sentence VF-FAIL1 file=criteria.json sha256=97001408708c8c930f5a07348342d07e93abd84e8b9b02a5c7871c6561e2a442 occurrences=1 polarity=JUDGMENT_FAIL token=不是 void
+sentence SC28 file=criteria.json sha256=8a4a12ee5fadc50aea79da6c322bc9adbecc3fee510cd080c2ed8452f37d1c94 occurrences=1 polarity=JUDGMENT_FAIL token=不是 FAIL
+sentence SOAK-PF file=criteria.json sha256=4c50c8e8708b0a33af8e1c9bcf599f6b2e2d273418b4baab9b66e2ecdf1a6f3a occurrences=1 polarity=JUDGMENT_FAIL token=⇒ FAIL
+sentence CLS-PRO file=protocol.md sha256=133c1f4cd02dde1589d3d555d954ac38aa642280958e9cf2e27d343fdd5715f5 occurrences=1 polarity=MUST_NOT token=不得进入 Gate 0
+sentence CLS-UNREACH file=criteria.json sha256=1fa37653577e5aca99a292968b99cdc87568c96c49ad737f9e9344f1e1e9124f occurrences=1 polarity=MUST_NOT token=不得进入 Gate 0
+sentence CLS-ROF file=criteria.json sha256=65b8356547f8cdc928297c5ef5bf389cd8471e02af7999510c0e548e44c208a2 occurrences=1 polarity=MUST_NOT token=不得进入 Gate 0
+sentence CLS-RR7 file=criteria.json sha256=7e7f6e2b4dd6e13cd84c084aa6a9dd570dad843f3dbb42bc469fb78dc468758c occurrences=1 polarity=MUST_NOT token=不得进入 Gate 0
+sentence ARGV-ADV file=adversarial.md sha256=132a15d6f13e3a3a8a8add106446e02b1e6d36d84e847de1cc85cfcb1c1527c0 occurrences=1 polarity=PROCEDURE token=["commands"]["worker-a"]
+sentence ARGV-CRI file=criteria.json sha256=d630a7a1dec6d19740a1bfbfa2c99b6bc222e6ac13b120b3d4c89dd0977067b6 occurrences=1 polarity=PROCEDURE token=["commands"]["worker-a"]
+sentence AM12-A file=adversarial.md sha256=4cc1cdce2fc79a0b19102830afb33deced159733f669f193ff259f8102a105a4 occurrences=1 polarity=PROCEDURE token=mode=revoked
+sentence AM1-A file=adversarial.md sha256=f332aa2a472dc192fc04e38b74f472fe000ad2902f1509d54d6ddfdc7b6e82ae occurrences=1 polarity=PROCEDURE token=10 ms
+sentence AM12-C file=criteria.json sha256=b53ea1ff25ee2b4f11c3ea9067d49c19209ae39ed105301d69d038ad60194e06 occurrences=1 polarity=PROCEDURE token=mode=revoked
+sentence AM1-C file=criteria.json sha256=94823a8cd79b6a1f9a8fc0fea45d629128b180297dcfc938bbce4eb004adeffc occurrences=1 polarity=MUST_NOT token=不得改用 Hrana
+sentence CR3-A file=adversarial.md sha256=a563e54b484c99d1897e7d296baad23b5b06e4f31989f02bf2354a0bf59c52e0 occurrences=1 polarity=PROCEDURE token=SIGKILL 平台
+sentence CR2P-P file=protocol.md sha256=9f283740a036ed77fe87eb9e8baf32187319fc87b6eefa40f380baecb88c0dd7 occurrences=1 polarity=PROCEDURE token=SIGSTOP authority
+sentence CR4D-A file=adversarial.md sha256=dded00ef2f1c8ced8ee5cf71b1a7d8e477655c9ff834bbdcab2836a889ce4c5d occurrences=1 polarity=MUST token=写恰好 1 份
+sentence CR4D-C file=criteria.json sha256=dea52260888962c80f822f75f7d9573bbca382b03e0eb8c280b9a758f438a602 occurrences=1 polarity=MUST token=写恰好 1 份
+sentence G03B-G0 file=gate0.md sha256=13e9602fb41ecba7c57dbb0d38252ed2f9097aab037988689df84bab0618a8b5 occurrences=1 polarity=MUST_NOT token=不得把 revoke 之前的读数当作基线
+sentence G03B-G3 file=criteria.json sha256=53ec53fd4c0e55aee6855ed3e9fd9e2facee36d5993cb74c2526593bd0d4c4eb occurrences=1 polarity=MUST_NOT token=不得把 revoke 前的读数当作基线
+sentence G03B-SC17 file=criteria.json sha256=342f0ec53f300c126666c856692e97bcdb10c27222227529c748a5fb19b1cbfd occurrences=1 polarity=MUST_NOT token=不得当作基线
+sentence G03V-FI file=criteria.json sha256=f103b6f048ed6e10f576b9c4fde0b4dee7f97cd89fa27370d76349cddfeeb0c0 occurrences=1 polarity=JUDGMENT_VOID token=判据缺陷
+sentence G03V-G4 file=criteria.json sha256=88072b831c77b7441c67727b084f50ea1d372f826b1cea71b0a6b2d24ef4f7a9 occurrences=1 polarity=JUDGMENT_VOID token=作废重跑
+sentence CR2N-A file=criteria.json sha256=9f2b1b93610de23345d2d747b3e40b54a59cd2d2c0a2bfc8d57e891cd9483e5c occurrences=1 polarity=MUST_NOT token=不得返回 200
+sentence RIPIN-4 file=criteria.json sha256=ad65704127b38d7d789a7f8d3eb2a18b87c64f366d0af4be8a38dbc5ddb9d5c6 occurrences=1 polarity=MUST_NOT token=不变
+sentence RIPIN-1 file=criteria.json sha256=b5f0d1bab6e9d839dfb527090055c28dabcaf5b7e5d0f4b4ca9e71f0fe602fad occurrences=1 polarity=MUST_NOT token=不变
+sentence POST-C file=criteria.json sha256=b447a5e4857db29da8d2dfcb7afefb7adae712c2e2a131b9362ab1b15ce62226 occurrences=1 polarity=MUST token=写恰好 1 份
+sentence PW-P file=protocol.md sha256=f6e042004a062a4f15dcc7c83c2988e27f9aabc1b879ada3b4b3f03c04375de3 occurrences=1 polarity=MUST token=必须
+[R83-SENTENCE-PIN END]
+
+[R83-PINNED-VALUE BEGIN]
+value revision_4.numeric_authority.cp_cr2 sha256=a6f8ae48451cc308c3ddd418fbb459e75511977456eaba435999dfb0bef8372e
+value revision_4.numeric_authority.cr4e sha256=e02a71d5cd0c3732220719416fa882c093ba95e8233a87da366632d802ea1d6e
+value performance.gates sha256=110166ef87ae2ef65809c6e165b1011956cf5e61bd15ae2405a7ef0941a21d83
+value performance.retention sha256=c34aed5223db7d692b31d1ce7ba85c8e037204934de3f281a5f3fb97607c6643
+value performance.arms sha256=ac6e875d50eaa92ffec1ff7eda83422190568ee7d3330ccf87b8a1838b0b3fb7
+value performance.void_conditions sha256=b7d842d449e5545a0febf0a2a93af747107f57d395214e795eb7d2d69acc706d
+value performance.fail_conditions sha256=8c3228724c415833c0d4d898696d70754ade14d06684983d7c480a5557587fe3
+value performance.verdict_rules.retest_rule sha256=d546c8554b9e08c2c4a0bf525536fb023506897e98e39c5bf59cf7f22be2dbb6
+value performance.void_condition_index_note sha256=c7260f531a4fd386e67377cc227cf54a08ac2acefe32051f4fb112b66eeced62
+value verdict.round_rules sha256=0ec6374e22be0dd16e6e66eb024bda672440242d92ea6b0cebfae5b95c221b73
+value verdict.statuses.UNVERIFIED sha256=63c41c08cfdb668f786f2202ed95f9c82e5a11353abe9f4586a26b43f21b6775
+value correctness.construction_probe.rule_on_failure sha256=eb06b18625b28dfb5e4a6a88f6deed0c1a2b28a53454112943930e0b33d02f6e
+value correctness.crash_recovery.items.CR-2.assert sha256=51b19e4a0792bdff1a3d306169509e867d49eef4a15c5dc87985f52ab4cd932c
+value correctness.crash_recovery.items.CR-4.assertions sha256=d6f64b66af471b6a1e14167f7b1ee5223e46e9ebc6fba345475161ee25afb1d3
+value correctness.crash_recovery.items.CR-4.cr4e_construction sha256=2d55d98107c36f3cc5e0da0592709167f644d4d814745e80aba5fa552e89c9b4 exclude=target_property
+value correctness.regression_invariants.RI-1.requirement sha256=a1a242bbb96b7908874eb1a49958b3a5002c320744dea2e661c5518451481dd0
+value correctness.regression_invariants.RI-4.requirement sha256=f19a0112ed162b8c1ca42a74dfdcdb3c3f113a9d03a7ec6bb219ced4ed7248f3
+value correctness.gate0.gates.G0-3 sha256=f20120e51a7d088c0726923fc0666a071514de77ad7aacc753b7cfca68e8d5c2
+value correctness.gate0.gates.G0-4.assert sha256=faf5df60824439673b069c5b4b5b67508534b509c3b08d4b9d3965a1e9795be2
+value self_consistency.checked.SC-28 sha256=e96bc88c39f50ac9dd28ddb969d7c86cb0962a19148f8c776c1780bed9754e97
+value known_gaps[KG-6] sha256=863b193444b006b212662c3114d6e03f82583b15abf1eeaedd873bb8b909f210
+value correctness.adversarial.items.AM-1.construction sha256=9d9affbf9a2db0e94069256dfa872cfed7c97ff3f20406389acc539995c8e496
+value correctness.adversarial.items.AM-12.construction sha256=3d3a89bc48af6148e17a07643d9165296710738124b88ef1d8b1d4edc5674115
+value correctness.construction_probe.items.CP-CR3.commands sha256=05d72a791ddfec575649916bf6fec4cae4d99f3571c3e4a59b1e37549ba35c09
+[R83-PINNED-VALUE END]
+
+=================================================================================
+一、revision 5 修订记录（历史，逐字保留）
+=================================================================================
+
+================================================================================
+一、revision 5 修订记录（历史）
+================================================================================
+
+[R83-REVISION-5-RECORD BEGIN]
 revision 4（freeze.txt sha256 798528747e9c…，commit d981c0f3，frozen_at 2026-11-08T10:25:44Z）被独立验证判 FAIL：
 2 条阻断（条款 CR4E-CAL 与 VOID-FAIL）+ 4 类机械检查缺口 + 本次复核新发现的 4 处漂移与 2 处结构缺口。
 失败仍发生在任何测量腿之前：revision 4 的 measurement_legs_at_freeze=0，证据树里没有任何 legs/、gate0/、crash-recovery/ 产物。
@@ -82,7 +179,7 @@ R5-B6  机械检查不读冻结文本与用拼接子串（条款 G02-DIFF、VOID
   N1 标定第一步补「保持一个 SQL 会话打开」与「worker-b 不得有已 acquire 的库」。
   N2 protocol.md 的报告名示例改为 R83-verification-5.md；rev4 的实际报告名 verification-revision4.md 作为历史记录登记。
   N3 证据目录新增 verification-revision4.md（逐字节复制，sha256 2e0dc052…，1070 行 / 58,102 B）。
-[R83-REVISION-RECORD END]
+[R83-REVISION-5-RECORD END]
 
 **覆盖的边界（必须保留）**：覆盖是词法的，挡不住完全避开受保护词的改写；语义守护只有 C38 的 steps/forbidden。
 
@@ -293,7 +390,9 @@ R83-B3  round 规则缺 correctness=UNVERIFIED 且 performance=PASS
 
 R83-B4  CR-4e 被未授权降级为 known-gap
        修订：**恢复为 CR-4 的 pass 条件子项**，构造改为「冻结 authority + 观察在途请求」。
+<!-- R83-CLAUSE:CR4E-TARGET BEGIN -->
        **目标属性不变（缺陷 B）：本地租约失效窗口内平台不得返回陈旧读，陈旧窗上界仍是一个完整租约 TTL。**
+<!-- R83-CLAUSE:CR4E-TARGET END -->
        证据取得方式的变化不新增任何「不验证平台正确性就能满足」的 pass 条件；CONSTRUCTION_FAILED
        仍按原链传导到 UNVERIFIED（不得变成 PASS）。
        **revision 5 起标定与正式腿分离**：
@@ -692,23 +791,34 @@ revision 5 的检查体系 = 40 条可执行检查（C01…C40），入口仍是
   不得复用 `verification-report.md` 或任何跨轮通用名、不得覆盖旧报告。
 
 ================================================================================
-八、条款清单与权威镜像（revision 5）
+八、条款清单与权威镜像（revision 6）
 ================================================================================
 
-条款的**唯一权威文本**是 `criteria.json` 的 `clauses.items[*].canonical`；本节为每条条款登记清单行与镜像块。
+条款的**唯一权威文本**是 `criteria.json` 的 `clauses.items[*].canonical`；本节为每条条款（22 条）登记清单行与镜像块。
 清单行格式：`clause <ID> sha256=<normalized(canonical) 的 sha256> mirrors=<n> files=<csv>`（C37 双向比对）。
 
+clause CR4E-CAL sha256=ab0306c5363bf2e258fcd9452a47544f967113d748e6e8e28dee9148f5310a76 mirrors=6 files=adversarial.md,criteria.json,freeze.txt,protocol.md
+clause CR4E-THR sha256=92e7c06a5dfa73219a2c0c10ecefdcc4ed20b54f955372cebffd937068a40be5 mirrors=8 files=adversarial.md,criteria.json,freeze.txt,protocol.md
+clause CR4E-FRM sha256=11d0bb905925a0e89a84e6d739abc9f6596c7fb6c528f1558518404e5321e422 mirrors=6 files=adversarial.md,criteria.json,freeze.txt,protocol.md
+clause CR4E-CLS sha256=a8ccb388460150aa9a820a9634a32a73d0fbdfd0ae2802892d8b081783dc8eab mirrors=6 files=adversarial.md,criteria.json,freeze.txt,protocol.md
+clause CR4E-DNS sha256=62ed1cea3373db75025d889dabeade90df99677c08b79e938343717633647d4f mirrors=5 files=adversarial.md,criteria.json,freeze.txt,protocol.md
+clause VOID-FAIL sha256=326cea1df58d68406d6a03839c365e93c097fabaeb6d236bd6d6218385b56467 mirrors=10 files=criteria.json,freeze.txt,protocol.md
+clause G02-DIFF sha256=61f2705471c8dc2d0debbbeb640a5d308fab335625e6927d7ff145bd5c5a5990 mirrors=5 files=criteria.json,freeze.txt,gate0.md
 clause AM05-JDG sha256=3010ce2c021954e28daab9f6840d360719cb0b5e28aaed17bd8113f80a8541ba mirrors=2 files=adversarial.md,criteria.json
 clause AM12-FB sha256=f520e3241c361369756a35a8fb164f42c2897146f38f9b03ee2db00d85ed085b mirrors=4 files=adversarial.md,criteria.json
 clause CPCR2-ARGV sha256=a8cca1a0ad48bd25ffbf7d5e455cce5a132de587704d0baf948380a3e0a22e9f mirrors=4 files=adversarial.md,criteria.json
-clause CR4E-CAL sha256=ab0306c5363bf2e258fcd9452a47544f967113d748e6e8e28dee9148f5310a76 mirrors=6 files=adversarial.md,criteria.json,freeze.txt,protocol.md
-clause CR4E-CLS sha256=a8ccb388460150aa9a820a9634a32a73d0fbdfd0ae2802892d8b081783dc8eab mirrors=6 files=adversarial.md,criteria.json,freeze.txt,protocol.md
-clause CR4E-DNS sha256=62ed1cea3373db75025d889dabeade90df99677c08b79e938343717633647d4f mirrors=5 files=adversarial.md,criteria.json,freeze.txt,protocol.md
-clause CR4E-FRM sha256=11d0bb905925a0e89a84e6d739abc9f6596c7fb6c528f1558518404e5321e422 mirrors=6 files=adversarial.md,criteria.json,freeze.txt,protocol.md
-clause CR4E-THR sha256=92e7c06a5dfa73219a2c0c10ecefdcc4ed20b54f955372cebffd937068a40be5 mirrors=8 files=adversarial.md,criteria.json,freeze.txt,protocol.md
-clause G02-DIFF sha256=61f2705471c8dc2d0debbbeb640a5d308fab335625e6927d7ff145bd5c5a5990 mirrors=5 files=criteria.json,freeze.txt,gate0.md
 clause UNV-CHAIN sha256=0cbeecafaff115f81958a551f3308440fd67b8de292afdd752be23f1a4cff928 mirrors=6 files=adversarial.md,criteria.json,freeze.txt,protocol.md
-clause VOID-FAIL sha256=326cea1df58d68406d6a03839c365e93c097fabaeb6d236bd6d6218385b56467 mirrors=10 files=criteria.json,freeze.txt,protocol.md
+clause CR4E-TARGET sha256=81f2ebac2affdcc1c6717ecf9c4e5702b3950c8589a8e95a0fc0b37d79ffc166 mirrors=3 files=adversarial.md,criteria.json,freeze.txt
+clause AM-PROC sha256=94823a8cd79b6a1f9a8fc0fea45d629128b180297dcfc938bbce4eb004adeffc mirrors=4 files=adversarial.md,criteria.json
+clause CR3-PROC sha256=3f7845e476bf7d3815fd1af97c795eb3954350d8bd95c0729f61ef729237433e mirrors=3 files=adversarial.md,criteria.json
+clause CR2-PROC sha256=239d5ec9e291dbda19f3a5b21a1ae162eb443e3eeddd47fdb3bc2e3b27b1f984 mirrors=2 files=criteria.json,protocol.md
+clause CR4D-DEF sha256=905ef453bdb7ad7de116756cb6edc0343c89440482757b91c3dd9c21c86ce2c7 mirrors=2 files=adversarial.md,criteria.json
+clause G03-BASE sha256=53ec53fd4c0e55aee6855ed3e9fd9e2facee36d5993cb74c2526593bd0d4c4eb mirrors=3 files=criteria.json,gate0.md
+clause G03-VOID sha256=f103b6f048ed6e10f576b9c4fde0b4dee7f97cd89fa27370d76349cddfeeb0c0 mirrors=3 files=criteria.json,gate0.md
+clause CR2-NO200 sha256=9f2b1b93610de23345d2d747b3e40b54a59cd2d2c0a2bfc8d57e891cd9483e5c mirrors=2 files=adversarial.md,criteria.json
+clause RI-PIN sha256=0e11656a9740b40413e751717761d07424f3ff091f1f895497f7b1ccfc067781 mirrors=3 files=adversarial.md,criteria.json
+clause CR4E-POST sha256=b447a5e4857db29da8d2dfcb7afefb7adae712c2e2a131b9362ab1b15ce62226 mirrors=1 files=criteria.json
+clause PERF-WINDOW sha256=b97ddaa9ebf3e2c16cec2ec5c1327e0a297b28b48fb27c2a3d20cb5beceabac7 mirrors=2 files=criteria.json,protocol.md
 
 镜像块用 `[R83-CLAUSE:<ID> BEGIN]` / `[R83-CLAUSE:<ID> END]` 标记；C38 逐块检查 steps/required/forbidden/counts/list_lengths。
 

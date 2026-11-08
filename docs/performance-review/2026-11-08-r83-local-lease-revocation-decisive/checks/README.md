@@ -1,4 +1,4 @@
-# R83 revision 5 — 机械检查（C01…C40）
+# R83 revision 6 — 机械检查（C01…C44）
 
 **唯一规则**：任何一个 `PASS` 都由 `check.py <ID>` 的退出码产生；本目录（以及本仓库）不存在手写的
 结果表。`checks.sh` 只做遍历、重定向与退出码汇总。
@@ -86,3 +86,51 @@ REV=<rev5 commit> bash docs/performance-review/2026-11-08-r83-local-lease-revoca
 | C40 | CR-4e 数值可达性 | `min_elapsed_us == 0.8×call_budget×1000`、`sink_duration_ns_min == 1000×min_elapsed_us`、`60+60 ≤ 120 < 250 ≤ 500`、`5 s > 2×interval`，三个超时在每处 full 标定镜像一致 | 阈值与推导脱节 |
 
 **C39 的边界**：覆盖是**词法**的，挡不住完全避开受保护词的改写；语义守护只有 C38 的 steps/forbidden。
+
+## revision 6 的变更（44 条）
+
+revision 5 被独立复验判 FAIL（5 条阻断，全部在任何测量腿之前）。revision 6 改用
+**review-once-then-freeze-bytes**：rev5 的散文逐字保留，`BASE = 2477168fe652…` 是唯一锚点；
+新增文本只能进封闭的 clause/pointer/revision_6/机器可证 `exempt_new`；承重断言带显式极性。
+
+### 新增
+
+| ID | 查什么 | 期望 | 失败含义 |
+|---|---|---|---|
+| C41 | 句子/整值跨修订 pin | `clauses.pinned[]` 的每条句子在 BASE 与 REV 的对应 file/path 中出现 `occurrences` 次（sha 现算）；`pinned_values[]` 的 canonical JSON sha 与 BASE/REV 相等（`exclude` 键比较前删除）；`pin.migrations` 与顶层 `clauses.migrations` 均为空；`BASE` 必须是 `REV` 祖先 | 承重句/冻结值发生任何字节漂移，或声明了迁移 |
+| C42 | 检查器自冻结 | `checker check.py/checks.sh/README.md` 的 sha256/行数/字节数与 freeze 相等；`checker registered=44` 等于注册表；`checker base_commit` 是 REV 祖先；`checker_delta` 恰等于「EXPECT 的 sha256 与 `REV5_EXPECT_SHA` 表不一致」的 ID 集合 | 检查器被静默编辑、被削弱而未申报，或注册表被裁 |
+| C43 | 自变异探针 | `check.py` 内的 8 条内存探针（P1…P8）必须全部被对应谓词拒绝，未变异文本必须被接受 | 检查器被改弱到不再抓语义反转 |
+| C44 | 承重断言极性 | `polarity ∈ allowed`；`token` 在 **record.sentence 内**恰好一次；属于该 polarity 的封闭词表；不被否定（多字符否定标记，40 字符窗口，`：` 视作子句边界；token 自带否定时只查双重否定）；`forbidden` 不命中；witness 存在且极性兼容（同值或 `MUST_NOT ↔ JUDGMENT_FAIL`）、token 在 witness 句中；`criteria.clauses.polarity.tokens` 与 checker 常量逐项相等 | 保留 token 只把否定改成肯定 |
+
+### 重写 / 强化
+
+| ID | 变化 |
+|---|---|
+| C05 | 59 项路径由 `performance.threshold_manifest` 显式列出；59/59 等于 rev5；58 项同时等于 rev4；`soak.pass_function` 必须含「审计链不连续（`fail_conditions[1]`）」且不含「审计链断裂」 |
+| C06 | 逻辑不变（6 条 gate 十进制数、H1 每腿 × 腿数、样本量不降），失败信息中的修订号改为 6 |
+| C32 | 注册表 `C01…C44`；`CHECK-SUMMARY` 报 `registered==emitted==44 fail==0` |
+| C35 | 白名单追加 `revision_6`、`performance.destructive_actions_window`、`performance.threshold_manifest`；保留 rev5 全部条目 |
+| C36 | 三段递归：rev3（33 红 + 5 绿）、rev4（13 红 + 26 绿）、rev5（6 红 + 5 绿），逐条打印 REV 与退出码 |
+| C37 | `schema_version=2`、22 条封闭 `required_ids`、33 条 pinned、24 条 pinned values、`pin.migrations=[]`、`exempt_new=[]`、极性词表镜像、`criteria_only_allowed=["CR4E-POST"]` 且 `human_readable_ref` 可解析、22 行 clause 清单双向相等 |
+| C38 | 新增 `verbatim`（canonical 必须逐字出现）、`structured`（argv 提取键、六元组逐元素、第 5 元素 == `<argv_shape[4]>`）、`per_mirror_required`（clause 级 required/steps/counts 全空时每个镜像必须自带要求） |
+| C39 | 句集不变式：criteria 按路径、md 按文件；`missing` 必须为空；`added` 必须落在 clause 镜像/纯指针/revision 记录/机器可证的 `exempt_new`；`freeze.txt` 的 machine 行与 `R83-CLAUSE` 标记行在分段前整行删除 |
+| C03 / C27 / C30 | 修订链常量：`revision=6`、supersedes rev5（`e6ff51bc…` / `2477168f…` / `2026-11-08T11:12:35Z`）、`expected_report_name=R83-verification-6.md`、rev3/rev4/rev5 报告以 `status=committed` 登记 |
+
+### 边界（与 freeze.txt 一致）
+
+- C41/C39 证明**文本没有从已复验的 revision 5 漂移**；不证明 revision 5 文本的自然语言含义正确。
+  后者由独立复验对 BASE 的语义审阅承担。
+- C39 的 `missing` 是**多重集**、md 按文件比较：同文件内的非承重句移动不会被发现；承重句由 C41 的
+  句子 pin 兜底。
+- C39 对 `clauses.*`、`freeze.*`、`freeze_revision.*`、`performance.threshold_manifest` 不做句集比较
+  （它们由 C02/C03/C27/C37/C41 逐值与逐句校验）。
+- C42 只能发现「未重新冻结」的 checker 编辑；同时改 checker + freeze + `REV5_EXPECT_SHA` 的协同
+  改写只能由 `checker_delta` 与 `git diff` 审阅发现。
+- C43 的探针表若被删除，只能由 C42 的 sha 记录暴露。
+
+### 输出文件
+
+- `output-rev6.txt`：revision 6 冻结提交上的全量转录。
+- `output-rev4-control-rev6.txt` / `output-rev3-control-rev6.txt`：revision 6 检查器在 rev4/rev3 上的负向对照。
+- `output-mutation-rev6.txt`：35 组变异（原 23 + S1…S12）的逐组结果。
+- rev5 的 `output-*.txt` 原样保留，不覆盖。

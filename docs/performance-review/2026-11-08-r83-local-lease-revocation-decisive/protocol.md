@@ -225,12 +225,16 @@ NOT_PROVEN（`void_exhausted`）。**性能数值不达阈值不得通过补跑�
    不进入 Gate 0。
 1. Gate 0 全 PASS 之前不得开始任何性能腿；Gate 0 期间诊断开启，其数字不作性能结论。
 2. 性能腿全部完成并落盘后，再跑对抗子集（AM-1/2/5/9/12）与崩溃恢复（CR-1/1r/2/3/4，含 CR-4e）。
+<!-- R83-CLAUSE:PERF-WINDOW BEGIN -->
    理由：SIGKILL/SIGSTOP 与 revoke 会污染宿主与配额，必须在性能窗口之外。
+<!-- R83-CLAUSE:PERF-WINDOW END -->
 3. **CR-2 必做**（`criteria.json` 的 `crash_recovery.items[CR-2]`）：
+<!-- R83-CLAUSE:CR2-PROC BEGIN -->
    - 路径 1：revoke + trace 出现 `outcome=revoked` → SIGSTOP **authority**（不是 platform：platform 内托管 gateway/controller/broker）→ SIGKILL 持有该库的 worker →
      用候选 worker 二进制 + 同一 worker 配置直接重启替代 worker（绕过 launcher 的 clean gate，
      该绕过只用于构造）→ authority 仍暂停时执行读。
    - 路径 2：SIGKILL 两个 worker 后同法重启替代 worker，authority 保持暂停。
+<!-- R83-CLAUSE:CR2-PROC END -->
    - 控制面 SIGCONT 后再验证 re-grant 与旧 session 的确定性拒绝。
    - 两条路径都不可达 ⇒ CR-2 = UNVERIFIED（KG-15）⇒ correctness = UNVERIFIED ⇒
      round = NOT_PROVEN（`correctness_unverified`）；不得省略、不得改判报告项。

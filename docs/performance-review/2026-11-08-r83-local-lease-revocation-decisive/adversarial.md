@@ -40,9 +40,11 @@
 因此该映射不是任何 R83 项的门槛（`criteria.json` 的 KG-1）。实测到 503 时按第 3 行记录，
 但不得据此宣称 R81 已闭合。
 
+<!-- R83-CLAUSE:RI-PIN BEGIN -->
 既有钉子（不得改）：`gateway_fenced_write_evidence_test.go:63` 把
 `local ownership revoked or detached` 钉为 503 `sql_unavailable`；`:64` 把
 `authority operation rejected` 钉为 502 `upstream_rejected`。
+<!-- R83-CLAUSE:RI-PIN END -->
 
 ---
 
@@ -50,6 +52,7 @@
 
 ### AM-1 authority revoke（撤销）— 层：E2E
 
+<!-- R83-CLAUSE:AM-PROC-1 BEGIN -->
 - 构造：候选 `dev.py` 栈 + `interval=50` + `PERI_NATIVE_GATE_TRACE=1`；**协议钉死为 native 显式会话 API**：
   `POST /v1/sql/open {database}` 取 session → `POST /v1/sql/query {session, sql}` 读一行（记录 rows）
   → authority 控制面 `revoke(expected_epoch=当前)` → `get_worker_state` 以 ≤10 ms 间隔轮询
@@ -57,6 +60,7 @@
   （AM-9 的 `seats==0` 主判据与 G0-3 断言 5 的时序前提）。**不得改用 Hrana pipeline/cursor**：
   Hrana 上只读会话的 close 是 deferred（`session_close_deferred.go:438-446` 的 `deferredCloseEligible`），
   AM-9 的 `deferred_session_close` 全零断言会恒不成立（`criteria.json` 的 SC-27）。
+<!-- R83-CLAUSE:AM-PROC-1 END -->
 - 断言：
   1. ≤400 ms 内出现 `outcome=revoked reason=redeemed` 行；
   2. 下一条语句被拒；四元组落盘并按 §1 取期望；
@@ -141,9 +145,11 @@
 
 ### AM-12 撤销窗口内的写路径 — 层：前半 E2E；后半 Go 单元
 
+<!-- R83-CLAUSE:AM-PROC-12 BEGIN -->
 - 构造（前半，可达）：`CREATE TABLE` + 插入 baseline；revoke（epoch 当前）；
   以 **≤10 ms** 间隔轮询 `get_worker_state`，**一采到 `mode=revoked` 立即**发
   `INSERT INTO <table>(id,note) VALUES (2,'window')`。
+<!-- R83-CLAUSE:AM-PROC-12 END -->
 - 断言：
   1. INSERT 在派发前被拒：502 `upstream_rejected`（§1 第 2 行）、`execution_completed=false`、
      `may_have_committed=false`、journal `terminal/not_executed`、无 `outcome_unknown`；
@@ -224,7 +230,9 @@
   5. authority 仍暂停时执行读。
 - 构造（路径 2，回退）：SIGKILL 两个 worker 后同法重启替代 worker，authority 保持暂停。
 - 断言：
+<!-- R83-CLAUSE:CR2-NO200 BEGIN -->
   1. 重启后、控制面 re-grant 之前：对该库的读**不得返回 200**，且不得返回任何撤销前的行；
+<!-- R83-CLAUSE:CR2-NO200 END -->
   2. SIGCONT 控制面、re-grant 之后：服务恢复，且旧 session id 被确定性拒绝
      （403 `invalid_session` 或 409 `session_moved`，记录实际值）；
   3. 审计链连续。
@@ -267,12 +275,16 @@
   - CR-4a：崩溃后服务仍可用（替代 worker 接管或重启成功），下一次 acquire 正常；
   - CR-4b：本地状态可丢弃——重启后不从本地缓存复活已撤销库的会话或行（未 re-grant 前 0 次 200）；
   - CR-4c：`launcher-stop.json` unclean 且 reason 含 `exited without a clean proof`；
+<!-- R83-CLAUSE:CR4D-DEF BEGIN -->
   - CR-4d：审计链连续、已 ack 写恰好 1 份；
+<!-- R83-CLAUSE:CR4D-DEF END -->
   - CR-4e：击杀点确实落在 `revalidate_leases` 的 authority 调用期间，且崩溃后的断言与 a–d 同口径。
 
 #### CR-4e「复核 pass 在途」被杀（**pass 条件子项，不是 known-gap**）
 
+<!-- R83-CLAUSE:CR4E-TARGET BEGIN -->
 - **目标属性不变（缺陷 B）**：本地租约失效窗口内平台不得返回陈旧读，陈旧窗上界仍是一个完整租约 TTL。
+<!-- R83-CLAUSE:CR4E-TARGET END -->
   证据取得方式的变化（标定与正式腿分离）不改变这条属性，也不新增任何「不验证平台正确性就能满足」的
   pass 条件。
 - 为什么不是 known-gap：协调者的豁免只覆盖 AM-11 与 DEFECT-A-PRIME（SC-20）；CR-4e 在
@@ -423,7 +435,9 @@ round 记 NOT_PROVEN，reason 双写 `{construction_failed, not_run}`（此时 p
 - 命令：**第 0 步（base 对照臂，revision 3 新增）** 用 **base 二进制**（平台 base `e7242ea0` 构建、
   worker base `e7242ea0` 构建）在同一 fixture 上完整跑一遍第 1–5 步，产物写
   `crash-recovery/CONSTRUCTION/CP-CR3/base-control/`（只用于归因，不参与性能或安全判定）
+<!-- R83-CLAUSE:CR3-PROC BEGIN -->
   → 起栈（`interval=50`）→ **保持会话打开**读一行 → 控制面 revoke → 复核之前 `SIGKILL` 平台
+<!-- R83-CLAUSE:CR3-PROC END -->
   → 直接重启平台并记录读的状态码与 `/v1/metrics` 隔离读数 → `operations/decision` →
   `operations/retire-local` → `isolation/release`（或 `peri recover`，帮助文本
   `dev.py:3587`，候选提交行号）→ 再正常重启并做一次成功读

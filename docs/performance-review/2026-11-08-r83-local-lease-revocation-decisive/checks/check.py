@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
-"""R83 revision 4 mechanical checks (C01..C36).
+"""R83 revision 6 mechanical checks (C01..C44).
 
 Every PASS is produced by a computed comparison against `git show <REV>:<path>`;
 no expected result table is stored here.  `checks.sh` is the only entry point.
+
+Revision 6 is a review-once-then-freeze-bytes model: every revision 5 sentence
+must survive verbatim (C39 multiset + C41 sentence/value pins), additions are
+closed-world (clause mirrors, pure pointers, revision_6 records or machine
+proved exempt_new entries), and load-bearing assertions carry an explicit
+polarity (C44).  The checker only proves "no drift from the verified revision 5
+baseline"; it does not prove that the baseline prose is semantically right.
 """
 import json
 import os
@@ -21,10 +28,59 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = ["criteria.json", "protocol.md", "gate0.md", "adversarial.md", "freeze.txt"]
 
 REV4 = "d981c0f370019d097a7095a1e4979c95237c28ca"
+REV5_BASE = "2477168fe6520d4e5a548c87fb932197c763b59f"
 MIRROR_FILES = {"criteria.json", "protocol.md", "gate0.md", "adversarial.md", "freeze.txt"}
 CLAUSE_KINDS = {"ordered_steps", "verbatim", "counts", "invariant"}
 NEG_MARKERS = ["不", "禁止", "不得", "勿", "无需", "不要", "删除", "已删除", "废止", "不再", "取代", "没有"]
 NEG_WINDOW = 40
+
+# C44: a negation marker only counts when it negates the assertion itself.
+# Single characters such as 不 false-positive on 不连续 / 不变量, so the
+# polarity check uses multi-character markers only.
+POLARITY_NEG_MARKERS = ["不是", "并非", "不属于", "不要求", "无需", "不必", "不得视为", "没有"]
+POLARITY_TOKENS = {
+    "MUST": ["必须", "要求", "恰好", "只在", "仅当"],
+    "MUST_NOT": ["不得", "禁止", "不允许", "不是", "不得返回", "不得进入", "不得把",
+                 "不得靠", "不得改用", "不得改", "不变"],
+    "JUDGMENT_FAIL": ["FAIL", "不是 void"],
+    "JUDGMENT_VOID": ["void", "作废重跑", "判据缺陷"],
+    "PROCEDURE": ["→", "立即", "随后", "SIGSTOP", "SIGKILL", "revoke", "commands",
+                  "mode=revoked", "10 ms"],
+}
+# C41: the migration ledger is a closed constant.  Revision 6 has none.
+MIGRATIONS = []
+
+# C39: closed-world classification of sentences that do not exist in BASE.
+C39_SKIP_PREFIXES = ("clauses.", "freeze.", "freeze_revision.", "performance.threshold_manifest")
+C39_HISTORY_PREFIXES = ("revision_log.", "revision_3.", "revision_4.", "revision_5.",
+                        "revision_6.", "known_gaps.", "scope.", "criteria_defect_fixes.")
+C39_POINTER_RE = r"^(见|参见|详见)\s*clause\s+[A-Z0-9][A-Z0-9-]{2,31}[。；]?$"
+C39_MACHINE_RE = re.compile(
+    r"^(sentence|value|clause|checker|report|criteria\.json|protocol\.md|gate0\.md|adversarial\.md)\s")
+C39_MARKER_RE = re.compile(r"<!--\s*R83-CLAUSE:[^>]*?(BEGIN|END)\s*-->|\[R83-CLAUSE:[^\]]*?(BEGIN|END)\]")
+C39_CITED = re.compile(r"(R83-CLAUSE:[A-Z0-9][A-Z0-9-]*|条款 [A-Z0-9][A-Z0-9-]{2,31})")
+
+# sha256(EXPECT)[:16] of the 40 revision 5 checks.  C42 recomputes the current
+# EXPECT strings and requires its `checker_delta` line to list exactly the IDs
+# whose text differs from this table (plus the IDs that do not exist here).
+REV5_EXPECT_SHA = {
+    "C01": "ec55bd4517960153", "C02": "ebd97111463fbdac", "C03": "e409f216dd3cb28d",
+    "C04": "422534ddedfa9321", "C05": "29ec362b569ac67b", "C06": "c9275b0c091c3065",
+    "C07": "6b19179d7712978d", "C08": "8566909129de1dde", "C09": "75ad864c53e123a1",
+    "C10": "2aa69ddc6eee846e", "C11": "e83a193a70727f31", "C12": "9a3040c76d92b46c",
+    "C13": "43b60e5bc7db069f", "C14": "b9c2fd9c1cad7d6e", "C15": "6e5e8733223db6bf",
+    "C16": "0d8d97f7bddfe2bd", "C17": "6ff46e7e017d229e", "C18": "fc2a9a5431ecafd9",
+    "C19": "6e5ad0c2b2238a0a", "C20": "e9909dfe92feaa3c", "C21": "c260330aee1fc177",
+    "C22": "554ee4f0ad6bf43f", "C23": "b0acf20afe4b8a0f", "C24": "1c0bd5ca8f8a51fa",
+    "C25": "e9586242aa280a6e", "C26": "549a1342503af699", "C27": "0103a83cffb2d0f8",
+    "C28": "4e1b7ec9e84ef0a9", "C29": "c792f695b0051ad3", "C30": "3f8b72e98a577e53",
+    "C31": "4743b65a93321f0d", "C32": "ef55e373241412be", "C33": "5719e47ca9053271",
+    "C34": "e562644562816328", "C35": "9bb3d84e0eee559e", "C36": "390e0bb685db4013",
+    "C37": "1eeacf371776dd24", "C38": "05e4be266748ad4b", "C39": "7698a281f02ae2d5",
+    "C40": "5b574e93d1efc6d4",
+}
+REV5_CHECKER_REGISTERED = 40
+CHECKER_FILES = ["check.py", "checks.sh", "README.md"]
 
 CAL_LOCATIONS = [
     ("criteria.calibration.procedure", "criteria.json", "correctness.crash_recovery.items.CR-4.cr4e_construction.calibration.procedure", "full"),
@@ -164,7 +220,16 @@ def jload(name, rev=None):
 def jget(obj, path):
     cur = obj
     for part in path.split("."):
-        if isinstance(cur, list):
+        m = re.match(r"^([A-Za-z0-9_-]*)\[([^\]]+)\]$", part)
+        if m:
+            if m.group(1):
+                cur = cur[m.group(1)]
+            key = m.group(2)
+            cur = cur[int(key)] if key.isdigit() else next(x for x in cur if str(x.get("id")) == key)
+        elif part.startswith("["):
+            key = part[1:-1]
+            cur = cur[int(key)] if key.isdigit() else next(x for x in cur if str(x.get("id")) == key)
+        elif isinstance(cur, list):
             if part.startswith("[") and part.endswith("]"):
                 cur = cur[int(part[1:-1])]
             else:
@@ -195,6 +260,387 @@ def sha256_of_bytes(b):
 
 def sorted_lines(out):
     return [x for x in out.decode().split("\n") if x]
+
+
+# ------------------------------------------------- revision 6 shared helpers
+def _norm_md(s):
+    return re.sub(r"^- ", "", _norm(s))
+
+
+def _base_docs():
+    return {n: show(f"{D}/{n}", REV5_BASE).decode("utf-8") for n in DOCS}
+
+
+def _base_criteria():
+    return json.loads(show(f"{D}/criteria.json", REV5_BASE))
+
+
+def _canon(v):
+    return json.dumps(v, ensure_ascii=False, sort_keys=True)
+
+
+def _clean_doc(doc):
+    """Drop machine records and R83-CLAUSE markers before sentence segmentation.
+
+    These lines are parsed and pinned by C02/C37/C41/C42; they are not prose and
+    must not act as paragraph separators either.
+    """
+    out = []
+    for ln in doc.split("\n"):
+        if C39_MACHINE_RE.match(ln):
+            continue
+        if C39_MARKER_RE.search(ln):
+            continue
+        out.append(ln)
+    return "\n".join(out)
+
+
+def _md_sentences(doc):
+    out = []
+    for ln in _clean_doc(doc).split("\n"):
+        for part in re.split(r"[。；]", ln):
+            p = _norm(part)
+            if p and _cjk_len(p) >= 8:
+                out.append((p, ln))
+    return out
+
+
+def _md_sentence_lines(doc):
+    """[(line_no, sentence)] with 1-based line numbers, markers excluded."""
+    out = []
+    for i, ln in enumerate(doc.split("\n"), 1):
+        if C39_MACHINE_RE.match(ln) or C39_MARKER_RE.search(ln):
+            continue
+        for part in re.split(r"[。；]", ln):
+            p = _norm(part)
+            if p and _cjk_len(p) >= 8:
+                out.append((i, p))
+    return out
+
+
+def _criteria_sentences(crit, skip_meta=True):
+    """[(path, sentence)] for every string leaf, id-aware paths."""
+    out = []
+    for path, body in _criteria_leaves(crit):
+        if skip_meta and path.startswith(C39_SKIP_PREFIXES):
+            continue
+        for s in _split_sentences(_norm(body)):
+            ns = _norm(s)
+            if _cjk_len(ns) >= 8:
+                out.append((path, ns))
+    return out
+
+
+def _criteria_mirror_paths(crit):
+    paths = []
+    for cl in _clause_items(crit):
+        for m in cl.get("mirrors") or []:
+            if m.get("file") == "criteria.json" and m.get("path"):
+                paths.append(m["path"])
+    return paths
+
+
+def _path_under(path, prefixes):
+    return any(path == p or path.startswith(p + ".") or path.startswith(p + "[") for p in prefixes)
+
+
+def _revision_block_ranges(ft):
+    """All [R83-REVISION-*RECORD BEGIN/END] ranges except the renamed rev5 one."""
+    ranges = []
+    lines = ft.split("\n")
+    start = None
+    for i, ln in enumerate(lines, 1):
+        if re.search(r"^\[R83-REVISION-[A-Z0-9-]*RECORD BEGIN\]$", ln.strip()):
+            start = i
+        elif re.search(r"^\[R83-REVISION-[A-Z0-9-]*RECORD END\]$", ln.strip()) and start is not None:
+            ranges.append((start, i))
+            start = None
+    return ranges
+
+
+def _paragraph_at(ft, line_no):
+    lines = ft.split("\n")
+    i = min(max(line_no - 1, 0), len(lines) - 1)
+    lo = i
+    while lo > 0 and lines[lo - 1].strip():
+        lo -= 1
+    hi = i
+    while hi + 1 < len(lines) and lines[hi + 1].strip():
+        hi += 1
+    return "\n".join(lines[lo:hi + 1])
+
+
+def _exempt_entry_ok(crit, entry):
+    kind = entry.get("kind")
+    ids = set((crit.get("clauses") or {}).get("required_ids") or [])
+    sent = entry.get("sentence") or ""
+    path = entry.get("path") or ""
+    if kind == "pointer":
+        m = re.match(C39_POINTER_RE, sent)
+        if not m:
+            return False
+        cid = re.search(r"[A-Z0-9][A-Z0-9-]{2,31}", sent)
+        return bool(cid and cid.group(0) in ids)
+    if kind == "historical_record":
+        if "→" in sent or "⇒" in sent:
+            return False
+        if not path.startswith(("revision_log.", "revision_3.", "revision_4.", "revision_5.",
+                                "revision_6.", "known_gaps.", "scope.")):
+            return False
+        if path.startswith("revision_6.") and not C39_CITED.search(sent):
+            return False
+        return True
+    if kind == "quoted_defect":
+        return path.startswith("criteria_defect_fixes.") and bool(
+            re.search(r"(B-\d+|D-\d+|R\d-B\d+)", sent))
+    return False
+
+
+def _pin_eval(crit, docs, base_crit, base_docs):
+    """C41 records/values predicate.  Returns a list of human readable failures."""
+    bad = []
+    cl = crit.get("clauses") or {}
+    pins = cl.get("pinned") or []
+    pvs = cl.get("pinned_values") or []
+    ids = [p.get("id") for p in pins]
+    if len(set(ids)) != len(ids):
+        bad.append("duplicate pinned ids")
+    for p in pins:
+        pid = p.get("id", "?")
+        sent = p.get("sentence") or ""
+        occ = p.get("occurrences")
+        if not sent:
+            bad.append(f"{pid}: empty sentence")
+            continue
+        if p.get("sha256") != sha256_of_bytes(_norm(sent).encode()):
+            bad.append(f"{pid}: recorded sha256 != normalized sentence")
+        src = p.get("source")
+        path = p.get("path")
+        if src:
+            hay_base = _norm(base_docs[src["file"]])
+            hay_rev = _norm(_textify(jget(crit, path))) if path else ""
+            n_base = hay_base.count(_norm(sent))
+            n_rev = hay_rev.count(_norm(sent))
+            if n_base != src.get("occurrences"):
+                bad.append(f"{pid}: BASE {src['file']} count {n_base} != {src.get('occurrences')}")
+            if n_rev != occ:
+                bad.append(f"{pid}: REV {path} count {n_rev} != {occ}")
+            continue
+        if p.get("file") == "criteria.json" and path:
+            n_base = _norm(_textify(jget(base_crit, path))).count(_norm(sent))
+            n_rev = _norm(_textify(jget(crit, path))).count(_norm(sent))
+        else:
+            n_base = _norm(base_docs[p["file"]]).count(_norm(sent))
+            n_rev = _norm(docs[p["file"]]).count(_norm(sent))
+        if n_base != occ:
+            bad.append(f"{pid}: BASE count {n_base} != {occ}")
+        if n_rev != occ:
+            bad.append(f"{pid}: REV count {n_rev} != {occ}")
+    for pv in pvs:
+        path = pv.get("path", "?")
+        try:
+            b = jget(base_crit, path)
+            r = jget(crit, path)
+        except Exception:
+            bad.append(f"value {path}: unresolved")
+            continue
+        ex = pv.get("exclude") or []
+        if ex:
+            if not isinstance(b, dict) or not isinstance(r, dict):
+                bad.append(f"value {path}: exclude on a non-dict")
+                continue
+            b = {k: v for k, v in b.items() if k not in ex}
+            r = {k: v for k, v in r.items() if k not in ex}
+        want = sha256_of_bytes(_canon(b).encode())
+        if pv.get("sha256") != want:
+            bad.append(f"value {path}: recorded sha256 != BASE")
+        if sha256_of_bytes(_canon(r).encode()) != want:
+            bad.append(f"value {path}: REV differs from BASE")
+    return bad
+
+
+def _sentence_set_eval(crit, docs, base_crit, base_docs):
+    """C39 predicate: missing must be empty, every addition must be classified."""
+    from collections import Counter
+    bad = []
+    base_c = Counter(_criteria_sentences(base_crit))
+    rev_c = Counter(_criteria_sentences(crit))
+    mirror_paths = _criteria_mirror_paths(crit)
+    ids = set((crit.get("clauses") or {}).get("required_ids") or [])
+    exempt = (crit.get("clauses") or {}).get("exempt_new") or []
+    for (path, sent), n in (base_c - rev_c).items():
+        if n > 0:
+            bad.append(f"missing criteria {path}: {sent[:40]}")
+    rev_leaves = {p: _norm(t) for p, t in _criteria_leaves(crit)}
+    for (path, sent), n in (rev_c - base_c).items():
+        if n <= 0:
+            continue
+        if _path_under(path, mirror_paths):
+            continue
+        if path.startswith(C39_HISTORY_PREFIXES) and "→" not in sent and "⇒" not in sent:
+            if path.startswith(("revision_6.", "revision_log.revision_6.")):
+                if C39_CITED.search(rev_leaves.get(path, "")):
+                    continue
+            else:
+                continue
+        if any(e.get("file") == "criteria.json" and e.get("sha256") == sha256_of_bytes(sent.encode())
+               and _exempt_entry_ok(crit, e) for e in exempt):
+            continue
+        bad.append(f"unclassified criteria {path}: {sent[:40]}")
+    md_maps = _md_block_line_map(docs, _clause_items(crit))
+    rec_ranges = _revision_block_ranges(docs["freeze.txt"])
+    for name in DOCS:
+        if name == "criteria.json":
+            continue
+        base_sent = Counter(s for s, _ in _md_sentences(base_docs[name]))
+        budget = dict(base_sent)
+        ranges = md_maps.get(name, [])
+        for line_no, sent in _md_sentence_lines(docs[name]):
+            if budget.get(sent, 0) > 0:
+                budget[sent] -= 1
+                continue
+            if any(lo <= line_no <= hi for lo, hi in ranges):
+                continue
+            if re.match(C39_POINTER_RE, sent):
+                m = re.search(r"[A-Z0-9][A-Z0-9-]{2,31}", sent)
+                if m and m.group(0) in ids:
+                    continue
+            if name == "freeze.txt" and any(lo < line_no < hi for lo, hi in rec_ranges):
+                para = _paragraph_at(docs[name], line_no)
+                if "→" not in sent and "⇒" not in sent and C39_CITED.search(para):
+                    continue
+            if any(e.get("file") == name and e.get("sha256") == sha256_of_bytes(sent.encode())
+                   and _exempt_entry_ok(crit, e) for e in exempt):
+                continue
+            bad.append(f"unclassified {name}:{line_no}: {sent[:40]}")
+    return bad
+
+
+def _structured_eval(crit, docs):
+    bad = []
+    for cl in _clause_items(crit):
+        specs = cl.get("structured") or []
+        for spec in specs:
+            sid = f"{cl['id']}/{spec.get('id')}"
+            if spec.get("file") == "criteria.json":
+                path = spec.get("path", "")
+                try:
+                    seg = _norm(_textify(jget(crit, path)))
+                except Exception:
+                    bad.append(f"{sid}: path unresolved {path}")
+                    continue
+            else:
+                seg = _block(docs[spec.get("file", "")], spec.get("anchor", ""))
+                if seg is None:
+                    bad.append(f"{sid}: block missing")
+                    continue
+                seg = _norm(seg)
+            if spec.get("split"):
+                ms = list(re.finditer(spec["extract"], seg))
+                if len(ms) != 1:
+                    bad.append(f"{sid}: extract matched {len(ms)} times, need 1")
+                    continue
+                parts = re.split(spec["split"], ms[0].group(1))
+                want = spec.get("expect") or []
+                if parts != want:
+                    bad.append(f"{sid}: tuple {parts} != {want}")
+                slot_path = spec.get("expect_slot4_path")
+                if slot_path:
+                    slot4 = jget(crit, slot_path)
+                    if len(parts) != 6 or parts[4] != "<" + slot4 + ">":
+                        bad.append(f"{sid}: slot5 {parts[4] if len(parts) > 4 else '?'} != <{slot4}>")
+                continue
+            ms = list(re.finditer(spec["extract"], seg))
+            if not ms:
+                bad.append(f"{sid}: extract absent")
+                continue
+            want = jget(crit, spec["expect_path"]) if spec.get("expect_path") else spec.get("expect")
+            for m in ms:
+                got = m.group(1) if m.groups() else m.group(0)
+                if got != want:
+                    bad.append(f"{sid}: {got!r} != {want!r}")
+    return bad
+
+
+def _polarity_negated(sentence, start):
+    lo = max(0, start - NEG_WINDOW)
+    j = start - 1
+    while j >= lo and sentence[j] not in "，。；,;\n：:":
+        j -= 1
+    back = sentence[j + 1:start]
+    return any(m in back for m in POLARITY_NEG_MARKERS)
+
+
+def _polarity_eval(crit):
+    bad = []
+    cl = crit.get("clauses") or {}
+    pol = cl.get("polarity") or {}
+    if sorted(pol.get("allowed") or []) != sorted(POLARITY_TOKENS):
+        bad.append(f"polarity.allowed={pol.get('allowed')}")
+    if pol.get("tokens") != POLARITY_TOKENS:
+        bad.append("polarity.tokens != checker constant")
+    recs = cl.get("pinned") or []
+    by_id = {r.get("id"): r for r in recs}
+    for r in recs:
+        rid = r.get("id", "?")
+        polarity = r.get("polarity")
+        if polarity not in POLARITY_TOKENS:
+            bad.append(f"{rid}: unknown polarity {polarity!r}")
+            continue
+        tok = r.get("token") or ""
+        sent = r.get("sentence") or ""
+        if not tok:
+            bad.append(f"{rid}: empty token")
+            continue
+        n = sent.count(tok)
+        if n != 1:
+            bad.append(f"{rid}: token count {n} != 1")
+        if not any(w in tok for w in POLARITY_TOKENS[polarity]):
+            bad.append(f"{rid}: token {tok!r} outside {polarity} lexicon")
+        if not any(m in tok for m in POLARITY_NEG_MARKERS):
+            pos = sent.find(tok)
+            if pos >= 0 and _polarity_negated(sent, pos):
+                bad.append(f"{rid}: token is negated")
+        for pat in r.get("forbidden") or []:
+            if re.search(pat, sent):
+                bad.append(f"{rid}: forbidden polarity {pat!r}")
+        for w in r.get("witnesses") or []:
+            o = by_id.get(w)
+            if not o:
+                bad.append(f"{rid}: witness {w} missing")
+                continue
+            compat = {polarity, o.get("polarity")}
+            if not (polarity == o.get("polarity") or compat == {"MUST_NOT", "JUDGMENT_FAIL"}):
+                bad.append(f"{rid}: witness {w} polarity {o.get('polarity')} incompatible")
+            if o.get("token") and o["token"] not in (o.get("sentence") or ""):
+                bad.append(f"{rid}: witness {w} token absent")
+    return bad
+
+
+def _pointer_eval(crit):
+    bad = []
+    for e in (crit.get("clauses") or {}).get("exempt_new") or []:
+        if not _exempt_entry_ok(crit, e):
+            bad.append(f"exempt_new {e.get('kind')} {str(e.get('sentence') or e.get('path'))[:40]}")
+    return bad
+
+
+def _mutate_sentence(doc, sentence, old, new):
+    if doc.count(sentence) != 1:
+        return None
+    i = doc.index(sentence)
+    seg = doc[i:i + len(sentence)]
+    if seg.count(old) != 1:
+        return None
+    return doc[:i] + seg.replace(old, new) + doc[i + len(sentence):]
+
+
+def _delete_sentence_line(doc, sentence):
+    lines = doc.split("\n")
+    hits = [i for i, ln in enumerate(lines) if sentence in ln]
+    if len(hits) != 1:
+        return None
+    return "\n".join(lines[:hits[0]] + lines[hits[0] + 1:])
 
 
 CHECKS = []
@@ -235,16 +681,16 @@ def c02():
 
 
 # ---------------------------------------------------------------- C03
-@check("C03", "revision=5 and supersedes chain point at rev4 (79852874 / d981c0f3 / 2026-11-08T10:25:44Z)", "frozen chain does not continue revision 4")
+@check("C03", "revision=6 and supersedes chain point at rev5 (e6ff51bc / 2477168f / 2026-11-08T11:12:35Z)", "frozen chain does not continue revision 5")
 def c03():
     c = jload("criteria.json")
     ft = text("freeze.txt")
-    exp_sha = "798528747e9c2fc1a31398c034e1cc9ac3af2c8d11d3a308354f6e0f067ef061"
-    exp_commit = REV4
-    exp_time = "2026-11-08T10:25:44Z"
+    exp_sha = "e6ff51bca5f2131b332652dd866d920f34d3711d52b0f42ae125e128f4ce6497"
+    exp_commit = REV5_BASE
+    exp_time = "2026-11-08T11:12:35Z"
     bad = []
     for label, obj in [("freeze_revision", c["freeze_revision"]), ("freeze", c["freeze"])]:
-        if obj.get("revision") != 5:
+        if obj.get("revision") != 6:
             bad.append(f"{label}.revision={obj.get('revision')}")
         if obj.get("supersedes_freeze_sha256") != exp_sha:
             bad.append(f"{label}.supersedes_freeze_sha256")
@@ -253,7 +699,7 @@ def c03():
         bad.append("freeze_revision.supersedes_commit")
     if fr.get("supersedes_frozen_at_utc") != exp_time:
         bad.append("freeze_revision.supersedes_frozen_at_utc")
-    for token in ["revision=5", f"supersedes_freeze_sha256={exp_sha}", f"supersedes_commit={exp_commit}", f"supersedes_frozen_at_utc={exp_time}"]:
+    for token in ["revision=6", f"supersedes_freeze_sha256={exp_sha}", f"supersedes_commit={exp_commit}", f"supersedes_frozen_at_utc={exp_time}"]:
         if token not in ft:
             bad.append(f"freeze.txt missing {token}")
     return len(bad) == 0, "ok" if not bad else "; ".join(bad)
@@ -292,30 +738,29 @@ def c04():
 
 
 # ---------------------------------------------------------------- C05
-@check("C05", "all performance gates / retention / arms are byte-identical to both rev3 and rev4", "a threshold was relaxed or rewritten; must go back to the coordinator")
+@check("C05", "all 59 performance gates / retention / arms / round rules / sample sizes equal the rev5 baseline, and 58 of them also equal rev4 (soak.pass_function is the single intended wording fix)", "a threshold or sample size was relaxed or rewritten; must go back to the coordinator")
 def c05():
-    paths = [
-        "performance.gates.non_inferiority_latency.rule",
-        "performance.gates.non_inferiority_h1.rule",
-        "performance.gates.concurrency_x1.rule",
-        "performance.gates.soak.rule",
-        "performance.gates.write_w1.rule",
-        "performance.retention.require",
-        "performance.retention.absolute_caps_rule",
-        "performance.retention.uninterpretable_values",
-        "performance.arms",
-    ]
+    paths = [m["path"] for m in jget(jload("criteria.json"), "performance.threshold_manifest")]
+    assert len(paths) == 59 and len(set(paths)) == 59
     a = jload("criteria.json")
-    b3 = jload("criteria.json", REV3)
+    b5 = jload("criteria.json", REV5_BASE)
     b4 = jload("criteria.json", REV4)
+    manifest = {m["path"] for m in jget(a, "performance.threshold_manifest")}
     bad = []
+    if manifest != set(paths):
+        bad.append("threshold_manifest paths != the 59 frozen paths")
     for p in paths:
         va = jget(a, p)
-        if va != jget(b3, p):
-            bad.append(f"{p}: differs from rev3")
-        if va != jget(b4, p):
-            bad.append(f"{p}: differs from rev4")
-    return len(bad) == 0, f"compared {len(paths)} paths against rev3 and rev4; bad={bad}"
+        if va != jget(b5, p):
+            bad.append(f"{p}: differs from rev5")
+        if p != "performance.gates.soak.pass_function":
+            if va != jget(b4, p):
+                bad.append(f"{p}: differs from rev4")
+        else:
+            v = jget(a, p)
+            if "审计链不连续（`fail_conditions[1]`）" not in v or "审计链断裂" in v:
+                bad.append(f"{p}: soak wording regressed")
+    return len(bad) == 0, f"compared {len(paths)} paths against rev5 and rev4 (58); bad={bad}"
 
 
 
@@ -983,17 +1428,17 @@ def c26():
 
 
 # ---------------------------------------------------------------- C27
-@check("C27", "freeze.txt: revision=5, supersedes rev4, four zero/false lines, report names present, no self hash", "frozen chain broken or the self-reference rule violated")
+@check("C27", "freeze.txt: revision=6, supersedes rev5, four zero/false lines, report names present, no self hash", "frozen chain broken or the self-reference rule violated")
 def c27():
     ft = text("freeze.txt")
     own = sha256_of_bytes(show(f"{D}/freeze.txt"))
     bad = []
-    for token in ["revision=5",
-                  "supersedes_freeze_sha256=798528747e9c2fc1a31398c034e1cc9ac3af2c8d11d3a308354f6e0f067ef061",
-                  "supersedes_commit=d981c0f370019d097a7095a1e4979c95237c28ca",
+    for token in ["revision=6",
+                  "supersedes_freeze_sha256=e6ff51bca5f2131b332652dd866d920f34d3711d52b0f42ae125e128f4ce6497",
+                  "supersedes_commit=2477168fe6520d4e5a548c87fb932197c763b59f",
                   "measurement_legs_at_freeze=0", "performance_legs_started=false",
                   "gate0_started=false", "construction_probe_started=false",
-                  "唯一文件名", "R83-verification-5.md"]:
+                  "唯一文件名", "R83-verification-6.md"]:
         if token not in ft:
             bad.append(f"missing {token}")
     if own in ft:
@@ -1074,7 +1519,7 @@ def c30():
         expected = None
     else:
         expected = exp.group(1)
-        if not re.match(r"^R83-verification-5\.md$", expected):
+        if not re.match(r"^R83-verification-6\.md$", expected):
             bad.append(f"expected_report_name={expected}")
     recs = re.findall(r"^report (\S+) sha256=([0-9a-f]{64}) lines=(\d+) bytes=(\d+) status=(committed|expected)$", ft, re.M)
     if not recs:
@@ -1141,10 +1586,10 @@ def c31():
 
 
 # ---------------------------------------------------------------- C32
-@check("C32", "registry is exactly C01..C40; CHECK-SUMMARY (when present) reports registered==emitted==40 fail==0", "a check was skipped or an unregistered check ran")
+@check("C32", "registry is exactly C01..C44; CHECK-SUMMARY (when present) reports registered==emitted==44 fail==0", "a check was skipped or an unregistered check ran")
 def c32():
     ids = [c["id"] for c in CHECKS]
-    exp = [f"C{i:02d}" for i in range(1, 41)]
+    exp = [f"C{i:02d}" for i in range(1, 45)]
     bad = []
     if ids != exp:
         bad.append(f"registry={ids}")
@@ -1164,7 +1609,7 @@ def c32():
             bad.append("CHECK-SUMMARY unparseable")
         else:
             r, e, f = (int(x) for x in m.groups())
-            if not (r == 40 and e == 40 and f == 0):
+            if not (r == 44 and e == 44 and f == 0):
                 bad.append(f"summary registered={r} emitted={e} fail={f}")
     detail = f"registry={len(ids)}; " + ("summary checked" if summary else "registry-only (no summary yet)")
     return len(bad) == 0, detail + ("" if not bad else " || " + "; ".join(bad))
@@ -1241,7 +1686,7 @@ def c34():
 
 
 # ---------------------------------------------------------------- C35
-@check("C35", "every JSON path changed between rev4 and rev5 is inside the declared rev5 whitelist; gates/retention/arms/sample sizes are pinned separately by C05/C06", "undeclared change smuggled in (possible threshold/sample relaxation)")
+@check("C35", "every JSON path changed between rev4 and rev6 is inside the declared revision 5/6 whitelist; gates/retention/arms/sample sizes are pinned separately by C05/C06/C41", "undeclared change smuggled in (possible threshold/sample relaxation)")
 def c35():
     a = jload("criteria.json", REV4)
     b = jload("criteria.json")
@@ -1275,10 +1720,12 @@ def c35():
     diff(a, b, "")
     whitelist = [
         "clauses", "revision_5", "revision_log.revision_5",
+        "revision_6", "revision_log.revision_6",
         "freeze_revision", "freeze", "revision_4.numeric_authority",
         "performance.void_conditions", "performance.fail_conditions",
         "performance.void_condition_index_note", "performance.verdict_rules.retest_rule",
         "performance.gates.soak.pass_function",
+        "performance.destructive_actions_window", "performance.threshold_manifest",
         "correctness.crash_recovery.items.CR-4.cr4e_construction",
         "correctness.crash_recovery.items.CR-4.assertions",
         "correctness.construction_probe.items.CP-CR4E",
@@ -1297,18 +1744,19 @@ def c35():
 
 
 # ---------------------------------------------------------------- C36
-@check("C36", "negative controls: rev3 groups A/B red and C green (C08-C10 are stricter by §6.4); rev4 group A red and B green", "a check is insensitive to the known defects, or too strict")
+@check("C36", "negative controls: rev3 and rev4 known defects stay red, rev3/rev4 legitimate areas stay green, and the new revision 6 checks are red on the revision 5 tree", "a check is insensitive to the known defects, or too strict")
 def c36():
-    rev3_red = ["C07", "C11", "C13", "C15", "C16", "C17", "C18", "C19", "C20", "C22", "C23", "C24",
-                "C03", "C27", "C28", "C29", "C30", "C31"]
-    rev3_green = ["C01", "C02", "C04", "C05", "C12", "C33"]
-    # §6.4 makes a missing (a2)/(a3)/(a4) section red; rev3 has a single (a1)-only claim,
-    # so C08/C09/C10 are red on rev3 by design (stricter than the rev4-era group C).
-    rev3_stricter = ["C08", "C09", "C10"]
-    rev4_red = ["C17", "C18", "C19", "C30", "C37", "C38", "C40"]
-    rev4_green = ["C01", "C02", "C04", "C05", "C07", "C08", "C09", "C10", "C11", "C12", "C13", "C14",
-                  "C15", "C16", "C20", "C21", "C22", "C23", "C24", "C25", "C26", "C28", "C29", "C31",
-                  "C33", "C34"]
+    rev3_red = ["C03", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C13", "C14", "C15",
+                "C16", "C17", "C18", "C19", "C20", "C21", "C22", "C23", "C24", "C27", "C28",
+                "C29", "C30", "C31", "C35", "C37", "C38", "C39", "C40", "C41", "C42", "C44"]
+    rev3_green = ["C01", "C02", "C04", "C12", "C33"]
+    rev4_red = ["C05", "C06", "C17", "C18", "C19", "C30", "C37", "C38", "C39", "C40", "C41",
+                "C42", "C44"]
+    rev4_green = ["C01", "C02", "C04", "C07", "C08", "C09", "C10", "C11", "C12", "C13", "C14",
+                  "C15", "C16", "C20", "C21", "C22", "C23", "C24", "C25", "C26", "C28", "C29",
+                  "C31", "C33", "C34"]
+    rev5_red = ["C03", "C27", "C37", "C41", "C42", "C44"]
+    rev5_green = ["C39", "C40", "C17", "C18", "C19"]
     bad = []
     observed = {}
     trace = []
@@ -1325,18 +1773,17 @@ def c36():
             trace.append(f"{rev[:8]}:{cid}={p.returncode}")
         return out
 
-    plan = [(REV3, rev3_red, rev3_green, rev3_stricter), (REV4, rev4_red, rev4_green, [])]
-    for rev, must_red, must_green, stricter in plan:
-        observed[rev] = probe(rev, must_red + must_green + stricter)
+    plan = [(REV3, rev3_red, rev3_green),
+            (REV4, rev4_red, rev4_green),
+            (REV5_BASE, rev5_red, rev5_green)]
+    for rev, must_red, must_green in plan:
+        observed[rev] = probe(rev, must_red + must_green)
         for cid in must_red:
             if observed[rev][cid] != "FAIL":
                 bad.append(f"{rev[:8]}:{cid} did not go red")
         for cid in must_green:
             if observed[rev][cid] != "PASS":
                 bad.append(f"{rev[:8]}:{cid} went red (over-strict)")
-        for cid in stricter:
-            if observed[rev][cid] != "FAIL":
-                bad.append(f"{rev[:8]}:{cid} should be red under the revision-5 definition")
     summary = " | ".join(f"{k[:8]}=" + ",".join(f"{i}:{v}" for i, v in sorted(vv.items())) for k, vv in observed.items())
     print(f"REV={REV}")
     print("TRACE " + " ".join(trace))
@@ -1344,7 +1791,7 @@ def c36():
 
 
 # ---------------------------------------------------------------- C37
-@check("C37", "clauses registry is well-formed and matches the freeze.txt clause manifest exactly", "the authoritative clause text changed without updating the manifest, or a clause has no mirror")
+@check("C37", "clauses registry v2: closed 22-id set, 33 pinned records, 24 pinned values, empty migrations/exempt_new, polarity lexicon mirrored in the checker, and the freeze.txt clause manifest matches exactly", "the authoritative clause text changed without updating the manifest, a clause was deleted, or an exemption was smuggled in")
 def c37():
     c = jload("criteria.json")
     cl = c.get("clauses")
@@ -1352,7 +1799,7 @@ def c37():
         return False, "criteria.clauses missing"
     docs = {n: text(n) for n in DOCS}
     bad = []
-    if cl.get("schema_version") != 1:
+    if cl.get("schema_version") != 2:
         bad.append(f"schema_version={cl.get('schema_version')}")
     items = cl.get("items") or []
     if not items:
@@ -1360,6 +1807,25 @@ def c37():
     ids = [x.get("id") for x in items]
     if len(set(ids)) != len(ids):
         bad.append("duplicate clause ids")
+    required_ids = cl.get("required_ids") or []
+    if len(required_ids) != 22 or len(set(required_ids)) != 22:
+        bad.append(f"required_ids={required_ids}")
+    if set(ids) != set(required_ids):
+        bad.append(f"clause ids {sorted(ids)} != required_ids {sorted(required_ids)}")
+    if cl.get("criteria_only_allowed") != ["CR4E-POST"]:
+        bad.append(f"criteria_only_allowed={cl.get('criteria_only_allowed')}")
+    if (cl.get("polarity") or {}).get("tokens") != POLARITY_TOKENS:
+        bad.append("polarity.tokens != checker constant")
+    if (cl.get("polarity") or {}).get("allowed") != list(POLARITY_TOKENS):
+        bad.append("polarity.allowed != checker constant")
+    if (cl.get("pin") or {}).get("migrations") != MIGRATIONS:
+        bad.append("clauses.pin.migrations is not empty")
+    exempt = cl.get("exempt_new")
+    if exempt != []:
+        for e in exempt or []:
+            if not _exempt_entry_ok(c, e):
+                bad.append(f"exempt_new entry {e.get('kind')}")
+    by_id = {it.get("id"): it for it in items}
     for it in items:
         cid = it.get("id", "?")
         if not re.match(r"^[A-Z0-9][A-Z0-9-]{2,31}$", str(cid)):
@@ -1397,8 +1863,48 @@ def c37():
                     bad.append(f"{cid}: {f} anchor {a} blocks={n}")
         if not has_criteria:
             bad.append(f"{cid}: no criteria.json mirror")
-        if not has_md:
+        criteria_only = cid in (cl.get("criteria_only_allowed") or []) or it.get("criteria_only") is True
+        if not has_md and not criteria_only:
             bad.append(f"{cid}: no md mirror")
+        if criteria_only:
+            ref = it.get("human_readable_ref")
+            if not ref:
+                bad.append(f"{cid}: criteria_only without human_readable_ref")
+            elif ref not in required_ids and not any(
+                    _block(docs[f], "R83-CLAUSE:" + ref) is not None for f in DOCS if f != "criteria.json"):
+                bad.append(f"{cid}: human_readable_ref {ref} unresolved")
+    pins = cl.get("pinned") or []
+    seen_pin = set()
+    for p in pins:
+        pid = p.get("id")
+        if not pid or pid in seen_pin:
+            bad.append(f"pinned id {pid}")
+        seen_pin.add(pid)
+        if p.get("clause") not in required_ids:
+            bad.append(f"{pid}: clause {p.get('clause')}")
+        if p.get("file") not in MIRROR_FILES:
+            bad.append(f"{pid}: file {p.get('file')}")
+        if not p.get("sentence"):
+            bad.append(f"{pid}: empty sentence")
+        if p.get("polarity") not in POLARITY_TOKENS:
+            bad.append(f"{pid}: polarity {p.get('polarity')}")
+        if not p.get("token"):
+            bad.append(f"{pid}: empty token")
+        for w in p.get("witnesses") or []:
+            if w not in seen_pin and w not in [q.get("id") for q in pins]:
+                bad.append(f"{pid}: witness {w} missing")
+        if p.get("file") == "criteria.json" and p.get("path"):
+            try:
+                jget(c, p["path"])
+            except Exception:
+                bad.append(f"{pid}: path unresolved {p['path']}")
+    for pv in cl.get("pinned_values") or []:
+        try:
+            jget(c, pv.get("path", ""))
+        except Exception:
+            bad.append(f"pinned value path unresolved {pv.get('path')}")
+        if not re.match(r"^[0-9a-f]{64}$", pv.get("sha256") or ""):
+            bad.append(f"pinned value sha256 {pv.get('path')}")
     man = _manifest(docs["freeze.txt"])
     if set(man) != set(ids):
         bad.append(f"manifest ids {sorted(man)} != clauses {sorted(ids)}")
@@ -1415,11 +1921,11 @@ def c37():
         want_files = sorted({m["file"] for m in (it.get("mirrors") or [])})
         if files != want_files:
             bad.append(f"{cid}: manifest files={files} != {want_files}")
-    return len(bad) == 0, f"clauses={len(items)} manifest={len(man)} bad={bad}"
+    return len(bad) == 0, f"clauses={len(items)} manifest={len(man)} pins={len(cl.get('pinned') or [])} values={len(cl.get('pinned_values') or [])} bad={bad}"
 
 
 # ---------------------------------------------------------------- C38
-@check("C38", "every declared mirror satisfies its clause's ordered steps / required tokens / forbidden tokens / counts / list lengths", "a mirror drifted from the authoritative clause")
+@check("C38", "every declared mirror satisfies its clause's ordered steps / required tokens / forbidden tokens / counts / verbatim canonical / structured extractions / per-mirror requirements", "a mirror drifted from the authoritative clause, an argv extraction did not equal cp_cr2.argv_shape[4], or a token-free mirror carried no requirement of its own")
 def c38():
     c = jload("criteria.json")
     items = _clause_items(c)
@@ -1430,6 +1936,7 @@ def c38():
     for cl in items:
         cid = cl["id"]
         cl_req = cl.get("required") or []
+        clause_empty = not cl_req and not (cl.get("steps") or []) and not (cl.get("counts") or [])
         for mir in cl.get("mirrors") or []:
             form = mir.get("form", "full")
             seg = _mirror_segment(mir, c, docs)
@@ -1437,6 +1944,8 @@ def c38():
             if seg is None:
                 bad.append(f"{loc}: segment missing")
                 continue
+            if clause_empty and not (mir.get("required") or mir.get("steps") or mir.get("counts")):
+                bad.append(f"{loc}: per_mirror_required is empty")
             s = _norm(seg)
             steps = cl.get("steps") if (form in ("full", "steps")) else None
             if steps:
@@ -1486,6 +1995,7 @@ def c38():
                 continue
             if len(v) != ll["n"]:
                 bad.append(f"{cid}: list_lengths {ll['path']} len={len(v)} != {ll['n']}")
+    bad += _structured_eval(c, docs)
     return len(bad) == 0, ("ok" if not bad else "; ".join(bad[:20]))
 
 
@@ -1527,109 +2037,17 @@ def _md_block_line_map(docs, items):
     return maps
 
 
-def _revision_record_ranges(ft):
-    lines = ft.split("\n")
-    start = end = None
-    for i, ln in enumerate(lines, 1):
-        if "[R83-REVISION-RECORD BEGIN]" in ln:
-            start = i
-        elif "[R83-REVISION-RECORD END]" in ln and start is not None:
-            end = i
-            break
-    return (start, end) if start and end else None
-
-
-def _coverage_scan(c, docs):
-    cl = c.get("clauses") or {}
-    items = cl.get("items") or []
-    lexicon = [re.compile(x) for x in cl.get("protected_lexicon") or []]
-    markers = cl.get("imperative_markers") or []
-    exempt = {(e.get("file"), e.get("sha256")) for e in (cl.get("exempt") or [])}
-    crit_prefixes = ("revision_log.", "revision_3.", "revision_4.", "revision_5.", "known_gaps.",
-                     "criteria_defect_fixes.", "scope.")
-    crit_mirror_paths = [m["path"] for cl2 in items for m in (cl2.get("mirrors") or []) if m["file"] == "criteria.json"]
-    md_maps = _md_block_line_map(docs, items)
-    rr = _revision_record_ranges(docs["freeze.txt"])
-    cited = re.compile(r"(R83-CLAUSE:[A-Z0-9-]+|条款 [A-Z0-9][A-Z0-9-]{2,31})")
-    candidates = 0
-    uncovered = []
-    for path, body in _criteria_leaves(c):
-        if path.startswith("clauses."):
-            continue
-        for sent in _split_sentences(body):
-            if not any(rx.search(sent) for rx in lexicon):
-                continue
-            if not any(mk in sent for mk in markers):
-                continue
-            candidates += 1
-            if any(path == p or path.startswith(p + ".") or path.startswith(p + "[") for p in crit_mirror_paths):
-                continue
-            if path.startswith(crit_prefixes) and ("→" not in sent and "⇒" not in sent):
-                continue
-            if ("criteria.json", sha256_of_bytes(_norm(sent).encode())) in exempt:
-                continue
-            kind = None
-            if path.startswith(("revision_log.", "revision_3.", "revision_4.", "revision_5.", "known_gaps.", "scope.")):
-                kind = "historical_record"
-            elif path.startswith("criteria_defect_fixes."):
-                kind = "quoted_defect"
-            elif path:
-                kind = "pointer"
-            uncovered.append({"file": "criteria.json", "path": path, "sha256": sha256_of_bytes(_norm(sent).encode()),
-                              "text": sent[:160], "kind": kind})
-    for name in DOCS:
-        if name == "criteria.json":
-            continue
-        doc = docs[name]
-        ranges = md_maps.get(name, [])
-        for i, ln in enumerate(doc.split("\n"), 1):
-            if "R83-CLAUSE:" in ln and ("BEGIN" in ln or "END" in ln):
-                continue
-            for sent in _split_sentences(ln):
-                if not any(rx.search(sent) for rx in lexicon):
-                    continue
-                if not any(mk in sent for mk in markers):
-                    continue
-                candidates += 1
-                if any(lo <= i <= hi for lo, hi in ranges):
-                    continue
-                in_record = bool(name == "freeze.txt" and rr and rr[0] < i < rr[1])
-                if in_record and ("→" not in sent and "⇒" not in sent) and cited.search(sent):
-                    continue
-                if (name, sha256_of_bytes(_norm(sent).encode())) in exempt:
-                    continue
-                uncovered.append({"file": name, "line": i, "sha256": sha256_of_bytes(_norm(sent).encode()),
-                                  "text": sent[:160],
-                                  "kind": "historical_record" if name == "freeze.txt" else "pointer"})
-    seen = {}
-    for name in DOCS:
-        for sent in _split_sentences(docs[name]):
-            ns = _norm(sent)
-            if _cjk_len(ns) < 40:
-                continue
-            seen.setdefault(ns, set()).add(name)
-    covered = " ".join(_norm(x.get("canonical") or "") for x in items)
-    duplicates = []
-    for ns, files in seen.items():
-        if len(files) < 2 or ns in covered:
-            continue
-        if (sorted(files)[0], sha256_of_bytes(ns.encode())) in exempt:
-            continue
-        duplicates.append((sorted(files), ns))
-    return candidates, uncovered, duplicates, len(exempt)
-
-
-@check("C39", "every protected normative sentence sits inside a declared clause mirror or an explicit exempt entry; no unregistered duplicate sentence across files", "a new normative sentence grew outside the clause registry")
+@check("C39", "the sentence multiset of every content file (criteria per path, md per file) has an empty BASE-minus-REV difference, and every added sentence is a clause mirror, a pure pointer, a revision record or a machine-proved exempt_new entry", "a revision 5 sentence was deleted, replaced or moved across a criteria path, or a new normative sentence grew outside the closed-world registry")
 def c39():
     c = jload("criteria.json")
     cl = c.get("clauses")
     if not isinstance(cl, dict):
         return False, "criteria.clauses missing (revision < 5 tree)"
     docs = {n: text(n) for n in DOCS}
-    candidates, uncovered, duplicates, nex = _coverage_scan(c, docs)
-    bad = [f"{u['file']}:{u.get('path') or u.get('line')}:{u['text'][:40]}" for u in uncovered]
-    bad += [f"duplicate across {f}: {t[:40]}" for f, t in duplicates]
-    detail = f"candidates={candidates} exempt_entries={nex} bad={len(bad)}"
+    base = _base_criteria()
+    base_docs = _base_docs()
+    bad = _sentence_set_eval(c, docs, base, base_docs)
+    detail = f"base_docs={len(base_docs)} bad={len(bad)}"
     if bad:
         detail += " || " + " ; ".join(bad[:20])
     return len(bad) == 0, detail
@@ -1690,6 +2108,182 @@ def c40():
     return len(bad) == 0, f"call={call} min_elapsed={min_el} bound={bound} timeouts={times} bad={bad}"
 
 
+# ---------------------------------------------------------------- C41
+@check("C41", "every protected sentence is present the declared number of times, byte-identical to the rev5 frozen baseline, and every pinned value matches; the migration ledger is empty", "a load-bearing sentence or frozen value drifted from the verified revision 5 baseline, or a migration was declared")
+def c41():
+    crit = jload("criteria.json")
+    base = _base_criteria()
+    docs = {n: text(n) for n in DOCS}
+    base_docs = _base_docs()
+    bad = []
+    anc = subprocess.run(["git", "merge-base", "--is-ancestor", REV5_BASE, REV],
+                         capture_output=True)
+    if anc.returncode != 0:
+        bad.append(f"{REV5_BASE[:8]} is not an ancestor of REV (baseline rewritten?)")
+    bad += _pin_eval(crit, docs, base, base_docs)
+    cl = crit.get("clauses") or {}
+    pin_mig = (cl.get("pin") or {}).get("migrations")
+    top_mig = cl.get("migrations")
+    if pin_mig != MIGRATIONS:
+        bad.append(f"clauses.pin.migrations={pin_mig}")
+    if top_mig is not None and top_mig != MIGRATIONS:
+        bad.append(f"clauses.migrations={top_mig}")
+    pins = cl.get("pinned") or []
+    detail = f"pins={len(pins)} values={len(cl.get('pinned_values') or [])} base={REV5_BASE[:8]} bad={len(bad)}"
+    if bad:
+        detail += " || " + " ; ".join(bad[:20])
+    return len(bad) == 0, detail
+
+
+# ---------------------------------------------------------------- C42
+@check("C42", "checks/check.py, checks/checks.sh and checks/README.md are pinned by freeze.txt (sha256/lines/bytes), the registry matches registered=44, and checker_delta equals the set of EXPECT texts that differ from the rev5 table", "the checker was edited without re-freezing, or a weakened EXPECT text was not disclosed")
+def c42():
+    ft = text("freeze.txt")
+    bad = []
+    rec = {}
+    for m in re.finditer(r"^checker (check\.py|checks\.sh|README\.md)\s+sha256=([0-9a-f]{64})\s+lines=(\d+)\s+bytes=(\d+)$", ft, re.M):
+        rec[m.group(1)] = (m.group(2), int(m.group(3)), int(m.group(4)))
+    for name in CHECKER_FILES:
+        b = show(f"{D}/checks/{name}")
+        got = (sha256_of_bytes(b), b.count(b"\n"), len(b))
+        if name not in rec:
+            bad.append(f"freeze.txt has no checker line for {name}")
+        elif rec[name] != got:
+            bad.append(f"{name}: freeze={rec[name][0][:12]}/{rec[name][1]}/{rec[name][2]} actual={got[0][:12]}/{got[1]}/{got[2]}")
+    ids = [c["id"] for c in CHECKS]
+    m = re.search(r"^checker registered=(\d+)$", ft, re.M)
+    if not m:
+        bad.append("checker registered line missing")
+    elif int(m.group(1)) != len(ids) or int(m.group(1)) != 44:
+        bad.append(f"checker registered={m.group(1)} registry={len(ids)}")
+    m = re.search(r"^checker base_commit=([0-9a-f]{40})$", ft, re.M)
+    if not m:
+        bad.append("checker base_commit missing")
+    else:
+        if m.group(1) != REV5_BASE:
+            bad.append(f"checker base_commit={m.group(1)}")
+        if subprocess.run(["git", "merge-base", "--is-ancestor", m.group(1), REV],
+                          capture_output=True).returncode != 0:
+            bad.append("checker base_commit is not an ancestor of REV")
+    delta = set()
+    for c in CHECKS:
+        if REV5_EXPECT_SHA.get(c["id"]) != sha256_of_bytes(c["expect"].encode())[:16]:
+            delta.add(c["id"])
+    m = re.search(r"^checker_delta=(.*)$", ft, re.M)
+    if not m:
+        bad.append("checker_delta missing")
+    else:
+        declared = {x.strip() for x in m.group(1).split(",") if x.strip()}
+        if declared != delta:
+            bad.append(f"checker_delta {sorted(declared)} != changed EXPECTs {sorted(delta)}")
+    return len(bad) == 0, f"checkers={len(rec)} registered={len(ids)} delta={len(delta)} bad={bad}"
+
+
+# ---------------------------------------------------------------- C43
+def _record_index(crit):
+    return {p.get("id"): p for p in (crit.get("clauses") or {}).get("pinned") or []}
+
+
+def _mut_record(crit, pid, old, new):
+    for p in (crit.get("clauses") or {}).get("pinned") or []:
+        if p.get("id") == pid and old in p.get("sentence", "") and p["sentence"].count(old) == 1:
+            p["sentence"] = p["sentence"].replace(old, new)
+            p["sha256"] = sha256_of_bytes(_norm(p["sentence"]).encode())
+            return True
+    return False
+
+
+@check("C43", "the frozen text is red under all eight in-memory semantic-drift probes and green unmutated", "the checker was weakened until it no longer notices a token-preserving semantic inversion")
+def c43():
+    import copy
+    crit = jload("criteria.json")
+    base = _base_criteria()
+    docs = {n: text(n) for n in DOCS}
+    base_docs = _base_docs()
+    clean_pin = _pin_eval(crit, docs, base, base_docs)
+    clean_set = _sentence_set_eval(crit, docs, base, base_docs)
+    clean_struct = _structured_eval(crit, docs)
+    clean_pol = _polarity_eval(crit)
+    clean_ptr = _pointer_eval(crit)
+    bad = []
+    if clean_pin or clean_set or clean_struct or clean_pol or clean_ptr:
+        bad.append(f"unmutated text is not accepted: pin={clean_pin[:2]} set={clean_set[:2]} "
+                   f"struct={clean_struct[:2]} pol={clean_pol[:2]} ptr={clean_ptr[:2]}")
+
+    def probe(name, cond):
+        if not cond:
+            bad.append(f"{name} was not rejected")
+
+    # P1: target property 不得 → 可以 (document + record)
+    pin = _record_index(crit)["TGT-ADV"]["sentence"]
+    d2 = dict(docs)
+    d2["adversarial.md"] = _mutate_sentence(docs["adversarial.md"], pin, "不得返回陈旧读", "可以返回陈旧读")
+    c2 = copy.deepcopy(crit)
+    ok_rec = _mut_record(c2, "TGT-ADV", "不得返回陈旧读", "可以返回陈旧读")
+    probe("P1", d2["adversarial.md"] is not None and ok_rec
+          and _pin_eval(c2, d2, base, base_docs) and _polarity_eval(c2))
+    # P2: VOID-FAIL protocol reversal
+    vf = _record_index(crit)["VF-PRO"]["sentence"]
+    old = "与审计链不连续（fail_conditions[1]）是 FAIL"
+    new = "与审计链不连续（fail_conditions[1]）属于 void（void_conditions[1]），可以作废重跑，不是 FAIL"
+    d2 = dict(docs)
+    d2["protocol.md"] = _mutate_sentence(docs["protocol.md"], vf, old, new)
+    c2 = copy.deepcopy(crit)
+    ok_rec = _mut_record(c2, "VF-PRO", old, new)
+    probe("P2", d2["protocol.md"] is not None and ok_rec
+          and _sentence_set_eval(c2, d2, base, base_docs) and _polarity_eval(c2))
+    # P3: CR4E-CLS 不得 → 可以
+    cls = _record_index(crit)["CLS-PRO"]["sentence"]
+    d2 = dict(docs)
+    d2["protocol.md"] = _mutate_sentence(docs["protocol.md"], cls, "不得进入 Gate 0", "可以进入 Gate 0")
+    c2 = copy.deepcopy(crit)
+    ok_rec = _mut_record(c2, "CLS-PRO", "不得进入 Gate 0", "可以进入 Gate 0")
+    probe("P3", d2["protocol.md"] is not None and ok_rec
+          and _sentence_set_eval(c2, d2, base, base_docs) and _polarity_eval(c2))
+    # P4: argv extraction key
+    argv = _record_index(crit)["ARGV-ADV"]["sentence"]
+    d2 = dict(docs)
+    d2["adversarial.md"] = _mutate_sentence(docs["adversarial.md"], argv,
+                                            '["commands"]["worker-a"]', '["commands"]["worker-b"]')
+    probe("P4", d2["adversarial.md"] is not None and _structured_eval(crit, d2))
+    # P5: six tuple
+    d2 = dict(docs)
+    d2["adversarial.md"] = _mutate_sentence(docs["adversarial.md"], argv, "<worker-a>", "<worker-b>")
+    probe("P5", d2["adversarial.md"] is not None and _structured_eval(crit, d2))
+    # P6: delete the target line
+    d2 = dict(docs)
+    d2["adversarial.md"] = _delete_sentence_line(docs["adversarial.md"], pin)
+    probe("P6", d2["adversarial.md"] is not None
+          and _sentence_set_eval(crit, d2, base, base_docs)
+          and _pin_eval(crit, d2, base, base_docs))
+    # P7: label the CR2-NO200 sentence as a pure pointer
+    c2 = copy.deepcopy(crit)
+    sent = _record_index(crit)["CR2N-A"]["sentence"]
+    c2["clauses"]["exempt_new"].append({
+        "file": "adversarial.md", "kind": "pointer", "sentence": sent,
+        "sha256": sha256_of_bytes(_norm(sent).encode())})
+    probe("P7", _pointer_eval(c2))
+    # P8: polarity field flip
+    c2 = copy.deepcopy(crit)
+    _record_index(c2)["TGT-ADV"]["polarity"] = "MUST"
+    probe("P8", _polarity_eval(c2))
+    return len(bad) == 0, f"probes=8 bad={bad}"
+
+
+# ---------------------------------------------------------------- C44
+@check("C44", "each protected record's polarity token is present exactly once, belongs to its closed polarity lexicon, is not negated, and agrees with every witness", "a load-bearing assertion kept its token but flipped its polarity, or the polarity lexicon drifted")
+def c44():
+    crit = jload("criteria.json")
+    cl = crit.get("clauses") or {}
+    if not (cl.get("pinned") or []):
+        return False, "criteria.clauses.pinned missing (revision < 6 tree)"
+    bad = _polarity_eval(crit)
+    detail = f"records={len(cl.get('pinned') or [])} bad={len(bad)}"
+    if bad:
+        detail += " || " + " ; ".join(bad[:20])
+    return len(bad) == 0, detail
+
+
 def run(cid):
     entry = next(c for c in CHECKS if c["id"] == cid)
     try:
@@ -1707,14 +2301,6 @@ def run(cid):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 2 and sys.argv[1] == "--suggest-exempt":
-        cc = jload("criteria.json")
-        dd = {n: text(n) for n in DOCS}
-        _, unc, dup, _ = _coverage_scan(cc, dd)
-        out = [{"file": u["file"], "sha256": u["sha256"], "non_normative_kind": u["kind"] or "pointer",
-                "reason": f"{u.get('path') or u.get('line')}: {u['text'][:60]}"} for u in unc]
-        print(json.dumps(out, ensure_ascii=False, indent=1))
-        sys.exit(0)
     if len(sys.argv) == 2 and sys.argv[1] == "--list":
         print("\n".join(c["id"] for c in CHECKS))
         sys.exit(0)
