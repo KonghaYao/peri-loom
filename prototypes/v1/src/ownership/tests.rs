@@ -873,3 +873,5 @@ fn local_validation_passing_does_not_bypass_the_storage_fence() -> Result<()> {
     );
     Ok(())
 }
+
+mod session_validation_adversarial;
