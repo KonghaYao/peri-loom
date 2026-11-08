@@ -1,4 +1,4 @@
-R83 判据冻结清单（revision 4）
+R83 判据冻结清单（revision 5）
 
 round=R83
 title=本地租约撤销的决策关键子集：修正 R82 的 6 项判据缺陷后，首次执行性能 A/C/F 三臂、retention 与崩溃恢复 CR-1…CR-4（含 CR-2、CR-4e）
@@ -10,19 +10,22 @@ r80_original_branch=fix/r80-local-lease-revocation
 r80_original_commit=d8f6e20ab742d9146a926ce7709e2a339f1dc9db（必须保持不动）
 r82_verdict=NOT PASS / 不合入（docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/verdict.md；本轮不改写）
 
-revision=4
-supersedes_freeze_sha256=eead80bf6a5c630df5a1b086af9f8d68ecd7df47cf2ab522cb06b41a43bbe7db
-supersedes_frozen_at_utc=2026-11-08T09:25:17Z
-supersedes_commit=39c7fbca912596f25e798d03413b39908e2040ab
-revision_reason=independent verification of revision 3 FAIL (10 blockers + non-reproducible check system), before any measurement
+revision=5
+supersedes_freeze_sha256=798528747e9c2fc1a31398c034e1cc9ac3af2c8d11d3a308354f6e0f067ef061
+supersedes_frozen_at_utc=2026-11-08T10:25:44Z
+supersedes_commit=d981c0f370019d097a7095a1e4979c95237c28ca
+revision_reason=independent verification of revision 4 FAIL (2 blockers + 4 check gaps + 4 newly found drifts + 2 CR-4e structural gaps), before any measurement
 
-frozen_at_utc=2026-11-08T10:25:44Z
+frozen_at_utc=2026-11-08T11:12:35Z
 frozen_by=执行（execution）agent，docs-only 提交
 
-criteria.json    sha256=3a6c994a3e995c8a21b490efc6b4e6b8d598f3fc20ea703ec1f2375f3937e4ff  lines=2301  bytes=202759
-protocol.md      sha256=d39f2929b864403dc0af6d0bf1176921fd1ee7197f700a8d04bc46b6d16cb4f6  lines=286  bytes=20468
-gate0.md         sha256=c1e037bb626ef75eb81f80d82184ac58fbf3e46071805076d82907b4ac6b5010  lines=282  bytes=19536
-adversarial.md   sha256=4a1a1b74bc526fe7dfef6f496bff0bc354fe5eec7a90cc270ad7b37b947b0cc1  lines=441  bytes=35558
+criteria.json    sha256=1f7d99a3cec6310b684a5b18911afa5b0bc1a525dadee3fa2021d7561c0b2983  lines=3251  bytes=241928
+protocol.md      sha256=0709e166880dc0f3eb1a2f581b37b21a2573ff485d98a6c240ba9eca5d8a7289  lines=299  bytes=22567
+gate0.md      sha256=6e59ccd0a7981dbec45a884772919c9cb6c2397b444863404ffac30c25e98429  lines=284  bytes=19608
+adversarial.md      sha256=2f73a8b2b5161cc45c18b2ec6045ccbf0748e9ea4f6c1c95748ca91e79ff3ad5  lines=466  bytes=37336
+
+report verification-revision4.md sha256=2e0dc0524d84bb72953a86912cd0dee889db117ba50414e8e35e0b8258f9c1d0 lines=1070 bytes=58102 status=committed
+expected_report_name=R83-verification-5.md
 
 measurement_legs_at_freeze=0
 performance_legs_started=false
@@ -33,7 +36,58 @@ construction_probe_started=false
 freeze.txt 的 sha256 由协调者与验证者独立回查（与 R80/R81/R82/R83-rev3 同一处理方式）。
 
 ================================================================================
-〇、revision 4 修订记录（本次重新冻结的唯一理由）
+〇、revision 5 修订记录（本次重新冻结的唯一理由）
+================================================================================
+
+[R83-REVISION-RECORD BEGIN]
+revision 4（freeze.txt sha256 798528747e9c…，commit d981c0f3，frozen_at 2026-11-08T10:25:44Z）被独立验证判 FAIL：
+2 条阻断（条款 CR4E-CAL 与 VOID-FAIL）+ 4 类机械检查缺口 + 本次复核新发现的 4 处漂移与 2 处结构缺口。
+失败仍发生在任何测量腿之前：revision 4 的 measurement_legs_at_freeze=0，证据树里没有任何 legs/、gate0/、crash-recovery/ 产物。
+
+R5-B1  标定序列（条款 CR4E-CAL、CR4E-THR）
+       修订：按条款 CR4E-CAL 的步骤序整段重写，删去其中的「立即恢复」；两个标定阈值保留，并补入可达性依据
+       （调用预算 250 ms 导致客户端超时，错误计数 +1，汇总行耗时约 250000 µs）。正文以条款 CR4E-CAL / CR4E-THR 为准。
+       落点：cr4e_construction.calibration.procedure、CP-CR4E.commands、protocol.md §12.4、adversarial.md §3/§7、
+       freeze.txt R83-B4、KG-6.fact；C18/C19/C38/C40。
+
+R5-B2  审计链的分类（条款 VOID-FAIL）
+       修订：按条款 VOID-FAIL 把「审计链不连续」从可作废列表删除并移入不可补跑的 FAIL 条件；可作废列表由 10 项变 9 项，
+       索引前移一位（429 仍是第 2 项）。索引表见 performance.void_condition_index_note。
+       落点：performance.void_conditions/fail_conditions、verdict_rules.retest_rule、SC-28、gates.soak.pass_function、
+       protocol.md §8；C17/C38。
+
+R5-B3  正式腿的前置动作（条款 CR4E-FRM；新发现，阻断级）
+       修订：按条款 CR4E-FRM，正式腿在冻结 authority 之前必须先从控制面撤销目标库并记录回复时刻，断言
+       「撤销回复早于 t0 且不超过 100 ms」。没有撤销，CR-4b 的「未 re-grant 前 0 次 200」不可满足。
+       落点：formal.procedure/assertions、retry、if_unreachable、evidence、protocol.md §12.4、adversarial.md §3；C18/C19/C38。
+
+R5-B4  后置读的确定性（条款 CR4E-FRM；新发现）
+       修订：按条款 CR4E-FRM 的第 4–7 步，击杀后保持 authority 冻结，先做阶段 A（worker 状态为空、读确定性非 200、
+       0 次 200），再恢复 authority 做阶段 B（re-grant 后 200 且无旧行）；CR-4a 的「服务可用」按阶段 B 判定。
+       落点：formal.procedure、CR-4.assertions[5]；C18/C19/C38。
+
+R5-B5  多副本造成的四处漂移（条款 CR4E-CAL、CR4E-FRM；新发现）
+       修订：按条款 CR4E-CAL 的正文删除去噪段里残留的第二种方案、把采样周期改为按标定实测值、把增量超时收紧为 5 s、
+       把「新汇总行」的参照点统一；正文见条款 CR4E-CAL / CR4E-FRM。
+       落点：calibration.procedure、CP-CR4E.commands、numeric_authority.cr4e；C38/C40。
+
+R5-B6  机械检查不读冻结文本与用拼接子串（条款 G02-DIFF、VOID-FAIL）
+       修订：C07–C10 必须解析 G0-2 的 pathspec/计数/路径集合并与 git 三方比对；C18 逐位置独立检查、禁止拼接；
+       C19 跨位置签名与可达性；C04 对 rev≥5 严格（仅 rev3 走显式豁免表）；C05 对 rev3 与 rev4 双向比较；
+       C06 复算门禁数字并核对样本量陈述；C30 要求报告实物存在且哈希相符；新增 C37（条款清单）、C38（镜像逐位置一致）、
+       C39（受保护句覆盖与重复句）、C40（数值可达性）。
+       落点：checks/check.py、checks/README.md、本文件第五节；C32 注册表 40、C36 三段负向对照。
+
+非阻断（R5-N1…N3，正文以条款 CR4E-CAL / CR4E-FRM 为准）：
+  N1 标定第一步补「保持一个 SQL 会话打开」与「worker-b 不得有已 acquire 的库」。
+  N2 protocol.md 的报告名示例改为 R83-verification-5.md；rev4 的实际报告名 verification-revision4.md 作为历史记录登记。
+  N3 证据目录新增 verification-revision4.md（逐字节复制，sha256 2e0dc052…，1070 行 / 58,102 B）。
+[R83-REVISION-RECORD END]
+
+**覆盖的边界（必须保留）**：C39 只做**词法**覆盖——它挡不住完全避开受保护词的改写；语义守护只有 C38 的 steps/forbidden。
+
+================================================================================
+〇、revision 4 修订记录（历史记录，不再作为本轮判据）
 ================================================================================
 
 revision 3（freeze.txt sha256 eead80bf…，commit 39c7fbca，frozen_at 2026-11-08T09:25:17Z）被独立
@@ -242,22 +296,35 @@ R83-B4  CR-4e 被未授权降级为 known-gap
        **目标属性不变（缺陷 B）：本地租约失效窗口内平台不得返回陈旧读，陈旧窗上界仍是一个完整租约 TTL。**
        证据取得方式的变化不新增任何「不验证平台正确性就能满足」的 pass 条件；CONSTRUCTION_FAILED
        仍按原链传导到 UNVERIFIED（不得变成 PASS）。
-       **revision 4 起标定与正式腿分离**：
-       标定 = `kill -STOP authority` → 观察到首个 Recv-Q 增量 → **保持 STOP**（不 SIGCONT）直到该 pass 的
-       汇总行出现（`polled=1`、`errors≥1`、`revoked=0`、`elapsed_us≥200000`，且 sink 有一条
-       `command=get_database_state`、`result ∈ {error_or_early_return, unwind}`、`duration_ns≥200000000` 的事件）
-       → `SIGCONT`；标定阶段**不执行 kill -9**。
-       正式腿 = `kill -STOP` platform 与 authority → 取 `Q0 == 0` → 采样至 `Qn ≥ request_bytes`
-       → 记录 `t_inc`/`P_inc` → **立即 `kill -9` worker** → `SIGCONT`；断言 `t_kill_request < t_cont`、
-       `t_kill_done < t_cont`、`t_kill_request − t_inc ≤ 60 ms`、`P_kill == P_inc ≥ 2`，且
-       `pass = P_inc + 1` 的汇总行不存在。正式腿**不得**要求 `errors≥1`、`elapsed_us≥200000`、
-       被杀 pass 的汇总行或被杀 worker 的 sink 事件。
+       **revision 5 起标定与正式腿分离**：
+       <!-- R83-CLAUSE:CR4E-CAL BEGIN -->
+       标定 = `kill -STOP <authority_pid>` → 首个 Recv-Q 增量（`Qn > Q0`，`Q0 == 0`）→ 记录 `Q0/Qn/t_inc/P_inc` → **保持 STOP**（不发 `kill -CONT`）
+       → 该 pass 汇总行出现（`pass > P_inc`、`polled == 1`、`errors >= 1`、`revoked == 0`、`elapsed_us >= 200000`）→ `kill -CONT <authority_pid>`；
+       任一次在 **5 s**（= trigger.increment_timeout_s）内看不到增量、或在 **3 s**（= calibration.summary_timeout_s）内看不到汇总行，即标定失败
+       （恢复超时 10 s）；标定阶段**不击杀**任何进程（不发送 `kill -9`）。
+       <!-- R83-CLAUSE:CR4E-CAL END -->
+       <!-- R83-CLAUSE:CR4E-THR BEGIN -->
+       标定阈值（可达且只在保持 STOP 时成立）：`polled == 1`、`errors >= 1`、`revoked == 0`、`elapsed_us >= 200000`；sink 事件 `command="get_database_state"`、
+       `result ∈ {error_or_early_return, unwind}`、`duration_ns >= 200000000`。
+       <!-- R83-CLAUSE:CR4E-THR END -->
+       <!-- R83-CLAUSE:CR4E-DNS BEGIN -->
+       去噪只允许**方案 P**：t0 之前 `kill -STOP <platform_pid>`；**禁止**用 `lsof` 或任何端口集合过滤做归属（revision 3 的方案 A 已删除）。
+       <!-- R83-CLAUSE:CR4E-DNS END -->
+       <!-- R83-CLAUSE:CR4E-FRM BEGIN -->
+       正式腿 = authority 控制面 revoke（记录 `t_revoke_reply`）→ `kill -STOP` platform 与 authority（≤100 ms）→ 取 `Q0 == 0`
+       → 采样至 `Qn >= request_bytes` → 记录 `t_inc`/`P_inc` → **立即 `kill -9` worker** → `kill -CONT` platform（保持 authority STOP）
+       → 要求 `P_kill == P_inc ≥ 2`；并证明 `pass = P_inc + 1` 的汇总行不存在 → 阶段 A（替代 worker、`databases == []`、读非 200、0 次 200）
+       → `kill -CONT` authority → 阶段 B（re-grant 后 200 且无旧行）。断言 `t_kill_request < t_cont`、`t_kill_done < t_cont`、
+       `t_kill_request − t_inc ≤ 60 ms`。正式腿**不得**要求 `errors>=1`，**不得**要求 `elapsed_us >= 200000`，**不得**要求被杀 pass 的汇总行或被杀 worker 的 sink 事件。
+       <!-- R83-CLAUSE:CR4E-FRM END -->
        不依赖 delay/sample/Q̂（sample 含墙钟纳秒，revision 2 的 delay(p)=I×(800+p%201)/1000 不可计算）。
        调用预算（PASS_BUDGET=500 ms、CALL_BUDGET=250 ms、tick=100 ms）只用于解释
        「增量后 60 ms 内击杀必在 250 ms call budget 内」与标定期望 elapsed_us ≥ 200000。
-       失败分类（唯一口径）：标定不成立 ⇒ CP-CR4E CONSTRUCTION_FAILED ⇒ round=NOT_PROVEN，reason 双写
-       {construction_failed, not_run}；标定成立但正式腿 3 次都没命中 ⇒ CR-4e UNVERIFIED ⇒
-       round=NOT_PROVEN(correctness_unverified)。
+       <!-- R83-CLAUSE:CR4E-CLS BEGIN -->
+       失败分类（唯一口径）：标定不成立（或 revoke/STOP 前置在 5 次上限内无法满足） ⇒ CP-CR4E CONSTRUCTION_FAILED ⇒ round=NOT_PROVEN，reason 双写
+       {construction_failed, not_run}，不得进入 Gate 0；标定成立但正式腿 3 次都没命中 ⇒ CR-4e UNVERIFIED ⇒
+       round=NOT_PROVEN(correctness_unverified)，不得改判报告项或 known-gap。
+       <!-- R83-CLAUSE:CR4E-CLS END -->
        落点：CR-4.assertions 第 5/6 条 + cr4e_construction（calibration/formal）；CP-CR4E；
        adversarial.md §3 CR-4e 与 §7 CP-CR4E；protocol.md §12.4；KG-6；SC-26；
        revision_4.numeric_authority.cr4e。声明：不使用探针二进制（probe_only=false）。
@@ -567,7 +634,7 @@ R83-LD10（**revision 3 新增，协调者在零测量腿时批准，R3-CC2**）
     落点：CP-CR3.commands 第 0/6 步与 success_criteria；CR-3.if_unreachable；KG-16；SC-30。
 
 ================================================================================
-五、机械检查（revision 4：可执行，不再有手写 PASS 表）
+五、机械检查（revision 5：40 条可执行检查，不再有手写 PASS 表）
 ================================================================================
 
 revision 3 在本节放过一张手写的 `[PASS]` 清单（含「34 PASS / 0 FAIL」的汇总）。该表**不是检查**：
@@ -575,15 +642,26 @@ revision 3 在本节放过一张手写的 `[PASS]` 清单（含「34 PASS / 0 FA
 改为指向上游证据：
 
 - 检查入口：`checks/checks.sh`（唯一入口；按 `check.py --list` 逐条执行，PASS/FAIL 只由退出码决定）。
-- 检查实现：`checks/check.py`（C01…C36；只读 `git show <REV>:<path>`，不读工作区、不写仓库）。
+- 检查实现：`checks/check.py`（C01…C40；只读 `git show <REV>:<path>`，不读工作区、不写仓库）。
 - 原始输出：`checks/raw/<ID>.log`（每条含 `EXPECT:` / `OBSERVED:` / `RESULT:`）。
 - 汇总：`checks/raw/CHECK-SUMMARY`，格式 `CHECK-SUMMARY registered=<n> emitted=<n> fail=<n>`；
-  revision 4 要求 `registered == emitted == 36` 且 `fail == 0`（C32 自证）。
-- 实跑记录：`checks/output-rev4.txt`；负向对照（同一组检查在 revision 3 上必须红）：`checks/output-rev3-control.txt`。
+  revision 5 要求 `registered == emitted == 40` 且 `fail == 0`（C32 自证）。
+- 实跑记录：`checks/output-rev5.txt`；负向对照：`checks/output-rev4-control.txt`（revision 4 树，必须红 C17 C18 C19 C30 C37 C38 C40）与
+  `checks/output-rev3-control-rev5.txt`（revision 3 树）。revision 4 的历史转录 `checks/output-rev4.txt` 与
+  `checks/output-rev3-control.txt` 原样保留，不得覆盖，也不得作为 rev5 的判决依据。
 - 每条检查的「查什么 / 命令 / 期望 / 失败含义」见 `checks/README.md`。
 
 **任何手写的 `[PASS]` 行都不是检查结果**，不得引用为证据；`revision3-checks.txt` 原样保留，
 只作为「不可信检查体系」的证据。
+
+revision 5 的检查体系 = 40 条可执行检查（C01…C40），入口仍是 `checks/checks.sh`，PASS/FAIL 只由 `check.py <ID>` 的退出码决定。新增：
+
+- C37 条款清单：`criteria.clauses` 与 `freeze.txt` 的 `clause <ID> sha256=… mirrors=… files=…` 双向相等。
+- C38 镜像一致：四个 md 文件的 R83-CLAUSE 块与 criteria 内镜像必须与 canonical 的 steps/required/forbidden/counts/list_lengths 一致；禁止跨位置拼接。
+- C39 覆盖：含受保护词 + 祈使标记的句子必须被条款镜像覆盖或登记在 `clauses.exempt[]`；跨文件逐字重复的长句同样必须被覆盖。
+- C40 数值：`min_elapsed_us == 0.8 × call_budget_ms × 1000`、`sink_duration_ns_min == 1000 × min_elapsed_us`、`60+60 ≤ 120 < 250 ≤ 500`、`5 s > 2 × interval`，以及三个超时在每一处标定镜像里一致。
+
+检查的原始输出仍在 `checks/raw/<ID>.log`（EXPECT/OBSERVED/RESULT），汇总 `registered==emitted==40`。
 
 ================================================================================
 六、不可宣称项（与 criteria.json / protocol.md 一致）
@@ -602,13 +680,50 @@ revision 3 在本节放过一张手写的 `[PASS]` 清单（含「34 PASS / 0 FA
 七、变更控制
 ================================================================================
 
-- 本目录五文件（criteria.json、protocol.md、gate0.md、adversarial.md、freeze.txt）在 revision 4
+- 本目录五文件（criteria.json、protocol.md、gate0.md、adversarial.md、freeze.txt）在 revision 5
   冻结后只读。
 - 执行期间任何偏离写入 `deviations.md`，并在结论里显式降级；不得回写本文件或四个内容文件。
-- 若必须修改判据（例如发现新的不可达断言），只能回到协调者重写并**重新冻结**（revision 5），
+- 若必须修改判据（例如发现新的不可达断言），只能回到协调者重写并**重新冻结**（revision 6），
   旧冻结记录整体作废、重新给 measurement_legs_at_freeze=0 并重新计时。
-- revision 1（sha256 d4f1b61f…，commit 34abde9e）、revision 2（sha256 f78c96b7…，commit 11a61a4a）
-  与 revision 3（sha256 eead80bf…，commit 39c7fbca）的冻结记录保留在 git 历史中作证据，
-  但**不再作为本轮判据**；任何引用都必须注明 revision 号。
+- revision 1（sha256 d4f1b61f…，commit 34abde9e）、revision 2（sha256 f78c96b7…，commit 11a61a4a）、
+  revision 3（sha256 eead80bf…，commit 39c7fbca）与 revision 4（sha256 79852874…，commit d981c0f3）的冻结记录
+  保留在 git 历史中作证据，但**不再作为本轮判据**；任何引用都必须注明 revision 号。
 - 验证/复验报告的落点遵守 §〇 的「落点规则」：唯一文件名、必须在 `docs/performance-review/<round>/` 内、
   不得复用 `verification-report.md` 或任何跨轮通用名、不得覆盖旧报告。
+
+================================================================================
+八、条款清单与权威镜像（revision 5）
+================================================================================
+
+条款的**唯一权威文本**是 `criteria.json` 的 `clauses.items[*].canonical`；本节为每条条款登记清单行与镜像块。
+清单行格式：`clause <ID> sha256=<normalized(canonical) 的 sha256> mirrors=<n> files=<csv>`（C37 双向比对）。
+
+clause AM05-JDG sha256=3010ce2c021954e28daab9f6840d360719cb0b5e28aaed17bd8113f80a8541ba mirrors=2 files=adversarial.md,criteria.json
+clause AM12-FB sha256=f520e3241c361369756a35a8fb164f42c2897146f38f9b03ee2db00d85ed085b mirrors=4 files=adversarial.md,criteria.json
+clause CPCR2-ARGV sha256=a8cca1a0ad48bd25ffbf7d5e455cce5a132de587704d0baf948380a3e0a22e9f mirrors=4 files=adversarial.md,criteria.json
+clause CR4E-CAL sha256=ab0306c5363bf2e258fcd9452a47544f967113d748e6e8e28dee9148f5310a76 mirrors=6 files=adversarial.md,criteria.json,freeze.txt,protocol.md
+clause CR4E-CLS sha256=a8ccb388460150aa9a820a9634a32a73d0fbdfd0ae2802892d8b081783dc8eab mirrors=6 files=adversarial.md,criteria.json,freeze.txt,protocol.md
+clause CR4E-DNS sha256=62ed1cea3373db75025d889dabeade90df99677c08b79e938343717633647d4f mirrors=5 files=adversarial.md,criteria.json,freeze.txt,protocol.md
+clause CR4E-FRM sha256=11d0bb905925a0e89a84e6d739abc9f6596c7fb6c528f1558518404e5321e422 mirrors=6 files=adversarial.md,criteria.json,freeze.txt,protocol.md
+clause CR4E-THR sha256=92e7c06a5dfa73219a2c0c10ecefdcc4ed20b54f955372cebffd937068a40be5 mirrors=8 files=adversarial.md,criteria.json,freeze.txt,protocol.md
+clause G02-DIFF sha256=61f2705471c8dc2d0debbbeb640a5d308fab335625e6927d7ff145bd5c5a5990 mirrors=5 files=criteria.json,freeze.txt,gate0.md
+clause UNV-CHAIN sha256=0cbeecafaff115f81958a551f3308440fd67b8de292afdd752be23f1a4cff928 mirrors=6 files=adversarial.md,criteria.json,freeze.txt,protocol.md
+clause VOID-FAIL sha256=326cea1df58d68406d6a03839c365e93c097fabaeb6d236bd6d6218385b56467 mirrors=8 files=criteria.json,freeze.txt,protocol.md
+镜像块用 `[R83-CLAUSE:<ID> BEGIN]` / `[R83-CLAUSE:<ID> END]` 标记；C38 逐块检查 steps/required/forbidden/counts/list_lengths。
+
+[R83-CLAUSE:G02-DIFF BEGIN]
+G0-2 的 diff 机械检查：(a1) `-- prototypes/v1/src` 恰好 6 项、(a2) `-- prototypes/v1/tests` 恰好 3 项、
+(a3) `-- prototypes/v1/platform` 恰好 3 项、(a4) 无 pathspec 的全仓 diff 恰好 12 项 = 三者并集；
+(b) `provider.rs` 只有两个 hunk（`@@ -4 +4,3 @@` 与 `@@ -122,0 +125,25 @@`），覆盖 125–149，合计 28 条 `+`、1 条 `-`；
+不得写成 132-150，也不得写成「恰好 9 项」。
+[R83-CLAUSE:G02-DIFF END]
+
+[R83-CLAUSE:VOID-FAIL BEGIN]
+429 / 配额拒绝属于 void（`void_conditions[1]`），可作废重跑，不属于 FAIL；5xx / `outcome_unknown` / 503 / `audit_unavailable` 在 `fail_conditions[0]`，
+审计链不连续在 `fail_conditions[1]`，两者都是 **FAIL、不是 void**，不得补跑洗掉。响应字节不符（掩码 `query_duration_ms`）仍是可作废条件（`void_conditions[4]`）。
+[R83-CLAUSE:VOID-FAIL END]
+
+[R83-CLAUSE:UNV-CHAIN BEGIN]
+UNVERIFIED 不是 PASS：construction probe 判 CONSTRUCTION_FAILED（reason 双写 `construction_failed` 与 `not_run`）或可达层执行不了
+（reason `correctness_unverified`）都使 round = **NOT_PROVEN**，不得合入，也不得改判报告项。
+[R83-CLAUSE:UNV-CHAIN END]

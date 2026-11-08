@@ -96,6 +96,7 @@ trace 行本身没有时间戳。需要时点时，用同一 pass 的 `get_datab
      request id 集合内；
   4. A 臂在同一 burst（20 条 F1）下 `validate_session ≈ 1.0/请求`（±10%）——仪器有效性对照；
   5. `get_database_state` 的 `duration_ns`：p50 ≤ 10 ms、p95 ≤ 50 ms、`result=ok` ≥ 99%；
+  <!-- R83-CLAUSE:G02-DIFF BEGIN -->
   6. **候选 diff 的每一处生产代码改动都落在复核路径上**（任一不成立 ⇒ G0-2 FAIL）：
      (a1) `git diff --name-only 5f811433 e5607b14 -- prototypes/v1/src`（`LC_ALL=C sort`）恰好 6 项：
           `prototypes/v1/src/authority_rpc/provider.rs`、`prototypes/v1/src/ownership.rs`、
@@ -113,6 +114,7 @@ trace 行本身没有时间戳。需要时点时，用同一 pass 的 `get_datab
           125 空行、126–131 doc、132 签名、149 闭合），合计 28 条 `+`、1 条 `-`；
           除 import 的 3 条外其余 `+` 行全在 125–149；
      (c) `git diff --stat … -- prototypes/v1/src/ownership/provider.rs prototypes/v1/src/ownership/context.rs prototypes/v1/src/session` 为空（必须用完整路径：相对路径从仓库根执行会因路径不存在而给出空输出，形成假通过）。
+  <!-- R83-CLAUSE:G02-DIFF END -->
 - **窗口性风险与处理**：`validate_lease` 有第二个调用点——`open_store`
   （`src/authority_rpc/provider.rs:163`[cand]；base `e7242ea0` 为 `:136`）也会调它，而 sink 的 parent 取自线程局部
   `CONTEXT.request_id`（`src/slow_diagnostics/rpc_link.rs:84-87`），所以加载期间发生的

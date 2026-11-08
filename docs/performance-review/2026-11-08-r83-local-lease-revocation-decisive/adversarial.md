@@ -95,6 +95,7 @@
   `PERI_NATIVE_GATE_TRACE=1`**——否则 `NATIVE_LEASE_EXPIRED` 不打印，断言 5 无法判定，
   本条直接判 PARTIAL（reporting gap）。
 - 断言：
+  <!-- R83-CLAUSE:AM05-JDG BEGIN -->
   1. 复核 pass 全部报 `errors>0` 且 `revoked=0`；
   2. ledger 每库只打印一条 `outcome=error`，且不出现 `pass_failed` 行；
   3. 同一会话的读在本地 deadline 前继续成功；
@@ -107,6 +108,7 @@
      **`count(NATIVE_LEASE_EXPIRED) ≥ 1` 且 `count(outcome=revoked) = 0`**：前者必须出现，
      后者必须不出现；两者不是同一份证据里的并列项，也不互为前提。**不得**要求两者同时出现，
      也不得把它们写成合取判定。`markers.json` 落盘两个行号数组。
+  <!-- R83-CLAUSE:AM05-JDG END -->
 - FAIL：authority 不可达导致本地撤销（撤销风暴）；出现 `pass_failed`；
   **只记录平台固定文案而不记 worker 文本**；把 `reason=expired` 当成必须出现的文本。
 
@@ -162,11 +164,13 @@
      **全部**差异落在 `__TEXT,__go_buildinfo` 段内时，改判等价断言 =「两侧 `__TEXT,__text` 段字节相同」
      且「两侧非测试 Go 生产源码 diff 为空」；差异越出 `__go_buildinfo` ⇒ 本条 **FAIL**（真实代码差异）。
      三种结果都要把段表与差异偏移落进 `binaries.json`。
+<!-- R83-CLAUSE:AM12-FB BEGIN -->
 - FAIL：写语句在撤销后仍被派发；窗口内的写落库；提交期未知结果的分类或隔离行为变化；
   base 与候选的平台二进制 sha256 不等**且未按上面的段级 fallback 判为等价**。
   sha256 不等时**必须**先按 fallback 归因（`cmp -l` + `otool -l` 段表 + 非测试 Go 源码 diff），
-  只有「差异越出 `__go_buildinfo`」或「三项条件任一不成立」才判 FAIL；
+  只有「差异越出 `__go_buildinfo`」或「`__TEXT,__text` 段字节不同」或「三项条件任一不成立」才判 FAIL；
   归因工具失败（工具链不一致等）回协调者重新冻结，不得就地退回「diff 不触及 Go 生产代码」。
+<!-- R83-CLAUSE:AM12-FB END -->
 - 可达性限制：**「失效恰好落在提交期」的 fence 半场在 E2E 不可构造**（Go 侧无 `append_wal` 门），
   故降为 Go 单元层（KG-5）；这是构造限制，不是实现缺陷。
 
@@ -283,31 +287,41 @@
     （authority 侧 `127.0.0.1:<AUTH_PORT>` 全部 ESTABLISHED 连接的 `sum(Recv-Q)`），此后按标定第 1 项
     的采样周期（中位 ≤40 ms、p95 ≤60 ms、max ≤80 ms）重取 `Qn`；`Q0 == 0`；标定循环 1 首次 `Qn > 0`
     触发，循环 2–3 与正式腿要求 `Qn ≥ request_bytes`；
+  <!-- R83-CLAUSE:CR4E-DNS BEGIN -->
   - 去噪**只允许方案 P**：t0 前 `kill -STOP <platform_pid>`（controller/broker 静默；worker 不受影响，
-    击杀后立即 SIGCONT）。**禁止用 `lsof` 做归属或端口集合证据**（未 accept() 的连接会漏列、归属不稳定）；
+    击杀后立即 SIGCONT）。**禁止用 `lsof` 做归属或端口集合证据**（未 accept() 的连接会漏列、归属不稳定；revision 3 的方案 A 已删除）；
+  <!-- R83-CLAUSE:CR4E-DNS END -->
   - 复核命令是 `get_database_state`（`src/authority_rpc/provider.rs:132-149` 的 `database_state`），
     **不是 `validate_lease`**（后者有 4 个 worker 侧生产调用点：`open_store`、`fresh_deadline`、
     key broker、import CLI；pass 从不发它）。
 - 构造（**标定与正式腿分离**）：
+  <!-- R83-CLAUSE:CR4E-CAL BEGIN -->
   - 标定：起栈（`interval=1000`、`PERI_NATIVE_GATE_TRACE=1`、**恰好 1 个库** resident 且保持一个 SQL 会话打开）
     → 采样保真（20 次）→ 静默普查（platform SIGSTOP 5 s，只允许 `get_database_state`）→ 每个循环
-    `kill -STOP` authority → 取 `Q0 == 0` → 采样至触发 → **保持 STOP** 直到该 pass 汇总行出现
-    （`polled=1`、`errors≥1`、`revoked=0`、`elapsed_us≥200000`，且 sink 有一条
-    `event="authority_rpc_link"`、`command=get_database_state`、`result ∈ {error_or_early_return, unwind}`、
-    `duration_ns ≥ 200000000` 的事件）→ `kill -CONT` authority；3/3 命中；**标定阶段不执行 `kill -9`**。
-  - 正式腿：`kill -STOP` platform 与 authority → 取 `Q0 == 0` → 采样至 `Qn ≥ request_bytes`
-    → 记录 `t_inc` 与 `P_inc`（同一次采样里最大已打印 pass，要求 ≥2）→ **立即 `kill -9` worker**
-    （记录 `t_kill_request`、`t_kill_done`）→ `kill -CONT` authority → `kill -CONT` platform
-    → 读被杀 worker stderr 的 `P_kill = max(pass)`，要求 `P_kill == P_inc` 且 `pass = P_inc + 1` 的汇总行不存在
-    → `kill.json` 完整落盘 → 按 a–d 口径验证重启后的行为。
+    `kill -STOP` authority → 取 `Q0 == 0` → 采样至触发（循环 1 `Qn > 0`，循环 2–3 `Qn ≥ request_bytes`）→ 记录 `P_inc` → **保持 STOP** 直到该 pass 汇总行出现
+    （`polled == 1`、`errors >= 1`、`revoked == 0`、`elapsed_us >= 200000`）→ `kill -CONT` authority；3/3 命中；**标定阶段不执行 `kill -9`**。
+  <!-- R83-CLAUSE:CR4E-CAL END -->
+  <!-- R83-CLAUSE:CR4E-THR BEGIN -->
+  - 标定阈值（唯一权威）：`polled == 1`、`errors >= 1`、`revoked == 0`、`elapsed_us >= 200000`；sink 事件 `command="get_database_state"`、`result ∈ {error_or_early_return, unwind}`、`duration_ns >= 200000000`。
+  <!-- R83-CLAUSE:CR4E-THR END -->
+  <!-- R83-CLAUSE:CR4E-FRM BEGIN -->
+  - 正式腿：authority 控制面 `revoke(expected_epoch=当前)`（记录 `t_revoke_reply`）→ `kill -STOP` platform 与 authority（≤100 ms）→ 取 `Q0 == 0` → 采样至 `Qn >= request_bytes`
+    → 记录 `t_inc` 与 `P_inc`（同一次采样里最大已打印 pass，要求 `P_inc ≥ 2`）→ **立即 `kill -9` worker**
+    （记录 `t_kill_request`、`t_kill_done`）→ `kill -CONT` platform（保持 authority STOP）
+    → 读被杀 worker stderr 的 `P_kill = max(pass)`，要求 `P_kill == P_inc`；且 `pass = P_inc + 1` 的汇总行不存在
+    → 阶段 A：替代 worker `databases == []`、读确定性非 200、0 次 200 → `kill -CONT` authority → 阶段 B：re-grant 后 200 且无旧行
+    → `kill.json` 完整落盘 → 按 a–d 口径验证重启后的行为；断言 `t_kill_request − t_inc ≤ 60 ms`。
+  <!-- R83-CLAUSE:CR4E-FRM END -->
+<!-- R83-CLAUSE:CR4E-FRM-I BEGIN -->
 - 断言：① CP-CR4E = CONSTRUCTED（3/3，含采样保真、静默普查、阻塞证明三组；任何一组不成立是
   `CONSTRUCTION_FAILED`，不是重试）；② 正式腿触发是 `Q0 == 0` 且 `Qn ≥ request_bytes`，
-  `kill.json` 含 Q0/Qn/request_bytes/t_inc/P_inc/t_kill_request/t_kill_done/t_cont；
+  `kill.json` 含 Q0/Qn/request_bytes/t_inc/P_inc/t_kill_request/t_kill_done/t_revoke_reply/t_cont；
   ③「在途且未完成」：`t_kill_request < t_cont`、`t_kill_done < t_cont`、`t_kill_request − t_inc ≤ 60 ms`，
-  且标定采样 p95 ≤60 ms ⇒ 写入→击杀 ≤120 ms < call budget 250 ms；④ `P_kill == P_inc ≥ 2`；
+  且标定采样 p95 ≤60 ms ⇒ 写入到击杀 ≤120 ms < call budget 250 ms；④ `P_kill == P_inc ≥ 2`；
   ⑤ 重启后 a–d 成立。
-- 正式腿**不得**要求 `errors≥1`、`elapsed_us ≥ 200000`、被杀 pass 的汇总行或被杀 worker 的 sink 事件
-  （被 SIGKILL 的进程不会写 Drop 事件）；`errors`/`elapsed_us` 只属于标定。
+- 正式腿**不得**要求 `errors≥1`，**不得**要求 `elapsed_us >= 200000`，**不得**要求被杀 pass 的汇总行或被杀 worker 的 sink 事件
+  （被 SIGKILL 的进程不会写 Drop 事件）；正式腿不得引用 `errors` 与 `elapsed_us`（它们只属于标定）。
+<!-- R83-CLAUSE:CR4E-FRM-I END -->
 - 不可达处理（两种情形，不得混写）：
   ① **标定不成立**（采样保真 / 静默普查 / 阻塞证明 / request_bytes 一致性任一失败）⇒
      `CP-CR4E` 的 `CONSTRUCTION_FAILED` ⇒ round = NOT_PROVEN，reason 双写 `{construction_failed, not_run}`，
@@ -356,6 +370,7 @@
 - 汇总文件：`adversarial/adversarial-results.json` 与 `crash-recovery/cr-results.json`，
   每项含 `id`、`status`、`assertions[]`、`evidence[]`、`deviation`。
 - 任一 `PARTIAL` / `UNVERIFIED` ⇒ correctness 不得为 PASS；任一 `FAIL`（安全不变量被破）⇒ round = FAIL。
+<!-- R83-CLAUSE:UNV-CHAIN BEGIN -->
 - **round 合成**（`criteria.json` 的 `verdict.round_rules`）：correctness = **UNVERIFIED** 且
   performance = PASS ⇒ round = **NOT_PROVEN（reason = `correctness_unverified`）**，
   **不得合入**。这条覆盖「performance 已过但 correctness 没证到」的格子，避免出现无结论的空白。
@@ -364,6 +379,7 @@
 - **没跑不等于通过**：构造失败或 Gate 0 未全 PASS 时 performance 根本不会开跑，performance 记
   `NOT_PROVEN（not_run）`；round 由 `construction_failed`/`correctness_unverified` 与 `not_run`
   两个 reason 共同给出 NOT_PROVEN（correctness=FAIL 时则为 FAIL）。
+<!-- R83-CLAUSE:UNV-CHAIN END -->
 
 ---
 
@@ -377,6 +393,7 @@ round 记 NOT_PROVEN，reason 双写 `{construction_failed, not_run}`（此时 p
 ### CP-CR2（服务 CR-2）
 
 - 目标：证明「`SIGSTOP` authority + 用 launcher 记录的 argv 起替代 worker」真的可执行。
+<!-- R83-CLAUSE:CPCR2-ARGV BEGIN -->
 - 命令：正常起栈（`interval=50`、trace 开）→ 从 `<run-dir>/launcher-startup-attempt.json` 取该 worker 的
   六元组（`[<rust>, "owned-worker", "http://<authority>", <cache>, <worker-a>, <address>]`）。该文件是
   `{payload, mac}` **信封**（`dev.py:597-602` 的 `signed_owned_identity`、写入点 `:2140-2143`）：
@@ -390,6 +407,7 @@ round 记 NOT_PROVEN，reason 双写 `{construction_failed, not_run}`（此时 p
   用六元组直接起替代 worker（不过 launcher clean gate）→ 用 **control token** 调 `POST /control`
   取 `get_worker_state`（body 见 `criteria.json` 的 `cp_cr2.state_command`），同时对平台发一次
   `/v1/sql/open` + `/v1/sql/query` 观察读。
+<!-- R83-CLAUSE:CPCR2-ARGV END -->
 - 成功判据：**阶段 A**（authority 冻结、re-grant 之前）替代 worker 在 ≤10 s 内监听其 address；
   `get_worker_state` 返回 200 且 `databases == []`（替代 worker 没有 ownership context，
   `src/ownership/runtime.rs:184`、`:271-300`）；那次读返回一个**确定的非 200 状态码**
@@ -429,13 +447,20 @@ round 记 NOT_PROVEN，reason 双写 `{construction_failed, not_run}`（此时 p
   用 `get_worker_state` 断言 `databases` 长度 == 1 且 `mode ∈ {writer, readonly}`）→ 采样保真 20 次
   （中位 ≤40 / p95 ≤60 / max ≤80 ms）→ 静默普查（`kill -STOP` platform 5 s，只允许
   `event="authority_rpc_link"` 且 `command=get_database_state` 的事件，`dropped==0`、`write_errors==0`）
-  → 每个循环 `kill -STOP` authority → 取 `Q0 == 0` → 采样至触发 → **保持 STOP** 直到该 pass 汇总行出现
-  （`pass > P_prev`、`polled=1`、`errors≥1`、`revoked=0`、`elapsed_us≥200000`，且 sink 有一条
-  `command=get_database_state`、`result ∈ {error_or_early_return, unwind}`、`duration_ns≥200000000` 的事件）
+  <!-- R83-CLAUSE:CR4E-CAL-7 BEGIN -->
+  → 每个循环 `kill -STOP` authority → 取 `Q0 == 0` → 采样至触发（循环 1 `Qn > 0`，循环 2–3 `Qn ≥ request_bytes`）→ 记录 `P_inc` → **保持 STOP** 直到该 pass 汇总行出现
+  （`pass > P_inc`、`polled == 1`、`errors >= 1`、`revoked == 0`、`elapsed_us >= 200000`）
   → 记录峰值 `Qn_peak` 并校验 `request_bytes` 三次相同 → `kill -CONT` authority → 10 s 内出现
   `errors==0` 的新汇总行且 `get_worker_state` 200 → 3/3 命中。**标定阶段不执行 `kill -9`。**
+  <!-- R83-CLAUSE:CR4E-CAL-7 END -->
+  <!-- R83-CLAUSE:CR4E-THR-7 BEGIN -->
+  标定阈值（唯一权威）：`polled == 1`、`errors >= 1`、`revoked == 0`、`elapsed_us >= 200000`；sink 事件 `command="get_database_state"`、`result ∈ {error_or_early_return, unwind}`、`duration_ns >= 200000000`。
+  <!-- R83-CLAUSE:CR4E-THR-7 END -->
 - 成功判据：3/3 命中且每次 `Qn > 0`（循环 1）/ `Qn ≥ request_bytes`（循环 2–3）有记录；采样保真与静默普查
   全部成立；每次命中的汇总行满足上述字段；无 `pass_failed`；`request_bytes` 三次相同且 >0。
+<!-- R83-CLAUSE:CR4E-CLS BEGIN -->
 - 失败：`CONSTRUCTION_FAILED` ⇒ CR-4e 走情形 1（round = NOT_PROVEN，reason 双写
-  `{construction_failed, not_run}`），不得进入 Gate 0。**不得**为此新增任何延迟注入开关或探针二进制，
+  `{construction_failed, not_run}`），不得进入 Gate 0；标定成立但正式腿 3 次都没命中 ⇒ CR-4e = `UNVERIFIED` ⇒
+  round = NOT_PROVEN（`correctness_unverified`）。**不得**为此新增任何延迟注入开关或探针二进制，
   也不得回退到 `delay(pass)` 的时间预测。
+<!-- R83-CLAUSE:CR4E-CLS END -->

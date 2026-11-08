@@ -35,7 +35,7 @@
 | fixture | `docs/performance-review/2026-11-04-r56-cursor-page-pipeline/fixture/seed_fixture.py`，sha256 `092c2ad78024084cc9364de6b7710276e2fd04a03a552cc61dd1699f86626210`；201 threads / 8,625 messages / 20,177,069 chars / list_threads=40 |
 | 配额 | 平台默认、不放宽：`max_sessions=16`、`max_concurrent=100`、`requests_per_second=500`、`max_result_bytes=4 MiB`、`max_sql_bytes=65536` |
 | 耐久 | `audit_file_v1`；v2 `completion_journal` 不覆盖（KG-12） |
-| 报告落点 | 每份验证/复验报告必须使用**唯一文件名** `<round>-verification-<revision>.md`；本轮 rev4 的复验报告为 `verification-r83-rev4.md`。**禁止** `verification-report.md`、`verification.md` 或任何跨轮通用名；正式证据必须落在 `docs/performance-review/<round>/`，`/tmp` 只作中转，`.peri/` 只作草稿（`.gitignore:31` 整目录忽略、无 git 历史）。任何重新生成都写新文件名，不得覆盖旧报告。 |
+| 报告落点 | 每份验证/复验报告必须使用**唯一文件名** `<round>-verification-<revision>.md`；本轮 rev5 的复验报告为 `R83-verification-5.md`；revision 4 的实际报告名是 `verification-revision4.md`（已逐字节入库作历史证据）。**禁止** `verification-report.md`、`verification.md` 或任何跨轮通用名；正式证据必须落在 `docs/performance-review/<round>/`，`/tmp` 只作中转，`.peri/` 只作草稿（`.gitignore:31` 整目录忽略、无 git 历史）。任何重新生成都写新文件名，不得覆盖旧报告。 |
 
 每条腿开始与结束各核一次平台/worker 二进制 sha256；不符即作废该腿。
 
@@ -174,8 +174,9 @@ void 条件见 `criteria.json` 的 `performance.void_conditions`。命中即：
 
 同一 `(scenario, arm, round)` 槽位最多 2 次重跑（共 3 次尝试）；第 3 次仍作废 ⇒ 该场景
 NOT_PROVEN（`void_exhausted`）。**性能数值不达阈值不得通过补跑重判。**
-**429 / 配额拒绝属于 void，不属于 FAIL**；5xx / `outcome_unknown` / 审计链断裂是 FAIL，不得靠补跑洗掉
-（`criteria.json` 的 `verdict_rules.retest_rule`、`gates.soak.pass_function`）。
+<!-- R83-CLAUSE:VOID-FAIL BEGIN -->
+**429 / 配额拒绝属于 void（`void_conditions[1]`），不属于 FAIL**；5xx / `outcome_unknown` / 503 / `audit_unavailable`（`fail_conditions[0]`）与**审计链不连续（`fail_conditions[1]`）是 FAIL**，不得靠补跑洗掉（`criteria.json` 的 `verdict_rules.retest_rule`、`gates.soak.pass_function`）。
+<!-- R83-CLAUSE:VOID-FAIL END -->
 
 ---
 
@@ -209,9 +210,11 @@ NOT_PROVEN（`void_exhausted`）。**性能数值不达阈值不得通过补跑�
 - 不得宣称容量、SLA、掉电安全、多机或容器结论（KG-9、KG-10）。
 - 不得宣称 v2 `completion_journal` 的行为（KG-12）。
 - 不得把 AM-11 或缺陷 A′ 计成 R83 的否决项（SC-20）。
+<!-- R83-CLAUSE:UNV-CHAIN BEGIN -->
 - 不得把 `round = NOT_PROVEN` 说成 PASS。**correctness = UNVERIFIED 且 performance = PASS ⇒
   round = NOT_PROVEN（`correctness_unverified`），不得合入**；构造探针失败同理
   （round = NOT_PROVEN，reason 双写 `{construction_failed, not_run}`）。
+<!-- R83-CLAUSE:UNV-CHAIN END -->
 - 不得把构造探针的耗时或吞吐当作任何性能结论。
 
 ---
@@ -233,16 +236,20 @@ NOT_PROVEN（`void_exhausted`）。**性能数值不达阈值不得通过补跑�
      round = NOT_PROVEN（`correctness_unverified`）；不得省略、不得改判报告项。
 4. **CR-4e 必做**（`criteria.json` 的 `correctness.crash_recovery.items[CR-4].cr4e_construction`）：
    - **标定（CP-CR4E）与正式腿分离**，两步的动作不同，不得混写：
-     - 标定：`SIGSTOP` authority → 观察到首个 Recv-Q 增量 → **保持 STOP**（不 SIGCONT）直到该 pass 的汇总行出现
-       （`errors≥1`、`elapsed_us ≥ 200000`）→ `SIGCONT`。标定阶段**不执行 `kill -9`**。
-     - 正式腿：`SIGSTOP` authority → 观察到首个 Recv-Q 增量（`Qn ≥ request_bytes`）→ **立即 `kill -9` worker** →
-       `SIGCONT` authority。
+     <!-- R83-CLAUSE:CR4E-CAL BEGIN -->
+     - 标定：`kill -STOP <authority_pid>` → 首个 Recv-Q 增量（`Qn > Q0`，`Q0 == 0`）→ 记录 `Q0/Qn/t_inc/P_inc` → **保持 STOP**（不发 `kill -CONT`）→ 该 pass 汇总行出现（`pass > P_inc`、`polled == 1`、`errors >= 1`、`revoked == 0`、`elapsed_us >= 200000`，sink `command="get_database_state"`、`result ∈ {error_or_early_return, unwind}`、`duration_ns >= 200000000`）→ `kill -CONT <authority_pid>`。标定阶段**不击杀**任何进程（不发送 `kill -9`）。
+     <!-- R83-CLAUSE:CR4E-CAL END -->
+     <!-- R83-CLAUSE:CR4E-FRM BEGIN -->
+     - 正式腿：authority 控制面 `revoke(expected_epoch=当前)`（记录 `t_revoke_reply`）→ **≤100 ms 内** `kill -STOP <platform_pid>` 与 `kill -STOP <authority_pid>` → 取 `Q0 == 0` → 采样至 `Qn >= request_bytes` → 记录 `t_inc`、`P_inc` → **立即 `kill -9` worker** → `kill -CONT <platform_pid>`（**保持 authority STOP**）→ 读被杀 worker 的 `P_kill = max(pass)`，要求 `P_kill == P_inc ≥ 2`；并证明 `pass = P_inc + 1` 的汇总行不存在 → 阶段 A（authority 仍 STOP）：替代 worker 的 `get_worker_state` 200 且 `databases == []`、对该库的读确定性非 200、**0 次 200** → `kill -CONT <authority_pid>` → 阶段 B：re-grant 后读 200 且无旧行。断言 `t_kill_request < t_cont`、`t_kill_done < t_cont`、`t_kill_request − t_inc ≤ 60 ms`。正式腿**不得**要求 `errors>=1`，**不得**要求 `elapsed_us >= 200000`，**不得**要求被杀 pass 的汇总行或被杀 worker 的 sink 事件。
+     <!-- R83-CLAUSE:CR4E-FRM END -->
    - `interval=1000` + `PERI_NATIVE_GATE_TRACE=1` + **恰好 1 个库 resident** + 保持一个 SQL 会话打开；
      用 `get_worker_state` 断言 `databases` 长度 == 1 且 `mode ∈ {writer, readonly}`，每个 pass 的汇总行 `polled=1`；
    - 观测：authority 侧 `127.0.0.1:<AUTH_PORT>` 全部 ESTABLISHED 连接的 `sum(Recv-Q)`；采样周期按标定第 1 项
      （中位 ≤40 ms、p95 ≤60 ms、max ≤80 ms）；`Q0 == 0`；标定循环 1 首次 `Qn > 0` 触发，循环 2–3 与正式腿要求
      `Qn ≥ request_bytes`；
-   - 去噪只允许**方案 P**（t0 前 `kill -STOP` platform）；**禁止用 `lsof` 做归属或端口集合证据**；
+   <!-- R83-CLAUSE:CR4E-DNS BEGIN -->
+   - 去噪只允许**方案 P**（t0 前 `kill -STOP <platform_pid>`）；**禁止用 `lsof` 做归属或端口集合证据**（revision 3 的方案 A 已删除，不得再作为选项）；
+   <!-- R83-CLAUSE:CR4E-DNS END -->
    - pass 计数不变量：`P_inc` = 观察到首个增量时最后一条已打印汇总行的 pass（≥2）；`P_kill` = 击杀后被杀 worker
      stderr 中最大的 pass；断言 `P_kill == P_inc`，且 `pass = P_inc + 1` 的汇总行不存在；
    - 「在途且未完成」：`t_kill_request < t_cont`、`t_kill_done < t_cont`、`t_kill_request − t_inc ≤ 60 ms`，
@@ -250,11 +257,13 @@ NOT_PROVEN（`void_exhausted`）。**性能数值不达阈值不得通过补跑�
    - 正式腿**不得**要求 `errors≥1`、`elapsed_us ≥ 200000`、被杀 pass 的汇总行或被杀 worker 的 sink 事件
      （被 SIGKILL 的进程不会写 Drop 事件）；`errors` 与 `elapsed_us` 只属于标定；
    - **不得**使用 `delay(pass)`、`Q̂` 或任何基于 `sample` 的时间预测——`sample` 含墙钟纳秒，不可从 trace 反推；
+   <!-- R83-CLAUSE:CR4E-CLS BEGIN -->
    - 失败分类（唯一口径，与 `criteria.json` 的 `cr4e_construction.if_unreachable` 逐字一致）：
-     **情形 1** 标定不成立（采样保真 / 静默普查 / 阻塞证明 / request_bytes 一致性任一失败）
+     **情形 1** 标定不成立（采样保真 / 静默普查 / 阻塞证明 / request_bytes 一致性任一失败；或 revoke/STOP 前置在 5 次上限内无法满足）
      ⇒ `CONSTRUCTION_FAILED` ⇒ round = NOT_PROVEN，reason 双写 `{construction_failed, not_run}`，不得进入 Gate 0；
      **情形 2** 标定成立但正式腿 3 次都没命中 ⇒ CR-4e = `UNVERIFIED` ⇒ round = NOT_PROVEN（`correctness_unverified`）。
      两种情形都不得改判报告项，不得新增延迟注入开关或探针二进制（只有用户明确授权才能降级）。
+   <!-- R83-CLAUSE:CR4E-CLS END -->
 5. 每个破坏性用例使用**独立 run 目录与卷**；不复用性能腿的卷。
 6. 结束时核对：无残留进程、端口空闲、`launcher-stop.json` 与 `report.md` 一致。
 
@@ -281,6 +290,10 @@ NOT_PROVEN（`void_exhausted`）。**性能数值不达阈值不得通过补跑�
 |---|---|---|
 | CP-CR2 | CR-2 | 阶段 A（authority 冻结）：替代 worker 在 ≤10 s 内监听；`get_worker_state` 200 且 `databases == []`；目标库读返回确定非 200。阶段 B（re-grant 后）：`databases` 含目标库且 `epoch == revoke 前 + 1`；读返回 200 |
 | CP-CR3 | CR-3 | 观察到隔离且可归因到 pending open；三条释放命令 exit 0；重启后一次成功读；marker 未被删除；**base 对照臂同构跑完并逐条比对**（两臂都失败 ⇒ 既有缺口；base 成功、候选失败 ⇒ CR-3 = FAIL） |
-| CP-CR4E | CR-4e | **只标定**：3/3 命中「首个 Recv-Q 增量 → 保持 STOP 到该 pass 汇总行出现（`polled=1`、`errors≥1`、`revoked=0`、`elapsed_us≥200000`，sink 事件 `command=get_database_state`、`result∈{error_or_early_return,unwind}`、`duration_ns≥200000000`）→ SIGCONT」；标定阶段**不执行 `kill -9`**；另有采样保真（20 次，中位 ≤40 / p95 ≤60 / max ≤80 ms）、静默普查（5 s 内只有 `get_database_state`，`dropped==0`/`write_errors==0`）、`request_bytes` 三次相同 |
+| CP-CR4E | CR-4e | **只标定**：3/3 命中（步骤与阈值见下方 R83-CLAUSE:CR4E-THR 块与 `criteria.json` 的 `cr4e_construction.calibration`）；标定阶段不击杀任何进程；另有采样保真（20 次，中位 ≤40 / p95 ≤60 / max ≤80 ms）、静默普查（5 s 内只有 `get_database_state`，`dropped==0`/`write_errors==0`）、`request_bytes` 三次相同 |
+
+<!-- R83-CLAUSE:CR4E-THR BEGIN -->
+**CP-CR4E 的标定阈值（可达且只在保持 STOP 时成立）**：每次命中的汇总行必须同时满足 `polled == 1`、`errors >= 1`、`revoked == 0`、`elapsed_us >= 200000`，且 sink 必须出现 `command="get_database_state"`、`result ∈ {error_or_early_return, unwind}`、`duration_ns >= 200000000` 的事件。
+<!-- R83-CLAUSE:CR4E-THR END -->
 
 **不可宣称**：构造探针通过只等于「后续的对抗/崩溃恢复项可以开始判」，不等于任何安全属性成立。
