@@ -9,12 +9,14 @@ mod clock_gate;
 mod remote;
 
 use std::net::SocketAddr;
+use std::process::{Command, Output};
 use std::thread::JoinHandle;
 use std::time::Duration;
 
 use anyhow::{ensure, Result};
+use peri_loom_v1::authority_rpc::protocol::AuthorityCommand;
 use peri_loom_v1::namespace::Namespace;
-use peri_loom_v1::ownership::types::AccessRole;
+use peri_loom_v1::ownership::types::{AccessRole, RevokeRequest};
 use peri_loom_v1::runtime::DatabaseId;
 use peri_loom_v1::worker_rpc::protocol::{
     BatchStatement, NamedStatementArg, StatementArg, WorkerCommand, WorkerRequest,
@@ -1943,5 +1945,136 @@ fn guarded_batch_projects_rows_but_still_reports_counters() -> Result<()> {
     let result = &batch["result"]["items"][0]["result"];
     assert_eq!(result["rows"], json!([]), "{batch}");
     assert!(result["rows_read"].as_u64().unwrap() >= 2, "{batch}");
+    Ok(())
+}
+
+// --- R75 session-validation adversarial tests (worker boundary) -----------------------
+
+fn run_r75_child(flag: Option<&str>) -> Output {
+    let executable = std::env::current_exe().expect("the test binary path is available");
+    let mut command = Command::new(executable);
+    command
+        .arg("--ignored")
+        .arg("--exact")
+        .arg("r75_fenced_open_child")
+        .arg("--nocapture")
+        .arg("--test-threads=1");
+    match flag {
+        Some(value) => command.env("PERI_SESSION_VALIDATION_LOCAL", value),
+        None => command.env_remove("PERI_SESSION_VALIDATION_LOCAL"),
+    };
+    command.output().expect("the child test process starts")
+}
+
+fn require_r75_success(output: &Output, what: &str) {
+    assert!(
+        output.status.success(),
+        "{what} failed\n--- stdout ---\n{}\n--- stderr ---\n{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+}
+
+fn r75_marker(stdout: &str, prefix: &str) -> String {
+    stdout
+        .lines()
+        .find_map(|line| {
+            line.find(prefix)
+                .map(|index| line[index + prefix.len()..].to_owned())
+        })
+        .unwrap_or_default()
+}
+
+/// T3 at the worker boundary: a session open refused by the storage fence must carry
+/// `execution_completed=false` (`SqlEvidence::NotExecuted`), never an omitted verdict.
+/// The statement path is reported separately because it currently stays unsettled; see
+/// the marker assertions below and the R77 report.
+#[test]
+fn a_fenced_session_open_is_refused_with_not_executed_evidence() {
+    for (flag, label) in [(None, "local"), (Some("0"), "authority")] {
+        let output = run_r75_child(flag);
+        require_r75_success(&output, &format!("fenced-open child ({label})"));
+        let stdout = String::from_utf8_lossy(&output.stdout);
+
+        let open = r75_marker(&stdout, "R77WOPEN ");
+        let open: Value = serde_json::from_str(open.trim())
+            .unwrap_or_else(|error| panic!("bad open marker ({error}): {stdout}"));
+        assert_eq!(
+            open["ok"], false,
+            "the fenced open was accepted ({label}): {open}"
+        );
+        assert_eq!(
+            open["execution_completed"], false,
+            "the fenced open did not carry NotExecuted evidence ({label}): {open}"
+        );
+        let error = open["error"].as_str().unwrap_or_default();
+        assert!(
+            error.contains("SQL execution not entered"),
+            "the fenced open lost its definite not-executed proof ({label}): {error}"
+        );
+
+        let insert = r75_marker(&stdout, "R77WINSERT ");
+        let insert: Value = serde_json::from_str(insert.trim())
+            .unwrap_or_else(|error| panic!("bad insert marker ({error}): {stdout}"));
+        assert_eq!(
+            insert["ok"], false,
+            "the fenced write was accepted ({label}): {insert}"
+        );
+        // T3 contrast. With the authority round trip (`=0`) the statement is refused
+        // before execution and the reply carries the definite `NotExecuted` verdict.
+        // With the default local validation the statement reaches the storage fence, the
+        // native abort cannot be proven while that store is fenced, and the reply omits
+        // `execution_completed` (unknown outcome). That second arm is a recorded gap:
+        // this pins the current behaviour so a fix that adds definite evidence must
+        // update the assertion and the R77 report.
+        if flag == Some("0") {
+            assert_eq!(
+                insert["execution_completed"], false,
+                "the authority-path fenced write lost its NotExecuted proof ({label}): {insert}"
+            );
+            let error = insert["error"].as_str().unwrap_or_default();
+            assert!(
+                error.contains("SQL execution not entered"),
+                "the authority-path fenced write reported another cause ({label}): {error}"
+            );
+        } else {
+            assert!(
+                insert.get("execution_completed").is_none(),
+                "the local-path fenced write changed classification ({label}); update the R77 report: {insert}"
+            );
+        }
+    }
+}
+
+#[test]
+#[ignore = "spawned by a_fenced_session_open_is_refused_with_not_executed_evidence"]
+fn r75_fenced_open_child() -> Result<()> {
+    let worker = Worker::new()?;
+    let session = worker.session()?;
+    let create = worker.statement(
+        &session,
+        "CREATE TABLE r75_items(id INTEGER PRIMARY KEY)",
+        vec![],
+    )?;
+    ensure!(create["ok"] == true, "create failed: {create}");
+
+    let _revoked: Value = worker.fixture.control.call(AuthorityCommand::Revoke {
+        request: RevokeRequest {
+            request_id: "r75-worker-revoke".into(),
+            database: worker.fixture.identifier.clone(),
+            expected_epoch: worker.fixture.lease.binding.epoch,
+        },
+    })?;
+
+    let open = worker.call(
+        WorkerCommand::OpenSession {
+            database: worker.fixture.identifier.clone(),
+        },
+        false,
+    )?;
+    println!("R77WOPEN {open}");
+
+    let insert = worker.statement(&session, "INSERT INTO r75_items VALUES (1)", vec![])?;
+    println!("R77WINSERT {insert}");
     Ok(())
 }
