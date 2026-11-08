@@ -145,8 +145,12 @@
   （`verification/gate0/evidence/g0-3-revoke.json`，`metrics_before.session_seats = 1`，同一文件
   `invalidation_ms_after_revoke = null`、`lease_revalidation_lines = []`——即该文件是**未命中**的 s2d 样本）。
 - **裁决**：不存在座位泄漏；`criteria.json:208`（G0-3 断言 4「`session_seats` 从 1 归 0」）与
-  `criteria.json:490`（AM-9 `status_rule` 的 `2×interval+500 ms` 回收窗口）与平台文档化的
-  5 分钟空闲语义冲突 ⇒ **判据缺陷**。AM-9 仍按字面记 PARTIAL，但不得解读为「修复会破坏会话配额」。
+  `criteria.json:493`（AM-9 的 `fail_if`：「任一计数非 0 且不能归因于尚未完成的既有 sweep
+  （超过 `2×interval+500 ms` 仍非 0）」；同一回收窗口也写在 `:482` 的 `construction`）与平台
+  文档化的 5 分钟空闲语义冲突 ⇒ **判据缺陷**。
+  （订正：原文引的 `:490` 是 AM-9 的 `status_rule`，正文里没有 `2×interval+500 ms`；
+  `:490` 讲的是「信号未采集 ⇒ PARTIAL」，与本条冲突无关。）
+  AM-9 仍按字面记 PARTIAL，但不得解读为「修复会破坏会话配额」。
 
 ### 3.4 G0-4 的 `detail.command=renew` sink **结构性不可达**
 
@@ -165,7 +169,9 @@
   → `authority_after.renewal_sequence=16`（**+11，续租确实发生**），而
   `sink_commands = {"get_database_state": 1467, "validate_lease": 11}`、`sink_renew_results = {}`。
 - **裁决**：`criteria.json:223` 的「`renew` 事件数 ≥ 10」在任何窗口长度、任何库数下都不可能达成，
-  `fail_if` 的补救（「改换更长窗口或更多库」，`gate0.md:169`）不存在 ⇒ **判据缺陷**。
+  `fail_if` 的补救（「改换更长窗口或更多库」，`criteria.json:228`）不存在 ⇒ **判据缺陷**。
+  （订正：原文把该补救引成 `gate0.md:169`，但 `:169` 只是「`renew` 事件 < 10」这条 FAIL 条件本身，
+  不含补救措辞；补救只出现在判据的 `fail_if`。）
   G0-4 记 UNVERIFIED（按 `criteria.json:293` 的冻结词表只能落到 FAIL/阻断），归因为判据缺陷。
 
 ---
@@ -179,12 +185,32 @@
 | 1 | AM-2 主语写反 | `criteria.json:366`、`adversarial.md:86` vs `session_validation_adversarial.rs:576-585`（`:584` 失败消息） | 断言改为「**被 fence 拒绝的 INSERT** 不可见」；已 ack 行在新 epoch 可见**不计为违规** |
 | 2 | AM-12 前半被判「不可构造」 | `criteria.json:544`；复验构造 `verification-recheck/evidence/am12-window-insert.json`（t=84.8 ms） | 按可达构造写死：采到 `mode=revoked` 后立即发 INSERT，期望 502 + `execution_completed=false` + `may_have_committed=false` + `not_executed` + 无 `outcome_unknown` + 读回行不变 |
 | 3 | G0-4 `renew` sink 不可达 | `criteria.json:223`、`gate0.md:161`/`:169`；`src/` 无生产构造点（§3.4） | 换成可达信号（如 `renewal_sequence` 递增 + `validate_lease` sink 计数），或整项删除并写明理由 |
-| 4 | AM-5 要求 503，但本 base 上 503 不可达 | `criteria.json:416`；503 需 `local ownership revoked or detached`（`sql_failure.go:76` → `sqlFailureRefused` → `:138-139`），而 `stop()` 空闲时 `worker.close` 使会话已 closing（`src/ownership/runtime.rs:923-990`，候选提交的 `:951` `finish_detach` / `:974-975` `worker.close`） | pass 条件改为**可达分类**（`worker session closing` → 502）；503 若要保留只能是 `explicitly_not_a_pass_condition` 的 known-gap |
+| 4 | AM-5 要求 503，但本 base 上 503 不可达 | `criteria.json:416`；503 需 `local ownership revoked or detached`（`sql_failure.go:76` → `sqlFailureRefused` → `:138-139`）。**AM-5 的因果链与 revoke 不同**（见下方订正）：authority 不可达 ⇒ 每个 pass 的 `database_state` 超时只记 `errors`、`revoked=0`（`src/ownership/runtime.rs:449-458`，候选提交 `e5607b14`）⇒ 等**本地租约 deadline** 到期后 `context.check()` 打印 `NATIVE_LEASE_EXPIRED` 并把 `mode` 置为 `Revoked`（`src/ownership/context.rs:69-82`，标记在 `:74`）⇒ worker watchdog 的同一 tick 把该库放进 `revoked` 列表并调 `sessions.sweep(&revoked)`（`src/worker_rpc/server.rs:259-275`）⇒ `sessions.rs:565-566` 的 `start_close` 让会话进入 closing ⇒ 语句得到 `worker session closing`（`src/worker_rpc/session_entry.rs:194`）→ 502 | pass 条件改为**可达分类**（`worker session closing` → 502）；503 若要保留只能是 `explicitly_not_a_pass_condition` 的 known-gap |
 | 5 | `classification_matrix` 缺第三行 | `criteria.json:307-321` 只列两行；实际文本 `worker session closing`（`src/worker_rpc/session_entry.rs:194`）不在表内，落 `sql_failure.go:152` 默认分支 → 502 | 补第三行：`worker session closing` → 502 `upstream_rejected`，与本 base 实际可达文本一致 |
 | 6 | Gate 0 状态词表与执行者用法不一致 | `criteria.json:293` 只允许 `status(PASS\|FAIL)`；执行者用了 PARTIAL/UNVERIFIED 并自认偏离（`env.md:110` D12） | Gate 0 统一 `PASS\|FAIL`；`PARTIAL`/`UNVERIFIED` **只允许用于对抗项** |
 
 **共同约束**：以上六条都是判据问题，**不得**反推为候选缺陷，**也不得**用 R83 的修改去给 R82 补判。
 R82 的判决以本文件为准（NOT PASS），R83 是**新的一轮**。
+
+**订正说明（AM-5 的因果链）**：本文件早先的表述用 revoke 的
+`stop()` → `finish_detach` → `worker.close`（`src/ownership/runtime.rs:923-999`，候选提交的
+`:951` `finish_detach`、`:974-975` `worker.close`）来解释 AM-5 的 502。**这是错的**：那条路径只在
+控制面 revoke / supersede 时走；AM-5 的构造是 **authority 不可达（SIGSTOP）**，控制面没有发
+revoke，`stop()` 根本不会被复核调用（`revalidate_leases` 在 authority 出错时只累加 `errors`，
+不撤销，`runtime.rs:449-458`）。AM-5 的真实链条是：provider 调用超时 ⇒ 本地租约 deadline 到期
+⇒ `context.check()` 置 `mode=Revoked`（`context.rs:69-82`）⇒ watchdog tick 的
+`sessions.sweep(&revoked)`（`server.rs:259-275`、`sessions.rs:565-566`）⇒ `worker session closing`。
+结论（502，不是 503）由观测支持，与因果链的订正无关。
+
+**行号口径**：本文件与本目录其它文档若引用 `dev.py:NNNN`，必须标注是哪个提交——
+base `e7242ea0` 的 `--tls` 在 `:3571`、`--recover` 在 `:3581`；候选 `e5607b14` 因新增 6 行而分别
+是 `:3577` 与 `:3587`。本文件正文不引用 `dev.py` 的行号，只引用 `env.md` 的原始记录。
+
+**本次行号复核范围**：本文件全部 `criteria.json:NNN` / `gate0.md:NNN` / `adversarial.md:NNN` /
+`env.md:NNN` / `report.md:NNN` / `gate0-results.md:NNN` / `adversarial-results.md:NNN` /
+`recheck-report.md:NNN` / `summary.md:NNN` 引用已逐条打开对端文件核对（含 §2.1、§2.2 的八项
+Gate 0、十八项对抗/崩溃恢复、§3.1–§3.4、§4、§5、§6、§8 与 §9）。修正的两处是
+§3.3 的 `criteria.json:490 → :493` 与 §3.4 的 `gate0.md:169 → criteria.json:228`；其余引用对得上。
 
 ### 4.2 真实缺陷但与本轮候选正交
 

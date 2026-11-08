@@ -4107,8 +4107,14 @@ R80 小节完全一致，本小节**不重复论证机制**，只记录本轮的
 - **判据缺陷（6 条，只能在 R83 修）**：① AM-2 主语写反（`criteria.json:366`）；② AM-12 前半被判
   「不可构造」（`criteria.json:544`）；③ G0-4 的 `renew` sink 不可达（`criteria.json:223`）；
   ④ AM-5 要求 503，而本 base 上 503 需要 `local ownership revoked or detached`
-  （`sql_failure.go:76` → `sqlFailureRefused` → `:138-139`），撤销后会话已 closing（`stop()` 空闲时
-  `worker.close`，`src/ownership/runtime.rs:923-990`），实际文本是 `worker session closing` → 502；
+  （`sql_failure.go:76` → `sqlFailureRefused` → `:138-139`）。**AM-5 的因果链与 revoke 不同**：
+  authority 不可达时复核只记 `errors`、不撤销（`src/ownership/runtime.rs:449-458`，候选提交），
+  要等**本地租约 deadline** 到期后 `context.check()` 打印 `NATIVE_LEASE_EXPIRED` 并置 `mode=Revoked`
+  （`src/ownership/context.rs:69-82`，标记在 `:74`），再由 worker watchdog 的同一 tick 调
+  `sessions.sweep(&revoked)`（`src/worker_rpc/server.rs:259-275`、`src/worker_rpc/sessions.rs:565-566`）
+  使会话进入 closing，实际文本是 `worker session closing` → 502。revoke 的
+  `stop()` → `finish_detach` → `worker.close`（`src/ownership/runtime.rs:923-999`）是**另一条**路径，
+  不能用来解释 AM-5；
   ⑤ `classification_matrix` 缺第三行：`worker session closing`（`src/worker_rpc/session_entry.rs:194`）
   不在 `criteria.json:307-321` 的两行内，落 `sql_failure.go:152` 默认分支 → 502；
   ⑥ Gate 0 状态词表：`criteria.json:293` 只允许 `PASS|FAIL`，`PARTIAL`/`UNVERIFIED` 只允许用于对抗项
