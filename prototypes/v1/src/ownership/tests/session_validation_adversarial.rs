@@ -37,7 +37,7 @@ use crate::ownership::types::{
     AccessRole, GrantIntent, GrantReply, GrantRequest, LeaseBinding, LeaseIntent, RevokeRequest,
 };
 use crate::runtime::DatabaseId;
-use crate::session::SqlEvidence;
+use crate::session::{SqlEvidence, UnsettledSqlOutcome};
 use crate::wal::{WalAppendRequest, WalBatch, WalOperation};
 
 use super::super::context::{LeaseContext, LeaseState};
@@ -583,6 +583,46 @@ fn a_superseded_epoch_is_advisory_and_the_first_data_operations_are_fenced() {
         visible, "0",
         "the fence-refused insert became visible to the superseding lease: {stdout}"
     );
+}
+
+/// The native `execute` validates the session before it locks a connection or prepares
+/// anything, so a refusal there is a statement that never ran. Without evidence the
+/// reply omits `execution_completed` and the platform has to answer an unknown outcome;
+/// the pre-dispatch check must instead say `NotExecuted`. Reachable only through a local
+/// revocation: an authority-side revoke passes this stale local context on purpose.
+#[test]
+fn a_predispatch_local_revocation_refuses_the_native_execute_as_not_executed() -> Result<()> {
+    let fixture = fenced_fixture()?;
+    fixture
+        .session
+        .execute("CREATE TABLE items(id INTEGER PRIMARY KEY)")?;
+    fixture.store.context.lock()?.mode = OwnershipMode::Revoked;
+
+    let error = fixture
+        .database
+        .execute("INSERT INTO items VALUES (1)")
+        .expect_err("a revoked local lease must stop the native execute before dispatch");
+    let message = format!("{error:#}");
+    assert!(
+        message.contains("local ownership revoked or detached"),
+        "the pre-dispatch refusal reported another cause: {message}"
+    );
+    assert!(
+        error.downcast_ref::<UnsettledSqlOutcome>().is_none(),
+        "a statement that never ran cannot carry an unsettled outcome: {message}"
+    );
+    assert_eq!(
+        error.downcast_ref::<SqlEvidence>(),
+        Some(&SqlEvidence::NotExecuted),
+        "the pre-dispatch refusal lost its not-executed proof: {message}"
+    );
+    // `worker_rpc::outcome::execution_rejected` is exactly these two predicates, so this
+    // is also the reply shape: `execution_completed=false`, never an omitted key.
+    assert!(
+        message.starts_with("SQL execution not entered"),
+        "the refusal did not render as a definite not-executed proof: {message}"
+    );
+    Ok(())
 }
 
 fn assert_fenced_scenario(stdout: &str) {
