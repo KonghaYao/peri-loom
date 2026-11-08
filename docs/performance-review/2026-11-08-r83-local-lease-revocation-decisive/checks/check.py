@@ -782,7 +782,7 @@ def c31():
             if re.match(r"^RESULT: C[0-9]{2} PASS$", ln):
                 if not (has_exp and has_obs):
                     bad.append(f"{os.path.basename(path)} has PASS without EXPECT/OBSERVED")
-    return len(bad) == 0, f"logs_scanned={files_scanned} bad={bad}"
+    return len(bad) == 0, f"source={'OUT' if OUT else 'REV'} bad={bad}"
 
 
 # ---------------------------------------------------------------- C32
