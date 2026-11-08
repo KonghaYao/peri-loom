@@ -16,15 +16,15 @@
   },
   "evidence_dir": "docs/performance-review/2026-11-08-r83-local-lease-revocation-decisive",
   "freeze_revision": {
-    "revision": 7,
-    "supersedes_freeze_sha256": "4e07e023f3bcf76595ff1504ab9382f484d1197cb54eaa0535f53555b3782a75",
-    "supersedes_commit": "c87839ebcfb2e9f2754ee5f3c8bdfc1383289666",
-    "supersedes_frozen_at_utc": "2026-11-08T14:30:00Z",
-    "revision_reason": "independent verification of revision 6 FAIL (2 blockers: uncovered short normative sentence; checker+freeze collusion), before any measurement",
+    "revision": 8,
+    "supersedes_freeze_sha256": "868fa6753aabf4842a065b4933d2d2dc27710f4a70571a1b266ffe183b88eda2",
+    "supersedes_commit": "dd3a3660dcb7035db0219a80fef84ac856db2caa",
+    "supersedes_frozen_at_utc": "2026-11-08T15:30:00Z",
+    "revision_reason": "independent verification of revision 7 FAIL (1 blocker: M15 acceptance row must_red contradicts its own rationale and was narrowed in the transcript), before any measurement",
     "measurement_legs_at_freeze": 0,
     "performance_legs_started": false,
     "gate0_started": false,
-    "note": "revision 6（freeze.txt sha256 4e07e023…，commit c87839eb）被独立复验判 FAIL：2 条阻断（B-5 未覆盖的短规范句；checker+freeze 协同篡改）+ 12 条非阻断。本次是修订后重新冻结，不是就地放宽；revision 1–6 的判决与证据不因本文件而改写。",
+    "note": "revision 7（freeze.txt sha256 868fa675…，commit dd3a3660）被独立复验判 FAIL：1 条阻断（M15 的 must_red 与同行判定列矛盾，且转录擅自把 must_red 收窄为 C45 而未登记 D-*）。本次是账目修正 + 锚点补强后重新冻结，不是就地放宽；判据语义零改动，revision 1–7 的判决与证据不因本文件而改写。",
     "change_control": "本文件与同目录 protocol.md、gate0.md、adversarial.md 在 revision 5 冻结后只读；执行期间任何偏离写入 deviations.md 并显式降级。",
     "construction_probe_started": false
   },
@@ -5081,9 +5081,9 @@
     "clause_note": "本轮的规范文本集中在 `clauses.items`（11 条），四个 md 文件里的对应段落是带 `R83-CLAUSE:<ID>` 标记的镜像块；C37/C38/C39 在测量前强制清单、镜像与覆盖一致。"
   },
   "freeze": {
-    "revision": 7,
-    "supersedes_freeze_sha256": "4e07e023f3bcf76595ff1504ab9382f484d1197cb54eaa0535f53555b3782a75",
-    "revision_reason": "independent verification of revision 6 FAIL (2 blockers: uncovered short normative sentence; checker+freeze collusion), before any measurement",
+    "revision": 8,
+    "supersedes_freeze_sha256": "868fa6753aabf4842a065b4933d2d2dc27710f4a70571a1b266ffe183b88eda2",
+    "revision_reason": "independent verification of revision 7 FAIL (1 blocker: M15 acceptance row must_red contradicts its own rationale and was narrowed in the transcript), before any measurement",
     "frozen_before_measurement": true,
     "measurement_legs_at_freeze": 0,
     "performance_legs_started": false,
@@ -5091,7 +5091,7 @@
     "construction_probe_started": false,
     "must_record_at_freeze": {
       "recorded_in": "freeze.txt",
-      "note": "四份内容文件（criteria.json、protocol.md、gate0.md、adversarial.md）的 sha256/行数/字节数记录于同目录 freeze.txt；freeze.txt 自身 sha256 由协调者与验证者独立回查（文件不能包含自身哈希）。freeze.txt 必须同时记录 revision=7、supersedes_freeze_sha256 与 revision_reason。字节数必须用 `git show <rev>:<path> | wc -c` 现算，不得抄写。",
+      "note": "四份内容文件（criteria.json、protocol.md、gate0.md、adversarial.md）的 sha256/行数/字节数记录于同目录 freeze.txt；freeze.txt 自身 sha256 由协调者与验证者独立回查（文件不能包含自身哈希）。freeze.txt 必须同时记录 revision=8、supersedes_freeze_sha256 与 revision_reason。字节数必须用 `git show <rev>:<path> | wc -c` 现算，不得抄写。",
       "byte_count_source": "执行者必须用 `git show <rev>:<path> | wc -c` 现算，不得抄写；freeze.txt 自身不写自己的字节数（避免自指）",
       "construction_probe_is_not_a_measurement_leg": "construction probe 的产物只用于证明构造可执行，不计入 measurement_legs；它不是 performance 腿，其数字不得作为性能结论（protocol.md §13）。"
     },
@@ -5893,5 +5893,422 @@
     },
     "record_sha256": "9715a86c717334800e5f39fbe8f4de322bf12877fbefbd6b3902cf75e80ab207",
     "threshold_manifest_sha256": "783239c021ebede3e6076d6961dc869011313766d763d320f2ff9c4fb1c0f6cc"
+  },
+  "revision_8": {
+    "verification_of_revision7": {
+      "commit": "473befbcbfb3b5062b24bd0328989b2f84a5cbd1",
+      "report_sha256": "80c1d1ca38ded6ecf534ddfdd27c83b1954b8b52792ce796b48666f9ea85a9b6",
+      "verdict": "FAIL",
+      "blockers": [
+        "M15 must_red contradicts its own rationale; transcript narrowed must_red to C45 without a D-* record"
+      ],
+      "non_blocking": [
+        "N-1",
+        "N-2"
+      ]
+    },
+    "anchors": {
+      "rev7_commit": "dd3a3660dcb7035db0219a80fef84ac856db2caa",
+      "rev7_report_commit": "473befbcbfb3b5062b24bd0328989b2f84a5cbd1",
+      "rev7_report_sha256": "80c1d1ca38ded6ecf534ddfdd27c83b1954b8b52792ce796b48666f9ea85a9b6",
+      "rev7_checker_sha256": "2a03cacb75e912ed40820b488872ee57a15d91730f50f35b5ca92cc9b82ff48f",
+      "rev7_freeze_sha256": "868fa6753aabf4842a065b4933d2d2dc27710f4a70571a1b266ffe183b88eda2"
+    },
+    "delta_prefixes": [
+      "revision_8",
+      "freeze_revision",
+      "freeze"
+    ],
+    "criteria_delta": [
+      {
+        "path": "freeze.must_record_at_freeze.note",
+        "old_sha256": "c727f1616c1594df72b38ad278504f41427f133679efd098d14aab0cb43f6242",
+        "new_sha256": "6d44fa8b7af613d814990ef412d90e57c6bdebc2ad545f5e1d70d9484f57d9a6",
+        "reason": "revision 8 freeze chain / record text update (no threshold or assertion change)",
+        "covered_by": "C03"
+      },
+      {
+        "path": "freeze.revision",
+        "old_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+        "new_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+        "reason": "revision 8 freeze chain / record text update (no threshold or assertion change)",
+        "covered_by": "C03"
+      },
+      {
+        "path": "freeze.revision_reason",
+        "old_sha256": "0806caf393ebd90c2f439a0c0ed0d036bd5a146df367f605e683cb10a771c3f0",
+        "new_sha256": "9f31a74bc09c751a76d6eb10ae0693f8959ae5ce8f7d3ef1d7c5c812fee2b2ef",
+        "reason": "revision 8 freeze chain / record text update (no threshold or assertion change)",
+        "covered_by": "C03"
+      },
+      {
+        "path": "freeze.supersedes_freeze_sha256",
+        "old_sha256": "86e6b7427392533fdff5ceb3617a048b6ca78ce925d4b6167f6b91b9d10a7c10",
+        "new_sha256": "f81d0441b131c0418b7af237dae2588bcff850ab256014f81977a0f81e2c9d17",
+        "reason": "revision 8 freeze chain / record text update (no threshold or assertion change)",
+        "covered_by": "C03"
+      },
+      {
+        "path": "freeze_revision.note",
+        "old_sha256": "57bc8aa5d1d409eced6e2e1a423f4284d2959e4b342a87a3fa5a71aa1c1c74a9",
+        "new_sha256": "707752889ea7cb73da8619e4a80ba2661df0b230ad4731b2e3e8c2701bdfe8cb",
+        "reason": "revision 8 freeze chain / record text update (no threshold or assertion change)",
+        "covered_by": "C03"
+      },
+      {
+        "path": "freeze_revision.revision",
+        "old_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+        "new_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+        "reason": "revision 8 freeze chain / record text update (no threshold or assertion change)",
+        "covered_by": "C03"
+      },
+      {
+        "path": "freeze_revision.revision_reason",
+        "old_sha256": "0806caf393ebd90c2f439a0c0ed0d036bd5a146df367f605e683cb10a771c3f0",
+        "new_sha256": "9f31a74bc09c751a76d6eb10ae0693f8959ae5ce8f7d3ef1d7c5c812fee2b2ef",
+        "reason": "revision 8 freeze chain / record text update (no threshold or assertion change)",
+        "covered_by": "C03"
+      },
+      {
+        "path": "freeze_revision.supersedes_commit",
+        "old_sha256": "d37a36bfe32b3660adb986f2c2b2dbc4562b694b3cb21072cf32f0a9ef326fe9",
+        "new_sha256": "491e5930ce3136a5b03de7d6e00b9644296a32bd2402b210b2e746fefbd7c7ff",
+        "reason": "revision 8 freeze chain / record text update (no threshold or assertion change)",
+        "covered_by": "C03"
+      },
+      {
+        "path": "freeze_revision.supersedes_freeze_sha256",
+        "old_sha256": "86e6b7427392533fdff5ceb3617a048b6ca78ce925d4b6167f6b91b9d10a7c10",
+        "new_sha256": "f81d0441b131c0418b7af237dae2588bcff850ab256014f81977a0f81e2c9d17",
+        "reason": "revision 8 freeze chain / record text update (no threshold or assertion change)",
+        "covered_by": "C03"
+      },
+      {
+        "path": "freeze_revision.supersedes_frozen_at_utc",
+        "old_sha256": "0a07d32c9736a262c2125af71545db01029b864247c5763831c4af051f364351",
+        "new_sha256": "d3c79ce007bb497b0b9733c4d9eada0f55fc4e046542accfbc465381d08a6d29",
+        "reason": "revision 8 freeze chain / record text update (no threshold or assertion change)",
+        "covered_by": "C03"
+      }
+    ],
+    "protected_paths": [
+      "performance.gates",
+      "performance.retention",
+      "performance.arms",
+      "performance.void_conditions",
+      "performance.fail_conditions",
+      "performance.threshold_manifest",
+      "correctness.crash_recovery.items.CR-4.cr4e_construction.target_property",
+      "known_gaps[KG-6]",
+      "correctness.construction_probe.rule_on_failure",
+      "verdict.statuses.UNVERIFIED"
+    ],
+    "checker_patch": {
+      "changed": [
+        {
+          "name": "CHECKER_REGISTERED",
+          "before_sha256": "bdba6eb341edb896f88054bd0d58fbd7add6ffc982d2a9c457240ddd77d0b809",
+          "after_sha256": "c8abd0f3e5129621838c69e8e7d5d24213b27429c7614b4cff8660a5c5b1a8f5",
+          "reason": "revision 8 registered count 48 -> 49"
+        },
+        {
+          "name": "CORE_PREFIXES_R7",
+          "before_sha256": null,
+          "after_sha256": "20285d8294089a0fbccc84180b799c1c96426080c9474b76c1260ac3b31bc8c2",
+          "reason": "revision 8 record constants"
+        },
+        {
+          "name": "CORE_PREFIXES_R8",
+          "before_sha256": null,
+          "after_sha256": "e54061b590831188ffa9db91f925367810dd666a18ed318907d5a26a977d5c84",
+          "reason": "revision 8 record constants"
+        },
+        {
+          "name": "DELTA_PREFIXES_R8",
+          "before_sha256": null,
+          "after_sha256": "f9633873860b054d230f5fe4df3bd274e793b1e1f67eafee5f853f5a48a40365",
+          "reason": "revision 8 record constants"
+        },
+        {
+          "name": "FREEZE_EXACT_REV8",
+          "before_sha256": null,
+          "after_sha256": "daf7dc9d8c4c46f5311672f3eedc011e63de54392c3c4450c95b3a7a5a89a5c4",
+          "reason": "revision 8 header pin table"
+        },
+        {
+          "name": "FREEZE_HEX40_REV8",
+          "before_sha256": null,
+          "after_sha256": "7439222c176fff254e512ab53a51a05928ec12f4fff38058b624b67149f7978a",
+          "reason": "revision 8 header pin table"
+        },
+        {
+          "name": "FREEZE_HEX64_REV8",
+          "before_sha256": null,
+          "after_sha256": "ec55faa8e5a6aaaf9f9e063bd4a13597caa065ef8aa60e7a13d8ca3ee15b4bbb",
+          "reason": "revision 8 header pin table"
+        },
+        {
+          "name": "FREEZE_ISO_REV8",
+          "before_sha256": null,
+          "after_sha256": "8db2d60c169128530fad833e06aa6cbe8221872e66a8d78925f46e835be963b3",
+          "reason": "revision 8 header pin table"
+        },
+        {
+          "name": "FREEZE_KEYS_REV8",
+          "before_sha256": null,
+          "after_sha256": "c023c51f551835f0673a59975be25584a66a67fee34ed1b3bb89ea3497ffc5e3",
+          "reason": "revision 8 header pin table"
+        },
+        {
+          "name": "MUTATION_CHECK_ID",
+          "before_sha256": null,
+          "after_sha256": "15e9d9fae725881fb0954b67b4b146e540f080cc39ef31164ed28e7737c51afa",
+          "reason": "revision 8 ledger constants"
+        },
+        {
+          "name": "MUTATION_EXPECTATIONS_RE",
+          "before_sha256": null,
+          "after_sha256": "4e4561c80a2a2c81382da25877200fb26fdcbfc4c5ba260a43d466b679961a9e",
+          "reason": "revision 8 ledger constants"
+        },
+        {
+          "name": "MUTATION_TABLE_RE",
+          "before_sha256": null,
+          "after_sha256": "e15983ac158a5c27844bd05f2764e4b451adf31e667e186781023a5158d8b266",
+          "reason": "revision 8 ledger constants"
+        },
+        {
+          "name": "MUTATION_TRANSCRIPT_RE",
+          "before_sha256": null,
+          "after_sha256": "1114dca76580b005c498611e1f6d3619378c1d716b1e280e13d2295ea11f44f6",
+          "reason": "revision 8 ledger constants"
+        },
+        {
+          "name": "REV7",
+          "before_sha256": null,
+          "after_sha256": "41f8954d8991a0f07644a9c3f2258ecaca4e896e07d5510ab2afb45c7a408354",
+          "reason": "revision 8 anchor constants"
+        },
+        {
+          "name": "REV7_CHECKER_SHA",
+          "before_sha256": null,
+          "after_sha256": "ba2d204b5929bf18c2961e9ddef3960b78e53568bdad8e54b4d3d79ae408a608",
+          "reason": "revision 8 anchor constants"
+        },
+        {
+          "name": "REV7_FREEZE_SHA",
+          "before_sha256": null,
+          "after_sha256": "9a9457a4f8633c72832401b4c4c181b2e747b0685c15b7650315f6ff1bcc7309",
+          "reason": "revision 8 anchor constants"
+        },
+        {
+          "name": "REV7_REPORT",
+          "before_sha256": null,
+          "after_sha256": "20ab9bf74c4a4fb6b4a90e29f6e398f6c824a858a9fd81113698e28554962ac1",
+          "reason": "revision 8 anchor constants"
+        },
+        {
+          "name": "REV7_REPORT_SHA",
+          "before_sha256": null,
+          "after_sha256": "c51ba91087bb4bff1685b9d2199884ca3f00912820d8ffd6629041588fafd6c6",
+          "reason": "revision 8 anchor constants"
+        },
+        {
+          "name": "REV8_EXPECTED_REPORT",
+          "before_sha256": null,
+          "after_sha256": "48d0e2634bf2e94b530b85a0bb435e297d37c5ccd7818afc292bee2952786f33",
+          "reason": "revision 8 anchor constants"
+        },
+        {
+          "name": "REVISION8_KEYS",
+          "before_sha256": null,
+          "after_sha256": "43246b9e65f22d40e1f4e0406d45b0408845a2fa0922b34ae0a01340c71317cc",
+          "reason": "revision 8 record constants"
+        },
+        {
+          "name": "ROW_RE",
+          "before_sha256": null,
+          "after_sha256": "92e71275cd6ee29637ec233be2193851b6dbc1fa204a5870c3edb120cf2d82f6",
+          "reason": "revision 8 ledger constants"
+        },
+        {
+          "name": "TITLE_RE",
+          "before_sha256": "da4b57265bf9ce7dfbf2e999b45f24a505610267717f2de89f6a6a64cb63cccc",
+          "after_sha256": "393b9d31ba9dc867c84effa4db297821a12c30987d1856056647f44b775c7cb2",
+          "reason": "revision 8 freeze title"
+        },
+        {
+          "name": "TITLE_RE_PRE8",
+          "before_sha256": null,
+          "after_sha256": "622459314f5133c1ea5508f1953f5ff6155d2f8201c6d6b7e885a76ed7a0ea2f",
+          "reason": "revision 8 title fallback"
+        },
+        {
+          "name": "TRANSCRIPT_FIELD_RE",
+          "before_sha256": null,
+          "after_sha256": "b3584fed6f27d06fd39a841f7e9c819ae54d2fd23d86aaa6eed962138c2663c9",
+          "reason": "revision 8 transcript parser"
+        },
+        {
+          "name": "TRANSCRIPT_GROUP_RE",
+          "before_sha256": null,
+          "after_sha256": "8d76396e1bee5c33b26c815ddb5f3e2ae1d0ce8c6af9a727382e040078a33b0d",
+          "reason": "revision 8 transcript parser"
+        },
+        {
+          "name": "TRANSCRIPT_META_RE",
+          "before_sha256": null,
+          "after_sha256": "d962976efecda23ac941a9f352329dc173f7472166d9a58d62f86916320f3f13",
+          "reason": "revision 8 transcript parser"
+        },
+        {
+          "name": "TRANSCRIPT_SUMMARY_RE",
+          "before_sha256": null,
+          "after_sha256": "3284271bffa4c52120efc335222fddb811ac22aead1272e9171d08b159136e4e",
+          "reason": "revision 8 transcript parser"
+        },
+        {
+          "name": "TRANSCRIPT_TITLE_RE",
+          "before_sha256": null,
+          "after_sha256": "97f706df098bddf39fa0bbd82d99376be451db6c1f34d9c561166d8edc9d48cd",
+          "reason": "revision 8 transcript parser"
+        },
+        {
+          "name": "_checker_patch_eval",
+          "before_sha256": "7fe65c77e66aee77add20619d25919ada535acdea3115914ae7b40e5882c4a77",
+          "after_sha256": "c2fd3da67b607b336636e65844ab4f7b465fdfcd848de16fc3c745570930527d",
+          "reason": "revision 8: the record pair is a parameter, not the current tree"
+        },
+        {
+          "name": "_mutation_ids",
+          "before_sha256": null,
+          "after_sha256": "985b6186b7f094834ab85b0b5358409eb70841d5b8344fec39ce74e9aedfa686",
+          "reason": "revision 8 ledger parser"
+        },
+        {
+          "name": "_mutation_table_cells",
+          "before_sha256": null,
+          "after_sha256": "4ea5afc1ff45eeac40f27f44e18aad8505a29da22c328e5e8737cfddf5adcdc0",
+          "reason": "revision 8 ledger parser"
+        },
+        {
+          "name": "_mutation_table_expectations",
+          "before_sha256": null,
+          "after_sha256": "1c82428dea8bcac3239868a30b461e5fd7d85d6031772149710d7852baf6ecd9",
+          "reason": "revision 8 ledger parser"
+        },
+        {
+          "name": "_parse_transcript",
+          "before_sha256": null,
+          "after_sha256": "ccddc14629c090d198fc9e9cbf5a19594d7eda245f848c7106e835adc8c33089",
+          "reason": "revision 8 transcript parser"
+        },
+        {
+          "name": "_transcript_ids",
+          "before_sha256": null,
+          "after_sha256": "cdca62e009dbb306e9d8c2d84598b12a3e31ec2645b203fe75df769b68ece930",
+          "reason": "revision 8 transcript parser"
+        },
+        {
+          "name": "c03",
+          "before_sha256": "9010f15107e46b45018f7da8de6373cffadae366b8474ab7a12863434ab90367",
+          "after_sha256": "2a493386437c714e55e196d0073f66ff0fa6710d936556950a8e36da4aa697bd",
+          "reason": "revision 8 revision dispatch"
+        },
+        {
+          "name": "c27",
+          "before_sha256": "10595d7e8eeb4f7a8b6bec4453bf62aa3e71bd1ffad81dff7edadd9b9ba1c047",
+          "after_sha256": "8361d405aead05cc48426af5a0c258eaddf7b3202a6e8c4e5562873cad611182",
+          "reason": "revision 8 revision dispatch"
+        },
+        {
+          "name": "c30",
+          "before_sha256": "dff2aa7f4d16310cceae4d541a33d8f37800a08a468811bd53f4d72fe5cf45ce",
+          "after_sha256": "08ce03ab860666826acad64af4885fb086be39350576f02b9d112126aef4ea53",
+          "reason": "revision 8 revision dispatch"
+        },
+        {
+          "name": "c32",
+          "before_sha256": "bd2f7ddee562715250c6152bcefba1ed73433a26e2c3d2d46484850653eb06f4",
+          "after_sha256": "3dc9a60cfa372ff83a6b86a70cc06b2c4f6e13cbb6cd1c195de1e90cf6c6a732",
+          "reason": "revision 8: 49 registered checks"
+        },
+        {
+          "name": "c35",
+          "before_sha256": "3cf61597397c83bf8132e555d592866ea5f09839a656e28c3c4d3aade2fa1292",
+          "after_sha256": "6632601ea42a3dc3c52c0d5f74b3733e45490a8bf86f453c7c6e960abdae7c54",
+          "reason": "revision 8 whitelist entry"
+        },
+        {
+          "name": "c42",
+          "before_sha256": "bff5516bb3accd54cf62aaece4ce975fcc5fc4ee07ec18fb7b11bbeb09fa3393",
+          "after_sha256": "e1a414ff7acc74d0b7dd6a1eeb62118679351f9ffd5b0f5379c28475e029e96e",
+          "reason": "revision 8: the revision 7 declaration is evaluated on rev6 -> rev7"
+        },
+        {
+          "name": "c46",
+          "before_sha256": "88052709fa35839e3ac12cf4b0047951d3e38346b6785e7ba2cd9d4ea5054ff8",
+          "after_sha256": "0cff74a48e5a124cfdb6a17de8fa0a62725c2f6c9de09718663dc2e724460046",
+          "reason": "revision 8 record dispatch"
+        },
+        {
+          "name": "c47",
+          "before_sha256": "5bbd1a19c677b37ff2f153ff28dc0b9cc7390b5cd4d35fb2a39f5cf93a1b2fb3",
+          "after_sha256": "a0943fc3aaf187ca8b1b926b9c795f566bb8c721db38564ae8da617650a2ea91",
+          "reason": "revision 8 record dispatch and header pin table"
+        },
+        {
+          "name": "c48",
+          "before_sha256": "b307ff199a380a49af39408d385c4002d04756b41314a93cf434519976f3e0d4",
+          "after_sha256": "f95426cd3a91c3b0c57cc5e4cf3c0512a9ce5d86de5a2a8943d142eac98df538",
+          "reason": "revision 8 anchors"
+        },
+        {
+          "name": "c49",
+          "before_sha256": null,
+          "after_sha256": "a27f453bb5e9c91d28fdaa2dfd23281e38bf997cabc3f0c764fded9c45258768",
+          "reason": "revision 8 check: table == expectations == transcript"
+        },
+        {
+          "name": "validate_header",
+          "before_sha256": "d8a47fca07784dd889eb3539dc37181176f80dfcbc27f3cb655e69ee5fcc2295",
+          "after_sha256": "88659718eccac846fc1a9dbee126e776ae40c4bb572831d779e12ee250426fda",
+          "reason": "revision 8 header pin dispatch"
+        },
+        {
+          "name": "check.py",
+          "before_sha256": "2a03cacb75e912ed40820b488872ee57a15d91730f50f35b5ca92cc9b82ff48f",
+          "after_sha256": "666eb4d94a2a6b69c047c7d665ea3dc1a626440c31a86f1b7a4c6d4a0b8ec32b",
+          "reason": "revision 8 checker file pin"
+        },
+        {
+          "name": "checks.sh",
+          "before_sha256": "08b0f2ba78904d80e278824781571802a02dc0280b2d3c01d784e9fec9e1981a",
+          "after_sha256": "b18c67c5c06137648db41f090d641d113ef7923b2816b850e6bfd8bf2f41b088",
+          "reason": "revision 8 checker file pin (comment count 46 -> 47)"
+        },
+        {
+          "name": "README.md",
+          "before_sha256": "7f01f6c6eb74ce9bbcf9214359df2e0779d004cfe3ff3d79a661f06a230a152e",
+          "after_sha256": "17de1424fa01419b41482f4ff8f040359d900ad4da58660ac63d20a7ff6e622f",
+          "reason": "revision 8 checker file pin (D-13..D-16)"
+        }
+      ],
+      "removed": []
+    },
+    "record_sha256": "1ef8dae4e5391a89994a7fd7d01ed4aedfbdaea02aa6ae91adb0493a07f908a2",
+    "mutation_table": {
+      "groups": 48,
+      "table": {
+        "sha256": "a8a6176564482fb9e482e5cc8d4a2eb461c846aa4cb9086885db17d7d557b195",
+        "lines": 200,
+        "bytes": 20658
+      },
+      "expectations": {
+        "sha256": "d70c583c2fbf420c158f375d8fb2ebefb351f7477f3d52655bc5fb3f232558f0",
+        "lines": 1,
+        "bytes": 3721
+      }
+    }
   }
 }

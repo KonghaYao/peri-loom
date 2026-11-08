@@ -1,4 +1,4 @@
-# R83 revision 7 — 机械检查（C01…C48）
+# R83 revision 8 — 机械检查（C01…C49）
 
 **唯一规则**：任何绿色结果都由 `check.py <ID>` 的退出码产生；本目录（以及本仓库）不存在手写的
 结果表。`checks.sh` 只做遍历、重定向与退出码汇总。`check.py` 只读
@@ -13,20 +13,23 @@ REV=<frozen commit> OUT=/private/tmp/r83-raw \
 ```
 
 - 每条检查的原始输出写到 `$OUT/<ID>.log`（含 `EXPECT:` / `OBSERVED:` / `RESULT:`），
-  汇总写到 `$OUT/CHECK-SUMMARY`：`CHECK-SUMMARY registered=48 emitted=48 fail=0`。
+  汇总写到 `$OUT/CHECK-SUMMARY`：`CHECK-SUMMARY registered=49 emitted=49 fail=0`。
 - 负向对照示例：`REV=2477168f… OUT=/tmp/rev5-raw bash …/checks.sh`。
 - `REV` 必须是完整 40-hex commit；本目录的 `freeze.txt` 也只记录 40-hex（见 D-1）。
 
-## 48 条检查
+## 49 条检查
 
 | 组 | 检查 | 说明 |
 |---|---|---|
 | 不动（31） | C01 C02 C04 C06–C30 C33 C34 C40 | 与 revision 6 相同的判据/数值/镜像检查；其中 C27/C30 只更新了 revision 常量（D-4） |
 | 更新（12） | C03 C05 C31 C32 C35 C36 C37 C38 C41 C42 C43 C44 | 修订链、常量化的 59 项门槛、本次 OUT 的日志自检、`revision_7` 白名单、负向对照、`exempt_new` 必须为空、mirror digest、pin 块双向相等与 35/24 计数、checker manifest/patch、12 条自变异 probe、`即停止` 极性 |
 | 重写（1） | C39 | 从 `git show 2477168f` 重算 3,200 条全量清单（md 1,554 / criteria 1,646），逐条在 rev6 与 REV 中做多重集比较 |
-| 新增（4） | C45 C46 C47 C48 | 三份正文整字节 pin、criteria 精确 delta 与受保护路径、freeze 行类封闭与块 digest、rev6 commit/report/checker 外部锚点与逐函数/逐文件申报 |
+| 新增（5） | C45 C46 C47 C48 C49 | 三份正文整字节 pin、criteria 精确 delta 与受保护路径、freeze 行类封闭与块 digest、rev6 commit/report/checker 外部锚点与逐函数/逐文件申报、**变异账目：冻结表 == 期望 JSON == 转录** |
 
-### 三层锚定
+rev8 给 C03/C27/C30/C46/C47/C48 增加了 revision 分发：有 `criteria.revision_8` 时按 rev8 严格判定，
+否则回退到 rev7 语义（C46/C49 的 pre-rev8 分支见 D-15、D-17）。除 C49 外没有新增检查项。
+
+### 四层锚定
 
 1. **rev5 → rev6**：`checks/gen_base_inventory.py` 对 rev5 冻结字节做全函数（行切分、机器块
    跳过、CLAUSE 标记跳过、freeze 机器记录行跳过、`[。；]` 切段、`norm` 折叠空白、含 CJK 即入册；
@@ -42,22 +45,31 @@ REV=<frozen commit> OUT=/private/tmp/r83-raw \
 3. **rev6 不可变对象**：C48 校验 rev6 commit、rev6 复验报告 commit+sha256、rev6 checker sha256、
    rev6 freeze sha256；`criteria.revision_7.checker_patch` 逐函数/逐常量申报
    before/after sha256，C42/C48 要求申报集合与实测变化集合精确相等。
+4. **rev7 → rev8（第四层：账目）**：rev7 冻结树 `dd3a3660` 是外部锚点（C48 追加校验它的
+   freeze/checker/report 三个 sha256 与「freeze 是 REV 的祖先、也是 rev7 报告提交的祖先」）；
+   C46 只允许 `revision_8`/`freeze_revision`/`freeze` 三个前缀变化；C47 把 `freeze.txt` 的
+   `mutation_table` / `mutation_expectations` / `mutation_transcript` 三行纳入封闭行类；
+   **C49 要求「冻结表 == 由表派生的期望 JSON == 转录」逐组字节相等**，并用转录头部
+   `campaign-base` 排除「战役跑在弱树上、冻结的是强树」（D-16）。
 
 ### 记录格式
 
-- `freeze.txt` 头部：`revision=7`、`pin_model=byte-anchored: rev5 inventory -> rev6 frozen bytes
+- `freeze.txt` 头部：`revision=8`、`pin_model=byte-anchored: rev5 inventory -> rev6 frozen bytes
   -> exact delta`、`measurement_legs_at_freeze=0`、三个 `false`、四个内容 hash、四个 checker 行
-  （含 `checker registered=48`）、`inventory …`、`pinned count=35 …`、
+  （含 `checker registered=49`）、`inventory …`、`pinned count=35 …`、
   `pinned_values count=24 …`、`checker_manifest functions=<n> digest=<sha256>`、
-  `threshold_manifest_sha256=…`、`expected_report_name=verification-revision7.md`。
-- `freeze.txt` 记录：35 条 `sentence`、24 条 `value`、22 条 `clause` 清单行、3 个
-  `REVISION-{5,6,7}-RECORD` 块；块内容 sha256 分别由 rev6 冻结字节与
-  `criteria.revision_7.record_sha256` 钉住（D-3）。
-- `criteria.revision_7` 的 key 集合是封闭的 10 项：`verification_of_revision6`、`anchors`、
-  `doc_pins`、`base_inventory`、`delta_prefixes`、`criteria_delta`、`protected_paths`、
-  `checker_patch`、`record_sha256`、`threshold_manifest_sha256`。
-- C46 的 `DELTA_PREFIXES` 是检查器常量，精确等于
-  `["clauses", "revision_7", "freeze_revision", "freeze"]`；不接受任何“把 correctness 或
+  `threshold_manifest_sha256=…`、`mutation_table … groups=48`、`mutation_expectations …`、
+  `mutation_transcript … groups=48 pass=48`、`expected_report_name=verification-revision8.md`。
+- `freeze.txt` 记录：35 条 `sentence`、24 条 `value`、22 条 `clause` 清单行、4 个
+  `REVISION-{5,6,7,8}-RECORD` 块；块内容 sha256 分别由 rev6 冻结字节与
+  `criteria.revision_7.record_sha256`、`criteria.revision_8.record_sha256` 钉住（D-3）。
+- `criteria.revision_8` 的 key 集合是封闭的 8 项：`verification_of_revision7`、`anchors`、
+  `delta_prefixes`、`criteria_delta`、`protected_paths`、`checker_patch`、`record_sha256`、
+  `mutation_table`；`criteria.revision_7` 的 10 项原样保留、不可改。
+- C46 的 `DELTA_PREFIXES` 仍是检查器常量，精确等于
+  `["clauses", "revision_7", "freeze_revision", "freeze"]`（rev7 用）；rev8 用
+  `DELTA_PREFIXES_R8 = ["revision_8", "freeze_revision", "freeze"]` 与
+  `CORE_PREFIXES_R8 = ["clauses", "revision_7", "revision_8"]`；不接受任何“把 correctness 或
   performance 加进前缀”的修法。
 
 ## Deviations（D-*）
@@ -177,18 +189,95 @@ C44 的 token 计数只在 `record.sentence` 内做；否定窗口使用多字�
 不是字面的 40 字符窗口。该偏离在 rev6 已被判非承重：句子本身由 C41 字节 pin，C44 只做极性
 词表/见证一致性。rev7 未改实现，仅把 `即停止` 加入 `PROCEDURE` 词表。
 
+### D-13 M15 的 must_red 更正（2026-11-08，rev8 冻结前）
+
+原文：rev7 规格输入 `mutation-table.md`（sha256 `093a95fa…`）第 65 行的「必须红」写 `C39 C45`，同一行判定列
+写「C39 仍绿」。更正为 `must_red=C45`、`must_green=C17 C39`。依据三条，全部与「实测」无关：
+
+- (a) 该行判定列自身：它已经断言「C39 仍绿（该句 CJK≥8，但 REV 半只查 missing，不查 additions）」；
+  「必须红」与「判定理由」在同一行互斥，属表内部矛盾；
+- (b) `c39()` 的判定是 `base_counter - target_counter`（missing-only，`check.py:2817`），而清单恒从
+  `git show 2477168f` 重算（`check.py:817`）——**任何新增句在结构上不可能让 C39 变红**，这不是「这次没红」；
+- (c) 同表 P1（EOF 追加）、P2（EOF 追加伪 clause 标记）对同一通道已写成 `must_red=C45` + `must_green` 含 `C39`。
+
+**补偿**：新增 M15b（改写 `gate0.md:23` 的入册句），`must_red=C39 C45`、`must_green=C17 C37 C38 C41`，
+实测 `red={C32,C39,C43,C45}`，因此 C39 的「missing」红路径仍在表内被覆盖。本更正发生在 rev8 冻结之前，
+且在转录生成之前；转录由 `mutation-expectations.json` 派生，C49 逐组校验「表 == 期望 == 转录」相等。
+按 §7.2a，这既不是「只删期望」，也不是「只改期望而不补覆盖」。
+
+### D-14 rev8 为什么不改 C45 的 doc pin
+
+三份正文（`protocol.md` / `gate0.md` / `adversarial.md`）在 rev8 零字节改动，继续直接钉 rev6 字节是最强的
+可陈述事实（`rev6 == rev7 == rev8`，传递相等）。引入 `revision_8.doc_pins` 只是把同一事实换成两步断言
+（rev8 == rev7 且 rev7 == rev6），不增加约束，却会让 C46 多一个可篡改的中间层。因此 `revision_8` 的
+八个 key 里没有 `doc_pins`。
+
+### D-15 C49 在 pre-rev8 树上 PASS
+
+与 D-2 的 C38/C39/C45 兼容约定一致：没有 `revision_8` 就没有账目可查，C49 打印
+`no mutation ledger (pre-revision-8 tree)` 并返回 0；它不对历史树的判据内容作任何断言。
+与之相对，**rev8 树上 C49 是严格的**：`revision_8.mutation_table` 缺失、转录缺失、表/期望/转录任一不相等
+都是 FAIL（这就是它能在战役树上按 §7.4 计入「允许额外红」的原因）。
+
+### D-16 转录与 raw 前移到冻结提交 + 战役基线可核实
+
+rev7 的 `output-mutation-rev7.txt` / `raw/` 在 `dd3a3660`（冻结之后）才进树，`e048b734`（冻结语义提交）
+里没有它们，因此冻结时刻无法机械验证 §7.5。rev8 起：`mutation-table.md`、`mutation-expectations.json`、
+`output-mutation-rev8.txt` **必须包含在冻结提交内**并由 `freeze.txt` 钉 sha256；转录头部记录
+`campaign-base`，C49 机械校验「战役基线 → 冻结提交」的文件差异只限台账三项
+（`output-mutation-rev8.txt`、`freeze.txt`、`criteria.json`），且 criteria 的路径级 diff 只限
+`revision_8.mutation_table.*`，从而排除「战役跑在弱树上、冻结的是强树」。`raw/` 可在冻结提交内或紧随其后，
+但必须由 C31/C32 在冻结提交上重跑一次并留存。
+
+### D-17 C03/C27/C30/C47/C48 的 revision 分发（pre-rev8 回退）
+
+规格 E9/E10/E15 只写了 rev8 的严格取值，但冻结树的换代是**就地**发生的：在 rev8 的
+`criteria.json`/`freeze.txt` 落盘之前，本检查器仍要能被 rev7 冻结树执行（否则「先改检查器、再重算
+freeze」的顺序会暂时把整棵树判红，无法区分「补丁错了」与「还没重冻结」）。因此这五条改为按
+`criteria.revision_8` 是否存在分发：
+
+- 在场：(C03) `revision=8` + `supersedes rev7`（`868fa675…` / `dd3a3660…` / `2026-11-08T15:30:00Z`）、
+  (C27) 同一组 token 与 `verification-revision8.md`、(C47) 记录块必须是 `{5,6,7,8}` 且块 8 的 sha256
+  等于 `revision_8.record_sha256`、(C48) 追加 rev7 五个锚点与 `_checker_patch_eval(crit,"revision_8",REV7,REV)`；
+- 不在场：保持 rev7 的取值与 `{5,6,7}` 记录块。
+
+不回退会打开的口子已被显式堵住：`c03()` 里加了「`freeze.revision == 8` 但没有 `revision_8` → 红」
+（E9a），C49 同样把这种树判红，C46 的 rev7 分支则会把 `revision_8` 落到 delta 前缀之外。
+rev8 分支本身**没有**放宽任何条件：锚点、记录块 digest、checker 申报、expected_report_name 全部照旧严格。
+另外 C48 的 rev7 报告锚点用的是「rev7 freeze 是 REV 的祖先」+「rev7 freeze 是 rev7 报告提交的祖先」，
+而不是「报告提交是 REV 的祖先」——后者在 rev8 树上永远不可能成立：报告提交 `473befbc` 是 rev7 冻结
+`dd3a3660` 的**后代**（复验发生在冻结之后），而 rev8 正是从 `dd3a3660` 分出来的。
+
 ## 输出文件
 
-- `output-rev7.txt`：主基线（48/48，exit 0）。
-- `output-rev3-control-rev7.txt`、`output-rev4-control-rev7.txt`、`output-rev5-control-rev7.txt`、
-  `output-rev6-control-rev7.txt`：四套负向对照。
-- `output-mutation-rev7.txt`：47 组变异逐行记录（ID / REV / must-red / actual-red /
-  missing_must_red / must_green_red / verdict）。
-- `raw/`：48 个 `C*.log` + `CHECK-SUMMARY`；仓库根 `.gitignore` 忽略 `raw/`，冻结后用
-  `git add -f` 提交。冻结提交本身不包含 `raw/`（D-10 of 规格：raw 在冻结提交之后单独提交）。
+- `output-rev8.txt`：主基线（49/49，exit 0）。
+- `output-rev3-control-rev8.txt`、`output-rev4-control-rev8.txt`、`output-rev5-control-rev8.txt`、
+  `output-rev6-control-rev8.txt`：四套负向对照。
+- `mutation-table.md`：48 组变异验收表（固定 7 列，rev8 的期望权威）。
+- `mutation-expectations.json`：由表机械导出的期望集（`sort_keys` 单行，C49 要求与表逐组相等）。
+- `output-mutation-rev8.txt`：48 组变异转录。C49 的解析契约（其余行按散文忽略）：
+
+  ```
+  R83 revision 8 — 48-group mutation transcript
+  campaign-base: <40 hex>
+  table-sha256: <64 hex>
+  expectations-sha256: <64 hex>
+  group <ID>: verdict=PASS missing_must_red=[] must_green_red=[]
+      must_red=<升序、逗号分隔、无空格；空集写 []>
+      must_green=<同上>
+      observed_red=<同上>
+  SUMMARY groups=48 pass=48 fail=0
+  ```
+
+  标题里的组数、`mutation_table.groups`、实际组数三者必须相等；`must_red`/`must_green` 必须逐组等于冻结表
+  （由 `mutation-expectations.json` 派生）；每条 `must_red` 必须出现在该组的 `observed_red` 里。
+- `raw/`：49 个 `C*.log` + `CHECK-SUMMARY`；仓库根 `.gitignore` 忽略 `raw/`，冻结后用
+  `git add -f` 提交。**表、期望 JSON 与转录必须在冻结提交内**（D-16）；`raw/` 可在其后单独提交，
+  但必须在冻结提交上重跑一次（rev7 的教训是转录进树太晚，冻结时刻无法验证 §7.5）。
 
 ## 边界
 
-本检查器只证明“字节没有从已复验的 revision 5/6 漂移”，不证明正文的自然语言含义；
+本检查器只证明“字节没有从已复验的 revision 5/6 漂移”与“账目自洽、字节未漂移”，**不证明变异实现本身**
+（变异是否真的落到位、是否比表意更弱，只能由复验者抽组重跑），也不证明正文的自然语言含义；
 不运行 Gate 0、性能腿、崩溃恢复，也不代表容量或 SLA。`measurement_legs_at_freeze=0`、
 `performance_legs_started=false`、`gate0_started=false`。

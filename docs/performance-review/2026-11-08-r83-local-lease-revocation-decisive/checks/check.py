@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R83 revision 7 mechanical checks (C01..C48).
+"""R83 revision 8 mechanical checks (C01..C49).
 
 Every PASS is produced by a computed comparison against `git show <REV>:<path>`;
 no expected result table is stored here.  `checks.sh` is the only entry point.
@@ -43,6 +43,12 @@ REV6_CHECKER_SHA = "6c9638bae9d5faf25880092f29f6f6440a06546b58ec5d44391f76ad05e9
 REV6_FREEZE_SHA = "4e07e023f3bcf76595ff1504ab9382f484d1197cb54eaa0535f53555b3782a75"
 REV6_EXPECTED_REPORT = "R83-verification-6.md"
 REV7_EXPECTED_REPORT = "verification-revision7.md"
+REV7 = "dd3a3660dcb7035db0219a80fef84ac856db2caa"
+REV7_REPORT = "473befbcbfb3b5062b24bd0328989b2f84a5cbd1"
+REV7_REPORT_SHA = "80c1d1ca38ded6ecf534ddfdd27c83b1954b8b52792ce796b48666f9ea85a9b6"
+REV7_CHECKER_SHA = "2a03cacb75e912ed40820b488872ee57a15d91730f50f35b5ca92cc9b82ff48f"
+REV7_FREEZE_SHA = "868fa6753aabf4842a065b4933d2d2dc27710f4a70571a1b266ffe183b88eda2"
+REV8_EXPECTED_REPORT = "verification-revision8.md"
 MIRROR_FILES = {"criteria.json", "protocol.md", "gate0.md", "adversarial.md", "freeze.txt"}
 CLAUSE_KINDS = {"ordered_steps", "verbatim", "counts", "invariant"}
 NEG_MARKERS = ["不", "禁止", "不得", "勿", "无需", "不要", "删除", "已删除", "废止", "不再", "取代", "没有"]
@@ -155,10 +161,22 @@ THRESHOLD_MANIFEST_SHA256 = "783239c021ebede3e6076d6961dc869011313766d763d320f2f
 
 # C46: the only criteria subtrees allowed to differ from revision 6.
 DELTA_PREFIXES = ["clauses", "revision_7", "freeze_revision", "freeze"]
+# C46 dispatch: revision 8 adds exactly one record subtree; the revision 7
+# record itself is immutable, so it stays inside the "core" (no delta entry).
+DELTA_PREFIXES_R8 = ["revision_8", "freeze_revision", "freeze"]
+CORE_PREFIXES_R7 = ["clauses", "revision_7"]
+CORE_PREFIXES_R8 = ["clauses", "revision_7", "revision_8"]
 REVISION7_KEYS = {
     "verification_of_revision6", "anchors", "doc_pins", "base_inventory",
     "delta_prefixes", "criteria_delta", "protected_paths", "checker_patch",
     "record_sha256", "threshold_manifest_sha256",
+}
+# C46 rule 8 (revision 8): a closed eight-key record.  `mutation_table` carries
+# the three ledger anchors (table / expectations / transcript), each as
+# {sha256, lines, bytes}; the table's own group count lives beside them.
+REVISION8_KEYS = {
+    "verification_of_revision7", "anchors", "delta_prefixes", "criteria_delta",
+    "protected_paths", "checker_patch", "record_sha256", "mutation_table",
 }
 REVISION7_FORBIDDEN_KEYS = {"statement", "note", "rule"}
 PROTECTED_PATHS = [
@@ -208,12 +226,38 @@ FREEZE_HEX64 = {
     "threshold_manifest_sha256": THRESHOLD_MANIFEST_SHA256,
 }
 FREEZE_ISO = {"frozen_at_utc", "supersedes_frozen_at_utc"}
+# C47 (revision 8): moving the freeze chain re-pins six header values and adds
+# the five revision 7 anchors.  They live in their own table so a tree that
+# still declares revision 7 keeps being validated against the revision 7 pins;
+# validate_header consults them only when the tree declares 8.
+FREEZE_EXACT_REV8 = {
+    "revision": "8",
+    "revision_reason": "independent verification of revision 7 FAIL (1 blocker: M15 acceptance row must_red contradicts its own rationale and was narrowed in the transcript), before any measurement",
+    "expected_report_name": REV8_EXPECTED_REPORT,
+}
+FREEZE_HEX40_REV8 = {
+    "supersedes_commit": REV7,
+    "rev7_commit": REV7,
+    "rev7_report_commit": REV7_REPORT,
+}
+FREEZE_HEX64_REV8 = {
+    "supersedes_freeze_sha256": REV7_FREEZE_SHA,
+    "rev7_report_sha256": REV7_REPORT_SHA,
+    "rev7_checker_sha256": REV7_CHECKER_SHA,
+    "rev7_freeze_sha256": REV7_FREEZE_SHA,
+}
+FREEZE_ISO_REV8 = {"supersedes_frozen_at_utc": "2026-11-08T15:30:00Z"}
 FREEZE_KEYS = (set(FREEZE_EXACT) | set(FREEZE_HEX40) | set(FREEZE_HEX64) | FREEZE_ISO)
+FREEZE_KEYS_REV8 = (FREEZE_KEYS | set(FREEZE_EXACT_REV8) | set(FREEZE_HEX40_REV8)
+                    | set(FREEZE_HEX64_REV8) | set(FREEZE_ISO_REV8))
 
 # C47/C39: exact machine-record shapes.  Inventory / pinned-count /
 # checker-manifest records are not key=value lines, so they have their own
 # closed regexes (the spec's HEADER_RE cannot express them).
-TITLE_RE = re.compile(r"^R83 判据冻结清单（revision 7）$")
+TITLE_RE = re.compile(r"^R83 判据冻结清单（revision 8）$")
+# Pre-revision-8 trees carry the revision 7 title; the fallback is accepted
+# only while `criteria.revision_8` is absent (C47 dispatch).
+TITLE_RE_PRE8 = re.compile(r"^R83 判据冻结清单（revision 7）$")
 HEADER_RE = re.compile(r"^([a-z][a-z0-9_]*)=(.*)$")
 CONTENT_RE = re.compile(r"^(criteria\.json|protocol\.md|gate0\.md|adversarial\.md)\s+sha256=([0-9a-f]{64})\s+lines=(\d+)\s+bytes=(\d+)$")
 CHECKER_RE = re.compile(r"^checker (check\.py|checks\.sh|README\.md|gen_base_inventory\.py)\s+sha256=([0-9a-f]{64})\s+lines=(\d+)\s+bytes=(\d+)$")
@@ -231,9 +275,17 @@ BLOCK_MARK_RE = re.compile(r"^\[R83-(SENTENCE-PIN|PINNED-VALUE|REVISION-[0-9]+-R
 SENTENCE_PIN_RE = re.compile(r"^sentence ([A-Z0-9][A-Z0-9-]{2,31}) file=(\S+) sha256=([0-9a-f]{64}) occurrences=(\d+) polarity=([A-Z_]+) token=(.*)$")
 VALUE_PIN_RE = re.compile(r"^value (\S+) sha256=([0-9a-f]{64})(?: exclude=([a-z_,]+))?$")
 
+# C47/C49: the revision-8 mutation ledger.  Three freeze.txt records pin the
+# three ledger artefacts, and the table's own row shape is closed: exactly
+# seven columns, a numeric row id and a bare check-id list in columns 5 and 6.
+MUTATION_TABLE_RE = re.compile(r"^mutation_table sha256=([0-9a-f]{64}) lines=(\d+) bytes=(\d+) groups=(\d+)$")
+MUTATION_EXPECTATIONS_RE = re.compile(r"^mutation_expectations sha256=([0-9a-f]{64}) lines=(\d+) bytes=(\d+)$")
+MUTATION_TRANSCRIPT_RE = re.compile(r"^mutation_transcript sha256=([0-9a-f]{64}) lines=(\d+) bytes=(\d+) groups=(\d+) pass=(\d+)$")
+ROW_RE = re.compile(r"^\|\s*(\d+)\s*\|\s*([A-Za-z0-9+]+)\s*\|")
+
 # C42/C48: every changed top-level function or module constant must be declared.
 CHECKER_FILES = ["check.py", "checks.sh", "README.md", "gen_base_inventory.py"]
-CHECKER_REGISTERED = 48
+CHECKER_REGISTERED = 49
 
 # sha256(EXPECT)[:16] of the 40 revision 5 checks.  C42 recomputes the current
 # EXPECT strings and requires its `checker_delta` line to list exactly the IDs
@@ -628,19 +680,26 @@ def _repo_root():
     return _REPO_ROOT_CACHE["root"]
 
 
-def validate_header(key, value):
+def validate_header(key, value, revision=7):
     """C47: every header value is typed and the semantic keys are exact."""
-    if key in FREEZE_EXACT:
-        return value == FREEZE_EXACT[key]
-    if key in FREEZE_HEX40:
-        return bool(re.fullmatch(r"[0-9a-f]{40}", value)) and value == FREEZE_HEX40[key]
-    if key in FREEZE_HEX64:
-        return bool(re.fullmatch(r"[0-9a-f]{64}", value)) and value == FREEZE_HEX64[key]
-    if key in FREEZE_ISO:
+    exact, hex40, hex64, iso = FREEZE_EXACT, FREEZE_HEX40, FREEZE_HEX64, FREEZE_ISO
+    iso_exact = {"supersedes_frozen_at_utc": "2026-11-08T14:30:00Z"}
+    if revision >= 8:
+        exact = {**exact, **FREEZE_EXACT_REV8}
+        hex40 = {**hex40, **FREEZE_HEX40_REV8}
+        hex64 = {**hex64, **FREEZE_HEX64_REV8}
+        iso_exact = {**iso_exact, **FREEZE_ISO_REV8}
+    if key in exact:
+        return value == exact[key]
+    if key in hex40:
+        return bool(re.fullmatch(r"[0-9a-f]{40}", value)) and value == hex40[key]
+    if key in hex64:
+        return bool(re.fullmatch(r"[0-9a-f]{64}", value)) and value == hex64[key]
+    if key in iso:
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", value):
             return False
-        if key == "supersedes_frozen_at_utc":
-            return value == "2026-11-08T14:30:00Z"
+        if key in iso_exact:
+            return value == iso_exact[key]
         return True
     return False
 
@@ -871,15 +930,20 @@ def _checker_units(source):
     return units
 
 
-def _checker_patch_eval(crit, rev6_src, rev_src):
-    """C42/C48: every removed/changed/added checker unit is declared exactly."""
+def _checker_patch_eval(crit, record_key, before_rev, after_rev):
+    """C42/C48: every removed/changed/added checker unit is declared exactly.
+
+    The declaration is a property of one frozen record (`revision_7` for the
+    rev6 -> rev7 step, `revision_8` for the rev7 -> rev8 step), so the two
+    trees to compare are explicit arguments rather than "the current tree".
+    """
     bad = []
-    rev7 = crit.get("revision_7") or {}
-    patch = rev7.get("checker_patch") or {}
+    record = crit.get(record_key) or {}
+    patch = record.get("checker_patch") or {}
     changed = patch.get("changed") or []
     removed = patch.get("removed") or []
-    old = _checker_units(rev6_src)
-    new = _checker_units(rev_src)
+    old = _checker_units(show(f"{D}/checks/check.py", before_rev).decode("utf-8"))
+    new = _checker_units(show(f"{D}/checks/check.py", after_rev).decode("utf-8"))
     declared = {}
     for entry in changed:
         name = entry.get("name")
@@ -905,9 +969,9 @@ def _checker_patch_eval(crit, rev6_src, rev_src):
             bad.append(f"{name}: removed from the checker without declaration")
     for name in removed_map:
         if name not in old:
-            bad.append(f"checker_patch removed {name}: not a revision 6 unit")
+            bad.append(f"checker_patch removed {name}: not a unit of {before_rev[:8]}")
         if name in new:
-            bad.append(f"checker_patch removed {name}: still present in REV")
+            bad.append(f"checker_patch removed {name}: still present in {after_rev[:8]}")
     actual = {name for name in old if name in new and old[name] != new[name]}
     actual |= {name for name in new if name not in old}
     for name in actual:
@@ -917,11 +981,11 @@ def _checker_patch_eval(crit, rev6_src, rev_src):
             before, after = declared[name]
             if name in old:
                 if before != old[name]:
-                    bad.append(f"{name}: declared before_sha256 != revision 6")
+                    bad.append(f"{name}: declared before_sha256 != {before_rev[:8]}")
             elif before is not None:
                 bad.append(f"{name}: new unit must declare before_sha256=null")
             if after != new[name]:
-                bad.append(f"{name}: declared after_sha256 != REV")
+                bad.append(f"{name}: declared after_sha256 != {after_rev[:8]}")
     for name in declared:
         if name not in actual and name not in CHECKER_FILES:
             bad.append(f"{name}: declared but unchanged")
@@ -931,10 +995,10 @@ def _checker_patch_eval(crit, rev6_src, rev_src):
     file_actual = {}
     for fname in CHECKER_FILES:
         try:
-            before = show(f"{D}/checks/{fname}", REV6)
+            before = show(f"{D}/checks/{fname}", before_rev)
         except subprocess.CalledProcessError:
             before = None
-        after = show(f"{D}/checks/{fname}")
+        after = show(f"{D}/checks/{fname}", after_rev)
         if before != after:
             file_actual[fname] = (before, after)
     for fname, (before, after) in file_actual.items():
@@ -943,9 +1007,9 @@ def _checker_patch_eval(crit, rev6_src, rev_src):
             continue
         declared_before, declared_after = declared[fname]
         if declared_before != (sha256_of_bytes(before) if before is not None else None):
-            bad.append(f"{fname}: declared before_sha256 != revision 6 file")
+            bad.append(f"{fname}: declared before_sha256 != {before_rev[:8]} file")
         if declared_after != sha256_of_bytes(after):
-            bad.append(f"{fname}: declared after_sha256 != REV file")
+            bad.append(f"{fname}: declared after_sha256 != {after_rev[:8]} file")
     for fname in declared:
         if fname in CHECKER_FILES and fname not in file_actual:
             bad.append(f"{fname}: declared checker file but unchanged")
@@ -1327,16 +1391,18 @@ def c02():
 
 
 # ---------------------------------------------------------------- C03
-@check("C03", "revision=7 and supersedes chain point at rev6 (4e07e023 / c87839eb / 2026-11-08T14:30:00Z)", "frozen chain does not continue revision 6")
+@check("C03", "revision=8 and the supersedes chain points at rev7 (868fa675 / dd3a3660 / 2026-11-08T15:30:00Z); a pre-revision-8 tree keeps the revision 7 chain", "frozen chain does not continue revision 7")
 def c03():
     c = jload("criteria.json")
     ft = text("freeze.txt")
-    exp_sha = REV6_FREEZE_SHA
-    exp_commit = REV6
-    exp_time = "2026-11-08T14:30:00Z"
+    on_rev8 = isinstance(c.get("revision_8"), dict)
+    exp_rev = 8 if on_rev8 else 7
+    exp_sha = REV7_FREEZE_SHA if on_rev8 else REV6_FREEZE_SHA
+    exp_commit = REV7 if on_rev8 else REV6
+    exp_time = "2026-11-08T15:30:00Z" if on_rev8 else "2026-11-08T14:30:00Z"
     bad = []
     for label, obj in [("freeze_revision", c["freeze_revision"]), ("freeze", c["freeze"])]:
-        if obj.get("revision") != 7:
+        if obj.get("revision") != exp_rev:
             bad.append(f"{label}.revision={obj.get('revision')}")
         if obj.get("supersedes_freeze_sha256") != exp_sha:
             bad.append(f"{label}.supersedes_freeze_sha256")
@@ -1345,9 +1411,13 @@ def c03():
         bad.append("freeze_revision.supersedes_commit")
     if fr.get("supersedes_frozen_at_utc") != exp_time:
         bad.append("freeze_revision.supersedes_frozen_at_utc")
-    for token in ["revision=7", f"supersedes_freeze_sha256={exp_sha}", f"supersedes_commit={exp_commit}", f"supersedes_frozen_at_utc={exp_time}"]:
+    for token in [f"revision={exp_rev}", f"supersedes_freeze_sha256={exp_sha}", f"supersedes_commit={exp_commit}", f"supersedes_frozen_at_utc={exp_time}"]:
         if token not in ft:
             bad.append(f"freeze.txt missing {token}")
+    # E9a: a tree that declares revision 8 must carry the revision 8 record;
+    # otherwise the revision 7 fallback above would silently accept it.
+    if c["freeze"].get("revision") == 8 and not on_rev8:
+        bad.append("revision_8 missing on a revision-8 freeze")
     return len(bad) == 0, "ok" if not bad else "; ".join(bad)
 
 
@@ -2072,17 +2142,22 @@ def c26():
 
 
 # ---------------------------------------------------------------- C27
-@check("C27", "freeze.txt: revision=7, supersedes rev6, four zero/false lines, expected report name present, no self hash", "frozen chain broken or the self-reference rule violated")
+@check("C27", "freeze.txt: revision=8, supersedes rev7, four zero/false lines, expected report name present, no self hash; a pre-revision-8 tree keeps the revision 7 tokens", "frozen chain broken or the self-reference rule violated")
 def c27():
     ft = text("freeze.txt")
     own = sha256_of_bytes(show(f"{D}/freeze.txt"))
+    on_rev8 = isinstance(jload("criteria.json").get("revision_8"), dict)
+    exp_rev = 8 if on_rev8 else 7
+    exp_sha = REV7_FREEZE_SHA if on_rev8 else REV6_FREEZE_SHA
+    exp_commit = REV7 if on_rev8 else REV6
+    exp_report = REV8_EXPECTED_REPORT if on_rev8 else REV7_EXPECTED_REPORT
     bad = []
-    for token in ["revision=7",
-                  f"supersedes_freeze_sha256={REV6_FREEZE_SHA}",
-                  f"supersedes_commit={REV6}",
+    for token in [f"revision={exp_rev}",
+                  f"supersedes_freeze_sha256={exp_sha}",
+                  f"supersedes_commit={exp_commit}",
                   "measurement_legs_at_freeze=0", "performance_legs_started=false",
                   "gate0_started=false", "construction_probe_started=false",
-                  "唯一文件名", REV7_EXPECTED_REPORT]:
+                  "唯一文件名", exp_report]:
         if token not in ft:
             bad.append(f"missing {token}")
     if own in ft:
@@ -2159,13 +2234,17 @@ def c30():
     ft = text("freeze.txt")
     exp = re.search(r"^expected_report_name=(\S+)$", ft, re.M)
     crit = jload("criteria.json")
+    rev8 = crit.get("revision_8") if isinstance(crit.get("revision_8"), dict) else None
     rev7 = crit.get("revision_7") if isinstance(crit.get("revision_7"), dict) else None
     if not exp:
         bad.append("freeze.txt has no expected_report_name")
         expected = None
     else:
         expected = exp.group(1)
-        if rev7 is not None:
+        if rev8 is not None:
+            if expected != REV8_EXPECTED_REPORT:
+                bad.append(f"expected_report_name={expected}")
+        elif rev7 is not None:
             if expected != REV7_EXPECTED_REPORT:
                 bad.append(f"expected_report_name={expected}")
         elif not re.match(r"^R83-verification-[3-6]\.md$", expected):
@@ -2234,10 +2313,10 @@ def c31():
 
 
 # ---------------------------------------------------------------- C32
-@check("C32", "registry is exactly C01..C48; OUT/CHECK-SUMMARY must exist and report registered==emitted==48 fail==0", "a check was skipped, an unregistered check ran, or this run was not clean")
+@check("C32", "registry is exactly C01..C49; OUT/CHECK-SUMMARY must exist and report registered==emitted==49 fail==0", "a check was skipped, an unregistered check ran, or this run was not clean")
 def c32():
     ids = [c["id"] for c in CHECKS]
-    exp = [f"C{i:02d}" for i in range(1, 49)]
+    exp = [f"C{i:02d}" for i in range(1, 50)]
     bad = []
     if ids != exp:
         bad.append(f"registry={ids}")
@@ -2257,7 +2336,7 @@ def c32():
             bad.append("CHECK-SUMMARY unparseable")
         else:
             r, e, f = (int(x) for x in m.groups())
-            if not (r == 48 and e == 48 and f == 0):
+            if not (r == 49 and e == 49 and f == 0):
                 bad.append(f"summary registered={r} emitted={e} fail={f}")
     return len(bad) == 0, f"registry={len(ids)}; " + ("summary checked" if summary else "no summary") + ("" if not bad else " || " + "; ".join(bad))
 
@@ -2367,7 +2446,7 @@ def c35():
     diff(a, b, "")
     whitelist = [
         "clauses", "revision_5", "revision_log.revision_5",
-        "revision_6", "revision_log.revision_6", "revision_7",
+        "revision_6", "revision_log.revision_6", "revision_7", "revision_8",
         "freeze_revision", "freeze", "revision_4.numeric_authority",
         "performance.void_conditions", "performance.fail_conditions",
         "performance.void_condition_index_note", "performance.verdict_rules.retest_rule",
@@ -2864,7 +2943,7 @@ def c41():
 
 
 # ---------------------------------------------------------------- C42
-@check("C42", "check.py, checks.sh, README.md and gen_base_inventory.py are pinned by freeze.txt; the registry matches registered=48; checker_delta equals the EXPECT texts that differ from the rev5 table; checker_manifest is closed; every changed/added checker unit is declared with before/after sha256", "the checker was edited without re-freezing, a weakened EXPECT text was not disclosed, or a function/constant change was not declared")
+@check("C42", "check.py, checks.sh, README.md and gen_base_inventory.py are pinned by freeze.txt; the registry matches registered=49; checker_delta equals the EXPECT texts that differ from the rev5 table; checker_manifest is closed; every changed/added checker unit is declared with before/after sha256", "the checker was edited without re-freezing, a weakened EXPECT text was not disclosed, or a function/constant change was not declared")
 def c42():
     ft = text("freeze.txt")
     bad = []
@@ -2905,10 +2984,11 @@ def c42():
         if declared != delta:
             bad.append(f"checker_delta {sorted(declared)} != changed EXPECTs {sorted(delta)}")
     crit = jload("criteria.json")
-    rev6_src = show(f"{D}/checks/check.py", REV6).decode("utf-8")
     rev_src = show(f"{D}/checks/check.py").decode("utf-8")
     bad += _checker_manifest_eval(crit, ft, rev_src)
-    bad += _checker_patch_eval(crit, rev6_src, rev_src)
+    # The revision 7 declaration is a property of the rev6 -> rev7 pair, so it
+    # is evaluated against those two frozen trees and never against this one.
+    bad += _checker_patch_eval(crit, "revision_7", REV6, REV7)
     return len(bad) == 0, f"checkers={len(rec)} registered={len(ids)} delta={len(delta)} bad={bad}"
 
 
@@ -3076,23 +3156,28 @@ def c45():
 
 
 # ---------------------------------------------------------------- C46
-@check("C46", "criteria.json in REV equals the revision 6 criteria plus exactly the declared delta, every declared delta leaf matches its recorded before/after sha256, no protected path changed, clauses and pins are monotone, and revision_7 has the closed shape", "a criteria change was smuggled outside the declared delta, a protected threshold/assertion changed, or an existing clause/pin was weakened")
+@check("C46", "criteria.json in REV equals the previous frozen criteria plus exactly the declared delta, every declared delta leaf matches its recorded before/after sha256, no protected path changed, clauses and pins are monotone, and the revision record has the closed shape", "a criteria change was smuggled outside the declared delta, a protected threshold/assertion changed, or an existing clause/pin was weakened")
 def c46():
-    rev6 = json.loads(show(f"{D}/criteria.json", REV6))
-    rev7 = jload("criteria.json")
-    r7 = rev7.get("revision_7")
-    if not isinstance(r7, dict):
-        return False, "revision_7 missing (pre-revision-7 tree)"
+    crit = jload("criteria.json")
+    r8 = crit.get("revision_8")
+    if isinstance(r8, dict):
+        base_rev, record, record_key = REV7, r8, "revision_8"
+        prefixes, core, keys = DELTA_PREFIXES_R8, CORE_PREFIXES_R8, REVISION8_KEYS
+    else:
+        base_rev, record, record_key = REV6, crit.get("revision_7"), "revision_7"
+        prefixes, core, keys = DELTA_PREFIXES, CORE_PREFIXES_R7, REVISION7_KEYS
+    if not isinstance(record, dict):
+        return False, f"{record_key} missing (pre-revision-8 tree)"
+    base = json.loads(show(f"{D}/criteria.json", base_rev))
     bad = []
-    if r7.get("delta_prefixes") != DELTA_PREFIXES:
-        bad.append(f"delta_prefixes={r7.get('delta_prefixes')}")
-    changed = _diff_paths(rev6, rev7)
-    outside = [p for p in changed if not _under_prefix(p, DELTA_PREFIXES)]
+    if record.get("delta_prefixes") != prefixes:
+        bad.append(f"delta_prefixes={record.get('delta_prefixes')}")
+    changed = _diff_paths(base, crit)
+    outside = [p for p in changed if not _under_prefix(p, prefixes)]
     if outside:
         bad.append(f"changes outside delta prefixes: {outside[:10]}")
-    for prefix in DELTA_PREFIXES:
-        if not any(p == prefix or p.startswith(prefix + ".") or p.startswith(prefix + "[")
-                   for p in changed):
+    for prefix in prefixes:
+        if not any(_under_prefix(p, [prefix]) for p in changed):
             bad.append(f"delta prefix {prefix} has no actual change")
     for protected in PROTECTED_PATHS:
         hits = [p for p in changed
@@ -3100,7 +3185,7 @@ def c46():
         if hits:
             bad.append(f"protected path changed: {protected} ({hits[:3]})")
     declared = {}
-    for entry in r7.get("criteria_delta") or []:
+    for entry in record.get("criteria_delta") or []:
         path = entry.get("path")
         if not path:
             bad.append("criteria_delta entry without path")
@@ -3113,17 +3198,13 @@ def c46():
             bad.append(f"criteria_delta {path}: reason length {len(reason)}")
         if entry.get("covered_by") not in [c["id"] for c in CHECKS]:
             bad.append(f"criteria_delta {path}: covered_by={entry.get('covered_by')}")
-    outside_core = [p for p in changed
-                    if not (p == "clauses" or p.startswith("clauses.")
-                            or p.startswith("clauses[")
-                            or p == "revision_7" or p.startswith("revision_7.")
-                            or p.startswith("revision_7["))]
+    outside_core = [p for p in changed if not _under_prefix(p, core)]
     if set(declared) != set(outside_core):
         bad.append(f"criteria_delta set {sorted(declared)} != actual {sorted(outside_core)}")
     for path in sorted(set(declared) & set(outside_core)):
         try:
-            old = jget(rev6, path)
-            new = jget(rev7, path)
+            old = jget(base, path)
+            new = jget(crit, path)
         except Exception as exc:
             bad.append(f"criteria_delta {path}: unresolved {exc!r}")
             continue
@@ -3133,8 +3214,8 @@ def c46():
         if entry.get("new_sha256") != _compact_json_sha(new):
             bad.append(f"criteria_delta {path}: new_sha256 mismatch")
     # rule 6: clause monotonicity (only mirror_digests may be added)
-    a_items = {x["id"]: x for x in rev6["clauses"]["items"]}
-    b_items = {x["id"]: x for x in rev7["clauses"]["items"]}
+    a_items = {x["id"]: x for x in base["clauses"]["items"]}
+    b_items = {x["id"]: x for x in crit["clauses"]["items"]}
     if set(a_items) != set(b_items):
         bad.append(f"clause ids changed: {sorted(set(a_items) ^ set(b_items))}")
     for cid, a in a_items.items():
@@ -3156,18 +3237,18 @@ def c46():
             if _canon(x2) != _canon(y2):
                 bad.append(f"{cid}: mirror changed {x2.get('file')}#{x2.get('anchor') or x2.get('path')}")
     # rule 7: pin monotonicity (append only; PROCEDURE may append 即停止)
-    a_pins = {p["id"]: p for p in rev6["clauses"]["pinned"]}
-    b_pins = {p["id"]: p for p in rev7["clauses"]["pinned"]}
+    a_pins = {p["id"]: p for p in base["clauses"]["pinned"]}
+    b_pins = {p["id"]: p for p in crit["clauses"]["pinned"]}
     for pid, pin in a_pins.items():
         if pid not in b_pins or _canon(pin) != _canon(b_pins[pid]):
             bad.append(f"pin {pid}: existing record changed or removed")
-    a_vals = {p["path"]: p for p in rev6["clauses"]["pinned_values"]}
-    b_vals = {p["path"]: p for p in rev7["clauses"]["pinned_values"]}
+    a_vals = {p["path"]: p for p in base["clauses"]["pinned_values"]}
+    b_vals = {p["path"]: p for p in crit["clauses"]["pinned_values"]}
     for path, value in a_vals.items():
         if path not in b_vals or _canon(value) != _canon(b_vals[path]):
             bad.append(f"value pin {path}: existing record changed or removed")
-    pa = rev6["clauses"]["polarity"]
-    pb = rev7["clauses"]["polarity"]
+    pa = base["clauses"]["polarity"]
+    pb = crit["clauses"]["polarity"]
     if pa.get("allowed") != pb.get("allowed"):
         bad.append("polarity.allowed changed")
     if set(pa.get("tokens") or {}) != set(pb.get("tokens") or {}):
@@ -3179,27 +3260,30 @@ def c46():
             if old != new:
                 bad.append(f"polarity token list {key} changed")
         else:
-            if not isinstance(new, list) or new[:len(old or [])] != (old or []) or new[len(old or []):] != ["即停止"]:
+            # "may append 即停止": the tail is either empty (rev7 -> rev8 keeps
+            # the list verbatim) or exactly one 即停止 (rev6 -> rev7).
+            tail = new[len(old or []):] if isinstance(new, list) else None
+            if not isinstance(new, list) or new[:len(old or [])] != (old or []) or tail not in ([], ["即停止"]):
                 bad.append("polarity PROCEDURE may only append 即停止")
-    # rule 8: revision_7 shape
-    extra = set(r7) - REVISION7_KEYS
+    # rule 8: revision record shape
+    extra = set(record) - keys
     if extra:
-        bad.append(f"revision_7 has undeclared keys {sorted(extra)}")
-    for path, value in _string_leaves(r7):
+        bad.append(f"{record_key} has undeclared keys {sorted(extra)}")
+    for path, value in _string_leaves(record):
         if path == "__forbidden_key__":
-            bad.append(f"revision_7 contains forbidden free-text key at {value}")
+            bad.append(f"{record_key} contains forbidden free-text key at {value}")
         elif re.fullmatch(r"criteria_delta\[\d+\]\.reason", path):
             if len(value) > 200:
                 bad.append(f"{path}: reason > 200 chars")
         elif len(value) > 200:
             bad.append(f"{path}: string leaf > 200 chars ({len(value)})")
-    if not (r7.get("criteria_delta") or []):
+    if not (record.get("criteria_delta") or []):
         bad.append("criteria_delta is empty")
-    if not re.fullmatch(r"[0-9a-f]{64}", r7.get("record_sha256") or ""):
+    if not re.fullmatch(r"[0-9a-f]{64}", record.get("record_sha256") or ""):
         bad.append("record_sha256 is not 64 hex")
-    if r7.get("threshold_manifest_sha256") != THRESHOLD_MANIFEST_SHA256:
+    if record_key == "revision_7" and record.get("threshold_manifest_sha256") != THRESHOLD_MANIFEST_SHA256:
         bad.append("threshold_manifest_sha256 does not equal the constant")
-    detail = f"changed={len(changed)} delta={len(declared)} outside={len(outside_core)} bad={len(bad)}"
+    detail = f"record={record_key} changed={len(changed)} delta={len(declared)} outside={len(outside_core)} bad={len(bad)}"
     if bad:
         detail += " || " + " ; ".join(bad[:20])
     return len(bad) == 0, detail
@@ -3257,9 +3341,17 @@ def _record_blocks(ft):
 def c47():
     ft = text("freeze.txt")
     crit = jload("criteria.json")
+    r8 = crit.get("revision_8") if isinstance(crit.get("revision_8"), dict) else None
     rev5_ft = show(f"{D}/freeze.txt", REV5_BASE).decode("utf-8")
     rev6_ft = show(f"{D}/freeze.txt", REV6).decode("utf-8")
     allowed_prose = _block_outside_lines(rev5_ft) | _block_outside_lines(rev6_ft)
+    # The declared revision selects the header pin table: revision 8 re-pins the
+    # freeze chain and accepts the five revision 7 anchors, every older tree is
+    # validated exactly as before (and a tree that lies about its revision still
+    # fails, because `revision` itself is a pinned value).
+    vm = re.search(r"^revision=(\d+)$", ft, re.M)
+    freeze_rev = int(vm.group(1)) if vm else 0
+    keys = FREEZE_KEYS_REV8 if freeze_rev >= 8 else FREEZE_KEYS
     bad = []
     stack = []
     blocks = {}
@@ -3284,14 +3376,14 @@ def c47():
         if stack:
             stack[-1][2].append(line)
             continue
-        if TITLE_RE.match(stripped):
+        if TITLE_RE.match(stripped) or (r8 is None and TITLE_RE_PRE8.match(stripped)):
             continue
         if SEPARATOR_RE.match(stripped):
             continue
         m = HEADER_RE.match(stripped)
-        if m and m.group(1) in FREEZE_KEYS:
+        if m and m.group(1) in keys:
             key, value = m.group(1), m.group(2)
-            if not validate_header(key, value):
+            if not validate_header(key, value, freeze_rev):
                 bad.append(f"line {line_no}: invalid header {key}={value[:40]}")
             continue
         if CHECKER_DELTA_RE.match(stripped):
@@ -3300,7 +3392,9 @@ def c47():
                 or CHECKER_META_RE.match(stripped) or REPORT_RE.match(stripped)
                 or CLAUSE_RE.match(stripped) or INVENTORY_RE.match(stripped)
                 or PINNED_RE.match(stripped) or PINNED_VALUES_RE.match(stripped)
-                or CHECKER_MANIFEST_RE.match(stripped)):
+                or CHECKER_MANIFEST_RE.match(stripped)
+                or MUTATION_TABLE_RE.match(stripped) or MUTATION_EXPECTATIONS_RE.match(stripped)
+                or MUTATION_TRANSCRIPT_RE.match(stripped)):
             continue
         if _pin_norm(stripped) not in allowed_prose:
             bad.append(f"line {line_no}: prose not present in rev5/rev6: {stripped[:60]}")
@@ -3310,10 +3404,11 @@ def c47():
     bad += _pin_block_eval(ft, crit)
     records = _record_blocks(ft)
     rev6_records = _record_blocks(rev6_ft) or {}
+    required_blocks = {"5", "6", "7", "8"} if r8 is not None else {"5", "6", "7"}
     if records is None:
         bad.append("revision record blocks are malformed")
         records = {}
-    if set(records) != {"5", "6", "7"} or any(len(v) != 1 for v in records.values()):
+    if set(records) != required_blocks or any(len(v) != 1 for v in records.values()):
         bad.append(f"revision record blocks={sorted(records)}")
     else:
         rev5_content = rev6_records.get("5")
@@ -3323,9 +3418,13 @@ def c47():
         if rev6_content is None or records["6"][0] != rev6_content[0]:
             bad.append("revision 6 record block changed")
         rev7_record = crit.get("revision_7") or {}
-        actual = sha256_of_bytes("\n".join(records["7"][0]).encode())
-        if actual != rev7_record.get("record_sha256"):
-            bad.append(f"revision 7 record sha256={actual} != criteria {rev7_record.get('record_sha256')}")
+        actual7 = sha256_of_bytes("\n".join(records["7"][0]).encode())
+        if actual7 != rev7_record.get("record_sha256"):
+            bad.append(f"revision 7 record sha256={actual7} != criteria {rev7_record.get('record_sha256')}")
+        if r8 is not None:
+            actual8 = sha256_of_bytes("\n".join(records["8"][0]).encode())
+            if actual8 != r8.get("record_sha256"):
+                bad.append(f"revision 8 record sha256={actual8} != criteria {r8.get('record_sha256')}")
     declared_clause_blocks = set()
     for cl in _clause_items(crit):
         for mir in cl.get("mirrors") or []:
@@ -3341,7 +3440,7 @@ def c47():
 
 
 # ---------------------------------------------------------------- C48
-@check("C48", "the revision 6 commit, the revision 6 verification report commit and sha256, and the revision 6 checker/freeze sha256 are immutable ancestors recorded in freeze and criteria; every checker function or module constant that changed is declared with before/after sha256", "the baseline was rewritten, or the checker was weakened without disclosure")
+@check("C48", "the revision 6 and (from revision 8 on) revision 7 commits, verification reports, checker sha256 and freeze sha256 are immutable anchors recorded in freeze and criteria; every checker function or module constant that changed is declared with before/after sha256", "the baseline was rewritten, or the checker was weakened without disclosure")
 def c48():
     crit = jload("criteria.json")
     ft = text("freeze.txt")
@@ -3383,14 +3482,240 @@ def c48():
         bad.append(f"verification_of_revision6.commit={vor.get('commit')}")
     if vor.get("report_sha256") != REV6_REPORT_SHA:
         bad.append("verification_of_revision6.report_sha256 mismatch")
-    rev6_src = show(f"{D}/checks/check.py", REV6).decode("utf-8")
     rev_src = show(f"{D}/checks/check.py").decode("utf-8")
-    bad += _checker_patch_eval(crit, rev6_src, rev_src)
+    bad += _checker_patch_eval(crit, "revision_7", REV6, REV7)
     bad += _checker_manifest_eval(crit, ft, rev_src)
-    detail = f"anchors={len(anchors)} bad={len(bad)}"
+    r8 = crit.get("revision_8")
+    anchors8 = {}
+    if isinstance(r8, dict):
+        # The revision 7 freeze is an immutable ancestor of this tree.  The
+        # revision 7 report commit was written *after* that freeze (the report
+        # verifies it), so it is anchored as a descendant of REV7 rather than
+        # as an ancestor of REV -- requiring it to be an ancestor of REV would
+        # make every tree branched from the freeze reject its own verifier.
+        expected7 = {
+            "rev7_commit": REV7,
+            "rev7_report_commit": REV7_REPORT,
+            "rev7_report_sha256": REV7_REPORT_SHA,
+            "rev7_checker_sha256": REV7_CHECKER_SHA,
+            "rev7_freeze_sha256": REV7_FREEZE_SHA,
+        }
+        anchors8 = r8.get("anchors") or {}
+        if set(anchors8) != set(expected7):
+            bad.append(f"revision 8 anchors keys={sorted(anchors8)}")
+        for name, value in expected7.items():
+            if anchors8.get(name) != value:
+                bad.append(f"criteria revision_8.anchors.{name}={anchors8.get(name)}")
+            m = re.search(rf"^{name}=([0-9a-f]{{40,64}})$", ft, re.M)
+            if not m:
+                bad.append(f"freeze.txt missing {name}")
+            elif m.group(1) != value:
+                bad.append(f"freeze {name}={m.group(1)}")
+        for label, ancestor, descendant in (("revision 7 freeze", REV7, REV),
+                                            ("revision 7 freeze/report", REV7, REV7_REPORT)):
+            if subprocess.run(["git", "-C", _repo_root(), "merge-base", "--is-ancestor", ancestor, descendant],
+                              capture_output=True).returncode != 0:
+                bad.append(f"{label} {ancestor[:8]} is not an ancestor of {descendant[:8]}")
+        if sha256_of_bytes(show(f"{D}/verification-revision7.md", REV7_REPORT)) != REV7_REPORT_SHA:
+            bad.append("revision 7 report sha256 mismatch")
+        if sha256_of_bytes(show(f"{D}/checks/check.py", REV7)) != REV7_CHECKER_SHA:
+            bad.append("revision 7 checker sha256 mismatch")
+        if sha256_of_bytes(show(f"{D}/freeze.txt", REV7)) != REV7_FREEZE_SHA:
+            bad.append("revision 7 freeze sha256 mismatch")
+        vor8 = r8.get("verification_of_revision7") or {}
+        if vor8.get("commit") != REV7_REPORT:
+            bad.append(f"verification_of_revision7.commit={vor8.get('commit')}")
+        if vor8.get("report_sha256") != REV7_REPORT_SHA:
+            bad.append("verification_of_revision7.report_sha256 mismatch")
+        bad += _checker_patch_eval(crit, "revision_8", REV7, REV)
+    detail = f"anchors={len(anchors)} anchors8={len(anchors8)} bad={len(bad)}"
     if bad:
         detail += " || " + " ; ".join(bad[:20])
     return len(bad) == 0, detail
+
+
+# ---------------------------------------------------------------- C49
+MUTATION_CHECK_ID = re.compile(r"^C[0-9]{2}$")
+TRANSCRIPT_TITLE_RE = re.compile(r"^R83 revision 8 — ([0-9]+)-group mutation transcript$")
+TRANSCRIPT_META_RE = re.compile(r"^(campaign-base|table-sha256|expectations-sha256):\s*(\S+)\s*$")
+TRANSCRIPT_GROUP_RE = re.compile(
+    r"^group ([A-Za-z0-9+]+): verdict=(\S+) missing_must_red=\[([^\]]*)\] must_green_red=\[([^\]]*)\]$")
+TRANSCRIPT_FIELD_RE = re.compile(r"^ {4}(must_red|must_green|observed_red)=(.*)$")
+TRANSCRIPT_SUMMARY_RE = re.compile(r"^SUMMARY groups=(\d+) pass=(\d+) fail=(\d+)$")
+
+
+def _mutation_ids(cell, where):
+    """C49: a table cell is a space-separated list of check ids, or an em dash."""
+    cell = cell.strip()
+    if cell in ("—", "-"):
+        return []
+    ids = []
+    for token in cell.split():
+        if not MUTATION_CHECK_ID.match(token):
+            raise ValueError(f"{where}: {token!r} is not a check id")
+        ids.append(token)
+    if len(set(ids)) != len(ids):
+        raise ValueError(f"{where}: duplicate check id in {cell!r}")
+    return sorted(ids)
+
+
+def _mutation_table_cells(line):
+    """C49: split a table row on the unescaped pipes; `\\|` is a literal pipe."""
+    body = line.strip()
+    if not (body.startswith("|") and body.endswith("|")):
+        return None
+    cells = re.split(r"(?<!\\)\|", body)[1:-1]
+    return [c.strip().replace("\\|", "|") for c in cells]
+
+
+def _mutation_table_expectations(md_text):
+    """C49: parse the frozen seven-column mutation table.
+
+    The table is the authority and `mutation-expectations.json` is its
+    mechanical projection, so both are produced by this one parser.  A row
+    that does not have exactly seven columns is a hard error: the format is
+    part of the contract, not a style preference.  A literal pipe inside a
+    cell must be written `\\|` (the spec's own rule).
+    """
+    rows = {}
+    for line_no, line in enumerate(md_text.split("\n"), 1):
+        if not ROW_RE.match(line):
+            continue
+        fields = _mutation_table_cells(line)
+        if fields is None or len(fields) != 7:
+            raise ValueError(f"mutation-table line {line_no}: {len(fields or [])} columns, expected 7")
+        gid = fields[1]
+        if gid in rows:
+            raise ValueError(f"mutation-table line {line_no}: duplicate group {gid}")
+        rows[gid] = {"must_red": _mutation_ids(fields[4], f"line {line_no} must_red"),
+                     "must_green": _mutation_ids(fields[5], f"line {line_no} must_green")}
+    return {"groups": len(rows), "ids": sorted(rows), "expectations": rows}
+
+
+def _transcript_ids(cell):
+    """C49: the transcript writes ascending, comma-separated, no spaces."""
+    cell = cell.strip()
+    if not cell:
+        return []
+    return cell.split(",")
+
+
+def _parse_transcript(text):
+    """C49: parse the revision 8 mutation transcript (free prose is ignored)."""
+    meta = {}
+    groups = {}
+    summary = None
+    title = None
+    current = None
+    for line_no, line in enumerate(text.split("\n"), 1):
+        m = TRANSCRIPT_TITLE_RE.match(line)
+        if m:
+            title = int(m.group(1))
+            continue
+        m = TRANSCRIPT_META_RE.match(line)
+        if m:
+            meta[m.group(1).replace("-", "_")] = m.group(2)
+            continue
+        m = TRANSCRIPT_GROUP_RE.match(line)
+        if m:
+            gid = m.group(1)
+            if gid in groups:
+                raise ValueError(f"transcript line {line_no}: duplicate group {gid}")
+            groups[gid] = {"verdict": m.group(2),
+                           "missing_must_red": _transcript_ids(m.group(3)),
+                           "must_green_red": _transcript_ids(m.group(4)),
+                           "must_red": [], "must_green": [], "observed_red": []}
+            current = gid
+            continue
+        m = TRANSCRIPT_FIELD_RE.match(line)
+        if m:
+            if current is None:
+                raise ValueError(f"transcript line {line_no}: field outside a group")
+            groups[current][m.group(1)] = _transcript_ids(m.group(2))
+            continue
+        m = TRANSCRIPT_SUMMARY_RE.match(line)
+        if m:
+            summary = tuple(int(x) for x in m.groups())
+            continue
+    return {"title": title, "meta": meta, "groups": groups, "summary": summary}
+
+
+@check("C49", "the frozen mutation table, the derived expectations and the recorded transcript agree group by group, every group reports an empty missing_must_red / must_green_red, and the campaign base is the freeze tree plus the ledger only", "the acceptance table was edited after the fact, or the transcript silently narrowed a must_red")
+def c49():
+    crit = jload("criteria.json")
+    r8 = crit.get("revision_8")
+    ft = text("freeze.txt")
+    if not isinstance(r8, dict):
+        if re.search(r"^revision=8$", ft, re.M):
+            return False, "freeze declares revision=8 but criteria.revision_8 is missing"
+        return True, "no mutation ledger (pre-revision-8 tree)"
+    mt = r8.get("mutation_table") or {}
+    if not mt:
+        return False, "revision_8.mutation_table missing"
+    bad = []
+    table = show(f"{D}/checks/mutation-table.md")
+    exp = show(f"{D}/checks/mutation-expectations.json")
+    try:
+        tr = show(f"{D}/checks/output-mutation-rev8.txt")
+    except subprocess.CalledProcessError:
+        return False, "mutation transcript not recorded yet (ledger incomplete)"
+    for name, body, rec in (("mutation_table", table, mt.get("table")),
+                            ("mutation_expectations", exp, mt.get("expectations")),
+                            ("mutation_transcript", tr, mt.get("transcript"))):
+        got = (sha256_of_bytes(body), body.count(b"\n"), len(body))
+        if rec != {"sha256": got[0], "lines": got[1], "bytes": got[2]}:
+            bad.append(f"{name}: criteria={rec} actual={got}")
+        lines = re.findall(rf"^{name} sha256=([0-9a-f]{{64}}) lines=(\d+) bytes=(\d+)", ft, re.M)
+        if len(lines) != 1:
+            bad.append(f"{name}: {len(lines)} freeze lines (exactly one required)")
+        elif (lines[0][0], int(lines[0][1]), int(lines[0][2])) != got:
+            bad.append(f"{name}: freeze line mismatch")
+    try:
+        derived = _mutation_table_expectations(table.decode("utf-8"))
+        recorded = _parse_transcript(tr.decode("utf-8"))
+        expected = json.loads(exp.decode("utf-8"))
+    except ValueError as exc:
+        return False, f"mutation ledger is unparseable: {exc}"
+    if expected != derived:
+        bad.append("mutation-expectations.json != derived from mutation-table.md")
+    if recorded["title"] != derived["groups"]:
+        bad.append(f"transcript title count={recorded['title']} table={derived['groups']}")
+    if mt.get("groups") != derived["groups"]:
+        bad.append(f"criteria mutation_table.groups={mt.get('groups')} table={derived['groups']}")
+    if recorded["meta"].get("table_sha256") != sha256_of_bytes(table):
+        bad.append("transcript table-sha256 != mutation-table.md")
+    if recorded["meta"].get("expectations_sha256") != sha256_of_bytes(exp):
+        bad.append("transcript expectations-sha256 != mutation-expectations.json")
+    groups = recorded["groups"]
+    if set(groups) != set(derived["ids"]):
+        bad.append(f"transcript groups={len(groups)} table={derived['groups']} ids differ")
+    if recorded["summary"] != (len(groups), len(groups), 0):
+        bad.append(f"transcript summary={recorded['summary']} groups={len(groups)}")
+    for gid, want in derived["expectations"].items():
+        g = groups.get(gid) or {}
+        if g.get("must_red") != sorted(want["must_red"]) or g.get("must_green") != sorted(want["must_green"]):
+            bad.append(f"{gid}: transcript expectations != table")
+        if g.get("verdict") != "PASS" or g.get("missing_must_red") or g.get("must_green_red"):
+            bad.append(f"{gid}: verdict={g.get('verdict')} missing={g.get('missing_must_red')} green_red={g.get('must_green_red')}")
+        observed = set(g.get("observed_red") or [])
+        lacking = sorted(set(want["must_red"]) - observed)
+        if lacking:
+            bad.append(f"{gid}: observed_red lacks {lacking}")
+    base = recorded["meta"].get("campaign_base")
+    if not base or subprocess.run(["git", "-C", _repo_root(), "merge-base", "--is-ancestor", base, REV],
+                                  capture_output=True).returncode != 0:
+        bad.append(f"campaign_base={base} is not an ancestor of REV")
+    else:
+        names = set(git("diff", "--name-only", base, REV, "--", f"{D}/").decode().split("\n")) - {""}
+        allowed = {f"{D}/checks/output-mutation-rev8.txt", f"{D}/freeze.txt", f"{D}/criteria.json"}
+        if names - allowed:
+            bad.append(f"campaign base differs from the freeze tree in {sorted(names - allowed)}")
+        base_crit = json.loads(show(f"{D}/criteria.json", base))
+        delta = _diff_paths(base_crit, crit)
+        outside_ledger = [p for p in delta if not p.startswith("revision_8.mutation_table.")]
+        if outside_ledger:
+            bad.append(f"campaign base criteria delta outside the ledger: {outside_ledger[:5]}")
+    return len(bad) == 0, f"groups={len(groups)} bad={len(bad)}" + ("" if not bad else " || " + "; ".join(bad[:10]))
 
 
 def run(cid):

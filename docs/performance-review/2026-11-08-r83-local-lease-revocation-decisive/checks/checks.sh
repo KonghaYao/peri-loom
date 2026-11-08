@@ -1,7 +1,7 @@
 #!/bin/bash
-# R83 revision 7 mechanical checks — the only entry point.
+# R83 revision 8 mechanical checks — the only entry point.
 # PASS/FAIL is decided solely by the exit code of `check.py <ID>`.
-# C31/C32 verify the run transcript itself, so they run after the other 46
+# C31/C32 verify the run transcript itself, so they run after the other 47
 # checks have produced their logs and after a provisional CHECK-SUMMARY.
 set -u
 REV=${REV:?set REV to the frozen commit}
