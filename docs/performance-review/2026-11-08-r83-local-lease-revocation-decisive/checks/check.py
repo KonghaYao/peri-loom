@@ -1092,7 +1092,8 @@ def c31():
             bad.append(f"{name} contains a [PASS] line")
     logs = []
     if OUT and os.path.isdir(OUT):
-        logs = [os.path.join(OUT, x) for x in sorted(os.listdir(OUT)) if x.startswith("C") and x.endswith(".log")]
+        logs = [os.path.join(OUT, x) for x in sorted(os.listdir(OUT))
+                if x.startswith("C") and x.endswith(".log") and x != "C31.log"]
     if not logs:
         for p in git("ls-tree", "-r", "--name-only", REV, "--", f"{D}/checks/raw/").decode().split("\n"):
             if p.endswith(".log"):
@@ -1126,8 +1127,10 @@ def c32():
     if ids != exp:
         bad.append(f"registry={ids}")
     summary = None
-    if OUT and os.path.exists(os.path.join(OUT, "CHECK-SUMMARY")):
-        summary = open(os.path.join(OUT, "CHECK-SUMMARY"), encoding="utf-8").read()
+    if OUT:
+        p = os.path.join(OUT, "CHECK-SUMMARY")
+        if os.path.exists(p):
+            summary = open(p, encoding="utf-8").read()
     else:
         try:
             summary = show(f"{D}/checks/raw/CHECK-SUMMARY").decode()
