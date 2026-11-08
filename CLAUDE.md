@@ -3735,9 +3735,11 @@ exit 0、`go vet ./...` exit 0。产品代码自 R76 起未变，**未重跑** `
 重读 index 也有同类路径）。所以**不能**把这种回复改判成 `execution_completed=false`：
 `sql_upstream.go:59-67` 会解成 `EvidenceFromDirections(false, true, false)` → `Rejected` →
 `sql_failure.go:138-139` 映射为 503 `sql_unavailable` + `may_have_committed=false` + 操作记录
-`not_executed` + 不隔离，等于把**可能已提交**的写报成「可安全重试」。行为保持不变（Unknown + 隔离 +
-操作员释放路径 `operations/decision` → `operations/retire-local` → `isolation/release`，或
-`peri recover`），本轮只更正文档表述；推理与三条反例见
+`not_executed` + 不隔离，等于把**可能已提交**的写报成「可安全重试」。缺陷 A 本身的行为保持不变
+（Unknown + 隔离 + 操作员释放路径 `operations/decision` → `operations/retire-local` →
+`isolation/release`，或 `peri recover`），本轮只更正它的文档表述；另一条**相邻**的预派发缺口
+（`src/session/lane.rs:265` 的 `validate_session` 失败）已单独修复为 `NotExecuted`——它发生在任何
+prepare/step 之前，与本缺陷的提交路径无关。推理与三条反例见
 `.peri/plans/r79-defect-a-fenced-write-evidence.md`。客户端侧的代价不变：从确定性 503 降级为
 Unknown，叠加「Unknown 结果保留、禁止自动重放 SQL」的合同会放大运维影响（平台会据此隔离命名空间）。
 **行号更正**：`src/session/lane.rs:294` 是 `query` 的 `.map_err(...)`，不是 `validate_session`
