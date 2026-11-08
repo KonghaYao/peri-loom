@@ -1,0 +1,27 @@
+{
+ "first_read": {
+  "status": 200,
+  "code": null,
+  "rows": [
+   [
+    202
+   ]
+  ],
+  "query_status": 200
+ },
+ "attempts": [
+  {
+   "status": 200,
+   "code": null
+  }
+ ],
+ "platform_log_unknown_lines": 0,
+ "audit_chain": {
+  "records": 900,
+  "parsed": 900,
+  "first_sequence": 1,
+  "last_sequence": 900,
+  "sequence_contiguous": true,
+  "hash_linked": true
+ }
+}

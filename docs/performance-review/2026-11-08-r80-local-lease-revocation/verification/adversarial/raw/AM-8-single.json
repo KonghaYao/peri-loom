@@ -1,0 +1,46 @@
+{
+ "revoke_status": 200,
+ "revoke_result": {
+  "binding": null,
+  "database": {
+   "branch": "main",
+   "namespace": {
+    "database": "demo",
+    "tenant": "local_default"
+   }
+  },
+  "epoch": 2,
+  "mode": "revoked",
+  "remaining_ttl_ms": 0
+ },
+ "threads": 7,
+ "read_before": {
+  "status": 200,
+  "rows": [
+   [
+    201
+   ]
+  ]
+ },
+ "at_150ms": {
+  "status": 409,
+  "rows": null,
+  "error": {
+   "code": "placement_unavailable",
+   "retry_allowed": true
+  },
+  "mode": "acquiring"
+ },
+ "at_550ms": {
+  "status": 409,
+  "rows": null,
+  "error": {
+   "code": "session_moved"
+  },
+  "mode": "writer"
+ },
+ "revalidation_lines": [],
+ "revalidation_line_count": 0,
+ "elapsed_s": 3.09,
+ "mode_final": "writer"
+}

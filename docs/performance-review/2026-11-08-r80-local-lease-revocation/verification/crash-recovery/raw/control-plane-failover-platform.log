@@ -1,0 +1,2 @@
+# platform log excerpt, run-s8c (control-plane failover detection)
+2026/11/08 11:45:45 控制面心跳观测过期：worker=worker-a，本 pass 第1次重探（上限4次），探测上限=2000ms

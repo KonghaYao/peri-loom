@@ -1,0 +1,52 @@
+== cargo test --lib ==
+test worker_rpc::session_entry::tests::close_wait_timeout_joins_same_job_and_caches_terminal ... ok
+test worker_rpc::session_entry::tests::real_cleanup_failure_keeps_the_handle_and_the_quarantine_verdict ... ok
+test worker_rpc::session_entry::tests::unproven_cleanup_never_restarts_or_claims_release ... ok
+test worker_rpc::dispatch::batch_tests::the_deadline_is_checked_at_entry_boundaries ... ok
+test worker_rpc::sessions::tests::a_waiting_writer_keeps_new_readers_out ... ok
+test worker_rpc::sessions::tests::an_idle_database_is_kept_longer_than_a_cold_load_may_take ... ok
+test worker_rpc::sessions::tests::image_refresh_blocks_only_the_same_database_and_reclaims_idle_locks ... ok
+test worker_rpc::sessions::tests::one_failed_cleanup_still_clears_healthy_sessions_and_reports_the_ledger ... ok
+test worker_rpc::sessions::tests::owner_scoped_close_never_completes_on_an_unproven_session ... ok
+test worker_rpc::sessions::tests::owner_scoped_close_refuses_to_claim_completion_without_a_proven_match ... ok
+test worker_rpc::sessions::tests::result_row_count_matches_query_and_cursor_result_shapes ... ok
+test worker_rpc::sessions::tests::shared_sections_run_concurrently_and_hold_back_the_exclusive_section ... ok
+test worker_rpc::sessions::tests::a_timed_out_writer_does_not_park_the_other_waiters ... ok
+test worker_rpc::sessions::tests::slow_database_refresh_does_not_block_another_database_or_wait_past_deadline ... ok
+test wal::truncate_tests::a_receipt_roll_publishes_its_pages_in_one_batch ... ok
+test wal::truncate_tests::legacy_inline_window_does_not_reject_an_ordinary_append ... ok
+test authority::branch::tests::archived_receipt_reads_stay_available_while_gc_runs ... ok
+test authority::store_scaling_tests::lease_validation_cost_curve ... ok
+test wal::truncate_tests::receipt_window_rolls_digested_receipts_and_preserves_duplicate_identity ... ok
+test wal::truncate_tests::three_hundred_legacy_receipts_still_accept_an_ordinary_append ... ok
+test runtime::tests::concurrent_openers_split_on_the_load_budget ... ok
+test authority::branch::tests::archived_receipt_pages_survive_gc_and_old_index_readers ... ok
+
+test result: ok. 715 passed; 0 failed; 12 ignored; 0 measured; 0 filtered out; finished in 75.57s
+
+== cargo test --test statement_worker ==
+test write_cursor_rejects_read_only_role_and_read_cursor_sql ... ok
+test write_cursor_update_returns_changes_without_stale_insert_rowid ... ok
+test write_cursor_without_returning_reports_counts_and_no_rows ... ok
+test statement_result_carries_engine_counters_and_duration ... ok
+test write_cursor_invalid_page_size_aborts_without_confirming_rows ... ok
+test write_cursor_enforces_byte_budget_across_pages_and_aborts ... ok
+test write_cursor_returns_twelve_thousand_rows_with_final_native_counts ... ok
+{"event":"native_sql_rejected","action":"query","request_id":"statement-test","cause_class":"duration_budget","execution_completed":false,"native_cause_class":"duration_budget","unix_ms":1794107195694}
+test write_cursor_early_close_aborts_without_committing_and_releases_owner ... ok
+
+test result: ok. 48 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 21.76s
+
+== cargo test --test lease_revalidation ==
+test clock_gate::cleanup_tests::delayed_publication_cannot_adopt_rearmed_capture ... ok
+test clock_gate::cleanup_tests::observer_never_replaces_backend_failure_or_success ... ok
+test clock_gate::cleanup_tests::full_disconnected_and_stale_channels_fail_closed ... ok
+test clock_gate::cleanup_tests::unrelated_invalid_or_failed_publications_never_confirm_cleanup ... ok
+test an_authority_quarantine_is_not_invalidated_and_is_recorded_as_an_open_gap ... ok
+test a_renewal_that_the_worker_has_not_seen_does_not_invalidate ... ok
+test a_revoked_lease_is_invalidated_by_the_revalidation_pass ... ok
+test a_superseded_epoch_is_invalidated_by_the_revalidation_pass ... ok
+test a_renewal_storm_does_not_invalidate ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s
+

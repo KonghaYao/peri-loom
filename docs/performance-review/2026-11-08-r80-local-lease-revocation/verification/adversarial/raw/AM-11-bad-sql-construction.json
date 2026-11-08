@@ -1,0 +1,54 @@
+{
+  "cursor_close": {
+    "errors": [],
+    "raw_head": "{\"baton\":null,\"results\":[{\"response\":{\"type\":\"close\"},\"type\":\"ok\"}]}\n",
+    "status": 200
+  },
+  "invalidation_seen": true,
+  "open_after_error": {
+    "code": "sql_unavailable",
+    "execution_completed": false,
+    "may_have_committed": false,
+    "message": "worker refused the statement before execution (admission, ownership or shutdown)"
+  },
+  "open_after_status": 503,
+  "pages": [
+    {
+      "baton": true,
+      "errors": [
+        "sql_error"
+      ],
+      "frames": 2,
+      "rows": 0,
+      "stage": "first",
+      "status": 200
+    },
+    {
+      "errors": [
+        "upstream_rejected"
+      ],
+      "frames": 2,
+      "raw_head": "{\"base_url\":null,\"baton\":\"311cbf827a77575b49194c06e159ae97\"}\n{\"error\":{\"code\":\"upstream_rejected\",\"message\":\"worker rejected the statement before execution\"},\"step\":0,\"type\":\"step_error\"}\n",
+      "rows": 0,
+      "stage": "fetch-after-invalidation",
+      "status": 200
+    }
+  ],
+  "revoke": {
+    "error": null,
+    "result": {
+      "binding": null,
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 2,
+      "mode": "revoked",
+      "remaining_ttl_ms": 0
+    },
+    "status": 200
+  }
+}

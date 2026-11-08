@@ -1,0 +1,80 @@
+{
+  "round": "R80",
+  "role": "independent verification",
+  "candidate": {
+    "commit": "d8f6e20ab742d9146a926ce7709e2a339f1dc9db",
+    "parent": "e2a2df1b",
+    "branch": "fix/r80-local-lease-revocation",
+    "head_at_verification": "d8f6e20ab742d9146a926ce7709e2a339f1dc9db",
+    "worktree_porcelain": [
+      "?? docs/performance-review/2026-11-06-p0-recovery-verification/ (untracked, not touched)",
+      "?? docs/performance-review/2026-11-08-r80-local-lease-revocation/verification/ (this evidence, not committed)"
+    ]
+  },
+  "frozen_inputs": {
+    "criteria.json": "3f54ca7e4c522f9e4ccd568dd5d5ea973a869e0105efd06139865269801a1bae",
+    "gate0.md": "5845515ec77157cd2766f2cbdd4fea5b6dd8d677c63b8251d3ea0c5a3641e5f7",
+    "adversarial.md": "1145f627af3ceae61a82b9341b144a2e40c6b781d100f5e717feef854a2b78a6",
+    "protocol.md": "60b41bccf8cb30eb65cfc0c9ed335e41c4f7069eb7431d73ac34e75f1353d013",
+    "freeze.txt": "0ebc605994e164a962848261036fcf61a1ad11839ec6193eac12f7d8856813b9",
+    "draft_sha256": "03fa64830f2fbf4884ba3ed7c8cdb4b3e88c794e52b731fffccce52fbac92d98",
+    "all_five_frozen_files_unchanged": true
+  },
+  "binaries": {
+    "worker": {
+      "path": "prototypes/v1/target/release/peri-loom-v1",
+      "sha256": "29c6245931cfb2be412fd9bd2b9733fb241a7b82de6197af05ebdc83af25faac",
+      "build": "cd prototypes/v1 && ulimit -n 92160 && cargo build --release --locked --bin peri-loom-v1",
+      "toolchain": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "contains_native_lease_revalidate": true
+    },
+    "platform": {
+      "path": "/private/tmp/r80v/bin/peri-platform",
+      "sha256": "9e657069570c0f9ea33e23393bc0846e423fa4deb3aa9bd2ae5a8edc7e838883",
+      "build": "cd prototypes/v1/platform && go build -o /private/tmp/r80v/bin/peri-platform ./cmd/peri-platform",
+      "go": "go1.27.3",
+      "vcs_revision": "d8f6e20ab742d9146a926ce7709e2a339f1dc9db",
+      "vcs_modified": true,
+      "vcs_modified_reason": "untracked evidence directory only; no tracked change"
+    },
+    "client_cli": {
+      "path": "/private/tmp/r80v/bin/peri",
+      "sha256": "207946e9325deb9578dce7c405b46abff1663bc18b2196954070343a68098004",
+      "build": "cd prototypes/v1/platform && go build -o /private/tmp/r80v/bin/peri ./cmd/peri"
+    },
+    "pre_fix_worker": {
+      "path": "/private/tmp/r80v/parent-target/release/peri-loom-v1",
+      "sha256": "a5f06389bc5b870e463f7f4e8c083955e27dd97e0bcad77ba84273a41dd5cf5d",
+      "source": "git archive e2a2df1b extracted to /private/tmp/r80v/parent-src, turso submodule symlinked from the repository",
+      "build": "CARGO_TARGET_DIR=/private/tmp/r80v/parent-target cargo build --release --locked --bin peri-loom-v1",
+      "contains_native_lease_revalidate": false
+    },
+    "launcher_dev_py_sha256": "10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793",
+    "fixture_seed_sha256": "092c2ad78024084cc9364de6b7710276e2fd04a03a552cc61dd1699f86626210",
+    "fixture": "201 threads / 8,625 messages / 20,177,069 chars / focus 8,625 (R56-corrected seed)"
+  },
+  "quality_gates": {
+    "cargo_fmt_check": {"exit": 0, "log": "verification/quality-gates/rust-gate1.log"},
+    "cargo_clippy_all_targets_no_deps_deny_warnings": {
+      "exit": 0,
+      "note": "9 upstream turso_core warnings are pre-existing and do not fail the lint",
+      "log": "verification/quality-gates/rust-gate1.log"
+    },
+    "cargo_test_lib": {"passed": 715, "failed": 0, "ignored": 12, "log": "verification/quality-gates/rust-tests.log"},
+    "cargo_test_statement_worker": {"passed": 48, "failed": 0, "ignored": 5, "log": "verification/quality-gates/rust-tests.log"},
+    "cargo_test_lease_revalidation": {"passed": 10, "failed": 0, "ignored": 0, "log": "verification/quality-gates/rust-tests.log"},
+    "go_vet": {"exit": 0, "log": "verification/quality-gates/go-gates.log"},
+    "go_test_platform_package": {"exit": 0, "result": "ok peri-loom/platform 178.173s", "log": "verification/quality-gates/go-gates.log"},
+    "python_unittest_test_dev_sql_observer": {
+      "tests": 16, "failures": 2,
+      "failing": ["test_cli_flag_pins_fresh_launch", "test_default_off_cannot_reopen_without_stop_proofs"],
+      "pre_existing": true,
+      "pre_existing_evidence": "the same two tests fail on e2a2df1b with 14 tests / 2 failures (parent dev.py + parent test file run from /private/tmp/r80v/parent-py)",
+      "note": "the two tests the candidate adds pass",
+      "log": "verification/quality-gates/go-gates.log"
+    },
+    "known_flaky_authority_batch_test": {
+      "observed": "did not fail in this run (lib 715/0); not claimed as proof of stability"
+    }
+  }
+}

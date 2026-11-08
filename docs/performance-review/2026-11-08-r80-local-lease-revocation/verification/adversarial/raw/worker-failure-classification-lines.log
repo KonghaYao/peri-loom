@@ -1,0 +1,5 @@
+# platform log excerpt, run-s3b (worker failure classification lines)
+2026/11/08 11:26:30 SQL worker failure: code=sql_unavailable status=503 executed=false rejected=true worker_error=SQL execution not entered: local ownership revoked or detached
+2026/11/08 11:26:30 SQL worker failure: code=upstream_rejected status=502 executed=false rejected=true worker_error=SQL execution not entered: unknown worker session
+2026/11/08 11:26:30 SQL worker failure: code=sql_unavailable status=503 executed=false rejected=true worker_error=SQL execution not entered: local ownership revoked or detached
+2026/11/08 11:27:29 SQL worker failure: code=upstream_rejected status=502 executed=false rejected=true worker_error=SQL execution not entered: unknown worker session

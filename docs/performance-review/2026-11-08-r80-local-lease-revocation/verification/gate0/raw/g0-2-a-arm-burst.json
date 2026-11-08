@@ -1,0 +1,7 @@
+{
+ "requests": 20,
+ "ok": 20,
+ "events": {
+  "validate_session": 20
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "first_read_old_session": {
+  "status": 403,
+  "rows": null,
+  "code_err": "invalid_session"
+ },
+ "open_after": {
+  "status": 409,
+  "code": "database_isolated",
+  "rows": false
+ },
+ "platform_unknown_lines": 0,
+ "audit_chain": {
+  "records": 908,
+  "parsed": 908,
+  "first_sequence": 1,
+  "last_sequence": 908,
+  "sequence_contiguous": true,
+  "hash_linked": true
+ }
+}

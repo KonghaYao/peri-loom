@@ -1,0 +1,14 @@
+{
+ "grant_status": 200,
+ "grant_result": null,
+ "invalidation_line": "level=warn event=lease_revalidation outcome=revoked database=local_default/demo reason=superseded",
+ "invalidation_ms": 322.5,
+ "worker_mode": "revoked",
+ "post_read_status": 502,
+ "post_read_error": {
+  "code": "upstream_rejected",
+  "execution_completed": false,
+  "may_have_committed": false,
+  "message": "worker rejected the statement before execution"
+ }
+}

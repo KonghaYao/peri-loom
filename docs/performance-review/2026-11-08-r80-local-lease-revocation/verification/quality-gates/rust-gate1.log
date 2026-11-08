@@ -1,0 +1,13 @@
+== git HEAD ==
+d8f6e20ab742d9146a926ce7709e2a339f1dc9db
+== rustc ==
+rustc 1.98.1 (48a229cea 2026-09-01)
+== fmt ==
+fmt_exit=0
+== clippy ==
+   = warning: unstable syntax can change at any point in the future, causing a hard error!
+   = note: for more information, see issue #154045 <https://github.com/rust-lang/rust/issues/154045>
+
+warning: `turso_core` (lib) generated 9 warnings (run `cargo clippy --fix --lib -p turso_core -- --no-deps -D warnings` to apply 3 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.33s
+clippy_exit=0

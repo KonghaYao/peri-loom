@@ -1,0 +1,34 @@
+{
+ "marker": "r80-cr1d-99fcf6",
+ "write_status": 200,
+ "kill": {
+  "pid": 55490,
+  "gone": true
+ },
+ "read_while_dead": {
+  "status": 200,
+  "code": null
+ },
+ "restart_rc": 0,
+ "attempts": [
+  {
+   "ms": 1084.3,
+   "status": 200,
+   "code": null
+  }
+ ],
+ "rows_after": 1,
+ "total_threads": 202,
+ "audit": {
+  "before": 899,
+  "after": 901,
+  "chain": {
+   "records": 901,
+   "parsed": 901,
+   "first_sequence": 1,
+   "last_sequence": 901,
+   "sequence_contiguous": true,
+   "hash_linked": true
+  }
+ }
+}

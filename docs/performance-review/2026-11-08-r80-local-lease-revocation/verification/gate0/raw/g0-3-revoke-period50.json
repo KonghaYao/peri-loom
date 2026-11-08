@@ -1,0 +1,224 @@
+{
+  "audit_records_after": 1667,
+  "audit_records_before": 1662,
+  "first_non_200_after_revoke": {
+    "error": {
+      "code": "upstream_rejected",
+      "execution_completed": false,
+      "may_have_committed": false,
+      "message": "worker rejected the statement before execution"
+    },
+    "ok": false,
+    "rows": null,
+    "status": 502,
+    "t_ms": 77.1
+  },
+  "invalidation_ms_after_revoke": 64.76187705993652,
+  "journal_new_records": [
+    {
+      "action": "query",
+      "business_outcome": "not_proven",
+      "execution_completed": false,
+      "may_have_committed": false,
+      "state": "in_flight"
+    },
+    {
+      "action": "query",
+      "business_outcome": "not_executed",
+      "execution_completed": false,
+      "may_have_committed": false,
+      "state": "terminal"
+    },
+    {
+      "action": "open",
+      "business_outcome": "not_executed",
+      "execution_completed": false,
+      "may_have_committed": false,
+      "state": "terminal"
+    },
+    {
+      "action": "execute",
+      "business_outcome": "not_proven",
+      "execution_completed": false,
+      "may_have_committed": false,
+      "state": "in_flight"
+    },
+    {
+      "action": "execute",
+      "business_outcome": "not_executed",
+      "execution_completed": false,
+      "may_have_committed": false,
+      "state": "terminal"
+    },
+    {
+      "action": "open",
+      "business_outcome": "not_executed",
+      "execution_completed": false,
+      "may_have_committed": false,
+      "state": "terminal"
+    }
+  ],
+  "lease_revalidation_lines": [
+    "level=warn event=lease_revalidation outcome=revoked database=local_default/demo reason=redeemed"
+  ],
+  "metrics_after": {
+    "active_permits": 0,
+    "deferred_durability": {
+      "enqueued_total": 2020,
+      "inline_total": 0,
+      "maximum": 4096,
+      "pending": 0,
+      "pending_max": 873,
+      "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+    },
+    "rejected_requests_total": 2,
+    "session_seats": 0,
+    "unknown_held_permits": 0
+  },
+  "metrics_before": {
+    "active_permits": 0,
+    "deferred_durability": {
+      "enqueued_total": 2018,
+      "inline_total": 0,
+      "maximum": 4096,
+      "pending": 0,
+      "pending_max": 873,
+      "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+    },
+    "rejected_requests_total": 2,
+    "session_seats": 1,
+    "unknown_held_permits": 0
+  },
+  "open_after_error": {
+    "code": "sql_unavailable",
+    "execution_completed": false,
+    "may_have_committed": false,
+    "message": "worker refused the statement before execution (admission, ownership or shutdown)"
+  },
+  "open_after_ok": false,
+  "open_after_status": 503,
+  "reopen_error": {
+    "code": "sql_unavailable",
+    "execution_completed": false,
+    "may_have_committed": false,
+    "message": "worker refused the statement before execution (admission, ownership or shutdown)"
+  },
+  "reopen_status": 503,
+  "responses": [
+    {
+      "error": {
+        "code": "upstream_rejected",
+        "execution_completed": false,
+        "may_have_committed": false,
+        "message": "worker rejected the statement before execution"
+      },
+      "ok": false,
+      "rows": null,
+      "status": 502,
+      "t_ms": 77.1
+    }
+  ],
+  "revoke": {
+    "epoch": 6,
+    "result": {
+      "binding": null,
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 6,
+      "mode": "revoked",
+      "remaining_ttl_ms": 0
+    },
+    "status": 200
+  },
+  "sessions_after": 0,
+  "stale_rows_served_after_revoke": 0,
+  "trace_lines_in_case": [
+    {
+      "elapsed": 1544,
+      "errors": 0,
+      "interval": 50,
+      "line": 1,
+      "mismatch": 0,
+      "ok": 0,
+      "pass": 1588,
+      "polled": 1,
+      "revoked": 1,
+      "skipped": 0
+    }
+  ],
+  "worker_state_after": {
+    "binding": {
+      "authority_term": 1,
+      "branch_incarnation": 1,
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 6,
+      "grant_id": "66b4ccc52bd44a369c4646cb0234e118",
+      "lease_id": "db8c177ee7086e44359d8acd911b00a1",
+      "renewal_sequence": 0,
+      "role": "writer",
+      "root_incarnation": "c96021a935c82e63bf042b70c9575a546cc2d3e39a46cb27320628263690aa4b",
+      "worker_id": "worker-a"
+    },
+    "database": {
+      "branch": "main",
+      "namespace": {
+        "database": "demo",
+        "tenant": "local_default"
+      }
+    },
+    "epoch": 6,
+    "mode": "revoked",
+    "remaining_ttl_ms": 0
+  },
+  "worker_state_before": {
+    "binding": {
+      "authority_term": 1,
+      "branch_incarnation": 1,
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 6,
+      "grant_id": "66b4ccc52bd44a369c4646cb0234e118",
+      "lease_id": "db8c177ee7086e44359d8acd911b00a1",
+      "renewal_sequence": 0,
+      "role": "writer",
+      "root_incarnation": "c96021a935c82e63bf042b70c9575a546cc2d3e39a46cb27320628263690aa4b",
+      "worker_id": "worker-a"
+    },
+    "database": {
+      "branch": "main",
+      "namespace": {
+        "database": "demo",
+        "tenant": "local_default"
+      }
+    },
+    "epoch": 6,
+    "mode": "writer",
+    "remaining_ttl_ms": 15292
+  },
+  "write_after_status": {
+    "error": {
+      "code": "upstream_rejected",
+      "execution_completed": false,
+      "may_have_committed": false,
+      "message": "worker rejected the statement before execution"
+    },
+    "ok": false,
+    "status": 502
+  }
+}

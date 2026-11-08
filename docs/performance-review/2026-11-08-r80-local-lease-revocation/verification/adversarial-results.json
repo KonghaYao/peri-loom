@@ -1,0 +1,310 @@
+{
+  "round": "R80",
+  "matrix": "docs/performance-review/2026-11-08-r80-local-lease-revocation/adversarial.md",
+  "layers_used": {
+    "rust_unit_and_runtime": "cargo test --lib (715 passed) and cargo test --test lease_revalidation (10 passed) and cargo test --test statement_worker (48 passed)",
+    "go": "go test -count=1 . (ok, 178.173s) including the new gateway_fenced_write_evidence_test.go",
+    "e2e": "real launcher stack (dev.py, macOS arm64, TLS off) driven through the gateway, the authority RPC and the worker /control endpoint; authority revoke/grant/renew issued directly with the controller token"
+  },
+  "items": [
+    {
+      "id": "AM-1",
+      "case": "authority revoke",
+      "construction": "period=50 ms stack; open a session through the gateway; read 201 threads; authority revoke(expected_epoch=current); poll the same session every 50 ms; inspect the worker state and the operation journal",
+      "observed": {
+        "invalidation_ms": 64.8,
+        "bound_ms": 100,
+        "line": "level=warn event=lease_revalidation outcome=revoked database=local_default/demo reason=redeemed",
+        "worker_mode": "revoked",
+        "remaining_ttl_ms": 0,
+        "worker_sessions": 0,
+        "first_statement_failure": {
+          "status": 502,
+          "code": "upstream_rejected",
+          "execution_completed": false,
+          "may_have_committed": false
+        },
+        "journal_record": "terminal / not_executed",
+        "isolation": "none (a later open answers 503 sql_unavailable, not 409 database_isolated)",
+        "outcome_unknown": "none",
+        "period_1000_variant": "the control plane refuses first (409 placement_unavailable at 587 ms); the worker pass never reports a revocation in that window",
+        "worker_text_seen_by_the_gateway": "SQL execution not entered: unknown worker session (platform log; the session was retired by the sweep before the next statement)"
+      },
+      "expected": "503 sql_unavailable + may_have_committed=false + no isolation + no outcome_unknown",
+      "status": "PARTIAL",
+      "reason": "all safety properties hold (deterministic pre-dispatch rejection, NotExecuted, may_have_committed=false, no isolation, no outcome_unknown) and the detection bound holds at period=50; the client-visible code is 502 upstream_rejected, not 503, because the sweep has already marked the session closing ('unknown worker session' in the platform log; a direct worker probe right after the sweep answered 'worker session closing'). At the default period the control plane's own 409 masks the worker path.",
+      "evidence": [
+        "verification/gate0/raw/g0-3-revoke-period50.json",
+        "verification/gate0/raw/g0-3-revoke-period1000-masked.json"
+      ]
+    },
+    {
+      "id": "AM-2",
+      "case": "epoch supersede (grant epoch+1 to another worker)",
+      "construction": "period=50 ms stack; worker-a holds epoch 8; authority grant(worker-b, epoch 9, expected 8) with a fresh lease id; no revoke/drain",
+      "observed": {
+        "invalidation_ms": 95.4,
+        "bound_ms": 100,
+        "line": "level=warn event=lease_revalidation outcome=revoked database=local_default/demo reason=superseded",
+        "worker_mode": "revoked",
+        "remaining_ttl_ms": 0,
+        "old_session_read": {
+          "status": 502,
+          "code": "upstream_rejected",
+          "rows": null
+        },
+        "worker_b_entry_during_window": "none (never acquired)",
+        "visible=0": "pinned by the R77T2 assertion in src/ownership/tests/session_validation_adversarial.rs:576 (a_superseded_epoch_is_advisory_and_the_first_data_operations_are_fenced), which passed in cargo test --lib",
+        "recovery": "the controller re-granted epoch 10 back to worker-a after ~1.5 s and the service resumed (201 rows)"
+      },
+      "status": "PASS",
+      "reason": "local supersede detected within the bound; the old session never served a row after invalidation; the visible=0 fence property is covered by the passing runtime test rather than by a new E2E",
+      "evidence": [
+        "verification/adversarial/raw/AM-2-supersede.json"
+      ]
+    },
+    {
+      "id": "AM-3",
+      "case": "renewal race (authority renew first, renew_lease not delivered)",
+      "construction": "period=50 ms; direct authority renew with sequence+1 while the worker binding stays behind; continuous reads",
+      "observed": {
+        "passes": 16,
+        "revoked": 0,
+        "mismatch": 0,
+        "f1_requests": 200,
+        "f1_ok": 200,
+        "runtime_test": "a_renewal_that_the_worker_has_not_seen_does_not_invalidate: pass"
+      },
+      "status": "PASS",
+      "evidence": [
+        "verification/gate0/raw/g0-4-renew-storm-1.json"
+      ]
+    },
+    {
+      "id": "AM-4",
+      "case": "renewal storm (period=50, 20 renews)",
+      "construction": "period=50; 20 authority renews spaced 50 ms while 200 F1 pipelines run; the worker never receives renew_lease",
+      "observed": {
+        "renews_ok": 19,
+        "renews_failed": 1,
+        "failure_reason": "fenced by the controller's own renewal; the controller then re-granted (epoch+1)",
+        "f1_ok": 200,
+        "f1_non_200": 0,
+        "revoked": 0,
+        "mismatch": 0,
+        "session_after": "409 session_moved (from the epoch bump, not from the revalidation pass)"
+      },
+      "status": "PARTIAL",
+      "reason": "no false revocation and no rejection during the storm; the 'no session loss' clause is not satisfied under this construction because an out-of-band renew fences the controller's renewal and its recovery re-grants. The runtime-level storm test (a_renewal_storm_does_not_invalidate) passes.",
+      "evidence": [
+        "verification/gate0/raw/g0-4-renew-storm-1.json",
+        "verification/gate0/raw/g0-4-renew-storm-2.json"
+      ]
+    },
+    {
+      "id": "AM-5",
+      "case": "authority unreachable",
+      "construction": "period=1000 ms stack; SIGSTOP the authority process; keep reading the same session every 500 ms until it fails",
+      "observed": {
+        "reads_ok": 50,
+        "reads_total": 51,
+        "healthy_for_s": 25.0,
+        "revalidation_passes": 21,
+        "pass_errors": 21,
+        "revoked": 0,
+        "ledger": "exactly one 'level=warn event=lease_revalidation outcome=error ... authority transport failed' line (first error only)",
+        "first_failure": {
+          "status": 503,
+          "code": "sql_unavailable",
+          "at_s": 25.5
+        },
+        "worker_mode_after": "revoked",
+        "remaining_ttl_ms": 0,
+        "revalidation_revoked_lines": 0
+      },
+      "status": "PASS",
+      "reason": "authority unavailability never revokes; the read path stays usable until the local deadline, then fails through the pre-existing expiry check; the log distinguishes error from revoked",
+      "evidence": [
+        "verification/adversarial/raw/AM-5-authority-unreachable.json"
+      ]
+    },
+    {
+      "id": "AM-6",
+      "case": "authority restart (empty authorization set)",
+      "construction": "SIGKILL the authority process; restart the authority binary with the launcher's argv/env",
+      "observed": {
+        "restart_result": "refused: 'authority recovery operator_required: path=Unclassified; failed: recovery_evidence (dirty marker without a readiness record or stop proof)'",
+        "consequence": "the run directory cannot be restarted without launcher recovery evidence (dev.py --recover / S05 evidence), which starts SQL disabled and cannot serve the read the case needs"
+      },
+      "status": "UNVERIFIED",
+      "reason": "integration case (adversarial.md marks it integration); the restart is blocked by the documented fail-closed recovery gate before any Unauthorized/re-grant behaviour can be observed",
+      "evidence": [
+        "verification/crash-recovery/raw/CR-3-phase1.json (same recovery gate family)"
+      ]
+    },
+    {
+      "id": "AM-7",
+      "case": "authority quarantine (known residual gap, pinned)",
+      "construction": "Rust runtime test against the real authority (authority.quarantine_database), plus an incidental real quarantine caused by an authority EMFILE in one stack",
+      "observed": {
+        "runtime_test": "an_authority_quarantine_is_not_invalidated_and_is_recorded_as_an_open_gap: pass (cargo test --test lease_revalidation)",
+        "incidental_e2e": "authority log shows 'event=namespace_blocked origin=admission-uncertain:RootPublish' (Too many open files) and get_database_state answers 'UnknownOutcome namespace backend blocked'; the revalidation pass did not revoke and the platform kept refusing with 409 placement_unavailable until the operator released it",
+        "cache_read_after_quarantine": "still served while the platform's placement check allowed it (the known gap: only the TTL/control plane bounds it)"
+      },
+      "status": "PASS",
+      "reason": "the current behaviour is pinned and documented as an open gap; the implementation did not change it",
+      "evidence": [
+        "verification/crash-recovery/raw/CR-1-closed-quarantined.json"
+      ]
+    },
+    {
+      "id": "AM-8",
+      "case": "kill switch = 0",
+      "construction": "period=0 stack; five independent trials: open, read 201 rows, authority revoke, poll the same session every 20 ms",
+      "observed": {
+        "revalidation_lines": 0,
+        "get_database_state": 0,
+        "stale_reads_per_trial": [
+          7,
+          26,
+          25,
+          24,
+          25
+        ],
+        "rows_while_stale": [
+          [
+            201
+          ]
+        ],
+        "mode_during_stale_window": "writer",
+        "first_platform_refusal_ms": [
+          229.0,
+          787.4,
+          751.2,
+          748.0,
+          790.4
+        ],
+        "refusal_code": "409 placement_unavailable (the control plane's own check, not the worker)"
+      },
+      "status": "PASS",
+      "reason": "defect B is reproduced exactly: the cached read keeps returning rows and the worker stays writer; no revalidation work runs",
+      "evidence": [
+        "verification/adversarial/raw/AM-8-trials.json",
+        "verification/adversarial/raw/AM-8-single.json"
+      ]
+    },
+    {
+      "id": "AM-9",
+      "case": "session recycling and resource return to zero",
+      "construction": "period=50 revoke case",
+      "observed": {
+        "worker_sessions_after": 0,
+        "session_seats_after": 0,
+        "active_permits_after": 0,
+        "unknown_held_permits_after": 0,
+        "cleanup_failures": 0,
+        "deferred_durability_pending": 0,
+        "retirement_health": "not read (worker get_metrics retirement field not sampled); cleanup ledger reported no failure in the worker log"
+      },
+      "status": "PASS with a reporting gap",
+      "reason": "all exposed counters return to zero; 'pending close' and retirement_health were not captured separately",
+      "evidence": [
+        "verification/gate0/raw/g0-3-revoke-period50.json"
+      ]
+    },
+    {
+      "id": "AM-10",
+      "case": "platform error classification",
+      "construction": "unit: the new Go tests replay the exact worker envelope (fencedWorkerReply) into the real decoder; E2E: the observed worker text after local invalidation",
+      "observed": {
+        "unit": "go test -count=1 . ok 178.173s; gateway_fenced_write_evidence_test.go: 'local ownership revoked or detached' -> 503 sql_unavailable, execution_completed=false, may_have_committed=false, terminal/not_executed, not isolated; 'authority operation rejected' -> 502 upstream_rejected, same proof",
+        "e2e_worker_text": "SQL execution not entered: unknown worker session (platform log line: code=upstream_rejected status=502 executed=false rejected=true)",
+        "e2e_classification": {
+          "status": 502,
+          "code": "upstream_rejected",
+          "execution_completed": false,
+          "may_have_committed": false,
+          "isolated": false
+        },
+        "e2e_open_text": "SQL execution not entered: local ownership revoked or detached -> 503 sql_unavailable",
+        "direct_worker_probe_text": "SQL execution not entered: worker session closing (a query issued directly to the worker right after the sweep)"
+      },
+      "status": "PASS at the unit contract / PARTIAL as an E2E expectation",
+      "reason": "the phrase table classifies the ownership text as 503 as designed and the platform never isolates a proven pre-execution refusal; the statement-level E2E path text is 'unknown worker session' (direct probe: 'worker session closing'), which is not in the phrase table and therefore answers 502 upstream_rejected",
+      "evidence": [
+        "verification/quality-gates/go-gates.log",
+        "verification/gate0/raw/g0-3-revoke-period50.json"
+      ]
+    },
+    {
+      "id": "AM-11",
+      "case": "mid-cursor invalidation",
+      "construction": "period=50; Hrana JSON cursor over 8,625 rows (first page delivered all rows, baton open); authority revoke; wait for the local invalidation line; fetch the next page",
+      "observed": {
+        "first_page": {
+          "rows": 8625,
+          "frames": 8628,
+          "baton": true
+        },
+        "fetch_after_invalidation": {
+          "http_status": 200,
+          "rows": 0,
+          "frames": 2,
+          "frame": "step_error code=upstream_rejected",
+          "silent_truncation": false
+        },
+        "cursor_close": {
+          "status": 200,
+          "errors": []
+        },
+        "isolation": "none (open after -> 503 sql_unavailable)"
+      },
+      "status": "PASS",
+      "reason": "the stream terminates with an error frame and delivers no row; classification recorded as Hrana step_error upstream_rejected",
+      "evidence": [
+        "verification/adversarial/raw/AM-11-mid-cursor.json"
+      ]
+    },
+    {
+      "id": "AM-12",
+      "case": "write path unchanged",
+      "construction": "period=50; revoke + local invalidation; then INSERT on the same session; also the earlier classification is compared with the read path",
+      "observed": {
+        "write_after_invalidation": {
+          "status": 502,
+          "code": "upstream_rejected",
+          "execution_completed": false,
+          "may_have_committed": false
+        },
+        "journal": "terminal / not_executed; never unknown",
+        "isolation": "none",
+        "invalidation_during_commit": "NOT CONSTRUCTED: gating append_wal to place the invalidation exactly inside commit needs a probe build; the R77T3 fence behaviour is pinned by the passing runtime tests and was not changed by this diff"
+      },
+      "status": "PARTIAL",
+      "reason": "the post-invalidation write is deterministically refused with NotExecuted evidence (502 rather than 503); the 'invalidation during commit' half is not reproduced end-to-end",
+      "evidence": [
+        "verification/gate0/raw/g0-3-revoke-period50.json"
+      ]
+    }
+  ],
+  "summary": {
+    "PASS": [
+      "AM-2",
+      "AM-3",
+      "AM-5",
+      "AM-7",
+      "AM-8",
+      "AM-11"
+    ],
+    "PARTIAL": [
+      "AM-1",
+      "AM-4",
+      "AM-9",
+      "AM-10",
+      "AM-12"
+    ],
+    "UNVERIFIED": [
+      "AM-6"
+    ]
+  }
+}

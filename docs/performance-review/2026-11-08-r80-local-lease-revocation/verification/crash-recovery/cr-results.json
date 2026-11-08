@@ -1,0 +1,120 @@
+{
+  "round": "R80",
+  "note": "The criterion allows starting the binary directly when dev.py refuses the unclean run directory; every direct restart is recorded here and in deviations.md.",
+  "items": [
+    {
+      "id": "CR-1",
+      "kill_point": "write acked, then SIGKILL worker-a (kill -9)",
+      "restart": "the same worker binary restarted from launch.json/platform.json with the launcher's argv/env (dev.py refuses an unclean run directory by design)",
+      "variants": [
+        {
+          "name": "session closed before the crash",
+          "observed": {
+            "write_acked": true,
+            "worker_pid_gone": true,
+            "read_while_dead": {"status": 200, "note": "the controller failed the database over to worker-b within ~1 s"},
+            "recovery_ms": 1084,
+            "inserted_row_after_restart": 1,
+            "total_threads_after": 202,
+            "audit_records": {"before": 899, "after": 901, "sequence_contiguous": true, "hash_linked": true},
+            "verify_no_unresolved_operations": "PASS",
+            "launcher_stop": {"outcome": "unclean", "reason": "worker-a exited without a clean proof"}
+          },
+          "verdict": "PARTIAL",
+          "reason": "data, audit chain and unresolved-operations checks pass; launcher-stop cannot be clean because a manually restarted worker has no owned-stop identity proof. The 'read while dead' is served by failover, not by the killed worker."
+        },
+        {
+          "name": "session left open across the crash",
+          "observed": {
+            "inserted_row_after_restart": 1,
+            "messages_unchanged": 8625,
+            "audit_chain_contiguous": true,
+            "launcher_stop": {"outcome": "unclean", "reason": "platform exited without a clean proof; worker-a exited without a clean proof"},
+            "verify_no_unresolved_operations": "FAIL: unresolved platform operation prevents clean restart (a pending open whose worker cleanup was never proven)"
+          },
+          "verdict": "PARTIAL",
+          "reason": "write survives exactly once; the unclean stop is the pre-existing fail-closed rule for a worker killed while a session is open"
+        }
+      ],
+      "evidence": ["verification/crash-recovery/raw/CR-1-closed.json",
+                    "verification/crash-recovery/raw/CR-1-open-session.json"]
+    },
+    {
+      "id": "CR-2",
+      "kill_point": "revoke, wait for the local invalidation line, then SIGKILL worker-a",
+      "restart": "same worker restart method, period=50",
+      "observed": {
+        "local_invalidation_seen": true,
+        "last_completed_pass_before_kill": {"pass": 1557, "revoked": 1, "polled": 1},
+        "worker_pid_gone": true,
+        "read_while_dead": {"status": 503, "code": "sql_unavailable"},
+        "recovery_attempts_ms": [{"ms": 409.2, "status": 503}, {"ms": 634.8, "status": 503},
+                                  {"ms": 851.2, "status": 503}, {"ms": 1318.1, "status": 200}],
+        "stale_200_before_regrant": [],
+        "inserted_row_after_restart": 1,
+        "old_session": {"status": 409, "code": "session_moved"},
+        "audit_records": {"before": 908, "after": 917, "sequence_contiguous": true, "hash_linked": true}
+      },
+      "verdict": "PASS",
+      "reason": "no cached revival after restart: every pre-regrant open is 503, the first 200 comes only after the control plane re-granted; the acked row is present once; the old session is rejected; the audit chain is continuous"
+    },
+    {
+      "id": "CR-3",
+      "kill_point": "authority revoke, then SIGKILL the platform before the worker's revalidation (period=1000)",
+      "restart": "whole stack restarted from the run directory without dev.py (restart_stack.sh): authority, platform, worker-a, worker-b",
+      "variants": [
+        {
+          "name": "session closed before the crash",
+          "observed": {
+            "first_read_after_restart": {"status": 200, "rows": [[202]], "session": "new"},
+            "platform_outcome_unknown_lines": 0,
+            "isolation": "none",
+            "audit_chain_contiguous": true
+          },
+          "verdict": "PARTIAL",
+          "reason": "the first attempt succeeds because the control plane re-granted a fresh epoch during startup; there is no stale cached read and no outcome_unknown, but the criterion's 'first read deterministically rejected' is not observed for a new session"
+        },
+        {
+          "name": "session left open across the crash",
+          "observed": {
+            "first_read_old_session": {"status": 403, "code": "invalid_session"},
+            "open_after_restart": {"status": 409, "code": "database_isolated"},
+            "platform_outcome_unknown_lines": 0,
+            "audit_chain_contiguous": true,
+            "verify_no_unresolved_operations": "FAIL: unresolved platform operation prevents clean restart"
+          },
+          "verdict": "FAIL against the 'no isolation' clause",
+          "reason": "the old session is deterministically rejected without rows, but the namespace is isolated on restart because the platform crashed with a pending open; this is the pre-existing pending-open startup rule, not the revalidation pass"
+        }
+      ],
+      "evidence": ["verification/crash-recovery/raw/CR-3-closed-session.json",
+                    "verification/crash-recovery/raw/CR-3-open-session.json",
+                    "verification/crash-recovery/raw/CR-3-phase1.json"]
+    },
+    {
+      "id": "CR-4",
+      "kill_point": "period=50; 30 ms after the authority revoke (a pass is likely in flight), SIGKILL worker-a",
+      "restart": "same worker restart method",
+      "observed": {
+        "kill_delay_ms": 30,
+        "worker_pid_gone": true,
+        "passes_completed_at_kill": 1557,
+        "pass_in_flight_proof": "not available: the restarted worker's log did not carry PERI_NATIVE_GATE_TRACE, so a killed mid-pass leaves no trace line to compare",
+        "read_while_dead": {"status": 200, "note": "control-plane failover/re-grant within ~650 ms"},
+        "recovered_ms": 655.7,
+        "stale_200_before_regrant": [],
+        "inserted_row_after_restart": 1,
+        "old_session": {"status": 409, "code": "session_moved"},
+        "audit_chain_contiguous": true,
+        "launcher_stop": {"outcome": "unclean", "reason": "platform exited without a clean proof; worker-a exited without a clean proof"}
+      },
+      "verdict": "PARTIAL",
+      "reason": "the crash during/near a revalidation pass leaves no cached revival, the next acquire works and the chain stays continuous; 'pass in flight' is not proven and the clean stop is not achievable with a manual restart"
+    }
+  ],
+  "invariants_check": {
+    "no_durable_write_from_revalidation": "G0-6: audit +66 / journal +42 in C, F and parent under the same 20-request load",
+    "acked_write_not_lost_or_duplicated": "CR-1 closed: 1 row after restart; CR-2: 1 row; CR-4: 1 row; messages unchanged 8625",
+    "isolation_only_from_existing_rules": "observed isolation in CR-3 (open session) and in the incidental cursor-fetch probe; both come from pre-existing commit-doubt/pending-open rules, never from a revalidation verdict"
+  }
+}

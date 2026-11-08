@@ -1,0 +1,69 @@
+{
+ "marker": "r80-cr1c-f7a3ab",
+ "write_status": 200,
+ "kill": {
+  "pid": 54769,
+  "gone": true
+ },
+ "read_while_dead": {
+  "status": 409,
+  "code": "placement_unavailable"
+ },
+ "restart_rc": 0,
+ "attempts": [
+  {
+   "ms": 11110.2,
+   "status": 409,
+   "code": "placement_unavailable"
+  },
+  {
+   "ms": 16321.6,
+   "status": 409,
+   "code": "placement_unavailable"
+  },
+  {
+   "ms": 21538.5,
+   "status": 409,
+   "code": "placement_unavailable"
+  },
+  {
+   "ms": 26757.0,
+   "status": 409,
+   "code": "placement_unavailable"
+  },
+  {
+   "ms": 31975.9,
+   "status": 409,
+   "code": "placement_unavailable"
+  },
+  {
+   "ms": 37189.0,
+   "status": 409,
+   "code": "placement_unavailable"
+  },
+  {
+   "ms": 42404.6,
+   "status": 409,
+   "code": "placement_unavailable"
+  },
+  {
+   "ms": 47621.3,
+   "status": 409,
+   "code": "placement_unavailable"
+  }
+ ],
+ "rows_after": null,
+ "total_threads": null,
+ "audit": {
+  "before": 899,
+  "after": 908,
+  "chain": {
+   "records": 908,
+   "parsed": 908,
+   "first_sequence": 1,
+   "last_sequence": 908,
+   "sequence_contiguous": true,
+   "hash_linked": true
+  }
+ }
+}

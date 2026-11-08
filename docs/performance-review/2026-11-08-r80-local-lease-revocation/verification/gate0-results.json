@@ -1,0 +1,155 @@
+{
+  "round": "R80",
+  "gate0": "executed before any performance leg; no A/B was run in this verification segment",
+  "common": {
+    "launcher": "prototypes/v1/platform/dev.py --run-dir <dir> --no-build --listen 127.0.0.1:<port>",
+    "stack_shape": "dev.py always starts two workers (worker-a, worker-b); the target database is placed on worker-a. This is a deviation from gate0.md's 'single worker' wording and is recorded in deviations.md.",
+    "per_stack_isolation": "one run dir, one port, fresh seed per stack; the container peri-r71-diag was neither touched nor stopped",
+    "observers": "PERI_DIAG_SLOW=1 + PERI_DIAG_DIR + PERI_DIAG_RPC_LINK=1 + PERI_NATIVE_GATE_TRACE=1, Gate 0 only",
+    "quotas": "platform defaults, not relaxed (max_sessions=16, max_concurrent=100, requests_per_second=500, max_result_bytes=4194304, max_sql_bytes=65536)"
+  },
+  "items": [
+    {
+      "id": "G0-1",
+      "title": "calls appear at the period",
+      "expected": "30 s window: 25-32 NATIVE_LEASE_REVALIDATE lines; get_database_state == sum(polled) +-20%; adjacent gaps in [700,1300] ms; duration p50 <= 10 ms, p95 <= 50 ms, ok >= 99%; polled = live databases (1)",
+      "observed": {
+        "arm": "F (interval=1000, local validation on)",
+        "window_seconds": 36.14,
+        "trace_lines": 38,
+        "expected_lines_for_window": "36.1 +- 20% = 28.9-43.3",
+        "polled_sum": 38,
+        "get_database_state_strict_window": 38,
+        "get_database_state_including_boundary": 39,
+        "gap_ms": {"min": 846, "p50": 959, "max": 1086, "all_within_700_1300": true},
+        "duration_us": {"p50": 5676, "p95": 7633, "max": 7807},
+        "result_ok_ratio": "39/39 = 100%",
+        "polled_values": [1],
+        "resident": true,
+        "pass_lines": 38,
+        "revoked": 0, "mismatch": 0, "errors": 0, "skipped": 0
+      },
+      "pass": true,
+      "evidence": ["verification/gate0/raw/g0-1-g0-2-f-window.json"]
+    },
+    {
+      "id": "G0-2",
+      "title": "request path adds nothing",
+      "expected": "F arm validate_session = 0; validate_lease = 0 outside acquire/renew; the same harness on the A arm gives ~1 validate_session per request (+-10%)",
+      "observed": {
+        "F_window": {"validate_session": 0, "validate_lease": 3, "get_database_state": 39},
+        "F_burst_20_pipelines": {"requests": 20, "ok": 20, "validate_session": 0, "validate_lease": 5,
+                                  "validate_lease_parent_request_id": "42c896d3... (one renewal RPC; none of the 5 parent ids equals any of the 20 SQL request ids)"},
+        "A_window": {"validate_session": 52, "note": "includes the harness fixture-discovery SQL"},
+        "A_burst_20_pipelines": {"requests": 20, "ok": 20, "validate_session": 20, "per_request": 1.0},
+        "interpretation": "the instrument is valid (A arm 1.0/request, F arm 0.0/request). validate_lease events inside the F window are renewal-path calls: all five in the controlled burst share one controller renewal request id and none matches a SQL request id."
+      },
+      "pass": true,
+      "evidence": ["verification/gate0/raw/g0-1-g0-2-f-window.json",
+                    "verification/gate0/raw/g0-2b-f-burst.json",
+                    "verification/gate0/raw/g0-2-a-arm-window.json",
+                    "verification/gate0/raw/g0-2-a-arm-burst.json"]
+    },
+    {
+      "id": "G0-3",
+      "title": "revocation action is visible",
+      "expected": "authority revoke -> within <= 2x period: outcome=revoked line, mode=revoked/ttl 0, sessions=0; with the switch off the line never appears, get_database_state stays 0, mode stays writer and the same session keeps returning rows",
+      "observed": {
+        "period_50_ms": {
+          "epoch_revoked": 6,
+          "invalidation_ms": 64.8,
+          "bound_ms": 100,
+          "line": "level=warn event=lease_revalidation outcome=revoked database=local_default/demo reason=redeemed",
+          "worker_mode_after": "revoked",
+          "remaining_ttl_ms": 0,
+          "worker_sessions": 0,
+          "platform_session_seats_before_after": [1, 0],
+          "first_client_failure": {"status": 502, "code": "upstream_rejected", "execution_completed": false, "may_have_committed": false},
+          "open_after": {"status": 503, "code": "sql_unavailable", "may_have_committed": false, "not_isolated": true},
+          "journal_records_for_the_refused_statement": "terminal / not_executed"
+        },
+        "period_1000_ms": {
+          "epoch_revoked": 2,
+          "invalidation_line": "none within 5 s",
+          "first_client_failure": {"status": 409, "code": "placement_unavailable", "at_ms": 587},
+          "why": "the control plane noticed the authority revoke first, re-granted the database and the request path was refused by the platform's placement check before the worker pass could act"
+        },
+        "switch_off_control": {
+          "revalidation_lines": 0,
+          "get_database_state": 0,
+          "five_trials_stale_reads": [7, 26, 25, 24, 25],
+          "rows_returned_while_stale": [[201]],
+          "mode_during_stale_window": "writer",
+          "first_platform_refusal_ms": [229.0, 787.4, 751.2, 748.0, 790.4],
+          "defect_B_reproduced": true
+        }
+      },
+      "pass": true,
+      "deviations": [
+        "the client-visible code of the forced local rejection is 502 upstream_rejected, not the 503 named by the criteria, because the session is already marked closing ('worker session closing'); recorded under AM-1/AM-10",
+        "at the default period=1000 the control plane wins the race and the revalidation line never appears"
+      ],
+      "evidence": ["verification/gate0/raw/g0-3-revoke-period50.json",
+                    "verification/gate0/raw/g0-3-revoke-period1000-masked.json",
+                    "verification/adversarial/raw/AM-8-trials.json"]
+    },
+    {
+      "id": "G0-4",
+      "title": "zero false revocations",
+      "expected": "period=50: 200 F1 requests plus at least 20 authority renews, revoked/mismatch = 0, no rejection, session kept; renewal_sequence may lead the worker without a stop()",
+      "observed": {
+        "runs": [
+          {"stack": "run-s3b", "period_ms": 50, "renews_ok": 19, "renew_failures": 1,
+           "failure": "fenced by the controller's own renewal (the controller re-granted mid-window)",
+           "f1_requests": 200, "f1_ok": 200, "revoked": 0, "mismatch": 0, "passes_in_window": 16},
+          {"stack": "run-s3b (2nd)", "period_ms": 50, "renews_ok": 18, "renew_failures": 1,
+           "f1_requests": 200, "f1_ok": 200, "revoked": 0, "mismatch": 0, "passes_in_window": 17}
+        ],
+        "explanation_of_the_fenced_renew": "an out-of-band renew without the matching renew_lease makes the controller's scheduled renewal fail; its recovery re-grants (epoch+1). That re-grant, not the revalidation pass, ends the session (409 session_moved).",
+        "ledger": "one 'outcome=error ... authority transport failed' line in the first run at a 50 ms call budget, recovered; no revoke",
+        "runtime_level_ordering": "cargo test --test lease_revalidation a_renewal_that_the_worker_has_not_seen_does_not_invalidate: pass"
+      },
+      "pass": true,
+      "literal_sub_item": "the best single window had 19 successful renews, just below the '>= 20' counter; 37 across two windows, revoked = 0 in both",
+      "evidence": ["verification/gate0/raw/g0-4-renew-storm-1.json",
+                    "verification/gate0/raw/g0-4-renew-storm-2.json"]
+    },
+    {
+      "id": "G0-5",
+      "title": "switch off is exact",
+      "expected": "interval=0: no revalidation lines, no get_database_state, validate_session = 0/request, same audit/journal counts as the pre-fix binary, sessions not extra-closed, no new thread",
+      "observed": {
+        "trace_lines": 0,
+        "get_database_state": 0,
+        "validate_session": 0,
+        "audit_delta_C": 66,
+        "journal_delta_C": 42,
+        "audit_delta_parent": 66,
+        "journal_delta_parent": 42,
+        "same_load": "20 F1 json-pipeline requests after a fixed 8 s window",
+        "session_seats_before_after": [0, 0],
+        "active_permits": 0,
+        "thread_count": "parent worker-a with diagnostics on = 5, candidate worker-a with diagnostics on = 6; counts vary with the diagnostics thread and pool activity. The diff adds no thread::spawn: the pass runs on the existing watchdog thread (code inspection)."
+      },
+      "pass": true,
+      "evidence": ["verification/gate0/raw/g0-5-c0-window.json",
+                    "verification/gate0/raw/g0-5-parent-window.json"]
+    },
+    {
+      "id": "G0-6",
+      "title": "revalidation writes no durable record",
+      "expected": "the same load gives equal audit records and operation-journal appends in the C and F arms",
+      "observed": {
+        "C_arm": {"audit": 66, "journal": 42, "passes": 0},
+        "F_arm": {"audit": 66, "journal": 42, "passes": 38},
+        "parent": {"audit": 66, "journal": 42},
+        "equal": true
+      },
+      "pass": true,
+      "evidence": ["verification/gate0/raw/g0-5-c0-window.json",
+                    "verification/gate0/raw/g0-1-g0-2-f-window.json",
+                    "verification/gate0/raw/g0-5-parent-window.json"]
+    }
+  ],
+  "verdict": "PASS with the deviations listed above (G0-3 classification and period-1000 masking; G0-4 renewal counter split across two windows)"
+}

@@ -3861,6 +3861,155 @@ prototypes/v1/src/session/lease_window.rs` 退 0（受保护路径未改）。
 5. `docs/performance-review/2026-11-06-p0-recovery-verification/` 是他人未跟踪证据树，
    **禁 add/改/删**。
 
+#### R80：worker watchdog 周期复核本地租约的独立验证（2026-11-08，非性能轮，未达 PASS，不合入）
+
+**性质**：分支 `fix/r80-local-lease-revocation`（base `main` @ `944c9d4b`，单提交 `d8f6e20a`，
+父 `e2a2df1b`），**不合入**。改动 12 个文件（+1511/−12）：
+
+- **4 处 Rust 生产文件**：`src/ownership.rs`（+4）、`src/ownership/runtime.rs`（+302/−4）、
+  `src/authority_rpc/provider.rs`（+28/−1）、`src/worker_rpc/server.rs`（+43）；
+- **1 处 launcher**：`platform/dev.py`（+9/−3，只为 A/C/F 三臂转发
+  `PERI_SESSION_VALIDATION_LOCAL` 与 `PERI_LEASE_REVALIDATE_INTERVAL_MS`；authority 与 platform
+  不转发）；
+- 测试新增 16 项（commit 口径：5 单元 + 5 runtime 级 + 4 worker 级 + 2 平台侧）+ 1 个新增测试目标
+  `prototypes/v1/tests/lease_revalidation.rs`（测试面 16→17），另触及 6 个既有测试文件。
+
+**方案（一句话）**：在既有 worker watchdog 线程上按库周期（`PERI_LEASE_REVALIDATE_INTERVAL_MS`，
+默认 1000 ms，[50, 30000]，0 精确关闭，非法值启动报错）复用既有 authority `get_database_state`
+复核本地租约——`mode=revoked/detached`、`binding=null`，或 `binding` 存在但 `same_identity`
+不同（刻意不比较 `renewal_sequence`）时，整库
+`stop(.., OwnershipMode::Revoked)`（generation+1、`deadline_ms=0`、`finish_detach`），
+后续语句在派发前被拒、会话由既有 sweep 回收；传输错误/超时、`Unauthorized`（authority 重启后
+authorized 为空）、`UnknownOutcome`（quarantine）一律**不撤销**，只进独立 ledger 并按库打印一次。
+不新增 RPC、不改协议、不碰请求路径。
+
+**明确未改**：请求路径（`execution.rs` / `ownership/provider.rs` / `validate_local` /
+`lease_window`）、authority 侧、耐久提交时点、审计写入时点与顺序、配额、隔离规则、持久格式、
+Go 数据面。
+
+**冻结判据与冻结点**：`base_commit` `944c9d4b`（`criteria.json` 内登记），冻结提交 `e2a2df1b`
+（`docs(perf)：冻结 R80 本地租约复核的判据与测量协议`），`frozen_at_utc=2026-11-08T02:40:29Z`，
+冻结草稿 `03fa6483…`。四文件 sha256 本轮复核逐字节一致（未修改任何冻结文件）：
+
+| 文件 | sha256（行数 / 字节） |
+|---|---|
+| `criteria.json` | `3f54ca7e4c522f9e4ccd568dd5d5ea973a869e0105efd06139865269801a1bae`（211 / 20,170） |
+| `protocol.md` | `60b41bccf8cb30eb65cfc0c9ed335e41c4f7069eb7431d73ac34e75f1353d013`（98 / 6,625） |
+| `gate0.md` | `5845515ec77157cd2766f2cbdd4fea5b6dd8d677c63b8251d3ea0c5a3641e5f7`（83 / 4,539） |
+| `adversarial.md` | `1145f627af3ceae61a82b9341b144a2e40c6b781d100f5e717feef854a2b78a6`（111 / 6,525） |
+
+`freeze.txt` sha256 `0ebc605994e164a962848261036fcf61a1ad11839ec6193eac12f7d8856813b9`。
+
+**二进制与 fixture**：worker（候选）
+`29c6245931cfb2be412fd9bd2b9733fb241a7b82de6197af05ebdc83af25faac`；platform
+`9e657069570c0f9ea33e23393bc0846e423fa4deb3aa9bd2ae5a8edc7e838883`；修复前 worker 对照
+`a5f06389bc5b870e463f7f4e8c083955e27dd97e0bcad77ba84273a41dd5cf5d`（`git archive e2a2df1b`
+构建，`strings` 无 `lease_revalidation`）；launcher `dev.py` `10c44c8a…`；fixture seed `092c2ad7…`
+（201 threads / 8,625 messages / 20,177,069 chars）。
+
+**Gate 0（六项全 PASS，含三处子项偏离）**：
+
+| 项 | 结果 | 关键数字 |
+|---|---|---|
+| G0-1 调用按周期出现 | PASS | 36.1 s 窗口 **38 条** `NATIVE_LEASE_REVALIDATE`；`get_database_state` **38 = polled 之和 38**；间隔 **846–1086 ms**（阈值 700–1300）；`duration_ns` p50 **5.68 ms** / p95 **7.63 ms**（阈值 10/50 ms）；`result=ok` **39/39** |
+| G0-2 请求路径零新增 | PASS | F 臂 `validate_session` **0**（36 s 窗口与 20 条 pipeline 的 burst 均 0）；A 臂同一 burst **20 次 = 1.0/请求**（证明仪器有效）；窗口内 3 次 `validate_lease` 全部来自控制面续租，与 20 个 SQL request id 无交集 |
+| G0-3 撤销动作可见 | PASS（机制） | period=50：revoke 后 **64.8 ms** 出现 `outcome=revoked reason=redeemed`（阈值 ≤100 ms）；worker `mode=revoked` / `ttl=0` / `sessions=0`；平台 `session_seats 1→0`。**客户端可见分类偏离：首个失败是 502 `upstream_rejected` 而不是判据要求的 503**，不隔离；period=1000 时控制面先在 587 ms 以 409 拒绝，worker 行不出现 |
+| G0-4 误撤销为 0 | PASS | period=50 两轮共 **37 次成功 authority renew**、**400/400 条 F1 成功**、`revoked=0` / `mismatch=0`（33 pass）；一轮在 50 ms 调用预算下出现 1 条 `outcome=error` 并由 `outcome=recovered` 清除。最佳单窗口 19 次 renew，略低于「≥20」字面计数（第 20 次被控制面自身续租 fence），记为子项偏离 |
+| G0-5 关掉即旧行为 | PASS | interval=0：trace 行 **0**、`get_database_state` **0**、`validate_session` **0**、`session_seats 0→0`；同负载（20 条 F1）audit **+66**、journal **+42**，与**修复前二进制完全相同**（parent 亦 +66/+42）；无新增 `thread::spawn`（代码检查；`ps -M` 计数 4–6 随诊断/线程池波动，不作独立证据） |
+| G0-6 复核不写 durable | PASS | C 臂（0 pass）与 F 臂（38 pass）同负载：audit **66 = 66**、operation journal **42 = 42**（±0） |
+
+**对抗矩阵**（`verification/adversarial-results.json`）：
+
+- **PASS（6）**：AM-2（epoch 取代 → 95.4 ms `reason=superseded`，旧会话 502 / 0 行，
+  `visible=0` 由已通过的 R77T2 运行时用例覆盖）、AM-3（authority 先续租、worker 不续：16 pass 内
+  `revoked=0`、200/200 读成功）、AM-5（SIGSTOP authority：同一会话 50 次读跨 25.0 s 全成功、
+  21 pass 全部报错但撤销 0；本地 deadline 到期后 503 `sql_unavailable`，无 revalidation revoked 行）、
+  AM-7（quarantine 钉住用例通过；非计划内 EMFILE → `namespace_blocked` 时 `get_database_state`
+  报错、复核不撤销）、AM-8（kill switch=0：5 次试验 revoked 行 0、`get_database_state` 0、
+  同会话继续返回 201 行 7–26 次，控制面 229–790 ms 后以 409 拒绝——缺陷 B 原样复现）、
+  AM-11（mid-cursor：首页 8,625 行，失效后下一页 `step_error code=upstream_rejected`、0 行、
+  非静默截断、cursor close 200、不隔离）。
+- **PARTIAL（5）**：AM-1（安全性质全满足——`may_have_committed=false`、`execution_completed=false`、
+  journal `terminal/not_executed`、不隔离、无 `outcome_unknown`；但语句路径是
+  **502 `upstream_rejected`** 而非 503）；AM-4（19 次 renew + 200 条 F1 全成功、`revoked=0`，
+  但第 20 次被控制面续租 fence，out-of-band renew 触发 re-grant → 会话 `session_moved`，
+  「无会话丢失」在该构造下不成立）；AM-9（`sessions` / `session_seats` / `active_permits` /
+  `unknown_held_permits` 全 0、cleanup 无失败；`pending close` / `retirement_health` 未单独采集）；
+  AM-10（单元层新 Go 用例把 `local ownership revoked or detached` 归为 503 `sql_unavailable` +
+  `may_have_committed=false` + `terminal/not_executed` + 不隔离；**E2E 语句路径**的 worker 文本是
+  `unknown worker session`，不在 `sql_failure.go` 短语表 → **502**；**open 路径**文本是 ownership
+  短语 → 503）；AM-12（失效后 `INSERT` 派发前拒绝、`execution_completed=false`、
+  `may_have_committed=false`，同样 502；「失效恰好落在提交期」的 fence 半场未构造）。
+- **UNVERIFIED（1）**：AM-6（authority 裸重启被既有恢复门拒绝：
+  `operator_required … dirty marker without a readiness record or stop proof`；
+  `dev.py --recover` 以 SQL 关闭模式启动，无法执行该用例需要的读）。
+
+**崩溃恢复**（`verification/crash-recovery/cr-results.json`）：
+
+- **CR-2 PASS**：失效行出现后杀 worker；重启后 regrant 前 **0 次 200**（503×3），1.32 s 后控制面
+  re-grant 恢复；插入行 1 份、旧会话 409 `session_moved`、audit 908→917 连续。
+- **CR-1 / CR-4 PARTIAL**：数据与审计链通过（行恰好 1 份、`total_threads 201→202`、
+  audit 899→901 / 927 连续且 hash 链接），但 `launcher-stop` 因**直接重启的 worker 没有
+  owned-stop proof** 判 unclean（`worker-a exited without a clean proof`），属构造限制；
+  CR-4 的「复核 pass 在途」不可证（重启 worker 日志未带 trace）。
+- **CR-3 PARTIAL 且子项 FAIL**：关会话变体首读 **200 且数据正确（202 行）**——控制面启动期已
+  re-grant，属**新租约的合法读**而非缓存读，无 `outcome_unknown`、无隔离、链连续；开会话变体
+  旧会话 **403 `invalid_session`**（确定性拒绝、0 行 ✓），但新 open **409 `database_isolated`**
+  （判据要求不隔离 ✗），`verify_no_unresolved_operations` **FAIL**——隔离来自既有
+  「pending open 未结算」启动规则。
+- 不变量：复核**零 durable 写入**（G0-6 精确相等）；已 ack 写不丢不重（CR-1/2/4 均为 1 份，
+  messages 保持 8,625）；隔离只由既有规则产生，复核判定本身从未产生隔离。
+
+**平台质量门（独立验证者重跑）**：`cargo fmt -- --check` 退出 0；`cargo clippy --all-targets
+--no-deps -- -D warnings` 退出 0（仅 9 条上游 `turso_core` 警告）；`cargo test --lib`
+**715 passed / 0 failed / 12 ignored**（75.6 s，已知 flaky 本次未出现，**不宣称稳定全绿**）；
+`cargo test --test statement_worker` **48 / 0 / 5**；`cargo test --test lease_revalidation`
+**10 / 0**；`go vet ./...` 退出 0；`go test -count=1 .`（platform 整包）**ok 178.173 s**；
+`python3 -m unittest test_dev_sql_observer` **16 tests / 2 failed**
+（`test_cli_flag_pins_fresh_launch`、`test_default_off_cannot_reopen_without_stop_proofs`），
+用父提交同一对文件复跑同样 2 failed（14 tests）⇒ 既有环境失败，候选新增的 2 个测试通过。
+
+**判决：按冻结判据未达 PASS（总体 PARTIAL），不合入 `main`。分支
+`fix/r80-local-lease-revocation` @ `d8f6e20a` 与提交保留作证据。** 修复的核心机制成立且可复现
+（周期复核、请求路径零新增、误撤销 0、关掉精确回退、零 durable 写入、50 ms 周期下 64.8/95.4 ms
+的本地失效），但判据里若干字面期望——语句路径 503、AM-4 无会话丢失、AM-6、CR-3 不隔离、
+CR-1/CR-4 clean stop——未被观测到。
+
+**判据不可达 / 设计冲突项（记录为判据缺陷，不追认为实现失败）**：
+
+1. **默认 1000 ms 下控制面先手**：直接对 authority revoke 后，控制面在 **0.23–0.79 s** 内就把
+   placement 标为非服务并以 409 `placement_unavailable` 拒绝，worker 的复核行在 1000 ms 周期下
+   不会出现；本机单控制面配置下缺陷 B 的用户可见陈旧窗由控制面决定（亚秒级），R80 的本地复核
+   只在控制面更慢或不可用时提供额外保护（period=50 时复核赢下竞态，64.8–95.4 ms）。
+2. **AM-4 的 out-of-band renew 必然触发 re-grant**：控制面每秒 reconcile，发现自身续租被 fence
+   后以 epoch+1 re-grant，会话合法迁移为 `session_moved`，「无会话丢失」在该构造下不可满足。
+3. **AM-6 被 launcher 恢复门阻断**：无 readiness record / stop proof 的 dirty marker 无法就地
+   重启，与本轮改动无关。
+4. **CR-3 的新 open 与既有 pending-open 隔离规则冲突**：判据要求「不隔离」，而会话未关闭时启动
+   恢复必然按既有规则隔离。
+5. **CR-1/CR-4 的 clean stop 与 SIGKILL 语义矛盾**：被杀 worker 没有 owned-stop proof，
+   `launcher-stop clean` 在该构造下不可满足。
+
+**非计划内发现（既有缺陷，必须记录）**：原生 `/v1/sql/cursor/fetch` 在没有已打开 cursor 时返回
+**502 `outcome_unknown`（`possible_commit=true`）并隔离命名空间**——一个畸形客户端序列就制造提交
+疑点并触发隔离，属既有分类缺陷（证据
+`verification/adversarial/raw/incidental-cursor-fetch-no-cursor.json`）。
+
+**未验证项**：AM-6；AM-12 的「失效落在提交期」fence 半场；CR-1/CR-2/CR-4 的 `launcher-stop
+clean`；CR-4 的「复核 pass 在途」；线程计数精确性（只有「无新增 `thread::spawn`」的代码检查）；
+`pending close` / `retirement_health`；真实掉电/机器崩溃。
+
+**R80 没有做任何性能测量，不提供任何性能结论。** `criteria.json` 的 A/C/F 三臂
+（F1 json/protobuf、L1、B1、H1、X1 c8、W1、SOAK c8）与 retention 公式均**未执行**，
+`verdict.json` / `retention.json` 不存在；任何「请求路径代价为 0」只能引用 Gate 0 的机制证据
+（G0-2 / G0-6），不能引用吞吐或延迟数字。
+
+**下一步：R81** —— 修平台对**确定性派发前拒绝**的分类：把 `unknown worker session` 与本地撤销
+文本（`local ownership revoked or detached` / `worker session closing`）归为
+**503 `sql_unavailable` + `may_have_committed=false` + `terminal/not_executed` + 不隔离**，
+并把上述 cursor/fetch 无 cursor 的 502 + 隔离纳入同一分类修复；同时以**可达成判据**重新冻结
+R81（含 R80 未跑的性能 A/C/F 与 retention）。R80 分支保持原样，不重置、不删除。
+
 ## 代码约定
 
 - 提交信息用中文全角冒号：`feat(v1)：…`、`fix(authority)：…`、`docs(capacity)：…`。

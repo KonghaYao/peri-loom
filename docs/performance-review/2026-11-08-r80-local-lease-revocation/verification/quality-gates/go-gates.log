@@ -1,0 +1,18 @@
+== go vet ./... ==
+vet_exit=0
+== go test -count=1 . ==
+ok  	peri-loom/platform	178.173s
+gotest_exit=0
+== python unittest ==
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kk/code/peri-loom/prototypes/v1/platform/test_dev_sql_observer.py", line 69, in test_default_off_cannot_reopen_without_stop_proofs
+    with self.assertRaisesRegex(RuntimeError, "proof set incomplete"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "proof set incomplete" does not match "clean launcher terminal proof missing or invalid"
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.032s
+
+FAILED (failures=2)

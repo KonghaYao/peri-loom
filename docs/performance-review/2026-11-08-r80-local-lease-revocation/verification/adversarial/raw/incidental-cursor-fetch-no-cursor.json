@@ -1,0 +1,62 @@
+{
+  "cursor_close": {
+    "error": {
+      "business_outcome": "unknown",
+      "cleanup_outcome": "not_applicable",
+      "code": "outcome_unknown",
+      "execution_proven": false,
+      "operation_id": "b8c23073e92847f71a5eca2c04ec99c7",
+      "possible_commit": true,
+      "retry_allowed": false,
+      "rpc_observation": {
+        "ambiguous": true,
+        "execution_completed": false,
+        "rejected": false
+      },
+      "stage": "tool_rpc"
+    },
+    "ok": false,
+    "request_id": "ae79d3ffd1f948e7ae3377528f7a5340",
+    "result": null,
+    "version": 1
+  },
+  "invalidation_seen": false,
+  "pages": [
+    {
+      "done": null,
+      "error": {
+        "code": "invalid_request"
+      },
+      "ok": false,
+      "rows": 0,
+      "stage": "start",
+      "status": 400
+    },
+    {
+      "done": null,
+      "error": {
+        "business_outcome": "unknown",
+        "cleanup_outcome": "not_applicable",
+        "code": "outcome_unknown",
+        "execution_proven": false,
+        "operation_id": "b8c23073e92847f71a5eca2c04ec99c7",
+        "possible_commit": true,
+        "retry_allowed": false,
+        "rpc_observation": {
+          "ambiguous": true,
+          "execution_completed": false,
+          "rejected": false
+        },
+        "stage": "tool_rpc"
+      },
+      "ok": false,
+      "rows": 0,
+      "stage": "fetch-after-invalidation",
+      "status": 502
+    }
+  ],
+  "revoke": {
+    "result": null,
+    "status": 200
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "after": {
+    "inserted_rows": 1,
+    "total_threads": 203
+  },
+  "attempts": [
+    {
+      "code": "sql_unavailable",
+      "ms": 409.2,
+      "status": 503
+    },
+    {
+      "code": "sql_unavailable",
+      "ms": 634.8,
+      "status": 503
+    },
+    {
+      "code": "sql_unavailable",
+      "ms": 851.2,
+      "status": 503
+    },
+    {
+      "code": null,
+      "ms": 1318.1,
+      "status": 200
+    }
+  ],
+  "audit": {
+    "after": 917,
+    "before": 908,
+    "chain": {
+      "first_sequence": 1,
+      "hash_linked": true,
+      "last_sequence": 917,
+      "parsed": 917,
+      "records": 917,
+      "sequence_contiguous": true
+    }
+  },
+  "kill": {
+    "delay_ms": null,
+    "gone": true,
+    "last_pass": {
+      "elapsed": 1741,
+      "errors": 0,
+      "interval": 50,
+      "line": 1568,
+      "mismatch": 0,
+      "ok": 0,
+      "pass": 1557,
+      "polled": 1,
+      "revoked": 1,
+      "skipped": 0
+    },
+    "pid": 56472,
+    "trace_passes_before_kill": 1557
+  },
+  "local_invalidation_seen": true,
+  "mode": "cr2",
+  "old_session": {
+    "code": "session_moved",
+    "status": 409
+  },
+  "read_while_dead": {
+    "code": "sql_unavailable",
+    "status": 503
+  },
+  "recovered_ms": 1318.1,
+  "restart": {
+    "returncode": 0,
+    "stdout": "{\"identity\": \"worker-a\", \"pid\": 56512, \"argv\": [\"/Users/kk/code/peri-loom/prototypes/v1/target/release/peri-loom-v1\", \"owned-worker\", \"http://127.0.0.1:63214\", \"/private/tmp/r80v/gate0/run-s9/cache-a\", \"worker-a\", \"127.0.0.1:63216\"], \"address\": \"127.0.0.1:63216\"}"
+  },
+  "revoke": {
+    "epoch": 3,
+    "result": {
+      "binding": null,
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 3,
+      "mode": "revoked",
+      "remaining_ttl_ms": 0
+    },
+    "status": 200
+  },
+  "stale_200_before_regrant": [],
+  "write": {
+    "acked": 1,
+    "rows_before": 202
+  }
+}

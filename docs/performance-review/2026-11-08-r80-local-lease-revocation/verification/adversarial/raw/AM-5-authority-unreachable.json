@@ -1,0 +1,34 @@
+{
+ "authority_pid": 57257,
+ "read_before": 201,
+ "elapsed_s": 25.5,
+ "reads_ok": 50,
+ "reads_total": 51,
+ "first_failure": {
+  "t": 25.5,
+  "status": 503,
+  "code": "sql_unavailable",
+  "rows": null
+ },
+ "last_ok": {
+  "t": 25.0,
+  "status": 200,
+  "code": null,
+  "rows": [
+   [
+    201
+   ]
+  ]
+ },
+ "revalidation_lines": [
+  "level=warn event=lease_revalidation outcome=error database=local_default/demo error=authority transport failed; outcome may be unknown"
+ ],
+ "revalidation_revoked_lines": [],
+ "trace": {
+  "passes": 21,
+  "errors": 21,
+  "revoked": 0
+ },
+ "worker_mode": "revoked",
+ "ttl": 0
+}

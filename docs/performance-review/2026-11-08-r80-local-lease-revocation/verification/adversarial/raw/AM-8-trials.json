@@ -1,0 +1,87 @@
+[
+ {
+  "trial": 0,
+  "revoke_status": 200,
+  "epoch": 3,
+  "mode_before": "writer",
+  "stale_reads": 7,
+  "last_rows": [
+   [
+    201
+   ]
+  ],
+  "first_failure": {
+   "ms": 229.0,
+   "status": 409,
+   "code": "placement_unavailable"
+  }
+ },
+ {
+  "trial": 1,
+  "revoke_status": 200,
+  "epoch": 4,
+  "mode_before": "writer",
+  "stale_reads": 26,
+  "last_rows": [
+   [
+    201
+   ]
+  ],
+  "first_failure": {
+   "ms": 787.4,
+   "status": 409,
+   "code": "placement_unavailable"
+  }
+ },
+ {
+  "trial": 2,
+  "revoke_status": 200,
+  "epoch": 5,
+  "mode_before": "writer",
+  "stale_reads": 25,
+  "last_rows": [
+   [
+    201
+   ]
+  ],
+  "first_failure": {
+   "ms": 751.2,
+   "status": 409,
+   "code": "placement_unavailable"
+  }
+ },
+ {
+  "trial": 3,
+  "revoke_status": 200,
+  "epoch": 6,
+  "mode_before": "writer",
+  "stale_reads": 24,
+  "last_rows": [
+   [
+    201
+   ]
+  ],
+  "first_failure": {
+   "ms": 748.0,
+   "status": 409,
+   "code": "placement_unavailable"
+  }
+ },
+ {
+  "trial": 4,
+  "revoke_status": 200,
+  "epoch": 7,
+  "mode_before": "writer",
+  "stale_reads": 25,
+  "last_rows": [
+   [
+    201
+   ]
+  ],
+  "first_failure": {
+   "ms": 790.4,
+   "status": 409,
+   "code": "placement_unavailable"
+  }
+ }
+]

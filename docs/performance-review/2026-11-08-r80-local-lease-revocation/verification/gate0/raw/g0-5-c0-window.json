@@ -1,0 +1,100 @@
+{
+  "audit_records": {
+    "after": 518,
+    "before": 452
+  },
+  "harness": {
+    "command": [
+      "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "/Users/kk/code/peri-loom/scripts/perf-reliability/issue28/run.py",
+      "--connection-file",
+      "/private/tmp/r80v/gate0/run-s5/connection.json",
+      "--out",
+      "/private/tmp/r80v/gate0/harness-c0-window",
+      "--scenario",
+      "F1",
+      "--protocol",
+      "json-pipeline",
+      "--rounds",
+      "1",
+      "--warmup",
+      "0",
+      "--samples",
+      "20"
+    ],
+    "exit": 0,
+    "stderr_tail": "fixture: threads=201 messages=8625 content_chars=20177069 content_bytes=20177069 complete=True\n  threads          expected=201 actual=201 OK\n  messages         expected=8625 actual=8625 OK\n  content_chars    expected=20177069 actual=20177069 OK\n  focus_messages   expected=8625 actual=8625 OK\nplan: 1 scenarios\n  F1.select-1              read       json-pipeline\n  F1.select-1              json-pipeline      n=20  median=   0.32ms p95=   0.39ms\nwrote /private/tmp/r80v/gate0/harness-c0-window/summary.md and /private/tmp/r80v/gate0/harness-c0-window/summary.json\n",
+    "stdout_tail": "",
+    "summary": {}
+  },
+  "journal_lines": {
+    "after": 923,
+    "before": 881
+  },
+  "metrics": {
+    "after": {
+      "active_permits": 0,
+      "deferred_durability": {
+        "enqueued_total": 113,
+        "inline_total": 0,
+        "maximum": 4096,
+        "pending": 0,
+        "pending_max": 99,
+        "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+      },
+      "rejected_requests_total": 0,
+      "rejection_reasons_total": {},
+      "session_seats": 0
+    },
+    "before": {
+      "active_permits": 0,
+      "deferred_durability": {
+        "enqueued_total": 5,
+        "inline_total": 0,
+        "maximum": 4096,
+        "pending": 0,
+        "pending_max": 3,
+        "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+      },
+      "rejected_requests_total": 0,
+      "rejection_reasons_total": {},
+      "session_seats": 0
+    }
+  },
+  "period_ms": 0,
+  "pipelines": {
+    "exit": 0,
+    "samples": 20,
+    "summary_outcomes": null,
+    "warmup": 0
+  },
+  "rpc_link": {
+    "commands": {
+      "get": 1,
+      "validate_lease": 1
+    },
+    "get_database_state": {
+      "count": 0,
+      "duration_ns": {},
+      "first_ts_ms": null,
+      "gap_ms": {},
+      "last_ts_ms": null,
+      "ok": 0,
+      "strict_window_count": 0
+    },
+    "validate_lease": 1,
+    "validate_session": 0,
+    "window_event_total": 2
+  },
+  "trace": {
+    "elapsed_us": {},
+    "errors_sum": 0,
+    "lines_added": 0,
+    "mismatch_sum": 0,
+    "polled_sum": 0,
+    "polled_values": [],
+    "revoked_sum": 0,
+    "skipped_sum": 0
+  },
+  "window_seconds": 12.334353923797607
+}

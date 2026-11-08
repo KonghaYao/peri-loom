@@ -1,0 +1,50 @@
+{
+  "after": {
+    "inserted_rows": 1,
+    "messages": 8625,
+    "total_threads": 204
+  },
+  "audit": {
+    "after": 483,
+    "before": 479,
+    "chain": {
+      "first_sequence": 1,
+      "hash_linked": true,
+      "last_sequence": 483,
+      "parsed": 483,
+      "records": 483,
+      "sequence_contiguous": true
+    }
+  },
+  "kill": {
+    "at_ms": 63.8,
+    "pid": 54340
+  },
+  "read_while_dead": {
+    "code": null,
+    "status": 200
+  },
+  "recovery": {
+    "attempts": [
+      {
+        "code": null,
+        "status": 200,
+        "t_ms": 1.3
+      }
+    ],
+    "recovered_ms": 1.3
+  },
+  "restart": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "{\"identity\": \"worker-a\", \"pid\": 54359, \"argv\": [\"/Users/kk/code/peri-loom/prototypes/v1/target/release/peri-loom-v1\", \"owned-worker\", \"http://127.0.0.1:56339\", \"/private/tmp/r80v/gate0/run-s8/cache-a\", \"worker-a\", \"127.0.0.1:56341\"], \"address\": \"127.0.0.1:56341\"}"
+  },
+  "write": {
+    "acked_rows": 1,
+    "execute": {
+      "ok": true,
+      "status": 200
+    },
+    "messages_before": 8625
+  }
+}

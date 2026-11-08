@@ -1,0 +1,170 @@
+{
+  "elapsed_seconds": 2.084969997406006,
+  "lease_revalidation_lines": [],
+  "renew_errors": [
+    "'NoneType' object is not subscriptable"
+  ],
+  "renew_ok": 18,
+  "renews": [
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 2,
+      "status": 200
+    },
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 3,
+      "status": 200
+    },
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 4,
+      "status": 200
+    },
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 5,
+      "status": 200
+    },
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 6,
+      "status": 200
+    },
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 7,
+      "status": 200
+    },
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 8,
+      "status": 200
+    },
+    {
+      "error": "Retryable admission transition busy",
+      "ok": false,
+      "sequence": 9,
+      "status": 200
+    },
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 1,
+      "status": 200
+    },
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 2,
+      "status": 200
+    },
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 3,
+      "status": 200
+    },
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 4,
+      "status": 200
+    },
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 5,
+      "status": 200
+    },
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 6,
+      "status": 200
+    },
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 7,
+      "status": 200
+    },
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 8,
+      "status": 200
+    },
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 9,
+      "status": 200
+    },
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 10,
+      "status": 200
+    },
+    {
+      "error": null,
+      "ok": true,
+      "sequence": 11,
+      "status": 200
+    }
+  ],
+  "requests": {
+    "n": 200,
+    "non_200": 0,
+    "ok": 200
+  },
+  "session_survived": {
+    "rows": null,
+    "status": 409
+  },
+  "trace": {
+    "errors": 0,
+    "lines": 17,
+    "mismatch": 0,
+    "polled": 7,
+    "revoked": 0
+  },
+  "worker_state_after": {
+    "binding": {
+      "authority_term": 1,
+      "branch_incarnation": 1,
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 6,
+      "grant_id": "66b4ccc52bd44a369c4646cb0234e118",
+      "lease_id": "db8c177ee7086e44359d8acd911b00a1",
+      "renewal_sequence": 0,
+      "role": "writer",
+      "root_incarnation": "c96021a935c82e63bf042b70c9575a546cc2d3e39a46cb27320628263690aa4b",
+      "worker_id": "worker-a"
+    },
+    "database": {
+      "branch": "main",
+      "namespace": {
+        "database": "demo",
+        "tenant": "local_default"
+      }
+    },
+    "epoch": 6,
+    "mode": "acquiring",
+    "remaining_ttl_ms": 29929
+  }
+}

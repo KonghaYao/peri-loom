@@ -1,0 +1,5 @@
+# authority log excerpt, run-s8c (fd limit 256, EMFILE)
+level=error event=namespace_backend_uncertain 原因：Too many open files (os error 24)
+level=error event=mutation_uncertain stage=RootPublish 原因：Too many open files (os error 24)
+level=error event=namespace_blocked origin=admission-uncertain:RootPublish
+level=error event=reader_pin_release_failed pin=3db88e2492e136b653ae560683b36a7bba6e6b8d9ecd92a8e0b1acc56b71719d stage=fenced-availability 原因：UnknownOutcome namespace backend blocked
