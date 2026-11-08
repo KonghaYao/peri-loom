@@ -2497,7 +2497,536 @@
         "invariants"
       ]
     },
-    "exempt": [],
+    "exempt": [
+      {
+        "file": "adversarial.md",
+        "sha256": "08a83b699552491557a21e68b9210be6eb8f440086e414f529c63b6b37b60c24",
+        "non_normative_kind": "pointer",
+        "reason": "adversarial.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "adversarial.md",
+        "sha256": "118f8c0165efc95ebf97ec382356331b723cc5f6bc811616b504ca1129379a20",
+        "non_normative_kind": "pointer",
+        "reason": "adversarial.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "adversarial.md",
+        "sha256": "20ccbdc42183e3cb3e8648c83b550923fe61ac9659b4529b58aa4e9c4574bd44",
+        "non_normative_kind": "pointer",
+        "reason": "adversarial.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "adversarial.md",
+        "sha256": "4cc1cdce2fc79a0b19102830afb33deced159733f669f193ff259f8102a105a4",
+        "non_normative_kind": "pointer",
+        "reason": "adversarial.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "adversarial.md",
+        "sha256": "6903e9a4224f975dcb21a731652bb50eab10f645f53d67989a09dbad83d508fd",
+        "non_normative_kind": "pointer",
+        "reason": "adversarial.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "adversarial.md",
+        "sha256": "98d7e29af072c4b2a9cfb3133493d935132a360ee5c2b64d519fe1139da1c375",
+        "non_normative_kind": "pointer",
+        "reason": "adversarial.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "adversarial.md",
+        "sha256": "a24b0bbd6177651bbce687a1285bdc93dade76a6a7f2a4d640dd374f6aeb76a1",
+        "non_normative_kind": "pointer",
+        "reason": "adversarial.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "adversarial.md",
+        "sha256": "a563e54b484c99d1897e7d296baad23b5b06e4f31989f02bf2354a0bf59c52e0",
+        "non_normative_kind": "pointer",
+        "reason": "adversarial.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "adversarial.md",
+        "sha256": "e3db64714d6954c070fde3746dbab7ac3beb15d76110e80da9b70891113fe2f1",
+        "non_normative_kind": "pointer",
+        "reason": "adversarial.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "adversarial.md",
+        "sha256": "e4ae1afa1066ab60e42f116e320c608db561ca0ee0e7c3c48701e6a2a4b66380",
+        "non_normative_kind": "pointer",
+        "reason": "adversarial.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "adversarial.md",
+        "sha256": "f332aa2a472dc192fc04e38b74f472fe000ad2902f1509d54d6ddfdc7b6e82ae",
+        "non_normative_kind": "pointer",
+        "reason": "adversarial.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "01ffbc78212f337c7e3daeb6e4de8ee63478fe69d09ffca30097d4079dfe4009",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "0d9a45b2086333adf74cc6ff9ecadf7ec9af47f321db588799524ed90396fc7c",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "0dde2bedb13049a1426fe52e16208daeccd8564703e3a15e50b3b8086ee15f7b",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "168441db6e1a16658906e85e73d83c5ddb1932e1324e2d9437fa64814e63788f",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "1c4536a36c0417b1a6613360a0dc43b090c7c404168155d974b24bdc25b54f14",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "200bb7eff1b4d207794adb9a9c8bf76b497cb55f7494eeb78b0d1f014d0f0586",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "23cf0db793ace0f1a1eac0d2214e7e8cc095eca8476e6afcec818b6298ca4d7f",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "25f7a196e1341b46317222c60a82695b5843db2ef6a9ec416acd93f3af80e9d3",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "342f0ec53f300c126666c856692e97bcdb10c27222227529c748a5fb19b1cbfd",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "3958979bf1f9d1d6f63e8ecde0850f72fa76e93d06bad7e0b96d4881b396250b",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "3bb60e34408a728795fe5482fdf75a44a800abc58c0c3fcd3f67d431fba212bc",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "3fcdc3f7d0739e92d1ea424fcc1b6d102fd46d9ddf13a50151c3321bdd06a26c",
+        "non_normative_kind": "historical_record",
+        "reason": "criteria.json:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "43446fd6ab23c2c207a0dcd879558ccb4d8ac08750089a09b47a4d5e3e111b01",
+        "non_normative_kind": "historical_record",
+        "reason": "criteria.json:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "43c27230c185f73f011baf7f1aad1f08ccf939bd3b4d07794f6ace53b15952d1",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "43d98a98e8c27896de476b5b5164f942b3b6a544164aded8760503fbb0c2fb6d",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "4691dd07ec4ee2ee433ef72ff7fd7ea6ff70ee2c8e28f023f435d5dfb2118a93",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "53ec53fd4c0e55aee6855ed3e9fd9e2facee36d5993cb74c2526593bd0d4c4eb",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "570bdf549151657100046d53b768927bb9ac2ce4832b0379194e797a267474d1",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "5c5f9266e7c65619e7dff4faf189da8f7a6cbd63627193c9832fe0770c6765fd",
+        "non_normative_kind": "historical_record",
+        "reason": "criteria.json:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "77f04f28ca155032ec0d897cdc0ca6d4093538b6baf7cc0465b3cdc34efe978c",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "7e73d6269eb010224c7e369b1dafb9a250c04e29f8ff9bea3c237b58ff948128",
+        "non_normative_kind": "historical_record",
+        "reason": "criteria.json:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "83f6cc65c7b9a766149c1ac5d62f2f5d86c430039a1eaad316ac299a8434af79",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "850292f83d5c4c08ba756cb181470aea7387998c527ec41026ff6900e33d64e8",
+        "non_normative_kind": "historical_record",
+        "reason": "criteria.json:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "99de68d1fb5ea5ec212535d9cf263dbbc1134bb62024519180ab6eb761e1ff95",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "9d1557ff6eb8fc6f0c4ae62999c6f61a292a4de4d1e1eabd0d9d35f60c814831",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "9f2b1b93610de23345d2d747b3e40b54a59cd2d2c0a2bfc8d57e891cd9483e5c",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "9f3a50e5308e89a5cfdda639d1d7586cc81ae304945bf9b2fe52a63d79d1a0e6",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "a06865b3b8ec544b01391e199ac8b78a30d9008f136b8d2ef3ed1af8b183754a",
+        "non_normative_kind": "historical_record",
+        "reason": "criteria.json:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "a06865b3b8ec544b01391e199ac8b78a30d9008f136b8d2ef3ed1af8b183754a",
+        "non_normative_kind": "historical_record",
+        "reason": "criteria.json:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "ad65704127b38d7d789a7f8d3eb2a18b87c64f366d0af4be8a38dbc5ddb9d5c6",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "b447a5e4857db29da8d2dfcb7afefb7adae712c2e2a131b9362ab1b15ce62226",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "b5f0d1bab6e9d839dfb527090055c28dabcaf5b7e5d0f4b4ca9e71f0fe602fad",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "b7c590ed577e46109be872e8834b1bff309acffcb12329029f7e58491cb94d91",
+        "non_normative_kind": "historical_record",
+        "reason": "criteria.json:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "b7c590ed577e46109be872e8834b1bff309acffcb12329029f7e58491cb94d91",
+        "non_normative_kind": "historical_record",
+        "reason": "criteria.json:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "bb454fa9fa5b2265f1681eb54bbdb015dab5f9d4f28badb0fecff90a98541d32",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "c677b1f0b4a1b29be92552f2d4da9c20f743e92e04162f59c3b39dc1bffe3435",
+        "non_normative_kind": "historical_record",
+        "reason": "criteria.json:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "cbbc53fa4e76e21d53b9f8a9f63c36523f735ed7eec156700ac5d6d62d6cfab7",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "cc71025b1bd3430f7febe83b05d02401adedb4d3c8cdef11ea337d2043687cf7",
+        "non_normative_kind": "historical_record",
+        "reason": "criteria.json:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "d75ed4e922fb70239681f85481c40f6007a125eefd42e9f8c69f54da81dc9302",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "dea52260888962c80f822f75f7d9573bbca382b03e0eb8c280b9a758f438a602",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "eaed05f8bbb2bc6cfcf458925fcaa1a330e515696946125d2399ae2bc923e715",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "f103b6f048ed6e10f576b9c4fde0b4dee7f97cd89fa27370d76349cddfeeb0c0",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "f4eed1be8268251165e2e8860f5d5a125a7174bf40fbd16d2ceb0f33d4605a56",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "f572ce7d0fd01417d0fd31b143c03cd69f8e22907d536de6bf1dd85b2b237e67",
+        "non_normative_kind": "historical_record",
+        "reason": "criteria.json:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "criteria.json",
+        "sha256": "f79db2134c7298ccb5aec14daaf25d4bb1270c9989394233e58888667558973a",
+        "non_normative_kind": "pointer",
+        "reason": "criteria.json:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "080a4cf1b6515b0ff7e20e46fd9c6cc8544f30c51e7ca715c4bb7963686c661a",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "139dfcbe3b6a10f2ab5de5178da4684e2af33d3fe6626538a33c860bc065b901",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "16eb36370bd0577e7b74bc66a5f7e41bfaf3d784dadfcc9bef88568e0dba015b",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "2e2d8b7f67c787d185f1fc27116dd79b635890c49e3116ce8a5f1e91b748d7cf",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "2ef980430f39af101da019f45a3b67317b0255d063a1152e9f8d042af4ccb236",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "376b831e2fdfd8606593fb81c147b58ff13b579fd2c32e429c52ce48eaeced9f",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "4236d096c0f4462e680357b38405225d7358b656f68110848001a92d731879f6",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "4ebc7e05917fbbaa4e3936d573a7b4a8ceb08f2f7434d3cdb2040e8b484215bb",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "50676512c8264b2356dd99ddc21ee3cda3e4a0d835ef85898f29eea837a74d56",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "5aba6ce6f380735bc5a0cdbb0c8a4e4d7e10857d0e84e8169fde6b0b1e923a96",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "69c6bde4652f8396c33678766c3e8246d284774ad641d60849c5040a6d4b8db9",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "73b9a5b61f3f2444c1fa08192fde5bef34c8ba376a26a5e098e3af45d15c2e03",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "7b6fcd80dae238028f06e328a0cd2d431cfafbbe16603ffec112f91a0594dc6c",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "85467a607112755ee1dfdc273a31f3193afaceeb295337ba72fa7b5672db0aac",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "862ae8eb5e07e9d4efe1eb9c9b4ef10b6c4ce75ff865a3e9db6fa43c190a8e4c",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "b09b91851ef60a208199059b46abba3c54c5d50c34cf6b04962ac432b941d998",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "c567d7d7649bec68d361c399521e6f318cb79b82026f78be41f291ed63200239",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "cd6c4d1980ab782cd57abddb570466ddb39eda7380549a5296c8de15b9df770e",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "dad8892f4f1d69e41c88bc17c7a8cedb320852c1a59d747b19b386551b6b57ee",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "dd629706bb63348659de9bf31c0982990cb92fb0928e0e3cdedd7bc330df1d56",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "freeze.txt",
+        "sha256": "ded195800ae6f8243a7c3ace056377fca40acd245ab77d1d0b4704284167f7b4",
+        "non_normative_kind": "historical_record",
+        "reason": "freeze.txt:None — 修订记录/历史判决：不作为本轮判据，动作序列以条款镜像与 criteria 活字段为准"
+      },
+      {
+        "file": "gate0.md",
+        "sha256": "004656aea5b81d1f177c97576e21a79fcc976e05cdcbdd51df46bbb9b93b1df9",
+        "non_normative_kind": "pointer",
+        "reason": "gate0.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "gate0.md",
+        "sha256": "058542a8c8317082cc9f1b77cc2c7eb224823465d3c88bf2b96df162bcbe6dff",
+        "non_normative_kind": "pointer",
+        "reason": "gate0.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "gate0.md",
+        "sha256": "a191052425e5c27624c852bd30a047317320225caf292993d1f7ab51183bb822",
+        "non_normative_kind": "pointer",
+        "reason": "gate0.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "gate0.md",
+        "sha256": "aaaa3116c99b770b5e46c5c933568dbd358c9bc3c6bcdd072c2e2c7a2f0f9d7b",
+        "non_normative_kind": "pointer",
+        "reason": "gate0.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "protocol.md",
+        "sha256": "0f674d84c61f83e1a75684751bf14000c9b3ba4cd1e7ffacfa6ff582ad2c7532",
+        "non_normative_kind": "pointer",
+        "reason": "protocol.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "protocol.md",
+        "sha256": "3008b34367339b7c5b5f4ad867e0270c2ca50b0bd37a8f4bfd1345ba9da5dc40",
+        "non_normative_kind": "pointer",
+        "reason": "protocol.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "protocol.md",
+        "sha256": "6dea75866f87366765c4dc1f85f167c20f7a4b4bbc8b544da09027659467e9cb",
+        "non_normative_kind": "pointer",
+        "reason": "protocol.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "protocol.md",
+        "sha256": "a417ba83ccacf3179c27975bbf4ad0c3c060304f2d5b007a3d073a5797a13814",
+        "non_normative_kind": "pointer",
+        "reason": "protocol.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "protocol.md",
+        "sha256": "c15949ece6e94733b2de33b5c36b9bef94380b0dacb633fe29b0494d1bc828b5",
+        "non_normative_kind": "pointer",
+        "reason": "protocol.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "protocol.md",
+        "sha256": "c74238520e4e909f07d62cc604773d03fb77f566d20926e29d43c4a4ed4994ef",
+        "non_normative_kind": "pointer",
+        "reason": "protocol.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      },
+      {
+        "file": "protocol.md",
+        "sha256": "f9962b836fa07b562efaed8265c48f0f10ac32c26356a86a8213155eb78226c9",
+        "non_normative_kind": "pointer",
+        "reason": "protocol.md:None — 其他判据项的人读副本/摘要：其权威在同名 criteria 字段或已声明的条款镜像块，不新增规范"
+      }
+    ],
     "items": [
       {
         "id": "CR4E-CAL",
