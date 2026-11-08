@@ -514,6 +514,9 @@ def _sentence_set_eval(crit, docs, base_crit, base_docs):
                    and _exempt_entry_ok(crit, e) for e in exempt):
                 continue
             bad.append(f"unclassified {name}:{line_no}: {sent[:40]}")
+        for sent, n in budget.items():
+            if n > 0:
+                bad.append(f"missing {name}: {sent[:40]}")
     return bad
 
 
@@ -2249,7 +2252,7 @@ def c43():
     # P3: CR4E-CLS 不得 → 可以 (scoped to the classification line)
     d2 = dict(docs)
     d2["protocol.md"] = _mutate_raw(docs["protocol.md"], "不得进入 Gate 0；", "可以进入 Gate 0；",
-                                    scope="reason 双写")
+                                    scope="不得进入 Gate 0；")
     c2 = copy.deepcopy(crit)
     ok_rec = _mut_record(c2, "CLS-PRO", "不得进入 Gate 0", "可以进入 Gate 0")
     probe("P3", d2["protocol.md"] is not None and ok_rec
