@@ -312,6 +312,7 @@ localhost、无 TLS；201 threads / 8,625 messages / 20,177,069 chars；配额 `
 | R75 | `perf/r75-session-validation-local` / `a655fa8`（**未合入，留证**） | 会话与事务校验本地化：`ContextStore::validate_session`/`validate_transaction` 改为本地 `generation` + `context.check`（保留 lease deadline 与 draining 拒新事务），去掉 authority validate 往返；`PERI_SESSION_VALIDATION_LOCAL=0` 回退 | 判据 `22b9d272…`、冻结 `2026-11-07T11:57:59Z`（测量腿 0）。Gate 0：20 条 `[execute, close]` 的 authority `validate_session` A **20** / B **0** / B+`=0` **20**（flag 经 `/proc/<pid>/environ` 证明）。主指标 F1 json **0.8855→0.5144ms（6 对中位比值 0.5739，6/6，MW p=3.69e-122，CI 上界 0.6920）**、pb **0.7818→0.4814ms（0.6201，6/6，p=2.66e-153，CI 上界 0.6734）**；futility 未触发。回归门全 PASS（W1 1.0122、B1 json 0.5832/pb 0.5902、H1 0.8881、X1 c8 1.0211、sustained-c8 0.9994）。不变量 51/51 PASS，唯 **判据 §6「每请求 sync 差 ≤10%」字面 FAIL：`journal_syncs` 0.7416、audit fsync 0.6620**，而记录级 `journal_appends`/audit records 逐腿 **1.0000/1.0000**（每腿 1152 条） | **FAIL（不合入）**：该条款把「屏障次数/请求」双向卡死，在屏障合并存在时任何提速都会机械降低它；R75 判决不改写，R76 用测量前重新冻结的耐久口径重测同一候选 |
 | R76 | `perf/r75-session-validation-local` / `a655fa8`（**未合入，留证**） | 会话与事务校验本地化（同一候选在修正耐久判据下重测；R75 判 FAIL 后按 R62→R64 先例新开轮） | F1 json 中位 **0.7138**（6/6，MW p=1.216e-97，CI 0.6283–0.7722）、pb **0.6351**（6/6，p=1.138e-145，CI 0.5338–0.7165），双协议均过 <10ms 场景 20% 门槛；Gate 0 20/0/20；耐久条款 a–g 全 PASS（journal appends/action 与 audit records/action 两侧均 1.0000、journal_syncs/action 0.7671、audit fsync/action 0.6852、单次屏障成本 1.1188/1.0974）；不变量 47/47；fencing 与 kill 恢复 PASS；**回归门唯一 FAIL：W1.insert 合并 1.1429（两轮 1.1856 / 1.0882）> 1.10** | **FAIL（不合入）**：W1 冻结门槛单否决；MW p=0.2853、差异主体为 `query_ms`（worker 原生 SQL，本轮 diff 不进入该路径），按判据不得豁免；分支留证 |
 | R77 | `perf/r77-w1-effect-size` / `dfbbe5b`…`1ee118e`（merge `a21d0c2`） | W1 效应量复测（120 腿 × 3 臂，判据先冻结） | `R=1.00386（95% CI 0.95785–1.05373）、R0=1.01846（CI 0.97293–1.06682）、MW p=0.919；120/120 腿有效；回归门 B1 pb 1.108（复测 1.194）判「不可确认」` | 合入：W1 无 ≥10% 回退证据；R76 FAIL 保持原样（判据功效不足） |
+| R78 | `test/r77-session-validation-adversarial` / `34b4ff30`（merge `d87ec178`） | R75 会话校验本地化的安全对抗测试：4 类断言（authority 不可达、撤销/取代、错误分类、flag 语义）+ 两处独立变异 | 无性能 A/B。`cargo test --lib` 709 passed / 0 failed / 12 ignored（首次全量 708/1/12，失败为已知 flaky，单跑 3/3 通过后第二次全量 709/0/12）；`cargo test --test statement_worker` 44 passed / 1 ignored；`cargo fmt --check` 与 `clippy -D warnings` 退码 0；独立验证 PASS（两处变异「变异后 FAIL、还原后 PASS」均独立复现） | 合入 `main`；暴露的两个缺陷记为已知缺口、未修（见 R78 小节） |
 
 - R1 的 H1 主指标为 −8.5%，未达 10%；同路径 H3 达 −11.2%，且消除了“protobuf 比 JSON 慢”的回归。
   wire 字节 H1 25,162,268/23,600,883、H2 336,595/60,440、H3 25,300,319/23,635,410 与基线逐字节一致；
@@ -3681,6 +3682,72 @@ X1 c16 永远超 500 rps 桶、回归门 X1 设计（降每档请求数或加配
 `cargo check --locked` exit 0（仅上游 `turso_core` 9 条既有警告）、`go build ./cmd/peri-platform ./cmd/peri`
 exit 0、`go vet ./...` exit 0。产品代码自 R76 起未变，**未重跑** `cargo test`——R76 已在逐字节相同的候选上
 跑过 `cargo test --lib` 705 passed / 0 failed / 10 ignored，本轮按二进制同一性引用该证据。
+
+#### R78：R75 会话本地校验的安全对抗测试与两个已知缺陷（2026-11-07，仅测试，合入）
+
+**性质**：分支 `test/r77-session-validation-adversarial` @ `34b4ff30`（merge `d87ec178`）。
+3 文件 / +875 / −1，**生产代码零改动**：`git diff --exit-code 32a2637..HEAD -- <受保护路径>` 退码 0。
+新模块 `src/ownership/tests/session_validation_adversarial.rs`（739 行）挂在
+`ownership.rs:12-13` 的 `#[cfg(test)] mod tests;` 之下（`tests.rs:877` 声明），只在 `cargo test`
+时编译；`tests/statement_worker.rs`（+134/−1）是 Cargo 集成测试目录下的用例。无 `unsafe`、
+无新增全局可变状态。
+
+**断言覆盖**：T1 authority 不可达对本地校验不可见、对数据操作致命（`SwitchableAuthorityStore`
+计数 + `get/put/list/append_wal` 全部 `expect_err`，且对照臂必须失败）；T2 撤销与 epoch 取代
+（`current_exe()` 子进程真实 `OwnershipAuthority` + `LocalObjectStore`，本地校验 `local=ok`，
+首次 `get`/`put`/`insert` 被 fence，supersede 另有 `visible=0`）；T3 fenced 会话打开仍带
+`NotExecuted` 证据（真实 in-process `WorkerServer`，默认臂与 `=0` 臂对照）；T4 flag 三态
+（未设置 / `=1` / `=0`，用 `current_exe()` 子进程隔离 `OnceLock`）。`#[ignore]` 子进程探针实际有
+**3 个**（lib 的 `flag_child_probe`、`authority_child_probe`，加 `statement_worker` 的
+`r75_fenced_open_child`），不是 2 个；没有核心用例被 ignore。
+
+**独立验证**：两处变异由验证者独立重做，均「变异后 FAIL、还原后 PASS」。变异 1：把
+`src/authority/ownership.rs::Service::check_binding` 改成 `Ok(())`，T2 失败于
+`the first fenced get was not refused by the storage fence: ok`。变异 2：让
+`src/session/evidence.rs::ExecutionEvidence::failure` 丢弃 `SqlEvidence`，失败于
+`the authority-path fenced write lost its NotExecuted proof`。**注意**：变异 2 击穿的是**写语句**
+的证据断言，不是同名的 open 断言；open 的 `NotExecuted` 由 `src/runtime.rs:168` 提供，与
+`src/worker_rpc/dispatch.rs` 的 `not_executed` 包装是两层冗余——单独移除 dispatch 那一层不会让
+测试变红。
+
+**缺陷 A（中等，客户端契约退化，未修）**：默认（本地校验启用）下，租约已撤销/被取代的旧会话
+写语句返回 `{"ok":false,"error":"current SQL operation outcome is unsettled: … Fenced …","result":null}`，
+**缺失 `execution_completed`**；平台 `prototypes/v1/platform/sql_upstream.go:53-66` 明确按
+「缺键即 ambiguous」判 502 `outcome_unknown`。`PERI_SESSION_VALIDATION_LOCAL=0` 下同一失败返回
+`execution_completed:false` + `SQL execution not entered: authority operation rejected`，是确定性拒绝。
+机制：`src/session/execution.rs:965-1002` 的 abort 分支在 `abort_noncommitting()` 失败时
+`.context(UnsettledSqlOutcome)`（`:999`，该行号准确），`src/session/evidence.rs:46-48` 让未定结果
+遮蔽 `SqlEvidence`、`:52-56` 才补 `Settled`/`NotExecuted`；`src/worker_rpc/outcome.rs:7-15` 只是两个
+谓词，真正的 `None` 省略在 `:31-38`。影响：**写入未落地，不是数据损坏**；但客户端从确定性 503
+降级为 Unknown，叠加「Unknown 结果保留、禁止自动重放 SQL」的合同会放大运维影响（平台可能据此
+隔离命名空间）。**行号更正**：`src/session/lane.rs:294` 是 `query` 的 `.map_err(...)`，不是
+`validate_session` 调用点；调用点在 `:265`、`:704`、`:720`、`:736`。
+
+**缺陷 B（中等，读侧 fence 缺口，未修）**：撤销后同会话 `SELECT id FROM items` 仍返回 `rows:7`
+（引擎页缓存命中），而同会话 `store.get`/`store.put`、新会话打开、后续写入全部被
+`Fenced lease unavailable` 拒绝；决定性因果对照：`PERI_SESSION_VALIDATION_LOCAL=0` 时同一撤销后读
+返回 `SQL execution not entered: Fenced lease unavailable` ⇒ 缺口与 R75 的本地校验直接相关。机制：
+`src/session/lane.rs:265` 的 `validate_session()` 已本地化，缓存命中不触达
+`src/ownership/provider.rs:189-194` → `src/authority/fenced_store.rs:122` 的 `check_binding`；
+`src/ownership/provider.rs:15-22` 注释「stale binding is still refused on its first real read or write」
+对 SQL 级缓存读**不成立**（被拒的是对象存储读）。附带观察：该未定写之后同会话再读得到
+`err:writer admission quarantine`。
+
+**未测量 / 未闭合**：未启容器做平台 HTTP 端到端 `outcome_unknown` 复现（平台判定来自 worker 回复
+实测 + `sql_upstream.go` 代码阅读）；未做真实掉电（本分支不改耐久时点）；真实 placement migration
+未构造（epoch 取代覆盖同一 `live_binding` 校验）；`validate_session_local`/`validate_transaction_local`
+无独立覆盖（仅间接）；native `Execute` 路径（`lane.rs:265` 预校验失败分类）未覆盖；测试注释引用的
+“R77 report” 在提交树中不存在，属悬空文档引用（未修，以免改动已验证 SHA）。
+
+**风险**：测试**固定了当前缺陷行为**（`rows:7` 与缺失 `execution_completed` 都是断言），修复任一
+缺陷必须同步更新断言；绿色套件可能被误读为「无缺口」。另一方面**不能宣称全量稳定全绿**：首次
+`cargo test --lib` 为 708/1/12，失败项是已知 flaky
+`authority_rpc::server::batch_tests::authenticated_batches_are_registered_only_by_live_writers`
+（单跑 3/3 通过），第二次全量为 709/0/12。
+
+**质量门与工具链**：`cargo fmt --check` 退码 0；`cargo clippy --locked --all-targets --no-deps -- -D warnings`
+退码 0（仅上游 `turso_core` 9 条）；`cargo test --test statement_worker` 44 passed / 1 ignored；
+`cargo test --lib` 见上。
 
 ## 代码约定
 
