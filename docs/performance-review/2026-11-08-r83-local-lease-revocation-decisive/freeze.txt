@@ -16,13 +16,13 @@ supersedes_frozen_at_utc=2026-11-08T09:25:17Z
 supersedes_commit=39c7fbca912596f25e798d03413b39908e2040ab
 revision_reason=independent verification of revision 3 FAIL (10 blockers + non-reproducible check system), before any measurement
 
-frozen_at_utc=2026-11-08T10:25:09Z
+frozen_at_utc=2026-11-08T10:25:44Z
 frozen_by=执行（execution）agent，docs-only 提交
 
 criteria.json    sha256=3a6c994a3e995c8a21b490efc6b4e6b8d598f3fc20ea703ec1f2375f3937e4ff  lines=2301  bytes=202759
 protocol.md      sha256=d39f2929b864403dc0af6d0bf1176921fd1ee7197f700a8d04bc46b6d16cb4f6  lines=286  bytes=20468
 gate0.md         sha256=c1e037bb626ef75eb81f80d82184ac58fbf3e46071805076d82907b4ac6b5010  lines=282  bytes=19536
-adversarial.md   sha256=f708ce23b7235413e3e208e397c3cd994a6e8670e5b8f1876cbc6179c6007629  lines=438  bytes=35249
+adversarial.md   sha256=4a1a1b74bc526fe7dfef6f496bff0bc354fe5eec7a90cc270ad7b37b947b0cc1  lines=441  bytes=35558
 
 measurement_legs_at_freeze=0
 performance_legs_started=false
@@ -239,6 +239,9 @@ R83-B3  round 规则缺 correctness=UNVERIFIED 且 performance=PASS
 
 R83-B4  CR-4e 被未授权降级为 known-gap
        修订：**恢复为 CR-4 的 pass 条件子项**，构造改为「冻结 authority + 观察在途请求」。
+       **目标属性不变（缺陷 B）：本地租约失效窗口内平台不得返回陈旧读，陈旧窗上界仍是一个完整租约 TTL。**
+       证据取得方式的变化不新增任何「不验证平台正确性就能满足」的 pass 条件；CONSTRUCTION_FAILED
+       仍按原链传导到 UNVERIFIED（不得变成 PASS）。
        **revision 4 起标定与正式腿分离**：
        标定 = `kill -STOP authority` → 观察到首个 Recv-Q 增量 → **保持 STOP**（不 SIGCONT）直到该 pass 的
        汇总行出现（`polled=1`、`errors≥1`、`revoked=0`、`elapsed_us≥200000`，且 sink 有一条
