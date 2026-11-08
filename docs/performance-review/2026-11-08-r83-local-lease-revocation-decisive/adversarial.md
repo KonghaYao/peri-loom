@@ -50,9 +50,13 @@
 
 ### AM-1 authority revoke（撤销）— 层：E2E
 
-- 构造：候选 `dev.py` 栈 + `interval=50` + `PERI_NATIVE_GATE_TRACE=1`；建立会话读一行（N 行）；
-  authority 控制面 `revoke(expected_epoch=当前)`；`get_worker_state` 以 ≤10 ms 间隔轮询；
-  **最后一步必须显式 close 该会话**（AM-9 的 `seats==0` 主判据以此为前提）。
+- 构造：候选 `dev.py` 栈 + `interval=50` + `PERI_NATIVE_GATE_TRACE=1`；**协议钉死为 native 显式会话 API**：
+  `POST /v1/sql/open {database}` 取 session → `POST /v1/sql/query {session, sql}` 读一行（记录 rows）
+  → authority 控制面 `revoke(expected_epoch=当前)` → `get_worker_state` 以 ≤10 ms 间隔轮询
+  → 再发一次 `/v1/sql/query`（预期被拒）→ **最后一步 `POST /v1/sql/close {session}` 显式关闭**
+  （AM-9 的 `seats==0` 主判据与 G0-3 断言 5 的时序前提）。**不得改用 Hrana pipeline/cursor**：
+  Hrana 上只读会话的 close 是 deferred（`session_close_deferred.go:438-446` 的 `deferredCloseEligible`），
+  AM-9 的 `deferred_session_close` 全零断言会恒不成立（`criteria.json` 的 SC-27）。
 - 断言：
   1. ≤400 ms 内出现 `outcome=revoked reason=redeemed` 行；
   2. 下一条语句被拒；四元组落盘并按 §1 取期望；
@@ -98,12 +102,10 @@
      （本 base 实际文本是 `worker session closing` → 502 `upstream_rejected`；
      503 只在窄窗口可达，不单独作为 pass 条件）；
   5. **必须能分别判定「本地到期」与「复核撤销」**：
-     (i) 本地到期由 `NATIVE_LEASE_EXPIRED` 行标识（`src/ownership/context.rs:74`；
-     条件是 `PERI_NATIVE_GATE_TRACE=1` 且 `mode != Revoked`），该行出现后 `mode` 变为 `Revoked`；
-     (ii) 复核撤销由 `event=lease_revalidation outcome=revoked reason=<redeemed|superseded>`
-     标识（`src/ownership/runtime.rs:479-506`）。**本条不得要求 `reason=expired`**——
-     本 base 不存在该文本（`grep -rn "reason=expired" prototypes/v1/src prototypes/v1/platform`
-     为 0 命中，KG-6a）。AM-5 的构造里只期望 (i) 出现；(ii) 出现即违反断言 1。
+     `NATIVE_LEASE_EXPIRED` 的两种形态都算命中：`check()` 版本（`src/ownership/context.rs:74`[cand]）
+     与 `description()` 版本（`:118`[cand]，带 `observer=status` 前缀）。判定式是
+     **`count(NATIVE_LEASE_EXPIRED) ≥ 1` 且 `count(outcome=revoked) = 0`**：前者必须出现，
+     后者必须不出现；两者不是同一份证据里的并列项，也不互为前提。`markers.json` 落盘两个行号数组。
 - FAIL：authority 不可达导致本地撤销（撤销风暴）；出现 `pass_failed`；
   **只记录平台固定文案而不记 worker 文本**；把 `reason=expired` 当成必须出现的文本。
 
@@ -128,6 +130,10 @@
   4. worker `ownership_failures` 为空数组（复核失败不得进入该字段）；
   5. 平台 `deferred_durability.maximum=4096` 且 `inline_total` 不因复核增长。
 - 判定：信号未采集 ⇒ PARTIAL（reporting gap）；1/3/4/5 全为 0/空且 `session_seats` 满足第 2 条 ⇒ PASS。
+  **全零断言的可达性依据**：AM-1 已钉死 native `/v1/sql/*`，`/v1/sql/query` 置 `pristine=false`
+  （`platform/gateway_sessions.go:738`）⇒ `deferredCloseEligible()` 为 false
+  （`platform/session_close_deferred.go:438`）⇒ close 同步、账户不入账。若执行者改用 Hrana，
+  本条不成立，属判据偏离，须写 `deviations.md` 并按 AM-9 判 PARTIAL（SC-27）。
 - FAIL：任一计数非 0 且不能归因于未完成的既有 sweep 或未关闭会话；`ownership_failures` 非空。
 
 ### AM-12 撤销窗口内的写路径 — 层：前半 E2E；后半 Go 单元
@@ -142,12 +148,19 @@
   3. 后半（Go 单元）：`p6_verify_uncertain_test.go:95` 的「真实 native terminal 回复丢失 EOF」
      仍是 502 `outcome_unknown` + `execution_completed=false` + `may_have_committed=false`，
      且既有隔离规则不变；
-  4. **平台二进制逐字节相同**：base `e7242ea0` 与候选 `e5607b14` 用同一命令各构建一次
-     `GOOS=darwin GOARCH=arm64 CGO_ENABLED=1 go build -trimpath ./cmd/peri-platform`，
-     两次产物的 sha256 必须**相等**（两个值写进 `adversarial/AM-12/binaries.json`）。
+  4. **平台二进制逐字节相同**：base `e7242ea0` 与候选 `e5607b14` 各在**干净导出树**里用同一条冻结
+     命令行构建一次：`cd prototypes/v1/platform && GOOS=darwin GOARCH=arm64 CGO_ENABLED=1
+     go build -trimpath -buildvcs=false -o <out>/peri-platform-<side> ./cmd/peri-platform`（go1.27.3），
+     两次产物的 sha256 必须**相等**。前置断言：两次 `go version -m <bin>` 都**不得出现任何 `vcs.` 开头的行**
+     （`-trimpath` 不关闭 VCS stamping，这是 revision 2 不可达的根因），且模块/依赖行两侧逐字相同。
+     两个 sha256 与两份 `go version -m` 全文写进 `adversarial/AM-12/binaries.json`。
      这条在 revision 1 被放宽成「本轮 diff 不触及 Go 生产代码」，**verification 指出这是放宽，
      revision 2 已恢复为硬判据**；候选的 Go 改动只有 `dev.py`（launcher，不进二进制）与两个
      `_test.go`，因此二进制本就应逐字节相同。
+     **段级 fallback**：若仍不等，先用 `cmp -l` 记录差异字节数、用 `otool -l` 把偏移映射到段名；
+     **全部**差异落在 `__TEXT,__go_buildinfo` 段内时，改判等价断言 =「两侧 `__TEXT,__text` 段字节相同」
+     且「两侧非测试 Go 生产源码 diff 为空」；差异越出 `__go_buildinfo` ⇒ 本条 **FAIL**（真实代码差异）。
+     三种结果都要把段表与差异偏移落进 `binaries.json`。
 - FAIL：写语句在撤销后仍被派发；窗口内的写落库；提交期未知结果的分类或隔离行为变化；
   base 与候选的平台二进制 sha256 不等（先按「构建不可复现」归因并回协调者，**不得**就地退回
   「diff 不触及 Go 生产代码」）。
@@ -196,12 +209,13 @@
 - 为什么必做：这是 R82 的实质覆盖缺口。缺陷 B 的修复必须证明本地缓存不会在重启后复活。
 - 构造（路径 1，首选）：
   1. revoke + `interval=50`，等 trace 出现 `outcome=revoked`；
-  2. **SIGSTOP 控制面**（阻止 re-grant）；
+  2. **SIGSTOP authority**（阻止 re-grant；authority 是唯一的 grant 执行者，platform 内托管
+     gateway/controller/broker，冻结它会连读一起冻结）；
   3. SIGKILL 持有该库的 worker；
   4. 用候选 worker 二进制 + 该 worker 的同一配置**直接重启一个替代 worker**
      （绕过 launcher 的 clean gate；该绕过只用于构造，必须原样记录命令与原因）；
-  5. 控制面仍暂停时执行读。
-- 构造（路径 2，回退）：SIGKILL 两个 worker 后同法重启替代 worker，控制面保持暂停。
+  5. authority 仍暂停时执行读。
+- 构造（路径 2，回退）：SIGKILL 两个 worker 后同法重启替代 worker，authority 保持暂停。
 - 断言：
   1. 重启后、控制面 re-grant 之前：对该库的读**不得返回 200**，且不得返回任何撤销前的行；
   2. SIGCONT 控制面、re-grant 之后：服务恢复，且旧 session id 被确定性拒绝
@@ -230,14 +244,18 @@
 - 关键：**会话必须保持打开**——R82 的构造在崩溃前已关闭会话，因此没有触发既有隔离，
   使断言 2 无从成立；这不是候选缺陷。
 - 不可达处理：受支持路径释放后仍无法正常重启（`CP-CR3` 的 `CONSTRUCTION_FAILED`，或正式腿在
-  第 4–5 步失败）⇒ CR-3 = **UNVERIFIED**（KG-16）⇒ correctness = UNVERIFIED ⇒ round =
-  NOT_PROVEN（`construction_failed` 或 `correctness_unverified`，按失败点取值）。
-  **不得**通过清理 marker 或绕过 clean gate 让它变绿，也不得改判报告项。
+  第 4–5 步失败）⇒ 必须先读 **CP-CR3 的 base 对照臂**：
+  - **两臂都失败** ⇒ CR-3 = **UNVERIFIED**（KG-16，归因「既有缺口」）⇒ correctness = UNVERIFIED ⇒
+    round = NOT_PROVEN（`construction_failed` 或 `correctness_unverified`，按失败点取值）；
+  - **base 臂成功、候选臂失败** ⇒ CR-3 = **FAIL**（候选回归），round = FAIL；不得用 UNVERIFIED 包住。
+  **不得**通过清理 marker 或绕过 clean gate 让它变绿，也不得改判报告项；不得沿用「端到端链路未验证」
+  这种无法区分归因的表述（`criteria.json` 的 SC-30）。
 
 ### CR-4 复核 pass 期间的 worker 崩溃 — 层：E2E
 
 - kill point（CR-4a..d）：`interval=50` 放大窗口后，在 revoke 之后、读之前 SIGKILL worker。
-- kill point（CR-4e）：见下，用 SIGSTOP authority 制造「authority 调用在途」，再在预算窗口内 SIGKILL。
+- kill point（CR-4e）：见下，用 SIGSTOP authority 制造「authority 调用在途」，再以 authority 侧
+  Recv-Q 增量证明请求已发出，此刻 SIGKILL。
 - 断言：
   - CR-4a：崩溃后服务仍可用（替代 worker 接管或重启成功），下一次 acquire 正常；
   - CR-4b：本地状态可丢弃——重启后不从本地缓存复活已撤销库的会话或行（未 re-grant 前 0 次 200）；
@@ -252,30 +270,36 @@
 - 为什么可达：revision 1 的理由是「没有可配置的单次调用延迟注入」。那只说明**不能改代码造延迟**；
   从外部 `SIGSTOP` authority 进程同样能让 `get_database_state` 悬停（TCP 已连、响应不来），
   不需要探针二进制、不需要新开关、不改生产代码。
-- 预算算术（决定了击杀窗口）：
-  - `LEASE_REVALIDATE_PASS_BUDGET = 500 ms`、`LEASE_REVALIDATE_CALL_BUDGET = 250 ms`
-    （`src/ownership/runtime.rs:33-35`）；`call_budget = interval.min(250 ms)`、
-    `pass_deadline = started + interval.min(500 ms)`（`:395-396`、`:448`）；
-  - `interval=1000` ⇒ 单次调用最多阻塞 250 ms；**持有 ≥2 个库时同一 pass 的连续两次调用合计
-    最多占用 500 ms**；
-  - 下一次 pass 的开始时刻 = 汇总行时刻 `T_N` + `delay(pass_N)` + `q`，其中
-    `delay(p) = 1000 × (800 + p % 201) / 1000` ms（`:83-87`），`q ∈ [0, Q]` 是 watchdog 的
-    100 ms tick 量化 + 循环体开销（`src/worker_rpc/server.rs:294`）。
-- 构造：起栈（`interval=1000`、`PERI_NATIVE_GATE_TRACE=1`、**≥2 个库** acquire 并 resident）
-  → 跑 CP-CR4E 标定（见 §7）→ `SIGSTOP` authority → 读最后一条汇总行的 `pass` 与本地时刻 `T_N`
-  → 在 `[T_N + delay + 250 ms, T_N + delay + 450 ms]` 内 `SIGKILL` worker
+- 不预测时间，改为观察在途请求：
+  - 核心不变量：**SIGSTOP 的 authority 不可能写出任何响应** ⇒ 若在 SIGSTOP 之后观察到 worker 新发出
+    一次 authority 请求，则该调用在击杀时刻一定在途、一定未完成；
+  - 观测：`netstat -an -p tcp` 的 `Recv-Q`。t0 = `kill -STOP <authority_pid>` 之后立刻取基线 `Q0`
+    （authority 侧 `127.0.0.1:<AUTH_PORT>` 全部 ESTABLISHED 连接的 `sum(Recv-Q)`），此后每 **30 ms**
+    重取 `Qn`；**首次 `Qn > Q0` 立即 `kill -9` worker**，随后 `kill -CONT <authority_pid>`；
+  - 去噪方式二选一并在 leg 记录写明：**P** = t0 前 `kill -STOP <platform_pid>`（controller/broker 静默；
+    worker 不受影响，击杀后立即 SIGCONT）；**A** = 按 `lsof` 取该 worker 的本地端口集合，只统计归属行；
+  - 复核命令是 `get_database_state`（`src/authority_rpc/provider.rs:132-150` 的 `database_state`），
+    **不是 `validate_lease`**（后者只由 `open_store` 发起，`provider.rs:163`）。
+- 构造：起栈（`interval=1000`、`PERI_NATIVE_GATE_TRACE=1`、**恰好 1 个库** resident 且被 acquire）
+  → 跑 CP-CR4E 标定（3/3 命中，见 §7）→ `kill -STOP` authority → 取 `Q0` → 30 ms 轮询
+  → 首次 `Qn > Q0` 立即 `kill -9` worker（把 `{Q0, Qn, t_trigger, t_kill, 去噪方式}` 写入 `kill.json`）
+  → `kill -CONT` authority（方案 P 还需 SIGCONT platform）
   → 检查被杀 worker 的 stderr **有 pass N 的汇总行、没有 pass N+1 的汇总行**
-  → `SIGCONT` authority，按 a–d 口径验证重启后的行为。
-- 断言：① CP-CR4E 标定成立（3/3 行 `errors≥1`、`elapsed_us≥200000`、`Q̂≤200 ms`）；
-  ② 击杀偏移落在窗口内且原样记录；③ 被杀 trace 有 pass N、无 pass N+1；④ 重启后 a–d 成立。
+  → 按 a–d 口径验证重启后的行为。
+- 断言：① CP-CR4E 标定 3/3 命中（每次被杀前最后一条汇总行 `errors≥1`、`revoked=0`、`elapsed_us≥200000`）；
+  ② `kill.json` 完整（含 Q0/Qn 与两个时刻），且被杀 trace 有 pass N、无 pass N+1；
+  ③「未完成」三条证据齐备：击杀早于 SIGCONT、无 pass N+1、SIGCONT 后 authority sink 出现一条
+  `detail.command=get_database_state` 且 `result ∈ {error, unwind}`；
+  ④ 重启后 a–d 成立。
 - 不可达处理（两种情形，不得混写）：
-  ① **标定不成立**（`elapsed_us` 达不到 200 ms、`Q̂ > 200 ms`、或读不到 pass 值）⇒ 这是
-     `CP-CR4E` 的 `CONSTRUCTION_FAILED`，round = NOT_PROVEN（`construction_failed`）；
-  ② **标定成立但击杀没打中**（偏移越界，或被杀 trace 出现 pass N+1）⇒ CR-4e = **UNVERIFIED**
+  ① **标定不成立**（用 observation_primary 观察不到增量、`errors` 恒 0、`elapsed_us < 200000`、
+     读不到 pass 值）⇒ `CP-CR4E` 的 `CONSTRUCTION_FAILED` ⇒ round = NOT_PROVEN，
+     reason 双写 `{construction_failed, not_run}`；
+  ② **标定成立但 3 次击杀都没打中**（无权威侧旁证，或被杀 trace 出现 pass N+1）⇒ CR-4e = **UNVERIFIED**
      （`correctness_unverified` ⇒ round = NOT_PROVEN）；允许新栈新卷重试，上限 3 次尝试
-     （与 `performance.verdict_rules.retest_rule` 同口径），3 次都打不中才落 UNVERIFIED。
-  两种情形都登记 KG-6。**不得**改判报告项，**不得**新增延迟注入开关或探针二进制；
-  **只有用户明确授权**才能把它移入 known-gap。
+     （与 `performance.verdict_rules.retest_rule` 同口径）。
+  两种情形都登记 KG-6。**不得**改判报告项，**不得**新增延迟注入开关或探针二进制，**不得**回退到
+  `delay(pass)`/`Q̂` 的时间预测；**只有用户明确授权**才能把它移入 known-gap。
 - 证据：`crash-recovery/CR-4/CR-4e/{calibration.json,kill.json,killed-worker.log,restart.json}`。
 
 ---
@@ -330,45 +354,63 @@
 **不是性能腿**：不计入 `measurement_legs_at_freeze`（仍为 0），其数字不得作为性能结论。
 顺序固定 `CP-CR2 → CP-CR3 → CP-CR4E`，每项独立 run-dir 与独立卷。
 任一项 `CONSTRUCTION_FAILED` ⇒ **停止本轮，不得进入 Gate 0**（`protocol.md` §13），
-round 按 `construction_failed` 记 NOT_PROVEN（performance=PASS 时）。
+round 记 NOT_PROVEN，reason 双写 `{construction_failed, not_run}`（此时 performance 从未开跑）。
 
 ### CP-CR2（服务 CR-2）
 
-- 目标：证明「`SIGSTOP` 控制面 + 直接用 launch.json 的 argv 起替代 worker」真的可执行。
-- 命令：正常起栈（`interval=50`、trace 开）→ 读 `launch.json` 取该 worker 的六元组
-  （`prototypes/v1/platform/dev.py:3302` 的 `[rust, "owned-worker", "http://"+authority, cache,
-  identity, address]`；字段校验见 `:351`，均为候选提交行号）→ `SIGSTOP` 控制面 → `SIGKILL` worker
-  → 用六元组直接起替代 worker（不过 launcher clean gate）→ 用同一 SQL token 做一次读与一次
-  `get_worker_state`。
-- 成功判据：替代 worker 在 ≤10 s 内监听其 address；`get_worker_state` 返回 200 且能列出目标库；
-  那次读返回一个**确定的状态码**（本阶段只要求「能判读」，不要求是哪个码）；`SIGSTOP` 窗口内
-  `renewal_sequence` 不再增长。
+- 目标：证明「`SIGSTOP` authority + 用 launcher 记录的 argv 起替代 worker」真的可执行。
+- 命令：正常起栈（`interval=50`、trace 开）→ 从 `<run-dir>/launcher-startup-attempt.json` 的
+  `commands["worker-a"]` 取该 worker 的六元组（`[<rust>, "owned-worker", "http://<authority>",
+  <cache>, <worker-a>, <address>]`；来源是 `dev.py:3047-3062` 记录、`:2140-2143` 落盘，
+  **不是** `launch.json`——后者只有 backend/storage_identity/listen/tls/authority/workers{…}，
+  见 `:2898-2916`）→ 按 `criteria.json` 的 `revision_3.numeric_authority.cp_cr2.env` 逐键组装
+  environ（token 取自 `launch.json` 的 `workers[<id>]`，`PERI_KMS_ENDPOINT` 取自
+  `platform.json` 的 `broker_listen`；与原进程 `ps -Eww` 对照，差异落盘）→ `SIGSTOP` **authority**
+  （不是 platform：platform 内托管 gateway/controller/broker）→ `SIGKILL` worker →
+  用六元组直接起替代 worker（不过 launcher clean gate）→ 用 **control token** 调 `POST /control`
+  取 `get_worker_state`（body 见 `criteria.json` 的 `cp_cr2.state_command`），同时对平台发一次
+  `/v1/sql/open` + `/v1/sql/query` 观察读。
+- 成功判据：**阶段 A**（authority 冻结、re-grant 之前）替代 worker 在 ≤10 s 内监听其 address；
+  `get_worker_state` 返回 200 且 `databases == []`（替代 worker 没有 ownership context，
+  `src/ownership/runtime.rs:184`、`:271-300`）；那次读返回一个**确定的非 200 状态码**
+  （403/409/502/503 之一，本阶段只要求「能判读」）；authority 冻结期间 `get_database_state` 不可用。
+  **阶段 B**（SIGCONT 后）`databases` 含目标库且 `epoch == revoke 前 + 1`，读返回 200。
 - 失败：`CONSTRUCTION_FAILED` ⇒ CR-2 = UNVERIFIED（KG-15）。**不允许**用「由另一 worker 接管」
-  替代（SC-19）。
+  替代（SC-19）。阶段 A 的空数组是**期望成立**的断言，不是失败条件（SC-29）。
 
 ### CP-CR3（服务 CR-3）
 
 - 目标：证明「会话保持打开 + SIGKILL 平台 ⇒ 启动恢复隔离 ⇒ 受支持路径释放 ⇒ 正常重启可服务」
   这条链在本 base 上走得通。
-- 命令：起栈（`interval=50`）→ **保持会话打开**读一行 → 控制面 revoke → 复核之前 `SIGKILL` 平台
+- 命令：**第 0 步（base 对照臂，revision 3 新增）** 用 **base 二进制**（平台 base `e7242ea0` 构建、
+  worker base `e7242ea0` 构建）在同一 fixture 上完整跑一遍第 1–5 步，产物写
+  `crash-recovery/CONSTRUCTION/CP-CR3/base-control/`（只用于归因，不参与性能或安全判定）
+  → 起栈（`interval=50`）→ **保持会话打开**读一行 → 控制面 revoke → 复核之前 `SIGKILL` 平台
   → 直接重启平台并记录读的状态码与 `/v1/metrics` 隔离读数 → `operations/decision` →
   `operations/retire-local` → `isolation/release`（或 `peri recover`，帮助文本
-  `dev.py:3587`，候选提交行号）→ 再正常重启并做一次成功读。
+  `dev.py:3587`，候选提交行号）→ 再正常重启并做一次成功读
+  → **第 6 步归因判定**：候选臂成功 ⇒ CP-CR3 CONSTRUCTED；候选失败而 base 成功 ⇒ CONSTRUCTED、
+  CR-3 = FAIL；两臂都失败 ⇒ CONSTRUCTION_FAILED、CR-3 = UNVERIFIED（既有缺口）。
 - 成功判据：观察到隔离（409 `database_isolated` 或 metrics 的隔离记录）且能归因到
   「pending open 未结算」（`prototypes/v1/platform/state.go:82-104`）；三条释放命令 exit 0 且输出留档；
-  重启后一次成功读；marker 目录未被删除。
+  重启后一次成功读；marker 目录未被删除；两臂使用同一 run-dir 结构/同一组命令/同一 fixture，
+  且 exit code、响应码、marker 全量 sha256 清单、隔离记录全部落盘供逐条比对。
 - 失败：`CONSTRUCTION_FAILED`。**这是已知可能结果**——CLAUDE.md 明写「隔离释放后正常重启」的
-  端到端验证尚未跑通。此时 CR-3 = UNVERIFIED，round = NOT_PROVEN，并写入 known_gaps。
+  端到端验证尚未跑通。**但必须先读 base 对照臂**：两臂都失败 ⇒ CR-3 = UNVERIFIED（KG-16，
+  既有缺口），round = NOT_PROVEN；base 成功而候选失败 ⇒ CR-3 = **FAIL**（候选回归），round = FAIL，
+  不得用 UNVERIFIED 包住。
   **不得**为了通过而清理 marker 或绕过 clean gate。
 
 ### CP-CR4E（服务 CR-4e）
 
-- 目标：标定「`SIGSTOP` authority 时，一个 pass 在 authority 调用里阻塞多久」，用于把击杀点放进
-  调用窗口。
-- 命令：起栈（`interval=1000`、trace 开、**≥2 个库** resident）→ `SIGSTOP` authority →
-  收集连续 ≥3 条汇总行（记录 `pass`、`errors`、`revoked`、`elapsed_us` 与本地时刻）→
-  计算 `delay(pass)` 与 `q = (T_{n+1} − T_n) − delay(pass_n) − elapsed_us(pass_n)` →
-  `SIGCONT` authority。
-- 成功判据：3/3 行 `errors ≥ 1`、`revoked = 0`、`elapsed_us ≥ 200000`；`Q̂ = max(q) ≤ 200 ms`；
-  无 `pass_failed`。
-- 失败：`CONSTRUCTION_FAILED` ⇒ CR-4e = UNVERIFIED。**不得**为此新增任何延迟注入开关或探针二进制。
+- 目标：标定「authority 被 SIGSTOP 后，authority 侧 `Recv-Q` 出现增量」这条观测链可用，并证明它观测到的
+  确实是复核 pass 发出的 `get_database_state`（不是别的流量），供正式腿在增量瞬间击杀。
+- 命令：起栈（`interval=1000`、trace 开、**恰好 1 个库** resident 且被 acquire；用 `get_worker_state`
+  断言 `databases` 长度 == 1）→ 选定去噪方式（P 或 A，写入标定记录）→ `kill -STOP` authority →
+  取基线 `Q0`、每 30 ms 重取 `Qn` → 首次 `Qn > Q0` 记一次命中 → `kill -CONT` authority →
+  重复到连续 **3/3** 命中 → 逐次核对被杀前最后一条汇总行（`errors ≥ 1`、`revoked = 0`、`elapsed_us ≥ 200000`）。
+- 成功判据：3/3 命中且每次 `Qn > Q0` 有记录；每次命中期间最后一条汇总行满足上述三项；
+  无 `pass_failed`；去噪方式写明且能区分 worker 复核请求与 platform 的 controller/broker 请求。
+- 失败：`CONSTRUCTION_FAILED` ⇒ CR-4e 走情形 1（round = NOT_PROVEN，reason 双写
+  `{construction_failed, not_run}`）。**不得**为此新增任何延迟注入开关或探针二进制，也不得回退到
+  `delay(pass)` 的时间预测。

@@ -96,17 +96,30 @@ trace 行本身没有时间戳。需要时点时，用同一 pass 的 `get_datab
      request id 集合内；
   4. A 臂在同一 burst（20 条 F1）下 `validate_session ≈ 1.0/请求`（±10%）——仪器有效性对照；
   5. `get_database_state` 的 `duration_ns`：p50 ≤ 10 ms、p95 ≤ 50 ms、`result=ok` ≥ 99%；
-  6. 候选 diff 的文件清单不含 `execution.rs`、`ownership/provider.rs`、`ownership/context.rs`
-     的 `validate_local` 与 `lease_window`。
+  6. **候选 diff 的每一处生产代码改动都落在复核路径上**，用三条机械检查同时成立来判定
+     （任一不成立 ⇒ G0-2 FAIL）：
+     (a) `git diff --name-only 5f811433 e5607b14 -- prototypes/v1/src` 的输出集合**必须恰好等于**
+     `{authority_rpc/provider.rs, ownership.rs, ownership/runtime.rs, worker_rpc/server.rs}`
+     ∪ 测试集合 `{ownership/runtime_tests.rs, ownership/tests/session_validation_adversarial.rs,
+     tests/lease_revalidation.rs, tests/p4_runtime_helpers/remote.rs, tests/statement_worker.rs}`
+     （`prototypes/v1/platform/` 侧只允许 `{dev.py, gateway_fenced_write_evidence_test.go,
+     test_dev_sql_observer.py}`）；
+     (b) `git diff -U0 5f811433 e5607b14 -- prototypes/v1/src/authority_rpc/provider.rs` 的每一条 `+` 行
+     都落在新增的 `fn database_state`（候选 `provider.rs:132-150`）内，唯一的 `-` 行是 import 行的改写；
+     (c) `git diff --stat 5f811433 e5607b14 -- prototypes/v1/src/ownership/provider.rs
+     prototypes/v1/src/ownership/context.rs prototypes/v1/src/session` 必须为空
+     （本地校验开关与 `lease_window` 的实现未被本轮修改）。
 - **窗口性风险与处理**：`validate_lease` 有第二个调用点——`open_store`
-  （`src/authority_rpc/provider.rs:136`）也会调它，而 sink 的 parent 取自线程局部
+  （`src/authority_rpc/provider.rs:163`[cand]；base `e7242ea0` 为 `:136`）也会调它，而 sink 的 parent 取自线程局部
   `CONTEXT.request_id`（`src/slow_diagnostics/rpc_link.rs:84-87`），所以加载期间发生的
   `validate_lease` 会带上 SQL 请求的 parent id。若窗口内出现 parent 落在 burst SQL request id
   上的 `validate_lease`，或从 worker 日志/指标看到期间发生过 DB 加载，则该窗口**作废**
   （延长预热后重跑），**不判候选 FAIL**。每条腿必须在 leg 记录里写出「窗口内是否发生加载」
   的判定依据（激活计数/加载日志），缺失即 PARTIAL。
-- FAIL 条件：F 臂负载窗口出现任何 `validate_session`；事件数与 `polled` 之和不符。
-- 数据来源：sink JSONL + `git diff --name-only 5f811433 e5607b14`。
+- FAIL 条件：F 臂负载窗口出现任何 `validate_session`；事件数与 `polled` 之和不符；三条机械检查任一不成立。
+- 数据来源：sink JSONL + 三条 diff 检查的原始输出（`git diff --name-only 5f811433 e5607b14`、
+  `git diff -U0 … -- prototypes/v1/src/authority_rpc/provider.rs`、
+  `git diff --stat … -- prototypes/v1/src/ownership/provider.rs prototypes/v1/src/ownership/context.rs prototypes/v1/src/session`）。
 
 ---
 
@@ -128,8 +141,9 @@ trace 行本身没有时间戳。需要时点时，用同一 pass 的 `get_datab
      依据：只有 re-grant 的 `acquire` 把 `state.binding` 设为新 lease 并把 `mode` 置
      `Acquiring`（`src/ownership/runtime.rs:799-801`）；
   5. 平台 `session_seats` 按文档语义判定（SC-17 / RL-3，**可达性修正**）：
-     - 主判据：**AM-1 的构造末步已显式 close 会话** ⇒ `seats_after_close == 0` 且在 ≤2 s 内
-       观察到（采样间隔 ≤500 ms）；
+     - G0-3 的构造**自带**一个显式会话——用 `/v1/sql/open` + `/v1/sql/query` 建一个会话
+       （与 AM-1 无关，Gate 0 早于对抗项），revoke/re-grant 流程结束后 `POST /v1/sql/close` 关闭它；
+     - 主判据：`seats_after_close == 0` 且在 ≤2 s 内观察到（采样间隔 ≤500 ms）；
      - 次判据（仅当执行者选择不 close）：必须跑显式空闲腿 `idle_leg`——从最后一个会话 open
        时刻起算，窗口 = 300 s + 30 s 宽限，采样间隔 ≤10 s，序列逐点落盘，末次采样为 0。
        **不得**只声明「等 5 分钟」而没有序列（平台语义见 `platform/gateway_native_idle.go:11`、
@@ -157,7 +171,12 @@ trace 行本身没有时间戳。需要时点时，用同一 pass 的 `get_datab
   1. 窗口内所有汇总行 `revoked=0` 且 `mismatch=0`；
   2. 同一会话的请求 100% 成功（无 4xx/5xx、无 `outcome_unknown`）；
   3. **authority `binding.renewal_sequence` 在窗口内增量 ≥10**（窗口前后各读一次）；
-  4. **`validate_lease` 的 sink 事件 ≥1，且全部与 burst 的客户端 request id 无交集**；
+  4. **`validate_lease` 的 sink 事件 ≥1，且全部与 burst 的客户端 request id 无交集**。
+     **窗口性风险按 G0-2 的 `void_on_db_load` 同一口径处理**：`open_store` 也会调 `validate_lease`
+     （`src/authority_rpc/provider.rs:163`[cand]），其 parent 取自线程局部 `CONTEXT.request_id`
+     （`src/slow_diagnostics/rpc_link.rs:84-87`）⇒ 若窗口内出现 parent 落在 burst SQL request id 上的
+     `validate_lease`，或观察到期间发生过 DB 加载，该窗口**作废重跑，不判候选 FAIL**；
+     每条腿必须写出「窗口内是否发生加载」的依据；
   5. Rust harness：authority 已 renew、worker 尚未收到 `renew_lease` 时 `revalidate_leases()`
      不产生 `stop()`（对应 AM-3；实时钟不可靠时用 `FakeClock`，`tests/p4_runtime_helpers/clock_gate.rs:216`）。
 - 已删除的断言：`detail.command=renew` 事件数 ≥10 —— worker 侧无生产构造点

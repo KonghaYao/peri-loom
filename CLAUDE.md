@@ -4108,7 +4108,7 @@ R80 小节完全一致，本小节**不重复论证机制**，只记录本轮的
   「不可构造」（`criteria.json:544`）；③ G0-4 的 `renew` sink 不可达（`criteria.json:223`）；
   ④ AM-5 要求 503，而本 base 上 503 需要 `local ownership revoked or detached`
   （`sql_failure.go:76` → `sqlFailureRefused` → `:138-139`）。**AM-5 的因果链与 revoke 不同**：
-  authority 不可达时复核只记 `errors`、不撤销（`src/ownership/runtime.rs:449-458`，候选提交），
+  authority 不可达时复核只记 `errors`、不撤销（`src/ownership/runtime.rs:449-459`，`errors` 自增在 `:452`，候选提交），
   要等**本地租约 deadline** 到期后 `context.check()` 打印 `NATIVE_LEASE_EXPIRED` 并置 `mode=Revoked`
   （`src/ownership/context.rs:69-82`，标记在 `:74`），再由 worker watchdog 的同一 tick 调
   `sessions.sweep(&revoked)`（`src/worker_rpc/server.rs:259-275`、`src/worker_rpc/sessions.rs:565-566`）
