@@ -1,4 +1,4 @@
-R83 判据冻结清单（revision 6）
+R83 判据冻结清单（revision 7）
 
 round=R83
 title=本地租约撤销的决策关键子集：修正 R82 的 6 项判据缺陷后，首次执行性能 A/C/F 三臂、retention 与崩溃恢复 CR-1…CR-4（含 CR-2、CR-4e）
@@ -10,35 +10,50 @@ r80_original_branch=fix/r80-local-lease-revocation
 r80_original_commit=d8f6e20ab742d9146a926ce7709e2a339f1dc9db（必须保持不动）
 r82_verdict=NOT PASS / 不合入（docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/verdict.md；本轮不改写）
 
-revision=6
-supersedes_freeze_sha256=e6ff51bca5f2131b332652dd866d920f34d3711d52b0f42ae125e128f4ce6497
-supersedes_frozen_at_utc=2026-11-08T11:12:35Z
-supersedes_commit=2477168fe6520d4e5a548c87fb932197c763b59f
-revision_reason=independent verification of revision 5 FAIL (5 blockers: four token-preserving semantic inversions plus an unverifiable 88-entry exemption set), before any measurement
+revision=7
+supersedes_freeze_sha256=4e07e023f3bcf76595ff1504ab9382f484d1197cb54eaa0535f53555b3782a75
+supersedes_frozen_at_utc=2026-11-08T14:30:00Z
+supersedes_commit=c87839ebcfb2e9f2754ee5f3c8bdfc1383289666
+revision_reason=independent verification of revision 6 FAIL (2 blockers: uncovered short normative sentence; checker+freeze collusion), before any measurement
 
 pin_base_commit=2477168fe6520d4e5a548c87fb932197c763b59f
 pin_base_report_commit=902bd668a2069411e37a5d3018fb07f24640a307
-pin_model=review-once-then-freeze-bytes: every rev5 sentence must survive verbatim; additions are closed-world
+pin_model=byte-anchored: rev5 inventory -> rev6 frozen bytes -> exact delta
 
-frozen_at_utc=2026-11-08T14:30:00Z
+rev6_commit=c87839ebcfb2e9f2754ee5f3c8bdfc1383289666
+rev6_report_commit=e871b0e85daeca317b683d689b954dbadc42c001
+rev6_report_sha256=60f902bf6ec52fba597be242dbd7b6f03d3323836e2e3527924b1a7f93d7a20e
+rev6_checker_sha256=6c9638bae9d5faf25880092f29f6f6440a06546b58ec5d44391f76ad05e90cf1
+rev6_freeze_sha256=4e07e023f3bcf76595ff1504ab9382f484d1197cb54eaa0535f53555b3782a75
+
+inventory total=3200 md=1554 criteria=1646 digest=a95c6677238878994f772f5c7d0149edd5606e99fe065471538f983260b91488
+inventory file sha256=7453518f95a9dfc4bd280e0089533b25b1c55d0b81f1117944df4d4f29be838b lines=1 bytes=723249
+pinned count=35 ids_sha256=6ced36e2fa45f9724d1fb1726f319c0ef6983fd2af9945f78fa7e9b516ee5f64
+pinned_values count=24 paths_sha256=b7e08c8cbae47925ad075f1bda9782da2fbdabc6ff426c4e40a1a9c9b58b7ec7
+checker_manifest functions=212 digest=14d13a1000f34673704316371a9291af2cdca590249b3d983956f618da5b58d2
+threshold_manifest_sha256=783239c021ebede3e6076d6961dc869011313766d763d320f2ff9c4fb1c0f6cc
+
+frozen_at_utc=2026-11-08T15:30:00Z
 frozen_by=执行（execution）agent，docs-only 提交
 
-criteria.json    sha256=409b19fe6e591efaf9f6c565e4990490e251bab41f37b838413489a2df0f5bc2  lines=4978  bytes=298354
+criteria.json    sha256=e36de5ba787c87806a1d62feb67f1828b0498077d17aa04ff46582e0338f966f  lines=5873  bytes=336599
 protocol.md    sha256=bf3051fca8db4c77e2d4bf85772e24b6ffbd3d7d350c1b5ed5c190906f6ee21c  lines=303  bytes=22709
 gate0.md    sha256=a72df6846ad4d4366e417b9207854b65eebf9f313e8df25405a3f420c979a952  lines=288  bytes=19744
 adversarial.md    sha256=e1aaabc5ba41d5ed14afcaf25b23c922eb8700e9f93ad77e092116ed97510d21  lines=480  bytes=37839
 
-checker check.py sha256=6c9638bae9d5faf25880092f29f6f6440a06546b58ec5d44391f76ad05e90cf1  lines=2354  bytes=109228
-checker checks.sh sha256=d7905f2fa61779e48308dc7e87b2f078dac5aa34faf3adb84b92348a0820caaa  lines=26  bytes=932
-checker README.md sha256=a3d1bf5a31c505d2846c16e825380308ed83e3675f88f48c366135d985ba5e60  lines=136  bytes=17757
-checker registered=44
+checker check.py sha256=46543071aa70944d50f1f8071167bf300d47cc28afe25872ffca7b4986c710bb  lines=3395  bytes=159261
+checker checks.sh sha256=08b0f2ba78904d80e278824781571802a02dc0280b2d3c01d784e9fec9e1981a  lines=37  bytes=1492
+checker README.md sha256=8fb438be8115bffa2ebbecbe03359479333e9440e19dbe8ffc528691b8295f76  lines=184  bytes=12501
+checker gen_base_inventory.py sha256=91c08c958938af87f558228f647645f16b8d1d037d419dd8057ff5a91635def9  lines=164  bytes=6174
+checker registered=48
 checker base_commit=2477168fe6520d4e5a548c87fb932197c763b59f
-checker_delta=C03,C05,C27,C32,C35,C36,C37,C38,C39,C41,C42,C43,C44
+checker_delta=C03,C05,C27,C31,C32,C35,C36,C37,C38,C39,C41,C42,C43,C44,C45,C46,C47,C48
 
 report verification-revision3.md sha256=51d1aa5a43acd7838ef4981dc9912dd4b8ec912e4605cf40fa87f069b851a57d lines=450 bytes=45781 status=committed
 report verification-revision4.md sha256=2e0dc0524d84bb72953a86912cd0dee889db117ba50414e8e35e0b8258f9c1d0 lines=1070 bytes=58102 status=committed
 report verification-revision5.md sha256=b352fc4d5b4b2919d77c72cdab2651b25127b7df06f35761979597644883646d lines=805 bytes=77327 status=committed
-expected_report_name=R83-verification-6.md
+report verification-revision6.md sha256=60f902bf6ec52fba597be242dbd7b6f03d3323836e2e3527924b1a7f93d7a20e lines=357 bytes=29177 status=committed
+expected_report_name=verification-revision7.md
 
 measurement_legs_at_freeze=0
 performance_legs_started=false
@@ -49,7 +64,7 @@ construction_probe_started=false
 freeze.txt 的 sha256 由协调者与验证者独立回查（与 R80/R81/R82/R83-rev3 同一处理方式）。
 
 =================================================================================
-[R83-REVISION-RECORD BEGIN]
+[R83-REVISION-6-RECORD BEGIN]
 〇、revision 6 修订记录（本次重新冻结的唯一理由）
 revision 6（本记录；条款 CR4E-TARGET、VOID-FAIL、CR4E-CLS、CPCR2-ARGV）。
 - 失败来源：revision 5 被独立复验判 FAIL，5 条阻断，全部发生在任何测量腿之前（measurement_legs_at_freeze=0）。
@@ -61,7 +76,19 @@ revision 6（本记录；条款 CR4E-TARGET、VOID-FAIL、CR4E-CLS、CPCR2-ARGV�
 - 检查器：40 条变 44 条，新增 C41/C42/C43/C44，重写 C37/C38/C39，强化 C05/C06/C32/C35/C36；checker_delta 逐条列出。
 - 散文：四份内容文件的全部 rev5 句子逐字保留；本次只加 clause 标记、记录与检查器。
 - 边界：本判据证明文本没有从已复验的 revision 5 漂移，不证明 revision 5 文本的自然语言含义；后者依赖独立复验的语义审阅。
-[R83-REVISION-RECORD END]
+[R83-REVISION-6-RECORD END]
+
+[R83-REVISION-7-RECORD BEGIN]
+revision 7（本记录；全量清单 + 字节锚定）。
+- 失败来源：revision 6 被独立复验判 FAIL（2 条阻断 + 12 条非阻断），全部发生在任何测量腿之前（measurement_legs_at_freeze=0）。
+- B-5：从 git show 2477168f 重算 3,200 条全量清单（md 1,554 / criteria 1,646），逐条在 rev6 与 REV 中校验多重集；protocol.md:224 的短句入册。
+- 阻断 2：rev6 commit / rev6 报告 commit+sha256 / rev6 checker sha256 / rev6 freeze sha256 作为外部锚点；checker 变更逐函数/逐常量申报 before/after。
+- 正文三文件零字节改动：protocol.md / gate0.md / adversarial.md 整文件 sha256 等于 c87839eb。
+- criteria：revision_7 精确 delta；clauses 只增 mirror_digests、E85/E53 pin 与 PROCEDURE token 即停止；受保护路径零变化。
+- freeze：行类封闭；35 条 sentence pin、24 条 value pin、3 个 revision record 块。
+- 检查器：44 条变 48 条；C39 重写，C45–C48 新增；checker_delta 逐条列出。
+- 边界：本判据证明字节没有从已复验的 revision 6 漂移，不证明自然语言含义。
+[R83-REVISION-7-RECORD END]
 
 [R83-SENTENCE-PIN BEGIN]
 sentence TGT-ADV file=adversarial.md sha256=81f2ebac2affdcc1c6717ecf9c4e5702b3950c8589a8e95a0fc0b37d79ffc166 occurrences=1 polarity=MUST_NOT token=不得返回陈旧读
@@ -97,6 +124,8 @@ sentence RIPIN-4 file=criteria.json sha256=ad65704127b38d7d789a7f8d3eb2a18b87c64
 sentence RIPIN-1 file=criteria.json sha256=b5f0d1bab6e9d839dfb527090055c28dabcaf5b7e5d0f4b4ca9e71f0fe602fad occurrences=1 polarity=MUST_NOT token=不变
 sentence POST-C file=criteria.json sha256=b447a5e4857db29da8d2dfcb7afefb7adae712c2e2a131b9362ab1b15ce62226 occurrences=1 polarity=MUST token=写恰好 1 份
 sentence PW-P file=protocol.md sha256=f6e042004a062a4f15dcc7c83c2988e27f9aabc1b879ada3b4b3f03c04375de3 occurrences=1 polarity=MUST token=必须
+sentence E85 file=protocol.md sha256=a8bd0d8d2c86c306d311ae39cf1f8eeaca235e364a989cba7de4fea159d2b5f0 occurrences=1 polarity=PROCEDURE token=即停止
+sentence E53 file=criteria.json sha256=787b241475ec9116530839e2726fecf7d9176e9231115d7296aa640f7b83b1c5 occurrences=1 polarity=JUDGMENT_FAIL token=CONSTRUCTION_FAILED
 [R83-SENTENCE-PIN END]
 
 [R83-PINNED-VALUE BEGIN]

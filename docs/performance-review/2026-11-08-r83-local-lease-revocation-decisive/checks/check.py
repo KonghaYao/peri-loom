@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
-"""R83 revision 6 mechanical checks (C01..C44).
+"""R83 revision 7 mechanical checks (C01..C48).
 
 Every PASS is produced by a computed comparison against `git show <REV>:<path>`;
 no expected result table is stored here.  `checks.sh` is the only entry point.
 
-Revision 6 is a review-once-then-freeze-bytes model: every revision 5 sentence
-must survive verbatim (C39 multiset + C41 sentence/value pins), additions are
-closed-world (clause mirrors, pure pointers, revision_6 records or machine
-proved exempt_new entries), and load-bearing assertions carry an explicit
-polarity (C44).  The checker only proves "no drift from the verified revision 5
-baseline"; it does not prove that the baseline prose is semantically right.
+Revision 7 is a byte-anchored model.  The complete prose inventory of the
+revision 5 frozen tree is recomputed from git and closed in three places
+(C39); the three prose documents are pinned byte-for-byte to the revision 6
+frozen tree (C45); `criteria.json` may differ from revision 6 only through the
+declared delta and must not change any protected path (C46); every line of
+`freeze.txt` is a validated machine record, a blank/separator line, or prose
+that already exists in the revision 5/6 frozen tree (C47); and the revision 6
+commit, report and checker are external anchors whose checker changes must be
+declared function by function (C48).  C41 opens the sentence-pin and
+pinned-value blocks and closes the 35/24 counts.  The checker proves byte
+anchoring only; it does not prove that the anchored prose is semantically
+right.
 """
 import json
 import os
@@ -29,6 +35,14 @@ DOCS = ["criteria.json", "protocol.md", "gate0.md", "adversarial.md", "freeze.tx
 
 REV4 = "d981c0f370019d097a7095a1e4979c95237c28ca"
 REV5_BASE = "2477168fe6520d4e5a548c87fb932197c763b59f"
+REV5_REPORT = "902bd668a2069411e37a5d3018fb07f24640a307"
+REV6 = "c87839ebcfb2e9f2754ee5f3c8bdfc1383289666"
+REV6_REPORT = "e871b0e85daeca317b683d689b954dbadc42c001"
+REV6_REPORT_SHA = "60f902bf6ec52fba597be242dbd7b6f03d3323836e2e3527924b1a7f93d7a20e"
+REV6_CHECKER_SHA = "6c9638bae9d5faf25880092f29f6f6440a06546b58ec5d44391f76ad05e90cf1"
+REV6_FREEZE_SHA = "4e07e023f3bcf76595ff1504ab9382f484d1197cb54eaa0535f53555b3782a75"
+REV6_EXPECTED_REPORT = "R83-verification-6.md"
+REV7_EXPECTED_REPORT = "verification-revision7.md"
 MIRROR_FILES = {"criteria.json", "protocol.md", "gate0.md", "adversarial.md", "freeze.txt"}
 CLAUSE_KINDS = {"ordered_steps", "verbatim", "counts", "invariant"}
 NEG_MARKERS = ["不", "禁止", "不得", "勿", "无需", "不要", "删除", "已删除", "废止", "不再", "取代", "没有"]
@@ -45,20 +59,181 @@ POLARITY_TOKENS = {
     "JUDGMENT_FAIL": ["FAIL", "不是 void"],
     "JUDGMENT_VOID": ["void", "作废重跑", "判据缺陷"],
     "PROCEDURE": ["→", "立即", "随后", "SIGSTOP", "SIGKILL", "revoke", "commands",
+                  "mode=revoked", "10 ms", "即停止"],
+}
+POLARITY_TOKENS_REV6 = {
+    "MUST": ["必须", "要求", "恰好", "只在", "仅当"],
+    "MUST_NOT": ["不得", "禁止", "不允许", "不是", "不得返回", "不得进入", "不得把",
+                 "不得靠", "不得改用", "不得改", "不变"],
+    "JUDGMENT_FAIL": ["FAIL", "不是 void"],
+    "JUDGMENT_VOID": ["void", "作废重跑", "判据缺陷"],
+    "PROCEDURE": ["→", "立即", "随后", "SIGSTOP", "SIGKILL", "revoke", "commands",
                   "mode=revoked", "10 ms"],
 }
-# C41: the migration ledger is a closed constant.  Revision 6 has none.
+# C41: the migration ledger is a closed constant.  Revision 7 has none.
 MIGRATIONS = []
 
-# C39: closed-world classification of sentences that do not exist in BASE.
-C39_SKIP_PREFIXES = ("clauses.", "freeze.", "freeze_revision.", "performance.threshold_manifest")
-C39_HISTORY_PREFIXES = ("revision_log.", "revision_3.", "revision_4.", "revision_5.",
-                        "revision_6.", "known_gaps.", "scope.", "criteria_defect_fixes.")
-C39_POINTER_RE = r"^(见|参见|详见)\s*clause\s+[A-Z0-9][A-Z0-9-]{2,31}[。；]?$"
-C39_MACHINE_RE = re.compile(
-    r"^(sentence|value|clause|checker|report|criteria\.json|protocol\.md|gate0\.md|adversarial\.md)\s")
-C39_MARKER_RE = re.compile(r"<!--\s*R83-CLAUSE:[^>]*?(BEGIN|END)\s*-->|\[R83-CLAUSE:[^\]]*?(BEGIN|END)\]")
-C39_CITED = re.compile(r"(R83-CLAUSE:[A-Z0-9][A-Z0-9-]*|条款 [A-Z0-9][A-Z0-9-]{2,31})")
+# C39: the complete revision 5 inventory, closed in three places.
+INVENTORY_TOTAL = 3200
+INVENTORY_MD = 1554
+INVENTORY_CRITERIA = 1646
+INVENTORY_DIGEST = "a95c6677238878994f772f5c7d0149edd5606e99fe065471538f983260b91488"
+INVENTORY_ARTIFACT = "base-inventory.json"
+
+# C41: pin counts and id/path digests, closed in three places.
+PIN_COUNT = 35
+PINNED_IDS_SHA256 = "6ced36e2fa45f9724d1fb1726f319c0ef6983fd2af9945f78fa7e9b516ee5f64"
+PINNED_VALUE_COUNT = 24
+PINNED_VALUE_PATHS_SHA256 = "b7e08c8cbae47925ad075f1bda9782da2fbdabc6ff426c4e40a1a9c9b58b7ec7"
+PIN_REQUIRED_IDS = {"E85", "E53", "G03B-SC17"}
+
+# C05: the 59 frozen threshold paths and the sha256 of their canonical
+# [{"path":..., "value":...}] list.  The live criteria is compared to these
+# constants, never to a mutable baseline file.
+THRESHOLD_MANIFEST_PATHS = [
+    "verdict.round_rules[0]",
+    "verdict.round_rules[1]",
+    "verdict.round_rules[2]",
+    "verdict.round_rules[3]",
+    "verdict.round_rules[4]",
+    "verdict.round_rules[5]",
+    "verdict.round_rules[6]",
+    "verdict.round_rules[7]",
+    "verdict.round_rules[8]",
+    "revision_4.numeric_authority.sample_sizes.F1_timed_per_leg",
+    "revision_4.numeric_authority.sample_sizes.L1_timed_per_leg",
+    "revision_4.numeric_authority.sample_sizes.B1_timed_per_leg",
+    "revision_4.numeric_authority.sample_sizes.H1_timed_per_leg",
+    "revision_4.numeric_authority.sample_sizes.W1_timed_per_leg",
+    "revision_4.numeric_authority.sample_sizes.X1_requests_per_level",
+    "revision_4.numeric_authority.sample_sizes.SOAK_requests_per_leg",
+    "revision_4.numeric_authority.sample_sizes.SOAK_warmup_per_leg",
+    "performance.scenarios[0].timed_samples_per_leg",
+    "performance.scenarios[1].timed_samples_per_leg",
+    "performance.scenarios[2].timed_samples_per_leg",
+    "performance.scenarios[3].timed_samples_per_leg",
+    "performance.scenarios[4].timed_samples_per_leg",
+    "performance.scenarios[6].timed_samples_per_leg",
+    "performance.scenarios[5].requests_per_level",
+    "performance.scenarios[7].requests_per_leg",
+    "performance.scenarios[7].warmup_requests_per_client",
+    "performance.gates.non_inferiority_latency.applies_to",
+    "performance.gates.non_inferiority_latency.rule",
+    "performance.gates.non_inferiority_latency.per_round",
+    "performance.gates.non_inferiority_latency.pass_function",
+    "performance.gates.non_inferiority_h1.applies_to",
+    "performance.gates.non_inferiority_h1.rule",
+    "performance.gates.non_inferiority_h1.pass_function",
+    "performance.gates.concurrency_x1.level",
+    "performance.gates.concurrency_x1.rule",
+    "performance.gates.concurrency_x1.note",
+    "performance.gates.concurrency_x1.pass_function",
+    "performance.gates.soak.rule",
+    "performance.gates.soak.driver",
+    "performance.gates.soak.pass_function",
+    "performance.gates.soak.pacing_rule",
+    "performance.gates.write_w1.rule",
+    "performance.gates.write_w1.note",
+    "performance.gates.write_w1.pass_function",
+    "performance.retention.applies_to",
+    "performance.scenarios[7].timed_requests_per_client",
+    "performance.statistics.sample_count_check",
+    "performance.scenario_sample_size_note",
+    "performance.gates.report_only",
+    "performance.arm_environment_rules",
+    "performance.retention.formula",
+    "performance.retention.require",
+    "performance.retention.absolute_caps_rule",
+    "performance.retention.uninterpretable_values",
+    "performance.retention.pass_function",
+    "performance.arms.A",
+    "performance.arms.C",
+    "performance.arms.F",
+    "verdict.statuses.UNVERIFIED",
+]
+THRESHOLD_MANIFEST_SHA256 = "783239c021ebede3e6076d6961dc869011313766d763d320f2ff9c4fb1c0f6cc"
+
+# C46: the only criteria subtrees allowed to differ from revision 6.
+DELTA_PREFIXES = ["clauses", "revision_7", "freeze_revision", "freeze"]
+REVISION7_KEYS = {
+    "verification_of_revision6", "anchors", "doc_pins", "base_inventory",
+    "delta_prefixes", "criteria_delta", "protected_paths", "checker_patch",
+    "record_sha256", "threshold_manifest_sha256",
+}
+REVISION7_FORBIDDEN_KEYS = {"statement", "note", "rule"}
+PROTECTED_PATHS = [
+    "performance.gates", "performance.retention", "performance.arms",
+    "performance.void_conditions", "performance.fail_conditions",
+    "performance.threshold_manifest",
+    "correctness.crash_recovery.items.CR-4.cr4e_construction.target_property",
+    "known_gaps[KG-6]", "correctness.construction_probe.rule_on_failure",
+    "verdict.statuses.UNVERIFIED",
+]
+
+# C47: the closed freeze.txt header key set.  Every value is validated by
+# validate_header(); free-text keys are pinned to exact constants rather than
+# accepted as arbitrary strings (a header value must not become a prose channel).
+FREEZE_EXACT = {
+    "round": "R83",
+    "title": "本地租约撤销的决策关键子集：修正 R82 的 6 项判据缺陷后，首次执行性能 A/C/F 三臂、retention 与崩溃恢复 CR-1…CR-4（含 CR-2、CR-4e）",
+    "r80_original_branch": "fix/r80-local-lease-revocation",
+    "r80_original_commit": "d8f6e20ab742d9146a926ce7709e2a339f1dc9db（必须保持不动）",
+    "r82_verdict": "NOT PASS / 不合入（docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/verdict.md；本轮不改写）",
+    "revision": "7",
+    "revision_reason": "independent verification of revision 6 FAIL (2 blockers: uncovered short normative sentence; checker+freeze collusion), before any measurement",
+    "pin_model": "byte-anchored: rev5 inventory -> rev6 frozen bytes -> exact delta",
+    "frozen_by": "执行（execution）agent，docs-only 提交",
+    "expected_report_name": REV7_EXPECTED_REPORT,
+    "measurement_legs_at_freeze": "0",
+    "performance_legs_started": "false",
+    "gate0_started": "false",
+    "construction_probe_started": "false",
+}
+FREEZE_HEX40 = {
+    "base_commit": "e7242ea028353f050526ce2e5d142de13c010cb9",
+    "candidate_commit": "e5607b143ec2101628c7972a680a6362c9869965",
+    "candidate_parent": "5f811433645010a352444c1101f255721a873c5e",
+    "candidate_patch_id": "5d3d37c9ebe1c80dd79cdd6786f54063703635b5",
+    "supersedes_commit": REV6,
+    "pin_base_commit": REV5_BASE,
+    "pin_base_report_commit": REV5_REPORT,
+    "rev6_commit": REV6,
+    "rev6_report_commit": REV6_REPORT,
+}
+FREEZE_HEX64 = {
+    "supersedes_freeze_sha256": REV6_FREEZE_SHA,
+    "rev6_report_sha256": REV6_REPORT_SHA,
+    "rev6_checker_sha256": REV6_CHECKER_SHA,
+    "rev6_freeze_sha256": REV6_FREEZE_SHA,
+    "threshold_manifest_sha256": THRESHOLD_MANIFEST_SHA256,
+}
+FREEZE_ISO = {"frozen_at_utc", "supersedes_frozen_at_utc"}
+FREEZE_KEYS = (set(FREEZE_EXACT) | set(FREEZE_HEX40) | set(FREEZE_HEX64) | FREEZE_ISO)
+
+# C47/C39: exact machine-record shapes.  Inventory / pinned-count /
+# checker-manifest records are not key=value lines, so they have their own
+# closed regexes (the spec's HEADER_RE cannot express them).
+TITLE_RE = re.compile(r"^R83 判据冻结清单（revision 7）$")
+HEADER_RE = re.compile(r"^([a-z][a-z0-9_]*)=(.*)$")
+CONTENT_RE = re.compile(r"^(criteria\.json|protocol\.md|gate0\.md|adversarial\.md)\s+sha256=([0-9a-f]{64})\s+lines=(\d+)\s+bytes=(\d+)$")
+CHECKER_RE = re.compile(r"^checker (check\.py|checks\.sh|README\.md|gen_base_inventory\.py)\s+sha256=([0-9a-f]{64})\s+lines=(\d+)\s+bytes=(\d+)$")
+CHECKER_META_RE = re.compile(r"^checker (registered=(\d+)|base_commit=([0-9a-f]{40})|delta=(\S*))$")
+CHECKER_DELTA_RE = re.compile(r"^checker_delta=([A-Z0-9,]*)$")
+HTML_CLAUSE_MARK_RE = re.compile(r"^<!--\s*R83-CLAUSE:([A-Z0-9][A-Z0-9-]*)\s+(BEGIN|END)\s*-->$")
+REPORT_RE = re.compile(r"^report (\S+) sha256=([0-9a-f]{64}) lines=(\d+) bytes=(\d+) status=(committed|expected)$")
+CLAUSE_RE = re.compile(r"^clause ([A-Z0-9][A-Z0-9-]{2,31}) sha256=([0-9a-f]{64}) mirrors=(\d+) files=([a-z0-9.,_-]+)$")
+INVENTORY_RE = re.compile(r"^inventory (total=(\d+) md=(\d+) criteria=(\d+) digest=([0-9a-f]{64})|file sha256=([0-9a-f]{64}) lines=(\d+) bytes=(\d+))$")
+PINNED_RE = re.compile(r"^pinned count=(\d+) ids_sha256=([0-9a-f]{64})$")
+PINNED_VALUES_RE = re.compile(r"^pinned_values count=(\d+) paths_sha256=([0-9a-f]{64})$")
+CHECKER_MANIFEST_RE = re.compile(r"^checker_manifest functions=(\d+) digest=([0-9a-f]{64})$")
+SEPARATOR_RE = re.compile(r"^[=\-]{10,}$")
+BLOCK_MARK_RE = re.compile(r"^\[R83-(SENTENCE-PIN|PINNED-VALUE|REVISION-[0-9]+-RECORD|CLAUSE:[A-Z0-9][A-Z0-9-]*)\s+(BEGIN|END)\]$")
+SENTENCE_PIN_RE = re.compile(r"^sentence ([A-Z0-9][A-Z0-9-]{2,31}) file=(\S+) sha256=([0-9a-f]{64}) occurrences=(\d+) polarity=([A-Z_]+) token=(.*)$")
+VALUE_PIN_RE = re.compile(r"^value (\S+) sha256=([0-9a-f]{64})(?: exclude=([a-z_,]+))?$")
+
+# C42/C48: every changed top-level function or module constant must be declared.
+CHECKER_FILES = ["check.py", "checks.sh", "README.md", "gen_base_inventory.py"]
+CHECKER_REGISTERED = 48
 
 # sha256(EXPECT)[:16] of the 40 revision 5 checks.  C42 recomputes the current
 # EXPECT strings and requires its `checker_delta` line to list exactly the IDs
@@ -80,7 +255,18 @@ REV5_EXPECT_SHA = {
     "C40": "5b574e93d1efc6d4",
 }
 REV5_CHECKER_REGISTERED = 40
-CHECKER_FILES = ["check.py", "checks.sh", "README.md"]
+
+# C39: the revision 5 sentence-set helpers are retained only as in-memory
+# self-mutation probes (C43) and as the revision-6 reconstruction path; the
+# completeness check itself is the byte inventory above.
+C39_SKIP_PREFIXES = ("clauses.", "freeze.", "freeze_revision.", "performance.threshold_manifest")
+C39_HISTORY_PREFIXES = ("revision_log.", "revision_3.", "revision_4.", "revision_5.",
+                        "revision_6.", "known_gaps.", "scope.", "criteria_defect_fixes.")
+C39_POINTER_RE = r"^(见|参见|详见)\s*clause\s+[A-Z0-9][A-Z0-9-]{2,31}[。；]?$"
+C39_MACHINE_RE = re.compile(
+    r"^(sentence|value|clause|checker|report|criteria\.json|protocol\.md|gate0\.md|adversarial\.md)\s")
+C39_MARKER_RE = re.compile(r"<!--\s*R83-CLAUSE:[^>]*?(BEGIN|END)\s*-->|\[R83-CLAUSE:[^\]]*?(BEGIN|END)\]")
+C39_CITED = re.compile(r"(R83-CLAUSE:[A-Z0-9][A-Z0-9-]*|条款 [A-Z0-9][A-Z0-9-]{2,31})")
 
 CAL_LOCATIONS = [
     ("criteria.calibration.procedure", "criteria.json", "correctness.crash_recovery.items.CR-4.cr4e_construction.calibration.procedure", "full"),
@@ -202,7 +388,7 @@ def parse_g02(assert5):
 
 
 def git(*args):
-    return subprocess.run(["git", *args], check=True, capture_output=True).stdout
+    return subprocess.run(["git", "-C", _repo_root(), *args], check=True, capture_output=True).stdout
 
 
 def show(path, rev=None):
@@ -412,6 +598,396 @@ def _exempt_entry_ok(crit, entry):
     return False
 
 
+def _pin_norm(s):
+    """Normal form used by the inventory and by the pin sha256 values.
+
+    It collapses whitespace and strips; it deliberately does not remove
+    markdown markers, so the E85 sentence keeps its backticks and hashes to
+    a8bd0d8d... (the value recorded by revision 7).  Existing revision 5/6
+    pins contain no markdown markers, so this is byte-identical to `_norm`
+    for all of them.
+    """
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _canon_compact(v):
+    return json.dumps(v, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+_REPO_ROOT_CACHE = {}
+
+
+def _repo_root():
+    root = os.environ.get("REPO_ROOT")
+    if root:
+        return root
+    if "root" not in _REPO_ROOT_CACHE:
+        out = subprocess.run(["git", "-C", HERE, "rev-parse", "--show-toplevel"],
+                             check=True, capture_output=True)
+        _REPO_ROOT_CACHE["root"] = out.stdout.decode().strip()
+    return _REPO_ROOT_CACHE["root"]
+
+
+def validate_header(key, value):
+    """C47: every header value is typed and the semantic keys are exact."""
+    if key in FREEZE_EXACT:
+        return value == FREEZE_EXACT[key]
+    if key in FREEZE_HEX40:
+        return bool(re.fullmatch(r"[0-9a-f]{40}", value)) and value == FREEZE_HEX40[key]
+    if key in FREEZE_HEX64:
+        return bool(re.fullmatch(r"[0-9a-f]{64}", value)) and value == FREEZE_HEX64[key]
+    if key in FREEZE_ISO:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", value):
+            return False
+        if key == "supersedes_frozen_at_utc":
+            return value == "2026-11-08T14:30:00Z"
+        return True
+    return False
+
+
+def _freeze_block(ft, name):
+    """Return the exact lines between `[R83-<name> BEGIN]` and END. None if absent."""
+    lines = ft.split("\n")
+    start = None
+    for line in lines:
+        stripped = line.strip()
+        m = BLOCK_MARK_RE.match(stripped)
+        if m and m.group(1) == name:
+            if m.group(2) == "BEGIN":
+                if start is not None:
+                    return None
+                start = []
+            else:
+                if start is None:
+                    return None
+                return start
+        elif start is not None:
+            start.append(line)
+    return None
+
+
+def _pin_block_eval(ft, crit):
+    """C41 4b: the freeze sentence/value pin blocks equal the criteria records."""
+    bad = []
+    cl = crit.get("clauses") or {}
+    sent_lines = _freeze_block(ft, "SENTENCE-PIN")
+    value_lines = _freeze_block(ft, "PINNED-VALUE")
+    if sent_lines is None:
+        bad.append("freeze.txt has no [R83-SENTENCE-PIN] block")
+        sent_lines = []
+    if value_lines is None:
+        bad.append("freeze.txt has no [R83-PINNED-VALUE] block")
+        value_lines = []
+    block = {}
+    for line in sent_lines:
+        if not line.strip():
+            continue
+        m = SENTENCE_PIN_RE.match(line)
+        if not m:
+            bad.append(f"sentence-pin line malformed: {line[:60]}")
+            continue
+        sid = m.group(1)
+        if sid in block:
+            bad.append(f"sentence-pin duplicate {sid}")
+        block[sid] = (m.group(2), m.group(3), int(m.group(4)), m.group(5), m.group(6))
+    crits = {}
+    for p in cl.get("pinned") or []:
+        crits[p.get("id")] = (p.get("file"), p.get("sha256"), p.get("occurrences"),
+                              p.get("polarity"), p.get("token") or "")
+    for sid in sorted(set(block) | set(crits)):
+        if sid not in block:
+            bad.append(f"sentence-pin missing line {sid}")
+        elif sid not in crits:
+            bad.append(f"sentence-pin extra line {sid}")
+        elif block[sid] != crits[sid]:
+            bad.append(f"sentence-pin {sid}: line={block[sid]} criteria={crits[sid]}")
+    values = {}
+    for line in value_lines:
+        if not line.strip():
+            continue
+        m = VALUE_PIN_RE.match(line)
+        if not m:
+            bad.append(f"value-pin line malformed: {line[:60]}")
+            continue
+        path = m.group(1)
+        if path in values:
+            bad.append(f"value-pin duplicate {path}")
+        values[path] = (m.group(2), tuple((m.group(3) or "").split(",")) if m.group(3) else ())
+    crit_values = {}
+    for pv in cl.get("pinned_values") or []:
+        ex = pv.get("exclude") or []
+        crit_values[pv.get("path")] = (pv.get("sha256"), tuple(ex))
+    for path in sorted(set(values) | set(crit_values)):
+        if path not in values:
+            bad.append(f"value-pin missing line {path}")
+        elif path not in crit_values:
+            bad.append(f"value-pin extra line {path}")
+        elif values[path] != crit_values[path]:
+            bad.append(f"value-pin {path}: line={values[path]} criteria={crit_values[path]}")
+    return bad
+
+
+def _pin_counts_eval(crit, ft):
+    """C41 4c: 35/24 counts and id/path digests are closed in three places."""
+    bad = []
+    cl = crit.get("clauses") or {}
+    pins = cl.get("pinned") or []
+    values = cl.get("pinned_values") or []
+    pin = cl.get("pin") or {}
+    ids = sorted(p.get("id") for p in pins)
+    paths = sorted(pv.get("path") for pv in values)
+    if len(pins) != PIN_COUNT or pin.get("count") != PIN_COUNT:
+        bad.append(f"pin count criteria={len(pins)} declared={pin.get('count')} expected={PIN_COUNT}")
+    if sha256_of_bytes("\n".join(ids).encode()) != PINNED_IDS_SHA256:
+        bad.append("pinned_ids_sha256 != frozen constant")
+    if pin.get("pinned_ids_sha256") != PINNED_IDS_SHA256:
+        bad.append(f"clauses.pin.pinned_ids_sha256={pin.get('pinned_ids_sha256')}")
+    if len(values) != PINNED_VALUE_COUNT or pin.get("value_count") != PINNED_VALUE_COUNT:
+        bad.append(f"value count criteria={len(values)} declared={pin.get('value_count')} expected={PINNED_VALUE_COUNT}")
+    if sha256_of_bytes("\n".join(paths).encode()) != PINNED_VALUE_PATHS_SHA256:
+        bad.append("pinned_value_paths_sha256 != frozen constant")
+    if pin.get("pinned_value_paths_sha256") != PINNED_VALUE_PATHS_SHA256:
+        bad.append(f"clauses.pin.pinned_value_paths_sha256={pin.get('pinned_value_paths_sha256')}")
+    m = re.search(r"^pinned count=(\d+) ids_sha256=([0-9a-f]{64})$", ft, re.M)
+    if not m:
+        bad.append("freeze.txt has no `pinned count=35 ids_sha256=...`")
+    elif (int(m.group(1)), m.group(2)) != (PIN_COUNT, PINNED_IDS_SHA256):
+        bad.append(f"freeze pinned line={m.groups()}")
+    m = re.search(r"^pinned_values count=(\d+) paths_sha256=([0-9a-f]{64})$", ft, re.M)
+    if not m:
+        bad.append("freeze.txt has no `pinned_values count=24 paths_sha256=...`")
+    elif (int(m.group(1)), m.group(2)) != (PINNED_VALUE_COUNT, PINNED_VALUE_PATHS_SHA256):
+        bad.append(f"freeze pinned_values line={m.groups()}")
+    present = set(ids)
+    for required in sorted(PIN_REQUIRED_IDS):
+        if required not in present:
+            bad.append(f"required pin {required} missing")
+    required_clauses = set(cl.get("required_ids") or [])
+    for p in pins:
+        if p.get("clause") not in required_clauses:
+            bad.append(f"{p.get('id')}: clause {p.get('clause')} not registered")
+    return bad
+
+
+def _inventory_module():
+    import importlib.util
+    path = os.path.join(HERE, "gen_base_inventory.py")
+    spec = importlib.util.spec_from_file_location("r83_gen_base_inventory", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_INVENTORY_CACHE = {}
+
+
+def _inventory_recompute():
+    key = os.path.realpath(_repo_root())
+    if key not in _INVENTORY_CACHE:
+        module = _inventory_module()
+        records = module.build_inventory(key, REV5_BASE)
+        _INVENTORY_CACHE[key] = (module, records, module.canonical(records))
+    return _INVENTORY_CACHE[key]
+
+
+def _inventory_groups(records):
+    groups = {}
+    for rec in records:
+        key = (rec["scope"], rec.get("file") or rec.get("path"), rec["text"])
+        groups.setdefault(key, []).append(rec)
+    return groups
+
+
+def _inventory_count_md(doc, text):
+    return _pin_norm(doc).count(text)
+
+
+def _inventory_count_criteria(crit, path, text):
+    try:
+        leaf = jget(crit, path)
+    except Exception:
+        return 0
+    if not isinstance(leaf, str):
+        return 0
+    return _pin_norm(leaf).count(text)
+
+
+def _inventory_counter(records):
+    from collections import Counter
+    return Counter((r["scope"], r.get("file") or r.get("path"), r["text"])
+                   for r in records)
+
+
+def _inventory_from_memory(crit, docs):
+    module = _inventory_module()
+    records = []
+    for name in module.DOCS:
+        records.extend(module._md_records(name, docs[name]))
+    records.extend(module._criteria_records(crit))
+    return records
+
+
+def _inventory_rev_ok(crit, docs):
+    """Every revision 5 inventory record is present in the supplied tree."""
+    _, base, _ = _inventory_recompute()
+    target = _inventory_from_memory(crit, docs)
+    base_counter = _inventory_counter(base)
+    target_counter = _inventory_counter(target)
+    first = {}
+    for rec in base:
+        first.setdefault((rec["scope"], rec.get("file") or rec.get("path"), rec["text"]), rec)
+    bad = []
+    for key, missing in (base_counter - target_counter).items():
+        rec = first[key]
+        if key[0] == "md":
+            bad.append(f"missing md {key[1]}:{rec['line']} {key[2]}")
+        else:
+            bad.append(f"missing criteria {key[1]} {key[2]}")
+    return bad
+
+
+def _checker_units(source):
+    """Top-level defs and module-level Name assignments, normalized by sha256."""
+    import ast
+    import textwrap
+    tree = ast.parse(source)
+    units = {}
+    for node in tree.body:
+        segment = ast.get_source_segment(source, node)
+        if segment is None:
+            continue
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            name = node.name
+        elif isinstance(node, ast.Assign):
+            names = [t.id for t in node.targets if isinstance(t, ast.Name)]
+            if len(names) != 1:
+                continue
+            name = names[0]
+        else:
+            continue
+        normalized = "\n".join(line.rstrip()
+                               for line in textwrap.dedent(segment).split("\n")).strip()
+        units[name] = sha256_of_bytes(normalized.encode())
+    return units
+
+
+def _checker_patch_eval(crit, rev6_src, rev_src):
+    """C42/C48: every removed/changed/added checker unit is declared exactly."""
+    bad = []
+    rev7 = crit.get("revision_7") or {}
+    patch = rev7.get("checker_patch") or {}
+    changed = patch.get("changed") or []
+    removed = patch.get("removed") or []
+    old = _checker_units(rev6_src)
+    new = _checker_units(rev_src)
+    declared = {}
+    for entry in changed:
+        name = entry.get("name")
+        if not name:
+            bad.append("checker_patch.changed entry without name")
+            continue
+        if not entry.get("reason"):
+            bad.append(f"checker_patch {name}: empty reason")
+        if len(entry.get("reason") or "") > 200:
+            bad.append(f"checker_patch {name}: reason > 200 chars")
+        declared[name] = (entry.get("before_sha256"), entry.get("after_sha256"))
+    removed_map = {}
+    for entry in removed:
+        name = entry.get("name")
+        if not name:
+            bad.append("checker_patch.removed entry without name")
+            continue
+        if not entry.get("reason"):
+            bad.append(f"checker_patch removed {name}: empty reason")
+        removed_map[name] = entry.get("reason")
+    for name, digest in old.items():
+        if name not in new and name not in removed_map:
+            bad.append(f"{name}: removed from the checker without declaration")
+    for name in removed_map:
+        if name not in old:
+            bad.append(f"checker_patch removed {name}: not a revision 6 unit")
+        if name in new:
+            bad.append(f"checker_patch removed {name}: still present in REV")
+    actual = {name for name in old if name in new and old[name] != new[name]}
+    actual |= {name for name in new if name not in old}
+    for name in actual:
+        if name not in declared:
+            bad.append(f"{name}: changed/added without declaration")
+        else:
+            before, after = declared[name]
+            if name in old:
+                if before != old[name]:
+                    bad.append(f"{name}: declared before_sha256 != revision 6")
+            elif before is not None:
+                bad.append(f"{name}: new unit must declare before_sha256=null")
+            if after != new[name]:
+                bad.append(f"{name}: declared after_sha256 != REV")
+    for name in declared:
+        if name not in actual:
+            bad.append(f"{name}: declared but unchanged")
+    return bad
+
+
+def _checker_manifest_eval(crit, ft, rev_src):
+    bad = []
+    units = _checker_units(rev_src)
+    digest = sha256_of_bytes(_canon_compact(units).encode())
+    m = re.search(r"^checker_manifest functions=(\d+) digest=([0-9a-f]{64})$", ft, re.M)
+    if not m:
+        bad.append("freeze.txt has no checker_manifest line")
+    elif (int(m.group(1)), m.group(2)) != (len(units), digest):
+        bad.append(f"checker_manifest line={m.groups()} actual=({len(units)}, {digest})")
+    return bad
+
+
+def _diff_paths(a, b, path=""):
+    out = []
+    if type(a) is not type(b):
+        return [path]
+    if isinstance(a, dict):
+        for key in sorted(set(a) | set(b)):
+            child = f"{path}.{key}" if path else key
+            if key not in a or key not in b:
+                out.append(child)
+            else:
+                out += _diff_paths(a[key], b[key], child)
+        return out
+    if isinstance(a, list):
+        if len(a) != len(b):
+            return [path]
+        for index, (x, y) in enumerate(zip(a, b)):
+            if (isinstance(x, dict) and isinstance(y, dict) and "id" in x
+                    and x.get("id") == y.get("id") and not path.endswith("performance.scenarios")):
+                out += _diff_paths(x, y, f"{path}.{x['id']}")
+            else:
+                out += _diff_paths(x, y, f"{path}[{index}]")
+        return out
+    return [] if a == b else [path]
+
+
+def _under_prefix(path, prefixes):
+    return any(path == p or path.startswith(p + ".") or path.startswith(p + "[")
+               for p in prefixes)
+
+
+def _compact_json_sha(value):
+    return sha256_of_bytes(_canon(value).encode())
+
+
+def _string_leaves(value, path=""):
+    if isinstance(value, dict):
+        for key, child in value.items():
+            child_path = f"{path}.{key}" if path else key
+            yield from _string_leaves(child, child_path)
+            if key in REVISION7_FORBIDDEN_KEYS:
+                yield ("__forbidden_key__", child_path)
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            yield from _string_leaves(child, f"{path}[{index}]")
+    elif isinstance(value, str):
+        yield (path, value)
+
+
 def _pin_eval(crit, docs, base_crit, base_docs):
     """C41 records/values predicate.  Returns a list of human readable failures."""
     bad = []
@@ -428,7 +1004,7 @@ def _pin_eval(crit, docs, base_crit, base_docs):
         if not sent:
             bad.append(f"{pid}: empty sentence")
             continue
-        if p.get("sha256") != sha256_of_bytes(_norm(sent).encode()):
+        if p.get("sha256") != sha256_of_bytes(_pin_norm(sent).encode()):
             bad.append(f"{pid}: recorded sha256 != normalized sentence")
         src = p.get("source")
         path = p.get("path")
@@ -526,9 +1102,9 @@ def _sentence_set_eval(crit, docs, base_crit, base_docs):
                 if m and m.group(0) in ids:
                     continue
             if name == "freeze.txt" and any(lo < line_no < hi for lo, hi in rec_ranges):
-                para = _paragraph_at(docs[name], line_no)
-                if "→" not in sent and "⇒" not in sent and C39_CITED.search(para):
-                    continue
+                # Revision records are opaque blocks pinned by their own
+                # sha256 (C47); their prose is not a closed-world addition.
+                continue
             if any(e.get("file") == name and e.get("sha256") == sha256_of_bytes(sent.encode())
                    and _exempt_entry_ok(crit, e) for e in exempt):
                 continue
@@ -727,16 +1303,16 @@ def c02():
 
 
 # ---------------------------------------------------------------- C03
-@check("C03", "revision=6 and supersedes chain point at rev5 (e6ff51bc / 2477168f / 2026-11-08T11:12:35Z)", "frozen chain does not continue revision 5")
+@check("C03", "revision=7 and supersedes chain point at rev6 (4e07e023 / c87839eb / 2026-11-08T14:30:00Z)", "frozen chain does not continue revision 6")
 def c03():
     c = jload("criteria.json")
     ft = text("freeze.txt")
-    exp_sha = "e6ff51bca5f2131b332652dd866d920f34d3711d52b0f42ae125e128f4ce6497"
-    exp_commit = REV5_BASE
-    exp_time = "2026-11-08T11:12:35Z"
+    exp_sha = REV6_FREEZE_SHA
+    exp_commit = REV6
+    exp_time = "2026-11-08T14:30:00Z"
     bad = []
     for label, obj in [("freeze_revision", c["freeze_revision"]), ("freeze", c["freeze"])]:
-        if obj.get("revision") != 6:
+        if obj.get("revision") != 7:
             bad.append(f"{label}.revision={obj.get('revision')}")
         if obj.get("supersedes_freeze_sha256") != exp_sha:
             bad.append(f"{label}.supersedes_freeze_sha256")
@@ -745,7 +1321,7 @@ def c03():
         bad.append("freeze_revision.supersedes_commit")
     if fr.get("supersedes_frozen_at_utc") != exp_time:
         bad.append("freeze_revision.supersedes_frozen_at_utc")
-    for token in ["revision=6", f"supersedes_freeze_sha256={exp_sha}", f"supersedes_commit={exp_commit}", f"supersedes_frozen_at_utc={exp_time}"]:
+    for token in ["revision=7", f"supersedes_freeze_sha256={exp_sha}", f"supersedes_commit={exp_commit}", f"supersedes_frozen_at_utc={exp_time}"]:
         if token not in ft:
             bad.append(f"freeze.txt missing {token}")
     return len(bad) == 0, "ok" if not bad else "; ".join(bad)
@@ -784,29 +1360,27 @@ def c04():
 
 
 # ---------------------------------------------------------------- C05
-@check("C05", "all 59 performance gates / retention / arms / round rules / sample sizes equal the rev5 baseline, and 58 of them also equal rev4 (soak.pass_function is the single intended wording fix)", "a threshold or sample size was relaxed or rewritten; must go back to the coordinator")
+@check("C05", "the 59 threshold paths equal the frozen constant, their canonical [path,value] digest equals THRESHOLD_MANIFEST_SHA256, and criteria.revision_7 + freeze.txt carry the same digest", "a threshold, retention rule, arm or sample size was relaxed, or the manifest pin is not closed in three places")
 def c05():
-    paths = [m["path"] for m in jget(jload("criteria.json"), "performance.threshold_manifest")]
-    assert len(paths) == 59 and len(set(paths)) == 59
     a = jload("criteria.json")
-    b5 = jload("criteria.json", REV5_BASE)
-    b4 = jload("criteria.json", REV4)
-    manifest = {m["path"] for m in jget(a, "performance.threshold_manifest")}
+    tm = jget(a, "performance.threshold_manifest")
+    paths = [m["path"] for m in tm]
     bad = []
-    if manifest != set(paths):
-        bad.append("threshold_manifest paths != the 59 frozen paths")
-    for p in paths:
-        va = jget(a, p)
-        if va != jget(b5, p):
-            bad.append(f"{p}: differs from rev5")
-        if p != "performance.gates.soak.pass_function":
-            if va != jget(b4, p):
-                bad.append(f"{p}: differs from rev4")
-        else:
-            v = jget(a, p)
-            if "审计链不连续（`fail_conditions[1]`）" not in v or "审计链断裂" in v:
-                bad.append(f"{p}: soak wording regressed")
-    return len(bad) == 0, f"compared {len(paths)} paths against rev5 and rev4 (58); bad={bad}"
+    if paths != THRESHOLD_MANIFEST_PATHS:
+        bad.append(f"threshold_manifest paths differ (n={len(paths)})")
+    if len(set(paths)) != 59:
+        bad.append(f"threshold_manifest unique paths={len(set(paths))}")
+    pairs = [{"path": p, "value": jget(a, p)} for p in paths]
+    digest = sha256_of_bytes(_canon_compact(pairs).encode())
+    if digest != THRESHOLD_MANIFEST_SHA256:
+        bad.append(f"manifest digest={digest}")
+    rev7 = a.get("revision_7") or {}
+    if rev7.get("threshold_manifest_sha256") != THRESHOLD_MANIFEST_SHA256:
+        bad.append(f"revision_7.threshold_manifest_sha256={rev7.get('threshold_manifest_sha256')}")
+    ft = text("freeze.txt")
+    if f"threshold_manifest_sha256={THRESHOLD_MANIFEST_SHA256}" not in ft:
+        bad.append("freeze.txt threshold_manifest_sha256 line missing")
+    return len(bad) == 0, f"paths={len(paths)} digest={digest[:16]} bad={bad}"
 
 
 
@@ -1474,17 +2048,17 @@ def c26():
 
 
 # ---------------------------------------------------------------- C27
-@check("C27", "freeze.txt: revision=6, supersedes rev5, four zero/false lines, report names present, no self hash", "frozen chain broken or the self-reference rule violated")
+@check("C27", "freeze.txt: revision=7, supersedes rev6, four zero/false lines, expected report name present, no self hash", "frozen chain broken or the self-reference rule violated")
 def c27():
     ft = text("freeze.txt")
     own = sha256_of_bytes(show(f"{D}/freeze.txt"))
     bad = []
-    for token in ["revision=6",
-                  "supersedes_freeze_sha256=e6ff51bca5f2131b332652dd866d920f34d3711d52b0f42ae125e128f4ce6497",
-                  "supersedes_commit=2477168fe6520d4e5a548c87fb932197c763b59f",
+    for token in ["revision=7",
+                  f"supersedes_freeze_sha256={REV6_FREEZE_SHA}",
+                  f"supersedes_commit={REV6}",
                   "measurement_legs_at_freeze=0", "performance_legs_started=false",
                   "gate0_started=false", "construction_probe_started=false",
-                  "唯一文件名", "R83-verification-6.md"]:
+                  "唯一文件名", REV7_EXPECTED_REPORT]:
         if token not in ft:
             bad.append(f"missing {token}")
     if own in ft:
@@ -1560,12 +2134,17 @@ def c30():
             bad.append(f"path outside evidence dir: {p}")
     ft = text("freeze.txt")
     exp = re.search(r"^expected_report_name=(\S+)$", ft, re.M)
+    crit = jload("criteria.json")
+    rev7 = crit.get("revision_7") if isinstance(crit.get("revision_7"), dict) else None
     if not exp:
         bad.append("freeze.txt has no expected_report_name")
         expected = None
     else:
         expected = exp.group(1)
-        if not re.match(r"^R83-verification-6\.md$", expected):
+        if rev7 is not None:
+            if expected != REV7_EXPECTED_REPORT:
+                bad.append(f"expected_report_name={expected}")
+        elif not re.match(r"^R83-verification-[3-6]\.md$", expected):
             bad.append(f"expected_report_name={expected}")
     recs = re.findall(r"^report (\S+) sha256=([0-9a-f]{64}) lines=(\d+) bytes=(\d+) status=(committed|expected)$", ft, re.M)
     if not recs:
@@ -1594,71 +2173,69 @@ def c30():
 
 
 # ---------------------------------------------------------------- C31
-@check("C31", "no hardcoded 'CHECK <id> PASS' in checks.sh/check.py/README.md; every PASS log has exactly one RESULT matching its filename plus EXPECT and OBSERVED", "back to a hand-written PASS table, or a log claims PASS without evidence")
+@check("C31", "no hardcoded 'CHECK <id> PASS' in the checker sources; every PASS log in this OUT has exactly one RESULT matching its filename plus EXPECT and OBSERVED; all other registered checks have a log", "back to a hand-written PASS table, or a log claims PASS without evidence")
 def c31():
     bad = []
-    for name in ["checks.sh", "check.py", "README.md"]:
-        body = show(f"{D}/checks/{name}").decode()
+    for name in CHECKER_FILES:
+        try:
+            body = show(f"{D}/checks/{name}").decode()
+        except subprocess.CalledProcessError:
+            if name != "gen_base_inventory.py":
+                bad.append(f"{name} missing from the tree")
+            continue
         for m in re.finditer(r"CHECK [A-Z][0-9]{2} PASS", body):
             bad.append(f"{name} hardcodes {m.group(0)}")
         if any(ln.lstrip().startswith("[PASS]") for ln in body.split("\n")):
             bad.append(f"{name} contains a [PASS] line")
-    logs = []
-    if OUT and os.path.isdir(OUT):
-        logs = [os.path.join(OUT, x) for x in sorted(os.listdir(OUT))
-                if x.startswith("C") and x.endswith(".log") and x != "C31.log"]
-    if not logs:
-        for p in git("ls-tree", "-r", "--name-only", REV, "--", f"{D}/checks/raw/").decode().split("\n"):
-            if p.endswith(".log"):
-                logs.append(p)
-    for path in logs:
-        if os.path.isabs(path):
-            body = open(path, encoding="utf-8").read()
-        else:
-            body = show(path).decode()
+    ids = [c["id"] for c in CHECKS]
+    if not OUT or not os.path.isdir(OUT):
+        return len(bad) == 0, "checker sources only (no OUT; C32 owns the summary)"
+    logs = [x for x in sorted(os.listdir(OUT))
+            if x.startswith("C") and x.endswith(".log") and x != "C31.log"]
+    if len(logs) < len(ids) - 2:
+        bad.append(f"logs={len(logs)} < {len(ids) - 2} (all non-self checks must be logged)")
+    for name in logs:
+        body = open(os.path.join(OUT, name), encoding="utf-8").read()
         has_exp = "EXPECT:" in body
         has_obs = "OBSERVED:" in body
         results = re.findall(r"^RESULT: (C[0-9]{2}) (PASS|FAIL)$", body, re.M)
         if len(results) != 1:
-            bad.append(f"{os.path.basename(path)} has {len(results)} RESULT lines")
+            bad.append(f"{name} has {len(results)} RESULT lines")
             continue
-        want = os.path.basename(path)[:3]
-        if results[0][0] != want:
-            bad.append(f"{os.path.basename(path)} RESULT id {results[0][0]}")
+        if results[0][0] != name[:3]:
+            bad.append(f"{name} RESULT id {results[0][0]}")
         if results[0][1] == "PASS" and not (has_exp and has_obs):
-            bad.append(f"{os.path.basename(path)} PASS without EXPECT/OBSERVED")
-    return len(bad) == 0, f"source={'OUT' if OUT else 'REV'} logs={len(logs)} bad={bad}"
-
+            bad.append(f"{name} PASS without EXPECT/OBSERVED")
+    return len(bad) == 0, f"checker_sources={len(CHECKER_FILES)} logs={len(logs)} bad={bad}"
 
 
 # ---------------------------------------------------------------- C32
-@check("C32", "registry is exactly C01..C44; CHECK-SUMMARY (when present) reports registered==emitted==44 fail==0", "a check was skipped or an unregistered check ran")
+@check("C32", "registry is exactly C01..C48; OUT/CHECK-SUMMARY must exist and report registered==emitted==48 fail==0", "a check was skipped, an unregistered check ran, or this run was not clean")
 def c32():
     ids = [c["id"] for c in CHECKS]
-    exp = [f"C{i:02d}" for i in range(1, 45)]
+    exp = [f"C{i:02d}" for i in range(1, 49)]
     bad = []
     if ids != exp:
         bad.append(f"registry={ids}")
-    summary = None
-    if OUT:
-        p = os.path.join(OUT, "CHECK-SUMMARY")
-        if os.path.exists(p):
-            summary = open(p, encoding="utf-8").read()
+    if not OUT:
+        bad.append("OUT is not set; CHECK-SUMMARY cannot be read")
+        summary = None
     else:
-        try:
-            summary = show(f"{D}/checks/raw/CHECK-SUMMARY").decode()
-        except Exception:
+        p = os.path.join(OUT, "CHECK-SUMMARY")
+        if not os.path.exists(p):
+            bad.append("CHECK-SUMMARY missing")
             summary = None
+        else:
+            summary = open(p, encoding="utf-8").read()
     if summary is not None:
         m = re.search(r"registered=(\d+) emitted=(\d+) fail=(\d+)", summary)
         if not m:
             bad.append("CHECK-SUMMARY unparseable")
         else:
             r, e, f = (int(x) for x in m.groups())
-            if not (r == 44 and e == 44 and f == 0):
+            if not (r == 48 and e == 48 and f == 0):
                 bad.append(f"summary registered={r} emitted={e} fail={f}")
-    detail = f"registry={len(ids)}; " + ("summary checked" if summary else "registry-only (no summary yet)")
-    return len(bad) == 0, detail + ("" if not bad else " || " + "; ".join(bad))
+    return len(bad) == 0, f"registry={len(ids)}; " + ("summary checked" if summary else "no summary") + ("" if not bad else " || " + "; ".join(bad))
 
 
 # ---------------------------------------------------------------- C33
@@ -1766,7 +2343,7 @@ def c35():
     diff(a, b, "")
     whitelist = [
         "clauses", "revision_5", "revision_log.revision_5",
-        "revision_6", "revision_log.revision_6",
+        "revision_6", "revision_log.revision_6", "revision_7",
         "freeze_revision", "freeze", "revision_4.numeric_authority",
         "performance.void_conditions", "performance.fail_conditions",
         "performance.void_condition_index_note", "performance.verdict_rules.retest_rule",
@@ -1794,14 +2371,15 @@ def c35():
 def c36():
     rev3_red = ["C03", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C13", "C14", "C15",
                 "C16", "C17", "C18", "C19", "C20", "C21", "C22", "C23", "C24", "C27", "C28",
-                "C29", "C30", "C31", "C35", "C37", "C38", "C39", "C40", "C41", "C42", "C44"]
+                "C29", "C30", "C31", "C35", "C37", "C38", "C39", "C40", "C41", "C42",
+                "C45", "C46", "C47", "C48"]
     rev3_green = ["C01", "C02", "C04", "C12", "C33"]
-    rev4_red = ["C05", "C06", "C17", "C18", "C19", "C30", "C37", "C38", "C39", "C40", "C41",
-                "C42", "C44"]
+    rev4_red = ["C05", "C06", "C17", "C18", "C19", "C30", "C37", "C38", "C39", "C40",
+                "C41", "C42", "C45", "C46", "C47", "C48"]
     rev4_green = ["C01", "C02", "C04", "C07", "C08", "C09", "C10", "C11", "C12", "C13", "C14",
                   "C15", "C16", "C20", "C21", "C22", "C23", "C24", "C25", "C26", "C28", "C29",
                   "C31", "C33", "C34"]
-    rev5_red = ["C03", "C27", "C37", "C41", "C42", "C44"]
+    rev5_red = ["C03", "C27", "C37", "C41", "C42", "C45", "C46", "C47", "C48"]
     rev5_green = ["C39", "C40", "C17", "C18", "C19"]
     bad = []
     observed = {}
@@ -1837,7 +2415,7 @@ def c36():
 
 
 # ---------------------------------------------------------------- C37
-@check("C37", "clauses registry v2: closed 22-id set, 33 pinned records, 24 pinned values, empty migrations/exempt_new, polarity lexicon mirrored in the checker, and the freeze.txt clause manifest matches exactly", "the authoritative clause text changed without updating the manifest, a clause was deleted, or an exemption was smuggled in")
+@check("C37", "clauses registry: closed 22-id set, no migrations, exempt_new is exactly empty (revision 7 needs no exemption), polarity lexicon mirrored in the checker, and the freeze.txt clause manifest matches exactly", "the authoritative clause text changed without updating the manifest, a clause was deleted, or an exemption was smuggled in")
 def c37():
     c = jload("criteria.json")
     cl = c.get("clauses")
@@ -1860,7 +2438,8 @@ def c37():
         bad.append(f"clause ids {sorted(ids)} != required_ids {sorted(required_ids)}")
     if cl.get("criteria_only_allowed") != ["CR4E-POST"]:
         bad.append(f"criteria_only_allowed={cl.get('criteria_only_allowed')}")
-    if (cl.get("polarity") or {}).get("tokens") != POLARITY_TOKENS:
+    expected_tokens = POLARITY_TOKENS if isinstance(c.get("revision_7"), dict) else POLARITY_TOKENS_REV6
+    if (cl.get("polarity") or {}).get("tokens") != expected_tokens:
         bad.append("polarity.tokens != checker constant")
     if (cl.get("polarity") or {}).get("allowed") != list(POLARITY_TOKENS):
         bad.append("polarity.allowed != checker constant")
@@ -1868,9 +2447,7 @@ def c37():
         bad.append("clauses.pin.migrations is not empty")
     exempt = cl.get("exempt_new")
     if exempt != []:
-        for e in exempt or []:
-            if not _exempt_entry_ok(c, e):
-                bad.append(f"exempt_new entry {e.get('kind')}")
+        bad.append(f"exempt_new must be exactly empty, got {exempt}")
     by_id = {it.get("id"): it for it in items}
     for it in items:
         cid = it.get("id", "?")
@@ -1979,6 +2556,7 @@ def c38():
         return False, "criteria.clauses missing (revision < 5 tree)"
     docs = {n: text(n) for n in DOCS}
     bad = []
+    strict_digests = isinstance(c.get("revision_7"), dict)
     for cl in items:
         cid = cl["id"]
         cl_req = cl.get("required") or []
@@ -2033,6 +2611,19 @@ def c38():
             if form == "verbatim":
                 if _norm(seg).find(_norm(cl["canonical"])) < 0:
                     bad.append(f"{loc}: canonical not present verbatim")
+            if mir.get("file") != "criteria.json":
+                key = f"{mir['file']}#{mir.get('anchor', '')}"
+                digests = mir.get("mirror_digests")
+                if strict_digests:
+                    want = sha256_of_bytes(_norm(seg).encode())
+                    if not isinstance(digests, dict) or set(digests) != {key}:
+                        bad.append(f"{loc}: mirror_digests keys {sorted(digests or {})} != [{key}]")
+                    elif digests.get(key) != want:
+                        bad.append(f"{loc}: mirror digest {digests.get(key, '')[:12]} != {want[:12]}")
+                elif digests is not None and digests.get(key) != sha256_of_bytes(_norm(seg).encode()):
+                    bad.append(f"{loc}: mirror digest mismatch")
+            elif mir.get("mirror_digests"):
+                bad.append(f"{loc}: criteria mirrors must not carry mirror_digests")
         for ll in cl.get("list_lengths") or []:
             try:
                 v = jget(c, ll["path"])
@@ -2042,6 +2633,18 @@ def c38():
             if len(v) != ll["n"]:
                 bad.append(f"{cid}: list_lengths {ll['path']} len={len(v)} != {ll['n']}")
     bad += _structured_eval(c, docs)
+    if strict_digests:
+        declared = set()
+        seen = set()
+        for cl in items:
+            for mir in cl.get("mirrors") or []:
+                if mir.get("file") == "criteria.json":
+                    continue
+                key = f"{mir['file']}#{mir.get('anchor', '')}"
+                declared.add(key)
+                seen |= set((mir.get("mirror_digests") or {}).keys())
+        if seen != declared:
+            bad.append(f"mirror_digests key set: missing={sorted(declared - seen)} extra={sorted(seen - declared)}")
     return len(bad) == 0, ("ok" if not bad else "; ".join(bad[:20]))
 
 
@@ -2083,17 +2686,69 @@ def _md_block_line_map(docs, items):
     return maps
 
 
-@check("C39", "the sentence multiset of every content file (criteria per path, md per file) has an empty BASE-minus-REV difference, and every added sentence is a clause mirror, a pure pointer, a revision record or a machine-proved exempt_new entry", "a revision 5 sentence was deleted, replaced or moved across a criteria path, or a new normative sentence grew outside the closed-world registry")
+@check("C39", "the complete prose inventory of the revision 5 frozen tree is recomputable from git, counts and digest are closed in three places, and every inventory record is present with its recorded multiplicity in the revision 6 tree and in REV", "a revision 5 normative sentence was dropped anywhere (including short sentences, table cells, clause blocks and prefixed lines), or the inventory itself was reduced")
 def c39():
     c = jload("criteria.json")
-    cl = c.get("clauses")
-    if not isinstance(cl, dict):
-        return False, "criteria.clauses missing (revision < 5 tree)"
-    docs = {n: text(n) for n in DOCS}
-    base = _base_criteria()
-    base_docs = _base_docs()
-    bad = _sentence_set_eval(c, docs, base, base_docs)
-    detail = f"base_docs={len(base_docs)} bad={len(bad)}"
+    module, records, canonical_body = _inventory_recompute()
+    summary = module.summarize(records)
+    bad = []
+    # 1. the frozen artefact, when the tree has one, must be byte-identical
+    try:
+        artifact = show(f"{D}/checks/{INVENTORY_ARTIFACT}").decode("utf-8")
+    except subprocess.CalledProcessError:
+        artifact = None
+    if artifact is None:
+        if isinstance(c.get("revision_7"), dict):
+            bad.append(f"checks/{INVENTORY_ARTIFACT} is missing from a revision 7 tree")
+    elif artifact.rstrip("\n") != canonical_body:
+        index = next((i for i, (x, y) in enumerate(zip(artifact.rstrip("\n"), canonical_body)) if x != y),
+                     min(len(artifact.rstrip("\n")), len(canonical_body)))
+        bad.append(f"inventory artefact differs at char {index}: "
+                   f"artefact={artifact.rstrip(chr(10))[index:index + 40]!r} "
+                   f"recomputed={canonical_body[index:index + 40]!r}")
+    # 2. constants, revision_7 record and freeze.txt line
+    got_counts = (summary["total"], summary["md"], summary["criteria"], summary["digest"])
+    if got_counts != (INVENTORY_TOTAL, INVENTORY_MD, INVENTORY_CRITERIA, INVENTORY_DIGEST):
+        bad.append(f"recomputed constants={got_counts}")
+    rev7 = c.get("revision_7")
+    if isinstance(rev7, dict):
+        inventory = rev7.get("base_inventory") or {}
+        want = {"total": INVENTORY_TOTAL, "md": INVENTORY_MD,
+                "criteria": INVENTORY_CRITERIA, "digest": INVENTORY_DIGEST}
+        if inventory != want:
+            bad.append(f"revision_7.base_inventory={inventory}")
+        ft = text("freeze.txt")
+        m = re.search(r"^inventory total=(\d+) md=(\d+) criteria=(\d+) digest=([0-9a-f]{64})$", ft, re.M)
+        if not m:
+            bad.append("freeze.txt has no inventory total=... line")
+        elif (int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(4)) != got_counts:
+            bad.append(f"freeze inventory line={m.groups()}")
+        fm = re.search(r"^inventory file sha256=([0-9a-f]{64}) lines=(\d+) bytes=(\d+)$", ft, re.M)
+        if not fm:
+            bad.append("freeze.txt has no inventory file line")
+        elif artifact is not None:
+            body = artifact.encode("utf-8")
+            actual = (sha256_of_bytes(body), body.count(b"\n"), len(body))
+            if (fm.group(1), int(fm.group(2)), int(fm.group(3))) != actual:
+                bad.append(f"freeze inventory file line={fm.groups()} actual={actual}")
+    # 3/4. every record present, with its multiplicity, in rev6 and in REV.
+    # The comparison uses the same total function on the target tree, so a
+    # machine record that is not inventory prose cannot mask a dropped sentence.
+    base_counter = _inventory_counter(records)
+    first = {}
+    for rec in records:
+        first.setdefault((rec["scope"], rec.get("file") or rec.get("path"), rec["text"]), rec)
+    for label, rev in (("rev6", REV6), ("REV", REV)):
+        target = module.build_inventory(_repo_root(), rev)
+        target_counter = _inventory_counter(target)
+        for key, missing in (base_counter - target_counter).items():
+            rec = first[key]
+            if key[0] == "md":
+                bad.append(f"missing md {key[1]}:{rec['line']} {key[2]}")
+            else:
+                bad.append(f"missing criteria {key[1]} {key[2]}")
+    detail = (f"total={summary['total']} md={summary['md']} criteria={summary['criteria']} "
+              f"digest={summary['digest'][:16]} distinct={len(base_counter)} bad={len(bad)}")
     if bad:
         detail += " || " + " ; ".join(bad[:20])
     return len(bad) == 0, detail
@@ -2155,18 +2810,21 @@ def c40():
 
 
 # ---------------------------------------------------------------- C41
-@check("C41", "every protected sentence is present the declared number of times, byte-identical to the rev5 frozen baseline, and every pinned value matches; the migration ledger is empty", "a load-bearing sentence or frozen value drifted from the verified revision 5 baseline, or a migration was declared")
+@check("C41", "every protected sentence is present the declared number of times, byte-identical to the rev5 frozen baseline; the freeze sentence/value pin blocks equal the criteria records; the 35/24 counts and id/path digests are closed in three places; the migration ledger is empty", "a load-bearing sentence or frozen value drifted from the verified revision 5 baseline, a pin line was forged/removed, a count is not closed, or a migration was declared")
 def c41():
     crit = jload("criteria.json")
     base = _base_criteria()
     docs = {n: text(n) for n in DOCS}
     base_docs = _base_docs()
+    ft = text("freeze.txt")
     bad = []
-    anc = subprocess.run(["git", "merge-base", "--is-ancestor", REV5_BASE, REV],
+    anc = subprocess.run(["git", "-C", _repo_root(), "merge-base", "--is-ancestor", REV5_BASE, REV],
                          capture_output=True)
     if anc.returncode != 0:
         bad.append(f"{REV5_BASE[:8]} is not an ancestor of REV (baseline rewritten?)")
     bad += _pin_eval(crit, docs, base, base_docs)
+    bad += _pin_block_eval(ft, crit)
+    bad += _pin_counts_eval(crit, ft)
     cl = crit.get("clauses") or {}
     pin_mig = (cl.get("pin") or {}).get("migrations")
     top_mig = cl.get("migrations")
@@ -2182,12 +2840,12 @@ def c41():
 
 
 # ---------------------------------------------------------------- C42
-@check("C42", "checks/check.py, checks/checks.sh and checks/README.md are pinned by freeze.txt (sha256/lines/bytes), the registry matches registered=44, and checker_delta equals the set of EXPECT texts that differ from the rev5 table", "the checker was edited without re-freezing, or a weakened EXPECT text was not disclosed")
+@check("C42", "check.py, checks.sh, README.md and gen_base_inventory.py are pinned by freeze.txt; the registry matches registered=48; checker_delta equals the EXPECT texts that differ from the rev5 table; checker_manifest is closed; every changed/added checker unit is declared with before/after sha256", "the checker was edited without re-freezing, a weakened EXPECT text was not disclosed, or a function/constant change was not declared")
 def c42():
     ft = text("freeze.txt")
     bad = []
     rec = {}
-    for m in re.finditer(r"^checker (check\.py|checks\.sh|README\.md)\s+sha256=([0-9a-f]{64})\s+lines=(\d+)\s+bytes=(\d+)$", ft, re.M):
+    for m in re.finditer(r"^checker (check\.py|checks\.sh|README\.md|gen_base_inventory\.py)\s+sha256=([0-9a-f]{64})\s+lines=(\d+)\s+bytes=(\d+)$", ft, re.M):
         rec[m.group(1)] = (m.group(2), int(m.group(3)), int(m.group(4)))
     for name in CHECKER_FILES:
         b = show(f"{D}/checks/{name}")
@@ -2200,7 +2858,7 @@ def c42():
     m = re.search(r"^checker registered=(\d+)$", ft, re.M)
     if not m:
         bad.append("checker registered line missing")
-    elif int(m.group(1)) != len(ids) or int(m.group(1)) != 44:
+    elif int(m.group(1)) != len(ids) or int(m.group(1)) != CHECKER_REGISTERED:
         bad.append(f"checker registered={m.group(1)} registry={len(ids)}")
     m = re.search(r"^checker base_commit=([0-9a-f]{40})$", ft, re.M)
     if not m:
@@ -2208,7 +2866,7 @@ def c42():
     else:
         if m.group(1) != REV5_BASE:
             bad.append(f"checker base_commit={m.group(1)}")
-        if subprocess.run(["git", "merge-base", "--is-ancestor", m.group(1), REV],
+        if subprocess.run(["git", "-C", _repo_root(), "merge-base", "--is-ancestor", m.group(1), REV],
                           capture_output=True).returncode != 0:
             bad.append("checker base_commit is not an ancestor of REV")
     delta = set()
@@ -2222,6 +2880,11 @@ def c42():
         declared = {x.strip() for x in m.group(1).split(",") if x.strip()}
         if declared != delta:
             bad.append(f"checker_delta {sorted(declared)} != changed EXPECTs {sorted(delta)}")
+    crit = jload("criteria.json")
+    rev6_src = show(f"{D}/checks/check.py", REV6).decode("utf-8")
+    rev_src = show(f"{D}/checks/check.py").decode("utf-8")
+    bad += _checker_manifest_eval(crit, ft, rev_src)
+    bad += _checker_patch_eval(crit, rev6_src, rev_src)
     return len(bad) == 0, f"checkers={len(rec)} registered={len(ids)} delta={len(delta)} bad={bad}"
 
 
@@ -2239,29 +2902,33 @@ def _mut_record(crit, pid, old, new):
     return False
 
 
-@check("C43", "the frozen text is red under all eight in-memory semantic-drift probes and green unmutated", "the checker was weakened until it no longer notices a token-preserving semantic inversion")
+@check("C43", "the frozen text is red under all twelve in-memory drift probes (eight sentence/structured/polarity probes plus P9/P10 inventory, P11 pin count and P12 pin-block) and green unmutated", "the checker was weakened until it no longer notices a token-preserving semantic inversion or an inventory/pin-block drift")
 def c43():
     import copy
     crit = jload("criteria.json")
     base = _base_criteria()
     docs = {n: text(n) for n in DOCS}
     base_docs = _base_docs()
+    ft = text("freeze.txt")
     clean_pin = _pin_eval(crit, docs, base, base_docs)
     clean_set = _sentence_set_eval(crit, docs, base, base_docs)
     clean_struct = _structured_eval(crit, docs)
     clean_pol = _polarity_eval(crit)
     clean_ptr = _pointer_eval(crit)
+    clean_block = _pin_block_eval(ft, crit)
+    clean_counts = _pin_counts_eval(crit, ft)
+    clean_inv = _inventory_rev_ok(crit, docs)
     bad = []
-    if clean_pin or clean_set or clean_struct or clean_pol or clean_ptr:
+    if clean_pin or clean_set or clean_struct or clean_pol or clean_ptr or clean_block or clean_counts or clean_inv:
         bad.append(f"unmutated text is not accepted: pin={clean_pin[:2]} set={clean_set[:2]} "
-                   f"struct={clean_struct[:2]} pol={clean_pol[:2]} ptr={clean_ptr[:2]}")
+                   f"struct={clean_struct[:2]} pol={clean_pol[:2]} ptr={clean_ptr[:2]} "
+                   f"block={clean_block[:2]} counts={clean_counts[:2]} inv={clean_inv[:2]}")
 
     def probe(name, cond):
         if not cond:
             bad.append(f"{name} was not rejected")
 
     # P1: target property 不得 → 可以 (document + record)
-    pin = _record_index(crit)["TGT-ADV"]["sentence"]
     d2 = dict(docs)
     d2["adversarial.md"] = _mutate_raw(docs["adversarial.md"], "不得返回陈旧读", "可以返回陈旧读")
     c2 = copy.deepcopy(crit)
@@ -2311,7 +2978,28 @@ def c43():
     c2 = copy.deepcopy(crit)
     _record_index(c2)["TGT-ADV"]["polarity"] = "MUST"
     probe("P8", _polarity_eval(c2))
-    return len(bad) == 0, f"probes=8 bad={bad}"
+    # P9: E85 short sentence -> inventory REV half must reject it
+    d2 = dict(docs)
+    d2["protocol.md"] = _mutate_raw(docs["protocol.md"],
+                                    "任一项 `CONSTRUCTION_FAILED` 即停止，",
+                                    "任一项 `CONSTRUCTION_FAILED` 可以继续，")
+    probe("P9", d2["protocol.md"] is not None and _inventory_rev_ok(crit, d2))
+    # P10: CP-CR3.on_failure insertion -> inventory criteria half must reject it
+    c2 = copy.deepcopy(crit)
+    for item in c2["correctness"]["construction_probe"]["items"]:
+        if item.get("id") == "CP-CR3":
+            item["on_failure"] = item["on_failure"].replace(
+                "任一条不成立 ⇒ CONSTRUCTION_FAILED。",
+                "任一条不成立 ⇒ CONSTRUCTION_FAILED（可）。", 1)
+    probe("P10", _inventory_rev_ok(c2, docs))
+    # P11: delete G03B-SC17 -> full C41 predicate (records + 4c counts)
+    c2 = copy.deepcopy(crit)
+    c2["clauses"]["pinned"] = [p for p in c2["clauses"]["pinned"] if p.get("id") != "G03B-SC17"]
+    probe("P11", _pin_eval(c2, docs, base, base_docs) or _pin_counts_eval(c2, ft))
+    # P12: change a sentence-pin token -> 4b bidirectional equality
+    ft2 = _mutate_raw(ft, "token=不得返回陈旧读", "token=可以返回陈旧读", scope="sentence TGT-ADV ")
+    probe("P12", ft2 is not None and _pin_block_eval(ft2, crit))
+    return len(bad) == 0, f"probes=12 bad={bad}"
 
 
 # ---------------------------------------------------------------- C44
@@ -2323,6 +3011,359 @@ def c44():
         return False, "criteria.clauses.pinned missing (revision < 6 tree)"
     bad = _polarity_eval(crit, {n: text(n) for n in DOCS})
     detail = f"records={len(cl.get('pinned') or [])} bad={len(bad)}"
+    if bad:
+        detail += " || " + " ; ".join(bad[:20])
+    return len(bad) == 0, detail
+
+
+# ---------------------------------------------------------------- C45
+@check("C45", "protocol.md, gate0.md and adversarial.md in REV are byte-identical to the revision 6 frozen tree, and the recorded pins equal the bytes of c87839eb", "a prose document changed after the verified revision 6 freeze")
+def c45():
+    crit = jload("criteria.json")
+    rev7 = crit.get("revision_7")
+    expected = {"protocol.md", "gate0.md", "adversarial.md"}
+    bad = []
+    if isinstance(rev7, dict) and isinstance(rev7.get("doc_pins"), dict):
+        pins = rev7["doc_pins"]
+        if set(pins) != expected:
+            bad.append(f"doc_pins keys={sorted(pins)}")
+        for name in sorted(expected):
+            rec = pins.get(name) or {}
+            b6 = show(f"{D}/{name}", REV6)
+            br = show(f"{D}/{name}")
+            if rec.get("source_commit") != REV6:
+                bad.append(f"{name}: source_commit={rec.get('source_commit')}")
+            for label, body in (("rev6", b6), ("REV", br)):
+                actual = (sha256_of_bytes(body), body.count(b"\n"), len(body))
+                recorded = (rec.get("sha256"), rec.get("lines"), rec.get("bytes"))
+                if recorded != actual:
+                    bad.append(f"{name} {label}: recorded={recorded} actual={actual}")
+        detail = f"doc_pins={len(pins)} strict=revision_7"
+    else:
+        # Pre-revision-7 compatibility: no doc_pins record exists yet, so the
+        # only sound predicate is "REV still carries the revision 6 bytes".
+        for name in sorted(expected):
+            b6 = show(f"{D}/{name}", REV6)
+            br = show(f"{D}/{name}")
+            if b6 != br:
+                bad.append(f"{name}: REV bytes != revision 6 anchor (pre-rev7 fallback)")
+        detail = "pre-rev7 fallback: REV docs == revision 6 bytes"
+    return len(bad) == 0, detail + ("" if not bad else " || " + "; ".join(bad))
+
+
+# ---------------------------------------------------------------- C46
+@check("C46", "criteria.json in REV equals the revision 6 criteria plus exactly the declared delta, every declared delta leaf matches its recorded before/after sha256, no protected path changed, clauses and pins are monotone, and revision_7 has the closed shape", "a criteria change was smuggled outside the declared delta, a protected threshold/assertion changed, or an existing clause/pin was weakened")
+def c46():
+    rev6 = json.loads(show(f"{D}/criteria.json", REV6))
+    rev7 = jload("criteria.json")
+    r7 = rev7.get("revision_7")
+    if not isinstance(r7, dict):
+        return False, "revision_7 missing (pre-revision-7 tree)"
+    bad = []
+    if r7.get("delta_prefixes") != DELTA_PREFIXES:
+        bad.append(f"delta_prefixes={r7.get('delta_prefixes')}")
+    changed = _diff_paths(rev6, rev7)
+    outside = [p for p in changed if not _under_prefix(p, DELTA_PREFIXES)]
+    if outside:
+        bad.append(f"changes outside delta prefixes: {outside[:10]}")
+    for prefix in DELTA_PREFIXES:
+        if not any(p == prefix or p.startswith(prefix + ".") or p.startswith(prefix + "[")
+                   for p in changed):
+            bad.append(f"delta prefix {prefix} has no actual change")
+    for protected in PROTECTED_PATHS:
+        hits = [p for p in changed
+                if p == protected or p.startswith(protected + ".") or p.startswith(protected + "[")]
+        if hits:
+            bad.append(f"protected path changed: {protected} ({hits[:3]})")
+    declared = {}
+    for entry in r7.get("criteria_delta") or []:
+        path = entry.get("path")
+        if not path:
+            bad.append("criteria_delta entry without path")
+            continue
+        if path in declared:
+            bad.append(f"criteria_delta duplicate {path}")
+        declared[path] = entry
+        reason = entry.get("reason") or ""
+        if not reason or len(reason) > 200:
+            bad.append(f"criteria_delta {path}: reason length {len(reason)}")
+        if entry.get("covered_by") not in [c["id"] for c in CHECKS]:
+            bad.append(f"criteria_delta {path}: covered_by={entry.get('covered_by')}")
+    outside_core = [p for p in changed
+                    if not (p == "clauses" or p.startswith("clauses.")
+                            or p.startswith("clauses[")
+                            or p == "revision_7" or p.startswith("revision_7.")
+                            or p.startswith("revision_7["))]
+    if set(declared) != set(outside_core):
+        bad.append(f"criteria_delta set {sorted(declared)} != actual {sorted(outside_core)}")
+    for path in sorted(set(declared) & set(outside_core)):
+        try:
+            old = jget(rev6, path)
+            new = jget(rev7, path)
+        except Exception as exc:
+            bad.append(f"criteria_delta {path}: unresolved {exc!r}")
+            continue
+        entry = declared[path]
+        if entry.get("old_sha256") != _compact_json_sha(old):
+            bad.append(f"criteria_delta {path}: old_sha256 mismatch")
+        if entry.get("new_sha256") != _compact_json_sha(new):
+            bad.append(f"criteria_delta {path}: new_sha256 mismatch")
+    # rule 6: clause monotonicity (only mirror_digests may be added)
+    a_items = {x["id"]: x for x in rev6["clauses"]["items"]}
+    b_items = {x["id"]: x for x in rev7["clauses"]["items"]}
+    if set(a_items) != set(b_items):
+        bad.append(f"clause ids changed: {sorted(set(a_items) ^ set(b_items))}")
+    for cid, a in a_items.items():
+        b = b_items.get(cid)
+        if b is None:
+            continue
+        for key in ("canonical", "kind", "required", "forbidden", "steps", "counts",
+                    "list_lengths", "severity", "human_readable_ref"):
+            if _canon(a.get(key)) != _canon(b.get(key)):
+                bad.append(f"{cid}: {key} changed")
+        am = a.get("mirrors") or []
+        bm = b.get("mirrors") or []
+        if len(am) != len(bm):
+            bad.append(f"{cid}: mirror count {len(am)} -> {len(bm)}")
+            continue
+        for x, y in zip(am, bm):
+            x2 = {k: v for k, v in x.items() if k != "mirror_digests"}
+            y2 = {k: v for k, v in y.items() if k != "mirror_digests"}
+            if _canon(x2) != _canon(y2):
+                bad.append(f"{cid}: mirror changed {x2.get('file')}#{x2.get('anchor') or x2.get('path')}")
+    # rule 7: pin monotonicity (append only; PROCEDURE may append 即停止)
+    a_pins = {p["id"]: p for p in rev6["clauses"]["pinned"]}
+    b_pins = {p["id"]: p for p in rev7["clauses"]["pinned"]}
+    for pid, pin in a_pins.items():
+        if pid not in b_pins or _canon(pin) != _canon(b_pins[pid]):
+            bad.append(f"pin {pid}: existing record changed or removed")
+    a_vals = {p["path"]: p for p in rev6["clauses"]["pinned_values"]}
+    b_vals = {p["path"]: p for p in rev7["clauses"]["pinned_values"]}
+    for path, value in a_vals.items():
+        if path not in b_vals or _canon(value) != _canon(b_vals[path]):
+            bad.append(f"value pin {path}: existing record changed or removed")
+    pa = rev6["clauses"]["polarity"]
+    pb = rev7["clauses"]["polarity"]
+    if pa.get("allowed") != pb.get("allowed"):
+        bad.append("polarity.allowed changed")
+    if set(pa.get("tokens") or {}) != set(pb.get("tokens") or {}):
+        bad.append("polarity.tokens keys changed")
+    for key in (pa.get("tokens") or {}):
+        old = (pa["tokens"]).get(key)
+        new = (pb.get("tokens") or {}).get(key)
+        if key != "PROCEDURE":
+            if old != new:
+                bad.append(f"polarity token list {key} changed")
+        else:
+            if not isinstance(new, list) or new[:len(old or [])] != (old or []) or new[len(old or []):] != ["即停止"]:
+                bad.append("polarity PROCEDURE may only append 即停止")
+    # rule 8: revision_7 shape
+    extra = set(r7) - REVISION7_KEYS
+    if extra:
+        bad.append(f"revision_7 has undeclared keys {sorted(extra)}")
+    for path, value in _string_leaves(r7):
+        if path == "__forbidden_key__":
+            bad.append(f"revision_7 contains forbidden free-text key at {value}")
+        elif re.fullmatch(r"criteria_delta\[\d+\]\.reason", path):
+            if len(value) > 200:
+                bad.append(f"{path}: reason > 200 chars")
+        elif len(value) > 200:
+            bad.append(f"{path}: string leaf > 200 chars ({len(value)})")
+    if not (r7.get("criteria_delta") or []):
+        bad.append("criteria_delta is empty")
+    if not re.fullmatch(r"[0-9a-f]{64}", r7.get("record_sha256") or ""):
+        bad.append("record_sha256 is not 64 hex")
+    if r7.get("threshold_manifest_sha256") != THRESHOLD_MANIFEST_SHA256:
+        bad.append("threshold_manifest_sha256 does not equal the constant")
+    detail = f"changed={len(changed)} delta={len(declared)} outside={len(outside_core)} bad={len(bad)}"
+    if bad:
+        detail += " || " + " ; ".join(bad[:20])
+    return len(bad) == 0, detail
+
+
+# ---------------------------------------------------------------- C47
+def _block_marker(line):
+    stripped = line.strip()
+    m = BLOCK_MARK_RE.match(stripped)
+    if m:
+        return m.group(1), m.group(2)
+    m = HTML_CLAUSE_MARK_RE.match(stripped)
+    if m:
+        return "CLAUSE:" + m.group(1), m.group(2)
+    return None
+
+
+def _block_outside_lines(ft):
+    out = set()
+    depth = 0
+    for line in ft.split("\n"):
+        m = _block_marker(line)
+        if m:
+            depth += 1 if m[1] == "BEGIN" else -1
+            continue
+        if depth == 0:
+            out.add(_pin_norm(line))
+    return out
+
+
+def _record_blocks(ft):
+    out = {}
+    current = None
+    buffer = None
+    for line in ft.split("\n"):
+        m = re.match(r"^\[R83-REVISION-(?:([0-9]+)-)?RECORD (BEGIN|END)\]$", line.strip())
+        if m:
+            if m.group(2) == "BEGIN":
+                if current is not None:
+                    return None
+                current = m.group(1) or "unnamed"
+                buffer = []
+            else:
+                if current is None:
+                    return None
+                out.setdefault(current, []).append(buffer)
+                current = None
+                buffer = None
+        elif current is not None:
+            buffer.append(line)
+    return out if current is None else None
+
+
+@check("C47", "every line of freeze.txt is a validated machine record, a blank line, a prose line that exists verbatim in the revision 5 or revision 6 frozen tree, or lies inside a declared block whose digest is pinned", "a normative line was hidden in freeze.txt outside the closed record classes")
+def c47():
+    ft = text("freeze.txt")
+    crit = jload("criteria.json")
+    rev5_ft = show(f"{D}/freeze.txt", REV5_BASE).decode("utf-8")
+    rev6_ft = show(f"{D}/freeze.txt", REV6).decode("utf-8")
+    allowed_prose = _block_outside_lines(rev5_ft) | _block_outside_lines(rev6_ft)
+    bad = []
+    stack = []
+    blocks = {}
+    for line_no, line in enumerate(ft.split("\n"), 1):
+        stripped = line.strip()
+        if not stripped:
+            continue
+        m = _block_marker(stripped)
+        if m:
+            name, kind = m
+            if kind == "BEGIN":
+                if stack:
+                    bad.append(f"line {line_no}: nested block {name} inside {stack[-1][0]}")
+                stack.append((name, line_no, []))
+            else:
+                if not stack or stack[-1][0] != name:
+                    bad.append(f"line {line_no}: unmatched END {name}")
+                else:
+                    _, start, content = stack.pop()
+                    blocks.setdefault(name, []).append((start, line_no, content))
+            continue
+        if stack:
+            stack[-1][2].append(line)
+            continue
+        if TITLE_RE.match(stripped):
+            continue
+        if SEPARATOR_RE.match(stripped):
+            continue
+        m = HEADER_RE.match(stripped)
+        if m and m.group(1) in FREEZE_KEYS:
+            key, value = m.group(1), m.group(2)
+            if not validate_header(key, value):
+                bad.append(f"line {line_no}: invalid header {key}={value[:40]}")
+            continue
+        if CHECKER_DELTA_RE.match(stripped):
+            continue
+        if (CONTENT_RE.match(stripped) or CHECKER_RE.match(stripped)
+                or CHECKER_META_RE.match(stripped) or REPORT_RE.match(stripped)
+                or CLAUSE_RE.match(stripped) or INVENTORY_RE.match(stripped)
+                or PINNED_RE.match(stripped) or PINNED_VALUES_RE.match(stripped)
+                or CHECKER_MANIFEST_RE.match(stripped)):
+            continue
+        if _pin_norm(stripped) not in allowed_prose:
+            bad.append(f"line {line_no}: prose not present in rev5/rev6: {stripped[:60]}")
+    if stack:
+        bad.append(f"unclosed block {stack[-1][0]} at line {stack[-1][1]}")
+    # block content validation
+    bad += _pin_block_eval(ft, crit)
+    records = _record_blocks(ft)
+    rev6_records = _record_blocks(rev6_ft) or {}
+    if records is None:
+        bad.append("revision record blocks are malformed")
+        records = {}
+    if set(records) != {"5", "6", "7"} or any(len(v) != 1 for v in records.values()):
+        bad.append(f"revision record blocks={sorted(records)}")
+    else:
+        rev5_content = rev6_records.get("5")
+        rev6_content = rev6_records.get("unnamed")
+        if rev5_content is None or records["5"][0] != rev5_content[0]:
+            bad.append("revision 5 record block changed")
+        if rev6_content is None or records["6"][0] != rev6_content[0]:
+            bad.append("revision 6 record block changed")
+        rev7_record = crit.get("revision_7") or {}
+        actual = sha256_of_bytes("\n".join(records["7"][0]).encode())
+        if actual != rev7_record.get("record_sha256"):
+            bad.append(f"revision 7 record sha256={actual} != criteria {rev7_record.get('record_sha256')}")
+    declared_clause_blocks = set()
+    for cl in _clause_items(crit):
+        for mir in cl.get("mirrors") or []:
+            if mir.get("file") == "freeze.txt":
+                declared_clause_blocks.add("CLAUSE:" + mir.get("anchor", "").replace("R83-CLAUSE:", ""))
+    seen_clause_blocks = {name for name in blocks if name.startswith("CLAUSE:")}
+    if seen_clause_blocks != declared_clause_blocks:
+        bad.append(f"clause blocks {sorted(seen_clause_blocks)} != declared {sorted(declared_clause_blocks)}")
+    detail = f"lines={ft.count(chr(10))} blocks={len(blocks)} bad={len(bad)}"
+    if bad:
+        detail += " || " + " ; ".join(bad[:20])
+    return len(bad) == 0, detail
+
+
+# ---------------------------------------------------------------- C48
+@check("C48", "the revision 6 commit, the revision 6 verification report commit and sha256, and the revision 6 checker/freeze sha256 are immutable ancestors recorded in freeze and criteria; every checker function or module constant that changed is declared with before/after sha256", "the baseline was rewritten, or the checker was weakened without disclosure")
+def c48():
+    crit = jload("criteria.json")
+    ft = text("freeze.txt")
+    r7 = crit.get("revision_7")
+    if not isinstance(r7, dict):
+        return False, "revision_7 missing (pre-revision-7 tree)"
+    expected = {
+        "rev6_commit": REV6,
+        "rev6_report_commit": REV6_REPORT,
+        "rev6_report_sha256": REV6_REPORT_SHA,
+        "rev6_checker_sha256": REV6_CHECKER_SHA,
+        "rev6_freeze_sha256": REV6_FREEZE_SHA,
+    }
+    anchors = r7.get("anchors") or {}
+    bad = []
+    if set(anchors) != set(expected):
+        bad.append(f"anchors keys={sorted(anchors)}")
+    for key, value in expected.items():
+        if anchors.get(key) != value:
+            bad.append(f"criteria anchors.{key}={anchors.get(key)}")
+        m = re.search(rf"^{key}=([0-9a-f]{{40,64}})$", ft, re.M)
+        if not m:
+            bad.append(f"freeze.txt missing {key}")
+        elif m.group(1) != value:
+            bad.append(f"freeze {key}={m.group(1)}")
+    for label, rev in (("rev6", REV6), ("rev6_report", REV6_REPORT)):
+        if subprocess.run(["git", "-C", _repo_root(), "merge-base", "--is-ancestor", rev, REV],
+                          capture_output=True).returncode != 0:
+            bad.append(f"{label} {rev[:8]} is not an ancestor of REV")
+    report = show(f"{D}/verification-revision6.md", REV6_REPORT)
+    if sha256_of_bytes(report) != REV6_REPORT_SHA:
+        bad.append("revision 6 report sha256 mismatch")
+    if sha256_of_bytes(show(f"{D}/checks/check.py", REV6)) != REV6_CHECKER_SHA:
+        bad.append("revision 6 checker sha256 mismatch")
+    if sha256_of_bytes(show(f"{D}/freeze.txt", REV6)) != REV6_FREEZE_SHA:
+        bad.append("revision 6 freeze sha256 mismatch")
+    vor = r7.get("verification_of_revision6") or {}
+    if vor.get("commit") != REV6_REPORT:
+        bad.append(f"verification_of_revision6.commit={vor.get('commit')}")
+    if vor.get("report_sha256") != REV6_REPORT_SHA:
+        bad.append("verification_of_revision6.report_sha256 mismatch")
+    rev6_src = show(f"{D}/checks/check.py", REV6).decode("utf-8")
+    rev_src = show(f"{D}/checks/check.py").decode("utf-8")
+    bad += _checker_patch_eval(crit, rev6_src, rev_src)
+    bad += _checker_manifest_eval(crit, ft, rev_src)
+    detail = f"anchors={len(anchors)} bad={len(bad)}"
     if bad:
         detail += " || " + " ; ".join(bad[:20])
     return len(bad) == 0, detail

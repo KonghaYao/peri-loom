@@ -16,15 +16,15 @@
   },
   "evidence_dir": "docs/performance-review/2026-11-08-r83-local-lease-revocation-decisive",
   "freeze_revision": {
-    "revision": 6,
-    "supersedes_freeze_sha256": "e6ff51bca5f2131b332652dd866d920f34d3711d52b0f42ae125e128f4ce6497",
-    "supersedes_commit": "2477168fe6520d4e5a548c87fb932197c763b59f",
-    "supersedes_frozen_at_utc": "2026-11-08T11:12:35Z",
-    "revision_reason": "independent verification of revision 5 FAIL (5 blockers: four token-preserving semantic inversions plus an unverifiable 88-entry exemption set), before any measurement",
+    "revision": 7,
+    "supersedes_freeze_sha256": "4e07e023f3bcf76595ff1504ab9382f484d1197cb54eaa0535f53555b3782a75",
+    "supersedes_commit": "c87839ebcfb2e9f2754ee5f3c8bdfc1383289666",
+    "supersedes_frozen_at_utc": "2026-11-08T14:30:00Z",
+    "revision_reason": "independent verification of revision 6 FAIL (2 blockers: uncovered short normative sentence; checker+freeze collusion), before any measurement",
     "measurement_legs_at_freeze": 0,
     "performance_legs_started": false,
     "gate0_started": false,
-    "note": "revision 4（freeze.txt sha256 见 supersedes_freeze_sha256）被独立验证判 FAIL：2 条阻断 + 4 类检查缺口；本次另修 4 处漂移与 2 处 CR-4e 结构缺口。本次是修订后重新冻结，不是就地放宽；revision 1–4 的判决与证据不因本文件而改写。",
+    "note": "revision 6（freeze.txt sha256 4e07e023…，commit c87839eb）被独立复验判 FAIL：2 条阻断（B-5 未覆盖的短规范句；checker+freeze 协同篡改）+ 12 条非阻断。本次是修订后重新冻结，不是就地放宽；revision 1–6 的判决与证据不因本文件而改写。",
     "change_control": "本文件与同目录 protocol.md、gate0.md、adversarial.md 在 revision 5 冻结后只读；执行期间任何偏离写入 deviations.md 并显式降级。",
     "construction_probe_started": false
   },
@@ -3059,22 +3059,34 @@
           {
             "file": "protocol.md",
             "anchor": "R83-CLAUSE:CR4E-CAL",
-            "form": "steps"
+            "form": "steps",
+            "mirror_digests": {
+              "protocol.md#R83-CLAUSE:CR4E-CAL": "42c80c0834e5fc1d06b275601dbc1adb3bb408c398c389a34590d148ac0b559d"
+            }
           },
           {
             "file": "adversarial.md",
             "anchor": "R83-CLAUSE:CR4E-CAL",
-            "form": "steps"
+            "form": "steps",
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:CR4E-CAL": "e83d59d303938d4fa29ed6644567ba9152b0d96a4359c39d3bc78fbfdb50d84a"
+            }
           },
           {
             "file": "adversarial.md",
             "anchor": "R83-CLAUSE:CR4E-CAL-7",
-            "form": "steps"
+            "form": "steps",
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:CR4E-CAL-7": "762d4d375f65b5b19aab1e9a99b8014514e87c0aab596f317dc9390219594aaa"
+            }
           },
           {
             "file": "freeze.txt",
             "anchor": "R83-CLAUSE:CR4E-CAL",
-            "form": "full"
+            "form": "full",
+            "mirror_digests": {
+              "freeze.txt#R83-CLAUSE:CR4E-CAL": "5789b138c38d287e2e50ac53d7c834796084437b087587b9549aff4b01c425ef"
+            }
           }
         ]
       },
@@ -3111,22 +3123,34 @@
           {
             "file": "protocol.md",
             "anchor": "R83-CLAUSE:CR4E-THR",
-            "form": "invariants"
+            "form": "invariants",
+            "mirror_digests": {
+              "protocol.md#R83-CLAUSE:CR4E-THR": "204ff7bd83d5e8dcfc499fa21efe6da4a1d9ab698b5ab5e84800ce2821f6a426"
+            }
           },
           {
             "file": "adversarial.md",
             "anchor": "R83-CLAUSE:CR4E-THR",
-            "form": "invariants"
+            "form": "invariants",
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:CR4E-THR": "de3e388e9431f4bfabde35db06384e05bdbd48a5fea92c1f31c8a768db886eb8"
+            }
           },
           {
             "file": "adversarial.md",
             "anchor": "R83-CLAUSE:CR4E-THR-7",
-            "form": "invariants"
+            "form": "invariants",
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:CR4E-THR-7": "36389f58f906bfeb55a8d2f29994634f67b4db634fbff9eba911976f50e2fc16"
+            }
           },
           {
             "file": "freeze.txt",
             "anchor": "R83-CLAUSE:CR4E-THR",
-            "form": "invariants"
+            "form": "invariants",
+            "mirror_digests": {
+              "freeze.txt#R83-CLAUSE:CR4E-THR": "3087d39e59a4e9aaa9e09677f22a231cf999f70886a2af454c5bc7553cbdb435"
+            }
           },
           {
             "file": "criteria.json",
@@ -3185,17 +3209,26 @@
           {
             "file": "protocol.md",
             "anchor": "R83-CLAUSE:CR4E-FRM",
-            "form": "full"
+            "form": "full",
+            "mirror_digests": {
+              "protocol.md#R83-CLAUSE:CR4E-FRM": "ce428dbec2a2ba74eb84ff043688fbe34fcde2353090de48a7d2e03c104355ee"
+            }
           },
           {
             "file": "adversarial.md",
             "anchor": "R83-CLAUSE:CR4E-FRM",
-            "form": "full"
+            "form": "full",
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:CR4E-FRM": "69f76f5796684148afd35379b1beac5b7e78dbe8bfb23d82825e502d7191c3b1"
+            }
           },
           {
             "file": "freeze.txt",
             "anchor": "R83-CLAUSE:CR4E-FRM",
-            "form": "full"
+            "form": "full",
+            "mirror_digests": {
+              "freeze.txt#R83-CLAUSE:CR4E-FRM": "ce48dd25557724b3cd9b8b098ab5da6522985236fa97fae4c9baad0955b5c000"
+            }
           },
           {
             "file": "adversarial.md",
@@ -3205,7 +3238,10 @@
               "t_kill_request\\s*<\\s*t_cont",
               "t_kill_done\\s*<\\s*t_cont",
               "t_kill_request\\s*[−\\-]\\s*t_inc\\s*≤\\s*60\\s*ms"
-            ]
+            ],
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:CR4E-FRM-I": "6016ac42c2cc50072e2659e29ef3f55834fa13658a2065ef9cf191109ce069e9"
+            }
           }
         ]
       },
@@ -3264,7 +3300,10 @@
               "not_run",
               "UNVERIFIED",
               "correctness_unverified"
-            ]
+            ],
+            "mirror_digests": {
+              "protocol.md#R83-CLAUSE:CR4E-CLS": "49813660cdbe7a80dfc0519230d01cb3e5640fa8a5e9e26ebc901407184b25bf"
+            }
           },
           {
             "file": "adversarial.md",
@@ -3277,7 +3316,10 @@
               "UNVERIFIED",
               "correctness_unverified",
               "不得"
-            ]
+            ],
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:CR4E-CLS": "2ba9be901c58d612cb549f5e824a7d53b1465c52a8b1479016c2c7d37a1f9ede"
+            }
           },
           {
             "file": "freeze.txt",
@@ -3290,7 +3332,10 @@
               "UNVERIFIED",
               "correctness_unverified",
               "不得"
-            ]
+            ],
+            "mirror_digests": {
+              "freeze.txt#R83-CLAUSE:CR4E-CLS": "605f52332c59bb3f873a5ebed2e74b2d7857e6638bea4e86f6c01784af5f437a"
+            }
           }
         ],
         "polarity": "MUST_NOT",
@@ -3328,17 +3373,26 @@
           {
             "file": "protocol.md",
             "anchor": "R83-CLAUSE:CR4E-DNS",
-            "form": "invariants"
+            "form": "invariants",
+            "mirror_digests": {
+              "protocol.md#R83-CLAUSE:CR4E-DNS": "a026ce04bbf232d6b7992964a747f1cf88838f960ada8ae4ab193e1659f91468"
+            }
           },
           {
             "file": "adversarial.md",
             "anchor": "R83-CLAUSE:CR4E-DNS",
-            "form": "invariants"
+            "form": "invariants",
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:CR4E-DNS": "001b69854d58a3a8b65ad2e24cb4c96d1330d306f4d60d41e572db7837336a40"
+            }
           },
           {
             "file": "freeze.txt",
             "anchor": "R83-CLAUSE:CR4E-DNS",
-            "form": "invariants"
+            "form": "invariants",
+            "mirror_digests": {
+              "freeze.txt#R83-CLAUSE:CR4E-DNS": "970bd09cf6e6c48ded54df8400cd6584652dd9f414ce22c253b39abad6d16ede"
+            }
           }
         ]
       },
@@ -3429,7 +3483,10 @@
               "不得靠补跑洗掉",
               "void_conditions\\[1\\]",
               "fail_conditions\\[0\\]"
-            ]
+            ],
+            "mirror_digests": {
+              "protocol.md#R83-CLAUSE:VOID-FAIL": "645012eac4f3b2b6095eb23a9bcd66ebd7c7fd74e1ca72e006440c13e2a70d5a"
+            }
           },
           {
             "file": "freeze.txt",
@@ -3443,7 +3500,10 @@
               "fail_conditions\\[1\\]",
               "响应字节",
               "query_duration_ms"
-            ]
+            ],
+            "mirror_digests": {
+              "freeze.txt#R83-CLAUSE:VOID-FAIL": "5e6af0ccdffcecfd9aef6f09a333a016356a960b2b6fdae894ffacd6264d9122"
+            }
           },
           {
             "file": "criteria.json",
@@ -3535,7 +3595,10 @@
               "@@ -4 \\+4,3 @@",
               "@@ -122,0 \\+125,25 @@",
               "28"
-            ]
+            ],
+            "mirror_digests": {
+              "gate0.md#R83-CLAUSE:G02-DIFF": "09cef428cb346329cb6fef220685b072d523ffe0c1148941a5274ea27ef99c85"
+            }
           },
           {
             "file": "freeze.txt",
@@ -3546,7 +3609,10 @@
               "@@ -4 \\+4,3 @@",
               "@@ -122,0 \\+125,25 @@",
               "28"
-            ]
+            ],
+            "mirror_digests": {
+              "freeze.txt#R83-CLAUSE:G02-DIFF": "ecc0071a400feac55402ba64c420a39a0dd5f2200a919523e3bce9fd5221ccfe"
+            }
           },
           {
             "file": "criteria.json",
@@ -3599,7 +3665,10 @@
             "form": "invariants",
             "required": [
               "count\\(outcome=revoked\\) = 0"
-            ]
+            ],
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:AM05-JDG": "a5d4950898d42a84373556c913a4ea1e50b6737cb592bea19e23dc7f687f1d77"
+            }
           }
         ]
       },
@@ -3647,7 +3716,10 @@
               "fallback",
               "__go_buildinfo",
               "__text"
-            ]
+            ],
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:AM12-FB": "c4fcd972504a6e7b19c226b350aa1f03c8a14392ce69ffd50f0800360161a6e6"
+            }
           }
         ]
       },
@@ -3683,7 +3755,10 @@
           {
             "file": "adversarial.md",
             "anchor": "R83-CLAUSE:CPCR2-ARGV",
-            "form": "invariants"
+            "form": "invariants",
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:CPCR2-ARGV": "921c6527f1128ce165633185857633ffc3107d7cebe257d0f66fdecaf1989e76"
+            }
           }
         ],
         "structured": [
@@ -3769,7 +3844,10 @@
               "construction_failed",
               "not_run",
               "correctness_unverified"
-            ]
+            ],
+            "mirror_digests": {
+              "protocol.md#R83-CLAUSE:UNV-CHAIN": "65e9612979369cb4a5480d56adde173b4046f3d8df91c85f907f8a1c19d980da"
+            }
           },
           {
             "file": "adversarial.md",
@@ -3781,7 +3859,10 @@
               "construction_failed",
               "not_run",
               "correctness_unverified"
-            ]
+            ],
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:UNV-CHAIN": "7f563f7396e1925e2eb839af53996484902ad301574a7bb21832bf6969ed9712"
+            }
           },
           {
             "file": "freeze.txt",
@@ -3793,7 +3874,10 @@
               "construction_failed",
               "not_run",
               "correctness_unverified"
-            ]
+            ],
+            "mirror_digests": {
+              "freeze.txt#R83-CLAUSE:UNV-CHAIN": "fc42af2b0a89f86ddd994952c5fa38941a7c6858e98a336ecc71db950be1170d"
+            }
           }
         ]
       },
@@ -3818,12 +3902,18 @@
           {
             "file": "adversarial.md",
             "form": "verbatim",
-            "anchor": "R83-CLAUSE:CR4E-TARGET"
+            "anchor": "R83-CLAUSE:CR4E-TARGET",
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:CR4E-TARGET": "ac4c8cc46ff72d18db2ca0576a98364eb7905821a8269eba4d5b7d600fe560a0"
+            }
           },
           {
             "file": "freeze.txt",
             "form": "verbatim",
-            "anchor": "R83-CLAUSE:CR4E-TARGET"
+            "anchor": "R83-CLAUSE:CR4E-TARGET",
+            "mirror_digests": {
+              "freeze.txt#R83-CLAUSE:CR4E-TARGET": "9a00680fdb564b16dc3f376a23a23410fb61105af68e7636acfd0ebac759bca7"
+            }
           },
           {
             "file": "criteria.json",
@@ -3876,7 +3966,10 @@
               "revoke",
               "get_worker_state",
               "10 ms"
-            ]
+            ],
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:AM-PROC-1": "9c1b0ce8b9818fefd246e1123b2f46179006ee980aa96e0d3d9a2c846dad3e3b"
+            }
           },
           {
             "file": "adversarial.md",
@@ -3886,7 +3979,10 @@
               "mode=revoked",
               "立即",
               "INSERT"
-            ]
+            ],
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:AM-PROC-12": "44f6d8ff5f7db524cf2cc65545759d68868387aa009928e638222c35dc447b8b"
+            }
           }
         ]
       },
@@ -3915,7 +4011,10 @@
               "保持会话打开",
               "revoke",
               "SIGKILL"
-            ]
+            ],
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:CR3-PROC": "e5889a67908d0376ff4b6ff94808cff707768e7fa5f6c09a7caca75ecd01ad25"
+            }
           },
           {
             "file": "criteria.json",
@@ -3964,7 +4063,10 @@
               "outcome=revoked",
               "SIGSTOP",
               "SIGKILL"
-            ]
+            ],
+            "mirror_digests": {
+              "protocol.md#R83-CLAUSE:CR2-PROC": "a3b4868c8fc416819056eede32f39b9588008d8997d530e80a3ef64b76f62d6d"
+            }
           },
           {
             "file": "criteria.json",
@@ -3997,7 +4099,10 @@
           {
             "file": "adversarial.md",
             "form": "invariants",
-            "anchor": "R83-CLAUSE:CR4D-DEF"
+            "anchor": "R83-CLAUSE:CR4D-DEF",
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:CR4D-DEF": "1061b828a05606c828fc94f819ea2bac204bb62860eae246543f11944c272e9a"
+            }
           },
           {
             "file": "criteria.json",
@@ -4025,7 +4130,10 @@
           {
             "file": "gate0.md",
             "form": "invariants",
-            "anchor": "R83-CLAUSE:G03-BASE"
+            "anchor": "R83-CLAUSE:G03-BASE",
+            "mirror_digests": {
+              "gate0.md#R83-CLAUSE:G03-BASE": "4a92728fbd2a04b75955c166803d96600a0cb3c3b8c08840b50cb6b47fc6c14c"
+            }
           },
           {
             "file": "criteria.json",
@@ -4062,7 +4170,10 @@
             "required": [
               "判据[^。；]{0,6}缺陷",
               "而不是直接判候选 FAIL"
-            ]
+            ],
+            "mirror_digests": {
+              "gate0.md#R83-CLAUSE:G03-VOID": "e2a4dd293e9413b7101e1e3720888b642d435a7b04358f411992e94dc9fd8fbb"
+            }
           },
           {
             "file": "criteria.json",
@@ -4111,7 +4222,10 @@
             "required": [
               "不得返回 200",
               "不得返回任何撤销前的行"
-            ]
+            ],
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:CR2-NO200": "65479f03046adafefe3de612601621ee1b5873938316dcff1254f72be4d9add5"
+            }
           }
         ]
       },
@@ -4135,7 +4249,10 @@
               "不得改",
               "503 sql_unavailable",
               "502 upstream_rejected"
-            ]
+            ],
+            "mirror_digests": {
+              "adversarial.md#R83-CLAUSE:RI-PIN": "167b4e45723eda4a4b33b1509c76585e239c6c603a8f580a404edfaa5df5f7a3"
+            }
           },
           {
             "file": "criteria.json",
@@ -4201,7 +4318,10 @@
           {
             "file": "protocol.md",
             "form": "invariants",
-            "anchor": "R83-CLAUSE:PERF-WINDOW"
+            "anchor": "R83-CLAUSE:PERF-WINDOW",
+            "mirror_digests": {
+              "protocol.md#R83-CLAUSE:PERF-WINDOW": "4c5bd1a022a5449567d122e22a440ffb6bf46df40d9bd36d609c0f595ecaad9d"
+            }
           },
           {
             "file": "criteria.json",
@@ -4214,8 +4334,12 @@
     "exempt_new": [],
     "pin": {
       "base_commit": "2477168fe6520d4e5a548c87fb932197c763b59f",
-      "model": "review-once-then-freeze-bytes",
-      "migrations": []
+      "model": "byte-anchored: rev5 inventory -> rev6 frozen bytes -> exact delta",
+      "migrations": [],
+      "count": 35,
+      "pinned_ids_sha256": "6ced36e2fa45f9724d1fb1726f319c0ef6983fd2af9945f78fa7e9b516ee5f64",
+      "value_count": 24,
+      "pinned_value_paths_sha256": "b7e08c8cbae47925ad075f1bda9782da2fbdabc6ff426c4e40a1a9c9b58b7ec7"
     },
     "polarity": {
       "allowed": [
@@ -4264,7 +4388,8 @@
           "revoke",
           "commands",
           "mode=revoked",
-          "10 ms"
+          "10 ms",
+          "即停止"
         ]
       }
     },
@@ -4815,6 +4940,33 @@
         "forbidden": [],
         "witnesses": [],
         "role": "canonical"
+      },
+      {
+        "id": "E85",
+        "clause": "UNV-CHAIN",
+        "file": "protocol.md",
+        "sentence": "任一项 `CONSTRUCTION_FAILED` 即停止，",
+        "occurrences": 1,
+        "sha256": "a8bd0d8d2c86c306d311ae39cf1f8eeaca235e364a989cba7de4fea159d2b5f0",
+        "polarity": "PROCEDURE",
+        "token": "即停止",
+        "forbidden": [],
+        "witnesses": [],
+        "role": "canonical"
+      },
+      {
+        "id": "E53",
+        "clause": "CR3-PROC",
+        "file": "criteria.json",
+        "path": "correctness.construction_probe.items.CP-CR3.on_failure",
+        "sentence": "任一条不成立 ⇒ CONSTRUCTION_FAILED。",
+        "occurrences": 1,
+        "sha256": "787b241475ec9116530839e2726fecf7d9176e9231115d7296aa640f7b83b1c5",
+        "polarity": "JUDGMENT_FAIL",
+        "token": "CONSTRUCTION_FAILED",
+        "forbidden": [],
+        "witnesses": [],
+        "role": "canonical"
       }
     ],
     "pinned_values": [
@@ -4929,9 +5081,9 @@
     "clause_note": "本轮的规范文本集中在 `clauses.items`（11 条），四个 md 文件里的对应段落是带 `R83-CLAUSE:<ID>` 标记的镜像块；C37/C38/C39 在测量前强制清单、镜像与覆盖一致。"
   },
   "freeze": {
-    "revision": 6,
-    "supersedes_freeze_sha256": "e6ff51bca5f2131b332652dd866d920f34d3711d52b0f42ae125e128f4ce6497",
-    "revision_reason": "independent verification of revision 5 FAIL (5 blockers: four token-preserving semantic inversions plus an unverifiable 88-entry exemption set), before any measurement",
+    "revision": 7,
+    "supersedes_freeze_sha256": "4e07e023f3bcf76595ff1504ab9382f484d1197cb54eaa0535f53555b3782a75",
+    "revision_reason": "independent verification of revision 6 FAIL (2 blockers: uncovered short normative sentence; checker+freeze collusion), before any measurement",
     "frozen_before_measurement": true,
     "measurement_legs_at_freeze": 0,
     "performance_legs_started": false,
@@ -4939,7 +5091,7 @@
     "construction_probe_started": false,
     "must_record_at_freeze": {
       "recorded_in": "freeze.txt",
-      "note": "四份内容文件（criteria.json、protocol.md、gate0.md、adversarial.md）的 sha256/行数/字节数记录于同目录 freeze.txt；freeze.txt 自身 sha256 由协调者与验证者独立回查（文件不能包含自身哈希）。freeze.txt 必须同时记录 revision=5、supersedes_freeze_sha256 与 revision_reason。",
+      "note": "四份内容文件（criteria.json、protocol.md、gate0.md、adversarial.md）的 sha256/行数/字节数记录于同目录 freeze.txt；freeze.txt 自身 sha256 由协调者与验证者独立回查（文件不能包含自身哈希）。freeze.txt 必须同时记录 revision=7、supersedes_freeze_sha256 与 revision_reason。字节数必须用 `git show <rev>:<path> | wc -c` 现算，不得抄写。",
       "byte_count_source": "执行者必须用 `git show <rev>:<path> | wc -c` 现算，不得抄写；freeze.txt 自身不写自己的字节数（避免自指）",
       "construction_probe_is_not_a_measurement_leg": "construction probe 的产物只用于证明构造可执行，不计入 measurement_legs；它不是 performance 腿，其数字不得作为性能结论（protocol.md §13）。"
     },
@@ -4974,5 +5126,748 @@
     "checker_delta": "40 条变 44 条：新增 C41（句子/整值 pin）、C42（checker 自冻结）、C43（自变异探针）、C44（显式极性）；重写 C37/C38/C39；强化 C05/C06/C32/C35/C36；更新修订链 C03/C27/C30。",
     "mutations": "35 组：原 23 组 + S1…S12。",
     "boundary": "本判据证明文本没有从已复验的 revision 5 漂移，不证明 revision 5 文本的自然语言含义；后者由独立复验的语义审阅承担（条款 CR4E-TARGET）。"
+  },
+  "revision_7": {
+    "verification_of_revision6": {
+      "commit": "e871b0e85daeca317b683d689b954dbadc42c001",
+      "report_sha256": "60f902bf6ec52fba597be242dbd7b6f03d3323836e2e3527924b1a7f93d7a20e",
+      "verdict": "FAIL",
+      "blockers": [
+        "B-5 completeness",
+        "checker+freeze collusion"
+      ],
+      "non_blocking": [
+        "N-1",
+        "N-2",
+        "N-3",
+        "N-4",
+        "N-5",
+        "N-6",
+        "N-7",
+        "N-8",
+        "N-9",
+        "N-10",
+        "N-11",
+        "N-12"
+      ]
+    },
+    "anchors": {
+      "rev6_commit": "c87839ebcfb2e9f2754ee5f3c8bdfc1383289666",
+      "rev6_report_commit": "e871b0e85daeca317b683d689b954dbadc42c001",
+      "rev6_report_sha256": "60f902bf6ec52fba597be242dbd7b6f03d3323836e2e3527924b1a7f93d7a20e",
+      "rev6_checker_sha256": "6c9638bae9d5faf25880092f29f6f6440a06546b58ec5d44391f76ad05e90cf1",
+      "rev6_freeze_sha256": "4e07e023f3bcf76595ff1504ab9382f484d1197cb54eaa0535f53555b3782a75"
+    },
+    "doc_pins": {
+      "protocol.md": {
+        "sha256": "bf3051fca8db4c77e2d4bf85772e24b6ffbd3d7d350c1b5ed5c190906f6ee21c",
+        "lines": 303,
+        "bytes": 22709,
+        "source_commit": "c87839ebcfb2e9f2754ee5f3c8bdfc1383289666"
+      },
+      "gate0.md": {
+        "sha256": "a72df6846ad4d4366e417b9207854b65eebf9f313e8df25405a3f420c979a952",
+        "lines": 288,
+        "bytes": 19744,
+        "source_commit": "c87839ebcfb2e9f2754ee5f3c8bdfc1383289666"
+      },
+      "adversarial.md": {
+        "sha256": "e1aaabc5ba41d5ed14afcaf25b23c922eb8700e9f93ad77e092116ed97510d21",
+        "lines": 480,
+        "bytes": 37839,
+        "source_commit": "c87839ebcfb2e9f2754ee5f3c8bdfc1383289666"
+      }
+    },
+    "base_inventory": {
+      "total": 3200,
+      "md": 1554,
+      "criteria": 1646,
+      "digest": "a95c6677238878994f772f5c7d0149edd5606e99fe065471538f983260b91488"
+    },
+    "delta_prefixes": [
+      "clauses",
+      "revision_7",
+      "freeze_revision",
+      "freeze"
+    ],
+    "criteria_delta": [
+      {
+        "path": "freeze.must_record_at_freeze.note",
+        "old_sha256": "72cc2f6161c7f1f6ef1d01f3109849c1ac47e608430dd54223b114f0fb8c81e0",
+        "new_sha256": "c727f1616c1594df72b38ad278504f41427f133679efd098d14aab0cb43f6242",
+        "reason": "revision 7 revision chain / record text update (no threshold or assertion change)",
+        "covered_by": "C04"
+      },
+      {
+        "path": "freeze.revision",
+        "old_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+        "new_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+        "reason": "revision 7 revision chain / record text update (no threshold or assertion change)",
+        "covered_by": "C04"
+      },
+      {
+        "path": "freeze.revision_reason",
+        "old_sha256": "2bbd9d066e2405f1f7631c29ac8d229a9c96c69305115dd7d9fb5cb25e3c17cd",
+        "new_sha256": "0806caf393ebd90c2f439a0c0ed0d036bd5a146df367f605e683cb10a771c3f0",
+        "reason": "revision 7 revision chain / record text update (no threshold or assertion change)",
+        "covered_by": "C04"
+      },
+      {
+        "path": "freeze.supersedes_freeze_sha256",
+        "old_sha256": "a97908b88c67e1b5a66a66b3cf4cd80b06faefa144daed5f6255342052024bb2",
+        "new_sha256": "86e6b7427392533fdff5ceb3617a048b6ca78ce925d4b6167f6b91b9d10a7c10",
+        "reason": "revision 7 revision chain / record text update (no threshold or assertion change)",
+        "covered_by": "C04"
+      },
+      {
+        "path": "freeze_revision.note",
+        "old_sha256": "51539ed39215275bdbeee8032413ab89964b0f9c3095eaee129e39308cd7a5e3",
+        "new_sha256": "57bc8aa5d1d409eced6e2e1a423f4284d2959e4b342a87a3fa5a71aa1c1c74a9",
+        "reason": "revision 7 revision chain / record text update (no threshold or assertion change)",
+        "covered_by": "C03"
+      },
+      {
+        "path": "freeze_revision.revision",
+        "old_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+        "new_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+        "reason": "revision 7 revision chain / record text update (no threshold or assertion change)",
+        "covered_by": "C03"
+      },
+      {
+        "path": "freeze_revision.revision_reason",
+        "old_sha256": "2bbd9d066e2405f1f7631c29ac8d229a9c96c69305115dd7d9fb5cb25e3c17cd",
+        "new_sha256": "0806caf393ebd90c2f439a0c0ed0d036bd5a146df367f605e683cb10a771c3f0",
+        "reason": "revision 7 revision chain / record text update (no threshold or assertion change)",
+        "covered_by": "C03"
+      },
+      {
+        "path": "freeze_revision.supersedes_commit",
+        "old_sha256": "52e5adb52c6f1db7e97509ee1c13578a38f14f2e8fe742e7d420a2be0eef1a12",
+        "new_sha256": "d37a36bfe32b3660adb986f2c2b2dbc4562b694b3cb21072cf32f0a9ef326fe9",
+        "reason": "revision 7 revision chain / record text update (no threshold or assertion change)",
+        "covered_by": "C03"
+      },
+      {
+        "path": "freeze_revision.supersedes_freeze_sha256",
+        "old_sha256": "a97908b88c67e1b5a66a66b3cf4cd80b06faefa144daed5f6255342052024bb2",
+        "new_sha256": "86e6b7427392533fdff5ceb3617a048b6ca78ce925d4b6167f6b91b9d10a7c10",
+        "reason": "revision 7 revision chain / record text update (no threshold or assertion change)",
+        "covered_by": "C03"
+      },
+      {
+        "path": "freeze_revision.supersedes_frozen_at_utc",
+        "old_sha256": "56aedce69735d549f546052f70be70931fb93078e9f25806a561f0031af4b2dc",
+        "new_sha256": "0a07d32c9736a262c2125af71545db01029b864247c5763831c4af051f364351",
+        "reason": "revision 7 revision chain / record text update (no threshold or assertion change)",
+        "covered_by": "C03"
+      }
+    ],
+    "protected_paths": [
+      "performance.gates",
+      "performance.retention",
+      "performance.arms",
+      "performance.void_conditions",
+      "performance.fail_conditions",
+      "performance.threshold_manifest",
+      "correctness.crash_recovery.items.CR-4.cr4e_construction.target_property",
+      "known_gaps[KG-6]",
+      "correctness.construction_probe.rule_on_failure",
+      "verdict.statuses.UNVERIFIED"
+    ],
+    "checker_patch": {
+      "changed": [
+        {
+          "name": "BLOCK_MARK_RE",
+          "before_sha256": null,
+          "after_sha256": "20aa3f19e76bf242b8f9c5cf7917d32e02975b6764a60dff22142594e4d8c99a",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "CHECKER_DELTA_RE",
+          "before_sha256": null,
+          "after_sha256": "0c8cc97cd79743a94a7a75d3a43fb2edd185b1649bdcfa54d50384c3f6b8ae69",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "CHECKER_FILES",
+          "before_sha256": "f29783655b2985926b6ab049990e545bed9eb883f1b1be8619cae30eef97a217",
+          "after_sha256": "2f61162a09ab173436107a63f8067d17a3b0456b467c64c1da453c966e93779d",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "CHECKER_MANIFEST_RE",
+          "before_sha256": null,
+          "after_sha256": "0503266aa9cf52df4d6b689a75798429995b531d081f4ce7769397abf9c6f27a",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "CHECKER_META_RE",
+          "before_sha256": null,
+          "after_sha256": "37b49c681114b1560d894033324aa90d20284c5521b4b5902f6069dff8645113",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "CHECKER_RE",
+          "before_sha256": null,
+          "after_sha256": "607d529777a8d5845352d6547a17f5866700a95df12aeba03ee171457d3f864f",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "CHECKER_REGISTERED",
+          "before_sha256": null,
+          "after_sha256": "bdba6eb341edb896f88054bd0d58fbd7add6ffc982d2a9c457240ddd77d0b809",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "CLAUSE_RE",
+          "before_sha256": null,
+          "after_sha256": "8371049386252836dbc5ee6dbaa5fd2abc18072e278e45335cb56cdeb7531dc1",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "CONTENT_RE",
+          "before_sha256": null,
+          "after_sha256": "57757bdcc43b2f2a9825e6138f88468044e98670550c005255febc079bd10cf4",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "DELTA_PREFIXES",
+          "before_sha256": null,
+          "after_sha256": "d9dff06d1d91311da835dca9c0fd423e58e78325a4d7f481c8dec05e3d2b258d",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "FREEZE_EXACT",
+          "before_sha256": null,
+          "after_sha256": "207bf5c12a4d54846035ec7bfdaac08738ab9414ab7dc4a668b9986a310b4195",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "FREEZE_HEX40",
+          "before_sha256": null,
+          "after_sha256": "64ff2f87531ef1746a45bdaec3a734ca06a4fb568925892f4f5c000cf1728bdd",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "FREEZE_HEX64",
+          "before_sha256": null,
+          "after_sha256": "8519ebb36e3811348e4a0c3efcfe5a41fd37b69cecd96891dbaf5ddb7096c620",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "FREEZE_ISO",
+          "before_sha256": null,
+          "after_sha256": "146e24803c1a753379d454b405cf29e8d91a0b91f18e8160c9d5e603ef27b57a",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "FREEZE_KEYS",
+          "before_sha256": null,
+          "after_sha256": "66c52ed84b64d7d688ca727189fdbe6f1d31df534b2801aa9685a25e572ed0b2",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "HEADER_RE",
+          "before_sha256": null,
+          "after_sha256": "3eef063094f8bbe22db1d6b72da74ed6d0072a0b6f9b844b9b3018a632f158f4",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "HTML_CLAUSE_MARK_RE",
+          "before_sha256": null,
+          "after_sha256": "0c4596326623981d34ba283a9c73def3da68b8d41d0766b39f94368750dee007",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "INVENTORY_ARTIFACT",
+          "before_sha256": null,
+          "after_sha256": "e83a1a53a9f4fb6ed12a118b7817899637dea95f3e4620f653fa4214fbc5b0e0",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "INVENTORY_CRITERIA",
+          "before_sha256": null,
+          "after_sha256": "b2499d03f3d88b3d73b739a272003656cb7720806886c4e66c7bbe377001d55c",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "INVENTORY_DIGEST",
+          "before_sha256": null,
+          "after_sha256": "0ff54a762e6e6f7eb4872ff25e7abd9d97b5a643a6190b1a954dc9b322eb09bb",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "INVENTORY_MD",
+          "before_sha256": null,
+          "after_sha256": "9486d744e813f6754a9dd5b9537c77899750d024bd81ca647726cee974487706",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "INVENTORY_RE",
+          "before_sha256": null,
+          "after_sha256": "b0ce5a5139e1e3cfe15bb6df765716e026bbd2f56329ae35a94bd1113be6c993",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "INVENTORY_TOTAL",
+          "before_sha256": null,
+          "after_sha256": "414b9a0d3185c0be3bcbe1bc1236109b84234299a026ca40a92a6a00df2b6b96",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "PINNED_IDS_SHA256",
+          "before_sha256": null,
+          "after_sha256": "aab8d52fa7f69951fa9fbb2cc1c79361b7848888a1446808fdd26fa3e3bc78ba",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "PINNED_RE",
+          "before_sha256": null,
+          "after_sha256": "509689e55ddab6752fb83893814c5f21a8ea685ab95000b6bb1d9ef0b6689392",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "PINNED_VALUES_RE",
+          "before_sha256": null,
+          "after_sha256": "4c2f2d730b05c1b06f2bad5b3d4191c4a1e4a39347804d501c9bca02e019e2bd",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "PINNED_VALUE_COUNT",
+          "before_sha256": null,
+          "after_sha256": "cc428e5e02efdccc08c45d661615a5af44b2f6be21f7ffafb3f90568509a31ed",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "PINNED_VALUE_PATHS_SHA256",
+          "before_sha256": null,
+          "after_sha256": "5067ea627a35a63e99dccd24a2ed1a230c44dffa5496bc02fab71a8077cfe518",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "PIN_COUNT",
+          "before_sha256": null,
+          "after_sha256": "7f2109a8a2b1e5c9d8148ae684652d5776c04db699596f5d058b9315409005d6",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "PIN_REQUIRED_IDS",
+          "before_sha256": null,
+          "after_sha256": "d7b826f720b504dfeef99268d7231196a681448ba3b5ec7d4935d2f7706903f0",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "POLARITY_TOKENS",
+          "before_sha256": "e075727d2020d7ab5cf30ef72670b5d4728c6318c1ca2c30177b25b225b00b3f",
+          "after_sha256": "ea71f6468708521a39500a3a58f510e0c8dd09828ce2aff82b00712d29bd3b53",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "POLARITY_TOKENS_REV6",
+          "before_sha256": null,
+          "after_sha256": "7c55dbb5e2aac3229f89682231b3aee145fd12f7122885044fd155f06e0f7110",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "PROTECTED_PATHS",
+          "before_sha256": null,
+          "after_sha256": "66fd78b30eac9f9ef1ef4ac008a39b03e4b1ee0235db827a07952ae22f03c573",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "REPORT_RE",
+          "before_sha256": null,
+          "after_sha256": "bec958befba5625267e410792487e00f2c31ca2c03b1abf5c352f4498daaea08",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "REV5_REPORT",
+          "before_sha256": null,
+          "after_sha256": "0921845b23a7a0f7042c8d0c7b596410791910bc09fafad1e531024369ab8603",
+          "reason": "revision 7 anchor constant"
+        },
+        {
+          "name": "REV6",
+          "before_sha256": null,
+          "after_sha256": "3cc9f1cb129efdded3c2795042a7372a6ed17650adc99c8fb393550df57a01ce",
+          "reason": "revision 7 anchor constant"
+        },
+        {
+          "name": "REV6_CHECKER_SHA",
+          "before_sha256": null,
+          "after_sha256": "25c613db781250649347f2ba2b839fbd5ff72e5e82628c2f165d5c1a2b73bfdf",
+          "reason": "revision 7 anchor constant"
+        },
+        {
+          "name": "REV6_EXPECTED_REPORT",
+          "before_sha256": null,
+          "after_sha256": "d087289ca035b05d77245d8c8d22205ebc072c479d386059c130162e9f3d1a87",
+          "reason": "revision 7 anchor constant"
+        },
+        {
+          "name": "REV6_FREEZE_SHA",
+          "before_sha256": null,
+          "after_sha256": "aebe06dcf123f24de971eab97d1693393eda4556c704f4ee3af792dfc9c10d9a",
+          "reason": "revision 7 anchor constant"
+        },
+        {
+          "name": "REV6_REPORT",
+          "before_sha256": null,
+          "after_sha256": "a97e0e849138ef5e1f1de5b7ac12a9edc74c15f74bf7b89ecdb295e61e00aac1",
+          "reason": "revision 7 anchor constant"
+        },
+        {
+          "name": "REV6_REPORT_SHA",
+          "before_sha256": null,
+          "after_sha256": "03c0d422dd856f10efe06611f2bc562f41a945de9a3454a67d7df296dbb2da56",
+          "reason": "revision 7 anchor constant"
+        },
+        {
+          "name": "REV7_EXPECTED_REPORT",
+          "before_sha256": null,
+          "after_sha256": "c759b9603371a311e6e2f971cb68b96e49e2d6b27caa63313df1052e746c6796",
+          "reason": "revision 7 anchor constant"
+        },
+        {
+          "name": "REVISION7_FORBIDDEN_KEYS",
+          "before_sha256": null,
+          "after_sha256": "a0035d7620fa44ca8d1e64d95ff08540ee1c5501f08b438596962e7e6efabb7c",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "REVISION7_KEYS",
+          "before_sha256": null,
+          "after_sha256": "921a2f8fd71c9513ffff973dd6b14731a75505c74800d875b422e52058737f63",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "SENTENCE_PIN_RE",
+          "before_sha256": null,
+          "after_sha256": "dc99bcfdec6ebeddb518bc5061cafd22daec95f4a4918e4e094bf086150e3c35",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "SEPARATOR_RE",
+          "before_sha256": null,
+          "after_sha256": "0f86ad36b1cda0b3435df327c5b3dd9cd34116916831eeeabbc1b11424a0bff9",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "THRESHOLD_MANIFEST_PATHS",
+          "before_sha256": null,
+          "after_sha256": "6a9e735c6d7a21443c9b61b3db9bca2f6599fb0203266d2ed265783ec0dd1382",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "THRESHOLD_MANIFEST_SHA256",
+          "before_sha256": null,
+          "after_sha256": "6147b75b23dad61ec9b5f63c7fbdea5410470cd7827c73f37938db83de41b418",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "TITLE_RE",
+          "before_sha256": null,
+          "after_sha256": "da4b57265bf9ce7dfbf2e999b45f24a505610267717f2de89f6a6a64cb63cccc",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "VALUE_PIN_RE",
+          "before_sha256": null,
+          "after_sha256": "3b67d74b1e115f54e2e8bd562edfa9209d5a1b2936aebb109326af468edca55a",
+          "reason": "revision 7 closed constant"
+        },
+        {
+          "name": "_INVENTORY_CACHE",
+          "before_sha256": null,
+          "after_sha256": "ff98e15ac060f60ce4fc2d32a71ff39c41947240c3fd0d05d77a1210f09e6898",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_REPO_ROOT_CACHE",
+          "before_sha256": null,
+          "after_sha256": "8ffe2652f90662aafce1284683cad732485b51529a10117f19c73c25dc761b15",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_block_marker",
+          "before_sha256": null,
+          "after_sha256": "a847081a4761ee84ae1d74cc8307d1f28324d54db2bfe82b2e1ddf8be292203f",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_block_outside_lines",
+          "before_sha256": null,
+          "after_sha256": "96a05cffa0c5cd79a7c23aa5be75091ac171d2641988d39c8add645041613743",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_canon_compact",
+          "before_sha256": null,
+          "after_sha256": "2db5e53fafda3e70f57df11b63c16c0f05215036405e4bc0ec6c3aee764cf01c",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_checker_manifest_eval",
+          "before_sha256": null,
+          "after_sha256": "99f2b61dea342ce0c930feedf9fc4cd6108b8922efa452eb6df1a28e3d0f5805",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_checker_patch_eval",
+          "before_sha256": null,
+          "after_sha256": "8645be7b390c64a0ee5fa16c893079fe80d4e9f38c102cdff6fe79d3eafc6904",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_checker_units",
+          "before_sha256": null,
+          "after_sha256": "f4531085067a084278ed5174839d043631b1cf13378625b99faf32d8cb8eba4c",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_compact_json_sha",
+          "before_sha256": null,
+          "after_sha256": "a0c9e949ee285b93910fb789e4bf5aeb85d26cdceab25075bbbd15bb8ad02462",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_diff_paths",
+          "before_sha256": null,
+          "after_sha256": "70ddd58aa1f1c223d0808ec11fffc37ae0dea23efc6ecc92e115f26540a0d252",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_freeze_block",
+          "before_sha256": null,
+          "after_sha256": "8a7e78e53d9d1b48e403c0f52a4d916b0d7866db250392bcf3b9810bd260e9cc",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_inventory_count_criteria",
+          "before_sha256": null,
+          "after_sha256": "18af858ac2305e5f5bb173a17f77f2ae5d19fa17f6d5516bf4feb6ae01aec624",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_inventory_count_md",
+          "before_sha256": null,
+          "after_sha256": "a1aa21c1f7bbb22fc87678986c34c3da81608bdcb3b86f153e5efee55dfab304",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_inventory_counter",
+          "before_sha256": null,
+          "after_sha256": "1c2d2a83ed5cbe423e93773f171fd146e4e5c47cd71f69494463945051453db2",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_inventory_from_memory",
+          "before_sha256": null,
+          "after_sha256": "37a096e00db444966f1672423620ed19f169cfc4c9c12588c01fd949642da1e6",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_inventory_groups",
+          "before_sha256": null,
+          "after_sha256": "a38ac9a99f01e2c831a94845ac63e083bc4885f642d5ab237c472ab0e583e102",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_inventory_module",
+          "before_sha256": null,
+          "after_sha256": "8e3dbcd3105c1620155d3dd1ed0118fa43e9713ed8269de0bca0d5c025c5e48f",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_inventory_recompute",
+          "before_sha256": null,
+          "after_sha256": "7195b63d04b3e8238c319bf9ea0274534a0d8b152cd19929b81125d697811047",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_inventory_rev_ok",
+          "before_sha256": null,
+          "after_sha256": "2fd2eec6ede9a37314084f130e5283d097212f803bbb2101a07073422a77d50d",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_pin_block_eval",
+          "before_sha256": null,
+          "after_sha256": "dbab2e1d74b1a40a27c3a24761fb6dfdc063ea87b3701a86cb6d7e0586232bbc",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_pin_counts_eval",
+          "before_sha256": null,
+          "after_sha256": "464f924cdcd6131b981f2239f504be6f18ae5ae57bde4206f2048e7e58b5c00d",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_pin_eval",
+          "before_sha256": "728b7b11aa43c0d5086cfb237b2eb83a5ddc967bf57eee2f165592243644f259",
+          "after_sha256": "d179affb4a3740c6480e62635e70018d8c8a9c7a95256afc58b4721f3ad12214",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_pin_norm",
+          "before_sha256": null,
+          "after_sha256": "98401a8fa124bd099fe1b036cff8c4d7404f803b8065418df2a2062f61002610",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_record_blocks",
+          "before_sha256": null,
+          "after_sha256": "267ddac602044b2d1e7fac546cfad3851abca5ae22fec81bdd7d962cf8dc3feb",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_repo_root",
+          "before_sha256": null,
+          "after_sha256": "d14064987fd9a7d1dc84f168925e9bf16b1864ca222b0afc7d69d41ef19381c4",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_sentence_set_eval",
+          "before_sha256": "30b0a2abac6a5db0ec47a445bd11a44d9789440567a1aa5f01ee7a8c7febd7b3",
+          "after_sha256": "a09d5b8ad29ef2309d85221c6b694aa87c537d354ccd89e6b2606e92834f3aa1",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_string_leaves",
+          "before_sha256": null,
+          "after_sha256": "588012c304caaecdc6d985b8d321c4d28b8e618a1ad259a5e2cf029d637cd12b",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "_under_prefix",
+          "before_sha256": null,
+          "after_sha256": "9be5790ba1e5562215648f9ebe8598115f79ada85497c1f42f25c052a4fe0d00",
+          "reason": "revision 7 byte-anchor helper"
+        },
+        {
+          "name": "c03",
+          "before_sha256": "3bf4a96f5a19a25d494dc649e03290e653ca5179d8010d3154e06232b336a5f4",
+          "after_sha256": "9010f15107e46b45018f7da8de6373cffadae366b8474ab7a12863434ab90367",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "c05",
+          "before_sha256": "97191c79bcd288aaecf53cab3a4c1952f82a9dfbbb3221a089d6a665a3594fa7",
+          "after_sha256": "40526d272514b260bb66776c29fe6d50015328c571471ffd32d9360a05b42d43",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "c27",
+          "before_sha256": "1c724ec9f8ad8a50bed555217e7d7092efa8ebdb0dd43be46cd3c91cc99bad1c",
+          "after_sha256": "10595d7e8eeb4f7a8b6bec4453bf62aa3e71bd1ffad81dff7edadd9b9ba1c047",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "c30",
+          "before_sha256": "d95173b0a9811598293381ee51007a2a3609dcffa7eb75bc551dd14bcce17823",
+          "after_sha256": "dff2aa7f4d16310cceae4d541a33d8f37800a08a468811bd53f4d72fe5cf45ce",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "c31",
+          "before_sha256": "66f7956982f2f4e73bf0894c7cd0dd55033fad65ff65c62849192a6918f7806e",
+          "after_sha256": "38c600acda9463e7081598132b9afb153a92a19a3a09db7f8f965f8d40920dee",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "c32",
+          "before_sha256": "5f6a608ab12a64c60dc00dec57b8fb5c000f839e98df392bd19d14e537b8a2f4",
+          "after_sha256": "bd2f7ddee562715250c6152bcefba1ed73433a26e2c3d2d46484850653eb06f4",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "c35",
+          "before_sha256": "f4a0023e437178464fa277e5a7e6394100ecfbc677d5129d9c18f18c3fc211e5",
+          "after_sha256": "3cf61597397c83bf8132e555d592866ea5f09839a656e28c3c4d3aade2fa1292",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "c36",
+          "before_sha256": "930950cc3a70b8b26670a618a2ae2c7888e63dde81bd046c59325849d811c9ec",
+          "after_sha256": "00387b0907843d6b6c77d12338be878b7c6702a0591e0640706e3d3aefa1cba4",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "c37",
+          "before_sha256": "6da9c971bab8dfeb52d035eb5443e3c2b9292b1cef970d38e55fc54475ec9197",
+          "after_sha256": "df1a98a5dc48c0fcea9e7dd393637026e0523786d87876a17bfc152ce5eef010",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "c38",
+          "before_sha256": "a701d8142d1bb493cb9fd73b8de1135a30901ca93bd712c6f06ffc0b2ff49011",
+          "after_sha256": "20905b99e1661bdd0d549487c4ce5430f732dc75cb7205e8adf38f08ff67e2d0",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "c39",
+          "before_sha256": "d5c28eb9afc763968396397fb8795a15e4d2c5759b96f78c800d93d4598843b4",
+          "after_sha256": "568ed28c4ec8392ccfa2fa1c7dd666e9e299feaf0b6c81a5b4881b5bbe985b7d",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "c41",
+          "before_sha256": "bb97aee6eb105a0aef950ec2bbc795e2a04b3f2e8671da596fadf8bc721b6ad3",
+          "after_sha256": "57cc573cd2caca0818957bb48fe36bc41d54d7d17b7974b9c00998ee6933f253",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "c42",
+          "before_sha256": "22f4bba8eba514b872eb89e8e29d63209326510868e11b602d6498973f0f3f71",
+          "after_sha256": "bff5516bb3accd54cf62aaece4ce975fcc5fc4ee07ec18fb7b11bbeb09fa3393",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "c43",
+          "before_sha256": "f42ea7a9538d5935cf6c21988285033c055c8b54d851037093786aa61023a069",
+          "after_sha256": "5abf6bfc5cd473bc15eac191e397fcb4447b52782ca8d50cc0d525d4c26faecc",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "c45",
+          "before_sha256": null,
+          "after_sha256": "df02aad9b1af621b62f28d5f365e2f68e67b14635b449595c99079ddd6c76fc2",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "c46",
+          "before_sha256": null,
+          "after_sha256": "88052709fa35839e3ac12cf4b0047951d3e38346b6785e7ba2cd9d4ea5054ff8",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "c47",
+          "before_sha256": null,
+          "after_sha256": "5bbd1a19c677b37ff2f153ff28dc0b9cc7390b5cd4d35fb2a39f5cf93a1b2fb3",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "c48",
+          "before_sha256": null,
+          "after_sha256": "b307ff199a380a49af39408d385c4002d04756b41314a93cf434519976f3e0d4",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "git",
+          "before_sha256": "6a3f71fba9e38c3cd0f756d3fc70babe6c4f7dcc044d3e72cd45a1aeab00033d",
+          "after_sha256": "278676fb2b932ea313a7286547b469ab01c7aea65ca3a9263e7556700a9dcfd9",
+          "reason": "revision 7 check update"
+        },
+        {
+          "name": "validate_header",
+          "before_sha256": null,
+          "after_sha256": "d8a47fca07784dd889eb3539dc37181176f80dfcbc27f3cb655e69ee5fcc2295",
+          "reason": "revision 7 check update"
+        }
+      ],
+      "removed": []
+    },
+    "record_sha256": "9715a86c717334800e5f39fbe8f4de322bf12877fbefbd6b3902cf75e80ab207",
+    "threshold_manifest_sha256": "783239c021ebede3e6076d6961dc869011313766d763d320f2ff9c4fb1c0f6cc"
   }
 }
