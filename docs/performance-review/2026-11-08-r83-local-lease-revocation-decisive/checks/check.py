@@ -311,7 +311,9 @@ def _md_in_ranges(line_no, ranges):
 
 def _md_sentences(doc, tokens=(), ranges=()):
     out = []
-    for i, ln in enumerate(_clean_doc(doc).split("\n"), 1):
+    for i, ln in enumerate(doc.split("\n"), 1):
+        if C39_MACHINE_RE.match(ln) or C39_MARKER_RE.search(ln):
+            continue
         for part in re.split(r"[。；]", ln):
             p = _norm(part)
             if p and (_md_keep(p, tokens) or _md_in_ranges(i, ranges)):
