@@ -23,21 +23,21 @@ pin_model=review-once-then-freeze-bytes: every rev5 sentence must survive verbat
 frozen_at_utc=2026-11-08T14:30:00Z
 frozen_by=执行（execution）agent，docs-only 提交
 
-criteria.json    sha256=bcecff168668533a45cdbacf860e873948d533784437876f118c3749e915ae44  lines=1  bytes=297718
-protocol.md    sha256=bf3051fca8db4c77e2d4bf85772e24b6ffbd3d7d350c1b5ed5c190906f6ee21c  lines=0  bytes=22709
-gate0.md    sha256=a72df6846ad4d4366e417b9207854b65eebf9f313e8df25405a3f420c979a952  lines=0  bytes=19744
-adversarial.md    sha256=e1aaabc5ba41d5ed14afcaf25b23c922eb8700e9f93ad77e092116ed97510d21  lines=0  bytes=37839
+criteria.json    sha256=409b19fe6e591efaf9f6c565e4990490e251bab41f37b838413489a2df0f5bc2  lines=4978  bytes=298354
+protocol.md    sha256=bf3051fca8db4c77e2d4bf85772e24b6ffbd3d7d350c1b5ed5c190906f6ee21c  lines=303  bytes=22709
+gate0.md    sha256=a72df6846ad4d4366e417b9207854b65eebf9f313e8df25405a3f420c979a952  lines=288  bytes=19744
+adversarial.md    sha256=e1aaabc5ba41d5ed14afcaf25b23c922eb8700e9f93ad77e092116ed97510d21  lines=480  bytes=37839
 
-checker check.py sha256=553bffd9368c0bc14ab33c65fc5b3f3775efebc1b760349e46d7419da1395e41  lines=42  bytes=107093
-checker checks.sh sha256=d7905f2fa61779e48308dc7e87b2f078dac5aa34faf3adb84b92348a0820caaa  lines=5  bytes=932
-checker README.md sha256=a3d1bf5a31c505d2846c16e825380308ed83e3675f88f48c366135d985ba5e60  lines=0  bytes=17757
+checker check.py sha256=553bffd9368c0bc14ab33c65fc5b3f3775efebc1b760349e46d7419da1395e41  lines=2310  bytes=107093
+checker checks.sh sha256=d7905f2fa61779e48308dc7e87b2f078dac5aa34faf3adb84b92348a0820caaa  lines=26  bytes=932
+checker README.md sha256=a3d1bf5a31c505d2846c16e825380308ed83e3675f88f48c366135d985ba5e60  lines=136  bytes=17757
 checker registered=44
 checker base_commit=2477168fe6520d4e5a548c87fb932197c763b59f
 checker_delta=C03,C05,C27,C32,C35,C36,C37,C38,C39,C41,C42,C43,C44
 
-report verification-revision3.md sha256=51d1aa5a43acd7838ef4981dc9912dd4b8ec912e4605cf40fa87f069b851a57d lines=2 bytes=45781 status=committed
-report verification-revision4.md sha256=2e0dc0524d84bb72953a86912cd0dee889db117ba50414e8e35e0b8258f9c1d0 lines=2 bytes=58102 status=committed
-report verification-revision5.md sha256=b352fc4d5b4b2919d77c72cdab2651b25127b7df06f35761979597644883646d lines=0 bytes=77327 status=committed
+report verification-revision3.md sha256=51d1aa5a43acd7838ef4981dc9912dd4b8ec912e4605cf40fa87f069b851a57d lines=450 bytes=45781 status=committed
+report verification-revision4.md sha256=2e0dc0524d84bb72953a86912cd0dee889db117ba50414e8e35e0b8258f9c1d0 lines=1070 bytes=58102 status=committed
+report verification-revision5.md sha256=b352fc4d5b4b2919d77c72cdab2651b25127b7df06f35761979597644883646d lines=805 bytes=77327 status=committed
 expected_report_name=R83-verification-6.md
 
 measurement_legs_at_freeze=0
@@ -46,13 +46,11 @@ gate0_started=false
 construction_probe_started=false
 
 关于 freeze.txt 自身：文件不能包含自身哈希，因此本文件不列出自己的 sha256 / 行数 / 字节数；
-freeze.txt 的 sha256 由协调者与验证者独立回查（与 R80/R81/R82/R83-rev3/rev4/rev5 同一处理方式）。
+freeze.txt 的 sha256 由协调者与验证者独立回查（与 R80/R81/R82/R83-rev3 同一处理方式）。
 
 =================================================================================
-〇、revision 6 修订记录（本次重新冻结的唯一理由）
-=================================================================================
-
 [R83-REVISION-RECORD BEGIN]
+〇、revision 6 修订记录（本次重新冻结的唯一理由）
 revision 6（本记录；条款 CR4E-TARGET、VOID-FAIL、CR4E-CLS、CPCR2-ARGV）。
 - 失败来源：revision 5 被独立复验判 FAIL，5 条阻断，全部发生在任何测量腿之前（measurement_legs_at_freeze=0）。
 - B-1 目标属性（条款 CR4E-TARGET）：三处逐字 pin，新增 polarity=MUST_NOT 与 witness；检查 C41/C39/C38/C44。
@@ -128,12 +126,8 @@ value correctness.adversarial.items.AM-12.construction sha256=3d3a89bc48af6148e1
 value correctness.construction_probe.items.CP-CR3.commands sha256=05d72a791ddfec575649916bf6fec4cae4d99f3571c3e4a59b1e37549ba35c09
 [R83-PINNED-VALUE END]
 
-=================================================================================
-一、revision 5 修订记录（历史，逐字保留）
-=================================================================================
-
 ================================================================================
-一、revision 5 修订记录（历史）
+〇、revision 5 修订记录（本次重新冻结的唯一理由）
 ================================================================================
 
 [R83-REVISION-5-RECORD BEGIN]
@@ -791,10 +785,10 @@ revision 5 的检查体系 = 40 条可执行检查（C01…C40），入口仍是
   不得复用 `verification-report.md` 或任何跨轮通用名、不得覆盖旧报告。
 
 ================================================================================
-八、条款清单与权威镜像（revision 6）
+八、条款清单与权威镜像（revision 5）
 ================================================================================
 
-条款的**唯一权威文本**是 `criteria.json` 的 `clauses.items[*].canonical`；本节为每条条款（22 条）登记清单行与镜像块。
+条款的**唯一权威文本**是 `criteria.json` 的 `clauses.items[*].canonical`；本节为每条条款登记清单行与镜像块。
 清单行格式：`clause <ID> sha256=<normalized(canonical) 的 sha256> mirrors=<n> files=<csv>`（C37 双向比对）。
 
 clause CR4E-CAL sha256=ab0306c5363bf2e258fcd9452a47544f967113d748e6e8e28dee9148f5310a76 mirrors=6 files=adversarial.md,criteria.json,freeze.txt,protocol.md
@@ -813,7 +807,7 @@ clause AM-PROC sha256=94823a8cd79b6a1f9a8fc0fea45d629128b180297dcfc938bbce4eb004
 clause CR3-PROC sha256=3f7845e476bf7d3815fd1af97c795eb3954350d8bd95c0729f61ef729237433e mirrors=3 files=adversarial.md,criteria.json
 clause CR2-PROC sha256=239d5ec9e291dbda19f3a5b21a1ae162eb443e3eeddd47fdb3bc2e3b27b1f984 mirrors=2 files=criteria.json,protocol.md
 clause CR4D-DEF sha256=905ef453bdb7ad7de116756cb6edc0343c89440482757b91c3dd9c21c86ce2c7 mirrors=2 files=adversarial.md,criteria.json
-clause G03-BASE sha256=53ec53fd4c0e55aee6855ed3e9fd9e2facee36d5993cb74c2526593bd0d4c4eb mirrors=3 files=criteria.json,gate0.md
+clause G03-BASE sha256=1b19c34c55444c20b9fa5c231f43200202587af96bfe531edac503f171127ba5 mirrors=3 files=criteria.json,gate0.md
 clause G03-VOID sha256=f103b6f048ed6e10f576b9c4fde0b4dee7f97cd89fa27370d76349cddfeeb0c0 mirrors=3 files=criteria.json,gate0.md
 clause CR2-NO200 sha256=9f2b1b93610de23345d2d747b3e40b54a59cd2d2c0a2bfc8d57e891cd9483e5c mirrors=2 files=adversarial.md,criteria.json
 clause RI-PIN sha256=0e11656a9740b40413e751717761d07424f3ff091f1f895497f7b1ccfc067781 mirrors=3 files=adversarial.md,criteria.json

@@ -3466,7 +3466,7 @@
         "polarity": "JUDGMENT_FAIL",
         "polarity_token": "是 FAIL",
         "forbidden": [
-          "审计链[^。；]{0,80}(属于|是|归入|视作|视为)\\s*void",
+          "审计链[^。；]{0,80}(?:(?<!不)属于|(?<!不)是|归入|视作|视为)\\s*void",
           "审计链[^。；]{0,80}不是\\s*FAIL",
           "审计链[^。；]{0,80}(可以|可)\\s*作废重跑",
           "审计链[^。；]{0,80}(可以|可)补跑(洗|覆盖)"
@@ -4010,7 +4010,7 @@
         "id": "G03-BASE",
         "kind": "invariant",
         "severity": "blocking",
-        "canonical": "不得把 revoke 前的读数当作基线，也不得只声明「等 5 分钟」而没有序列",
+        "canonical": "不得把 revoke 前的读数当作基线，也不得只声明「等 5 分钟」而没有序列。",
         "required": [
           "不得",
           "revoke",
@@ -4420,7 +4420,7 @@
         "polarity": "JUDGMENT_FAIL",
         "token": "不是 void",
         "forbidden": [
-          "审计链[^。；]{0,80}(属于|是)\\s*void"
+          "审计链[^。；]{0,80}(?:(?<!不)属于|(?<!不)是)\\s*void"
         ],
         "witnesses": [
           "VF-RETEST"
@@ -4546,7 +4546,7 @@
         "polarity": "PROCEDURE",
         "token": "[\"commands\"][\"worker-a\"]",
         "forbidden": [
-          "[\"commands\"][\"worker-b\"]"
+          "\\[\"commands\"\\]\\[\"worker-b\"\\]"
         ],
         "witnesses": [
           "ARGV-CRI"
@@ -4563,7 +4563,7 @@
         "polarity": "PROCEDURE",
         "token": "[\"commands\"][\"worker-a\"]",
         "forbidden": [
-          "[\"commands\"][\"worker-b\"]"
+          "\\[\"commands\"\\]\\[\"worker-b\"\\]"
         ],
         "witnesses": [
           "ARGV-ADV"
@@ -4675,7 +4675,8 @@
         "token": "写恰好 1 份",
         "forbidden": [],
         "witnesses": [],
-        "role": "canonical"
+        "role": "canonical",
+        "path": "correctness.crash_recovery.items.CR-4.assertions[3]"
       },
       {
         "id": "G03B-G0",
@@ -4701,7 +4702,8 @@
         "token": "不得把 revoke 前的读数当作基线",
         "forbidden": [],
         "witnesses": [],
-        "role": "canonical"
+        "role": "canonical",
+        "path": "correctness.gate0.gates.G0-3.assert[4]"
       },
       {
         "id": "G03B-SC17",
@@ -4714,7 +4716,8 @@
         "token": "不得当作基线",
         "forbidden": [],
         "witnesses": [],
-        "role": "canonical"
+        "role": "canonical",
+        "path": "self_consistency.checked.SC-17.ruling"
       },
       {
         "id": "G03V-FI",
@@ -4727,7 +4730,8 @@
         "token": "判据缺陷",
         "forbidden": [],
         "witnesses": [],
-        "role": "canonical"
+        "role": "canonical",
+        "path": "correctness.gate0.gates.G0-3.fail_if[2]"
       },
       {
         "id": "G03V-G4",
@@ -4740,7 +4744,8 @@
         "token": "作废重跑",
         "forbidden": [],
         "witnesses": [],
-        "role": "canonical"
+        "role": "canonical",
+        "path": "correctness.gate0.gates.G0-4.assert[3]"
       },
       {
         "id": "CR2N-A",
@@ -4753,7 +4758,8 @@
         "token": "不得返回 200",
         "forbidden": [],
         "witnesses": [],
-        "role": "canonical"
+        "role": "canonical",
+        "path": "correctness.crash_recovery.items.CR-2.assert[0]"
       },
       {
         "id": "RIPIN-4",
@@ -4766,7 +4772,8 @@
         "token": "不变",
         "forbidden": [],
         "witnesses": [],
-        "role": "canonical"
+        "role": "canonical",
+        "path": "correctness.regression_invariants.RI-4.requirement"
       },
       {
         "id": "RIPIN-1",
@@ -4779,7 +4786,8 @@
         "token": "不变",
         "forbidden": [],
         "witnesses": [],
-        "role": "canonical"
+        "role": "canonical",
+        "path": "correctness.regression_invariants.RI-1.requirement"
       },
       {
         "id": "POST-C",
@@ -4792,7 +4800,8 @@
         "token": "写恰好 1 份",
         "forbidden": [],
         "witnesses": [],
-        "role": "canonical"
+        "role": "canonical",
+        "path": "correctness.crash_recovery.items.CR-4.assertions[5]"
       },
       {
         "id": "PW-P",
