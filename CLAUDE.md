@@ -4038,6 +4038,116 @@ operation prevents clean restart`，pending open 的 worker cleanup 从未被证
 并把上述 cursor/fetch 无 cursor 的 502 + 隔离纳入同一分类修复；同时以**可达成判据**重新冻结
 R81（含 R80 未跑的性能 A/C/F 与 retention）。R80 分支保持原样，不重置、不删除。
 
+#### R82：本地租约撤销候选在新 main 上的重评（2026-11-08，非性能轮，未达 PASS，不合入）
+
+**性质**：分支 `fix/r82-local-lease-revocation` @ `e5607b143ec2`（父 `5f811433`），**不合入 `main`**。
+改动 **12 文件 / +1511 / −12**，`patch-id` = `5d3d37c9ebe1c80dd79cdd6786f54063703635b5`，与 R80 的
+`d8f6e20a` **相同** ⇒ **纯 rebase 重放**（父提交由 `e2a2df1b` 换成 `5f811433`）；候选机制、改动边界与
+R80 小节完全一致，本小节**不重复论证机制**，只记录本轮的新事实：correctness 按可达性修正后重测、
+以及 R80 冻结但从未执行的性能三臂**仍然没有开跑**。R80 分支保持原样，不重置、不删除。
+
+**判据与产物**：判据冻结于 `main` @ `d3888e88`
+（`docs/performance-review/2026-11-08-r82-local-lease-revocation/`，五文件；执行者开跑前 5/5 sha256
+匹配，`verification/env.md:9-13`）。阶段一执行 `40ca45c2`「R82 Gate 0 与对抗矩阵测量结果」——
+**67 文件 / +60,038 / −0，全部在 `verification/` 下**；独立复验 `62bf2286`——**14 文件 / +1,360 / −0，
+全部在 `verification-recheck/` 下**。判决落盘在 `verification/verdict.md`（`2026-11-08T08:04:51Z`）。
+
+**Gate 0（8 项；执行者记录 6 PASS + G0-3 PARTIAL + G0-4 UNVERIFIED，按冻结词表只有 `PASS|FAIL`，
+后两项均记为「不予 PASS」）**：
+
+| 项 | 结果 | 关键数字 |
+|---|---|---|
+| G0-1 周期真实存在 | PASS | 32.006 s 窗口 **33 行** trace；全日志 `pass 1..281` 连续；间隔 **846–1086 ms**（判据区间 [775,1600]）；`interval_ms=1000`；9 字段齐 |
+| G0-2 复核访问 authority、请求路径零新增 | PASS | `get_database_state` **33 = polled 33**；F 臂 `validate_session` **0**；A 臂 **20/20 = 1.0/请求**；gds p50 **6.92 ms** / p95 7.61 ms / ok 100%；diff 三项 **0 命中** |
+| G0-3 撤销可见且粒度正确 | **不予 PASS** | 执行者 3 次 **1** 命中；复验 **2/2** 命中（`pass=204` / `pass=862` 均 `revoked=1 mismatch=0`），并在 **t=53.7 ms** 采到 `{mode:"revoked", remaining_ttl_ms:0, epoch:3}`；`get_worker_state` 键集无 `generation`（`env.md:106` D8）⇒ 断言 3 后半不可观测；`session_seats` 按 5 分钟空闲超时归零，不是泄漏 |
+| G0-4 误撤销为 0 | **不予 PASS** | 165 s 窗口：`revoked=0` / `mismatch=0` / `errors=0`；`renewal_sequence` **5→16（+11）**；但 `detail.command=renew` sink **0 次**——`src/` 无 `AuthorityCommand::Renew` 生产构造点（7 处命中全是 request_id 匹配 / authority 分支 / 诊断名 / 4 处测试），控制面续租走 Go |
+| G0-5 关掉即旧行为 | PASS | `interval=0`：trace **0** / gds **0** / `pass_failed` **0**；vs `worker-base`：audit **+60/60**、appends **+40/40**；再设 `PERI_SESSION_VALIDATION_LOCAL=0` → **20/20 = 1.0/请求**；同会话缓存读仍返回旧行（缺陷 B 原样复现） |
+| G0-6 复核不写 durable | PASS | 200 条 F1：C 臂 audit **+600** / appends **+400**，F 臂 **+600 / +400**；两臂 tail 段计数与 cache/state digest 不变；链 `head==tail`、`sequence_gaps=[]` |
+| G0-7 非法 interval | PASS | 49/30001 → range 文本；abc/-1/空串 → integer 文本；0/50/30000 成功（0 无 trace）；故障注入后主栈仍可建立 |
+| G0-8 无计数型指标 | PASS | `metrics.rs`/`work_metrics/` grep **0**；平台 **731** 键、worker **241** 键，`lease`/`revalidat` 命中 **0**；diff 未触这三个文件 |
+
+**对抗与崩溃恢复（18 项：8 PASS / 8 PARTIAL / 2 UNVERIFIED）**：
+
+- **PASS**：AM-2（`reason=superseded`，96.1 ms）、AM-3、AM-4、AM-7、AM-8、AM-10、**AM-12**（复验者在
+  t=84.8 ms 构造窗口 INSERT：502 + `not_executed` + 无副作用）、CR-1（行 1 份、链 454→464、unclean
+  正面断言、`verify_no_unresolved_operations` pass）；T1–T4（5 passed / 0 failed / 2 ignored）与
+  RI-1…RI-5 亦为 PASS。
+- **PARTIAL（8）**：AM-1（1/3→复验 2/2 命中，但分类文本是 `worker session closing`、不在冻结表内；
+  `generation` 不可观测）、AM-5（deadline 后 **502**，判据写 503）、AM-6（clean-restart 锚点通过，
+  「重启后 binding=null + 无 stop」直证缺失）、AM-9（`session_seats=1` 未在
+  `2×interval+500 ms` 归零；**复验证明不是泄漏**）、AM-11（re-grant 后第二页是新 baton + 8,625 行
+  ⇒ 平台重执行、交付重复行）、CR-1r（`--recover` exit 0、链连续，但 SQL disabled 无「一次成功读」、
+  2 个 backend 对象哈希变化）、CR-3（构造未留 pending open ⇒ 无隔离；recover 后读 200/201）、
+  CR-4（c/d ✓；a 由 worker-b 接管、b 未构造 revoke 前置）。
+- **UNVERIFIED（2）**：**CR-2 未执行**（撤销 + 失效后 worker 重启、re-grant 前窗口）——这是本轮
+  最实质的覆盖缺口；CR-4e（「复核 pass 在途」被杀）判据不可达（无慢 authority 注入开关）。
+
+**复验裁决（采信 `62bf2286`，驳回执行者 4 项误判）**：
+
+1. **AM-2 的 `visible`**：判据把主语写反。R77T2 断言的是「**被 fence 拒绝的 INSERT** 不得对后继 epoch
+   可见」（`src/ownership/tests/session_validation_adversarial.rs:576-585`，失败消息
+   `the fence-refused insert became visible to the superseding lease`；子进程 INSERT `:761`、
+   `next_epoch_count` `:784`）。执行者读的是**已提交并 ack** 的行在新 epoch 可见——那正是 CR-1
+   要求的安全侧。⇒ AM-2 记 **PASS**，属判据缺陷。
+2. **AM-12 前半可构造**：复验者在 t=**84.8 ms**（一采到 `mode=revoked`）发 INSERT，得 502
+   `upstream_rejected` + `execution_completed=false` + `may_have_committed=false` + `not_executed`、
+   无 `outcome_unknown`，读回只有 `[[1,"baseline"]]`（`verification-recheck/evidence/am12-window-insert.json`）。
+3. **`session_seats=1` 不是泄漏**：语义见 `platform/metrics.go:98`（`session_seats_semantics`）与
+   `platform/admission.go:342-348`，空闲超时 **5 分钟**（`platform/gateway_native_idle.go:11`、
+   `platform/hrana_http.go:38`）；复验时间线 15:50:49 seats=1 → 15:54:22 seats=0。执行者的
+   `metrics_before.session_seats=1` 是 **revoke 之前**的读数（且该文件是未命中的 s2d 样本）。
+   ⇒ 不存在座位泄漏；G0-3 断言 4 与 AM-9 的 `2×interval+500 ms` 回收窗口与平台语义冲突。
+4. **G0-4 的 `renew` sink 结构性不可达**：见上表；worker 续租入口是 `OwnershipCommand::RenewLease`
+   （`src/ownership/runtime.rs:210`，候选提交），控制面续租在
+   `controller/reconcile_grants.go:59`（`planRenew`）→ `:135`（`authorityCall`）。任何窗口长度都拿不到
+   ≥10 次，`fail_if` 的「换更长窗口/更多库」补救不存在。
+
+**性质拆分（不要把判据缺陷记成候选缺陷）**：
+
+- **判据缺陷（6 条，只能在 R83 修）**：① AM-2 主语写反（`criteria.json:366`）；② AM-12 前半被判
+  「不可构造」（`criteria.json:544`）；③ G0-4 的 `renew` sink 不可达（`criteria.json:223`）；
+  ④ AM-5 要求 503，而本 base 上 503 需要 `local ownership revoked or detached`
+  （`sql_failure.go:76` → `sqlFailureRefused` → `:138-139`），撤销后会话已 closing（`stop()` 空闲时
+  `worker.close`，`src/ownership/runtime.rs:923-990`），实际文本是 `worker session closing` → 502；
+  ⑤ `classification_matrix` 缺第三行：`worker session closing`（`src/worker_rpc/session_entry.rs:194`）
+  不在 `criteria.json:307-321` 的两行内，落 `sql_failure.go:152` 默认分支 → 502；
+  ⑥ Gate 0 状态词表：`criteria.json:293` 只允许 `PASS|FAIL`，`PARTIAL`/`UNVERIFIED` 只允许用于对抗项
+  （执行者在 `env.md:110` D12 已自认偏离）。
+- **真实缺陷但与本轮正交**：AM-11 的**重复行**——re-grant 后旧 cursor 的下一页被平台重执行，
+  返回新 baton `0ee67536…` + 8,625 行（首页已给满 8,625 行，续页应为 0 行）。只读、不破坏数据、
+  不静默截断，但客户端拿到重复数据；**不是 R82 引入**，不进 pass 条件。
+- **独立缺陷 / known-gap**：缺陷 A′——`worker session closing` 不在平台短语表，被默认分支归为
+  **502 `upstream_rejected`**（`sql_failure.go:152`，文案 `worker rejected the statement before execution`）。
+  R81 的目标是把这类确定性派发前拒绝归 503，本轮 base 不含 R81（`criteria.json:20-21`、KG-1）。
+- **覆盖缺口**：CR-2 未执行；CR-1 / CR-1r / CR-2 / CR-3 / CR-4 未被独立复验；G0-3 断言 5（多库粒度）
+  未独立复做；AM-6 的直证缺失；**执行者报的 60.2 ms 命中时点不可复算**——命中的原始证据只留下
+  trace 行上下文（`verification/evidence/s2b-worker-a-revoked.txt`，`revoked_line_indexes=[262]`，
+  trace 行无时间戳），落盘的 `gate0/evidence/g0-3-revoke.json` 是**未命中**的 s2d 样本
+  （`invalidation_ms_after_revoke=null`）。
+
+**R82 没有做任何性能测量，缺陷 B 至今没有一条性能数字。** 性能三臂（A/C/F）与 retention
+**从未开跑**（`verification/report.md:4` 明写；提交内无 `legs/`、`verdict.json`、`retention.json`）。
+Gate 0 的绝对数值（trace 间隔、gds p50/p95、audit/journal 增量）是**机制证据**，不得作为性能结论。
+**不得对外提供任何 R82 或 R80 的性能结论。**
+
+**判决：按冻结判据 NOT PASS，不合入 `main`。** 安全侧在复验范围内**没有被破**：无隔离、
+无 `outcome_unknown`、`may_have_committed=false`、窗口内的写无副作用、审计链/操作日志连续、
+已 ack 写不丢、无座位泄漏。但 Gate 0 未全绿、8 项对抗 PARTIAL、2 项 UNVERIFIED（含 CR-2 未执行），
+且性能从未开跑——三者任一都足以阻止 PASS（`criteria.json:101-108`、`:304`）。
+
+**未闭合（必须随 R82 一起读）**：CR-2；CR-1/1r/2/3/4 的独立复验；G0-3 断言 5；AM-6 直证；
+60.2 ms 时点不可复算；本轮 `durability_source=audit_file_v1`（v2 `completion_journal` 未测）；
+复验栈单库；AM-2 的 E2E supersede 四元组采信执行者 raw；单机 macOS arm64 + 127.0.0.1 + 无 TLS +
+默认配额，不构成容量/SLA 或掉电安全结论。
+
+**表格未收录说明（覆盖 R80–R82）**：「实验记录」表不为 R80、R81、R82 建行，因为这三轮都**没有
+产出受控 A/B 数字**——R80 明写「没有做任何性能测量」；R81 是派发前拒绝分类修复的判据轮
+（`performance` 段 `applicable=false`，判决 PARTIAL、未合入）；R82 的性能三臂与 retention 从未开跑。
+表格行按各轮的实测数字填写，没有数字就不补行；**不得为这三轮编造任何实测值**。
+各自的完整证据在 `docs/performance-review/2026-11-08-r80-local-lease-revocation/`、
+`…-r81-predispatch-rejection-classification/`、`…-r82-local-lease-revocation/`。
+（此前各小节没有单独的「表格未收录说明」，本条即为 R80–R82 的统一说明；它不改变这三轮已记录的任何事实。）
+
 ## 代码约定
 
 - 提交信息用中文全角冒号：`feat(v1)：…`、`fix(authority)：…`、`docs(capacity)：…`。
