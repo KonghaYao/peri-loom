@@ -1,3 +1,0 @@
-EXPECT: UNVERIFIED blocks correctness=PASS; rule_on_failure forbids Gate 0; round rule 8 has construction_failed+not_run; no cell maps construction_failed to PASS
-OBSERVED: bad=[]
-RESULT: C25 PASS

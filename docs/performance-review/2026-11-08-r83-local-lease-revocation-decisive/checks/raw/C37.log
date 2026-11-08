@@ -1,3 +1,0 @@
-EXPECT: clauses registry v2: closed 22-id set, 33 pinned records, 24 pinned values, empty migrations/exempt_new, polarity lexicon mirrored in the checker, and the freeze.txt clause manifest matches exactly
-OBSERVED: clauses=22 manifest=22 pins=33 values=24 bad=[]
-RESULT: C37 PASS

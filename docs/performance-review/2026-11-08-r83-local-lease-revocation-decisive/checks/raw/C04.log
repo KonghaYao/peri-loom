@@ -1,3 +1,0 @@
-EXPECT: four zero/false declarations present in freeze.txt + criteria.freeze + freeze_revision; only revision 3 may omit construction_probe_started
-OBSERVED: strict=True exempt=[]
-RESULT: C04 PASS

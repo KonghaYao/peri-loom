@@ -1,3 +1,0 @@
-EXPECT: criteria.json parses as JSON (exit 0)
-OBSERVED: json.loads(criteria.json) succeeded
-RESULT: C01 PASS

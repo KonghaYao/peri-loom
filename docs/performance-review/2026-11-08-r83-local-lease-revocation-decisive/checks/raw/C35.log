@@ -1,3 +1,0 @@
-EXPECT: every JSON path changed between rev4 and rev6 is inside the declared revision 5/6 whitelist; gates/retention/arms/sample sizes are pinned separately by C05/C06/C41
-OBSERVED: changed_paths=42 outside_whitelist=[]
-RESULT: C35 PASS

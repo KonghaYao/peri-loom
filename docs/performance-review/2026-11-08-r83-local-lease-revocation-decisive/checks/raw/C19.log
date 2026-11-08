@@ -1,3 +1,0 @@
-EXPECT: all CR-4e locations yield the identical ordered action signature; CP criteria == calibration criteria; formal carries no calibration thresholds; reachability tokens present
-OBSERVED: ok
-RESULT: C19 PASS

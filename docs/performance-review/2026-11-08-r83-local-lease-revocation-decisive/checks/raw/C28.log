@@ -1,3 +1,0 @@
-EXPECT: every revision_4.numeric_authority.<path> reference resolves in criteria.json
-OBSERVED: 26 refs resolved; bad=[]
-RESULT: C28 PASS

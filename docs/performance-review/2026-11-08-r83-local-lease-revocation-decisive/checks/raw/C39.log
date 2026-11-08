@@ -1,3 +1,0 @@
-EXPECT: the sentence multiset of every content file (criteria per path, md per file) has an empty BASE-minus-REV difference, and every added sentence is a clause mirror, a pure pointer, a revision record or a machine-proved exempt_new entry
-OBSERVED: base_docs=5 bad=0
-RESULT: C39 PASS

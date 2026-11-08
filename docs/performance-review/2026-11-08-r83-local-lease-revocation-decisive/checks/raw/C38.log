@@ -1,3 +1,0 @@
-EXPECT: every declared mirror satisfies its clause's ordered steps / required tokens / forbidden tokens / counts / verbatim canonical / structured extractions / per-mirror requirements
-OBSERVED: ok
-RESULT: C38 PASS

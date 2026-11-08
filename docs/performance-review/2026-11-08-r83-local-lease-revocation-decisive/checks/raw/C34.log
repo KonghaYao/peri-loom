@@ -1,3 +1,0 @@
-EXPECT: no unparenthesised mixed boolean expressions (A and B or C) in check.py/criteria
-OBSERVED: bad=[]
-RESULT: C34 PASS

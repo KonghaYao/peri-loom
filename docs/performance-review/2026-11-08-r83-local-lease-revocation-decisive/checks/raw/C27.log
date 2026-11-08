@@ -1,3 +1,0 @@
-EXPECT: freeze.txt: revision=6, supersedes rev5, four zero/false lines, report names present, no self hash
-OBSERVED: own_sha256_present=False bad=[]
-RESULT: C27 PASS

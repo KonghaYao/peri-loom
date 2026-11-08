@@ -1,3 +1,0 @@
-EXPECT: every protected sentence is present the declared number of times, byte-identical to the rev5 frozen baseline, and every pinned value matches; the migration ledger is empty
-OBSERVED: pins=33 values=24 base=2477168f bad=0
-RESULT: C41 PASS
