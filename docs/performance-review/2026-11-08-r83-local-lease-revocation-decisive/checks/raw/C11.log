@@ -1,3 +1,0 @@
-EXPECT: provider.rs has exactly 2 hunks (+3/-1 and +25/0, total +28/-1); text says 125-149 and 28 plus lines, not 132-150
-OBSERVED: hunks=[{'header': '-4 +4,3', 'plus': 3, 'minus': 1}, {'header': '-122,0 +125,25', 'plus': 25, 'minus': 0}] bad=[]
-RESULT: C11 PASS

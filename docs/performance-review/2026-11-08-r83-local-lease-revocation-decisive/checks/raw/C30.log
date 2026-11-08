@@ -1,3 +1,0 @@
-EXPECT: no generic report name in the evidence dir; freeze.txt declares expected_report_name and every `report` line matches a real file (sha256/lines/bytes) or is the single expected one
-OBSERVED: files=54 reports=1 bad=[]
-RESULT: C30 PASS

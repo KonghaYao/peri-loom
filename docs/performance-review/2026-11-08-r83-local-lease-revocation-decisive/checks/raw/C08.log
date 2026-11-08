@@ -1,3 +1,0 @@
-EXPECT: G0-2(a2): exactly one `-- prototypes/v1/tests` claim, count/paths equal git == tests_3; missing section is a failure
-OBSERVED: git=3 bad=[]
-RESULT: C08 PASS

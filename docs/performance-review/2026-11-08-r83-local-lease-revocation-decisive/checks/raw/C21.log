@@ -1,3 +1,0 @@
-EXPECT: revision_4.numeric_authority.cr4e carries the full frozen number set
-OBSERVED: 28 keys checked; bad=[]
-RESULT: C21 PASS

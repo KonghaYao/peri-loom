@@ -1,3 +1,0 @@
-EXPECT: AM-12 fail_if/pass_function/adversarial FAIL all allow the __go_buildinfo fallback; how uses git archive only
-OBSERVED: bad=[]
-RESULT: C16 PASS

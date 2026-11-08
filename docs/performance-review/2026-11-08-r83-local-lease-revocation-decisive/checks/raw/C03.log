@@ -1,3 +1,0 @@
-EXPECT: revision=5 and supersedes chain point at rev4 (79852874 / d981c0f3 / 2026-11-08T10:25:44Z)
-OBSERVED: ok
-RESULT: C03 PASS
