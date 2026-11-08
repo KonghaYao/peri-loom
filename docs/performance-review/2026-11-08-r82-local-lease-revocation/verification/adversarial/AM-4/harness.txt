@@ -1,0 +1,25 @@
+   |     ^^^^^^^
+   |
+   = note: see issue #31844 <https://github.com/rust-lang/rust/issues/31844> for more information
+   = warning: unstable syntax can change at any point in the future, causing a hard error!
+   = note: for more information, see issue #154045 <https://github.com/rust-lang/rust/issues/154045>
+
+warning: `turso_core` (lib) generated 9 warnings (run `cargo fix --lib -p turso_core` to apply 3 suggestions)
+   Compiling peri-loom-v1 v1.2.8 (/private/tmp/r82/cand-src/prototypes/v1)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.54s
+     Running tests/lease_revalidation.rs (target/debug/deps/lease_revalidation-2b8b4802da75b16b)
+
+running 10 tests
+test clock_gate::cleanup_tests::successful_identified_pin_removal_emits_only_matching_capture ... ok
+test clock_gate::cleanup_tests::delayed_publication_cannot_adopt_rearmed_capture ... ok
+test clock_gate::cleanup_tests::observer_never_replaces_backend_failure_or_success ... ok
+test clock_gate::cleanup_tests::full_disconnected_and_stale_channels_fail_closed ... ok
+test clock_gate::cleanup_tests::unrelated_invalid_or_failed_publications_never_confirm_cleanup ... ok
+test an_authority_quarantine_is_not_invalidated_and_is_recorded_as_an_open_gap ... ok
+test a_renewal_that_the_worker_has_not_seen_does_not_invalidate ... ok
+test a_revoked_lease_is_invalidated_by_the_revalidation_pass ... ok
+test a_superseded_epoch_is_invalidated_by_the_revalidation_pass ... ok
+test a_renewal_storm_does_not_invalidate ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
+

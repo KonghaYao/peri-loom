@@ -1,0 +1,85 @@
+== gateway_fenced_write_evidence_test.go:55-75 ==
+// (502); both are proven non-execution and neither may isolate the namespace.
+func TestGatewayPredispatchRefusalReportsNotExecutedWithoutIsolation(test *testing.T) {
+	for _, scenario := range []struct {
+		name    string
+		message string
+		status  int
+		code    string
+	}{
+		{"local_revocation", "SQL execution not entered: local ownership revoked or detached", 503, "sql_unavailable"},
+		{"authority_rejection", "SQL execution not entered: authority operation rejected", 502, "upstream_rejected"},
+	} {
+		test.Run(scenario.name, func(test *testing.T) {
+			completed := false
+			fixture := newGatewayFixture(test)
+			session := gatewayOpen(test, fixture, fixture.tokenA, fixture.first)
+			requestID := "fenced_predispatch_" + scenario.name
+
+			failure := decodeFencedWorkerReply(test, requestID, scenario.message, &completed)
+			if failure.Ambiguous || !failure.evidence.Rejected() || failure.evidence.Executed() {
+				test.Fatalf("the refusal reply was not read as proven non-execution: ambiguous=%t rejected=%t executed=%t",
+					failure.Ambiguous, failure.evidence.Rejected(), failure.evidence.Executed())
+
+== p6_verify_uncertain_test.go:88-104 ==
+		return proxy.URL
+	}
+	fixture := p6VerifyNewRouted(test, Quotas{MaxConcurrent: 1}, route)
+	session := fixture.open(fixture.credential, fixture.database)
+	fixture.sql(session, "execute", "CREATE TABLE proof(id INTEGER PRIMARY KEY); INSERT INTO proof VALUES(1)")
+	armed.Store(true)
+	status, unknown := fixture.call(fixture.credential, "/v1/sql/execute", map[string]any{"session": session, "sql": "INSERT INTO proof VALUES(1)"})
+	if !completed.Load() || status != 502 || unknown.Error.Code != "outcome_unknown" || unknown.Error.ExecutionCompleted || unknown.Error.MayHaveCommitted {
+		test.Fatalf("real native terminal reply lost EOF status=%d code=%s observed_terminal_native=%t falsely_terminal_gateway=%t", status, unknown.Error.Code, completed.Load(), unknown.Error.ExecutionCompleted)
+	}
+	before := dispatches.Load()
+	status, denied := fixture.call(fixture.credential, "/v1/sql/query", map[string]any{"session": session, "sql": "SELECT id FROM proof"})
+	if status != 429 || denied.Error.Code != "quota_exceeded" || dispatches.Load() != before {
+		test.Fatal("unknown EOF released SQL permit or dispatched replacement SQL")
+	}
+	status, denied = fixture.call(fixture.credential, "/v1/sql/close", map[string]any{"session": session})
+	if status != 502 || denied.Error.Code != "outcome_unknown" || dispatches.Load() != before {
+
+== sql_failure.go:70-80,130-160 ==
+	{"worker saturated", sqlFailureRefused},
+	// A session limit is admission capacity, not a statement cause: the open or
+	// statement was turned away before it could run, so the caller may retry it
+	// once capacity returns.
+	{"database session capacity exceeded", sqlFailureRefused},
+	{"worker session capacity exceeded", sqlFailureRefused},
+	{"local ownership revoked or detached", sqlFailureRefused},
+	{"local ownership epoch mismatch", sqlFailureRefused},
+	{"scoped store generation revoked", sqlFailureRefused},
+	{"Fenced lease unavailable", sqlFailureRefused},
+	{"Fenced lease identity", sqlFailureRefused},
+	case sqlFailureComputeBudget:
+		return outcome(400, "sql_budget_exceeded", "statement exceeded the worker per-statement compute budget (PERI_SQL_MAX_VM_STEPS)")
+	case sqlFailureResultBudget:
+		return outcome(413, "result_limit", "statement result exceeded the worker per-statement result budget (PERI_SQL_MAX_ROWS or PERI_SQL_MAX_RESULT_BYTES)")
+	case sqlFailureTextBudget:
+		return outcome(413, "sql_limit", "statement text exceeded the worker SQL size limit (PERI_SQL_MAX_BYTES)")
+	case sqlFailureConflict:
+		return outcome(409, "sql_conflict", "another writer holds the writer admission of this database")
+	case sqlFailureRefused:
+		return outcome(503, "sql_unavailable", "worker refused the statement before execution (admission, ownership or shutdown)")
+	case sqlFailureSyntax:
+		return outcome(400, "sql_error", "statement could not be prepared (SQL syntax, schema or statement shape)")
+	case sqlFailureConstraint:
+		return outcome(400, "sql_error", "statement violated a SQL constraint")
+	case sqlFailureReadOnly:
+		return outcome(403, "readonly_session", "worker refused a write on a session bound to a read-only placement")
+	}
+	if executed {
+		return outcome(400, "sql_error", "statement failed during execution")
+	}
+	// A rejected failure without a recognised cause stays an upstream rejection:
+	// the platform knows the statement never ran, but not who to blame.
+	return outcome(502, "upstream_rejected", "worker rejected the statement before execution")
+}
+
+// sqlExecutedOutcome reports whether the result proves the statement reached the
+// worker and settled. Only these outcomes may be recorded as executed, so a
+// statement cancelled by a deadline must not be confused with an unrun one.
+func sqlExecutedOutcome(result gatewayResult) bool {
+	if result.code == "" || result.code == "result_limit" {
+		return true

@@ -1,0 +1,10 @@
+warning: `turso_core` (lib) generated 9 warnings (run `cargo fix --lib -p turso_core` to apply 3 suggestions)
+   Compiling peri-loom-v1 v1.2.8 (/private/tmp/r82/cand-src/prototypes/v1)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.62s
+     Running tests/p4_remote.rs (target/debug/deps/p4_remote-84720be5bfe6a937)
+
+running 1 test
+test wire::startup_exclusive_dirty_reconciliation_and_clean_restart ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.31s
+

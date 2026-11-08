@@ -1,0 +1,12 @@
+test worker_rpc::sessions::tests::slow_database_refresh_does_not_block_another_database_or_wait_past_deadline ... ok
+test authority::branch::tests::archived_receipt_reads_stay_available_while_gc_runs ... ok
+test wal::truncate_tests::a_receipt_roll_publishes_its_pages_in_one_batch ... ok
+test wal::truncate_tests::legacy_inline_window_does_not_reject_an_ordinary_append ... ok
+test authority::store_scaling_tests::lease_validation_cost_curve ... ok
+test wal::truncate_tests::three_hundred_legacy_receipts_still_accept_an_ordinary_append ... ok
+test wal::truncate_tests::receipt_window_rolls_digested_receipts_and_preserves_duplicate_identity ... ok
+test runtime::tests::concurrent_openers_split_on_the_load_budget ... ok
+test authority::branch::tests::archived_receipt_pages_survive_gc_and_old_index_readers ... ok
+
+test result: ok. 715 passed; 0 failed; 12 ignored; 0 measured; 0 filtered out; finished in 74.66s
+

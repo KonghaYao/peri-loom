@@ -1,0 +1,75 @@
+{
+  "mode": "worker-a",
+  "worker": "worker-a",
+  "steps": [
+    {
+      "name": "sigkill",
+      "at_ms": 2.5,
+      "value": {
+        "target": "platform",
+        "pid": 28615
+      }
+    },
+    {
+      "name": "read_after_crash",
+      "at_ms": 531.9,
+      "value": {
+        "error": "URLError: <urlopen error [Errno 61] Connection refused>"
+      }
+    },
+    {
+      "name": "read_after_crash_late",
+      "at_ms": 1536.3,
+      "value": {
+        "error": "URLError: <urlopen error [Errno 61] Connection refused>"
+      }
+    }
+  ],
+  "audit_chain_before": {
+    "records": 454,
+    "first_sequence": 1,
+    "last_sequence": 454,
+    "sequence_gaps": [],
+    "previous_mismatches": [],
+    "tail_hash": "2d11ec0072734dbf9c6af59ae7fda05b57043f5dac89c963e4e93b07e4825438",
+    "per_file": [
+      {
+        "file": "events.json",
+        "records": 454
+      }
+    ],
+    "head_equals_tail": true,
+    "next_expected_sequence": 455
+  },
+  "launcher": {
+    "launcher_alive": false,
+    "launcher_stop": {
+      "outcome": "unclean",
+      "reason": "platform exited without a clean proof",
+      "unresolved_operations": "not_verified",
+      "terminal_proof_written": null
+    },
+    "seconds": null,
+    "pid": 28612
+  },
+  "audit_chain_after": {
+    "records": 454,
+    "first_sequence": 1,
+    "last_sequence": 454,
+    "sequence_gaps": [],
+    "previous_mismatches": [],
+    "tail_hash": "2d11ec0072734dbf9c6af59ae7fda05b57043f5dac89c963e4e93b07e4825438",
+    "per_file": [
+      {
+        "file": "events.json",
+        "records": 454
+      }
+    ],
+    "head_equals_tail": true,
+    "next_expected_sequence": 455
+  },
+  "seconds_total": 2.55,
+  "redaction": {
+    "filtered_fields": 0
+  }
+}

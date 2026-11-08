@@ -1,0 +1,283 @@
+{
+  "worker": "worker-b",
+  "sql": "SELECT content FROM messages WHERE thread_id = 'issue28-focus' ORDER BY rowid",
+  "database": {
+    "namespace": {
+      "tenant": "local_default",
+      "database": "demo2"
+    },
+    "branch": "main"
+  },
+  "first_page": {
+    "status": 200,
+    "rows": 8625,
+    "frames": 8628,
+    "errors": [],
+    "baton": true
+  },
+  "revoke": {
+    "status": 200,
+    "result": {
+      "binding": null,
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo2",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 2,
+      "mode": "revoked",
+      "remaining_ttl_ms": 0
+    },
+    "error": null
+  },
+  "invalidation_seen": true,
+  "second_page": {
+    "status": 200,
+    "rows": 8625,
+    "frames": 8628,
+    "errors": [],
+    "body_head": "{\"base_url\":null,\"baton\":\"0ee67536c19e5f1935c07bf9b2eb96ba\"}\n{\"cols\":[{\"decltype\":\"TEXT\",\"name\":\"content\"}],\"step\":0,\"type\":\"step_begin\"}\n{\"row\":[{\"type\":\"text\",\"value\":\"issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00000/issue28/00"
+  },
+  "cursor_close": {
+    "status": 200,
+    "body_head": "{\"baton\":null,\"results\":[{\"response\":{\"type\":\"close\"},\"type\":\"ok\"}]}\n",
+    "parsed": {
+      "baton": null,
+      "rows": 0,
+      "frames": 1,
+      "errors": []
+    }
+  },
+  "open_after": {
+    "status": 200,
+    "ok": true,
+    "error": null
+  },
+  "signals": {
+    "audit_chain": {
+      "records": 1230,
+      "first_sequence": 1,
+      "last_sequence": 1230,
+      "sequence_gaps": [],
+      "previous_mismatches": [],
+      "tail_hash": "d31cb9cbc186b7e2dd9397763dfc037faf865e00bbe1cc427d530c0975ab224c",
+      "per_file": [
+        {
+          "file": "events.json",
+          "records": 1230
+        }
+      ],
+      "head_equals_tail": true,
+      "next_expected_sequence": 1231
+    },
+    "journal_lines": 1775,
+    "cache": {
+      "path": "/private/tmp/r82/r82v/s2c-f-50/run/cache-b",
+      "exists": true,
+      "files": 2,
+      "digest": "620ca27a134c29142384b3deaab86572ba7e7691966299798fa333275ffb2265",
+      "max_mtime_ns": 1794121726435024077,
+      "entries": [
+        {
+          "rel": "de4943a354eed8993acfb30feaa0901b14a213e977fafdd32eed4b3a4db314f4/.peri-loom.lock",
+          "size": 0,
+          "mtime_ns": 1794121698386276352
+        },
+        {
+          "rel": "de4943a354eed8993acfb30feaa0901b14a213e977fafdd32eed4b3a4db314f4/segments/7ff57eeb9fc1ed0597c965ec587e5262828f5475a521c4d7a7e3e9f431e2d6e9.seg",
+          "size": 131072,
+          "mtime_ns": 1794121726435024077
+        }
+      ]
+    },
+    "platform_state": {
+      "path": "/private/tmp/r82/r82v/s2c-f-50/run/platform",
+      "exists": true,
+      "files": 5,
+      "digest": "7f623da8498838edb1a911be3695880afba36ef7b362157ea06bd91210b9cbdf",
+      "max_mtime_ns": 1794121793658548313,
+      "entries": [
+        {
+          "rel": "operations/journal",
+          "size": 1911189,
+          "mtime_ns": 1794121793658548313
+        },
+        {
+          "rel": "operations/journal.lock",
+          "size": 0,
+          "mtime_ns": 1794121697416363416
+        },
+        {
+          "rel": "state.json",
+          "size": 2937,
+          "mtime_ns": 1794121698423738320
+        },
+        {
+          "rel": "state.json.floor",
+          "size": 105,
+          "mtime_ns": 1794121698433675170
+        },
+        {
+          "rel": "state.json.lock",
+          "size": 0,
+          "mtime_ns": 1794121697387305289
+        }
+      ]
+    },
+    "metrics": {
+      "session_seats": 2,
+      "active_permits": 0,
+      "unknown_held_permits": 0,
+      "deferred_durability": {
+        "enqueued_total": 112,
+        "inline_total": 0,
+        "maximum": 4096,
+        "pending": 4,
+        "pending_max": 13,
+        "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+      },
+      "deferred_session_close": {
+        "enqueued_total": 1,
+        "failed_total": 0,
+        "flushed_total": 0,
+        "inline_total": 0,
+        "maximum": 256,
+        "pending": 0,
+        "pending_max": 1,
+        "per_database_maximum": 4,
+        "retried_total": 0,
+        "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+        "unresolved_total": 0
+      },
+      "audit": {
+        "admitted_by_class": {
+          "completion": 0,
+          "rejection": 0,
+          "request": 0
+        },
+        "admitted_bytes": 0,
+        "admitted_bytes_by_class": {
+          "completion": 0,
+          "rejection": 0,
+          "request": 0
+        },
+        "admitted_count": 0,
+        "dropped_by_class": {
+          "completion": 0,
+          "rejection": 0,
+          "request": 0
+        },
+        "dropped_semantics": "records refused before admission; accepted records are never dropped",
+        "dropped_total": 0,
+        "durability_source": "audit_file_v1",
+        "fsync_count": 1175,
+        "fsync_ns_max": 20304083,
+        "fsync_ns_total": 4471510579,
+        "fsync_scope": "audit_file",
+        "head_checkpoint_attempts_total": 38,
+        "head_checkpoint_failures_total": 0,
+        "head_checkpoint_in_progress": false,
+        "head_checkpoint_ns_total": 756350001,
+        "in_flight_count": -1,
+        "limits": {
+          "completion_bytes": 4194304,
+          "completion_slot_bytes": 4096,
+          "completion_slots": 1024,
+          "queue_bytes": 8388608,
+          "queue_count": 4096,
+          "rejection_bytes": 524288,
+          "rejection_count": 256,
+          "request_bytes": 2097152,
+          "request_count": 1024
+        },
+        "observed_admitted_bytes_max": 4096,
+        "observed_admitted_max": 1,
+        "queue_age_ms": 2,
+        "queue_bytes": 446,
+        "queue_count": 1,
+        "reserved_completion_bytes": 0,
+        "reserved_completion_slots": 0
+      },
+      "state_operation_cost": {
+        "operation_commits_total": 1774,
+        "operation_index_entries_total": 0,
+        "operation_index_rebuilds_total": 1,
+        "operation_journal_appends_total": 1772,
+        "operation_journal_assemble_ns_total": 739511,
+        "operation_journal_batch_limit": 32,
+        "operation_journal_batch_max": 2,
+        "operation_journal_coalesced_total": 1,
+        "operation_journal_compact_record_limit": 4096,
+        "operation_journal_compaction_failures_total": 0,
+        "operation_journal_compaction_max_ns": 0,
+        "operation_journal_compaction_ns_total": 0,
+        "operation_journal_compaction_snapshot_ns_total": 0,
+        "operation_journal_compaction_sync_ns_total": 0,
+        "operation_journal_compaction_truncate_ns_total": 0,
+        "operation_journal_compactions_total": 0,
+        "operation_journal_encode_ns_total": 45874829,
+        "operation_journal_maximum_bytes": 8388608,
+        "operation_journal_ordered_total": 1774,
+        "operation_journal_queue_limit": 256,
+        "operation_journal_queue_max": 2,
+        "operation_journal_queued": 1,
+        "operation_journal_records": 1772,
+        "operation_journal_sync_ns_total": 6970957203,
+        "operation_journal_syncs_total": 1771,
+        "operation_journal_verify_ns_total": 18231590,
+        "operation_journal_wait_max_ns": 8066750,
+        "operation_journal_wait_ns_total": 23388410,
+        "operation_journal_witness_ns_total": 32230347,
+        "operation_journal_write_ns_total": 126044778,
+        "state_lock_wait_max_ns": 1176667,
+        "state_lock_wait_ns_total": 1727715,
+        "state_lock_waits_total": 6878
+      },
+      "operation_settle": {
+        "exhausted_total": 0,
+        "refusal_values": [
+          "queue_full",
+          "state_closed",
+          "state_uncertain",
+          "state_frozen",
+          "operation_refused",
+          "other"
+        ],
+        "refused_total": {},
+        "retry_budget_ms": 300,
+        "retry_success_total": 0,
+        "retry_total": 0,
+        "semantics": "only a local journal queue refusal before any write is retried; the SQL call is never replayed and no lock is held across a backoff"
+      },
+      "rejected_requests_total": 9,
+      "rejection_reasons_total": {
+        "placement_unavailable": 9
+      }
+    },
+    "worker_metrics": {
+      "sessions": 0,
+      "retirement": {
+        "available": true,
+        "instances": [],
+        "native_instances": 0,
+        "pending_io": 0,
+        "pending_statements": 0,
+        "quarantine_tombstones": 0,
+        "quarantined_databases": 0,
+        "quarantined_live_databases": 0,
+        "retained_connections": 0,
+        "retained_engines": 0,
+        "retiring_databases": 0,
+        "sampled_after_us": 1,
+        "sampling": "non_atomic_read_only; http_inflight_and_control_lane_include_this_metrics_rpc; pending_io_counts_native_dispatch_including_synchronous_callbacks_not_remote_network_requests; retained_counts_are_quarantined_native_refs; not_completion_proof"
+      },
+      "ownership_failures": []
+    }
+  },
+  "redaction": {
+    "filtered_fields": 0,
+    "names": []
+  }
+}

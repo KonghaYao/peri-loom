@@ -1,0 +1,21 @@
+{
+  "source": "/private/tmp/r82/r82v/s2b-f-50/run/logs/worker-a.log",
+  "revoked_line_indexes": [
+    262
+  ],
+  "context": [
+    {
+      "index": 262,
+      "lines": [
+        "NATIVE_LEASE_REVALIDATE pass=256 interval_ms=50 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=2837",
+        "NATIVE_LEASE_REVALIDATE pass=257 interval_ms=50 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=1412",
+        "NATIVE_LEASE_REVALIDATE pass=258 interval_ms=50 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=3420",
+        "NATIVE_LEASE_REVALIDATE pass=259 interval_ms=50 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=1423",
+        "level=warn event=lease_revalidation outcome=revoked database=local_default/demo reason=redeemed",
+        "NATIVE_LEASE_REVALIDATE pass=260 interval_ms=50 polled=1 skipped=0 ok=0 revoked=1 mismatch=0 errors=0 elapsed_us=1283",
+        "NATIVE_LEASE_REVALIDATE pass=261 interval_ms=50 polled=0 skipped=1 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=9"
+      ]
+    }
+  ],
+  "total_trace_lines": 9925
+}

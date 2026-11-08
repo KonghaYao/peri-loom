@@ -1,0 +1,81 @@
+{
+  "mode": "worker-during-pass",
+  "worker": "worker-a",
+  "steps": [
+    {
+      "name": "pass_window",
+      "at_ms": 227.8,
+      "value": {
+        "note": "period=50 live before the kill"
+      }
+    },
+    {
+      "name": "sigkill",
+      "at_ms": 228.0,
+      "value": {
+        "target": "worker-a",
+        "pid": 29905
+      }
+    },
+    {
+      "name": "read_after_crash",
+      "at_ms": 120492.2,
+      "value": {
+        "status": 200,
+        "rows": 201,
+        "error": null
+      }
+    },
+    {
+      "name": "read_after_crash_late",
+      "at_ms": 121509.3,
+      "value": {
+        "status": 200,
+        "rows": 201,
+        "error": null
+      }
+    }
+  ],
+  "audit_chain_before": {
+    "records": 454,
+    "first_sequence": 1,
+    "last_sequence": 454,
+    "sequence_gaps": [],
+    "previous_mismatches": [],
+    "tail_hash": "7056a9e9ea4103133ae52154d4ee9d61a225a8334c884b482efaa334446462ef",
+    "per_file": [
+      {
+        "file": "events.json",
+        "records": 454
+      }
+    ],
+    "head_equals_tail": true,
+    "next_expected_sequence": 455
+  },
+  "launcher": {
+    "launcher_alive": true,
+    "launcher_stop": null,
+    "seconds": null,
+    "pid": 29900
+  },
+  "audit_chain_after": {
+    "records": 462,
+    "first_sequence": 1,
+    "last_sequence": 462,
+    "sequence_gaps": [],
+    "previous_mismatches": [],
+    "tail_hash": "4e02e14327aba3dbc849baefe83cbd630e5c9399ebe6a7b149160a51f2ac8552",
+    "per_file": [
+      {
+        "file": "events.json",
+        "records": 462
+      }
+    ],
+    "head_equals_tail": true,
+    "next_expected_sequence": 463
+  },
+  "seconds_total": 122.52,
+  "redaction": {
+    "filtered_fields": 0
+  }
+}

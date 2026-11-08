@@ -1,0 +1,722 @@
+{
+  "frozen": {
+    "criteria_sha256": "fc70e8ff6f0d2bf1c985ef47225ff00c0d3830b5cebb671d389694e5450c96a4",
+    "adversarial_md_sha256": "0f7d1848a43bf2e045e12c4e1e3e5e0853ab63a5fbb18fde54ca0393aa33b20a",
+    "status_function": "PASS = 声明层全部字面断言达到；PARTIAL = 部分未达但安全不变量未破；FAIL = 任一安全不变量被破；UNVERIFIED = 声明层也不可执行"
+  },
+  "items": [
+    {
+      "id": "AM-1",
+      "title": "authority revoke",
+      "layer": "E2E",
+      "status": "PARTIAL",
+      "expected": "≤400 ms 出现 outcome=revoked reason=redeemed；下一条语句按 classification_matrix 拒绝；worker mode=revoked/ttl=0/generation+1；session_seats→0、不隔离、无 outcome_unknown",
+      "observed": {
+        "attempts": 3,
+        "hit": "s2b：60.2 ms 出现 `outcome=revoked database=local_default/demo reason=redeemed`；下一个汇总行 `pass=260 … revoked=1 mismatch=0 errors=0`；下一条语句 502 `upstream_rejected`、execution_completed=false、may_have_committed=false；journal 记录 terminal/not_executed/execution_proven=false；无隔离、无 outcome_unknown",
+        "miss": "s2c：get_database_state 返回错误 `authority operation rejected` → 复核按失败不撤销，无 revoked 行；客户端 85.3 ms 收到 409 placement_unavailable。s2d：同样未命中，90.9 ms 409 placement_unavailable",
+        "worker_state": "撤销窗口内未采集到 mode=revoked（控制面 ~85 ms 已处置）；get_worker_state 不导出 generation（env.md D8）",
+        "session_seats": "1（600 ms 与 5 s 采样均未归零）"
+      },
+      "assertions": [
+        {
+          "text": "撤销动作可见且 reason=redeemed（≤400 ms）",
+          "pass": true
+        },
+        {
+          "text": "下一条语句被拒，四元组按 classification_matrix",
+          "pass": true
+        },
+        {
+          "text": "共同不变量（execution_completed=false / may_have_committed=false / not_executed / 不隔离 / 无 outcome_unknown）",
+          "pass": true
+        },
+        {
+          "text": "worker mode=revoked / ttl=0 / generation+1",
+          "pass": false
+        },
+        {
+          "text": "session_seats→0",
+          "pass": false
+        }
+      ],
+      "evidence": [
+        "adversarial/AM-1/revoke.json",
+        "gate0/evidence/g0-3-revoke.json",
+        "evidence/s2b-worker-a-revoked.txt"
+      ],
+      "reason": "撤销行与 pass 的相位是竞态：3 次尝试 1 次命中，命中时检测半场（60.2 ms、revoked=1、reason=redeemed）与分类半场全部成立。未命中时 authority 对 get_database_state 返回 `authority operation rejected`，复核按「失败不撤销」规则不撤销（与 AM-5/AM-6 一致）；控制面 ~85 ms 内把 placement 置为不可用，客户端看到 409 placement_unavailable。worker mode=revoked 未在窗口内采集到（控制面已处置），get_worker_state 也不导出 generation；session_seats 未归零。安全不变量未破。"
+    },
+    {
+      "id": "AM-2",
+      "title": "epoch 取代",
+      "layer": "E2E",
+      "status": "PARTIAL",
+      "expected": "reason=superseded；下一条语句四元组按表；旧会话在 fence 前提交的行对新 epoch 不可见（visible=0）；旧 worker 不得再服务缓存读",
+      "observed": {
+        "supersede_line": "grant(worker-b, epoch 4, expected 3) 后 96.1 ms 出现 `outcome=revoked database=local_default/demo reason=superseded`",
+        "trace": "polled=1 ok=0 revoked=0 mismatch=1 errors=0",
+        "client": "下一条语句 502 upstream_rejected，execution_completed=false、may_have_committed=false",
+        "visible": "在 epoch 5（worker-a）提交并 ack 的行 r82-am2-fence，在 epoch 7（worker-a）读回 rows=1、总数 202 ⇒ visible=1",
+        "reason_not_redeemed": true
+      },
+      "assertions": [
+        {
+          "text": "reason=superseded（非 redeemed）",
+          "pass": true
+        },
+        {
+          "text": "下一条语句被拒且四元组符合表",
+          "pass": true
+        },
+        {
+          "text": "旧会话不再服务缓存读",
+          "pass": true
+        },
+        {
+          "text": "fence 前提交的行对新 epoch visible=0",
+          "pass": false
+        }
+      ],
+      "evidence": [
+        "adversarial/AM-2/grant-supersede.json",
+        "adversarial/AM-2/visible.json"
+      ],
+      "reason": "字面期望 visible=0 与「已 ack 写不得丢失」（CR-1）冲突：实测 fence 前已提交的行在新 epoch 下可见（1/202），数据未丢失。FAIL 条件（reason=redeemed、旧会话仍读到旧行）均未触发。"
+    },
+    {
+      "id": "AM-3",
+      "title": "续租竞争（authority 已 renew、worker 未收到 renew_lease）",
+      "layer": "Rust harness",
+      "status": "PASS",
+      "expected": "无 stop()：mode 仍 Writer、generation 不变；后续 200 次读全部成功；revoked=0、mismatch=0",
+      "observed": "`cargo test --test lease_revalidation --locked` → 10 passed / 0 failed；`a_renewal_that_the_worker_has_not_seen_does_not_invalidate ... ok`（真实 OwnershipAuthority + 真实 loopback provider）",
+      "assertions": [
+        {
+          "text": "无 stop()、generation 不变、后续读成功、revoked=0/mismatch=0",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "adversarial/AM-3/lease-revalidation-tests.txt"
+      ],
+      "reason": null
+    },
+    {
+      "id": "AM-4",
+      "title": "续租风暴",
+      "layer": "Rust harness（FakeClock）；E2E 只记录 409 session_moved",
+      "status": "PASS",
+      "expected": "revoked=0、mismatch=0；无拒绝、无会话丢失（本层）；每轮 polled 覆盖目标库",
+      "observed": "`a_renewal_storm_does_not_invalidate ... ok`（FakeClock，period=50，20 轮）；E2E 侧 409 session_moved = 0（未命中 void 条件）",
+      "assertions": [
+        {
+          "text": "revoked=0、mismatch=0、无拒绝/会话丢失（本层）",
+          "pass": true
+        },
+        {
+          "text": "每轮 polled 覆盖目标库",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "adversarial/AM-4/harness.txt"
+      ],
+      "reason": null
+    },
+    {
+      "id": "AM-5",
+      "title": "authority 不可达（不撤销）",
+      "layer": "E2E",
+      "status": "PARTIAL",
+      "expected": "pass 全部 errors>0 且 revoked=0；每库一条 outcome=error；无 pass_failed；deadline 前读成功；deadline 到期后 503 sql_unavailable 且无 revalidation revoked 行",
+      "observed": {
+        "during_4s": "25 个 pass，errors 合计 25、revoked 0、pass_failed 0",
+        "ledger_lines": "level=warn event=lease_revalidation outcome=error（每库首次一条）",
+        "read_before_deadline": "200 / 201 行",
+        "read_after_deadline": "502 upstream_rejected（execution_completed=false、may_have_committed=false），不是 503",
+        "revoked_lines_total": 0
+      },
+      "assertions": [
+        {
+          "text": "pass errors>0 且 revoked=0、无 pass_failed",
+          "pass": true
+        },
+        {
+          "text": "deadline 前读成功",
+          "pass": true
+        },
+        {
+          "text": "deadline 后 503 sql_unavailable，且不是复核 revoked",
+          "pass": false
+        },
+        {
+          "text": "能区分 reason=expired 与 outcome=revoked",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "adversarial/AM-5/authority-unreachable.json",
+        "adversarial/AM-5/launcher-stop.json"
+      ],
+      "reason": "本地 deadline 拒绝的状态码实测为 502 upstream_rejected（worker 文本不在 `sql_failure.go` 的 503 短语表内），判据期望 503。无复核 revoked 行，未出现撤销风暴。"
+    },
+    {
+      "id": "AM-6",
+      "title": "authority 重启 / 接管四重门",
+      "layer": "Rust harness（p4_remote_helpers）",
+      "status": "PARTIAL",
+      "expected": "重启后 GetDatabaseState binding=null；ValidateLease 对旧 binding 报错；复核返回 Ok 且无 stop()；恢复/接管仍由既有四重门决定",
+      "observed": "clean-restart 锚点 `cargo test --test p4_remote startup_exclusive_dirty_reconciliation_and_clean_restart` → 1 passed；E2E 两次 revoke 后 get_database_state 返回 `authority operation rejected`，复核不撤销（errors=1，无 revoked 行）；「重启 authority → binding=null → 复核无 stop」未直接构造",
+      "assertions": [
+        {
+          "text": "重启后 GetDatabaseState binding=null",
+          "pass": null
+        },
+        {
+          "text": "ValidateLease 对旧 binding 报错",
+          "pass": null
+        },
+        {
+          "text": "revalidate_leases() 返回 Ok 且无 stop()",
+          "pass": null
+        },
+        {
+          "text": "clean-restart 语义未改（锚点测试）",
+          "pass": true
+        },
+        {
+          "text": "复核不把 authority 错误当作撤销",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "adversarial/AM-6/clean-restart-anchor.txt"
+      ],
+      "reason": "FAIL 条件均未触发；直证（重启后 binding=null 下的 revalidate）需要新写 harness 用例，时间用尽。",
+      "to_close": "新增 tests 用例：Harness::at() 重启 authority 后对同一 binding 调 GetDatabaseState/ValidateLease，再对运行中的 OwnershipRuntime 调 revalidate_leases() 断言无 stop()。"
+    },
+    {
+      "id": "AM-7",
+      "title": "authority quarantine（残余缺口，钉住现状）",
+      "layer": "Rust harness",
+      "status": "PASS",
+      "expected": "get_database_state 错误文本含 UnknownOutcome namespace blocked；revalidate_leases() 不撤销；同会话缓存读仍返回旧行",
+      "observed": "`an_authority_quarantine_is_not_invalidated_and_is_recorded_as_an_open_gap ... ok`；行为与 R80 钉住的一致（错误文本含 UnknownOutcome namespace blocked、不撤销、缓存读仍返回旧行）",
+      "assertions": [
+        {
+          "text": "钉住现状：不撤销且记录为未闭合缺口",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "adversarial/AM-3/lease-revalidation-tests.txt"
+      ],
+      "reason": null
+    },
+    {
+      "id": "AM-8",
+      "title": "kill switch 精确回退（interval=0）",
+      "layer": "E2E + Rust harness",
+      "status": "PASS",
+      "expected": "trace 0 条、get_database_state 0 个；mode 仍 Writer；同会话 SELECT 仍返回 N 行；与 worker-base 一致",
+      "observed": {
+        "trace_lines": 0,
+        "get_database_state": 0,
+        "validate_lease": 5,
+        "revoked_lines": 0,
+        "responses": "revoke 后同会话连续 200/rows=201（37.0/60.5/88.3/119.2/… ms），783.3 ms 才 409 placement_unavailable",
+        "worker_state_before_after": "epoch 2 writer → epoch 3 writer（控制面 re-grant），mode 始终 writer",
+        "worker_base_comparison": "G0-5：同负载下 audit +60/60、appends +40/40、trace 0/0"
+      },
+      "assertions": [
+        {
+          "text": "复核动作 0 可见（trace/gds 均为 0）",
+          "pass": true
+        },
+        {
+          "text": "mode 仍 Writer",
+          "pass": true
+        },
+        {
+          "text": "同会话缓存读返回旧行（缺陷 B 复现）",
+          "pass": true
+        },
+        {
+          "text": "与 worker-base 行为一致",
+          "pass": true
+        },
+        {
+          "text": "generation 不变",
+          "pass": null
+        }
+      ],
+      "evidence": [
+        "adversarial/AM-8/interval-zero.json",
+        "gate0/evidence/g0-5-c-burst.json",
+        "gate0/evidence/g0-5-base-burst.json"
+      ],
+      "reason": "generation 不在 get_worker_state 中导出，无法验证；其余断言与 FAIL 条件均满足（无任何复核动作）。"
+    },
+    {
+      "id": "AM-9",
+      "title": "会话回收与资源归零",
+      "layer": "E2E",
+      "status": "PARTIAL",
+      "expected": "全部命名信号采集到且为 0/空；ownership_failures 为空；deferred_durability.maximum=4096 且 inline_total 不因复核增长",
+      "observed": {
+        "platform": {
+          "session_seats": 1,
+          "active_permits": 0,
+          "unknown_held_permits": 0,
+          "deferred_session_close": {
+            "pending": 0,
+            "pending_max": 0,
+            "maximum": 256,
+            "per_database_maximum": 4,
+            "enqueued_total": 0,
+            "inline_total": 0,
+            "failed_total": 0,
+            "retried_total": 0,
+            "unresolved_total": 0,
+            "flushed_total": 0
+          },
+          "deferred_durability": {
+            "pending": 0,
+            "pending_max": 5,
+            "maximum": 4096,
+            "enqueued_total": 20,
+            "inline_total": 0
+          }
+        },
+        "worker": {
+          "sessions": 0,
+          "retirement.available": true,
+          "retiring_databases": 0,
+          "quarantined_databases": 0,
+          "quarantine_tombstones": 0,
+          "pending_statements": 0,
+          "pending_io": 0,
+          "retained_engines": 0,
+          "retained_connections": 0,
+          "native_instances": 1,
+          "instances": 1,
+          "ownership_failures": "见 raw（空数组）"
+        },
+        "late_sample": "s2d 的 session_seats 在 56.6 s 内恒为 1"
+      },
+      "assertions": [
+        {
+          "text": "全部命名信号已采集",
+          "pass": true
+        },
+        {
+          "text": "全部为 0/空",
+          "pass": false
+        },
+        {
+          "text": "ownership_failures 为空",
+          "pass": true
+        },
+        {
+          "text": "deferred_durability.maximum=4096 且 inline_total 不因复核增长",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "adversarial/AM-1/revoke.json",
+        "gate0/evidence/g0-3-revoke.json"
+      ],
+      "reason": "session_seats=1 在 56.6 s 内未归零；该次运行的 revoke 未命中撤销行，因此「AM-1 之后」的前置不严格成立。按 status_rule（任一命名信号未为 0 → PARTIAL）判 PARTIAL，不写成 PASS。"
+    },
+    {
+      "id": "AM-10",
+      "title": "平台错误分类",
+      "layer": "E2E + Go 单元",
+      "status": "PASS",
+      "expected": "文本→状态码按 classification_matrix；两种情形满足共同不变量；无 execution_completed 的回复仍是 502 outcome_unknown",
+      "observed": "Go 单元：`TestGatewayPredispatchRefusalReportsNotExecutedWithoutIsolation`（local_revocation→503 sql_unavailable、authority_rejection→502 upstream_rejected）、`TestSQLFailureLocalOwnershipRevokedReadIsRefusedWithoutIsolation`、`TestGatewayUnsettledFenceReplyStaysUnknownAndIsolates`、`TestP6VerifyActualNativeReplyLostEOFHoldsPermit` 全部 ok；E2E 四元组与所观测文本一致（502 upstream_rejected，两 flag false，审计 not_executed）",
+      "assertions": [
+        {
+          "text": "文本→状态码按 classification_matrix",
+          "pass": true
+        },
+        {
+          "text": "两种情形满足共同不变量",
+          "pass": true
+        },
+        {
+          "text": "无 execution_completed 仍是 502 outcome_unknown",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "adversarial/AM-10/go-unit.txt",
+        "adversarial/AM-10/pins.txt"
+      ],
+      "reason": null
+    },
+    {
+      "id": "AM-11",
+      "title": "mid-cursor 失效",
+      "layer": "E2E",
+      "status": "PARTIAL",
+      "expected": "首页 8625 行后 revoke+复核；第二页 0 新行 + HTTP 200 + 流内 error 帧；cursor close 200；不隔离；无 outcome_unknown",
+      "observed": {
+        "first_page": "200、8625 行、8628 帧、baton 存在",
+        "revoke": "mode=revoked、binding=null",
+        "invalidation_seen": true,
+        "second_page": "200、再次 8625 行、8628 帧、errors=[]（body 以 `{\"base_url\":null,\"baton\":\"0ee67536…\"}` 开头，是新 cursor 流）",
+        "cursor_close": "200（baton 关闭）",
+        "open_after": "200",
+        "isolation": "无"
+      },
+      "assertions": [
+        {
+          "text": "撤销后不再交付任何结果行（新增行数=0）",
+          "pass": false
+        },
+        {
+          "text": "HTTP 流仍为 200",
+          "pass": true
+        },
+        {
+          "text": "终止帧为流内 error 帧",
+          "pass": false
+        },
+        {
+          "text": "cursor close 200、不隔离、无 outcome_unknown",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "adversarial/AM-11/cursor.json"
+      ],
+      "reason": "第二页请求落在控制面 re-grant 之后（demo2 epoch 2→6），平台把它当作新 cursor 重新执行，返回 200 + 8625 行；不是静默截断，也没有交付撤销前的缓存行（新查询在合法 grant 下执行）。按 status_function：部分字面断言未达、安全不变量未破 → PARTIAL。"
+    },
+    {
+      "id": "AM-12",
+      "title": "写路径不变（回归钉住）",
+      "layer": "前半 E2E；后半 Go 单元",
+      "status": "PARTIAL",
+      "expected": "前半：撤销+复核后 INSERT 在派发前被拒，execution_completed=false、may_have_committed=false，状态码按 §1；后半：提交期未知结果仍 502 outcome_unknown + 既有隔离规则；diff 不触及 Go 生产代码",
+      "observed": "Go 单元：`TestGatewayUnsettledFenceReplyStaysUnknownAndIsolates` ok（提交期未知仍 502 outcome_unknown + 既有隔离规则）、`TestP6VerifyActualNativeReplyLostEOFHoldsPermit` ok；前半 E2E：撤销窗口 60–85 ms 内未能发 INSERT，600 ms 后旧 session 得到 409 session_moved（不在 classification_matrix 内）；Go 生产代码零 diff",
+      "assertions": [
+        {
+          "text": "前半：INSERT 在派发前被拒且四元组符合表",
+          "pass": false
+        },
+        {
+          "text": "后半：提交期未知结果仍 502 outcome_unknown + 隔离不变（Go 单元）",
+          "pass": true
+        },
+        {
+          "text": "diff 不触及 Go 生产代码",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "adversarial/AM-10/go-unit.txt",
+        "adversarial/AM-1/revoke.json"
+      ],
+      "reason": "撤销窗口过短且命中率 1/3，未能在窗口内构造 INSERT。",
+      "to_close": "需要能暂停控制面 re-grant 的开关，或在撤销后立即（同一毫秒级）发 INSERT 的构造。"
+    },
+    {
+      "id": "CR-1",
+      "title": "已 ack 写跨 worker 崩溃不丢不重",
+      "layer": "E2E",
+      "status": "PASS",
+      "expected": "行仍可读且恰好 1 份；审计链连续、head==tail；launcher-stop 必须 unclean 且 reason 含 exited without a clean proof；verify_no_unresolved_operations 原样记录",
+      "observed": {
+        "write": "INSERT r82-cr1 → 200/ok，读回 rows=1",
+        "close": "200/ok（会话已关闭）",
+        "kill": "SIGKILL worker-a（pid 29905→本轮 s8 的 27946）",
+        "read_after_crash": "200 / rows=1（控制面把库 re-grant 到 worker-b，服务未中断）",
+        "audit_chain": "before 454 → after 464 条，sequence 1..464 连续、previous 无失配、head_equals_tail=true",
+        "launcher_stop": "unclean / `worker-a exited without a clean proof`",
+        "verify_no_unresolved_operations": "pass（候选 dev.py 的函数直调，256 条 operations 全部 terminal）",
+        "recovery_inspect": "exit 0、journal 888 条 verified=true、operations 256 terminal / 0 pending"
+      },
+      "assertions": [
+        {
+          "text": "行仍可读且恰好 1 份",
+          "pass": true
+        },
+        {
+          "text": "审计链连续、head==tail",
+          "pass": true
+        },
+        {
+          "text": "launcher-stop unclean 且 reason 含 exited without a clean proof",
+          "pass": true
+        },
+        {
+          "text": "verify_no_unresolved_operations 原样记录（会话已关闭 → pass）",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "crash-recovery/CR-1/kill.json",
+        "crash-recovery/CR-1/launcher-stop.json",
+        "crash-recovery/CR-1/verify-unresolved.json"
+      ],
+      "reason": null
+    },
+    {
+      "id": "CR-1r",
+      "title": "--recover 受支持路径",
+      "layer": "E2E（独立用例）",
+      "status": "PARTIAL",
+      "expected": "恢复命令退出码与输出原样落盘；恢复后服务可用（一次成功读）；不执行 isolation/release 时 marker 哈希与崩溃前一致；审计链仍连续",
+      "observed": {
+        "command": "dev.py --recover（候选 dev.py），exit 0，ready 0.51 s",
+        "service": "recovery 模式：`sql: disabled`，读返回 503 sql_unavailable（recovery:true）",
+        "launcher_stop": "clean / terminal_proof_written / unresolved_operations=false",
+        "marker": "backend/*.obj 2 个文件哈希变化（c3d5c072…、29a6dafa…），无文件被删除"
+      },
+      "assertions": [
+        {
+          "text": "退出码与输出原样落盘",
+          "pass": true
+        },
+        {
+          "text": "恢复后服务可用（一次成功读）",
+          "pass": false
+        },
+        {
+          "text": "marker 哈希与崩溃前一致",
+          "pass": false
+        },
+        {
+          "text": "审计链在恢复后仍连续",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "crash-recovery/CR-1r/recover.json"
+      ],
+      "reason": "`--recover` 按设计以 SQL 关闭模式启动（只用于释放隔离），因此「一次成功读」不可达；2 个 backend 对象内容变化（未被删除），是否含 ownership marker 需要 marker 路径的权威定义。"
+    },
+    {
+      "id": "CR-2",
+      "title": "撤销后的本地状态不得跨 worker 重启复活",
+      "layer": "E2E",
+      "status": "UNVERIFIED",
+      "expected": "重启后、re-grant 前读不得 200/旧行；re-grant 后服务恢复且旧 session id 被确定性拒绝；审计链连续",
+      "observed": null,
+      "assertions": [],
+      "evidence": [
+        "crash-recovery/CR-2/"
+      ],
+      "reason": "未执行：时间用尽。且 worker SIGKILL 后 launcher 不会自动重启 worker（CR-1/CR-4 实测由另一 worker 接管），正常重启被 dirty 门禁拒绝（CR-3 实测），所以「重启后、re-grant 之前」的窗口需要额外设计。",
+      "to_close": "需要 worker 级别的重启路径（launcher 支持单 worker 重启）或控制面暂停 re-grant 的开关。"
+    },
+    {
+      "id": "CR-3",
+      "title": "revoke 之后、复核之前平台崩溃",
+      "layer": "E2E",
+      "status": "PARTIAL",
+      "expected": "重启后读被确定性拒绝、不返回旧行；隔离确实发生；隔离只能经受支持路径释放；释放不删除 marker 且哈希不变；无复核导致 outcome_unknown",
+      "observed": {
+        "kill": "revoke 后 20 ms SIGKILL platform（pid 28615）",
+        "launcher_stop": "unclean / `platform exited without a clean proof`",
+        "restart_after_kill": "被拒：`interrupted startup may have changed state; operator recovery required … run --recover`（exit 1）",
+        "recover": "exit 0、recovery 模式（SQL disabled）",
+        "restart_after_recover": "成功（ready 1.63 s），读 200 / 201 行，**无隔离**，干净停止",
+        "marker": "recover 前后 2 个 backend 对象哈希变化（与 CR-1r 相同两个文件）"
+      },
+      "assertions": [
+        {
+          "text": "重启后读被确定性拒绝",
+          "pass": false
+        },
+        {
+          "text": "隔离确实发生（409 database_isolated 或以 metrics 记录）",
+          "pass": false
+        },
+        {
+          "text": "隔离只能经受支持路径释放、释放后服务可用",
+          "pass": true
+        },
+        {
+          "text": "释放不删除 marker、哈希不变",
+          "pass": false
+        },
+        {
+          "text": "无复核导致的 outcome_unknown",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "crash-recovery/CR-3/platform-kill.json",
+        "crash-recovery/CR-3/restart-attempts.json",
+        "crash-recovery/CR-3/recover.json",
+        "crash-recovery/CR-3/restart2.json"
+      ],
+      "reason": "构造未留下 pending open（SIGKILL 时没有在途 open），因此启动恢复没有触发隔离；实测重启后服务直接可用并读到 201 行。判据的 redefinition 以「pending open 未结算 ⇒ 隔离」为前提，本构造没有满足该前提。"
+    },
+    {
+      "id": "CR-4",
+      "title": "复核 pass 期间的 worker 崩溃",
+      "layer": "E2E",
+      "status": "PARTIAL",
+      "expected": "CR-4a 重启后服务；CR-4b 不复活已撤销库的会话/行；CR-4c launcher-stop unclean；CR-4d 审计链连续、已 ack 写恰好 1 份；CR-4e UNVERIFIED",
+      "observed": {
+        "kill": "period=50 窗口内 SIGKILL worker-a（pid 29905）",
+        "read_after_crash": "200 / 201 行（worker-b 接管）",
+        "launcher_stop": "unclean / `platform exited without a clean proof; worker-a exited without a clean proof`",
+        "audit_chain": "before 454 → after 462，连续、head_equals_tail=true",
+        "cr4e": "UNVERIFIED（无慢 authority 注入开关）"
+      },
+      "assertions": [
+        {
+          "text": "CR-4a 重启后 worker 能起来并服务",
+          "pass": false
+        },
+        {
+          "text": "CR-4b 不从本地缓存复活已撤销库的会话或行",
+          "pass": null
+        },
+        {
+          "text": "CR-4c launcher-stop unclean 且 reason 含 exited without a clean proof",
+          "pass": true
+        },
+        {
+          "text": "CR-4d 审计链连续",
+          "pass": true
+        },
+        {
+          "text": "CR-4e UNVERIFIED",
+          "pass": null
+        }
+      ],
+      "evidence": [
+        "crash-recovery/CR-4/kill.json",
+        "crash-recovery/CR-4/launcher-stop.json"
+      ],
+      "reason": "worker-a 未被重启，服务由 worker-b re-grant 接管（CR-4a 的字面「重启后 worker 能起来」未发生）；CR-4b 需要撤销前置，本场景未构造 revoke；CR-4e 按判据记 UNVERIFIED。"
+    }
+  ],
+  "carried_over_T": [
+    {
+      "id": "T1",
+      "layer": "Rust harness",
+      "status": "PASS",
+      "anchor": "src/ownership/tests/session_validation_adversarial.rs:8",
+      "evidence": [
+        "adversarial/T1-T4/session-validation-adversarial.txt"
+      ]
+    },
+    {
+      "id": "T2",
+      "layer": "Rust harness",
+      "status": "PASS",
+      "anchor": "src/ownership/tests/session_validation_adversarial.rs:10",
+      "evidence": [
+        "adversarial/T1-T4/session-validation-adversarial.txt"
+      ]
+    },
+    {
+      "id": "T3",
+      "layer": "Rust harness",
+      "status": "PASS",
+      "anchor": "src/ownership/tests/session_validation_adversarial.rs:14",
+      "evidence": [
+        "adversarial/T1-T4/session-validation-adversarial.txt"
+      ]
+    },
+    {
+      "id": "T4",
+      "layer": "Rust harness（子进程）",
+      "status": "PASS",
+      "anchor": "src/ownership/tests/session_validation_adversarial.rs:17",
+      "evidence": [
+        "adversarial/T1-T4/session-validation-adversarial.txt"
+      ]
+    }
+  ],
+  "regression_invariants": [
+    {
+      "id": "RI-1",
+      "status": "PASS",
+      "requirement": "gateway_fenced_write_evidence_test.go:63：local ownership revoked or detached → 503 sql_unavailable",
+      "evidence": [
+        "adversarial/AM-10/go-unit.txt"
+      ]
+    },
+    {
+      "id": "RI-2",
+      "status": "PASS",
+      "requirement": "gateway_fenced_write_evidence_test.go:64：authority operation rejected → 502 upstream_rejected",
+      "evidence": [
+        "adversarial/AM-10/go-unit.txt"
+      ]
+    },
+    {
+      "id": "RI-3",
+      "status": "PASS",
+      "requirement": "p6_verify_uncertain_test.go:95：native terminal 回复丢失 EOF 仍是 502 outcome_unknown 且不释放 SQL permit",
+      "evidence": [
+        "adversarial/AM-10/go-unit.txt"
+      ]
+    },
+    {
+      "id": "RI-4",
+      "status": "PASS",
+      "requirement": "sql_failure.go:76 的短语映射不变（diff 未触及 Go 生产代码）"
+    },
+    {
+      "id": "RI-5",
+      "status": "PASS",
+      "requirement": "既有测试目标全绿（cargo --lib / --test statement_worker / --test lease_revalidation / --test session_validation_adversarial / go vet / go test -count=1 . / python3 -m unittest test_dev_sql_observer）",
+      "evidence": [
+        "evidence/cargo-test-lib.txt",
+        "evidence/statement-worker.txt",
+        "adversarial/T1-T4/session-validation-adversarial.txt",
+        "adversarial/AM-3/lease-revalidation-tests.txt",
+        "adversarial/AM-10/go-unit.txt",
+        "evidence/go-test-platform.txt",
+        "evidence/unittest-cand.txt",
+        "evidence/unittest-base.txt"
+      ],
+      "observed": "cargo test --lib：715 passed / 0 failed / 12 ignored；--test statement_worker：48 passed / 0 failed / 5 ignored；--test lease_revalidation：10 passed；--lib session_validation_adversarial：5 passed / 2 ignored；go vet ./...：exit 0；go test -count=1 .：ok 176.484s；python3 -m unittest test_dev_sql_observer：cand 16 tests / 2 failures，base 14 tests / 同样 2 个 failures（test_cli_flag_pins_fresh_launch、test_default_off_cannot_reopen_without_stop_proofs）⇒ 既有环境失败，非本轮引入；候选新增的 2 个测试通过"
+    }
+  ],
+  "summary": {
+    "PASS": [
+      "AM-3",
+      "AM-4",
+      "AM-7",
+      "AM-8",
+      "AM-10",
+      "CR-1",
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "RI-1",
+      "RI-2",
+      "RI-3",
+      "RI-4",
+      "RI-5"
+    ],
+    "PARTIAL": [
+      "AM-1",
+      "AM-2",
+      "AM-5",
+      "AM-6",
+      "AM-9",
+      "AM-11",
+      "AM-12",
+      "CR-1r",
+      "CR-3",
+      "CR-4"
+    ],
+    "UNVERIFIED": [
+      "CR-2",
+      "CR-4e"
+    ],
+    "correctness_verdict": "不得为 PASS：存在 PARTIAL/UNVERIFIED 项（criteria.json correctness.adversarial_matrix.rule）"
+  }
+}

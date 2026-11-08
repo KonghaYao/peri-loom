@@ -1,0 +1,21 @@
+{
+  "label": "restart_after_recover",
+  "ready": 1.63,
+  "exit_code": 0,
+  "probe": {
+    "open_status": 200,
+    "ok": true,
+    "error": null,
+    "read": {
+      "status": 200,
+      "rows": 201,
+      "error": null
+    }
+  },
+  "launcher_stop": {
+    "outcome": "clean",
+    "reason": "terminal_proof_written",
+    "unresolved_operations": false
+  },
+  "log_tail": "{\"launcher\": \"clean_terminal_recovered\", \"generation\": \"570b5b7b4f2dbfc6eebf2a82563ea511e7b7262a4595612de7abf5dacb6d06d5\"}\n{\"ready\": true, \"service\": \"local-project\", \"address\": \"http://127.0.0.1:22080\", \"connection_file\": \"/private/tmp/r82/r82v/s9-cr3/run/connection.json\", \"topology_file\": \"/private/tmp/r82/r82v/s9-cr3/run/topology.json\"}\n"
+}

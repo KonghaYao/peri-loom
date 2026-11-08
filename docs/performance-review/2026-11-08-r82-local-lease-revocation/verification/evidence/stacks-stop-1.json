@@ -1,0 +1,8 @@
+=== s3-c-0 ===
+{"launcher_stop": {"outcome": "clean", "reason": "terminal_proof_written", "terminal_proof_written": null, "unresolved_operations": false}, "launcher_stop_present": true}
+=== s4-base ===
+{"launcher_stop": {"outcome": "clean", "reason": "terminal_proof_written", "terminal_proof_written": null, "unresolved_operations": false}, "launcher_stop_present": true}
+=== s5-a ===
+{"launcher_stop": {"outcome": "clean", "reason": "terminal_proof_written", "terminal_proof_written": null, "unresolved_operations": false}, "launcher_stop_present": true}
+=== s6-f-1000 ===
+{"launcher_stop": {"outcome": "clean", "reason": "terminal_proof_written", "terminal_proof_written": null, "unresolved_operations": false}, "launcher_stop_present": true}

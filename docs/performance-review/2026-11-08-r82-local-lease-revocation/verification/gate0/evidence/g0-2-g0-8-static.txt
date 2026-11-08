@@ -1,0 +1,21 @@
+== grep revalidat in metrics ==
+exit=1
+
+== candidate diff name-only ==
+e5607b143ec2101628c7972a680a6362c9869965 fix(lease)：watchdog 周期复核本地租约并整库失效被撤销的上下文
+
+prototypes/v1/platform/dev.py
+prototypes/v1/platform/gateway_fenced_write_evidence_test.go
+prototypes/v1/platform/test_dev_sql_observer.py
+prototypes/v1/src/authority_rpc/provider.rs
+prototypes/v1/src/ownership.rs
+prototypes/v1/src/ownership/runtime.rs
+prototypes/v1/src/ownership/runtime_tests.rs
+prototypes/v1/src/ownership/tests/session_validation_adversarial.rs
+prototypes/v1/src/worker_rpc/server.rs
+prototypes/v1/tests/lease_revalidation.rs
+prototypes/v1/tests/p4_runtime_helpers/remote.rs
+prototypes/v1/tests/statement_worker.rs
+
+== protected paths in diff ==
+NONE

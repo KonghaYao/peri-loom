@@ -1,0 +1,33 @@
+{
+  "watched": {
+    "authority": {
+      "PERI_NATIVE_GATE_TRACE": "1",
+      "PERI_DIAG_SLOW": "1",
+      "PERI_DIAG_RPC_LINK": "1",
+      "PERI_DIAG_DIR": "/private/tmp/r82/r82v/s5-a/diag"
+    },
+    "platform": {},
+    "worker-a": {
+      "PERI_LEASE_REVALIDATE_INTERVAL_MS": "0",
+      "PERI_SESSION_VALIDATION_LOCAL": "0",
+      "PERI_NATIVE_GATE_TRACE": "1",
+      "PERI_DIAG_SLOW": "1",
+      "PERI_DIAG_RPC_LINK": "1",
+      "PERI_DIAG_DIR": "/private/tmp/r82/r82v/s5-a/diag"
+    },
+    "worker-b": {
+      "PERI_LEASE_REVALIDATE_INTERVAL_MS": "0",
+      "PERI_SESSION_VALIDATION_LOCAL": "0",
+      "PERI_NATIVE_GATE_TRACE": "1",
+      "PERI_DIAG_SLOW": "1",
+      "PERI_DIAG_RPC_LINK": "1",
+      "PERI_DIAG_DIR": "/private/tmp/r82/r82v/s5-a/diag"
+    }
+  },
+  "pid": {
+    "authority": 29275,
+    "platform": 29276,
+    "worker-a": 29277,
+    "worker-b": 29278
+  }
+}

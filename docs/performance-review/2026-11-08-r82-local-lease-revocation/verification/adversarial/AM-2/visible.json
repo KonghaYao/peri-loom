@@ -1,0 +1,43 @@
+{
+  "note": "follow-up probe after the first script aborted at the new-session open",
+  "steps": [
+    {
+      "name": "state_now",
+      "value": {
+        "epoch": 7,
+        "mode": "writer",
+        "worker": "worker-a"
+      }
+    },
+    {
+      "name": "revoked_lines_tail",
+      "value": [
+        "level=warn event=lease_revalidation outcome=revoked database=local_default/demo reason=superseded",
+        "level=warn event=lease_revalidation outcome=revoked database=local_default/demo reason=superseded"
+      ]
+    },
+    {
+      "name": "open_attempts",
+      "value": 0
+    },
+    {
+      "name": "new_epoch_read",
+      "value": {
+        "status": 200,
+        "rows": 1,
+        "error": null
+      }
+    },
+    {
+      "name": "new_epoch_total",
+      "value": {
+        "status": 200,
+        "rows": 202
+      }
+    }
+  ],
+  "revoked_lines": [
+    "level=warn event=lease_revalidation outcome=revoked database=local_default/demo reason=superseded",
+    "level=warn event=lease_revalidation outcome=revoked database=local_default/demo reason=superseded"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "attempts": [
+    {
+      "label": "restart_after_platform_kill",
+      "started": false,
+      "exit_code": 1,
+      "seconds": 0.3,
+      "log_tail": "project stopped: interrupted startup may have changed state; operator recovery required: stop and join surviving services, retain all markers, then run --recover for evidence-proven startup rollback if launcher-startup-attempt.json and its preserved snapshot exist; see README release-volume compatibility\n"
+    }
+  ]
+}

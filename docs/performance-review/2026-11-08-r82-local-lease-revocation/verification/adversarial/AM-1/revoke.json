@@ -1,0 +1,4557 @@
+{
+  "worker": "worker-a",
+  "interval_ms": 50,
+  "revoke": {
+    "epoch": 1,
+    "status": 200,
+    "result": {
+      "binding": null,
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 1,
+      "mode": "revoked",
+      "remaining_ttl_ms": 0
+    },
+    "error": null
+  },
+  "invalidation_ms_after_revoke": null,
+  "invalidation_budget_ms": 400,
+  "lease_revalidation_lines": [],
+  "trace_lines_in_case": [
+    {
+      "pass": 262,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 1166,
+      "line": 0
+    },
+    {
+      "pass": 263,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 0,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 1,
+      "elapsed": 286,
+      "line": 2
+    },
+    {
+      "pass": 264,
+      "interval": 50,
+      "polled": 0,
+      "skipped": 1,
+      "ok": 0,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 9,
+      "line": 5
+    },
+    {
+      "pass": 265,
+      "interval": 50,
+      "polled": 0,
+      "skipped": 1,
+      "ok": 0,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 2,
+      "line": 6
+    },
+    {
+      "pass": 266,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5030,
+      "line": 8
+    },
+    {
+      "pass": 267,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 3991,
+      "line": 9
+    },
+    {
+      "pass": 268,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5171,
+      "line": 10
+    },
+    {
+      "pass": 269,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 1865,
+      "line": 11
+    },
+    {
+      "pass": 270,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 2080,
+      "line": 12
+    },
+    {
+      "pass": 271,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5047,
+      "line": 13
+    },
+    {
+      "pass": 272,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 7106,
+      "line": 14
+    },
+    {
+      "pass": 273,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6131,
+      "line": 15
+    },
+    {
+      "pass": 274,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 2381,
+      "line": 16
+    },
+    {
+      "pass": 275,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 2238,
+      "line": 17
+    },
+    {
+      "pass": 276,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4781,
+      "line": 18
+    },
+    {
+      "pass": 277,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 8213,
+      "line": 19
+    },
+    {
+      "pass": 278,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 9354,
+      "line": 20
+    },
+    {
+      "pass": 279,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 9576,
+      "line": 21
+    },
+    {
+      "pass": 280,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4593,
+      "line": 22
+    },
+    {
+      "pass": 281,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4206,
+      "line": 23
+    },
+    {
+      "pass": 282,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 8654,
+      "line": 24
+    },
+    {
+      "pass": 283,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 8315,
+      "line": 25
+    },
+    {
+      "pass": 284,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5031,
+      "line": 26
+    },
+    {
+      "pass": 285,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4340,
+      "line": 27
+    },
+    {
+      "pass": 286,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4616,
+      "line": 28
+    },
+    {
+      "pass": 287,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5591,
+      "line": 29
+    },
+    {
+      "pass": 288,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 7153,
+      "line": 30
+    },
+    {
+      "pass": 289,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 9448,
+      "line": 31
+    },
+    {
+      "pass": 290,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5311,
+      "line": 32
+    },
+    {
+      "pass": 291,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5825,
+      "line": 33
+    },
+    {
+      "pass": 292,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 12052,
+      "line": 34
+    },
+    {
+      "pass": 293,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6489,
+      "line": 35
+    },
+    {
+      "pass": 294,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 9324,
+      "line": 36
+    },
+    {
+      "pass": 295,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4707,
+      "line": 37
+    },
+    {
+      "pass": 296,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 10216,
+      "line": 38
+    },
+    {
+      "pass": 297,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5972,
+      "line": 39
+    },
+    {
+      "pass": 298,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 3519,
+      "line": 40
+    },
+    {
+      "pass": 299,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5357,
+      "line": 41
+    },
+    {
+      "pass": 300,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6444,
+      "line": 42
+    },
+    {
+      "pass": 301,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 3635,
+      "line": 43
+    },
+    {
+      "pass": 302,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6484,
+      "line": 44
+    },
+    {
+      "pass": 303,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4129,
+      "line": 45
+    },
+    {
+      "pass": 304,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5478,
+      "line": 46
+    },
+    {
+      "pass": 305,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 3819,
+      "line": 47
+    },
+    {
+      "pass": 306,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5968,
+      "line": 48
+    },
+    {
+      "pass": 307,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6591,
+      "line": 49
+    },
+    {
+      "pass": 308,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5964,
+      "line": 50
+    },
+    {
+      "pass": 309,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6384,
+      "line": 51
+    },
+    {
+      "pass": 310,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6248,
+      "line": 52
+    },
+    {
+      "pass": 311,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6146,
+      "line": 53
+    },
+    {
+      "pass": 312,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 7659,
+      "line": 54
+    },
+    {
+      "pass": 313,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 3943,
+      "line": 55
+    },
+    {
+      "pass": 314,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4011,
+      "line": 56
+    },
+    {
+      "pass": 315,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6067,
+      "line": 57
+    },
+    {
+      "pass": 316,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6264,
+      "line": 58
+    },
+    {
+      "pass": 317,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 18835,
+      "line": 59
+    },
+    {
+      "pass": 318,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6617,
+      "line": 60
+    },
+    {
+      "pass": 319,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5595,
+      "line": 61
+    },
+    {
+      "pass": 320,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 9252,
+      "line": 62
+    },
+    {
+      "pass": 321,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6844,
+      "line": 63
+    },
+    {
+      "pass": 322,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6218,
+      "line": 64
+    },
+    {
+      "pass": 323,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 10655,
+      "line": 65
+    },
+    {
+      "pass": 324,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4955,
+      "line": 66
+    },
+    {
+      "pass": 325,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6132,
+      "line": 67
+    },
+    {
+      "pass": 326,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4089,
+      "line": 68
+    },
+    {
+      "pass": 327,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6231,
+      "line": 69
+    },
+    {
+      "pass": 328,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6247,
+      "line": 70
+    },
+    {
+      "pass": 329,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5553,
+      "line": 71
+    },
+    {
+      "pass": 330,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6447,
+      "line": 72
+    },
+    {
+      "pass": 331,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6141,
+      "line": 73
+    },
+    {
+      "pass": 332,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5515,
+      "line": 74
+    },
+    {
+      "pass": 333,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 10159,
+      "line": 75
+    },
+    {
+      "pass": 334,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 3888,
+      "line": 76
+    },
+    {
+      "pass": 335,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6645,
+      "line": 77
+    },
+    {
+      "pass": 336,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6324,
+      "line": 78
+    },
+    {
+      "pass": 337,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6250,
+      "line": 79
+    },
+    {
+      "pass": 338,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5905,
+      "line": 80
+    },
+    {
+      "pass": 339,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5542,
+      "line": 81
+    },
+    {
+      "pass": 340,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 3250,
+      "line": 82
+    },
+    {
+      "pass": 341,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6197,
+      "line": 83
+    },
+    {
+      "pass": 342,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5978,
+      "line": 84
+    },
+    {
+      "pass": 343,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6058,
+      "line": 85
+    },
+    {
+      "pass": 344,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6569,
+      "line": 86
+    },
+    {
+      "pass": 345,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6620,
+      "line": 87
+    },
+    {
+      "pass": 346,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6110,
+      "line": 88
+    },
+    {
+      "pass": 347,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 3455,
+      "line": 89
+    },
+    {
+      "pass": 348,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6653,
+      "line": 90
+    },
+    {
+      "pass": 349,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4237,
+      "line": 91
+    },
+    {
+      "pass": 350,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5226,
+      "line": 92
+    },
+    {
+      "pass": 351,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5754,
+      "line": 93
+    },
+    {
+      "pass": 352,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4474,
+      "line": 94
+    },
+    {
+      "pass": 353,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4763,
+      "line": 95
+    },
+    {
+      "pass": 354,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 3848,
+      "line": 96
+    },
+    {
+      "pass": 355,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5519,
+      "line": 97
+    },
+    {
+      "pass": 356,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4938,
+      "line": 98
+    },
+    {
+      "pass": 357,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5400,
+      "line": 99
+    },
+    {
+      "pass": 358,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4761,
+      "line": 100
+    },
+    {
+      "pass": 359,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6255,
+      "line": 101
+    },
+    {
+      "pass": 360,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6065,
+      "line": 102
+    },
+    {
+      "pass": 361,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5208,
+      "line": 103
+    },
+    {
+      "pass": 362,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4410,
+      "line": 104
+    },
+    {
+      "pass": 363,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6255,
+      "line": 105
+    },
+    {
+      "pass": 364,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 3455,
+      "line": 106
+    },
+    {
+      "pass": 365,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5856,
+      "line": 107
+    },
+    {
+      "pass": 366,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6472,
+      "line": 108
+    },
+    {
+      "pass": 367,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4056,
+      "line": 109
+    },
+    {
+      "pass": 368,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5161,
+      "line": 110
+    },
+    {
+      "pass": 369,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5927,
+      "line": 111
+    },
+    {
+      "pass": 370,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5092,
+      "line": 112
+    },
+    {
+      "pass": 371,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6277,
+      "line": 113
+    },
+    {
+      "pass": 372,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5229,
+      "line": 114
+    },
+    {
+      "pass": 373,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6574,
+      "line": 115
+    },
+    {
+      "pass": 374,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 4307,
+      "line": 116
+    },
+    {
+      "pass": 375,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6089,
+      "line": 117
+    },
+    {
+      "pass": 376,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 3879,
+      "line": 118
+    },
+    {
+      "pass": 377,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6376,
+      "line": 119
+    },
+    {
+      "pass": 378,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6331,
+      "line": 120
+    },
+    {
+      "pass": 379,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6293,
+      "line": 121
+    },
+    {
+      "pass": 380,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6050,
+      "line": 122
+    },
+    {
+      "pass": 381,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6344,
+      "line": 123
+    },
+    {
+      "pass": 382,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 6314,
+      "line": 124
+    },
+    {
+      "pass": 383,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 5768,
+      "line": 125
+    },
+    {
+      "pass": 384,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 1,
+      "revoked": 0,
+      "mismatch": 0,
+      "errors": 0,
+      "elapsed": 7362,
+      "line": 126
+    }
+  ],
+  "read_before": {
+    "status": 200,
+    "rows": 201
+  },
+  "immediate": null,
+  "responses": [
+    {
+      "t_ms": 29.2,
+      "status": 200,
+      "ok": true,
+      "rows": [
+        [
+          201
+        ]
+      ],
+      "error": null
+    },
+    {
+      "t_ms": 51.7,
+      "status": 200,
+      "ok": true,
+      "rows": [
+        [
+          201
+        ]
+      ],
+      "error": null
+    },
+    {
+      "t_ms": 85.3,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "placement_unavailable",
+        "retry_allowed": true
+      }
+    },
+    {
+      "t_ms": 114.3,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "placement_unavailable",
+        "retry_allowed": true
+      }
+    },
+    {
+      "t_ms": 149.5,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "placement_unavailable",
+        "retry_allowed": true
+      }
+    },
+    {
+      "t_ms": 184.5,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "placement_unavailable",
+        "retry_allowed": true
+      }
+    },
+    {
+      "t_ms": 215.5,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "placement_unavailable",
+        "retry_allowed": true
+      }
+    },
+    {
+      "t_ms": 247.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "placement_unavailable",
+        "retry_allowed": true
+      }
+    },
+    {
+      "t_ms": 281.4,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "placement_unavailable",
+        "retry_allowed": true
+      }
+    },
+    {
+      "t_ms": 315.4,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "placement_unavailable",
+        "retry_allowed": true
+      }
+    },
+    {
+      "t_ms": 345.4,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "placement_unavailable",
+        "retry_allowed": true
+      }
+    },
+    {
+      "t_ms": 380.5,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 408.4,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 443.5,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 478.6,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 511.5,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 539.5,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 574.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 608.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 644.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 673.6,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 707.6,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 738.4,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 768.4,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 795.6,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 826.4,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 853.5,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 886.5,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 920.7,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 957.7,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 982.8,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1019.8,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1053.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1083.8,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1117.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1154.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1186.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1220.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1251.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1276.7,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1305.4,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1340.5,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1374.6,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1409.5,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1444.5,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1475.6,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1506.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1537.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1572.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1603.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1639.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1675.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1709.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1745.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1773.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1810.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1839.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1867.6,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1896.6,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1926.7,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1964.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 1997.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2035.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2072.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2103.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2137.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2170.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2210.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2237.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2269.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2305.7,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2335.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2366.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2403.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2434.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2471.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2503.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2538.3,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2575.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2610.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2645.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2678.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2711.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2745.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2773.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2810.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2845.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2877.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2912.7,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2941.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 2972.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3009.3,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3042.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3076.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3112.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3145.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3182.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3212.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3243.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3271.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3308.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3347.7,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3378.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3411.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3441.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3473.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3508.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3543.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3574.6,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3608.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3638.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3669.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3699.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3731.8,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3768.6,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3803.4,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3836.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3869.8,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3906.7,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3944.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 3975.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4014.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4050.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4088.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4124.8,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4160.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4200.7,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4233.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4266.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4303.7,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4338.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4366.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4393.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4423.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4456.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4485.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4514.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4544.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4576.7,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4613.8,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4647.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4681.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4713.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4751.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4785.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4820.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4854.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4890.8,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4920.7,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4956.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 4993.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5025.7,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5080.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5113.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5148.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5179.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5211.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5244.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5272.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5307.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5345.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5379.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5411.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5444.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5481.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5519.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5552.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5581.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5617.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5655.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5685.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5711.8,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5745.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5781.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5809.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5843.7,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5874.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5910.8,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5940.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 5977.5,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6005.6,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6032.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6069.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6103.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6135.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6162.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6199.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6232.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6263.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6299.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6330.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6359.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6395.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6428.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6456.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6493.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6528.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6556.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6586.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6613.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6641.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6670.8,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6701.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6736.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6764.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6798.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6833.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6867.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6900.8,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6929.5,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6961.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 6996.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7034.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7071.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7108.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7142.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7180.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7213.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7247.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7275.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7310.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7348.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7378.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7416.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7445.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7475.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7512.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7542.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7577.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7615.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7643.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7677.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7714.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7750.8,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7779.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7813.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7847.2,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7881.8,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7918.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7954.0,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 7984.9,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    },
+    {
+      "t_ms": 8021.1,
+      "status": 409,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "session_moved"
+      }
+    }
+  ],
+  "first_non_200_after_revoke": {
+    "t_ms": 85.3,
+    "status": 409,
+    "ok": false,
+    "rows": null,
+    "error": {
+      "code": "placement_unavailable",
+      "retry_allowed": true
+    }
+  },
+  "worker_state_before": {
+    "binding": {
+      "authority_term": 1,
+      "branch_incarnation": 1,
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 1,
+      "grant_id": "0961508051558830e2e113fdbd3606a9",
+      "lease_id": "8db42c4c00959322e0e91e25b5ee5284",
+      "renewal_sequence": 1,
+      "role": "writer",
+      "root_incarnation": "cede575a7e3f235562cc012066ed66a93168bf1f211a757e9fc8c53261ef8c31",
+      "worker_id": "worker-a"
+    },
+    "database": {
+      "branch": "main",
+      "namespace": {
+        "database": "demo",
+        "tenant": "local_default"
+      }
+    },
+    "epoch": 1,
+    "mode": "writer",
+    "remaining_ttl_ms": 17124
+  },
+  "worker_state_after": {
+    "binding": {
+      "authority_term": 1,
+      "branch_incarnation": 1,
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 3,
+      "grant_id": "52d8950a0d308a06be2b86abc5aed1af",
+      "lease_id": "fc23d2a81bb03ea6e466ce84788b8418",
+      "renewal_sequence": 0,
+      "role": "writer",
+      "root_incarnation": "cede575a7e3f235562cc012066ed66a93168bf1f211a757e9fc8c53261ef8c31",
+      "worker_id": "worker-a"
+    },
+    "database": {
+      "branch": "main",
+      "namespace": {
+        "database": "demo",
+        "tenant": "local_default"
+      }
+    },
+    "epoch": 3,
+    "mode": "writer",
+    "remaining_ttl_ms": 21443
+  },
+  "authority_before": {
+    "epoch": 1,
+    "mode": "writer",
+    "binding": {
+      "authority_term": 1,
+      "branch_incarnation": 1,
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 1,
+      "grant_id": "0961508051558830e2e113fdbd3606a9",
+      "lease_id": "8db42c4c00959322e0e91e25b5ee5284",
+      "renewal_sequence": 1,
+      "role": "writer",
+      "root_incarnation": "cede575a7e3f235562cc012066ed66a93168bf1f211a757e9fc8c53261ef8c31",
+      "worker_id": "worker-a"
+    }
+  },
+  "authority_after": {
+    "epoch": 3,
+    "mode": "writer",
+    "binding": {
+      "authority_term": 1,
+      "branch_incarnation": 1,
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 3,
+      "grant_id": "52d8950a0d308a06be2b86abc5aed1af",
+      "lease_id": "fc23d2a81bb03ea6e466ce84788b8418",
+      "renewal_sequence": 0,
+      "role": "writer",
+      "root_incarnation": "cede575a7e3f235562cc012066ed66a93168bf1f211a757e9fc8c53261ef8c31",
+      "worker_id": "worker-a"
+    }
+  },
+  "open_after": {
+    "status": 200,
+    "ok": true,
+    "error": null
+  },
+  "write_after": {
+    "status": 409,
+    "ok": false,
+    "error": {
+      "code": "session_moved"
+    },
+    "body": {
+      "error": {
+        "code": "session_moved"
+      },
+      "ok": false,
+      "request_id": "ae05047b3fe74963b60ab018cd82b16f",
+      "result": null,
+      "version": 1
+    }
+  },
+  "close_error": null,
+  "signals": {
+    "audit_chain": {
+      "records": 1145,
+      "first_sequence": 1,
+      "last_sequence": 1145,
+      "sequence_gaps": [],
+      "previous_mismatches": [],
+      "tail_hash": "11b951745953d8d54e7600cd2205edbce780f0735d6cc277ba39276f6bf5812d",
+      "per_file": [
+        {
+          "file": "events.json",
+          "records": 1145
+        }
+      ],
+      "head_equals_tail": true,
+      "next_expected_sequence": 1146
+    },
+    "journal_lines": 1764,
+    "cache": {
+      "path": "/private/tmp/r82/r82v/s2c-f-50/run/cache-a",
+      "exists": true,
+      "files": 2,
+      "digest": "55da01df885291417ac97a0b7e28eaab62ebb75cd8096dd4af18aa0d8a341bdf",
+      "max_mtime_ns": 1794121726457278998,
+      "entries": [
+        {
+          "rel": "dcb01a8fab14b41bc1f99be6202bc90851ea6326824109bc0049cb358b93f6ea/.peri-loom.lock",
+          "size": 0,
+          "mtime_ns": 1794121697831248581
+        },
+        {
+          "rel": "dcb01a8fab14b41bc1f99be6202bc90851ea6326824109bc0049cb358b93f6ea/segments/dc75f9d2d6fe412adea42ea1d6b6a48629629e8a8f353bb0e3711dcfc24626b6.seg",
+          "size": 131072,
+          "mtime_ns": 1794121726457278998
+        }
+      ]
+    },
+    "platform_state": {
+      "path": "/private/tmp/r82/r82v/s2c-f-50/run/platform",
+      "exists": true,
+      "files": 5,
+      "digest": "ac745ca0bafd483c98475346f78b139fc5f149501921f6a97498738913929aeb",
+      "max_mtime_ns": 1794121726465187419,
+      "entries": [
+        {
+          "rel": "operations/journal",
+          "size": 1895878,
+          "mtime_ns": 1794121726465187419
+        },
+        {
+          "rel": "operations/journal.lock",
+          "size": 0,
+          "mtime_ns": 1794121697416363416
+        },
+        {
+          "rel": "state.json",
+          "size": 2937,
+          "mtime_ns": 1794121698423738320
+        },
+        {
+          "rel": "state.json.floor",
+          "size": 105,
+          "mtime_ns": 1794121698433675170
+        },
+        {
+          "rel": "state.json.lock",
+          "size": 0,
+          "mtime_ns": 1794121697387305289
+        }
+      ]
+    },
+    "metrics": {
+      "session_seats": 1,
+      "active_permits": 0,
+      "unknown_held_permits": 0,
+      "deferred_durability": {
+        "enqueued_total": 20,
+        "inline_total": 0,
+        "maximum": 4096,
+        "pending": 0,
+        "pending_max": 5,
+        "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+      },
+      "deferred_session_close": {
+        "enqueued_total": 0,
+        "failed_total": 0,
+        "flushed_total": 0,
+        "inline_total": 0,
+        "maximum": 256,
+        "pending": 0,
+        "pending_max": 0,
+        "per_database_maximum": 4,
+        "retried_total": 0,
+        "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+        "unresolved_total": 0
+      },
+      "audit": {
+        "admitted_by_class": {
+          "completion": 0,
+          "rejection": 0,
+          "request": 0
+        },
+        "admitted_bytes": 0,
+        "admitted_bytes_by_class": {
+          "completion": 0,
+          "rejection": 0,
+          "request": 0
+        },
+        "admitted_count": 0,
+        "dropped_by_class": {
+          "completion": 0,
+          "rejection": 0,
+          "request": 0
+        },
+        "dropped_semantics": "records refused before admission; accepted records are never dropped",
+        "dropped_total": 0,
+        "durability_source": "audit_file_v1",
+        "fsync_count": 1144,
+        "fsync_ns_max": 20304083,
+        "fsync_ns_total": 4345205705,
+        "fsync_scope": "audit_file",
+        "head_checkpoint_attempts_total": 35,
+        "head_checkpoint_failures_total": 0,
+        "head_checkpoint_in_progress": false,
+        "head_checkpoint_ns_total": 705394419,
+        "in_flight_count": 0,
+        "limits": {
+          "completion_bytes": 4194304,
+          "completion_slot_bytes": 4096,
+          "completion_slots": 1024,
+          "queue_bytes": 8388608,
+          "queue_count": 4096,
+          "rejection_bytes": 524288,
+          "rejection_count": 256,
+          "request_bytes": 2097152,
+          "request_count": 1024
+        },
+        "observed_admitted_bytes_max": 4096,
+        "observed_admitted_max": 1,
+        "queue_age_ms": 0,
+        "queue_bytes": 0,
+        "queue_count": 0,
+        "reserved_completion_bytes": 0,
+        "reserved_completion_slots": 0
+      },
+      "state_operation_cost": {
+        "operation_commits_total": 1763,
+        "operation_index_entries_total": 0,
+        "operation_index_rebuilds_total": 1,
+        "operation_journal_appends_total": 1763,
+        "operation_journal_assemble_ns_total": 735969,
+        "operation_journal_batch_limit": 32,
+        "operation_journal_batch_max": 1,
+        "operation_journal_coalesced_total": 0,
+        "operation_journal_compact_record_limit": 4096,
+        "operation_journal_compaction_failures_total": 0,
+        "operation_journal_compaction_max_ns": 0,
+        "operation_journal_compaction_ns_total": 0,
+        "operation_journal_compaction_snapshot_ns_total": 0,
+        "operation_journal_compaction_sync_ns_total": 0,
+        "operation_journal_compaction_truncate_ns_total": 0,
+        "operation_journal_compactions_total": 0,
+        "operation_journal_encode_ns_total": 45733329,
+        "operation_journal_maximum_bytes": 8388608,
+        "operation_journal_ordered_total": 1763,
+        "operation_journal_queue_limit": 256,
+        "operation_journal_queue_max": 1,
+        "operation_journal_queued": 0,
+        "operation_journal_records": 1763,
+        "operation_journal_sync_ns_total": 6925040787,
+        "operation_journal_syncs_total": 1763,
+        "operation_journal_verify_ns_total": 18165798,
+        "operation_journal_wait_max_ns": 7191958,
+        "operation_journal_wait_ns_total": 7348034,
+        "operation_journal_witness_ns_total": 32100597,
+        "operation_journal_write_ns_total": 125748361,
+        "state_lock_wait_max_ns": 6209,
+        "state_lock_wait_ns_total": 536837,
+        "state_lock_waits_total": 6722
+      },
+      "operation_settle": {
+        "exhausted_total": 0,
+        "refusal_values": [
+          "queue_full",
+          "state_closed",
+          "state_uncertain",
+          "state_frozen",
+          "operation_refused",
+          "other"
+        ],
+        "refused_total": {},
+        "retry_budget_ms": 300,
+        "retry_success_total": 0,
+        "retry_total": 0,
+        "semantics": "only a local journal queue refusal before any write is retried; the SQL call is never replayed and no lock is held across a backoff"
+      },
+      "rejected_requests_total": 9,
+      "rejection_reasons_total": {
+        "placement_unavailable": 9
+      }
+    },
+    "worker_metrics": {
+      "sessions": 0,
+      "retirement": {
+        "available": true,
+        "instances": [
+          {
+            "available": true,
+            "cleanup_active": false,
+            "io": {
+              "callback_tracking": "synchronous_callbacks_included_in_operations",
+              "native_dispatch_disabled": false,
+              "pending_native_operations": 0
+            },
+            "live_connections": 1,
+            "live_engines": 1,
+            "pending_retained_statements": 0,
+            "quarantined": false,
+            "retained_connections": 0,
+            "retained_engines": 0,
+            "sampled_after_us": 4
+          }
+        ],
+        "native_instances": 1,
+        "pending_io": 0,
+        "pending_statements": 0,
+        "quarantine_tombstones": 0,
+        "quarantined_databases": 0,
+        "quarantined_live_databases": 0,
+        "retained_connections": 0,
+        "retained_engines": 0,
+        "retiring_databases": 0,
+        "sampled_after_us": 13,
+        "sampling": "non_atomic_read_only; http_inflight_and_control_lane_include_this_metrics_rpc; pending_io_counts_native_dispatch_including_synchronous_callbacks_not_remote_network_requests; retained_counts_are_quarantined_native_refs; not_completion_proof"
+      },
+      "ownership_failures": []
+    }
+  },
+  "signals_late": {
+    "audit_chain": {
+      "records": 1145,
+      "first_sequence": 1,
+      "last_sequence": 1145,
+      "sequence_gaps": [],
+      "previous_mismatches": [],
+      "tail_hash": "11b951745953d8d54e7600cd2205edbce780f0735d6cc277ba39276f6bf5812d",
+      "per_file": [
+        {
+          "file": "events.json",
+          "records": 1145
+        }
+      ],
+      "head_equals_tail": true,
+      "next_expected_sequence": 1146
+    },
+    "journal_lines": 1764,
+    "cache": {
+      "path": "/private/tmp/r82/r82v/s2c-f-50/run/cache-a",
+      "exists": true,
+      "files": 2,
+      "digest": "55da01df885291417ac97a0b7e28eaab62ebb75cd8096dd4af18aa0d8a341bdf",
+      "max_mtime_ns": 1794121726457278998,
+      "entries": [
+        {
+          "rel": "dcb01a8fab14b41bc1f99be6202bc90851ea6326824109bc0049cb358b93f6ea/.peri-loom.lock",
+          "size": 0,
+          "mtime_ns": 1794121697831248581
+        },
+        {
+          "rel": "dcb01a8fab14b41bc1f99be6202bc90851ea6326824109bc0049cb358b93f6ea/segments/dc75f9d2d6fe412adea42ea1d6b6a48629629e8a8f353bb0e3711dcfc24626b6.seg",
+          "size": 131072,
+          "mtime_ns": 1794121726457278998
+        }
+      ]
+    },
+    "platform_state": {
+      "path": "/private/tmp/r82/r82v/s2c-f-50/run/platform",
+      "exists": true,
+      "files": 5,
+      "digest": "ac745ca0bafd483c98475346f78b139fc5f149501921f6a97498738913929aeb",
+      "max_mtime_ns": 1794121726465187419,
+      "entries": [
+        {
+          "rel": "operations/journal",
+          "size": 1895878,
+          "mtime_ns": 1794121726465187419
+        },
+        {
+          "rel": "operations/journal.lock",
+          "size": 0,
+          "mtime_ns": 1794121697416363416
+        },
+        {
+          "rel": "state.json",
+          "size": 2937,
+          "mtime_ns": 1794121698423738320
+        },
+        {
+          "rel": "state.json.floor",
+          "size": 105,
+          "mtime_ns": 1794121698433675170
+        },
+        {
+          "rel": "state.json.lock",
+          "size": 0,
+          "mtime_ns": 1794121697387305289
+        }
+      ]
+    },
+    "metrics": {
+      "session_seats": 1,
+      "active_permits": 0,
+      "unknown_held_permits": 0,
+      "deferred_durability": {
+        "enqueued_total": 20,
+        "inline_total": 0,
+        "maximum": 4096,
+        "pending": 0,
+        "pending_max": 5,
+        "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+      },
+      "deferred_session_close": {
+        "enqueued_total": 0,
+        "failed_total": 0,
+        "flushed_total": 0,
+        "inline_total": 0,
+        "maximum": 256,
+        "pending": 0,
+        "pending_max": 0,
+        "per_database_maximum": 4,
+        "retried_total": 0,
+        "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+        "unresolved_total": 0
+      },
+      "audit": {
+        "admitted_by_class": {
+          "completion": 0,
+          "rejection": 0,
+          "request": 0
+        },
+        "admitted_bytes": 0,
+        "admitted_bytes_by_class": {
+          "completion": 0,
+          "rejection": 0,
+          "request": 0
+        },
+        "admitted_count": 0,
+        "dropped_by_class": {
+          "completion": 0,
+          "rejection": 0,
+          "request": 0
+        },
+        "dropped_semantics": "records refused before admission; accepted records are never dropped",
+        "dropped_total": 0,
+        "durability_source": "audit_file_v1",
+        "fsync_count": 1144,
+        "fsync_ns_max": 20304083,
+        "fsync_ns_total": 4345205705,
+        "fsync_scope": "audit_file",
+        "head_checkpoint_attempts_total": 35,
+        "head_checkpoint_failures_total": 0,
+        "head_checkpoint_in_progress": false,
+        "head_checkpoint_ns_total": 705394419,
+        "in_flight_count": 0,
+        "limits": {
+          "completion_bytes": 4194304,
+          "completion_slot_bytes": 4096,
+          "completion_slots": 1024,
+          "queue_bytes": 8388608,
+          "queue_count": 4096,
+          "rejection_bytes": 524288,
+          "rejection_count": 256,
+          "request_bytes": 2097152,
+          "request_count": 1024
+        },
+        "observed_admitted_bytes_max": 4096,
+        "observed_admitted_max": 1,
+        "queue_age_ms": 0,
+        "queue_bytes": 0,
+        "queue_count": 0,
+        "reserved_completion_bytes": 0,
+        "reserved_completion_slots": 0
+      },
+      "state_operation_cost": {
+        "operation_commits_total": 1763,
+        "operation_index_entries_total": 0,
+        "operation_index_rebuilds_total": 1,
+        "operation_journal_appends_total": 1763,
+        "operation_journal_assemble_ns_total": 735969,
+        "operation_journal_batch_limit": 32,
+        "operation_journal_batch_max": 1,
+        "operation_journal_coalesced_total": 0,
+        "operation_journal_compact_record_limit": 4096,
+        "operation_journal_compaction_failures_total": 0,
+        "operation_journal_compaction_max_ns": 0,
+        "operation_journal_compaction_ns_total": 0,
+        "operation_journal_compaction_snapshot_ns_total": 0,
+        "operation_journal_compaction_sync_ns_total": 0,
+        "operation_journal_compaction_truncate_ns_total": 0,
+        "operation_journal_compactions_total": 0,
+        "operation_journal_encode_ns_total": 45733329,
+        "operation_journal_maximum_bytes": 8388608,
+        "operation_journal_ordered_total": 1763,
+        "operation_journal_queue_limit": 256,
+        "operation_journal_queue_max": 1,
+        "operation_journal_queued": 0,
+        "operation_journal_records": 1763,
+        "operation_journal_sync_ns_total": 6925040787,
+        "operation_journal_syncs_total": 1763,
+        "operation_journal_verify_ns_total": 18165798,
+        "operation_journal_wait_max_ns": 7191958,
+        "operation_journal_wait_ns_total": 7348034,
+        "operation_journal_witness_ns_total": 32100597,
+        "operation_journal_write_ns_total": 125748361,
+        "state_lock_wait_max_ns": 6209,
+        "state_lock_wait_ns_total": 537463,
+        "state_lock_waits_total": 6724
+      },
+      "operation_settle": {
+        "exhausted_total": 0,
+        "refusal_values": [
+          "queue_full",
+          "state_closed",
+          "state_uncertain",
+          "state_frozen",
+          "operation_refused",
+          "other"
+        ],
+        "refused_total": {},
+        "retry_budget_ms": 300,
+        "retry_success_total": 0,
+        "retry_total": 0,
+        "semantics": "only a local journal queue refusal before any write is retried; the SQL call is never replayed and no lock is held across a backoff"
+      },
+      "rejected_requests_total": 9,
+      "rejection_reasons_total": {
+        "placement_unavailable": 9
+      }
+    },
+    "worker_metrics": {
+      "sessions": 0,
+      "retirement": {
+        "available": true,
+        "instances": [
+          {
+            "available": true,
+            "cleanup_active": false,
+            "io": {
+              "callback_tracking": "synchronous_callbacks_included_in_operations",
+              "native_dispatch_disabled": false,
+              "pending_native_operations": 0
+            },
+            "live_connections": 1,
+            "live_engines": 1,
+            "pending_retained_statements": 0,
+            "quarantined": false,
+            "retained_connections": 0,
+            "retained_engines": 0,
+            "sampled_after_us": 2
+          }
+        ],
+        "native_instances": 1,
+        "pending_io": 0,
+        "pending_statements": 0,
+        "quarantine_tombstones": 0,
+        "quarantined_databases": 0,
+        "quarantined_live_databases": 0,
+        "retained_connections": 0,
+        "retained_engines": 0,
+        "retiring_databases": 0,
+        "sampled_after_us": 9,
+        "sampling": "non_atomic_read_only; http_inflight_and_control_lane_include_this_metrics_rpc; pending_io_counts_native_dispatch_including_synchronous_callbacks_not_remote_network_requests; retained_counts_are_quarantined_native_refs; not_completion_proof"
+      },
+      "ownership_failures": []
+    }
+  },
+  "quiet": {
+    "deferred_pending": 0,
+    "deferred_inline": 0,
+    "close_pending": 0,
+    "audit_queue": 0,
+    "audit_in_flight": 0
+  },
+  "quiet_late": {
+    "deferred_pending": 0,
+    "deferred_inline": 0,
+    "close_pending": 0,
+    "audit_queue": 0,
+    "audit_in_flight": 0
+  },
+  "metrics_before": {
+    "session_seats": 1,
+    "active_permits": 0,
+    "unknown_held_permits": 0,
+    "deferred_durability": {
+      "enqueued_total": 18,
+      "inline_total": 0,
+      "maximum": 4096,
+      "pending": 0,
+      "pending_max": 5,
+      "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+    },
+    "deferred_session_close": {
+      "enqueued_total": 0,
+      "failed_total": 0,
+      "flushed_total": 0,
+      "inline_total": 0,
+      "maximum": 256,
+      "pending": 0,
+      "pending_max": 0,
+      "per_database_maximum": 4,
+      "retried_total": 0,
+      "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+      "unresolved_total": 0
+    }
+  },
+  "audit_chain_before": {
+    "records": 903,
+    "first_sequence": 1,
+    "last_sequence": 903,
+    "sequence_gaps": [],
+    "previous_mismatches": [],
+    "tail_hash": "e3a441bf55bf5aa07a7f0f65b9ebfbc23d2cdfb6a1f6e4c4fc8524a987ddd80d",
+    "per_file": [
+      {
+        "file": "events.json",
+        "records": 903
+      }
+    ],
+    "head_equals_tail": true,
+    "next_expected_sequence": 904
+  },
+  "audit_chain_after": {
+    "records": 1145,
+    "first_sequence": 1,
+    "last_sequence": 1145,
+    "sequence_gaps": [],
+    "previous_mismatches": [],
+    "tail_hash": "11b951745953d8d54e7600cd2205edbce780f0735d6cc277ba39276f6bf5812d",
+    "per_file": [
+      {
+        "file": "events.json",
+        "records": 1145
+      }
+    ],
+    "head_equals_tail": true,
+    "next_expected_sequence": 1146
+  },
+  "journal_new_records": [
+    {
+      "key": "local_default/demo2/main/90486151464c65cb75ffe079a564db69",
+      "action": "open",
+      "state": "terminal",
+      "business_outcome": "completed",
+      "may_have_committed": false,
+      "execution_completed": false,
+      "execution_proven": true,
+      "ambiguous": false,
+      "decision": null,
+      "cleanup_outcome": "pending"
+    },
+    {
+      "key": "local_default/demo2/main/15db69b1f47ae2e08dc3d8d6d45bdd9a",
+      "action": "close",
+      "state": "terminal",
+      "business_outcome": "not_applicable",
+      "may_have_committed": false,
+      "execution_completed": false,
+      "execution_proven": true,
+      "ambiguous": false,
+      "decision": null,
+      "cleanup_outcome": "completed"
+    },
+    {
+      "key": "local_default/demo2/main/90486151464c65cb75ffe079a564db69",
+      "action": "open",
+      "state": "terminal",
+      "business_outcome": "completed",
+      "may_have_committed": false,
+      "execution_completed": false,
+      "execution_proven": true,
+      "ambiguous": false,
+      "decision": null,
+      "cleanup_outcome": "completed"
+    },
+    {
+      "key": "local_default/demo/main/ba78b6ced6eaf8ad0790770f0b0a68d3",
+      "action": "open",
+      "state": "terminal",
+      "business_outcome": "completed",
+      "may_have_committed": false,
+      "execution_completed": false,
+      "execution_proven": true,
+      "ambiguous": false,
+      "decision": null,
+      "cleanup_outcome": "pending"
+    },
+    {
+      "key": "local_default/demo/main/019ec2319af680628926a81d9a347da0",
+      "action": "close",
+      "state": "terminal",
+      "business_outcome": "not_applicable",
+      "may_have_committed": false,
+      "execution_completed": false,
+      "execution_proven": true,
+      "ambiguous": false,
+      "decision": null,
+      "cleanup_outcome": "completed"
+    },
+    {
+      "key": "local_default/demo/main/1bd25b873bdbd2d5e80cdd100690722e",
+      "action": "open",
+      "state": "terminal",
+      "business_outcome": "completed",
+      "may_have_committed": false,
+      "execution_completed": false,
+      "execution_proven": true,
+      "ambiguous": false,
+      "decision": null,
+      "cleanup_outcome": "completed"
+    }
+  ],
+  "second_database": {
+    "database": {
+      "namespace": {
+        "tenant": "local_default",
+        "database": "demo2"
+      },
+      "branch": "main"
+    },
+    "status": 200,
+    "ok": true,
+    "error": null,
+    "authority": {
+      "binding": {
+        "authority_term": 1,
+        "branch_incarnation": 1,
+        "database": {
+          "branch": "main",
+          "namespace": {
+            "database": "demo2",
+            "tenant": "local_default"
+          }
+        },
+        "epoch": 2,
+        "grant_id": "16dbfd2d0a8cab96813da21ccf31196c",
+        "lease_id": "9261d9597a77bfd01db46a7f9fb86efe",
+        "renewal_sequence": 1,
+        "role": "writer",
+        "root_incarnation": "957cbeae2c8a0b87e998b93c49d3802e3b9082f0d1b1b572f2b0fbcae2993d3e",
+        "worker_id": "worker-b"
+      },
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo2",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 2,
+      "mode": "writer",
+      "remaining_ttl_ms": 17180
+    },
+    "read": {
+      "status": 200,
+      "rows": 201
+    }
+  },
+  "second_database_before_trace": {
+    "trace_lines": 264,
+    "polled": 256,
+    "ok": 256,
+    "revoked": 0,
+    "mismatch": 0,
+    "revoked_lines": []
+  },
+  "second_database_after": {
+    "read": {
+      "status": 200,
+      "rows": 201
+    },
+    "error": null,
+    "worker_trace": {
+      "trace_lines": 387,
+      "polled": 379,
+      "ok": 379,
+      "revoked": 0,
+      "mismatch": 0,
+      "revoked_lines": []
+    }
+  },
+  "sink_window": {
+    "commands": {
+      "close_session": 1,
+      "get": 443,
+      "get_database_state": 120,
+      "open_session": 1,
+      "validate_lease": 5
+    },
+    "get_database_state": {
+      "ok": 119,
+      "rejected": 1
+    },
+    "get_database_state_durations": {
+      "count": 119,
+      "min": 1844584.0,
+      "p50": 5929791.0,
+      "p90": 8172834.0,
+      "p95": 9390417.0,
+      "p99": 12012583.0,
+      "max": 18776083.0,
+      "mean": 5890404.764705882
+    },
+    "validate_session": 0,
+    "validate_lease": 5
+  },
+  "redaction": {
+    "filtered_fields": 0,
+    "names": []
+  }
+}

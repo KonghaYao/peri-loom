@@ -1,0 +1,120 @@
+{
+  "binary": "/private/tmp/r82/bin/worker-r82-cand",
+  "values": [
+    {
+      "injected": "49",
+      "exited_within_observation": true,
+      "exit_code": 1,
+      "observed_seconds": 0.0,
+      "trace_lines": [],
+      "interval_error": false,
+      "range_error": true,
+      "lease_revalidation_lines": 0,
+      "stderr_head": "PERI_LEASE_REVALIDATE_INTERVAL_MS must be 0 (disabled) or within [50, 30000], got 49"
+    },
+    {
+      "injected": "30001",
+      "exited_within_observation": true,
+      "exit_code": 1,
+      "observed_seconds": 0.0,
+      "trace_lines": [],
+      "interval_error": false,
+      "range_error": true,
+      "lease_revalidation_lines": 0,
+      "stderr_head": "PERI_LEASE_REVALIDATE_INTERVAL_MS must be 0 (disabled) or within [50, 30000], got 30001"
+    },
+    {
+      "injected": "abc",
+      "exited_within_observation": true,
+      "exit_code": 1,
+      "observed_seconds": 0.0,
+      "trace_lines": [],
+      "interval_error": true,
+      "range_error": false,
+      "lease_revalidation_lines": 0,
+      "stderr_head": "PERI_LEASE_REVALIDATE_INTERVAL_MS must be an integer number of milliseconds, got \"abc\": invalid digit found in string"
+    },
+    {
+      "injected": "-1",
+      "exited_within_observation": true,
+      "exit_code": 1,
+      "observed_seconds": 0.0,
+      "trace_lines": [],
+      "interval_error": true,
+      "range_error": false,
+      "lease_revalidation_lines": 0,
+      "stderr_head": "PERI_LEASE_REVALIDATE_INTERVAL_MS must be an integer number of milliseconds, got \"-1\": invalid digit found in string"
+    },
+    {
+      "injected": "",
+      "exited_within_observation": true,
+      "exit_code": 1,
+      "observed_seconds": 0.0,
+      "trace_lines": [],
+      "interval_error": true,
+      "range_error": false,
+      "lease_revalidation_lines": 0,
+      "stderr_head": "PERI_LEASE_REVALIDATE_INTERVAL_MS must be an integer number of milliseconds, got \"\": cannot parse integer from empty string"
+    },
+    {
+      "injected": "0",
+      "exited_within_observation": false,
+      "exit_code": -9,
+      "observed_seconds": 2.5,
+      "trace_lines": [],
+      "interval_error": false,
+      "range_error": false,
+      "lease_revalidation_lines": 0,
+      "stderr_head": ""
+    },
+    {
+      "injected": "50",
+      "exited_within_observation": false,
+      "exit_code": -9,
+      "observed_seconds": 2.5,
+      "trace_lines": [
+        "NATIVE_LEASE_REVALIDATE pass=1 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=7",
+        "NATIVE_LEASE_REVALIDATE pass=2 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=11",
+        "NATIVE_LEASE_REVALIDATE pass=3 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=16",
+        "NATIVE_LEASE_REVALIDATE pass=4 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=13",
+        "NATIVE_LEASE_REVALIDATE pass=5 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=13",
+        "NATIVE_LEASE_REVALIDATE pass=6 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=11",
+        "NATIVE_LEASE_REVALIDATE pass=7 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=11",
+        "NATIVE_LEASE_REVALIDATE pass=8 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=12",
+        "NATIVE_LEASE_REVALIDATE pass=9 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=12",
+        "NATIVE_LEASE_REVALIDATE pass=10 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=16",
+        "NATIVE_LEASE_REVALIDATE pass=11 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=9",
+        "NATIVE_LEASE_REVALIDATE pass=12 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=12",
+        "NATIVE_LEASE_REVALIDATE pass=13 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=20",
+        "NATIVE_LEASE_REVALIDATE pass=14 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=13",
+        "NATIVE_LEASE_REVALIDATE pass=15 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=13",
+        "NATIVE_LEASE_REVALIDATE pass=16 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=8",
+        "NATIVE_LEASE_REVALIDATE pass=17 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=8",
+        "NATIVE_LEASE_REVALIDATE pass=18 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=9",
+        "NATIVE_LEASE_REVALIDATE pass=19 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=14",
+        "NATIVE_LEASE_REVALIDATE pass=20 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=14",
+        "NATIVE_LEASE_REVALIDATE pass=21 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=15",
+        "NATIVE_LEASE_REVALIDATE pass=22 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=12",
+        "NATIVE_LEASE_REVALIDATE pass=23 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=14",
+        "NATIVE_LEASE_REVALIDATE pass=24 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=15"
+      ],
+      "interval_error": false,
+      "range_error": false,
+      "lease_revalidation_lines": 0,
+      "stderr_head": "NATIVE_LEASE_REVALIDATE pass=1 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=7\nNATIVE_LEASE_REVALIDATE pass=2 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=11\nNATIVE_LEASE_REVALIDATE pass=3 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=16\nNATIVE_LEASE_REVALIDATE pass=4 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=13\nNATIVE_LEASE_REVALIDATE pass=5 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=13\nNATIVE_LEASE_REVALIDATE pass=6 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=11\nNATIVE_LEASE_REVALIDATE pass=7 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=11\nNATIVE_LEASE_REVALIDATE pass=8 interval_ms=50 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=12"
+    },
+    {
+      "injected": "30000",
+      "exited_within_observation": false,
+      "exit_code": -9,
+      "observed_seconds": 2.5,
+      "trace_lines": [
+        "NATIVE_LEASE_REVALIDATE pass=1 interval_ms=30000 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=10"
+      ],
+      "interval_error": false,
+      "range_error": false,
+      "lease_revalidation_lines": 0,
+      "stderr_head": "NATIVE_LEASE_REVALIDATE pass=1 interval_ms=30000 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=10"
+    }
+  ]
+}

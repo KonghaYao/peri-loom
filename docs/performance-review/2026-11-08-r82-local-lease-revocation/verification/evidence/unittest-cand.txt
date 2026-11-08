@@ -1,0 +1,28 @@
+project stopped: listener unavailable before startup; release the occupied port and retry the original configuration
+FF..............
+======================================================================
+FAIL: test_cli_flag_pins_fresh_launch (test_dev_sql_observer.ObserverTests.test_cli_flag_pins_fresh_launch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/r82/cand-src/prototypes/v1/platform/test_dev_sql_observer.py", line 267, in test_cli_flag_pins_fresh_launch
+    self.assertEqual(dev.main(), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_default_off_cannot_reopen_without_stop_proofs (test_dev_sql_observer.ObserverTests.test_default_off_cannot_reopen_without_stop_proofs)
+----------------------------------------------------------------------
+RuntimeError: clean launcher terminal proof missing or invalid
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/private/tmp/r82/cand-src/prototypes/v1/platform/test_dev_sql_observer.py", line 69, in test_default_off_cannot_reopen_without_stop_proofs
+    with self.assertRaisesRegex(RuntimeError, "proof set incomplete"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "proof set incomplete" does not match "clean launcher terminal proof missing or invalid"
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.033s
+
+FAILED (failures=2)

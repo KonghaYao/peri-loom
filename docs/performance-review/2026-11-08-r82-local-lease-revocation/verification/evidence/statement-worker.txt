@@ -1,0 +1,17 @@
+tests/import_control_cli.rs
+tests/p4_remote.rs
+tests/p4_session_lifecycle.rs
+tests/p6_encryption_support.rs
+tests/p6_observability.rs
+test write_cursor_without_returning_reports_counts_and_no_rows ... ok
+test read_cursor_continues_one_native_statement_beyond_aggregate_row_budget ... ok
+test statement_result_carries_engine_counters_and_duration ... ok
+test write_cursor_enforces_byte_budget_across_pages_and_aborts ... ok
+test write_cursor_invalid_page_size_aborts_without_confirming_rows ... ok
+test write_cursor_returns_twelve_thousand_rows_with_final_native_counts ... ok
+test write_cursor_rejects_read_only_role_and_read_cursor_sql ... ok
+{"event":"native_sql_rejected","action":"query","request_id":"statement-test","cause_class":"duration_budget","execution_completed":false,"native_cause_class":"duration_budget","unix_ms":1794123067978}
+test write_cursor_early_close_aborts_without_committing_and_releases_owner ... ok
+
+test result: ok. 48 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 22.25s
+

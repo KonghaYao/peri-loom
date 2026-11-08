@@ -1,0 +1,1 @@
+{"launcher_stop": {"outcome": "unclean", "reason": "worker-a exited without a clean proof", "terminal_proof_written": null, "unresolved_operations": "not_verified"}, "launcher_stop_present": true}

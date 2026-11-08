@@ -1,0 +1,332 @@
+{
+  "frozen": {
+    "criteria_sha256": "fc70e8ff6f0d2bf1c985ef47225ff00c0d3830b5cebb671d389694e5450c96a4",
+    "freeze_txt_sha256": "36ba446fea2a16fdb31dd127b0f01d198752f796539dc04e28fd9803128d243f",
+    "base_commit": "5f811433645010a352444c1101f255721a873c5e",
+    "candidate_commit": "e5607b143ec2101628c7972a680a6362c9869965",
+    "worktree_head": "d3888e881edaa2ab2d732d211f26ac60af327a8a"
+  },
+  "instrumentation": {
+    "native_gate_trace": true,
+    "diag_slow": true,
+    "diag_rpc_link_verified": true,
+    "diag_rpc_link_evidence": "worker stderr sink `diag/rust-slow-<pid>.jsonl` contains `event=authority_rpc_link` rows in every Gate 0 stack; the get_database_state count matches the trace `polled` sum exactly in G0-1/G0-2.",
+    "note": "PERI_DIAG_RPC_LINK only takes effect with PERI_DIAG_SLOW=1 and PERI_DIAG_DIR set (verified: without the sink directory dev.py refuses the non-private directory, which is how the first s1 stack failed)."
+  },
+  "items": [
+    {
+      "id": "G0-1",
+      "status": "PASS",
+      "layer": "E2E (s1-f-1000b, interval=1000, worker-a)",
+      "assertions": [
+        {
+          "text": "NATIVE_LEASE_REVALIDATE 行数 ≥ 8（窗口 ≥10×interval）",
+          "observed": "idle 窗口 32.006 s 内 33 行",
+          "pass": true
+        },
+        {
+          "text": "pass 从 1 起严格 +1，无缺号/重复（全日志，不只窗口）",
+          "observed": "worker-a.log 全部 281 行 pass=1..281，连续；interval_ms 全部 1000",
+          "pass": true
+        },
+        {
+          "text": "相邻汇总行间隔 ∈ [775, 1600] ms（interval=1000）",
+          "observed": "32 个间隔：min 846 / 中位 964 / max 1086 ms（用每个 pass 对应的 get_database_state ts_unix_ms 作时间戳代理，见 env.md D7）",
+          "pass": true
+        },
+        {
+          "text": "每行 interval_ms 等于注入值",
+          "observed": "全部 1000",
+          "pass": true
+        },
+        {
+          "text": "每行含全部 9 个字段且字段名逐字匹配",
+          "observed": "解析器对 281 行全部匹配 pass/interval/polled/skipped/ok/revoked/mismatch/errors/elapsed_us",
+          "pass": true
+        },
+        {
+          "text": "FAIL 条件：出现 pass_failed 行",
+          "observed": "0 行",
+          "pass": true
+        },
+        {
+          "text": "FAIL 条件：任何间隔短于 0.775×interval",
+          "observed": "min 846 ms ≥ 775 ms",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "gate0/evidence/g0-1-f-window.json"
+      ],
+      "deviation": "时间戳代理（trace 行无时间戳），见 env.md D7；物理上两个 worker，只取持有目标库的 worker-a（D3）。"
+    },
+    {
+      "id": "G0-2",
+      "status": "PASS",
+      "layer": "E2E (s1-f-1000b F 臂 + s5-a A 臂)",
+      "assertions": [
+        {
+          "text": "窗口内 get_database_state 事件数 = 所有汇总行 polled 之和（±10%）",
+          "observed": "idle：get_database_state 33，polled 之和 33，偏差 0%",
+          "pass": true
+        },
+        {
+          "text": "F 臂 validate_session = 0",
+          "observed": "idle 0、burst 0",
+          "pass": true
+        },
+        {
+          "text": "validate_lease 只在 acquire/renew 上下文；与 burst 的 20 个 request id 交集为空",
+          "observed": "idle 2 次（parent_request_id 4490dc63…/ceb736bc…，均为控制面 open/acquire 上下文）；burst 20 条 pipeline 期间 validate_lease 0 次；与 20 个客户端 X-Request-ID 交集 = 空集；与 parent_request_id 交集亦为空集（burst 期无该命令）",
+          "pass": true
+        },
+        {
+          "text": "A 臂（PERI_SESSION_VALIDATION_LOCAL=0）同一 burst 下 validate_session ≈ 1.0/请求（18–22）",
+          "observed": "s5-a：validate_session 20 / 20 条 pipeline = 1.0；burst 全部 200/ok",
+          "pass": true
+        },
+        {
+          "text": "get_database_state duration_ns p50 ≤ 10 ms、p95 ≤ 50 ms、ok ≥ 99%",
+          "observed": "p50 6.92 ms、p95 7.61 ms、p99 7.70 ms、max 7.70 ms；result=ok 33/33 = 100%",
+          "pass": true
+        },
+        {
+          "text": "diff 不含 src/execution.rs、src/ownership/provider.rs、src/ownership/context.rs",
+          "observed": "`git show e5607b14 --name-only` 12 个文件，三个路径命中 0",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "gate0/evidence/g0-1-f-window.json",
+        "gate0/evidence/g0-2-a-burst.json",
+        "gate0/evidence/g0-2-g0-8-static.txt",
+        "evidence/s5-environ.json"
+      ],
+      "deviation": "断言 3 的「burst 的 request id」按客户端 X-Request-ID 取交集为空；同时记录 parent_request_id 口径（burst 期 validate_lease 事件为 0，两种口径都为空）。"
+    },
+    {
+      "id": "G0-3",
+      "status": "PARTIAL",
+      "layer": "E2E (s2b / s2c / s2d, interval=50)",
+      "assertions": [
+        {
+          "text": "revoke 后 ≤ 400 ms 出现 outcome=revoked reason=redeemed",
+          "observed": "s2b 命中：60.2 ms，行 `level=warn event=lease_revalidation outcome=revoked database=local_default/demo reason=redeemed`；s2c / s2d 未命中：pass 报 errors=1（worker-a.log `authority operation rejected`），客户端在 85.3 / 90.9 ms 收到 409 placement_unavailable。3 次尝试 1 次命中",
+          "pass": false
+        },
+        {
+          "text": "下一个汇总行 revoked=1、mismatch=0",
+          "observed": "s2b 命中：revoked 行之后紧接着 `NATIVE_LEASE_REVALIDATE pass=260 interval_ms=50 polled=1 skipped=0 ok=0 revoked=1 mismatch=0 errors=0`（pass 259 为 revoked=0）；s2c/s2d 未命中时为 errors=1 或 skipped=1",
+          "pass": true
+        },
+        {
+          "text": "worker state mode=revoked、remaining_ttl_ms=0、generation 较 revoke 前 +1",
+          "observed": "未能在撤销窗口内采集到 mode=revoked（控制面在 ~85 ms 已把 placement 置为不可用）；且 get_worker_state 的库条目不导出 generation（键集 {binding,database,epoch,mode,remaining_ttl_ms}）",
+          "pass": false
+        },
+        {
+          "text": "平台 session_seats 从 1 归 0、active_permits 最终归 0",
+          "observed": "active_permits 0；session_seats 在 56.6 s 内恒为 1（s2d 的 45 s 轮询 + 11.6 s 额外采样），未归零",
+          "pass": false
+        },
+        {
+          "text": "粒度：未撤销的库 ok 计数不减、无其 revoked 行",
+          "observed": "s2c：worker-b（demo2）trace ok 256→379（增加），revoked 0，revoked_lines 空；revoke 后 demo2 读 200/201",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "gate0/evidence/g0-3-revoke.json",
+        "adversarial/AM-1/revoke.json",
+        "evidence/s2b-worker-a-revoked.txt",
+        "evidence/s2c-environ.json"
+      ],
+      "deviation": "3 次尝试（s2b 命中、s2c/s2d 未命中），每次新栈新卷；未命中时复核按「失败不撤销」规则工作（errors=1，无 revoked 行），与 AM-5/AM-6 的规则一致。判据 G0-3 的注意段（gate0.md:143-146）只说明 1000 ms 臂会被控制面抢先，实测 50 ms 臂也存在同样的竞态。",
+      "blocking": true,
+      "to_close": "需要在撤销与 re-grant 之间稳定采集 worker 即时状态（更快的 worker state 采样、或使用控制面暂停/更长的 reconcile interval），并确认 get_worker_state 是否应导出 generation。"
+    },
+    {
+      "id": "G0-4",
+      "status": "UNVERIFIED",
+      "layer": "E2E (s2-f-50, interval=50, 165 s)",
+      "assertions": [
+        {
+          "text": "窗口内所有汇总行 revoked=0 且 mismatch=0",
+          "observed": "1467 行，revoked 0 / mismatch 0 / errors 0",
+          "pass": true
+        },
+        {
+          "text": "同一会话请求 100% 成功（无 4xx/5xx、无 outcome_unknown）",
+          "observed": "120/120 pipeline 200/ok；会话存活读 200/201",
+          "pass": true
+        },
+        {
+          "text": "detail.command=renew 事件数 ≥ 10",
+          "observed": "0；但 authority binding.renewal_sequence 5→16（+11 次续租），窗口内确实发生了续租",
+          "pass": false
+        },
+        {
+          "text": "Rust harness：authority 已 renew、worker 未收到 renew_lease 时 revalidate_leases() 不产生 stop()",
+          "observed": "见 adversarial/AM-3（Rust harness 结果）",
+          "pass": null
+        }
+      ],
+      "evidence": [
+        "gate0/evidence/g0-4-renew-window.json",
+        "adversarial/AM-3/"
+      ],
+      "deviation": "`renew` 事件在 E2E 上结构性不可达：sink 的 command 名来自 worker 侧的 AuthorityCommand，而全仓没有任何客户端调用 AuthorityCommand::Renew（`grep -rn 'AuthorityCommand::Renew' prototypes/v1/src` 只命中 server 分支与 client 的 request_id 匹配）。控制面续租走 Go 的 reconcile，不经过 Rust sink。用 renewal_sequence 的行为证据替代（判据 gate0.md:161 的括号允许「证明窗口内确实发生了续租」，但明确要求的字面信号是 sink renew 事件 ≥10）。",
+      "blocking": true,
+      "to_close": "判据需把 G0-4.3 改成行为信号（renewal_sequence 增长 ≥10）或由控制面导出 renew 计数；当前冻结论文下该项不可判定为 PASS。"
+    },
+    {
+      "id": "G0-5",
+      "status": "PASS",
+      "layer": "E2E (s3-c-0 interval=0 + s4-base worker-base + s5-a local=0)",
+      "assertions": [
+        {
+          "text": "interval=0：trace 0 条、get_database_state 0 个、pass_failed 0 条",
+          "observed": "idle 3 s 与 burst 段均 0/0/0",
+          "pass": true
+        },
+        {
+          "text": "interval=0 与 worker-base 在同一负载（20 条 F1）下 audit 与 journal appends 增量 ±0",
+          "observed": "cand(C 臂)：audit +60、appends +40；worker-base：audit +60、appends +40",
+          "pass": true
+        },
+        {
+          "text": "interval=0 时 validate_session 仍为 0/请求",
+          "observed": "0（burst 20 条）",
+          "pass": true
+        },
+        {
+          "text": "再设 PERI_SESSION_VALIDATION_LOCAL=0 后 validate_session 回到 ≈1/请求",
+          "observed": "s5-a：20/20 = 1.0/请求",
+          "pass": true
+        },
+        {
+          "text": "同会话缓存读在 interval=0 臂仍返回旧行（缺陷 B 原样复现）",
+          "observed": "AM-8：revoke 后同会话连续 200/rows=201，直到 783.3 ms 才出现 409 placement_unavailable",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "gate0/evidence/g0-5-c-burst.json",
+        "gate0/evidence/g0-5-base-burst.json",
+        "gate0/evidence/g0-2-a-burst.json",
+        "adversarial/AM-8/interval-zero.json",
+        "evidence/s3-environ.json",
+        "evidence/s4-environ.json",
+        "evidence/s5-environ.json"
+      ],
+      "deviation": null
+    },
+    {
+      "id": "G0-6",
+      "status": "PASS",
+      "layer": "E2E (s3-c-0 interval=0 vs s6-f-1000 interval=1000, 同 200 条 F1 负载)",
+      "assertions": [
+        {
+          "text": "audit 记录数增量相等（±0）",
+          "observed": "C 517→1117（+600）；F 454→1054（+600）",
+          "pass": true
+        },
+        {
+          "text": "operation_journal_appends 增量相等（±0）",
+          "observed": "C 922→1322（+400）；F 880→1280（+400）",
+          "pass": true
+        },
+        {
+          "text": "两臂审计链各自 head == tail、无缺号",
+          "observed": "C 1117 条 / F 1054 条，sequence_gaps=0、previous_mismatches=0、head_equals_tail=true",
+          "pass": true
+        },
+        {
+          "text": "worker 侧 state/audit 目录的文件数量与最大 mtime 只由原负载驱动",
+          "observed": "负载后到窗口结束（15 s，F 臂 16 个 pass）：C/F 两臂的 cache 目录 digest 与 platform state digest 均**不变**；audit records 与 journal appends 也不变",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "gate0/evidence/g0-6-c-load.json",
+        "gate0/evidence/g0-6-f-load.json"
+      ],
+      "deviation": "「30 s F1」构造为：15 s idle + 200 条 F1 负载（0.12–0.16 s）+ 15 s tail（F 臂 tail 内 16 个 pass），两臂参数完全相同。"
+    },
+    {
+      "id": "G0-7",
+      "status": "PASS",
+      "layer": "独立 worker 进程（不建栈）",
+      "assertions": [
+        {
+          "text": "49 / 30001 → 启动失败，stderr 含 must be 0 (disabled) or within [50, 30000]",
+          "observed": "两者 exit 1，range_error=true",
+          "pass": true
+        },
+        {
+          "text": "abc / -1 / 空串 → 启动失败，stderr 含 must be an integer number of milliseconds",
+          "observed": "三者 exit 1，interval_error=true",
+          "pass": true
+        },
+        {
+          "text": "0 → 启动成功且无汇总行",
+          "observed": "观察 2.5 s 仍存活（SIGKILL 结束），trace 行 0",
+          "pass": true
+        },
+        {
+          "text": "50 / 30000 → 启动成功",
+          "observed": "两者存活；50 打印 24 行 interval_ms=50，30000 打印 1 行 interval_ms=30000",
+          "pass": true
+        },
+        {
+          "text": "故障注入后主栈仍可正常建立",
+          "observed": "G0-7 之后启动的 s1-f-1000b 栈正常 ready，并完成 32 s 窗口",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "gate0/evidence/g0-7-injection.json"
+      ],
+      "deviation": "单独 worker 需要 4 个 ≥32 字节 token 与 PERI_KMS_ENDPOINT；否则在解析 interval 之前就以 `key token without broker endpoint` 退出（第一次尝试全部 8 个值都因此 exit 1，已重跑）。"
+    },
+    {
+      "id": "G0-8",
+      "status": "PASS",
+      "layer": "代码检索 + 两端 metrics 键集",
+      "assertions": [
+        {
+          "text": "grep -rn revalidat src/metrics.rs src/work_metrics/ = 0 命中",
+          "observed": "0（grep exit 1）",
+          "pass": true
+        },
+        {
+          "text": "平台 /v1/metrics 的 result 键集不含 lease / revalidat 键",
+          "observed": "731 个键路径，命中 0",
+          "pass": true
+        },
+        {
+          "text": "worker get_metrics 的 result 键集不含 lease / revalidat 键",
+          "observed": "241 个键路径，命中 0",
+          "pass": true
+        },
+        {
+          "text": "候选 diff 未修改 src/metrics.rs、src/work_metrics/、platform/metrics.go",
+          "observed": "12 个文件清单中三者命中 0",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "gate0/evidence/g0-8-key-sets.json",
+        "gate0/evidence/g0-2-g0-8-static.txt"
+      ],
+      "deviation": null
+    }
+  ],
+  "verdict": "PARTIAL",
+  "verdict_note": "Gate 0 不是全绿：G0-3 PARTIAL（撤销窗口竞态 + generation 不导出 + seat 未归零）、G0-4 UNVERIFIED（sink renew 事件结构性不可达）。按 gate0.md:271 / :282，Gate 0 全绿之前不得开始性能阶段；本任务不执行性能腿。其余 6 项 PASS。",
+  "blocking_items": [
+    "G0-3",
+    "G0-4"
+  ],
+  "format_note": "gate0.md:263 的 conclusion_format 只允许 PASS|FAIL；本任务要求四值，故 PARTIAL/UNVERIFIED 额外带 blocking 与 to_close，阈值与判定规则未改。"
+}

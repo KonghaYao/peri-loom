@@ -1,0 +1,391 @@
+{
+  "worker": "worker-a",
+  "target_worker": "worker-b",
+  "grant": {
+    "status": 200,
+    "ok": true,
+    "result": {
+      "binding": {
+        "authority_term": 1,
+        "branch_incarnation": 1,
+        "database": {
+          "branch": "main",
+          "namespace": {
+            "database": "demo",
+            "tenant": "local_default"
+          }
+        },
+        "epoch": 4,
+        "grant_id": "497a7b3557df484d9b3a3e12e778d6d6",
+        "lease_id": "r82-supersede",
+        "renewal_sequence": 0,
+        "role": "writer",
+        "root_incarnation": "cede575a7e3f235562cc012066ed66a93168bf1f211a757e9fc8c53261ef8c31",
+        "worker_id": "worker-b"
+      },
+      "remaining_ttl_ms": 29994
+    },
+    "error": null
+  },
+  "invalidation_ms_after_grant": 96.13800048828125,
+  "lease_revalidation_lines": [
+    "level=warn event=lease_revalidation outcome=revoked database=local_default/demo reason=superseded"
+  ],
+  "trace_lines_in_case": [
+    {
+      "pass": 722,
+      "interval": 50,
+      "polled": 1,
+      "skipped": 0,
+      "ok": 0,
+      "revoked": 0,
+      "mismatch": 1,
+      "errors": 0,
+      "elapsed": 25743,
+      "line": 1
+    }
+  ],
+  "read_before": {
+    "status": 200,
+    "rows": 201
+  },
+  "responses": [
+    {
+      "t_ms": 39.5,
+      "status": 200,
+      "ok": true,
+      "rows": 201,
+      "error": null
+    },
+    {
+      "t_ms": 53.4,
+      "status": 200,
+      "ok": true,
+      "rows": 201,
+      "error": null
+    },
+    {
+      "t_ms": 65.1,
+      "status": 200,
+      "ok": true,
+      "rows": 201,
+      "error": null
+    },
+    {
+      "t_ms": 80.9,
+      "status": 200,
+      "ok": true,
+      "rows": 201,
+      "error": null
+    },
+    {
+      "t_ms": 108.4,
+      "status": 502,
+      "ok": false,
+      "rows": null,
+      "error": {
+        "code": "upstream_rejected",
+        "execution_completed": false,
+        "may_have_committed": false,
+        "message": "worker rejected the statement before execution"
+      }
+    }
+  ],
+  "authority_before": {
+    "epoch": 3,
+    "binding": {
+      "authority_term": 1,
+      "branch_incarnation": 1,
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 3,
+      "grant_id": "52d8950a0d308a06be2b86abc5aed1af",
+      "lease_id": "fc23d2a81bb03ea6e466ce84788b8418",
+      "renewal_sequence": 3,
+      "role": "writer",
+      "root_incarnation": "cede575a7e3f235562cc012066ed66a93168bf1f211a757e9fc8c53261ef8c31",
+      "worker_id": "worker-a"
+    }
+  },
+  "authority_after": {
+    "epoch": 4,
+    "binding": {
+      "authority_term": 1,
+      "branch_incarnation": 1,
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 4,
+      "grant_id": "497a7b3557df484d9b3a3e12e778d6d6",
+      "lease_id": "r82-supersede",
+      "renewal_sequence": 0,
+      "role": "writer",
+      "root_incarnation": "cede575a7e3f235562cc012066ed66a93168bf1f211a757e9fc8c53261ef8c31",
+      "worker_id": "worker-b"
+    }
+  },
+  "worker_state_after": {
+    "binding": {
+      "authority_term": 1,
+      "branch_incarnation": 1,
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 3,
+      "grant_id": "52d8950a0d308a06be2b86abc5aed1af",
+      "lease_id": "fc23d2a81bb03ea6e466ce84788b8418",
+      "renewal_sequence": 3,
+      "role": "writer",
+      "root_incarnation": "cede575a7e3f235562cc012066ed66a93168bf1f211a757e9fc8c53261ef8c31",
+      "worker_id": "worker-a"
+    },
+    "database": {
+      "branch": "main",
+      "namespace": {
+        "database": "demo",
+        "tenant": "local_default"
+      }
+    },
+    "epoch": 3,
+    "mode": "revoked",
+    "remaining_ttl_ms": 0
+  },
+  "signals": {
+    "audit_chain": {
+      "records": 1159,
+      "first_sequence": 1,
+      "last_sequence": 1159,
+      "sequence_gaps": [],
+      "previous_mismatches": [],
+      "tail_hash": "df721a74490cdd283d4e2f00600249f4a63a57cb2f7ec940b9516e256c13dd5f",
+      "per_file": [
+        {
+          "file": "events.json",
+          "records": 1159
+        }
+      ],
+      "head_equals_tail": true,
+      "next_expected_sequence": 1160
+    },
+    "journal_lines": 1772,
+    "cache": {
+      "path": "/private/tmp/r82/r82v/s2c-f-50/run/cache-a",
+      "exists": true,
+      "files": 2,
+      "digest": "55da01df885291417ac97a0b7e28eaab62ebb75cd8096dd4af18aa0d8a341bdf",
+      "max_mtime_ns": 1794121726457278998,
+      "entries": [
+        {
+          "rel": "dcb01a8fab14b41bc1f99be6202bc90851ea6326824109bc0049cb358b93f6ea/.peri-loom.lock",
+          "size": 0,
+          "mtime_ns": 1794121697831248581
+        },
+        {
+          "rel": "dcb01a8fab14b41bc1f99be6202bc90851ea6326824109bc0049cb358b93f6ea/segments/dc75f9d2d6fe412adea42ea1d6b6a48629629e8a8f353bb0e3711dcfc24626b6.seg",
+          "size": 131072,
+          "mtime_ns": 1794121726457278998
+        }
+      ]
+    },
+    "platform_state": {
+      "path": "/private/tmp/r82/r82v/s2c-f-50/run/platform",
+      "exists": true,
+      "files": 5,
+      "digest": "9c1e83eca491dda2d8361b5d98bfae0a5d92f5b409877ab641b6a824db618ec8",
+      "max_mtime_ns": 1794121778006026143,
+      "entries": [
+        {
+          "rel": "operations/journal",
+          "size": 1907123,
+          "mtime_ns": 1794121778006026143
+        },
+        {
+          "rel": "operations/journal.lock",
+          "size": 0,
+          "mtime_ns": 1794121697416363416
+        },
+        {
+          "rel": "state.json",
+          "size": 2937,
+          "mtime_ns": 1794121698423738320
+        },
+        {
+          "rel": "state.json.floor",
+          "size": 105,
+          "mtime_ns": 1794121698433675170
+        },
+        {
+          "rel": "state.json.lock",
+          "size": 0,
+          "mtime_ns": 1794121697387305289
+        }
+      ]
+    },
+    "metrics": {
+      "session_seats": 1,
+      "active_permits": 0,
+      "unknown_held_permits": 0,
+      "deferred_durability": {
+        "enqueued_total": 38,
+        "inline_total": 0,
+        "maximum": 4096,
+        "pending": 2,
+        "pending_max": 6,
+        "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+      },
+      "deferred_session_close": {
+        "enqueued_total": 0,
+        "failed_total": 0,
+        "flushed_total": 0,
+        "inline_total": 0,
+        "maximum": 256,
+        "pending": 0,
+        "pending_max": 0,
+        "per_database_maximum": 4,
+        "retried_total": 0,
+        "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+        "unresolved_total": 0
+      },
+      "audit": {
+        "admitted_by_class": {
+          "completion": 0,
+          "rejection": 0,
+          "request": 0
+        },
+        "admitted_bytes": 0,
+        "admitted_bytes_by_class": {
+          "completion": 0,
+          "rejection": 0,
+          "request": 0
+        },
+        "admitted_count": 0,
+        "dropped_by_class": {
+          "completion": 0,
+          "rejection": 0,
+          "request": 0
+        },
+        "dropped_semantics": "records refused before admission; accepted records are never dropped",
+        "dropped_total": 0,
+        "durability_source": "audit_file_v1",
+        "fsync_count": 1155,
+        "fsync_ns_max": 20304083,
+        "fsync_ns_total": 4396842579,
+        "fsync_scope": "audit_file",
+        "head_checkpoint_attempts_total": 36,
+        "head_checkpoint_failures_total": 0,
+        "head_checkpoint_in_progress": false,
+        "head_checkpoint_ns_total": 726324627,
+        "in_flight_count": 0,
+        "limits": {
+          "completion_bytes": 4194304,
+          "completion_slot_bytes": 4096,
+          "completion_slots": 1024,
+          "queue_bytes": 8388608,
+          "queue_count": 4096,
+          "rejection_bytes": 524288,
+          "rejection_count": 256,
+          "request_bytes": 2097152,
+          "request_count": 1024
+        },
+        "observed_admitted_bytes_max": 4096,
+        "observed_admitted_max": 1,
+        "queue_age_ms": 0,
+        "queue_bytes": 0,
+        "queue_count": 0,
+        "reserved_completion_bytes": 0,
+        "reserved_completion_slots": 0
+      },
+      "state_operation_cost": {
+        "operation_commits_total": 1771,
+        "operation_index_entries_total": 0,
+        "operation_index_rebuilds_total": 1,
+        "operation_journal_appends_total": 1770,
+        "operation_journal_assemble_ns_total": 738636,
+        "operation_journal_batch_limit": 32,
+        "operation_journal_batch_max": 2,
+        "operation_journal_coalesced_total": 1,
+        "operation_journal_compact_record_limit": 4096,
+        "operation_journal_compaction_failures_total": 0,
+        "operation_journal_compaction_max_ns": 0,
+        "operation_journal_compaction_ns_total": 0,
+        "operation_journal_compaction_snapshot_ns_total": 0,
+        "operation_journal_compaction_sync_ns_total": 0,
+        "operation_journal_compaction_truncate_ns_total": 0,
+        "operation_journal_compactions_total": 0,
+        "operation_journal_encode_ns_total": 45846954,
+        "operation_journal_maximum_bytes": 8388608,
+        "operation_journal_ordered_total": 1771,
+        "operation_journal_queue_limit": 256,
+        "operation_journal_queue_max": 2,
+        "operation_journal_queued": 0,
+        "operation_journal_records": 1770,
+        "operation_journal_sync_ns_total": 6958820661,
+        "operation_journal_syncs_total": 1769,
+        "operation_journal_verify_ns_total": 18216423,
+        "operation_journal_wait_max_ns": 8066750,
+        "operation_journal_wait_ns_total": 15415702,
+        "operation_journal_witness_ns_total": 32197013,
+        "operation_journal_write_ns_total": 126014361,
+        "state_lock_wait_max_ns": 6209,
+        "state_lock_wait_ns_total": 547005,
+        "state_lock_waits_total": 6785
+      },
+      "operation_settle": {
+        "exhausted_total": 0,
+        "refusal_values": [
+          "queue_full",
+          "state_closed",
+          "state_uncertain",
+          "state_frozen",
+          "operation_refused",
+          "other"
+        ],
+        "refused_total": {},
+        "retry_budget_ms": 300,
+        "retry_success_total": 0,
+        "retry_total": 0,
+        "semantics": "only a local journal queue refusal before any write is retried; the SQL call is never replayed and no lock is held across a backoff"
+      },
+      "rejected_requests_total": 9,
+      "rejection_reasons_total": {
+        "placement_unavailable": 9
+      }
+    },
+    "worker_metrics": {
+      "sessions": 1,
+      "retirement": {
+        "available": true,
+        "instances": [],
+        "native_instances": 0,
+        "pending_io": 0,
+        "pending_statements": 0,
+        "quarantine_tombstones": 0,
+        "quarantined_databases": 0,
+        "quarantined_live_databases": 0,
+        "retained_connections": 0,
+        "retained_engines": 0,
+        "retiring_databases": 0,
+        "sampled_after_us": 1,
+        "sampling": "non_atomic_read_only; http_inflight_and_control_lane_include_this_metrics_rpc; pending_io_counts_native_dispatch_including_synchronous_callbacks_not_remote_network_requests; retained_counts_are_quarantined_native_refs; not_completion_proof"
+      },
+      "ownership_failures": []
+    }
+  },
+  "redaction": {
+    "filtered_fields": 0,
+    "names": []
+  }
+}

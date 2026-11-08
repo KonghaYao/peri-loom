@@ -1,0 +1,34 @@
+{
+  "run_dir": "/private/tmp/r82/r82v/s9-cr3/run",
+  "recover_ready_seconds": 0.51,
+  "exit_code": 0,
+  "serving_probe": {
+    "status": 503,
+    "ok": false,
+    "error": {
+      "code": "sql_unavailable",
+      "recovery": true,
+      "retry_allowed": false
+    }
+  },
+  "launcher_stop": {
+    "outcome": "clean",
+    "reason": "terminal_proof_written",
+    "unresolved_operations": false,
+    "terminal_proof_written": null
+  },
+  "marker_files_before": 4952,
+  "marker_files_after": 4952,
+  "marker_changed": {
+    "backend/c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj": {
+      "before": "a18c16aa587643387d4a031bc03ec8197bccc540042a852b463cfaa89f6c7921",
+      "after": "23051c1667e86b5df27c148ba805c32a8b1c081a4a377a75db7d39fa86c0a9cb"
+    },
+    "backend/29a6dafa7e19a574a508307ce595c66deb4ee3b8a6528a2ad9f2f7139fc40814.obj": {
+      "before": "c7a083f1e7771ce9176aaf12171189dd2e34dfdf1e2ecb6ad2a84465fede7876",
+      "after": "dc2a32b4d40a5e4d63ba81bdcd9aca1a213cb42a0d828cc2c0a336fb41ee98bc"
+    }
+  },
+  "log_tail": "{\"ready\": true, \"service\": \"recovery\", \"recovery\": true, \"sql\": \"disabled\", \"hrana\": \"disabled\", \"address\": \"http://127.0.0.1:22080\", \"connection_file\": \"/private/tmp/r82/r82v/s9-cr3/run/connection.json\"}\n",
+  "seconds_total": 0.88
+}

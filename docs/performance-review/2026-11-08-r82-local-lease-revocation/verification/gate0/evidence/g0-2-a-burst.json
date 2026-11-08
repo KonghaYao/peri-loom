@@ -1,0 +1,1772 @@
+{
+  "worker": "worker-a",
+  "idle_seconds": 3.0,
+  "sections": {
+    "idle": {
+      "seconds": 3.007,
+      "trace": [],
+      "lease_revalidation_lines": [],
+      "pass_failed_lines": [],
+      "capture": {
+        "audit_chain": {
+          "records": 456,
+          "first_sequence": 1,
+          "last_sequence": 456,
+          "sequence_gaps": [],
+          "previous_mismatches": [],
+          "tail_hash": "32a813ad9253306763db6038274ac023a1ad1e8ea1b50929edec661b051495a2",
+          "per_file": [
+            {
+              "file": "events.json",
+              "records": 456
+            }
+          ],
+          "head_equals_tail": true,
+          "next_expected_sequence": 457
+        },
+        "journal_lines": 882,
+        "cache": {
+          "path": "/private/tmp/r82/r82v/s5-a/run/cache-a",
+          "exists": true,
+          "files": 2,
+          "digest": "ca97d51666fef106402f2bfc1af774f57c14fd3ee21a66c7d53aa7c2f1ef235d",
+          "max_mtime_ns": 1794122502295653227,
+          "entries": [
+            {
+              "rel": "dcb01a8fab14b41bc1f99be6202bc90851ea6326824109bc0049cb358b93f6ea/.peri-loom.lock",
+              "size": 0,
+              "mtime_ns": 1794122489065026576
+            },
+            {
+              "rel": "dcb01a8fab14b41bc1f99be6202bc90851ea6326824109bc0049cb358b93f6ea/segments/39bab588889014e7ac8f1f522ed165afd5269a2aeb541d26d48e4e15bdf85494.seg",
+              "size": 131072,
+              "mtime_ns": 1794122502295653227
+            }
+          ]
+        },
+        "platform_state": {
+          "path": "/private/tmp/r82/r82v/s5-a/run/platform",
+          "exists": true,
+          "files": 5,
+          "digest": "4296e1644465893152ab21a10885c6cb607248e651af2a82756c1737381b6571",
+          "max_mtime_ns": 1794122502300519588,
+          "entries": [
+            {
+              "rel": "operations/journal",
+              "size": 935810,
+              "mtime_ns": 1794122502300519588
+            },
+            {
+              "rel": "operations/journal.lock",
+              "size": 0,
+              "mtime_ns": 1794122488667331581
+            },
+            {
+              "rel": "state.json",
+              "size": 2064,
+              "mtime_ns": 1794122489109218326
+            },
+            {
+              "rel": "state.json.floor",
+              "size": 105,
+              "mtime_ns": 1794122489118626962
+            },
+            {
+              "rel": "state.json.lock",
+              "size": 0,
+              "mtime_ns": 1794122488642049146
+            }
+          ]
+        },
+        "metrics": {
+          "session_seats": 1,
+          "active_permits": 0,
+          "unknown_held_permits": 0,
+          "deferred_durability": {
+            "enqueued_total": 8,
+            "inline_total": 0,
+            "maximum": 4096,
+            "pending": 0,
+            "pending_max": 3,
+            "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+          },
+          "deferred_session_close": {
+            "enqueued_total": 0,
+            "failed_total": 0,
+            "flushed_total": 0,
+            "inline_total": 0,
+            "maximum": 256,
+            "pending": 0,
+            "pending_max": 0,
+            "per_database_maximum": 4,
+            "retried_total": 0,
+            "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+            "unresolved_total": 0
+          },
+          "audit": {
+            "admitted_by_class": {
+              "completion": 0,
+              "rejection": 0,
+              "request": 0
+            },
+            "admitted_bytes": 0,
+            "admitted_bytes_by_class": {
+              "completion": 0,
+              "rejection": 0,
+              "request": 0
+            },
+            "admitted_count": 0,
+            "dropped_by_class": {
+              "completion": 0,
+              "rejection": 0,
+              "request": 0
+            },
+            "dropped_semantics": "records refused before admission; accepted records are never dropped",
+            "dropped_total": 0,
+            "durability_source": "audit_file_v1",
+            "fsync_count": 456,
+            "fsync_ns_max": 8664208,
+            "fsync_ns_total": 1692475049,
+            "fsync_scope": "audit_file",
+            "head_checkpoint_attempts_total": 14,
+            "head_checkpoint_failures_total": 0,
+            "head_checkpoint_in_progress": false,
+            "head_checkpoint_ns_total": 292928584,
+            "in_flight_count": 0,
+            "limits": {
+              "completion_bytes": 4194304,
+              "completion_slot_bytes": 4096,
+              "completion_slots": 1024,
+              "queue_bytes": 8388608,
+              "queue_count": 4096,
+              "rejection_bytes": 524288,
+              "rejection_count": 256,
+              "request_bytes": 2097152,
+              "request_count": 1024
+            },
+            "observed_admitted_bytes_max": 4096,
+            "observed_admitted_max": 1,
+            "queue_age_ms": 0,
+            "queue_bytes": 0,
+            "queue_count": 0,
+            "reserved_completion_bytes": 0,
+            "reserved_completion_slots": 0
+          },
+          "state_operation_cost": {
+            "operation_commits_total": 881,
+            "operation_index_entries_total": 0,
+            "operation_index_rebuilds_total": 1,
+            "operation_journal_appends_total": 881,
+            "operation_journal_assemble_ns_total": 365322,
+            "operation_journal_batch_limit": 32,
+            "operation_journal_batch_max": 1,
+            "operation_journal_coalesced_total": 0,
+            "operation_journal_compact_record_limit": 4096,
+            "operation_journal_compaction_failures_total": 0,
+            "operation_journal_compaction_max_ns": 0,
+            "operation_journal_compaction_ns_total": 0,
+            "operation_journal_compaction_snapshot_ns_total": 0,
+            "operation_journal_compaction_sync_ns_total": 0,
+            "operation_journal_compaction_truncate_ns_total": 0,
+            "operation_journal_compactions_total": 0,
+            "operation_journal_encode_ns_total": 21321960,
+            "operation_journal_maximum_bytes": 8388608,
+            "operation_journal_ordered_total": 881,
+            "operation_journal_queue_limit": 256,
+            "operation_journal_queue_max": 1,
+            "operation_journal_queued": 0,
+            "operation_journal_records": 881,
+            "operation_journal_sync_ns_total": 3393147178,
+            "operation_journal_syncs_total": 881,
+            "operation_journal_verify_ns_total": 8594813,
+            "operation_journal_wait_max_ns": 708,
+            "operation_journal_wait_ns_total": 78539,
+            "operation_journal_witness_ns_total": 13015443,
+            "operation_journal_write_ns_total": 65840170,
+            "state_lock_wait_max_ns": 2083,
+            "state_lock_wait_ns_total": 204043,
+            "state_lock_waits_total": 3120
+          },
+          "operation_settle": {
+            "exhausted_total": 0,
+            "refusal_values": [
+              "queue_full",
+              "state_closed",
+              "state_uncertain",
+              "state_frozen",
+              "operation_refused",
+              "other"
+            ],
+            "refused_total": {},
+            "retry_budget_ms": 300,
+            "retry_success_total": 0,
+            "retry_total": 0,
+            "semantics": "only a local journal queue refusal before any write is retried; the SQL call is never replayed and no lock is held across a backoff"
+          },
+          "rejected_requests_total": 0,
+          "rejection_reasons_total": {}
+        },
+        "worker_metrics": {
+          "sessions": 1,
+          "retirement": {
+            "available": true,
+            "instances": [
+              {
+                "available": true,
+                "cleanup_active": false,
+                "io": {
+                  "callback_tracking": "synchronous_callbacks_included_in_operations",
+                  "native_dispatch_disabled": false,
+                  "pending_native_operations": 0
+                },
+                "live_connections": 2,
+                "live_engines": 1,
+                "pending_retained_statements": 0,
+                "quarantined": false,
+                "retained_connections": 0,
+                "retained_engines": 0,
+                "sampled_after_us": 3
+              }
+            ],
+            "native_instances": 1,
+            "pending_io": 0,
+            "pending_statements": 0,
+            "quarantine_tombstones": 0,
+            "quarantined_databases": 0,
+            "quarantined_live_databases": 0,
+            "retained_connections": 0,
+            "retained_engines": 0,
+            "retiring_databases": 0,
+            "sampled_after_us": 10,
+            "sampling": "non_atomic_read_only; http_inflight_and_control_lane_include_this_metrics_rpc; pending_io_counts_native_dispatch_including_synchronous_callbacks_not_remote_network_requests; retained_counts_are_quarantined_native_refs; not_completion_proof"
+          },
+          "ownership_failures": []
+        }
+      },
+      "sink_commands": {
+        "get": 1,
+        "validate_lease": 1,
+        "validate_session": 2
+      },
+      "sink_get_database_state_durations": {},
+      "sink_get_database_state_results": {},
+      "sink_validate_session": 2,
+      "sink_validate_lease": 1,
+      "sink_validate_lease_request_ids": [
+        "f7e2c3e32f152c7651ea58227c056a64"
+      ],
+      "sink_validate_lease_parent_ids": [
+        "3b43db5a66af2ca888ea49fb6a9a7cd1"
+      ],
+      "sink_renew": 0,
+      "sink_events": [
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "54dd32f127db961f6713b49c03514e87",
+          "parent_request_id": "9121d8679ace428db7c94edb774a68b6",
+          "op_id": null,
+          "start_mono_ns": 13462949708,
+          "end_mono_ns": 13463196542,
+          "ts_unix_ms": 1794122502289,
+          "duration_ns": 246834,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "f4d8e428a3e10e780f09573624981b90",
+          "parent_request_id": "9121d8679ace428db7c94edb774a68b6",
+          "op_id": null,
+          "start_mono_ns": 13463212917,
+          "end_mono_ns": 13469592833,
+          "ts_unix_ms": 1794122502295,
+          "duration_ns": 6379916,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "get",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "c582b590047cb7ae5578589554baca8a",
+          "parent_request_id": "c75f25d7790444bb8c8bc86afedb781c",
+          "op_id": null,
+          "start_mono_ns": 13470590042,
+          "end_mono_ns": 13474999333,
+          "ts_unix_ms": 1794122502300,
+          "duration_ns": 4409291,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "f7e2c3e32f152c7651ea58227c056a64",
+          "parent_request_id": "3b43db5a66af2ca888ea49fb6a9a7cd1",
+          "op_id": null,
+          "start_mono_ns": 16011773542,
+          "end_mono_ns": 16012780208,
+          "ts_unix_ms": 1794122504838,
+          "duration_ns": 1006666,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_lease",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        }
+      ]
+    },
+    "burst": {
+      "seconds": 0.221,
+      "trace": [],
+      "lease_revalidation_lines": [],
+      "pass_failed_lines": [],
+      "capture": {
+        "audit_chain": {
+          "records": 516,
+          "first_sequence": 1,
+          "last_sequence": 516,
+          "sequence_gaps": [],
+          "previous_mismatches": [],
+          "tail_hash": "310ab655b9b4b575176a14158a60247ba10530dd0b79e1168c6ac113ca211294",
+          "per_file": [
+            {
+              "file": "events.json",
+              "records": 516
+            }
+          ],
+          "head_equals_tail": true,
+          "next_expected_sequence": 517
+        },
+        "journal_lines": 922,
+        "cache": {
+          "path": "/private/tmp/r82/r82v/s5-a/run/cache-a",
+          "exists": true,
+          "files": 2,
+          "digest": "ca97d51666fef106402f2bfc1af774f57c14fd3ee21a66c7d53aa7c2f1ef235d",
+          "max_mtime_ns": 1794122502295653227,
+          "entries": [
+            {
+              "rel": "dcb01a8fab14b41bc1f99be6202bc90851ea6326824109bc0049cb358b93f6ea/.peri-loom.lock",
+              "size": 0,
+              "mtime_ns": 1794122489065026576
+            },
+            {
+              "rel": "dcb01a8fab14b41bc1f99be6202bc90851ea6326824109bc0049cb358b93f6ea/segments/39bab588889014e7ac8f1f522ed165afd5269a2aeb541d26d48e4e15bdf85494.seg",
+              "size": 131072,
+              "mtime_ns": 1794122502295653227
+            }
+          ]
+        },
+        "platform_state": {
+          "path": "/private/tmp/r82/r82v/s5-a/run/platform",
+          "exists": true,
+          "files": 5,
+          "digest": "64d3f110c7a624e0b6e995a94518f5b89bb50dd82824c3b2633edeb71f90569a",
+          "max_mtime_ns": 1794122505549926026,
+          "entries": [
+            {
+              "rel": "operations/journal",
+              "size": 996170,
+              "mtime_ns": 1794122505549926026
+            },
+            {
+              "rel": "operations/journal.lock",
+              "size": 0,
+              "mtime_ns": 1794122488667331581
+            },
+            {
+              "rel": "state.json",
+              "size": 2064,
+              "mtime_ns": 1794122489109218326
+            },
+            {
+              "rel": "state.json.floor",
+              "size": 105,
+              "mtime_ns": 1794122489118626962
+            },
+            {
+              "rel": "state.json.lock",
+              "size": 0,
+              "mtime_ns": 1794122488642049146
+            }
+          ]
+        },
+        "metrics": {
+          "session_seats": 1,
+          "active_permits": 0,
+          "unknown_held_permits": 0,
+          "deferred_durability": {
+            "enqueued_total": 108,
+            "inline_total": 0,
+            "maximum": 4096,
+            "pending": 0,
+            "pending_max": 25,
+            "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+          },
+          "deferred_session_close": {
+            "enqueued_total": 20,
+            "failed_total": 0,
+            "flushed_total": 0,
+            "inline_total": 0,
+            "maximum": 256,
+            "pending": 0,
+            "pending_max": 1,
+            "per_database_maximum": 4,
+            "retried_total": 0,
+            "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+            "unresolved_total": 0
+          },
+          "audit": {
+            "admitted_by_class": {
+              "completion": 0,
+              "rejection": 0,
+              "request": 0
+            },
+            "admitted_bytes": 0,
+            "admitted_bytes_by_class": {
+              "completion": 0,
+              "rejection": 0,
+              "request": 0
+            },
+            "admitted_count": 0,
+            "dropped_by_class": {
+              "completion": 0,
+              "rejection": 0,
+              "request": 0
+            },
+            "dropped_semantics": "records refused before admission; accepted records are never dropped",
+            "dropped_total": 0,
+            "durability_source": "audit_file_v1",
+            "fsync_count": 481,
+            "fsync_ns_max": 8664208,
+            "fsync_ns_total": 1833548592,
+            "fsync_scope": "audit_file",
+            "head_checkpoint_attempts_total": 16,
+            "head_checkpoint_failures_total": 0,
+            "head_checkpoint_in_progress": false,
+            "head_checkpoint_ns_total": 359285417,
+            "in_flight_count": 0,
+            "limits": {
+              "completion_bytes": 4194304,
+              "completion_slot_bytes": 4096,
+              "completion_slots": 1024,
+              "queue_bytes": 8388608,
+              "queue_count": 4096,
+              "rejection_bytes": 524288,
+              "rejection_count": 256,
+              "request_bytes": 2097152,
+              "request_count": 1024
+            },
+            "observed_admitted_bytes_max": 4547,
+            "observed_admitted_max": 2,
+            "queue_age_ms": 0,
+            "queue_bytes": 0,
+            "queue_count": 0,
+            "reserved_completion_bytes": 0,
+            "reserved_completion_slots": 0
+          },
+          "state_operation_cost": {
+            "operation_commits_total": 921,
+            "operation_index_entries_total": 0,
+            "operation_index_rebuilds_total": 1,
+            "operation_journal_appends_total": 921,
+            "operation_journal_assemble_ns_total": 405819,
+            "operation_journal_batch_limit": 32,
+            "operation_journal_batch_max": 3,
+            "operation_journal_coalesced_total": 12,
+            "operation_journal_compact_record_limit": 4096,
+            "operation_journal_compaction_failures_total": 0,
+            "operation_journal_compaction_max_ns": 0,
+            "operation_journal_compaction_ns_total": 0,
+            "operation_journal_compaction_snapshot_ns_total": 0,
+            "operation_journal_compaction_sync_ns_total": 0,
+            "operation_journal_compaction_truncate_ns_total": 0,
+            "operation_journal_compactions_total": 0,
+            "operation_journal_encode_ns_total": 22107336,
+            "operation_journal_maximum_bytes": 8388608,
+            "operation_journal_ordered_total": 921,
+            "operation_journal_queue_limit": 256,
+            "operation_journal_queue_max": 3,
+            "operation_journal_queued": 0,
+            "operation_journal_records": 921,
+            "operation_journal_sync_ns_total": 3577425470,
+            "operation_journal_syncs_total": 909,
+            "operation_journal_verify_ns_total": 9051518,
+            "operation_journal_wait_max_ns": 13073041,
+            "operation_journal_wait_ns_total": 114228791,
+            "operation_journal_witness_ns_total": 13860192,
+            "operation_journal_write_ns_total": 92735373,
+            "state_lock_wait_max_ns": 9979417,
+            "state_lock_wait_ns_total": 204760595,
+            "state_lock_waits_total": 3303
+          },
+          "operation_settle": {
+            "exhausted_total": 0,
+            "refusal_values": [
+              "queue_full",
+              "state_closed",
+              "state_uncertain",
+              "state_frozen",
+              "operation_refused",
+              "other"
+            ],
+            "refused_total": {},
+            "retry_budget_ms": 300,
+            "retry_success_total": 0,
+            "retry_total": 0,
+            "semantics": "only a local journal queue refusal before any write is retried; the SQL call is never replayed and no lock is held across a backoff"
+          },
+          "rejected_requests_total": 0,
+          "rejection_reasons_total": {}
+        },
+        "worker_metrics": {
+          "sessions": 1,
+          "retirement": {
+            "available": true,
+            "instances": [
+              {
+                "available": true,
+                "cleanup_active": false,
+                "io": {
+                  "callback_tracking": "synchronous_callbacks_included_in_operations",
+                  "native_dispatch_disabled": false,
+                  "pending_native_operations": 0
+                },
+                "live_connections": 2,
+                "live_engines": 1,
+                "pending_retained_statements": 0,
+                "quarantined": false,
+                "retained_connections": 0,
+                "retained_engines": 0,
+                "sampled_after_us": 4
+              }
+            ],
+            "native_instances": 1,
+            "pending_io": 0,
+            "pending_statements": 0,
+            "quarantine_tombstones": 0,
+            "quarantined_databases": 0,
+            "quarantined_live_databases": 0,
+            "retained_connections": 0,
+            "retained_engines": 0,
+            "retiring_databases": 0,
+            "sampled_after_us": 19,
+            "sampling": "non_atomic_read_only; http_inflight_and_control_lane_include_this_metrics_rpc; pending_io_counts_native_dispatch_including_synchronous_callbacks_not_remote_network_requests; retained_counts_are_quarantined_native_refs; not_completion_proof"
+          },
+          "ownership_failures": []
+        }
+      },
+      "requests": [
+        {
+          "status": 200,
+          "request_id": "e44ad58189a04d54aa77030f495a24d7",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 4.285
+        },
+        {
+          "status": 200,
+          "request_id": "215c183e1068498eb390bfcf2df065df",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 3.937
+        },
+        {
+          "status": 200,
+          "request_id": "b86d780fdf90408f97cafade811fa0ac",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 18.179
+        },
+        {
+          "status": 200,
+          "request_id": "1467aa8d29944cfea87bca9f4972cd5d",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 3.35
+        },
+        {
+          "status": 200,
+          "request_id": "f7d3d73ddaa449f1ab48c3ea989975be",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 25.332
+        },
+        {
+          "status": 200,
+          "request_id": "e7b2ee2813494406b24b23166f4da4fb",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 8.737
+        },
+        {
+          "status": 200,
+          "request_id": "3ad2a3e675734fc98b36dc654791f083",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 7.644
+        },
+        {
+          "status": 200,
+          "request_id": "a22f982867fe4c0aa94fbedfa1fb3b93",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 16.499
+        },
+        {
+          "status": 200,
+          "request_id": "4cfed2ed6787416cace2804bf0c3ee2f",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 7.852
+        },
+        {
+          "status": 200,
+          "request_id": "bd5c4e315c64455cb5e829f6866d3755",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 3.427
+        },
+        {
+          "status": 200,
+          "request_id": "e98aad1053bc4480862507607de2b34e",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 18.611
+        },
+        {
+          "status": 200,
+          "request_id": "1c96da53954e402f81651bd34b4e5bf9",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 4.776
+        },
+        {
+          "status": 200,
+          "request_id": "802afcffd01d4dbea0927ac33cdb4979",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 3.784
+        },
+        {
+          "status": 200,
+          "request_id": "8aaf099ff94e4a4eb8790c5742f8ee14",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 13.297
+        },
+        {
+          "status": 200,
+          "request_id": "61889e2ac1b24ee7aeec492352dcb13e",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 20.252
+        },
+        {
+          "status": 200,
+          "request_id": "31dfa0b528d644e4ade29030016b9f08",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 8.327
+        },
+        {
+          "status": 200,
+          "request_id": "155d3b3c8d204e21ad3d9d225658d4a7",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 4.226
+        },
+        {
+          "status": 200,
+          "request_id": "36e7f81d3ce2426fbea027d01cb79d3b",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 17.336
+        },
+        {
+          "status": 200,
+          "request_id": "64a946ac331543f887f75d5b33dbcb3a",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 4.64
+        },
+        {
+          "status": 200,
+          "request_id": "2bde8995ea1f4d27a3ba685fdb8789d1",
+          "ok": true,
+          "rows": 1,
+          "duration_ms": 18.997
+        }
+      ],
+      "count": 20,
+      "ok": 20,
+      "non_200": 0,
+      "sink_commands": {
+        "validate_session": 20
+      },
+      "sink_get_database_state_durations": {},
+      "sink_get_database_state_results": {},
+      "sink_validate_session": 20,
+      "sink_validate_lease": 0,
+      "sink_validate_lease_request_ids": [],
+      "sink_validate_lease_parent_ids": [],
+      "sink_renew": 0,
+      "sink_events": [
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "b11d766364fa54dbd98c9466d9d43eb1",
+          "parent_request_id": "c72031180b3229058ab79d008b87c55f",
+          "op_id": null,
+          "start_mono_ns": 16503251583,
+          "end_mono_ns": 16505403500,
+          "ts_unix_ms": 1794122505331,
+          "duration_ns": 2151917,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "c2bf332fc671a43fe8de8f5a9640254c",
+          "parent_request_id": "ecff8fb3f2c25544ee20c0aa4b68317c",
+          "op_id": null,
+          "start_mono_ns": 16506714667,
+          "end_mono_ns": 16509695583,
+          "ts_unix_ms": 1794122505335,
+          "duration_ns": 2980916,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "ea7d9cf2d0da986b0e584490e7f8a65e",
+          "parent_request_id": "9574cc2f82c6867a6e8c8b68a4abf46b",
+          "op_id": null,
+          "start_mono_ns": 16510658125,
+          "end_mono_ns": 16513512083,
+          "ts_unix_ms": 1794122505339,
+          "duration_ns": 2853958,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "aa295deeca6a64caefaa9514b40d64de",
+          "parent_request_id": "f38cdfb20f05391100c641134787dd92",
+          "op_id": null,
+          "start_mono_ns": 16528978167,
+          "end_mono_ns": 16531540083,
+          "ts_unix_ms": 1794122505357,
+          "duration_ns": 2561916,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "03a9d2dcf162e3add489d61126a67563",
+          "parent_request_id": "c88a60c2b782a8d34f02fb779a702b26",
+          "op_id": null,
+          "start_mono_ns": 16532334500,
+          "end_mono_ns": 16544561250,
+          "ts_unix_ms": 1794122505370,
+          "duration_ns": 12226750,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "fb438734654387113bc53b1b217afcfa",
+          "parent_request_id": "ad9fa388b21e140f0491f54538333a6b",
+          "op_id": null,
+          "start_mono_ns": 16557888583,
+          "end_mono_ns": 16565699833,
+          "ts_unix_ms": 1794122505391,
+          "duration_ns": 7811250,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "3170a0814639cea7c0b36761a72bf835",
+          "parent_request_id": "74c0c16d82286f62c4defab4a403f445",
+          "op_id": null,
+          "start_mono_ns": 16566616833,
+          "end_mono_ns": 16573483875,
+          "ts_unix_ms": 1794122505399,
+          "duration_ns": 6867042,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "2b0d0511b0653a95786f9236d99604fb",
+          "parent_request_id": "43413b6d77515968caa8ece36e728875",
+          "op_id": null,
+          "start_mono_ns": 16574412292,
+          "end_mono_ns": 16581200417,
+          "ts_unix_ms": 1794122505407,
+          "duration_ns": 6788125,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "d32ac026244f7ae1f78d4e4373bfe9b6",
+          "parent_request_id": "db8dcdc1203ff38b9ce5788fba59f7dc",
+          "op_id": null,
+          "start_mono_ns": 16591094708,
+          "end_mono_ns": 16597888708,
+          "ts_unix_ms": 1794122505423,
+          "duration_ns": 6794000,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "65acd3007df758f0b3d7d9bb478586ae",
+          "parent_request_id": "e96490331bf8e3a7f67d966dad5e14a2",
+          "op_id": null,
+          "start_mono_ns": 16598953750,
+          "end_mono_ns": 16601389458,
+          "ts_unix_ms": 1794122505427,
+          "duration_ns": 2435708,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "2d1db3b16920e9c57b31b4529b7b2665",
+          "parent_request_id": "138cc505a941e3204cf2057a04bd497d",
+          "op_id": null,
+          "start_mono_ns": 16602603625,
+          "end_mono_ns": 16608783875,
+          "ts_unix_ms": 1794122505434,
+          "duration_ns": 6180250,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "49e84b1ab4dea6e8fb7fe2d94655fb4a",
+          "parent_request_id": "16128adb03ab5dbee7498b8f453246e5",
+          "op_id": null,
+          "start_mono_ns": 16621500792,
+          "end_mono_ns": 16624764708,
+          "ts_unix_ms": 1794122505450,
+          "duration_ns": 3263916,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "e19f2e365fe5310111f6dcb7f8b2810f",
+          "parent_request_id": "7513780de6db578ff601abfba47006f6",
+          "op_id": null,
+          "start_mono_ns": 16626389708,
+          "end_mono_ns": 16628701792,
+          "ts_unix_ms": 1794122505454,
+          "duration_ns": 2312084,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "5e5b27e6f104d6f4dfe600b7f9aaaad1",
+          "parent_request_id": "84b902ff1f9e71cc35285338ace9349b",
+          "op_id": null,
+          "start_mono_ns": 16637101583,
+          "end_mono_ns": 16641550583,
+          "ts_unix_ms": 1794122505467,
+          "duration_ns": 4449000,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "1043643e3e5cf10aaff5712a52c97682",
+          "parent_request_id": "60b5531aa6ff8a1a1abab5df05a12095",
+          "op_id": null,
+          "start_mono_ns": 16643902375,
+          "end_mono_ns": 16645386667,
+          "ts_unix_ms": 1794122505471,
+          "duration_ns": 1484292,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "0b9152e1ccdef2de223b241e0eae887f",
+          "parent_request_id": "212a3dc65584ea93f0d9cd016bb31d24",
+          "op_id": null,
+          "start_mono_ns": 16663831417,
+          "end_mono_ns": 16671318667,
+          "ts_unix_ms": 1794122505497,
+          "duration_ns": 7487250,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "cb06a0bae6230ade62e670438daed3b4",
+          "parent_request_id": "6693313fa95fcf13ef172c68624a04b4",
+          "op_id": null,
+          "start_mono_ns": 16672218458,
+          "end_mono_ns": 16675729167,
+          "ts_unix_ms": 1794122505501,
+          "duration_ns": 3510709,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "befa00640c2362a75f370c0ac337ad08",
+          "parent_request_id": "fe3336de2ce61876f2c86ec00743f823",
+          "op_id": null,
+          "start_mono_ns": 16676471292,
+          "end_mono_ns": 16679628792,
+          "ts_unix_ms": 1794122505505,
+          "duration_ns": 3157500,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "437ce9b29e489453e9aab36d14827279",
+          "parent_request_id": "e863d4828234d0dea7b5a9ccd6678849",
+          "op_id": null,
+          "start_mono_ns": 16694053375,
+          "end_mono_ns": 16697600875,
+          "ts_unix_ms": 1794122505523,
+          "duration_ns": 3547500,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        },
+        {
+          "schema": "peri-authority-rpc-link-v1",
+          "evidence_class": "non_harness",
+          "pid": 29277,
+          "request_id": "bf15fb68c361cb64ed99c31d5b06498f",
+          "parent_request_id": "a089f2bebf0a096a9e2621dfa0a575ba",
+          "op_id": null,
+          "start_mono_ns": 16698750250,
+          "end_mono_ns": 16705600042,
+          "ts_unix_ms": 1794122505531,
+          "duration_ns": 6849792,
+          "result": "ok",
+          "retry_count": null,
+          "retry_scope": "not_observed_by_rpc_link",
+          "event": "authority_rpc_link",
+          "scope": "local_authority_client_call",
+          "command": "validate_session",
+          "phase": "complete",
+          "parent_id_status": "present",
+          "child_id_status": "present",
+          "link_available": true,
+          "send_invoked": true,
+          "response_headers_received": true,
+          "capture": "all_call_completions_when_enabled",
+          "complete": false
+        }
+      ]
+    }
+  },
+  "session_read": {
+    "status": 200,
+    "rows": 201
+  },
+  "captures": {
+    "start": {
+      "audit_chain": {
+        "records": 454,
+        "first_sequence": 1,
+        "last_sequence": 454,
+        "sequence_gaps": [],
+        "previous_mismatches": [],
+        "tail_hash": "afa970cfa2f2ca6f635acd31038bd33eafc09207b2a396ec56d64ed320c4ef7a",
+        "per_file": [
+          {
+            "file": "events.json",
+            "records": 454
+          }
+        ],
+        "head_equals_tail": true,
+        "next_expected_sequence": 455
+      },
+      "journal_lines": 881,
+      "cache": {
+        "path": "/private/tmp/r82/r82v/s5-a/run/cache-a",
+        "exists": true,
+        "files": 1,
+        "digest": "73c5a7b9b61cadcd80027999faf5817edf42d0e75aa1ee04f23e08a16729a1e6",
+        "max_mtime_ns": 1794122489065026576,
+        "entries": [
+          {
+            "rel": "dcb01a8fab14b41bc1f99be6202bc90851ea6326824109bc0049cb358b93f6ea/.peri-loom.lock",
+            "size": 0,
+            "mtime_ns": 1794122489065026576
+          }
+        ]
+      },
+      "platform_state": {
+        "path": "/private/tmp/r82/r82v/s5-a/run/platform",
+        "exists": true,
+        "files": 5,
+        "digest": "a8031c1ef4dce8289f0c4bad998619edd4b8f937e5beb995b4493235f60225cc",
+        "max_mtime_ns": 1794122502223411278,
+        "entries": [
+          {
+            "rel": "operations/journal",
+            "size": 934767,
+            "mtime_ns": 1794122502223411278
+          },
+          {
+            "rel": "operations/journal.lock",
+            "size": 0,
+            "mtime_ns": 1794122488667331581
+          },
+          {
+            "rel": "state.json",
+            "size": 2064,
+            "mtime_ns": 1794122489109218326
+          },
+          {
+            "rel": "state.json.floor",
+            "size": 105,
+            "mtime_ns": 1794122489118626962
+          },
+          {
+            "rel": "state.json.lock",
+            "size": 0,
+            "mtime_ns": 1794122488642049146
+          }
+        ]
+      },
+      "metrics": {
+        "session_seats": 0,
+        "active_permits": 0,
+        "unknown_held_permits": 0,
+        "deferred_durability": {
+          "enqueued_total": 5,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 3,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 0,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 0,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "audit": {
+          "admitted_by_class": {
+            "completion": 0,
+            "rejection": 0,
+            "request": 0
+          },
+          "admitted_bytes": 0,
+          "admitted_bytes_by_class": {
+            "completion": 0,
+            "rejection": 0,
+            "request": 0
+          },
+          "admitted_count": 0,
+          "dropped_by_class": {
+            "completion": 0,
+            "rejection": 0,
+            "request": 0
+          },
+          "dropped_semantics": "records refused before admission; accepted records are never dropped",
+          "dropped_total": 0,
+          "durability_source": "audit_file_v1",
+          "fsync_count": 454,
+          "fsync_ns_max": 7134083,
+          "fsync_ns_total": 1677144674,
+          "fsync_scope": "audit_file",
+          "head_checkpoint_attempts_total": 14,
+          "head_checkpoint_failures_total": 0,
+          "head_checkpoint_in_progress": false,
+          "head_checkpoint_ns_total": 292928584,
+          "in_flight_count": 0,
+          "limits": {
+            "completion_bytes": 4194304,
+            "completion_slot_bytes": 4096,
+            "completion_slots": 1024,
+            "queue_bytes": 8388608,
+            "queue_count": 4096,
+            "rejection_bytes": 524288,
+            "rejection_count": 256,
+            "request_bytes": 2097152,
+            "request_count": 1024
+          },
+          "observed_admitted_bytes_max": 4096,
+          "observed_admitted_max": 1,
+          "queue_age_ms": 0,
+          "queue_bytes": 0,
+          "queue_count": 0,
+          "reserved_completion_bytes": 0,
+          "reserved_completion_slots": 0
+        },
+        "state_operation_cost": {
+          "operation_commits_total": 880,
+          "operation_index_entries_total": 0,
+          "operation_index_rebuilds_total": 1,
+          "operation_journal_appends_total": 880,
+          "operation_journal_assemble_ns_total": 365114,
+          "operation_journal_batch_limit": 32,
+          "operation_journal_batch_max": 1,
+          "operation_journal_coalesced_total": 0,
+          "operation_journal_compact_record_limit": 4096,
+          "operation_journal_compaction_failures_total": 0,
+          "operation_journal_compaction_max_ns": 0,
+          "operation_journal_compaction_ns_total": 0,
+          "operation_journal_compaction_snapshot_ns_total": 0,
+          "operation_journal_compaction_sync_ns_total": 0,
+          "operation_journal_compaction_truncate_ns_total": 0,
+          "operation_journal_compactions_total": 0,
+          "operation_journal_encode_ns_total": 21313877,
+          "operation_journal_maximum_bytes": 8388608,
+          "operation_journal_ordered_total": 880,
+          "operation_journal_queue_limit": 256,
+          "operation_journal_queue_max": 1,
+          "operation_journal_queued": 0,
+          "operation_journal_records": 880,
+          "operation_journal_sync_ns_total": 3388496720,
+          "operation_journal_syncs_total": 880,
+          "operation_journal_verify_ns_total": 8589938,
+          "operation_journal_wait_max_ns": 708,
+          "operation_journal_wait_ns_total": 78456,
+          "operation_journal_witness_ns_total": 12999318,
+          "operation_journal_write_ns_total": 65834879,
+          "state_lock_wait_max_ns": 1125,
+          "state_lock_wait_ns_total": 201835,
+          "state_lock_waits_total": 3109
+        },
+        "operation_settle": {
+          "exhausted_total": 0,
+          "refusal_values": [
+            "queue_full",
+            "state_closed",
+            "state_uncertain",
+            "state_frozen",
+            "operation_refused",
+            "other"
+          ],
+          "refused_total": {},
+          "retry_budget_ms": 300,
+          "retry_success_total": 0,
+          "retry_total": 0,
+          "semantics": "only a local journal queue refusal before any write is retried; the SQL call is never replayed and no lock is held across a backoff"
+        },
+        "rejected_requests_total": 0,
+        "rejection_reasons_total": {}
+      },
+      "worker_metrics": {
+        "sessions": 0,
+        "retirement": {
+          "available": true,
+          "instances": [
+            {
+              "available": true,
+              "cleanup_active": false,
+              "io": {
+                "callback_tracking": "synchronous_callbacks_included_in_operations",
+                "native_dispatch_disabled": false,
+                "pending_native_operations": 0
+              },
+              "live_connections": 1,
+              "live_engines": 1,
+              "pending_retained_statements": 0,
+              "quarantined": false,
+              "retained_connections": 0,
+              "retained_engines": 0,
+              "sampled_after_us": 1
+            }
+          ],
+          "native_instances": 1,
+          "pending_io": 0,
+          "pending_statements": 0,
+          "quarantine_tombstones": 0,
+          "quarantined_databases": 0,
+          "quarantined_live_databases": 0,
+          "retained_connections": 0,
+          "retained_engines": 0,
+          "retiring_databases": 0,
+          "sampled_after_us": 3,
+          "sampling": "non_atomic_read_only; http_inflight_and_control_lane_include_this_metrics_rpc; pending_io_counts_native_dispatch_including_synchronous_callbacks_not_remote_network_requests; retained_counts_are_quarantined_native_refs; not_completion_proof"
+        },
+        "ownership_failures": []
+      }
+    },
+    "end": {
+      "audit_chain": {
+        "records": 517,
+        "first_sequence": 1,
+        "last_sequence": 517,
+        "sequence_gaps": [],
+        "previous_mismatches": [],
+        "tail_hash": "dafa5ba2a26a7898ba6bbb452b40051885f3202d161231da9aa1f95df64e1a2b",
+        "per_file": [
+          {
+            "file": "events.json",
+            "records": 517
+          }
+        ],
+        "head_equals_tail": true,
+        "next_expected_sequence": 518
+      },
+      "journal_lines": 923,
+      "cache": {
+        "path": "/private/tmp/r82/r82v/s5-a/run/cache-a",
+        "exists": true,
+        "files": 2,
+        "digest": "ca97d51666fef106402f2bfc1af774f57c14fd3ee21a66c7d53aa7c2f1ef235d",
+        "max_mtime_ns": 1794122502295653227,
+        "entries": [
+          {
+            "rel": "dcb01a8fab14b41bc1f99be6202bc90851ea6326824109bc0049cb358b93f6ea/.peri-loom.lock",
+            "size": 0,
+            "mtime_ns": 1794122489065026576
+          },
+          {
+            "rel": "dcb01a8fab14b41bc1f99be6202bc90851ea6326824109bc0049cb358b93f6ea/segments/39bab588889014e7ac8f1f522ed165afd5269a2aeb541d26d48e4e15bdf85494.seg",
+            "size": 131072,
+            "mtime_ns": 1794122502295653227
+          }
+        ]
+      },
+      "platform_state": {
+        "path": "/private/tmp/r82/r82v/s5-a/run/platform",
+        "exists": true,
+        "files": 5,
+        "digest": "6f7b4c844ef506fa9d241a74cbdd983a10eed8c3d723c4970d612dd6d6ec0e54",
+        "max_mtime_ns": 1794122505698083405,
+        "entries": [
+          {
+            "rel": "operations/journal",
+            "size": 998145,
+            "mtime_ns": 1794122505698083405
+          },
+          {
+            "rel": "operations/journal.lock",
+            "size": 0,
+            "mtime_ns": 1794122488667331581
+          },
+          {
+            "rel": "state.json",
+            "size": 2064,
+            "mtime_ns": 1794122489109218326
+          },
+          {
+            "rel": "state.json.floor",
+            "size": 105,
+            "mtime_ns": 1794122489118626962
+          },
+          {
+            "rel": "state.json.lock",
+            "size": 0,
+            "mtime_ns": 1794122488642049146
+          }
+        ]
+      },
+      "metrics": {
+        "session_seats": 0,
+        "active_permits": 0,
+        "unknown_held_permits": 0,
+        "deferred_durability": {
+          "enqueued_total": 110,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 2,
+          "pending_max": 25,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 20,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 1,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "audit": {
+          "admitted_by_class": {
+            "completion": 0,
+            "rejection": 0,
+            "request": 0
+          },
+          "admitted_bytes": 0,
+          "admitted_bytes_by_class": {
+            "completion": 0,
+            "rejection": 0,
+            "request": 0
+          },
+          "admitted_count": 0,
+          "dropped_by_class": {
+            "completion": 0,
+            "rejection": 0,
+            "request": 0
+          },
+          "dropped_semantics": "records refused before admission; accepted records are never dropped",
+          "dropped_total": 0,
+          "durability_source": "audit_file_v1",
+          "fsync_count": 481,
+          "fsync_ns_max": 8664208,
+          "fsync_ns_total": 1833548592,
+          "fsync_scope": "audit_file",
+          "head_checkpoint_attempts_total": 16,
+          "head_checkpoint_failures_total": 0,
+          "head_checkpoint_in_progress": false,
+          "head_checkpoint_ns_total": 359285417,
+          "in_flight_count": 0,
+          "limits": {
+            "completion_bytes": 4194304,
+            "completion_slot_bytes": 4096,
+            "completion_slots": 1024,
+            "queue_bytes": 8388608,
+            "queue_count": 4096,
+            "rejection_bytes": 524288,
+            "rejection_count": 256,
+            "request_bytes": 2097152,
+            "request_count": 1024
+          },
+          "observed_admitted_bytes_max": 4547,
+          "observed_admitted_max": 2,
+          "queue_age_ms": 0,
+          "queue_bytes": 0,
+          "queue_count": 0,
+          "reserved_completion_bytes": 0,
+          "reserved_completion_slots": 0
+        },
+        "state_operation_cost": {
+          "operation_commits_total": 922,
+          "operation_index_entries_total": 0,
+          "operation_index_rebuilds_total": 1,
+          "operation_journal_appends_total": 921,
+          "operation_journal_assemble_ns_total": 405819,
+          "operation_journal_batch_limit": 32,
+          "operation_journal_batch_max": 3,
+          "operation_journal_coalesced_total": 12,
+          "operation_journal_compact_record_limit": 4096,
+          "operation_journal_compaction_failures_total": 0,
+          "operation_journal_compaction_max_ns": 0,
+          "operation_journal_compaction_ns_total": 0,
+          "operation_journal_compaction_snapshot_ns_total": 0,
+          "operation_journal_compaction_sync_ns_total": 0,
+          "operation_journal_compaction_truncate_ns_total": 0,
+          "operation_journal_compactions_total": 0,
+          "operation_journal_encode_ns_total": 22127586,
+          "operation_journal_maximum_bytes": 8388608,
+          "operation_journal_ordered_total": 922,
+          "operation_journal_queue_limit": 256,
+          "operation_journal_queue_max": 3,
+          "operation_journal_queued": 0,
+          "operation_journal_records": 921,
+          "operation_journal_sync_ns_total": 3577425470,
+          "operation_journal_syncs_total": 909,
+          "operation_journal_verify_ns_total": 9051518,
+          "operation_journal_wait_max_ns": 13073041,
+          "operation_journal_wait_ns_total": 114228791,
+          "operation_journal_witness_ns_total": 13860192,
+          "operation_journal_write_ns_total": 92735373,
+          "state_lock_wait_max_ns": 9979417,
+          "state_lock_wait_ns_total": 204760844,
+          "state_lock_waits_total": 3308
+        },
+        "operation_settle": {
+          "exhausted_total": 0,
+          "refusal_values": [
+            "queue_full",
+            "state_closed",
+            "state_uncertain",
+            "state_frozen",
+            "operation_refused",
+            "other"
+          ],
+          "refused_total": {},
+          "retry_budget_ms": 300,
+          "retry_success_total": 0,
+          "retry_total": 0,
+          "semantics": "only a local journal queue refusal before any write is retried; the SQL call is never replayed and no lock is held across a backoff"
+        },
+        "rejected_requests_total": 0,
+        "rejection_reasons_total": {}
+      },
+      "worker_metrics": {
+        "sessions": 0,
+        "retirement": {
+          "available": true,
+          "instances": [
+            {
+              "available": true,
+              "cleanup_active": false,
+              "io": {
+                "callback_tracking": "synchronous_callbacks_included_in_operations",
+                "native_dispatch_disabled": false,
+                "pending_native_operations": 0
+              },
+              "live_connections": 1,
+              "live_engines": 1,
+              "pending_retained_statements": 0,
+              "quarantined": false,
+              "retained_connections": 0,
+              "retained_engines": 0,
+              "sampled_after_us": 1
+            }
+          ],
+          "native_instances": 1,
+          "pending_io": 0,
+          "pending_statements": 0,
+          "quarantine_tombstones": 0,
+          "quarantined_databases": 0,
+          "quarantined_live_databases": 0,
+          "retained_connections": 0,
+          "retained_engines": 0,
+          "retiring_databases": 0,
+          "sampled_after_us": 4,
+          "sampling": "non_atomic_read_only; http_inflight_and_control_lane_include_this_metrics_rpc; pending_io_counts_native_dispatch_including_synchronous_callbacks_not_remote_network_requests; retained_counts_are_quarantined_native_refs; not_completion_proof"
+        },
+        "ownership_failures": []
+      }
+    }
+  },
+  "log_lines": {
+    "before": 2
+  },
+  "timestamps": {
+    "started": 1794122502.288376
+  },
+  "redaction": {
+    "filtered_fields": 0,
+    "names": []
+  }
+}

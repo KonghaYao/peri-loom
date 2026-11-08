@@ -1,0 +1,19 @@
+=== RUN   TestGatewayPredispatchRefusalReportsNotExecutedWithoutIsolation
+=== RUN   TestGatewayPredispatchRefusalReportsNotExecutedWithoutIsolation/local_revocation
+2026/11/08 15:32:12 SQL worker failure: code=sql_unavailable status=503 executed=false rejected=true worker_error=SQL execution not entered: local ownership revoked or detached
+=== RUN   TestGatewayPredispatchRefusalReportsNotExecutedWithoutIsolation/authority_rejection
+2026/11/08 15:32:12 SQL worker failure: code=upstream_rejected status=502 executed=false rejected=true worker_error=SQL execution not entered: authority operation rejected
+--- PASS: TestGatewayPredispatchRefusalReportsNotExecutedWithoutIsolation (0.02s)
+    --- PASS: TestGatewayPredispatchRefusalReportsNotExecutedWithoutIsolation/local_revocation (0.01s)
+    --- PASS: TestGatewayPredispatchRefusalReportsNotExecutedWithoutIsolation/authority_rejection (0.01s)
+=== RUN   TestGatewayUnsettledFenceReplyStaysUnknownAndIsolates
+2026/11/08 15:32:12 SQL outcome unknown: request_id=fenced_unsettled_write action=execute stage=tool_rpc database=tenant-a/db-a/main session=163d3045f3d3e7b8f3f445bbcd17610c worker=worker-tenant-a rpc=ambiguous=true,rejected=false,execution_completed=false observation=current SQL operation outcome is unsettled: current SQL operation outcome is unsettled: Internal error: remote IO: Fenced lease unavailable
+--- PASS: TestGatewayUnsettledFenceReplyStaysUnknownAndIsolates (0.00s)
+=== RUN   TestSQLFailureLocalOwnershipRevokedReadIsRefusedWithoutIsolation
+2026/11/08 15:32:12 SQL worker failure: code=sql_unavailable status=503 executed=false rejected=true worker_error=SQL execution not entered: local ownership revoked or detached
+--- PASS: TestSQLFailureLocalOwnershipRevokedReadIsRefusedWithoutIsolation (0.01s)
+=== RUN   TestP6VerifyActualNativeReplyLostEOFHoldsPermit
+    p6_verify_uncertain_test.go:119: actual native error completed upstream; proxy discarded full reply then socket EOF; gateway unknown/no terminal flags, MaxConcurrent1 retained, poisoned close did not fabricate completion; actual SIGTERM exit1 refuses clean proof
+--- PASS: TestP6VerifyActualNativeReplyLostEOFHoldsPermit (2.73s)
+PASS
+ok  	peri-loom/platform	3.289s

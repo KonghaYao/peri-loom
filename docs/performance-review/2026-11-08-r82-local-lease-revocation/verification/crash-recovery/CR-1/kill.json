@@ -1,0 +1,99 @@
+{
+  "mode": "worker-write",
+  "worker": "worker-a",
+  "steps": [
+    {
+      "name": "write",
+      "at_ms": 46.1,
+      "value": {
+        "status": 200,
+        "ok": true,
+        "error": null
+      }
+    },
+    {
+      "name": "read_acked",
+      "at_ms": 46.8,
+      "value": {
+        "status": 200,
+        "rows": 1
+      }
+    },
+    {
+      "name": "close",
+      "at_ms": 47.3,
+      "value": {
+        "status": 200,
+        "ok": true
+      }
+    },
+    {
+      "name": "sigkill",
+      "at_ms": 47.3,
+      "value": {
+        "target": "worker-a",
+        "pid": 27946
+      }
+    },
+    {
+      "name": "read_after_crash",
+      "at_ms": 120287.8,
+      "value": {
+        "status": 200,
+        "rows": 1,
+        "error": null
+      }
+    },
+    {
+      "name": "read_after_crash_late",
+      "at_ms": 121295.1,
+      "value": {
+        "status": 200,
+        "rows": 1,
+        "error": null
+      }
+    }
+  ],
+  "audit_chain_before": {
+    "records": 454,
+    "first_sequence": 1,
+    "last_sequence": 454,
+    "sequence_gaps": [],
+    "previous_mismatches": [],
+    "tail_hash": "adc909bcaa0dd0abf292c34503af42868f00c55b7b93540ef58ce493c0ed8cd2",
+    "per_file": [
+      {
+        "file": "events.json",
+        "records": 454
+      }
+    ],
+    "head_equals_tail": true,
+    "next_expected_sequence": 455
+  },
+  "launcher": {
+    "launcher_alive": true,
+    "launcher_stop": null,
+    "seconds": null,
+    "pid": 27932
+  },
+  "audit_chain_after": {
+    "records": 464,
+    "first_sequence": 1,
+    "last_sequence": 464,
+    "sequence_gaps": [],
+    "previous_mismatches": [],
+    "tail_hash": "12ad688b7eb72f6087abde627ae899b607d4102a26e5a58b921bd14d2dcb7ea0",
+    "per_file": [
+      {
+        "file": "events.json",
+        "records": 464
+      }
+    ],
+    "head_equals_tail": true,
+    "next_expected_sequence": 465
+  },
+  "seconds_total": 122.31,
+  "redaction": {
+    "filtered_fields": 0
+  }
+}
