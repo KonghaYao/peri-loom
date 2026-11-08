@@ -779,6 +779,9 @@ def c19():
             p = _first_pos(s, st)
             seq.append(i if p is not None else None)
         sigs[name] = tuple(seq)
+        for f in cal_cl.get("forbidden", []):
+            if _forbidden_hits(s, f):
+                bad.append(f"{name}: calibration carries forbidden action {f!r}")
         if re.search(r"pass\s*>\s*P_prev", s):
             bad.append(f"{name}: new-summary comparison still uses P_prev")
         if not re.search(r"pass\s*>\s*P_inc", s):
