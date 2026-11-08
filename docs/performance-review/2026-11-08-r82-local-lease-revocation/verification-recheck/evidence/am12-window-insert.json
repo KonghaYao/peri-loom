@@ -1,0 +1,48 @@
+{
+  "note": "独立复验：AM-12 前半（撤销窗口内 INSERT）。我自己构造，不引用执行者结论。",
+  "stack": "/private/tmp/r82recheck/s1（候选平台 043b81d0… / 候选 worker 29c62459…，interval=50，单库 local_default/demo）",
+  "steps": [
+    {"name": "create", "value": {"status": 200, "error": null}},
+    {"name": "insert_baseline", "value": {"status": 200, "error": null, "sql": "INSERT INTO r82recheck(id, note) VALUES (1, 'baseline')"}},
+    {"name": "revoke", "value": {"epoch": 5, "status": 200, "result_mode": "revoked"}},
+    {
+      "name": "insert_in_window",
+      "value": {
+        "t_after_revoke_ms": 84.8,
+        "latency_ms": 16.7,
+        "status": 502,
+        "error": {
+          "code": "upstream_rejected",
+          "execution_completed": false,
+          "may_have_committed": false,
+          "message": "worker rejected the statement before execution"
+        },
+        "result": null
+      }
+    },
+    {
+      "name": "platform_log",
+      "value": [
+        "2026/11/08 15:45:18 SQL worker failure: code=upstream_rejected status=502 executed=false rejected=true worker_error=SQL execution not entered: worker session closing",
+        "2026/11/08 15:48:48 SQL worker failure: code=upstream_rejected status=502 executed=false rejected=true worker_error=SQL execution not entered: worker session closing"
+      ]
+    },
+    {"name": "platform_outcome_unknown_lines", "value": []},
+    {
+      "name": "rows_after",
+      "value": {
+        "status": 200,
+        "rows": [[1, "baseline"]],
+        "error": null,
+        "reading": "窗口内 INSERT（id=2）没有落库：撤销后只有 baseline 一行"
+      }
+    },
+    {
+      "name": "journal_execute_records",
+      "value": [
+        {"action": "execute", "state": "terminal", "business_outcome": "not_executed", "ambiguous": false,
+         "rejected": true, "execution_completed": false, "may_have_committed": false, "execution_proven": false}
+      ]
+    }
+  ]
+}

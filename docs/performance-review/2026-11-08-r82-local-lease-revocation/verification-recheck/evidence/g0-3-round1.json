@@ -1,0 +1,270 @@
+{
+ "worker_ids": [
+  "worker-a",
+  "worker-b"
+ ],
+ "database_public": {
+  "tenant": "local_default",
+  "database": "demo"
+ },
+ "steps": [
+  {
+   "name": "worker_a_state_keys",
+   "value": [
+    "binding",
+    "database",
+    "epoch",
+    "mode",
+    "remaining_ttl_ms"
+   ]
+  },
+  {
+   "name": "worker_ids_in_state",
+   "value": [
+    "demo"
+   ]
+  },
+  {
+   "name": "open",
+   "value": {
+    "status": 200,
+    "ok": true
+   }
+  },
+  {
+   "name": "query",
+   "value": {
+    "status": 200,
+    "result_type": "list",
+    "result_head": [
+     [
+      1
+     ]
+    ],
+    "error": null
+   }
+  },
+  {
+   "name": "metrics_after_open",
+   "value": {
+    "session_seats": 2,
+    "session_seats_semantics": "occupied_session_seats_not_concurrency_permits_an_open_keeps_its_seat_until_close_or_idle_expiry",
+    "active_permits": 0,
+    "unknown_held_permits": 0,
+    "projects": {
+     "default": {
+      "active": 0,
+      "classifying": 0,
+      "control_active": 0,
+      "owner_active": 0,
+      "sessions": 2,
+      "unknown_held": 0,
+      "writer_admission": false
+     }
+    }
+   }
+  },
+  {
+   "name": "authority_before",
+   "value": {
+    "status": 200,
+    "epoch": 1,
+    "mode": "writer"
+   }
+  },
+  {
+   "name": "revoke",
+   "value": {
+    "status": 200,
+    "result_mode": "revoked",
+    "error": null
+   }
+  },
+  {
+   "name": "invalidation",
+   "value": {
+    "revoked_line": "level=warn event=lease_revalidation outcome=revoked database=local_default/demo reason=redeemed",
+    "worker_state_samples": [
+     {
+      "t_ms": 0.4,
+      "mode": "writer",
+      "remaining_ttl_ms": 24141
+     },
+     {
+      "t_ms": 8.5,
+      "mode": "writer",
+      "remaining_ttl_ms": 24133
+     },
+     {
+      "t_ms": 14.4,
+      "mode": "writer",
+      "remaining_ttl_ms": 24127
+     },
+     {
+      "t_ms": 22.4,
+      "mode": "writer",
+      "remaining_ttl_ms": 24119
+     },
+     {
+      "t_ms": 30.4,
+      "mode": "writer",
+      "remaining_ttl_ms": 24111
+     },
+     {
+      "t_ms": 38.4,
+      "mode": "writer",
+      "remaining_ttl_ms": 24103
+     },
+     {
+      "t_ms": 45.2,
+      "mode": "writer",
+      "remaining_ttl_ms": 24096
+     },
+     {
+      "t_ms": 53.2,
+      "mode": "writer",
+      "remaining_ttl_ms": 24088
+     },
+     {
+      "t_ms": 61.2,
+      "mode": "writer",
+      "remaining_ttl_ms": 24080
+     },
+     {
+      "t_ms": 69.3,
+      "mode": "writer",
+      "remaining_ttl_ms": 24072
+     },
+     {
+      "t_ms": 77.3,
+      "mode": "writer",
+      "remaining_ttl_ms": 24064
+     },
+     {
+      "t_ms": 85.4,
+      "mode": "writer",
+      "remaining_ttl_ms": 24056
+     }
+    ],
+    "samples_n": 15,
+    "mode_revoked_seen": true,
+    "trace_tail": [
+     "NATIVE_LEASE_REVALIDATE pass=201 interval_ms=50 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=2448",
+     "NATIVE_LEASE_REVALIDATE pass=202 interval_ms=50 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=2247",
+     "NATIVE_LEASE_REVALIDATE pass=203 interval_ms=50 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=4727",
+     "NATIVE_LEASE_REVALIDATE pass=204 interval_ms=50 polled=1 skipped=0 ok=0 revoked=1 mismatch=0 errors=0 elapsed_us=11670"
+    ],
+    "revalidation_markers": [
+     "level=warn event=lease_revalidation outcome=revoked database=local_default/demo reason=redeemed"
+    ]
+   }
+  },
+  {
+   "name": "query_after_invalidation",
+   "value": {
+    "status": 502,
+    "error": {
+     "code": "upstream_rejected",
+     "execution_completed": false,
+     "may_have_committed": false,
+     "message": "worker rejected the statement before execution"
+    },
+    "result": null
+   }
+  },
+  {
+   "name": "metrics_after_t_0.6s",
+   "value": {
+    "session_seats": 2,
+    "session_seats_semantics": "occupied_session_seats_not_concurrency_permits_an_open_keeps_its_seat_until_close_or_idle_expiry",
+    "active_permits": 0,
+    "unknown_held_permits": 0,
+    "projects": {
+     "default": {
+      "active": 0,
+      "classifying": 0,
+      "control_active": 0,
+      "owner_active": 0,
+      "sessions": 2,
+      "unknown_held": 0,
+      "writer_admission": false
+     }
+    }
+   }
+  },
+  {
+   "name": "metrics_after_t_5.0s",
+   "value": {
+    "session_seats": 2,
+    "session_seats_semantics": "occupied_session_seats_not_concurrency_permits_an_open_keeps_its_seat_until_close_or_idle_expiry",
+    "active_permits": 0,
+    "unknown_held_permits": 0,
+    "projects": {
+     "default": {
+      "active": 0,
+      "classifying": 0,
+      "control_active": 0,
+      "owner_active": 0,
+      "sessions": 2,
+      "unknown_held": 0,
+      "writer_admission": false
+     }
+    }
+   }
+  },
+  {
+   "name": "metrics_after_t_25.0s",
+   "value": {
+    "session_seats": 2,
+    "session_seats_semantics": "occupied_session_seats_not_concurrency_permits_an_open_keeps_its_seat_until_close_or_idle_expiry",
+    "active_permits": 0,
+    "unknown_held_permits": 0,
+    "projects": {
+     "default": {
+      "active": 0,
+      "classifying": 0,
+      "control_active": 0,
+      "owner_active": 0,
+      "sessions": 2,
+      "unknown_held": 0,
+      "writer_admission": false
+     }
+    }
+   }
+  },
+  {
+   "name": "close",
+   "value": {
+    "status": 200,
+    "result": {
+     "closed": true
+    },
+    "error": null
+   }
+  },
+  {
+   "name": "metrics_after_close",
+   "value": {
+    "session_seats": 1,
+    "session_seats_semantics": "occupied_session_seats_not_concurrency_permits_an_open_keeps_its_seat_until_close_or_idle_expiry",
+    "active_permits": 0,
+    "unknown_held_permits": 0,
+    "projects": {
+     "default": {
+      "active": 0,
+      "classifying": 0,
+      "control_active": 0,
+      "owner_active": 0,
+      "sessions": 1,
+      "unknown_held": 0,
+      "writer_admission": false
+     }
+    }
+   }
+  },
+  {
+   "name": "diag_sql_events",
+   "value": []
+  }
+ ]
+}

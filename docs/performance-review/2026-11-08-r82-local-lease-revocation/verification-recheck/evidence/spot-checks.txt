@@ -1,0 +1,43 @@
+执行者证据自洽性抽查（随机 3 份原始证据 vs 报告文字）
+=====================================================
+
+抽查 1 —— gate0/evidence/g0-7-injection.json  vs  verification/gate0-results.md:92-103
+  raw（逐值，我重算）:
+    49     exit 1, range_error=true,  interval_error=false, trace 0
+    30001  exit 1, range_error=true,  interval_error=false, trace 0
+    abc    exit 1, range_error=false, interval_error=true,  trace 0
+    -1     exit 1, range_error=false, interval_error=true,  trace 0
+    ""     exit 1, range_error=false, interval_error=true,  trace 0
+    0      exit -9（观测 2.5 s 后由 harness 杀），trace 0
+    50     exit -9，trace 24，interval_ms=50
+    30000  exit -9，trace 1，interval_ms=30000
+  报告: "49/30001 → 启动失败+range；abc/-1/空串 → integer；0 → 存活 2.5s、trace 0；50 → 24 行；30000 → 1 行"
+  结论: 一致。
+
+抽查 2 —— adversarial/AM-10/go-unit.txt  vs  verification/adversarial-results.md:123-131
+  raw: 4 个 Go 用例 PASS；其中
+      TestGatewayPredispatchRefusalReportsNotExecutedWithoutIsolation/local_revocation
+        → 503 sql_unavailable, executed=false, rejected=true, "local ownership revoked or detached"
+      .../authority_rejection → 502 upstream_rejected, "authority operation rejected"
+      TestGatewayUnsettledFenceReplyStaysUnknownAndIsolates → PASS（502 outcome_unknown + 隔离）
+      TestP6VerifyActualNativeReplyLostEOFHoldsPermit → PASS
+  报告: 两条钉子 + 无证据 502 + 既有隔离规则不变
+  结论: 一致。
+
+抽查 3 —— gate0/evidence/g0-6-f-load.json / g0-6-c-load.json  vs  verification/gate0-results.md:81-90
+  raw（我重算）:
+    C 臂: idle audit=517 appends=922 → load 1117/1322（+600/+400）→ tail 1117/1322（不变），tail trace 0
+    F 臂: idle 454/880 → load 1054/1280（+600/+400）→ tail 1054/1280（不变），tail trace 16
+    两臂 audit_chain.head_equals_tail=true、sequence_gaps=[]、previous_mismatches=[]
+  报告: 表格数字与"tail 段不变、tail trace F=16 / C=0、链连续"逐项相同
+  结论: 一致。
+
+附：另外抽查的两项（非随机，但用于我的独立判定）
+  4) verification/evidence/s2b-worker-a-revoked.txt  vs  gate0-results.md:41-42
+     raw: pass=259 ok=1 revoked=0 → revoked 行 → pass=260 ok=0 revoked=1 mismatch=0 → pass=261 polled=0 skipped=1
+     报告: "s2b 60.2 ms 命中；revoked 行后紧接 pass=260 … revoked=1 mismatch=0"
+     结论: 一致（"60.2 ms" 的时点不在该文件内，无法从这份证据复核，见 recheck-report 的未闭合项）。
+  5) gate0/evidence/g0-3-revoke.json  vs  gate0-results.md:44
+     raw: metrics_before.session_seats=1；seat_samples 20 个（51.5 s–56.6 s）全为 1；seat_zero_ms=null
+     报告: "session_seats 在 56.6 s 采样内恒为 1"
+     结论: 数字一致；但 metrics_before 也是 1（revoke 之前），报告没有写这一点。

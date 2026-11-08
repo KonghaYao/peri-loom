@@ -1,0 +1,35 @@
+{
+  "note": "独立复验：session_seats 的语义与归零路径。所有时刻为 2026-11-08 本机时钟，栈 /private/tmp/r82recheck/s1。",
+  "platform_documented_semantics": {
+    "metric": "session_seats",
+    "semantics": "occupied_session_seats_not_concurrency_permits_an_open_keeps_its_seat_until_close_or_idle_expiry",
+    "source": "prototypes/v1/platform/metrics.go:98",
+    "implementation_comment": "prototypes/v1/platform/admission.go:342-348",
+    "idle_timeout": "prototypes/v1/platform/gateway_native_idle.go:11 = 5 * time.Minute；prototypes/v1/platform/hrana_http.go:38 = 5 * time.Minute"
+  },
+  "sessions": {
+    "S0": "第一次 exp1 运行在写结果前异常退出，它打开的会话未被关闭（无人持有 session id）",
+    "S1": "exp1 正常打开的会话，15:45 关闭",
+    "S2": "exp2 打开的会话，15:46 关闭",
+    "S3": "exp3 打开的会话；exp3 在收尾前异常退出，未关闭"
+  },
+  "observations": [
+    {"t": "15:45 (exp1)", "session_seats": 2, "detail": "S0+S1", "action": "close S1"},
+    {"t": "15:45 (exp1)", "session_seats": 1, "detail": "S0", "action": "—"},
+    {"t": "15:46 (exp2)", "session_seats": 1, "detail": "S0", "action": "open S2"},
+    {"t": "15:46 (exp2)", "session_seats": 2, "detail": "S0+S2", "action": "close S2"},
+    {"t": "15:46 (exp2)", "session_seats": 1, "detail": "S0", "action": "—"},
+    {"t": "15:47:17", "session_seats": 1, "detail": "S0", "action": "—"},
+    {"t": "15:48:06", "session_seats": 1, "detail": "S0", "action": "—"},
+    {"t": "15:48:45 (exp3)", "session_seats": 2, "detail": "S0+S3", "action": "—"},
+    {"t": "15:50:49", "session_seats": 1, "detail": "S0 已按 5 分钟空闲超时被回收，只剩 S3", "action": "—"},
+    {"t": "15:53:04", "session_seats": 1, "detail": "S3", "action": "—"},
+    {"t": "15:54:22", "session_seats": 0, "detail": "S3 也按 5 分钟空闲超时被回收", "action": "—"}
+  ],
+  "conclusion": "session_seats 等于当时未关闭的会话数：close 立即释放；未 close 的会话由 5 分钟空闲超时释放（S0 与 S3 都在无人关闭的情况下归零）。56.6 s 窗口内保持 1 是文档化语义，不是座位泄漏。",
+  "executor_evidence_crosscheck": {
+    "file": "verification/gate0/evidence/g0-3-revoke.json",
+    "metrics_before_session_seats": 1,
+    "reading": "该值在 revoke 之前采集（会话由测试自己打开且未关闭），说明座位从一开始就是测试自己的会话，不是复核引入的。"
+  }
+}

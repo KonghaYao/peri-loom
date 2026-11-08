@@ -1,0 +1,129 @@
+仓库状态与提交内容（独立核对）
+===================================
+worktree: /private/tmp/r82/base-main
+date: 2026-11-08 15:55:35 CST
+
+HEAD: 40ca45c2bb9b2a49ea8f85876cf2250bfc8b90c2
+40ca45c2 docs(perf)：R82 Gate 0 与对抗矩阵测量结果
+d3888e88 docs(perf)：冻结 R82 本地租约撤销重评与性能三臂判据
+5f811433 docs(perf)：冻结 R81 派发前确定性拒绝分类修复的判据
+
+branches:
+  e5607b143ec2101628c7972a680a6362c9869965
+  d8f6e20ab742d9146a926ce7709e2a339f1dc9db
+  33fc646ca001f84783c062b8d8cb9e9970a0d3e4
+  d79b7f4bba133a8dff5bb03dbaf65ae381557e27
+
+main 相对 d3888e88 的提交数: 1
+
+40ca45c2 文件数/增/删:
+  files 67  insertions 60038  deletions 0
+40ca45c2 全部路径:
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/adversarial-results.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/adversarial-results.md
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/adversarial/AM-1/revoke.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/adversarial/AM-10/go-unit.txt
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/adversarial/AM-10/pins.txt
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/adversarial/AM-11/cursor.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/adversarial/AM-2/grant-supersede.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/adversarial/AM-2/visible.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/adversarial/AM-3/lease-revalidation-tests.txt
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/adversarial/AM-4/harness.txt
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/adversarial/AM-5/authority-unreachable.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/adversarial/AM-5/launcher-stop.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/adversarial/AM-6/clean-restart-anchor.txt
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/adversarial/AM-6/session-validation-adversarial.txt
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/adversarial/AM-8/interval-zero.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/adversarial/T1-T4/session-validation-adversarial.txt
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/crash-recovery/CR-1/kill.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/crash-recovery/CR-1/launcher-stop.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/crash-recovery/CR-1/verify-unresolved.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/crash-recovery/CR-1r/recover.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/crash-recovery/CR-3/platform-kill.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/crash-recovery/CR-3/recover.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/crash-recovery/CR-3/restart-attempts.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/crash-recovery/CR-3/restart2.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/crash-recovery/CR-4/kill.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/crash-recovery/CR-4/launcher-stop.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/env.md
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/evidence/cargo-test-lib.txt
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/evidence/go-test-platform.txt
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/evidence/s2b-environ.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/evidence/s2b-worker-a-revoked.txt
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/evidence/s2c-environ.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/evidence/s2c-launcher-stop.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/evidence/s2d-environ.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/evidence/s3-environ.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/evidence/s4-environ.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/evidence/s5-environ.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/evidence/stacks-stop-1.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/evidence/stacks-stop-2.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/evidence/statement-worker.txt
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/evidence/unittest-base.txt
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/evidence/unittest-cand.txt
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/gate0-results.md
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/gate0/evidence/g0-1-f-window.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/gate0/evidence/g0-2-a-burst.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/gate0/evidence/g0-2-g0-8-static.txt
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/gate0/evidence/g0-3-revoke.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/gate0/evidence/g0-4-renew-window.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/gate0/evidence/g0-5-base-burst.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/gate0/evidence/g0-5-c-burst.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/gate0/evidence/g0-6-c-load.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/gate0/evidence/g0-6-f-load.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/gate0/evidence/g0-7-injection.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/gate0/evidence/g0-8-key-sets.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/gate0/evidence/s1-launcher-stop.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/gate0/evidence/s2-launcher-stop.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/gate0/gate0-results.json
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/gate0/summary.md
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/report.md
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/scripts/r82_am5.py
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/scripts/r82_api.py
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/scripts/r82_cr.py
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/scripts/r82_g0_7.py
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/scripts/r82_harness.py
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/scripts/r82_recover.py
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/scripts/r82_stack.py
+  docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/scripts/r82_verify.py
+
+verification/ 之外的路径:
+  (空 = 无)
+
+产品/测试/dev.py/.gitignore 命中:
+  (空 = 无)
+
+判据 5 文件 sha256（复验时刻）:
+  fc70e8ff6f0d2bf1c985ef47225ff00c0d3830b5cebb671d389694e5450c96a4  docs/performance-review/2026-11-08-r82-local-lease-revocation/criteria.json
+  0f7d1848a43bf2e045e12c4e1e3e5e0853ab63a5fbb18fde54ca0393aa33b20a  docs/performance-review/2026-11-08-r82-local-lease-revocation/adversarial.md
+  51560eec25ca6d838954107c6431d375ac1314ea8cec277fe9164ebfcd095a2f  docs/performance-review/2026-11-08-r82-local-lease-revocation/gate0.md
+  579c6fbdbe932d136561ded74232d33c5af7164c1fce08b4de62df94d0a204cd  docs/performance-review/2026-11-08-r82-local-lease-revocation/protocol.md
+  36ba446fea2a16fdb31dd127b0f01d198752f796539dc04e28fd9803128d243f  docs/performance-review/2026-11-08-r82-local-lease-revocation/freeze.txt
+
+候选 diffstat（e5607b14）:
+  e5607b14 fix(lease)：watchdog 周期复核本地租约并整库失效被撤销的上下文
+   prototypes/v1/platform/dev.py                      |  12 +-
+   .../platform/gateway_fenced_write_evidence_test.go |  55 +++
+   prototypes/v1/platform/test_dev_sql_observer.py    |  32 ++
+   prototypes/v1/src/authority_rpc/provider.rs        |  29 +-
+   prototypes/v1/src/ownership.rs                     |   4 +
+   prototypes/v1/src/ownership/runtime.rs             | 306 +++++++++++++++-
+   prototypes/v1/src/ownership/runtime_tests.rs       | 232 +++++++++++-
+   .../tests/session_validation_adversarial.rs        |   9 +-
+   prototypes/v1/src/worker_rpc/server.rs             |  43 +++
+   prototypes/v1/tests/lease_revalidation.rs          | 396 ++++++++++++++++++++
+   prototypes/v1/tests/p4_runtime_helpers/remote.rs   |   8 +
+   prototypes/v1/tests/statement_worker.rs            | 397 +++++++++++++++++++++
+   12 files changed, 1511 insertions(+), 12 deletions(-)
+
+二进制 sha256:
+  722785f4319cbb9cdc54c7f2093a3eae79fb1980ed92be0671b27d7e3a5e382e  /private/tmp/r82/bin/peri-platform-base
+  a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560  /private/tmp/r82/bin/peri-platform-base-novcs
+  a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560  /private/tmp/r82/bin/peri-platform-cand-novcs
+  043b81d0ed2990ed6ac706f77be502e654df922e8418f90cb3d0fd4df64e1feb  /private/tmp/r82/bin/peri-platform-r82-cand
+  7e341db3b6f195a55ab43f592bf1c4d76fdeef163312a84679839b9f67e00457  /private/tmp/r82/bin/worker-base
+  29c6245931cfb2be412fd9bd2b9733fb241a7b82de6197af05ebdc83af25faac  /private/tmp/r82/bin/worker-r82-cand
+
+dev.py 副本 sha256:
+  10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793  /private/tmp/r82/r82v/dev-r82.py
+  9ef52b881f294de02f45e700322c2b8ba82cb8e4296c1db5d004b3568fb12d60  prototypes/v1/platform/dev.py

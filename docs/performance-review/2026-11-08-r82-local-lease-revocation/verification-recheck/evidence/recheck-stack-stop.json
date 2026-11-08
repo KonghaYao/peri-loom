@@ -1,0 +1,33 @@
+{
+ "outcome": "clean",
+ "reason": "terminal_proof_written",
+ "unresolved_operations": false,
+ "version": 1,
+ "stages": [
+  {
+   "name": "platform",
+   "exit_code": 0,
+   "joined": true,
+   "ack": true
+  },
+  {
+   "name": "worker-a",
+   "exit_code": 0,
+   "joined": true,
+   "ack": true
+  },
+  {
+   "name": "worker-b",
+   "exit_code": 0,
+   "joined": true,
+   "ack": true
+  },
+  {
+   "name": "authority",
+   "exit_code": 0,
+   "joined": true,
+   "ack": true
+  }
+ ],
+ "note": "只保留停止结论字段；签名 MAC / generation / argv 哈希未写入证据"
+}

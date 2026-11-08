@@ -1,0 +1,37 @@
+撤销后语句被拒时，worker 实际返回的文本（独立观测）
+====================================================
+
+一、我自己的平台日志（/private/tmp/r82recheck/s1/logs/platform.log，两处同形）
+2026/11/08 15:45:18 SQL worker failure: code=upstream_rejected status=502 executed=false rejected=true worker_error=SQL execution not entered: worker session closing
+2026/11/08 15:48:48 SQL worker failure: code=upstream_rejected status=502 executed=false rejected=true worker_error=SQL execution not entered: worker session closing
+
+二、文本出处
+prototypes/v1/src/worker_rpc/session_entry.rs:194
+    ensure!(!state.closing, "worker session closing");
+（复核触发 stop() → finish_detach() → worker.close(database)，会话进入 closing/随后被移除；
+  语句在这个窗口内到达就会得到该文本。）
+
+三、平台的分类路径
+prototypes/v1/platform/sql_failure.go:55-90 的短语表**不含** "worker session closing"，
+落到 sql_failure.go:152 的默认分支：
+    return outcome(502, "upstream_rejected", "worker rejected the statement before execution")
+对照：sql_failure.go:138-139 的 sqlFailureRefused = 503 "sql_unavailable"，命中条件是
+      "local ownership revoked or detached" 等表中的短语（sql_failure.go:76）。
+
+四、与冻结 classification_matrix 的关系
+criteria.json:307-322 只有两行：
+    "unknown worker session"                 → 502 upstream_rejected
+    "local ownership revoked or detached"     → 503 sql_unavailable
+我实测到的第三种文本 "worker session closing" 不在表内。
+criteria.json:306 明确要求「先记录文本，再按下表取期望」；表里没有这一行，因此
+AM-1/AM-5/AM-10/AM-12 的分类半场无法用冻结表逐字判定 —— 这是**判据表不完整**，
+不是候选缺陷（502 是平台对「未识别但已证明未执行」的默认拒绝，安全不变量全部成立）。
+
+五、同一拒绝的提交期证据（我自己的 operation journal）
+action=query state=terminal business_outcome=not_executed cleanup_outcome=not_applicable
+ambiguous=false rejected=true execution_completed=false may_have_committed=false execution_proven=false
+
+六、其它观测到的分类（同一 session 生命周期）
+- 平台侧未知 session id（我构造的全零 id）→ 403 invalid_session
+- 控制面 re-grant 之后的旧 session → 409 session_moved（协议 §void 条件）
+- 执行者的 s2d 未命中撤销时 → 409 placement_unavailable

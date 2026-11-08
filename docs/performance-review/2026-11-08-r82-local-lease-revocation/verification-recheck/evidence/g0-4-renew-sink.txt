@@ -1,0 +1,44 @@
+G0-4 的 detail.command=renew sink —— 机制是否可达（独立代码核对）
+==============================================================
+
+一、判据要求
+  criteria.json:223  "detail.command=renew 事件数 ≥ 10（证明窗口内确实发生了续租，不是「没有续租所以没有误撤销」）"
+  criteria.json:228  fail_if "renew 事件数 < 10（则该窗口不作为 G0-4 的证据，改换更长窗口或更多库）"
+  gate0.md:161        同一断言；gate0.md:39 定义 L2 腿 = sink 的 event=authority_rpc_link 行（detail.command / duration_ns / result）
+
+二、sink 的产出位置（worker 侧 authority RPC 客户端）
+  prototypes/v1/src/slow_diagnostics/rpc_link.rs:199
+      AuthorityCommand::Renew { .. } => "renew",
+  即 "renew" 这个 command 名只有在 **worker 自己** 发出 AuthorityCommand::Renew 时才会出现。
+
+三、生产代码里谁构造 AuthorityCommand::Renew
+  git grep -n 'AuthorityCommand::Renew' e5607b14 -- prototypes/v1
+    prototypes/v1/src/authority_rpc/client.rs:215          —— 只做 request_id 匹配（不是构造点）
+    prototypes/v1/src/authority_rpc/server.rs:1279         —— authority 侧处理分支（不是 worker 的发送点）
+    prototypes/v1/src/slow_diagnostics/rpc_link.rs:199     —— 诊断名字映射
+    prototypes/v1/tests/lease_revalidation.rs:214          —— 测试
+    prototypes/v1/tests/p4_remote.rs:168                   —— 测试
+    prototypes/v1/tests/p4_runtime_helpers/remote.rs:222    —— 测试
+    prototypes/v1/tests/p4_verify/process.rs:422            —— 测试
+  ⇒ src/ 下没有任何生产构造点；worker 侧收到的是 OwnershipCommand::RenewLease
+    （prototypes/v1/src/ownership/runtime.rs:210），那是控制面下发的续租，不是 worker 调 authority。
+
+四、控制面的续租走哪里
+  prototypes/v1/controller/reconcile_grants.go:59-78   planRenew 组 authorityAction{Command:"challenge", Intent:{Kind:"renew"}}
+  prototypes/v1/controller/reconcile_grants.go:130     controller.authorityCall(...) —— Go 控制面直接调 authority
+  ⇒ 续租是 Go 进程 → authority 的调用，不经过 Rust worker 的 authority_rpc 客户端，
+    因此不会进入 rpc_link sink。
+
+五、执行者原始证据（我复核过的读数）
+  verification/gate0/evidence/g0-4-renew-window.json
+    authority_before.renewal_sequence = 5
+    authority_after.renewal_sequence  = 16   （+11，续租确实发生）
+    sink_commands = {"get_database_state": 1467, "validate_lease": 11}
+    sink_renew_results = {}
+    out_of_band_renews = []
+
+六、结论
+  G0-4 断言 3 在当前 base 的 worker 侧 sink 上**结构性不可达**：不是候选不满足，
+  而是判据把「控制面续租」写成了 worker sink 的 renew 事件。任何窗口长度都拿不到 ≥10 次
+  renew 事件，因此 fail_if 的「改换更长窗口或更多库」也不成立。
+  这是**判据缺陷（不可达仪器）**，需要回到协调者改写判据后重新冻结（gate0.md:271-272）。

@@ -1,0 +1,43 @@
+{
+ "worktree": "/private/tmp/r82/base-main",
+ "run_dir": "/private/tmp/r82recheck/s1 (mode 0700)",
+ "listen": "127.0.0.1:21810 (probed free before start; free after stop)",
+ "launcher": {
+  "path": "/private/tmp/r82/r82v/dev-r82.py",
+  "sha256": "10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793",
+  "equals_candidate_dev_py": true,
+  "repo_file_sha256_unchanged": "9ef52b881f294de02f45e700322c2b8ba82cb8e4296c1db5d004b3568fb12d60",
+  "flags": [
+   "--run-dir",
+   "--listen 127.0.0.1:21810",
+   "--no-build"
+  ],
+  "tls": "off (--tls not passed)"
+ },
+ "binaries": {
+  "platform": {
+   "path": "/private/tmp/r82/bin/peri-platform-r82-cand",
+   "sha256": "043b81d0ed2990ed6ac706f77be502e654df922e8418f90cb3d0fd4df64e1feb"
+  },
+  "worker": {
+   "path": "/private/tmp/r82/bin/worker-r82-cand",
+   "sha256": "29c6245931cfb2be412fd9bd2b9733fb241a7b82de6197af05ebdc83af25faac"
+  }
+ },
+ "env": {
+  "PERI_NATIVE_GATE_TRACE": "1",
+  "PERI_LEASE_REVALIDATE_INTERVAL_MS": "50",
+  "PERI_DIAG_SLOW": "1",
+  "PERI_DIAG_DIR": "/private/tmp/r82recheck/s1/diag (0700)",
+  "PERI_DIAG_RPC_LINK": "1",
+  "PERI_PROJECT_ROOT": "/private/tmp/r82/base-main"
+ },
+ "observed_processes_at_cleanup": {
+  "launcher": 36782,
+  "platform": 36798,
+  "worker-a": 36800,
+  "worker-b": 36801,
+  "authority": 36797
+ },
+ "note": "本目录所有读数来自这条栈；未复用执行者的栈、脚本或 run dir。"
+}

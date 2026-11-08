@@ -1,0 +1,163 @@
+{
+ "steps": [
+  {
+   "name": "seats_now",
+   "value": {
+    "session_seats": 1,
+    "active_permits": 0,
+    "unknown_held_permits": 0,
+    "sessions_by_project": {
+     "default": 1
+    }
+   }
+  },
+  {
+   "name": "worker_states_now",
+   "value": {
+    "worker-a": "revoked",
+    "worker-b": null
+   }
+  },
+  {
+   "name": "query_with_bogus_session",
+   "value": {
+    "status": 403,
+    "error": {
+     "code": "invalid_session"
+    }
+   }
+  },
+  {
+   "name": "round2_open_query",
+   "value": {
+    "open_ok": true,
+    "query_status": 200
+   }
+  },
+  {
+   "name": "round2_seats_after_open",
+   "value": {
+    "session_seats": 2,
+    "active_permits": 0,
+    "unknown_held_permits": 0,
+    "sessions_by_project": {
+     "default": 2
+    }
+   }
+  },
+  {
+   "name": "round2_epoch",
+   "value": {
+    "epoch": 3,
+    "mode": "writer"
+   }
+  },
+  {
+   "name": "round2_revoke",
+   "value": {
+    "status": 200,
+    "result_mode": "revoked"
+   }
+  },
+  {
+   "name": "round2_worker_state",
+   "value": {
+    "samples_head": [
+     {
+      "t_ms": 5.2,
+      "mode": "writer",
+      "ttl": 29953,
+      "epoch": 3
+     },
+     {
+      "t_ms": 33.2,
+      "mode": "writer",
+      "ttl": 29925,
+      "epoch": 3
+     },
+     {
+      "t_ms": 53.7,
+      "mode": "revoked",
+      "ttl": 0,
+      "epoch": 3
+     },
+     {
+      "t_ms": 74.9,
+      "mode": "acquiring",
+      "ttl": 29979,
+      "epoch": 4
+     },
+     {
+      "t_ms": 105.6,
+      "mode": "writer",
+      "ttl": 29947,
+      "epoch": 4
+     },
+     {
+      "t_ms": 136.5,
+      "mode": "writer",
+      "ttl": 29916,
+      "epoch": 4
+     }
+    ],
+    "n": 72,
+    "modes_seen": [
+     "acquiring",
+     "revoked",
+     "writer"
+    ],
+    "revoked_seen": true,
+    "first_revoked_sample": {
+     "t_ms": 53.7,
+     "mode": "revoked",
+     "ttl": 0,
+     "epoch": 3
+    }
+   }
+  },
+  {
+   "name": "round2_query_right_after",
+   "value": {
+    "status": 409,
+    "error": {
+     "code": "session_moved"
+    }
+   }
+  },
+  {
+   "name": "platform_worker_failures_tail",
+   "value": [
+    "2026/11/08 15:45:18 SQL worker failure: code=upstream_rejected status=502 executed=false rejected=true worker_error=SQL execution not entered: worker session closing"
+   ]
+  },
+  {
+   "name": "round2_seats_open_session",
+   "value": {
+    "session_seats": 2,
+    "active_permits": 0,
+    "unknown_held_permits": 0,
+    "sessions_by_project": {
+     "default": 2
+    }
+   }
+  },
+  {
+   "name": "round2_close",
+   "value": {
+    "status": 200,
+    "error": null
+   }
+  },
+  {
+   "name": "round2_seats_after_close",
+   "value": {
+    "session_seats": 1,
+    "active_permits": 0,
+    "unknown_held_permits": 0,
+    "sessions_by_project": {
+     "default": 1
+    }
+   }
+  }
+ ]
+}

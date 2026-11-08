@@ -1,0 +1,30 @@
+{
+  "note": "独立复验：AM-9 命名信号采集（我自己的栈，时间 2026-11-08 15:48 前后；此时 S0 未关闭，session_seats=1）。",
+  "platform": {
+    "session_seats": 1,
+    "active_permits": 0,
+    "unknown_held_permits": 0,
+    "deferred_durability": {"maximum": 4096, "pending": 0, "pending_max": 2, "inline_total": 0},
+    "deferred_session_close": {
+      "pending": 0, "pending_max": 0, "maximum": 256, "per_database_maximum": 4,
+      "enqueued_total": 0, "inline_total": 0, "failed_total": 0, "retried_total": 0,
+      "unresolved_total": 0, "flushed_total": 0
+    }
+  },
+  "worker_a": {
+    "sessions": 0,
+    "retirement": {
+      "available": true, "retiring_databases": 0, "quarantined_databases": 0,
+      "quarantine_tombstones": 0, "pending_statements": 0, "pending_io": 0,
+      "retained_engines": 0, "retained_connections": 0,
+      "native_instances": 1, "instances_len": 1
+    },
+    "ownership_failures": []
+  },
+  "worker_b": {
+    "sessions": 0,
+    "retirement": {"available": true, "native_instances": 0, "instances_len": 0, "retiring_databases": 0},
+    "ownership_failures": []
+  },
+  "reading": "全部命名信号都能采集到；除 session_seats 外全为 0/空。session_seats 由未关闭的会话解释（见 am9-seat-timeline.json），不构成 FAIL 的 fail_if（不可归因项）。"
+}
