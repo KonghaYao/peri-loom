@@ -795,6 +795,15 @@ def c19():
         for f in FRM_FORBIDDEN:
             if _forbidden_hits(s, f):
                 bad.append(f"{name}: formal carries calibration threshold {f!r}")
+        if "revoke" not in s:
+            bad.append(f"{name}: formal signature lacks revoke")
+        if form == "full":
+            k9 = s.find("kill -9")
+            kc = _first_pos(s, r"(?:kill -CONT|SIGCONT)[\s`'*]*(?:<authority_pid>|authority)")
+            if kc is not None and k9 >= 0 and kc < k9:
+                bad.append(f"{name}: kill -CONT authority precedes kill -9")
+        if "阶段 A" not in s or not re.search(r"0\s*次\s*200", s):
+            bad.append(f"{name}: formal does not state the phase-A 0x200 invariant")
     ifu = cr["if_unreachable"]
     for token in ["CONSTRUCTION_FAILED", "construction_failed", "not_run", "UNVERIFIED", "correctness_unverified"]:
         if token not in ifu:
@@ -939,6 +948,13 @@ def c25():
     for cell in cells:
         if "construction_failed" in cell and "round=PASS" in cell:
             bad.append("a coverage cell maps construction_failed to PASS")
+    cr4 = next(x for x in c["correctness"]["crash_recovery"]["items"] if x["id"] == "CR-4")
+    joined = " ".join(cr4["assertions"])
+    if "pass 条件子项" not in joined:
+        bad.append("CR-4 assertions no longer call CR-4e a pass-condition sub-item")
+    for a in cr4["assertions"]:
+        if "CR-4e" in a and "报告项" in a:
+            bad.append("an assertion demotes CR-4e to a report item")
     return len(bad) == 0, f"bad={bad}"
 
 
@@ -959,6 +975,9 @@ def c26():
             continue
         if "CR-4e" in jstr(k):
             bad.append(f"{k['id']} mentions CR-4e outside KG-6")
+    cr4 = next(x for x in c["correctness"]["crash_recovery"]["items"] if x["id"] == "CR-4")
+    if "pass 条件子项" not in " ".join(cr4["assertions"]):
+        bad.append("CR-4 assertions no longer call CR-4e a pass-condition sub-item")
     return len(bad) == 0, f"bad={bad}"
 
 
