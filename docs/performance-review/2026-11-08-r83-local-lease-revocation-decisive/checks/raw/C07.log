@@ -1,0 +1,3 @@
+EXPECT: git diff --name-only <parent> <cand> -- prototypes/v1/src == exactly 6 paths, and G0-2.assert[5] names them
+OBSERVED: observed=['prototypes/v1/src/authority_rpc/provider.rs', 'prototypes/v1/src/ownership.rs', 'prototypes/v1/src/ownership/runtime.rs', 'prototypes/v1/src/ownership/runtime_tests.rs', 'prototypes/v1/src/ownership/tests/session_validation_adversarial.rs', 'prototypes/v1/src/worker_rpc/server.rs'] missing_in_text=[]
+RESULT: C07 PASS

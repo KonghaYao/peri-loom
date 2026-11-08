@@ -1,0 +1,3 @@
+EXPECT: git diff --name-only <parent> <cand> -- prototypes/v1/platform == exactly 3 paths
+OBSERVED: observed=['prototypes/v1/platform/dev.py', 'prototypes/v1/platform/gateway_fenced_write_evidence_test.go', 'prototypes/v1/platform/test_dev_sql_observer.py']
+RESULT: C09 PASS

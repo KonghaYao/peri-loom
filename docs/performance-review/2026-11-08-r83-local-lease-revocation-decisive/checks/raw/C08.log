@@ -1,0 +1,3 @@
+EXPECT: git diff --name-only <parent> <cand> -- prototypes/v1/tests == exactly 3 paths
+OBSERVED: observed=['prototypes/v1/tests/lease_revalidation.rs', 'prototypes/v1/tests/p4_runtime_helpers/remote.rs', 'prototypes/v1/tests/statement_worker.rs']
+RESULT: C08 PASS

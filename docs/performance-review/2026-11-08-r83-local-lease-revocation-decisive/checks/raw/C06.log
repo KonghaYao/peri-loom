@@ -1,0 +1,3 @@
+EXPECT: sample sizes unchanged or larger; F1/L1=125 B1/H1/W1=20 X1=50 SOAK=500/100
+OBSERVED: numeric_authority + 6 scenarios compared; bad=[]
+RESULT: C06 PASS

@@ -1,0 +1,3 @@
+EXPECT: CP-CR2 argv is read from the {payload, mac} envelope with owned-proof.key (four places); no bare #commands
+OBSERVED: bad=[]
+RESULT: C22 PASS

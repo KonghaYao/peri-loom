@@ -1,0 +1,3 @@
+EXPECT: all performance gates / retention / arms are byte-identical to rev3
+OBSERVED: compared 9 paths; changed=[]
+RESULT: C05 PASS

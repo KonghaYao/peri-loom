@@ -1,0 +1,3 @@
+EXPECT: every JSON path changed between rev3 and rev4 is inside the declared whitelist; gates/retention/arms/sample sizes unchanged
+OBSERVED: changed_paths=87 outside_whitelist=[]
+RESULT: C35 PASS

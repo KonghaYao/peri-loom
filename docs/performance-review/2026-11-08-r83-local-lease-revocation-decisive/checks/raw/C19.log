@@ -1,0 +1,3 @@
+EXPECT: CP-CR4E.success_criteria == calibration.success_criteria; calibration proves sampling/quiet/blocking; formal proves t_kill<t_cont and <=60ms
+OBSERVED: bad=[]
+RESULT: C19 PASS

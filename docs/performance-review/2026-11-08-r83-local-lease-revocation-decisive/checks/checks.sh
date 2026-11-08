@@ -18,8 +18,9 @@ for id in $ids; do
   n_reg=$((n_reg+1))
   python3 "$HERE/check.py" "$id" >"$OUT/$id.log" 2>&1
   rc=$?
-  if [ $rc -eq 0 ]; then printf 'CHECK %s PASS\n' "$id"; else printf 'CHECK %s FAIL (rc=%d)\n' "$id" "$rc"; fail=1; fi
+  if [ $rc -eq 0 ]; then printf 'CHECK %s PASS (rc=0)\n' "$id"; else printf 'CHECK %s FAIL (rc=%d)\n' "$id" "$rc"; fail=1; fi
   n_out=$((n_out+1))
 done
 printf 'CHECK-SUMMARY registered=%d emitted=%d fail=%d\n' "$n_reg" "$n_out" "$fail" | tee "$OUT/CHECK-SUMMARY"
+printf 'CHECK-EXIT exit_code=%d\n' "$fail"
 exit $fail

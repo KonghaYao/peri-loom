@@ -1,0 +1,3 @@
+EXPECT: four zero/false declarations present and consistent (freeze.txt + criteria.freeze + freeze_revision)
+OBSERVED: freeze.txt 4/4; freeze 4/4; freeze_revision 3+ keys (rev3 lacks construction_probe_started by design)
+RESULT: C04 PASS

@@ -1,0 +1,3 @@
+EXPECT: void_conditions has 10 items with no 5xx; fail_conditions has all four 5xx/unknown classes; 429 is void[1]
+OBSERVED: bad=[]
+RESULT: C17 PASS

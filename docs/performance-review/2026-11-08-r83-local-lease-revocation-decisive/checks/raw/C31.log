@@ -1,0 +1,3 @@
+EXPECT: no hardcoded 'CHECK <id> PASS' in checks.sh/check.py; every PASS log line has EXPECT and OBSERVED
+OBSERVED: logs_scanned=31 bad=[]
+RESULT: C31 PASS

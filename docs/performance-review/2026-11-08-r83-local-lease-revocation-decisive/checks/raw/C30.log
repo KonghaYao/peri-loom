@@ -1,0 +1,3 @@
+EXPECT: no verification-report.md in the evidence dir; rev4 report name is verification-r83-rev4.md; all evidence under the dir
+OBSERVED: files=12 bad=[]
+RESULT: C30 PASS
