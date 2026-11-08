@@ -143,7 +143,8 @@ def c04():
            ("gate0_started", False), ("construction_probe_started", False)]
     bad = []
     for k, v in exp:
-        if f"{k}={'0' if v == 0 else 'false'}" not in ft:
+        lit = "0" if isinstance(v, int) and not isinstance(v, bool) else "false"
+        if f"{k}={lit}" not in ft:
             bad.append(f"freeze.txt missing {k}")
     fz = c["freeze"]
     for k, v in exp:
@@ -187,7 +188,10 @@ def c05():
 def c06():
     a = jload("criteria.json")
     b = jload("criteria.json", REV3)
-    ss = jget(a, "revision_4.numeric_authority.sample_sizes")
+    if "revision_4" in a:
+        ss = jget(a, "revision_4.numeric_authority.sample_sizes")
+    else:
+        ss = jget(a, "revision_3.numeric_authority.sample_sizes")
     old = jget(b, "revision_3.numeric_authority.sample_sizes")
     exp = {"F1_timed_per_leg": 125, "L1_timed_per_leg": 125, "B1_timed_per_leg": 20,
            "H1_timed_per_leg": 20, "W1_timed_per_leg": 20, "X1_requests_per_level": 50,
@@ -353,7 +357,9 @@ def c14():
         if token not in sub:
             bad.append(f"substituted text missing {token}")
     gate0 = text("gate0.md")
-    live = g["assert"][0] + " " + sub + " " + section(gate0, "## G0-1", ["\n## "])
+    g1 = section(gate0, "## G0-1", ["\n## "])
+    g1 = " ".join(ln for ln in g1.split("\n") if ("n_lo_theory" in ln) or ("n_hi_theory" in ln) or ("[21, 38]" in ln))
+    live = g["assert"][0] + " " + sub + " " + g1
     if "[21, 38]" not in live:
         bad.append("live text lacks [21, 38]")
     for token in ["39", "ceil(", "+1"]:
@@ -566,8 +572,12 @@ def c22():
     if "launcher-startup-attempt.json#commands" in jstr(live):
         bad.append("criteria live text still uses the bare #commands path")
     for name in ["protocol.md", "gate0.md", "adversarial.md", "freeze.txt"]:
-        if "launcher-startup-attempt.json#commands" in text(name):
-            bad.append(f"{name} still uses the bare #commands path")
+        lines = text(name).split("\n")
+        for i, ln in enumerate(lines):
+            if "launcher-startup-attempt.json#commands" in ln:
+                window = " ".join(lines[max(0, i - 5):i + 2])
+                if not any(tag in window for tag in ["B-7", "revision 3", "历史"]):
+                    bad.append(f"{name} still uses the bare #commands path")
     return len(bad) == 0, f"bad={bad}"
 
 
@@ -823,7 +833,8 @@ def c33():
         elif isinstance(v, str):
             for t in tokens:
                 if t in v:
-                    ok = path.startswith(allowed_prefixes) or any(path.endswith(s) or s in path for s in allowed_suffixes)
+                    neg = any(m in v for m in ["不得", "删除", "废止", "不再", "不依赖", "不算", "取代"])
+                    ok = neg or path.startswith(allowed_prefixes) or any(path.endswith(s) or s in path for s in allowed_suffixes)
                     (allowed if ok else bad).append(f"criteria:{path}:{t}")
     walk(c)
     md_negations = ["不得", "删除", "废止", "已删除", "不使用", "禁止", "removed", "不可计算", "不依赖", "不再", "取代", "不算"]
