@@ -3871,8 +3871,15 @@ prototypes/v1/src/session/lease_window.rs` 退 0（受保护路径未改）。
 - **1 处 launcher**：`platform/dev.py`（+9/−3，只为 A/C/F 三臂转发
   `PERI_SESSION_VALIDATION_LOCAL` 与 `PERI_LEASE_REVALIDATE_INTERVAL_MS`；authority 与 platform
   不转发）；
-- 测试新增 16 项（commit 口径：5 单元 + 5 runtime 级 + 4 worker 级 + 2 平台侧）+ 1 个新增测试目标
-  `prototypes/v1/tests/lease_revalidation.rs`（测试面 16→17），另触及 6 个既有测试文件。
+- 测试：commit 信息记「新增 16 项」（5 单元 + 5 runtime 级 + 4 worker 级 + 2 平台侧）；按
+  `git show d8f6e20a` 的 diff 重数为**顶层新增 17 项**——上述 16 项加 Go 侧
+  `func TestSQLFailureLocalOwnershipRevokedReadIsRefusedWithoutIsolation`（提交信息未计入）。
+  计数对象：Rust `#[test]` 共 18 条 = 单元 `src/ownership/runtime_tests.rs` 5 + 新增目标
+  `tests/lease_revalidation.rs` 5 + `tests/statement_worker.rs` 8；其中后者有 **4 条是
+  `#[ignore]` child helper**（`revalidation_revoke_child` / `revalidation_cursor_child` /
+  `revalidation_kill_switch_child` / `revalidation_quiet_store_child`，由父用例 spawn，不计入
+  顶层 17）；Go `func Test…` 1 条；Python `def test_…` 2 条。另触及 6 个既有测试文件（其中
+  `src/ownership/tests/session_validation_adversarial.rs` 只改注释与断言消息，未加用例）。
 
 **方案（一句话）**：在既有 worker watchdog 线程上按库周期（`PERI_LEASE_REVALIDATE_INTERVAL_MS`，
 默认 1000 ms，[50, 30000]，0 精确关闭，非法值启动报错）复用既有 authority `get_database_state`
@@ -3904,7 +3911,10 @@ Go 数据面。
 `29c6245931cfb2be412fd9bd2b9733fb241a7b82de6197af05ebdc83af25faac`；platform
 `9e657069570c0f9ea33e23393bc0846e423fa4deb3aa9bd2ae5a8edc7e838883`；修复前 worker 对照
 `a5f06389bc5b870e463f7f4e8c083955e27dd97e0bcad77ba84273a41dd5cf5d`（`git archive e2a2df1b`
-构建，`strings` 无 `lease_revalidation`）；launcher `dev.py` `10c44c8a…`；fixture seed `092c2ad7…`
+构建，`strings` 无 `lease_revalidation`）；launcher `dev.py`
+`10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793`——该 sha 取自**未合入候选
+提交** `d8f6e20a` 内的 `prototypes/v1/platform/dev.py`（`git show d8f6e20a:…/dev.py | shasum -a 256`），
+而 `main` HEAD 的 `dev.py` 是 `9ef52b88…`，两者不可混用；fixture seed `092c2ad7…`
 （201 threads / 8,625 messages / 20,177,069 chars）。
 
 **Gate 0（六项全 PASS，含三处子项偏离）**：
@@ -3917,6 +3927,11 @@ Go 数据面。
 | G0-4 误撤销为 0 | PASS | period=50 两轮共 **37 次成功 authority renew**、**400/400 条 F1 成功**、`revoked=0` / `mismatch=0`（33 pass）；一轮在 50 ms 调用预算下出现 1 条 `outcome=error` 并由 `outcome=recovered` 清除。最佳单窗口 19 次 renew，略低于「≥20」字面计数（第 20 次被控制面自身续租 fence），记为子项偏离 |
 | G0-5 关掉即旧行为 | PASS | interval=0：trace 行 **0**、`get_database_state` **0**、`validate_session` **0**、`session_seats 0→0`；同负载（20 条 F1）audit **+66**、journal **+42**，与**修复前二进制完全相同**（parent 亦 +66/+42）；无新增 `thread::spawn`（代码检查；`ps -M` 计数 4–6 随诊断/线程池波动，不作独立证据） |
 | G0-6 复核不写 durable | PASS | C 臂（0 pass）与 F 臂（38 pass）同负载：audit **66 = 66**、operation journal **42 = 42**（±0） |
+
+G0-4 的偏离说明还需补一条：被 fence 的第 20 次 renew 让控制面以 **epoch+1 re-grant**，
+**真正结束会话的是该 re-grant（409 `session_moved`），不是复核 pass**——`gate0-results.json`
+的 `explanation_of_the_fenced_renew` 原文写明这一点，与 AM-4 记录的事实一致；不能把该窗口读成
+「续租风暴没有触动会话」。
 
 **对抗矩阵**（`verification/adversarial-results.json`）：
 
@@ -3934,7 +3949,11 @@ Go 数据面。
   **502 `upstream_rejected`** 而非 503）；AM-4（19 次 renew + 200 条 F1 全成功、`revoked=0`，
   但第 20 次被控制面续租 fence，out-of-band renew 触发 re-grant → 会话 `session_moved`，
   「无会话丢失」在该构造下不成立）；AM-9（`sessions` / `session_seats` / `active_permits` /
-  `unknown_held_permits` 全 0、cleanup 无失败；`pending close` / `retirement_health` 未单独采集）；
+  `unknown_held_permits` 全 0、cleanup 无失败；`pending close` / `retirement_health` 未单独采集。
+  **归类保留 PARTIAL（更保守），但证据自身口径不一致**：`adversarial-results.json` 的 `summary`
+  记为 `PARTIAL`，同一文件的 `items[].status` 是 `PASS with a reporting gap`，
+  `verification-report.md` §4.1 表写 `PASS（报告缺口）`——三条记录的 `reason` 都只指向「报告缺口」
+  （`pending close` / `retirement_health` 未单独采集），不构成实现缺陷，也不改判为 PASS）；
   AM-10（单元层新 Go 用例把 `local ownership revoked or detached` 归为 503 `sql_unavailable` +
   `may_have_committed=false` + `terminal/not_executed` + 不隔离；**E2E 语句路径**的 worker 文本是
   `unknown worker session`，不在 `sql_failure.go` 短语表 → **502**；**open 路径**文本是 ownership
@@ -3948,10 +3967,17 @@ Go 数据面。
 
 - **CR-2 PASS**：失效行出现后杀 worker；重启后 regrant 前 **0 次 200**（503×3），1.32 s 后控制面
   re-grant 恢复；插入行 1 份、旧会话 409 `session_moved`、audit 908→917 连续。
-- **CR-1 / CR-4 PARTIAL**：数据与审计链通过（行恰好 1 份、`total_threads 201→202`、
-  audit 899→901 / 927 连续且 hash 链接），但 `launcher-stop` 因**直接重启的 worker 没有
-  owned-stop proof** 判 unclean（`worker-a exited without a clean proof`），属构造限制；
-  CR-4 的「复核 pass 在途」不可证（重启 worker 日志未带 trace）。
+- **CR-1 / CR-4 PARTIAL**：**CR-1 有两个变体，结果不同，必须分别读**。
+  ① **关会话变体**（`session closed before the crash`）：数据与审计链通过（行恰好 1 份、
+  `total_threads 201→202`、audit 899→901 连续且 hash 链接）、`verify_no_unresolved_operations`
+  **PASS**；`launcher_stop` 为 **unclean**（`worker-a exited without a clean proof`）——直接重启的
+  worker 没有 owned-stop proof，属构造限制。② **开会话变体**（`session left open across the crash`）：
+  行仍恰好 1 份、messages 保持 8,625、审计链连续，但 `verify_no_unresolved_operations` **FAIL**
+  （`unresolved platform operation prevents clean restart (a pending open whose worker cleanup was
+  never proven)`），`launcher_stop` 为 **unclean**（`platform exited without a clean proof; worker-a
+  exited without a clean proof`）——这是既有「pending open 未结算」启动规则，不是复核 pass 造成。
+  CR-4 的 `launcher_stop` 同样 unclean（`platform exited without a clean proof; worker-a exited
+  without a clean proof`），「复核 pass 在途」不可证（重启 worker 日志未带 trace）。
 - **CR-3 PARTIAL 且子项 FAIL**：关会话变体首读 **200 且数据正确（202 行）**——控制面启动期已
   re-grant，属**新租约的合法读**而非缓存读，无 `outcome_unknown`、无隔离、链连续；开会话变体
   旧会话 **403 `invalid_session`**（确定性拒绝、0 行 ✓），但新 open **409 `database_isolated`**
@@ -3996,7 +4022,9 @@ CR-1/CR-4 clean stop——未被观测到。
 `verification/adversarial/raw/incidental-cursor-fetch-no-cursor.json`）。
 
 **未验证项**：AM-6；AM-12 的「失效落在提交期」fence 半场；CR-1/CR-2/CR-4 的 `launcher-stop
-clean`；CR-4 的「复核 pass 在途」；线程计数精确性（只有「无新增 `thread::spawn`」的代码检查）；
+clean`；**CR-1 开会话变体的 `verify_no_unresolved_operations` FAIL**（`unresolved platform
+operation prevents clean restart`，pending open 的 worker cleanup 从未被证明）；CR-4 的「复核 pass
+在途」；线程计数精确性（只有「无新增 `thread::spawn`」的代码检查）；
 `pending close` / `retirement_health`；真实掉电/机器崩溃。
 
 **R80 没有做任何性能测量，不提供任何性能结论。** `criteria.json` 的 A/C/F 三臂
