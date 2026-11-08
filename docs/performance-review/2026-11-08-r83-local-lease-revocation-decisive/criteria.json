@@ -2913,6 +2913,23 @@
               "响应字节",
               "query_duration_ms"
             ]
+          },
+          {
+            "file": "criteria.json",
+            "path": "performance.gates.soak.rule",
+            "form": "invariants",
+            "required": [
+              "void"
+            ]
+          },
+          {
+            "file": "criteria.json",
+            "path": "performance.void_procedure",
+            "form": "invariants",
+            "required": [
+              "void",
+              "fail_conditions"
+            ]
           }
         ]
       },
@@ -3217,7 +3234,7 @@
     "supersedes_freeze_sha256": "798528747e9c2fc1a31398c034e1cc9ac3af2c8d11d3a308354f6e0f067ef061",
     "supersedes_commit": "d981c0f370019d097a7095a1e4979c95237c28ca",
     "supersedes_frozen_at_utc": "2026-11-08T10:25:44Z",
-    "numeric_authority_note": "本轮不新增数值权威块；活的唯一数值权威仍是 `revision_4.numeric_authority`（该键名是引入时的历史名），rev5 只在其内追加 `gates` 与 `cr4e.elapsed_derivation`。C28 校验所有 `revision_4.numeric_authority.*` 引用可解析，C29 校验 `revision_3.numeric_authority` 已标 superseded 且无活引用。",
+    "numeric_authority_note": "本轮不新增数值权威块；活的唯一数值权威仍是 `revision_4.numeric_authority`（该键名是引入时的历史名），rev5 只在其内追加 `gates` 与 `cr4e.elapsed_derivation`。C28 校验所有 `revision_4.numeric_authority.*` 引用可解析，C29 校验旧数值权威块（revision 3）已标 superseded 且无活引用。",
     "clause_note": "本轮的规范文本集中在 `clauses.items`（11 条），四个 md 文件里的对应段落是带 `R83-CLAUSE:<ID>` 标记的镜像块；C37/C38/C39 在测量前强制清单、镜像与覆盖一致。"
   },
   "freeze": {

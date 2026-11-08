@@ -118,7 +118,7 @@ def _block_ranges(doc, anchor):
 def _mirror_segment(mir, crit, docs):
     if mir["file"] == "criteria.json":
         return _textify(jget(crit, mir["path"]))
-    return _block(docs[mir["file"]], mir["anchor"])
+    return _block(docs[mir["file"]], mir.get("anchor") or mir.get("path"))
 
 
 def _clause_items(crit):
@@ -767,7 +767,7 @@ def c19():
         bad.append("CP-CR4E.success_criteria != calibration.success_criteria")
     sigs = {}
     for name, fname, key, form in CAL_LOCATIONS:
-        body = _mirror_segment({"file": fname, "path": key}, c, docs)
+        body = _mirror_segment({"file": fname, "path": key, "anchor": key}, c, docs)
         if body is None:
             bad.append(f"{name}: missing")
             continue
@@ -785,7 +785,7 @@ def c19():
     if len(uniq) != 1:
         bad.append(f"signatures differ: { {k: v for k, v in sigs.items()} }")
     for name, fname, key, form in FRM_LOCATIONS:
-        body = _mirror_segment({"file": fname, "path": key}, c, docs) or ""
+        body = _mirror_segment({"file": fname, "path": key, "anchor": key}, c, docs) or ""
         s = _norm(body)
         for f in FRM_FORBIDDEN:
             if _forbidden_hits(s, f):
@@ -1272,15 +1272,18 @@ def c35():
 
 
 # ---------------------------------------------------------------- C36
-@check("C36", "negative controls: rev3 group A/B FAIL and C PASS; rev4 group A FAIL and B PASS (C is not asserted)", "a check is insensitive to the known defects, or too strict")
+@check("C36", "negative controls: rev3 groups A/B red and C green (C08-C10 are stricter by §6.4); rev4 group A red and B green", "a check is insensitive to the known defects, or too strict")
 def c36():
-    rev3_a = ["C07", "C11", "C13", "C15", "C16", "C17", "C18", "C19", "C20", "C22", "C23", "C24"]
-    rev3_b = ["C03", "C27", "C28", "C29", "C30", "C31"]
-    rev3_c = ["C01", "C02", "C04", "C05", "C08", "C09", "C10", "C12", "C33"]
-    rev4_a = ["C17", "C18", "C19", "C30", "C37", "C38", "C40"]
-    rev4_b = ["C01", "C02", "C04", "C05", "C07", "C08", "C09", "C10", "C11", "C12", "C13", "C14",
-              "C15", "C16", "C20", "C21", "C22", "C23", "C24", "C25", "C26", "C28", "C29", "C31",
-              "C33", "C34"]
+    rev3_red = ["C07", "C11", "C13", "C15", "C16", "C17", "C18", "C19", "C20", "C22", "C23", "C24",
+                "C03", "C27", "C28", "C29", "C30", "C31"]
+    rev3_green = ["C01", "C02", "C04", "C05", "C12", "C33"]
+    # §6.4 makes a missing (a2)/(a3)/(a4) section red; rev3 has a single (a1)-only claim,
+    # so C08/C09/C10 are red on rev3 by design (stricter than the rev4-era group C).
+    rev3_stricter = ["C08", "C09", "C10"]
+    rev4_red = ["C17", "C18", "C19", "C30", "C37", "C38", "C40"]
+    rev4_green = ["C01", "C02", "C04", "C05", "C07", "C08", "C09", "C10", "C11", "C12", "C13", "C14",
+                  "C15", "C16", "C20", "C21", "C22", "C23", "C24", "C25", "C26", "C28", "C29", "C31",
+                  "C33", "C34"]
     bad = []
     observed = {}
     trace = []
@@ -1297,19 +1300,22 @@ def c36():
             trace.append(f"{rev[:8]}:{cid}={p.returncode}")
         return out
 
-    for rev, group_a, group_b, group_c in [(REV3, rev3_a, rev3_b, rev3_c), (REV4, rev4_a, rev4_b, [])]:
-        observed[rev] = probe(rev, group_a + group_b + group_c)
-        for cid in group_a + group_b:
+    plan = [(REV3, rev3_red, rev3_green, rev3_stricter), (REV4, rev4_red, rev4_green, [])]
+    for rev, must_red, must_green, stricter in plan:
+        observed[rev] = probe(rev, must_red + must_green + stricter)
+        for cid in must_red:
             if observed[rev][cid] != "FAIL":
                 bad.append(f"{rev[:8]}:{cid} did not go red")
-        for cid in group_c:
+        for cid in must_green:
             if observed[rev][cid] != "PASS":
                 bad.append(f"{rev[:8]}:{cid} went red (over-strict)")
+        for cid in stricter:
+            if observed[rev][cid] != "FAIL":
+                bad.append(f"{rev[:8]}:{cid} should be red under the revision-5 definition")
     summary = " | ".join(f"{k[:8]}=" + ",".join(f"{i}:{v}" for i, v in sorted(vv.items())) for k, vv in observed.items())
     print(f"REV={REV}")
     print("TRACE " + " ".join(trace))
     return len(bad) == 0, summary + ("" if not bad else " || " + "; ".join(bad))
-
 
 
 # ---------------------------------------------------------------- C37
@@ -1357,9 +1363,9 @@ def c37():
                 a = m.get("anchor", "")
                 if not a.startswith("R83-CLAUSE:"):
                     bad.append(f"{cid}: anchor {a}")
-                if a in seen_anchor:
-                    bad.append(f"{cid}: duplicate anchor {a}")
-                seen_anchor.add(a)
+                if (f, a) in seen_anchor:
+                    bad.append(f"{cid}: duplicate anchor {f}#{a}")
+                seen_anchor.add((f, a))
                 doc = docs[f]
                 n = len(re.findall(re.escape(a) + r"\s*(?:BEGIN|END)", doc))
                 if n != 2 or _block(doc, a) is None:
@@ -1507,26 +1513,20 @@ def _revision_record_ranges(ft):
     return (start, end) if start and end else None
 
 
-@check("C39", "every protected normative sentence sits inside a declared clause mirror or an explicit exempt entry; no unregistered duplicate sentence across files", "a new normative sentence grew outside the clause registry")
-def c39():
-    c = jload("criteria.json")
-    cl = c.get("clauses")
-    if not isinstance(cl, dict):
-        return False, "criteria.clauses missing (revision < 5 tree)"
-    docs = {n: text(n) for n in DOCS}
+def _coverage_scan(c, docs):
+    cl = c.get("clauses") or {}
     items = cl.get("items") or []
     lexicon = [re.compile(x) for x in cl.get("protected_lexicon") or []]
     markers = cl.get("imperative_markers") or []
-    exempt = {(e.get("file"), e.get("sha256")): e for e in (cl.get("exempt") or [])}
+    exempt = {(e.get("file"), e.get("sha256")) for e in (cl.get("exempt") or [])}
     crit_prefixes = ("revision_log.", "revision_3.", "revision_4.", "revision_5.", "known_gaps.",
                      "criteria_defect_fixes.", "scope.")
     crit_mirror_paths = [m["path"] for cl2 in items for m in (cl2.get("mirrors") or []) if m["file"] == "criteria.json"]
     md_maps = _md_block_line_map(docs, items)
     rr = _revision_record_ranges(docs["freeze.txt"])
     cited = re.compile(r"(R83-CLAUSE:[A-Z0-9-]+|条款 [A-Z0-9][A-Z0-9-]{2,31})")
-    bad = []
     candidates = 0
-    unseen = []
+    uncovered = []
     for path, body in _criteria_leaves(c):
         for sent in _split_sentences(body):
             if not any(rx.search(sent) for rx in lexicon):
@@ -1538,11 +1538,15 @@ def c39():
                 continue
             if path.startswith(crit_prefixes) and ("→" not in sent and "⇒" not in sent):
                 continue
-            key = ("criteria.json", sha256_of_bytes(_norm(sent).encode()))
-            if key in exempt:
+            if ("criteria.json", sha256_of_bytes(_norm(sent).encode())) in exempt:
                 continue
-            bad.append(f"criteria:{path}:{sent[:40]}")
-            unseen.append({"file": "criteria.json", "path": path, "sha256": key[1], "text": sent[:120]})
+            kind = None
+            if path.startswith(("revision_log.", "revision_3.", "revision_4.", "revision_5.", "known_gaps.", "scope.")):
+                kind = "historical_record"
+            elif path.startswith("criteria_defect_fixes."):
+                kind = "quoted_defect"
+            uncovered.append({"file": "criteria.json", "path": path, "sha256": sha256_of_bytes(_norm(sent).encode()),
+                              "text": sent[:160], "kind": kind})
     for name in DOCS:
         if name == "criteria.json":
             continue
@@ -1559,34 +1563,42 @@ def c39():
                 candidates += 1
                 if any(lo <= i <= hi for lo, hi in ranges):
                     continue
-                if name == "freeze.txt" and rr and rr[0] < i < rr[1]:
-                    if ("→" not in sent and "⇒" not in sent) and cited.search(sent):
-                        continue
-                key = (name, sha256_of_bytes(_norm(sent).encode()))
-                if key in exempt:
+                in_record = bool(name == "freeze.txt" and rr and rr[0] < i < rr[1])
+                if in_record and ("→" not in sent and "⇒" not in sent) and cited.search(sent):
                     continue
-                bad.append(f"{name}:{i}:{sent[:40]}")
-                unseen.append({"file": name, "line": i, "sha256": key[1], "text": sent[:120]})
-    # duplicate long sentences across files
+                if (name, sha256_of_bytes(_norm(sent).encode())) in exempt:
+                    continue
+                uncovered.append({"file": name, "line": i, "sha256": sha256_of_bytes(_norm(sent).encode()),
+                                  "text": sent[:160], "kind": "historical_record" if in_record else None})
     seen = {}
     for name in DOCS:
-        body = docs[name]
-        for sent in _split_sentences(body):
+        for sent in _split_sentences(docs[name]):
             ns = _norm(sent)
             if _cjk_len(ns) < 40:
                 continue
             seen.setdefault(ns, set()).add(name)
     covered = " ".join(_norm(x.get("canonical") or "") for x in items)
+    duplicates = []
     for ns, files in seen.items():
-        if len(files) < 2:
+        if len(files) < 2 or ns in covered:
             continue
-        if ns in covered:
+        if (sorted(files)[0], sha256_of_bytes(ns.encode())) in exempt:
             continue
-        key = (sorted(files)[0], sha256_of_bytes(ns.encode()))
-        if key in exempt:
-            continue
-        bad.append(f"duplicate across {sorted(files)}: {ns[:40]}")
-    detail = f"candidates={candidates} exempt_entries={len(exempt)} bad={len(bad)}"
+        duplicates.append((sorted(files), ns))
+    return candidates, uncovered, duplicates, len(exempt)
+
+
+@check("C39", "every protected normative sentence sits inside a declared clause mirror or an explicit exempt entry; no unregistered duplicate sentence across files", "a new normative sentence grew outside the clause registry")
+def c39():
+    c = jload("criteria.json")
+    cl = c.get("clauses")
+    if not isinstance(cl, dict):
+        return False, "criteria.clauses missing (revision < 5 tree)"
+    docs = {n: text(n) for n in DOCS}
+    candidates, uncovered, duplicates, nex = _coverage_scan(c, docs)
+    bad = [f"{u['file']}:{u.get('path') or u.get('line')}:{u['text'][:40]}" for u in uncovered]
+    bad += [f"duplicate across {f}: {t[:40]}" for f, t in duplicates]
+    detail = f"candidates={candidates} exempt_entries={nex} bad={len(bad)}"
     if bad:
         detail += " || " + " ; ".join(bad[:20])
     return len(bad) == 0, detail
@@ -1636,7 +1648,7 @@ def c40():
     for name, fname, key, form in CAL_LOCATIONS:
         if form != "full":
             continue
-        body = _mirror_segment({"file": fname, "path": key}, c, docs)
+        body = _mirror_segment({"file": fname, "path": key, "anchor": key}, c, docs)
         if body is None:
             bad.append(f"{name}: missing")
             continue
@@ -1665,7 +1677,12 @@ def run(cid):
 
 if __name__ == "__main__":
     if len(sys.argv) == 2 and sys.argv[1] == "--suggest-exempt":
-        print(json.dumps([], ensure_ascii=False))
+        cc = jload("criteria.json")
+        dd = {n: text(n) for n in DOCS}
+        _, unc, dup, _ = _coverage_scan(cc, dd)
+        out = [{"file": u["file"], "sha256": u["sha256"], "non_normative_kind": u["kind"] or "pointer",
+                "reason": f"{u.get('path') or u.get('line')}: {u['text'][:60]}"} for u in unc]
+        print(json.dumps(out, ensure_ascii=False, indent=1))
         sys.exit(0)
     if len(sys.argv) == 2 and sys.argv[1] == "--list":
         print("\n".join(c["id"] for c in CHECKS))
