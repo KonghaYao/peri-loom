@@ -16,13 +16,13 @@ supersedes_frozen_at_utc=2026-11-08T08:13:20Z
 supersedes_commit=34abde9e6e71057faf119678e1091d74897c21b6
 revision_reason=independent verification FAIL (2026-11-08) before any measurement
 
-frozen_at_utc=2026-11-08T08:45:34Z
+frozen_at_utc=2026-11-08T08:46:20Z
 frozen_by=执行（execution）agent，docs-only 提交
 
-criteria.json    sha256=de69ea5c050c6e0bac89b29353837b35dc76a2b1a07d65b26712126466ca65e2  lines=1630  bytes=131808
+criteria.json    sha256=df602e50dd1b3f155038f2fe3c79ef21b14fb868d308713d80b96ba308242b19  lines=1632  bytes=132350
 protocol.md      sha256=8ee9261c95927ac1dc3cc9b6bbcbf78f7e9014e2dd2179f875cf05c7963065fb  lines=265  bytes=15377
 gate0.md         sha256=5d3a14ec5d4959ec4a03781eb0530e243dab7cd4a03b6892c66fbc18b152b50f  lines=258  bytes=16267
-adversarial.md   sha256=10364c4101e37f68bc4b7b98c57065fc23268a3236844f33050543d60664d59e  lines=371  bytes=27110
+adversarial.md   sha256=d7eaccae423eae3ae746f2d1bc377de0e5f692be9c6e4216d349ed5e2a52fda0  lines=374  bytes=27409
 
 measurement_legs_at_freeze=0
 performance_legs_started=false
@@ -363,7 +363,7 @@ R83-LD8（**revision 2 新增**）. AM-1 的构造末步固定为「显式 close
 [PASS] CR-1/CR-1r 的 clean/unclean 与 SQL disabled 口径已分开（SC-6）
 [PASS] CR-3 要求会话保持打开；不再出现「不隔离」的冲突表述（SC-7）
 [PASS] CR-1r 与 CR-3 的 marker 断言一致：文件不得删除是硬约束，内容变化需逐对象归因（RL-2）
-[PASS] round 规则覆盖 correctness×performance 的全部 12 格（correctness 4 值 × performance 3 值），无空白（B3、SC-21、rule_coverage_matrix 的 10 条里 FAIL 行覆盖 3 格）
+[PASS] round 规则覆盖 correctness×performance 的全部 12 格（correctness 4 值 × performance 3 值），无空白（B3、SC-21、rule_coverage_matrix；另加一行「performance=未执行(not_run)」把「构造失败 ⇒ 没跑」也写死）
 [PASS] AM-11 与缺陷 A′ 明确 excluded_from_pass_conditions，并附原因与证据指针（SC-20）
 [PASS] 范围缩减在 scope.scope_reduction_vs_r82 显式记录，并写明「不是放宽」（SC-24 相关）
 [PASS] 性能三臂的定义、场景、门禁、retention 公式与样本量已写死；X1 的改动有冻结前理由（§四 R83-LD1）

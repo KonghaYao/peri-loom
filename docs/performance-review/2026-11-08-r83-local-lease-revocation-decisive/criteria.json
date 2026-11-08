@@ -409,7 +409,7 @@
       "NOT_PROVEN 与 PARTIAL 都不得表述为 PASS，也不得汇总成 PASS。",
       "任一 UNVERIFIED 项必须在 round 结论里单列，不得静默省略；UNVERIFIED 不判为 FAIL，但会阻止 round = PASS。",
       "**round = NOT_PROVEN（reason = correctness_unverified）当 correctness = UNVERIFIED 且 performance = PASS**。这条与第 3 条并列覆盖「performance 已过但 correctness 未证」的格子；两者的区别只在 reason 字段（`performance_not_proven` vs `correctness_unverified`）。**round = NOT_PROVEN 不得合入**（与 performance.verdict_rules.NOT_PROVEN 同一口径：只有协调者显式批准才可合入，且批准必须落在记录里）。",
-      "round = NOT_PROVEN（reason = construction_failed）当 construction probe 任一项 CONSTRUCTION_FAILED 且 performance = PASS；此时不得进入 Gate 0，也不得用「没跑」作为通过理由。",
+      "round = NOT_PROVEN（reason = construction_failed）当 construction probe 任一项 CONSTRUCTION_FAILED；此时不得进入 Gate 0，也**不得用「没跑」作为通过理由**。performance 在构造失败时根本不会开跑，必须记 NOT_PROVEN（not_run）——于是本格由第 3 条与第 8 条**共同**给出 NOT_PROVEN，两个 reason 都要写进结论（construction_failed + not_run）。",
       "excluded_from_pass_conditions 的两项（AM-11、DEFECT-A-PRIME）不参与任何判定；它们的存在与记录不得改变 round 结论。"
     ],
     "rule_coverage_matrix": {
@@ -424,6 +424,7 @@
         "correctness=UNVERIFIED + performance=PASS ⇒ round=NOT_PROVEN（correctness_unverified）",
         "correctness=UNVERIFIED + performance=FAIL ⇒ round=FAIL",
         "correctness=UNVERIFIED + performance=NOT_PROVEN ⇒ round=NOT_PROVEN（取 perf 与 correctness 两者的 reason，两个都要写）",
+        "任意 correctness + performance=未执行（not_run，即构造失败或 Gate 0 未全 PASS）⇒ correctness=FAIL 时为 FAIL，否则 NOT_PROVEN 并写 not_run",
         "correctness=FAIL + 任意 performance ⇒ round=FAIL"
       ]
     },
@@ -731,7 +732,8 @@
         "任一硬门槛的 CI 上界超阈值而点估计通过",
         "同一 (scenario, arm, round) 槽位作废达到重跑上限 2 次",
         "retention 因 (A − C) < 0 不可评估",
-        "关键指标采集缺失（W1 的 query_ms 缺失、SOAK 的分块吞吐缺失、X1 的 qps 缺失）"
+        "关键指标采集缺失（W1 的 query_ms 缺失、SOAK 的分块吞吐缺失、X1 的 qps 缺失）",
+        "performance 从未开跑（construction probe 失败或 Gate 0 未全 PASS）⇒ 记 NOT_PROVEN（not_run）；未开跑既不是 PASS 也不是 FAIL"
       ],
       "retest_rule": "补跑**只**用于 void 条件（429 / 错误 / 观测器误开 / 二进制或镜像 sha 不符 / 卷或端口复用 / session_moved）。同一槽位最多 2 次重跑（共 3 次尝试）；第 3 次仍作废 → 该场景判 NOT_PROVEN（void_exhausted）。补跑必须同参数、同顺序、新栈新卷；作废腿的原始数据全部保留。性能数值不达阈值**不得**通过补跑重判。"
     },

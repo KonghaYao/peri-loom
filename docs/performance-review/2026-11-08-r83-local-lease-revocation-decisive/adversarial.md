@@ -319,6 +319,9 @@
   **不得合入**。这条覆盖「performance 已过但 correctness 没证到」的格子，避免出现无结论的空白。
 - `UNVERIFIED` 的两个来源都要在结论里写明：① 对应 construction probe 项 `CONSTRUCTION_FAILED`；
   ② 该项声明的可达层在环境里执行不了（如 CR-2 的两条路径都失败）。
+- **没跑不等于通过**：构造失败或 Gate 0 未全 PASS 时 performance 根本不会开跑，performance 记
+  `NOT_PROVEN（not_run）`；round 由 `construction_failed`/`correctness_unverified` 与 `not_run`
+  两个 reason 共同给出 NOT_PROVEN（correctness=FAIL 时则为 FAIL）。
 
 ---
 
