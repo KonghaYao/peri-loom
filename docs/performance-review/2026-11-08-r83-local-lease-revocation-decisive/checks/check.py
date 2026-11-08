@@ -14,6 +14,11 @@ REV = os.environ["REV"]
 D = os.environ["D"]
 OUT = os.environ.get("OUT", "")
 REV3 = "39c7fbca912596f25e798d03413b39908e2040ab"
+CAND = "e5607b14"
+CAND_PARENT = "5f811433"
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DOCS = ["criteria.json", "protocol.md", "gate0.md", "adversarial.md", "freeze.txt"]
 
 REV4 = "d981c0f370019d097a7095a1e4979c95237c28ca"
 MIRROR_FILES = {"criteria.json", "protocol.md", "gate0.md", "adversarial.md", "freeze.txt"}
@@ -1502,6 +1507,7 @@ def _revision_record_ranges(ft):
     return (start, end) if start and end else None
 
 
+@check("C39", "every protected normative sentence sits inside a declared clause mirror or an explicit exempt entry; no unregistered duplicate sentence across files", "a new normative sentence grew outside the clause registry")
 def c39():
     c = jload("criteria.json")
     cl = c.get("clauses")
@@ -1584,6 +1590,61 @@ def c39():
     if bad:
         detail += " || " + " ; ".join(bad[:20])
     return len(bad) == 0, detail
+
+
+# ---------------------------------------------------------------- C40
+@check("C40", "CR-4e numbers are mutually derivable and identical across every full calibration mirror", "a threshold drifted from its derivation, or one timeout has two values")
+def c40():
+    c = jload("criteria.json")
+    cr = jget(c, "revision_4.numeric_authority.cr4e")
+    docs = {n: text(n) for n in DOCS}
+    bad = []
+    call = jget(cr, "budgets.call_budget_ms")
+    min_el = jget(cr, "calibration.min_elapsed_us")
+    if min_el != int(0.8 * call * 1000):
+        bad.append(f"min_elapsed_us {min_el} != 0.8*{call}*1000")
+    if jget(cr, "calibration.sink_duration_ns_min") != min_el * 1000:
+        bad.append("sink_duration_ns_min != 1000*min_elapsed_us")
+    d = jget(cr, "kill.deadline_from_increment_ms")
+    p95 = jget(cr, "poll.period_p95_ms_max")
+    bound = jget(cr, "kill.write_to_kill_bound_ms")
+    if d + p95 > bound:
+        bad.append(f"{d}+{p95} > {bound}")
+    if not (bound < call):
+        bad.append(f"{bound} >= {call}")
+    if not (call <= jget(cr, "budgets.pass_budget_ms")):
+        bad.append("call_budget > pass_budget")
+    inc = jget(cr, "trigger.increment_timeout_s")
+    if not (inc * 1000 > 2 * jget(cr, "interval_ms")):
+        bad.append("increment timeout <= 2*interval")
+    if jget(cr, "calibration.errors_min") != 1:
+        bad.append("errors_min != 1")
+    if jget(cr, "calibration.revoked") != 0:
+        bad.append("revoked != 0")
+    if jget(cr, "calibration.polled") != 1:
+        bad.append("polled != 1")
+    if jget(cr, "trigger.q0_must_be_zero") is not True:
+        bad.append("q0_must_be_zero != true")
+    cal_txt = _norm(_textify(jget(c, "correctness.crash_recovery.items.CR-4.cr4e_construction.calibration.procedure")))
+    if not re.search(r"Q0\s*==\s*0", cal_txt):
+        bad.append("calibration does not state Q0 == 0")
+    frm = _norm(_textify(jget(c, "correctness.crash_recovery.items.CR-4.cr4e_construction.formal.procedure")))
+    if not re.search(r"Q0\s*==\s*0", frm):
+        bad.append("formal does not state Q0 == 0")
+    times = {"increment": inc, "summary": jget(cr, "calibration.summary_timeout_s"), "recovery": jget(cr, "calibration.recovery_timeout_s")}
+    want = [(f"{times['increment']} s", "增量"), (f"{times['summary']} s", "汇总行"), (f"{times['recovery']} s", "恢复|errors == 0|errors==0")]
+    for name, fname, key, form in CAL_LOCATIONS:
+        if form != "full":
+            continue
+        body = _mirror_segment({"file": fname, "path": key}, c, docs)
+        if body is None:
+            bad.append(f"{name}: missing")
+            continue
+        t = _norm(body)
+        for a, b in want:
+            if not _near(t, a, b):
+                bad.append(f"{name}: {a} not near {b}")
+    return len(bad) == 0, f"call={call} min_elapsed={min_el} bound={bound} timeouts={times} bad={bad}"
 
 
 def run(cid):
