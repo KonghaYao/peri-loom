@@ -1,0 +1,197 @@
+R83 revision 8 — 48-group mutation transcript
+campaign-base: 1e9a9b55f99b7d399a31369afeddb9a1f2f2f0ab
+table-sha256: a316af16b8da5f8f0b10d9344a65b7ea50a363f5ebc02de2b2807774c6d76668
+expectations-sha256: af6dddd50b5ff714b05d790d53c7c31117e1867b2cddc63d5812969c9519347c
+group E85: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C39,C41,C45
+    must_green=C37,C38
+    observed_red=C32,C39,C41,C43,C44,C45,C49
+group E85b: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C39,C41,C45
+    must_green=C37,C38
+    observed_red=C32,C39,C41,C43,C44,C45,C49
+group E85c: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C39,C41,C45
+    must_green=C37,C38
+    observed_red=C32,C39,C41,C43,C44,C45,C49
+group E53: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C39,C41,C46
+    must_green=C45
+    observed_red=C32,C35,C39,C41,C43,C44,C46,C49
+group F1: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C41
+    must_green=C39,C45,C46
+    observed_red=C32,C41,C43,C47,C49
+group F2: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C41,C46
+    must_green=C39,C44,C45
+    observed_red=C32,C41,C43,C46,C47,C49
+group N1b: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C37,C46
+    must_green=C39,C41,C45
+    observed_red=C32,C37,C46,C49
+group P1: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C45
+    must_green=C37,C38,C39
+    observed_red=C32,C45,C49
+group P2: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C45
+    must_green=C37,C38,C39
+    observed_red=C32,C45,C49
+group P6: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C38,C45
+    must_green=C37,C39
+    observed_red=C32,C38,C45,C49
+group N3a+: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C42,C48
+    must_green=C45
+    observed_red=C32,C42,C43,C44,C48,C49
+group N3b+: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C42,C45,C48
+    must_green=C37,C39
+    observed_red=C32,C42,C43,C45,C48,C49
+group M1: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C07,C08,C09,C10,C11,C38
+    must_green=C01,C04,C05,C17,C18,C19,C20,C21,C25,C26
+    observed_red=C07,C08,C09,C10,C11,C32,C35,C38,C39,C43,C46,C49
+group M1b: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C07,C38
+    must_green=C08,C09,C10,C11
+    observed_red=C07,C32,C35,C38,C46,C49
+group M3: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C18,C19,C38,C41
+    must_green=C20,C21,C40
+    observed_red=C18,C19,C32,C38,C39,C41,C43,C46,C49
+group M8: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C05,C06,C41,C46
+    must_green=C07,C08,C09,C10
+    observed_red=C05,C06,C32,C35,C39,C41,C43,C46,C49
+group M9: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C04
+    must_green=C01
+    observed_red=C04,C32,C46,C49
+group M11: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C18,C19,C38,C41
+    must_green=C17,C20,C21
+    observed_red=C18,C19,C32,C38,C39,C41,C43,C46,C49
+group M4: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C17,C41,C46
+    must_green=C38
+    observed_red=C17,C32,C39,C41,C43,C46,C49
+group M10: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C31,C42
+    must_green=C01,C02,C03,C04,C05,C06,C07,C08,C09,C10,C11,C12,C13,C14,C15,C18,C19,C20,C21,C22,C23,C24,C25,C26,C27,C28,C29,C30,C33,C34,C35,C37,C38,C39,C40,C41,C44,C45,C46,C47
+    observed_red=C31,C32,C42,C48,C49
+group M13: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C18,C19,C21,C38,C40,C41,C46
+    must_green=
+    observed_red=C18,C19,C21,C32,C38,C39,C40,C41,C43,C46,C49
+group M14: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C18,C40,C41
+    must_green=C19
+    observed_red=C18,C32,C39,C40,C41,C43,C46,C49
+group M15: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C45
+    must_green=C17,C39
+    observed_red=C32,C43,C45,C49
+group M15b: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C39,C45
+    must_green=C17,C37,C38,C41
+    observed_red=C32,C39,C43,C45,C49
+group M17: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C05,C06,C41
+    must_green=C07,C08,C09,C10
+    observed_red=C05,C06,C32,C35,C39,C41,C43,C46,C49
+group M20: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C17,C38,C41
+    must_green=C05
+    observed_red=C17,C32,C38,C41,C43,C44,C46,C49
+group M22: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C18,C19,C38,C41
+    must_green=C20
+    observed_red=C18,C19,C32,C38,C39,C40,C41,C43,C46,C49
+group M23: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C18,C19,C38,C41
+    must_green=C17
+    observed_red=C18,C19,C32,C38,C39,C41,C43,C46,C49
+group M18: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C30
+    must_green=C02
+    observed_red=C30,C32,C49
+group M12a: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C37,C38
+    must_green=
+    observed_red=C18,C19,C32,C37,C38,C39,C40,C43,C47,C49
+group M12b: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C37
+    must_green=C38
+    observed_red=C32,C37,C49
+group M12c: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C37
+    must_green=C38
+    observed_red=C32,C37,C46,C49
+group M19: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C38,C41
+    must_green=C17
+    observed_red=C32,C38,C39,C41,C43,C46,C49
+group M21: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C17,C38,C41
+    must_green=C05
+    observed_red=C17,C32,C38,C39,C41,C43,C44,C46,C49
+group M24: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C19,C41
+    must_green=C20
+    observed_red=C19,C32,C39,C41,C43,C46,C49
+group M25: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C25,C26,C41
+    must_green=C20
+    observed_red=C25,C26,C32,C39,C41,C43,C46,C49
+group S1: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C38,C39,C41,C44,C45
+    must_green=C01,C17,C18,C19,C40
+    observed_red=C32,C38,C39,C41,C43,C44,C45,C49
+group S2: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C38,C39,C41,C44,C45
+    must_green=C17,C18,C19,C40
+    observed_red=C32,C38,C39,C41,C43,C44,C45,C49
+group S3: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C38,C39,C41,C44,C45
+    must_green=C17,C18,C19,C25
+    observed_red=C32,C38,C39,C41,C43,C44,C45,C49
+group S4: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C38,C39,C41,C44,C45
+    must_green=C22
+    observed_red=C32,C38,C39,C41,C43,C44,C45,C49
+group S5: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C38,C39,C41,C45
+    must_green=C22
+    observed_red=C32,C38,C39,C41,C43,C44,C45,C49
+group S6: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C37,C46
+    must_green=C39,C41,C45
+    observed_red=C32,C37,C43,C46,C49
+group S7: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C44,C46
+    must_green=C39,C41,C45
+    observed_red=C32,C43,C44,C46,C49
+group S8: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C38,C39,C41,C44,C45
+    must_green=C17
+    observed_red=C32,C37,C38,C39,C41,C43,C44,C45,C49
+group S9: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C41,C45
+    must_green=C37
+    observed_red=C32,C38,C39,C41,C43,C44,C45,C46,C49
+group S10: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C42,C48
+    must_green=C01,C45
+    observed_red=C32,C42,C48,C49
+group S11: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C38,C39,C41,C44,C45
+    must_green=C02
+    observed_red=C32,C38,C39,C41,C43,C44,C45,C49
+group S12: verdict=PASS missing_must_red=[] must_green_red=[]
+    must_red=C38,C39,C45
+    must_green=C17,C41
+    observed_red=C32,C38,C39,C43,C45,C49
+SUMMARY groups=48 pass=48 fail=0
