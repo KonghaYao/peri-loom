@@ -1,0 +1,47 @@
+R81 判据冻结清单
+
+base_commit=21800e8828e4f06ea9daa5032a5b2dccb969b656
+frozen_at_utc=2026-11-08T04:28:00Z
+draft_path=/private/tmp/r81-criteria-draft.md
+draft_sha256=5367a0e3998ac5dde0029b51a0fb4dcb986e7147df68c22800353b44aa926527
+draft_lines=909
+draft_verified=true
+
+criteria.json    sha256=005e7cb44c4e546a1a85b35fe886973a0c7f7b6aeb0815f58b7e52afe0b75a5a  lines=281  bytes=29140
+protocol.md      sha256=23360d0c36cfd6d48d14aa4296e65ba279c2bafb5b18a60d8abbe09438d7e328  lines=157  bytes=13858
+gate0.md         sha256=dcd413f06b7df34dfdc3f827abe05ab1a8e6c034858711972cee415bebfcb92c  lines=115  bytes=9252
+adversarial.md   sha256=dea7342cb93b4f82f340d7aee211beeebafab45ff90ffcf2f432bc975464bc6f  lines=144  bytes=9674
+
+measurement_legs_at_freeze=0
+first_measurement_started=false
+
+criteria.json 内 `must_record_at_freeze` 的占位由本文件承接，因为文件不能包含自身哈希；
+freeze.txt 自身的 sha256 由协调者与验证者独立回查。`must_record_at_run_start` 的各字段
+指向每条用例的 leg.txt（义务描述，不再是尖括号占位符）。
+
+来源：/private/tmp/r81-criteria-draft.md 的四段围栏内容落盘（不含围栏行，保留原有换行与
+结尾换行）；下列改动全部在冻结前完成，逐条可回查：
+
+1. 去占位符：criteria.json 的 freeze.must_record_at_freeze 改为指向本文件；
+   freeze.must_record_at_run_start 的六个尖括号占位改写为义务描述（记录位置 = leg.txt）；
+   N2 的 worker_text、gate0.md 的 run-dir 写法、计数键与证据子目录写法同批去掉尖括号占位。
+2. 新增 criteria.json 两个顶层键：verdict（含「任一字面期望未达即 PARTIAL、不得事后降级为
+   报告项」与「验证者 FAIL 不得由协调者单方推翻」）、regression_invariants（回归/不变量判据）。
+3. 分类矩阵补齐 CX-10（现状→期望）一节，使 C1–C5、N1、N2、CX-10 全部在矩阵内。
+4. 事实更正（对 base_commit 的真实代码复核后）：
+   - CloseSession 的锚点由 `src/worker_rpc/server.rs:460-462` 改为 `:515-557`（prepared 的 match
+     以 `_ => {}` 收尾，CloseSession 不在其中）与 `:568`（只在 Cleanup lane 选择处按 sessions.known
+     判断）；原 `:460-462` 实为 stateful 列表里的 Query/Describe/Statement。
+   - `possible_commit` 的发布面由「只在 outcome_unknown」更正为 outcome_unknown（gateway_http.go:700、
+     :706）与 database_isolated（:716）。
+   - Gate 0 的 `codec.has_completed` 观测点由 `sql_upstream_codec.go:377` 改为 `:378`
+     （`sqlWorkerFailureFromReply(hasCompleted, completed, …)` 的实际调用点）。
+   - `CLAUDE.md` 的 R81 指令引用由 `:4035-4040` 收紧为 `:4035-4038`。
+5. 协调者裁决（草案 §8-Q1..Q5）与用户授权原文写入 protocol.md §7；六项「需运行时确认」写入
+   gate0.md §4 的 to_confirm 表并在 adversarial.md 顶部给出指针。
+6. 命名对齐任务定义：evidence_dir 与 branch 统一为 `…-r81-predispatch-rejection-classification`；
+   base_commit 由短 sha 改写为完整 sha。
+
+criteria.json 顶层键 15 个：round、title、branch、base_commit、evidence_dir、owner_decision、
+verdict、semantics、gate0、adversarial_matrix、performance、retention、crash_recovery_e2e、
+regression_invariants、freeze。performance / retention 显式标注 applicable=false。

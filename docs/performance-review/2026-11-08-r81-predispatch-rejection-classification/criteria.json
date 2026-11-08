@@ -1,0 +1,281 @@
+{
+  "round": "R81",
+  "title": "派发前确定性拒绝的平台分类：会话生命周期拒绝归 503，只读 cursor 页拒付补 NotExecuted 证据",
+  "branch": "fix/r81-predispatch-rejection-classification",
+  "base_commit": "21800e8828e4f06ea9daa5032a5b2dccb969b656",
+  "evidence_dir": "docs/performance-review/2026-11-08-r81-predispatch-rejection-classification",
+  "owner_decision": "协调者裁决（CLAUDE.md「下一步：R81」段落，现行 `CLAUDE.md:4035-4038`；R80 报告 §4.2 与「非计划内发现」段 `CLAUDE.md:4019-4022`）：把 unknown worker session、worker session closing 与会话生命周期同族文本归为 503 sql_unavailable + may_have_committed=false + 不隔离；把原生 /v1/sql/cursor/fetch 无 cursor 的 502 + 隔离纳入同一分类修复。本轮不改变任何可能已提交的判定（缺陷 A 的 Unknown 语义保持），不改变耐久时点、审计链写入时点、配额与隔离规则。判据不重新论证替代方案。范围说明：`CLAUDE.md:4035-4038` 的 R81 指令还提到「含 R80 未跑的性能 A/C/F 与 retention」，本次任务定义把 R81 限定为纯分类修复，故 performance/retention 标 applicable=false；若需同轮补跑性能，必须另行裁决（见 protocol.md §7.4）。",
+  "verdict": {
+    "literal_expectation": "任一字面期望（HTTP 状态、code、证据字段、审计 outcome、耐久记录、隔离、资源归零）未达即 PARTIAL、不得事后降级为报告项；不因影响面小、不因是唯一失败项、不因「机制已生效」而改写为通过或报告项。PARTIAL 不得汇总成 PASS。不得通过重跑、更换构造、调整样本量或改写措辞把不达改写成通过；允许的一次补跑仅限 void 条件（429、观测器误开、二进制 sha 不符、卷复用），且作废样本全部保留。",
+    "verifier_authority": "验证者给出的 FAIL 记录不得由协调者单方推翻。任何推翻必须由用户裁决，并在 deviations.md 写明原判词、推翻依据与裁决来源；没有用户裁决时，原 FAIL 判决保持有效。",
+    "known_gap_boundary": "known_gaps 只能出现在 known_gaps 清单，不得计入本轮 PASS，也不得用来替代失败用例的判词。",
+    "no_performance_claim": "本轮无主指标。任何「请求路径代价为 0」只能引用 Gate 0 的分支计数与代码审查，不能引用吞吐或延迟数字。"
+  },
+  "semantics": {
+    "goal": [
+      "把 worker 已用 execution_completed=false（SqlEvidence::NotExecuted）证明的派发前拒绝，在平台侧分类为 503 sql_unavailable（当前对其中一部分落到 502 upstream_rejected），并在两条协议层给出同一断言。",
+      "把 worker 侧「只读 cursor 页请求在任何 step 之前被拒」补上 NotExecuted 证据，使 /v1/sql/cursor/fetch 在无已打开 cursor 时不再返回 502 outcome_unknown、不再把 possible_commit 置 true、不再隔离命名空间。",
+      "让上述两类修复在审计（audit.outcome）、耐久操作记录（business_outcome=not_executed / 无记录）与 clean-restart 判定上可验证：修复后同一畸形客户端序列不得阻断正常重启。",
+      "把「文本只在证据成立时才参与分类」这一既有不变量写成可执行断言，防止后续把未证明的回复降级为确定性拒绝。"
+    ],
+    "non_goals": [
+      "不改变缺陷 A：worker 回复缺 execution_completed 的未决 fence（如 UnsettledSqlOutcome 遮蔽 SqlEvidence 的写语句）仍是 502 outcome_unknown + may_have_committed=true + 隔离。禁止把「可能已提交」改判为 NotExecuted。",
+      "不改变 CloseSession 的分类：close 失败仍不带 execution_completed、仍 502 outcome_unknown 并隔离（R9 记录明确保留；tests/statement_worker.rs::a_failed_close_carries_no_execution_evidence 固定该行为）。",
+      "不改变写 cursor 家族（fetch_write_cursor / close_write_cursor）的未决语义：锁失败仍标 UnsettledSqlOutcome，写 cursor 无 cursor 的 502 作为已知缺口记录，不在本轮改动。",
+      "不改变隔离状态机：不新增/删除隔离触发点，不改变 operations/decision → operations/retire-local → isolation/release 的释放路径，不改变 verify_no_unresolved_operations 的规则。",
+      "不改变耐久提交时点、审计链写入时点与顺序、配额、会话上限、TLS/部署默认值。",
+      "不新增协议字段、不新增 authority RPC、不改 SQL 请求自动重试策略（仍是绝不自动重试）。",
+      "不改 dev.py 的非白名单行为：本轮不需要任何新环境变量转发；若某条用例必须新增转发，按判据缺陷记录而不是夹带进 diff。",
+      "不做性能声明：本轮无主指标、无 A/B、无 retention；任何「请求路径代价为 0」只能引用 Gate 0 的分支计数与代码审查，不能引用吞吐/延迟数字。"
+    ],
+    "classification_matrix": {
+      "note": "列 = 客户端可见契约。native = /v1/sql/* 的 JSON envelope；hrana = /db/<ns>/<db>/<branch>/v3/* 的错误帧。两者字段集不同：native 发布 execution_completed/may_have_committed；possible_commit 只出现在 outcome_unknown（gateway_http.go:700、:706）与 database_isolated（:716）的 error 里，本轮所有确定性拒绝（C1–C5、N2）都不是这两类，因此必须不带 possible_commit。hrana 通过 hranaFailureFields 发布 code/message/partial_execution_possible/outcome_unknown/retryable/retry_allowed/possible_commit/execution_proven（gateway_http.go:637-658）。",
+      "classes": [
+        {
+          "id": "C1",
+          "class": "unknown worker session",
+          "worker_text": "SQL execution not entered: unknown worker session",
+          "evidence_source_worker": "server.rs:561-562 给 prepared 阶段错误统一附加 SqlEvidence::NotExecuted；sessions.rs:310-325 产生文本",
+          "current": {"native_status": 502, "native_code": "upstream_rejected", "execution_completed": false, "may_have_committed": false, "possible_commit": "absent", "audit_outcome": "upstream_rejected", "operation_record": "terminal / business_outcome=not_executed / execution_proven=false", "isolation": false},
+          "expected": {
+            "native_status": 503,
+            "native_code": "sql_unavailable",
+            "execution_completed": false,
+            "may_have_committed": false,
+            "possible_commit": "absent（不得变成 true）",
+            "audit_outcome": "sql_unavailable",
+            "operation_record": "terminal / business_outcome=not_executed / execution_proven=false / may_have_committed=false",
+            "isolation": false,
+            "hrana": "pipeline 内 step_error（不是整包 error 帧）：code=sql_unavailable、outcome_unknown=false、partial_execution_possible=false、possible_commit=false、execution_proven=false、retry_allowed=false",
+            "session_and_seats": "平台会话不被 poison、不被 close；active_permits 回 0；unknown_held_permits 保持 0；session_seats 不变（会话仍占用，直到客户端 close 或 idle 过期）"
+          }
+        },
+        {
+          "id": "C2",
+          "class": "worker session closing / worker session already closed",
+          "worker_text": "SQL execution not entered: worker session closing；SQL execution not entered: worker session already closed",
+          "evidence_source_worker": "session_entry.rs:188-213（begin 内 ensure!）；同一 prepared 包装 server.rs:562",
+          "current": {"native_status": 502, "native_code": "upstream_rejected", "isolation": false},
+          "expected": {
+            "native_status": 503,
+            "native_code": "sql_unavailable",
+            "execution_completed": false,
+            "may_have_committed": false,
+            "possible_commit": "absent",
+            "audit_outcome": "sql_unavailable",
+            "operation_record": "terminal / not_executed",
+            "isolation": false,
+            "hrana": "同 C1",
+            "session_and_seats": "同 C1；另需断言 worker 侧 sessions 计数在 sweep 后归零、session_seats 在客户端 close 后归零"
+          }
+        },
+        {
+          "id": "C3",
+          "class": "local ownership revoked or detached（本地租约撤销 / 脱离）",
+          "worker_text": "SQL execution not entered: local ownership revoked or detached",
+          "evidence_source_worker": "ownership/context.rs:91 文本；runtime.rs:157-168 的 open 包装 / lane.rs:268-274 的 execute 预派发包装 / lane.rs:381-397 的 guarded 语句路径",
+          "current": {"native_status": 503, "native_code": "sql_unavailable", "isolation": false, "note": "已正确；sql_failure.go:76 已在短语表。R80 观测到 E2E 语句路径常先被平台 sweep 变成 C1，因此本类主要经 open 路径观测"},
+          "expected": {"native_status": 503, "native_code": "sql_unavailable", "execution_completed": false, "may_have_committed": false, "possible_commit": "absent", "audit_outcome": "sql_unavailable", "operation_record": "terminal / not_executed", "isolation": false, "hrana": "同 C1", "session_and_seats": "同 C1"}
+        },
+        {
+          "id": "C4",
+          "class": "只读 cursor 页请求在任何 step 之前被拒（含 read cursor not open）",
+          "worker_text": "read cursor not open；writer admission quarantine；writer admission closing；local ownership revoked or detached（fetch 前置检查）",
+          "evidence_source_worker": "lane.rs:442-462 当前对 lock/check/validate_local/Quarantine/read_cursor.take() 一律不带证据（gap）；对照 lane.rs:400-439 的 open_read_cursor 已用 deadline.evidence.failure",
+          "current": {
+            "native_status": 502,
+            "native_code": "outcome_unknown",
+            "execution_completed": "missing",
+            "may_have_committed": true,
+            "possible_commit": true,
+            "audit_outcome": "outcome_unknown",
+            "operation_record": "quarantined / business_outcome=unknown / may_have_committed=true",
+            "isolation": true,
+            "evidence": "docs/performance-review/2026-11-08-r80-local-lease-revocation/verification/adversarial/raw/incidental-cursor-fetch-no-cursor.json"
+          },
+          "expected": {
+            "native_status": 503,
+            "native_code": "sql_unavailable",
+            "execution_completed": false,
+            "may_have_committed": false,
+            "possible_commit": "absent",
+            "audit_outcome": "sql_unavailable",
+            "operation_record": "无记录（cursor_fetch 属 nonCommittingOperation，已知结局走 settlePendingOperationUsing:232-235 的早退；operation_state.go:254-262）",
+            "isolation": false,
+            "hrana": "cursor 流的 step_error 帧：code=sql_unavailable、不含 outcome_unknown；流不被 abort",
+            "session_and_seats": "会话不 poison；active_permits 回 0；unknown_held_permits=0；session_seats 不变；verify_no_unresolved_operations 通过（对比：修复前失败）"
+          }
+        },
+        {
+          "id": "C5",
+          "class": "只读 cursor close 的前置拒绝（同机制，次级）",
+          "worker_text": "writer admission …；local ownership revoked or detached；worker stopping 等",
+          "evidence_source_worker": "lane.rs:507-531 close_read_cursor 对 lock/read_cursor.lock 不带证据（gap）；对照写游标 lane.rs:660-686 明确用 UnsettledSqlOutcome（必须保持）",
+          "current": {"native_status": 502, "native_code": "outcome_unknown", "isolation": true},
+          "expected": {"native_status": 503, "native_code": "sql_unavailable", "execution_completed": false, "may_have_committed": false, "possible_commit": "absent", "audit_outcome": "sql_unavailable", "operation_record": "无记录或 terminal/not_executed（取决于 cursor_close 是否携带 outcome；以实测为准并逐条记录）", "isolation": false, "hrana": "同 C4", "session_and_seats": "同 C4"}
+        },
+        {
+          "id": "N1",
+          "class": "反向：真正可能已提交的未知（写语句未决 fence / 回复丢失）",
+          "worker_text": "SQL operation outcome is unsettled: … Fenced …（缺 execution_completed）或连接级模糊",
+          "evidence_source_worker": "evidence.rs:44-57 让 UnsettledSqlOutcome 遮蔽 SqlEvidence；worker_rpc/outcome.rs:31-38 省略 execution_completed",
+          "current": {"native_status": 502, "native_code": "outcome_unknown", "may_have_committed": true, "possible_commit": true, "isolation": true},
+          "expected": {
+            "native_status": 502,
+            "native_code": "outcome_unknown",
+            "execution_completed": "missing",
+            "may_have_committed": true,
+            "possible_commit": true,
+            "audit_outcome": "outcome_unknown",
+            "operation_record": "quarantined / business_outcome=unknown / may_have_committed=true",
+            "isolation": true,
+            "hrana": "整包 error 帧：code=outcome_unknown、outcome_unknown=true、partial_execution_possible=true",
+            "session_and_seats": "会话 poison；active_permits 保持被 retain（unknown_held_permits=1）直到释放路径执行"
+          }
+        },
+        {
+          "id": "N2",
+          "class": "反向：未分类的已证明拒绝",
+          "worker_text": "SQL execution not entered: private unclassified refusal（示例；凡不在短语表的文本同属此类）",
+          "current": {"native_status": 502, "native_code": "upstream_rejected", "isolation": false},
+          "expected": {
+            "native_status": 502,
+            "native_code": "upstream_rejected",
+            "execution_completed": false,
+            "may_have_committed": false,
+            "possible_commit": "absent",
+            "audit_outcome": "upstream_rejected",
+            "operation_record": "terminal / not_executed",
+            "isolation": false,
+            "hrana": "step_error: code=upstream_rejected、outcome_unknown=false（证据已证明，不得 abort）",
+            "session_and_seats": "同 C1"
+          }
+        },
+        {
+          "id": "CX-10",
+          "class": "（R9 回归钉住）关闭一个 worker 从未签发的会话",
+          "worker_text": "unknown worker session（CloseSession 路径）",
+          "evidence_source_worker": "CloseSession 不在 server.rs:515-557 的 prepared 分支内（该 match 以 `_ => {}` 收尾），失败发生在 dispatch；server.rs:568 只在 Cleanup lane 选择处按 sessions.known 判断。因此 close 失败不带 execution_completed（tests/statement_worker.rs::a_failed_close_carries_no_execution_evidence 固定该行为）。",
+          "current": {"native_status": 502, "native_code": "outcome_unknown", "execution_completed": "missing", "may_have_committed": true, "possible_commit": true, "audit_outcome": "outcome_unknown", "operation_record": "quarantined / business_outcome=not_applicable / cleanup_outcome=unknown / may_have_committed=true", "isolation": true},
+          "expected": {
+            "native_status": 502,
+            "native_code": "outcome_unknown",
+            "execution_completed": "missing",
+            "may_have_committed": true,
+            "possible_commit": true,
+            "audit_outcome": "outcome_unknown",
+            "operation_record": "与现状一致（close 的 business_outcome=not_applicable、cleanup_outcome=unknown）",
+            "isolation": true,
+            "hrana": "整包 error 帧：code=outcome_unknown、outcome_unknown=true",
+            "session_and_seats": "unknown_held_permits=1，直到释放路径执行；本轮不得放宽"
+          }
+        }
+      ],
+      "evidence_gate_invariant": "sql_failure.go:114-122：reply.Ambiguous 或缺 evidence（!Proven）时 sqlWorkerFailure 返回 found=false，平台不得据此给出确定答案。这条不变量是本轮的安全边界：短语表只影响「已证明拒绝」的 status/code，不可能把未证明的回复降级。"
+    },
+    "config": {"new_env": "无。本轮不引入任何新环境变量，也不要求 dev.py 增加转发。", "flags": "无功能开关：两处改动都是无条件正确性修复。对照由旧二进制（base_commit 构建）承担，不用特性开关。"}
+  },
+  "gate0": {
+    "note": "Gate 0 必须在任何对抗用例之前完成并落盘；Gate 0 期间允许临时探针，探针构建不得进入最终候选，最终候选二进制必须从干净树重建。",
+    "requirements": {
+      "a_branch_counters": {
+        "instrument": "临时探针（测前移除）：在 sql_failure.go:127 的 switch 前记录 (classifySQLFailure 的类, reply.workerFailure 前 64 字节)；在 gateway_sessions.go:808 与 :811 两个分支各计数；在 gateway_sessions.go:759 gateway.unknown 计数。计数通过 /v1/metrics 临时键或进程退出时打印一行，禁止靠 grep 日志文本推断分支。",
+        "expected": "对每个拒绝类发 N 条确定性请求（N 见 protocol.md §3），得到：C1/C2/C3 的 sqlFailureRefused 分支计数 = N、502 upstream_rejected 分支计数 = 0；C4 的 gateway.unknown 分支计数 = 0；N2 仍是 502 upstream_rejected = N。",
+        "assert": ["每条请求恰落入一个分支，分支计数之和 = 请求数（无双重分类、无漏分类）", "修复后 C4 的 gate0.unknown 计数 = 0，且 sqlWorkerFailure 命中 sqlFailureRefused 的计数 = N"]
+      },
+      "b_worker_evidence": {
+        "instrument": "worker 侧原始 JSON 抓取（tests/statement_worker.rs 的 Worker::call 直接读 body）+ 平台侧 sql_upstream_codec.go:378 的 hasCompleted/completed 观测（临时探针或 log）",
+        "assert": ["C1/C2/C3：worker 回复含 execution_completed=false；平台解码 hasCompleted=true, completed=false", "C4：修复后 worker 回复含 execution_completed=false（修复前该字段缺失）", "N1：worker 回复不含 execution_completed；平台 Ambiguous=true", "CloseSession 的 unknown worker session 回复仍不含 execution_completed（R9 固定行为，不得改变）"]
+      },
+      "c_off_switch_control": {
+        "instrument": "从 base_commit 用 git archive 构建基线平台与基线 worker（R80 verification-report.md §2 同法），跑同一 harness",
+        "assert": ["基线二进制对 C1/C2 给出 502 upstream_rejected、对 C4 给出 502 outcome_unknown + 隔离；候选给出 503 且不隔离", "同一场景基线的 platform/state.json 在 C4 后含 quarantined 记录，候选不含", "两侧 fixture、配额、端口、卷互不复用；二进制 sha256 与冻结记录一致"]
+      },
+      "d_mutation_controls": {
+        "assert": ["变异 1：删掉 sql_failure.go 新增的两条短语 → C1/C2 必须回到 502 upstream_rejected（Go 用例变红）", "变异 2：删掉 lane.rs fetch_read_cursor 的 evidence 映射 → C4 必须回到缺 execution_completed（Rust 用例变红）", "两次变异都必须「变异后失败、还原后通过」，并在记录里给出变红的具体断言文本"]
+      },
+      "e_no_new_durable_writes": {
+        "assert": ["同一拒绝序列的 audit 记录条数在基线与候选之间相等（除 outcome 字符串不同外不改条数）", "operation journal appends 数相等（C4 修复后 settlement 早退还可能减少记录，若减少必须逐条解释并给出 state.json 对比）", "拒绝路径不产生新的 fsync 次数（用 /v1/metrics 的 audit 计数核对）"]
+      },
+      "f_protocol_field_inventory": {
+        "assert": [
+          "抓取每个拒绝类的 native 响应体，断言 error 对象的键集恰好是 {code,message,execution_completed,may_have_committed}（无 possible_commit、无 operation_id、无 stage）",
+          "抓取每个拒绝类的 hrana 帧，断言键集包含 code/possible_commit/execution_proven/outcome_unknown/partial_execution_possible/retry_allowed，且不含 execution_completed/may_have_committed（hrana 适配器不得自行解码证据：error_contract_guard_test.go:49-65 已固定该规则）"
+        ]
+      }
+    }
+  },
+  "adversarial_matrix": [
+    {
+      "id": "CX-1",
+      "class": "C1",
+      "case": "E2E：平台持有会话期间重启 worker，下一条 statement 命中 unknown worker session；Go 层：httptest 返回 {\"ok\":false,\"error\":\"SQL execution not entered: unknown worker session\",\"execution_completed\":false}",
+      "expect": "503 sql_unavailable / execution_completed=false / may_have_committed=false / possible_commit 缺省 / 审计 outcome=sql_unavailable / 不隔离 / 不 poison / verify_no_unresolved_operations 通过"
+    },
+    {"id": "CX-2", "class": "C2", "case": "E2E：同步 close（PERI_DEFERRED_SESSION_CLOSE=0）后立刻用同一 upstream id 发 statement；构造不出则降级为 worker 级同一断言", "expect": "同 CX-1；worker 侧 sessions 归零、session_seats 在 close 后归零"},
+    {"id": "CX-3", "class": "C3", "case": "E2E：对已被 authority revoke 的库发 /v1/sql/open；Rust 层：fenced 会话打开用例（runtime.rs:157-168 证据路径）", "expect": "同 CX-1（open 路径；已有行为，作回归钉住）"},
+    {"id": "CX-4", "class": "C4", "case": "E2E：正常 open 会话、不打开 cursor，直接 POST /v1/sql/cursor/fetch {\"session\":...,\"max_rows\":256,\"write_cursor\":false}，连跑 5 次", "expect": "同 CX-1；state.json 无 quarantined 记录；clean stop 通过"},
+    {"id": "CX-5", "class": "C5", "case": "E2E：会话被 worker 侧撤销/quarantine 后发 /v1/sql/cursor/close；构造不出则钉住现状并记 known_gap", "expect": "同 CX-4（若实现包含 close_read_cursor；否则记为 out-of-scope 并钉住现状）"},
+    {"id": "CX-6", "class": "N1", "case": "E2E：语句在途 SIGKILL worker 使回复缺失；或 Go 层注入 testRPCError(false,false,SQLRPCError{Ambiguous:true})", "expect": "反向：502 outcome_unknown + may_have_committed=true + possible_commit=true + 隔离 + unknown_held_permits=1"},
+    {"id": "CX-7", "class": "N1-variant", "case": "Go 层：注入 {\"ok\":false,\"error\":\"SQL execution not entered: Fenced lease unavailable\"}（无 execution_completed，缺陷 A 形态）", "expect": "反向：Fenced lease unavailable 文本在短语表内但证据缺失 → 必须仍 502 outcome_unknown + 隔离（证明文本不能降级）"},
+    {"id": "CX-8", "class": "N2", "case": "Go 层：注入 {\"ok\":false,\"error\":\"SQL execution not entered: private unclassified refusal\",\"execution_completed\":false}", "expect": "反向：502 upstream_rejected（保守回退保持不变）"},
+    {"id": "CX-9", "class": "C4b", "case": "E2E：worker 重启后（平台会话仍在）发 /v1/sql/cursor/fetch，命中 C1 短语路径", "expect": "只读 cursor 页请求在 worker 不认识会话时：503（C1 短语命中路径）"},
+    {"id": "CX-10", "class": "R9-regression", "case": "E2E：worker 重启后立刻 POST /v1/sql/close 一个该 worker 从未签发的会话（R9 语义必须保持）", "expect": "关闭一个 worker 从未签发过的会话：仍 502 outcome_unknown 且不带 execution_completed（不得因新增短语变成 503）"}
+  ],
+  "performance": {"applicable": false, "reason": "纯正确性轮：改动只影响已到达平台分类器的失败回复与只读 cursor 页的前置拒绝，不进入成功路径、不改变耐久时点。仓库要求「无 A/B 数字即不得宣称性能」，因此本轮不设主指标、不设回归门、不做 retention。任何成本讨论只能引用 Gate 0 与代码审查。"},
+  "retention": {"applicable": false, "reason": "无性能主指标，无保留率可言。"},
+  "crash_recovery_e2e": {
+    "note": "分类改动不得让隔离状态机退化。这里只做「最小重启一致性」，不重复 R71/R80 的完整故障矩阵。",
+    "cases": [
+      {
+        "id": "CR-1",
+        "case": "C4 拒绝后正常停机",
+        "steps": ["跑 CX-4 的拒绝序列", "dev.py 正常 stop"],
+        "verify": ["launcher-stop.json outcome=clean、stages[].exit_code=0", "verify_no_unresolved_operations 通过", "platform/state.json 无 state=quarantined 记录"],
+        "contrast": "基线二进制同序列必须失败（unresolved platform operation prevents clean restart），差异必须逐条记录"
+      },
+      {
+        "id": "CR-2",
+        "case": "N1 未知后隔离仍成立",
+        "steps": ["构造一次真正的未知（kill worker 中途 / Go 层未证明回复也行，二选一并记录）", "dev.py 正常 stop 必须被拒绝"],
+        "verify": ["launcher-stop 非 clean 或 verify_no_unresolved_operations 抛错", "state.json 有 quarantined 记录且 may_have_committed=true", "后续 /v1/sql/open 返回 409 database_isolated"],
+        "note": "本轮不改变该路径，只钉住；若观察到任何放宽，判 FAIL。"
+      },
+      {
+        "id": "CR-3",
+        "case": "隔离释放路径未被改动",
+        "steps": ["在 CR-2 的隔离状态下执行 operations/decision → operations/retire-local → isolation/release（或 peri recover）"],
+        "verify": ["释放后 verify_no_unresolved_operations 通过", "release 记录字段与基线一致", "ownership marker 未被删除"],
+        "note": "若本机恢复门（R80 记录的 dirty marker / S05 evidence 缺口）阻断，记 UNVERIFIED 并写明构造限制，不得伪造。"
+      }
+    ],
+    "invariants": ["隔离只允许由 outcome_unknown（写/close）或既有 pending-open 规则产生；C1–C5 的拒绝不得产生隔离", "任何崩溃后不得出现「已 ack 的写丢失」或「重复应用」（本轮不改耐久时点，只做观测）", "审计链连续（head 匹配 tail、无缺号/重复）"]
+  },
+  "regression_invariants": [
+    "隔离触发面不变：C1–C5 的确定性拒绝不得产生隔离；N1/CX-10 必须仍然隔离（若观察到任何放宽，判 FAIL）。",
+    "不新增 durable 写入：同一拒绝序列的 audit 条数、journal appends 与 fsync 次数在基线与候选之间相等（C4 的 settlement 早退若减少记录，必须逐条解释并给出 state.json 对比，见 gate0.requirements.e_no_new_durable_writes）。",
+    "审计链连续：head 匹配 tail、无缺号、无重复；拒绝路径不得改变审计写入时点与顺序。",
+    "协议字段集固定：native 确定性拒绝的 error 键集恰好是 {code,message,execution_completed,may_have_committed}；Hrana 拒绝帧不得出现 execution_completed/may_have_committed（error_contract_guard_test.go 的 TestHranaNeverNamesTheFailureContract 固定该规则）。",
+    "R9 语义不变：CloseSession 失败仍不带 execution_completed、仍 502 outcome_unknown 并隔离（tests/statement_worker.rs::a_failed_close_carries_no_execution_evidence 保持绿）。",
+    "写语句与写游标的未决语义不变：UnsettledSqlOutcome 仍压过局部证据（src/session/evidence.rs:44-57），不得把可能已提交改判为 NotExecuted。",
+    "不新增环境变量、不新增功能开关、不改 dev.py 白名单；对照只靠旧二进制（base_commit 构建）。",
+    "不宣称性能、不宣称 Hrana 完整兼容、不宣称容量或 SLA。"
+  ],
+  "freeze": {
+    "frozen_before_measurement": true,
+    "must_record_at_freeze": {
+      "recorded_in": "freeze.txt",
+      "note": "四份内容文件（criteria.json、protocol.md、gate0.md、adversarial.md）的 sha256 记录于同目录 freeze.txt；freeze.txt 自身 sha256 由协调者与验证者独立回查"
+    },
+    "must_record_at_run_start": {
+      "recorded_in": "每条用例的 leg.txt（字段与断言见 protocol.md §2）",
+      "platform_binary_sha256": "基线由 freeze.txt 记录的 base_commit 用 git archive 构建，候选由分支 HEAD 干净树构建；两侧都要求 go version -m 的 vcs.modified=false；sha256 在每条用例开始与结束时各核一次并写入 leg.txt",
+      "worker_binary_sha256": "基线由同一 base_commit 用 rust:1.98-bookworm 以 cargo build --release --locked 构建，候选同法从分支 HEAD 构建；sha256 写入 leg.txt",
+      "launcher_dev_py_sha256": "仓库内 prototypes/v1/platform/dev.py，本轮不改，sha256 必须等于 base_commit 的版本；写入 leg.txt",
+      "fixture_seed_script_sha256": "沿用 092c2ad7 的 seed 脚本，或记录本轮实际脚本的 sha256；写入 leg.txt",
+      "host": "uname -srm、load average 与可用磁盘；写入 leg.txt",
+      "quotas": "platform defaults (not relaxed): max_sessions=16, max_concurrent=100, requests_per_second=500, max_result_bytes=4194304, max_sql_bytes=65536"
+    },
+    "immutability": "criteria.json 冻结后只读。Gate 0、对抗与重启结果分别写入 gate0-results.json、adversarial-results.json、crash-results.json；不得回写 criteria.json 改阈值、改样本量、把判据降级为报告项，也不得推翻 verdict.verifier_authority 规定的验证者判决。"
+  }
+}
