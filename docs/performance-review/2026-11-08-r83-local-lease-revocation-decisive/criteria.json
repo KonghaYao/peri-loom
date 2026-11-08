@@ -6290,8 +6290,8 @@
         {
           "name": "README.md",
           "before_sha256": "7f01f6c6eb74ce9bbcf9214359df2e0779d004cfe3ff3d79a661f06a230a152e",
-          "after_sha256": "17de1424fa01419b41482f4ff8f040359d900ad4da58660ac63d20a7ff6e622f",
-          "reason": "revision 8 checker file pin (D-13..D-16)"
+          "after_sha256": "285432fc30c9b5a01b112db1f823b0afecd5ea9543cdcc0cbd81834d14981dcb",
+          "reason": "revision 8 checker file pin (D-13..D-19)"
         }
       ],
       "removed": []

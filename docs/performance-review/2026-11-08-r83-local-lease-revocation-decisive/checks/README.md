@@ -275,6 +275,37 @@ changes outside delta prefixes: ['clauses.items.CR4E-CAL.canonical'] ; CR4E-CAL:
 `aae906a5676e39ceb7b8a45edf1568670a309805bf0e7f9f43ffc2895fd50c9c`（414 行）；
 原始副本保留在 `/private/tmp/r83-rev8-stageC2/`（`.peri/plans/` 的副本会被覆盖且被忽略，不作依据）。
 
+### D-19 C2′ 同步 checker_patch 的 README 字节钉
+
+C2（`5e448173…`）按任务书 §3.4 在 `checks/README.md` 新增 D-18，README 字节因此变化（283 → 310 行）。
+但 `criteria.revision_8.checker_patch.changed[]` 里 `README.md` 的 `after_sha256` 仍指向 C 时的字节
+`17de1424fa01419b41482f4ff8f040359d900ad4da58660ac63d20a7ff6e622f`，于是 C48 在 C2 树上报
+`README.md: declared after_sha256 != <C2 树内 README>`，C2 自检的红集变成 `{C32, C48, C49}`（46 PASS）。
+
+处置：把该条目的 `after_sha256` 同步到新 README 字节、`reason` 更新为
+`revision 8 checker file pin (D-13..D-19)`；并按既有规则同步 `freeze.txt` 的
+`checker README.md sha256/lines/bytes` 行与 `criteria.json sha256/lines/bytes` 行、`frozen_at_utc`。
+
+未变清单（逐项）：
+
+- `before_sha256 = 7f01f6c6eb74ce9bbcf9214359df2e0779d004cfe3ff3d79a661f06a230a152e`（rev7 README，未动）；
+- `changed[]` 成员仍是 48 条、`removed: []`；`checks/check.py` / `checks.sh` /
+  `gen_base_inventory.py` 字节未变；`checker_manifest functions=244
+  digest=a36a570d2bff10d3bfed74171909936886de257c88c1a9bb1262688e1b3c18da` 未变。
+
+为什么这不是「把期望改成实测」：该字段是构件字节钉，断言语义是「冻结树内该文件的字节 == 申报值」，
+同步只改变申报值本身，C48 的判定强度不变——它仍然要求申报值与 REV 树逐文件相等（`after_sha256`
+仍必须是 REV 树内该文件的真实字节，任一方向的偏差都会报 `declared after_sha256 != ...`）。
+这与修改 `must_red` / `must_green` 这类**断言强度**是两回事；`freeze.txt` 的同类字节钉在任务书里
+本来就要求随文件合法变化同步（D-13 起的每次台账修正都同步）。
+
+证据：scratch clone `c5b3a67c647f3254a1f5ec2e5e7f59c477ae4169` 上做过同形同步（只改 `after_sha256`、
+`reason` 与 freeze 的 criteria 行）→ `registered=49 emitted=49 fail=1`、红集恰 `{C32, C49}`、
+`C48 PASS bad=0`；证据目录 `/private/tmp/r83-rev8-stageC2/probe-fix/`。该 probe 提交不进入
+`docs/r83-rev8`。
+
+申报：本次同步在 C2′ 中执行；变异战役的 `campaign-base` 为 C2′。
+
 ## 输出文件
 
 - `output-rev8.txt`：主基线（49/49，exit 0）。
