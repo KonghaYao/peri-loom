@@ -479,7 +479,8 @@ def _sentence_set_eval(crit, docs, base_crit, base_docs):
             continue
         if path.startswith(C39_HISTORY_PREFIXES) and "→" not in sent and "⇒" not in sent:
             if path.startswith(("revision_6.", "revision_log.revision_6.")):
-                if C39_CITED.search(rev_leaves.get(path, "")):
+                record = crit.get("revision_6") if path.startswith("revision_6.") else None
+                if record is not None and C39_CITED.search(_canon(record)):
                     continue
             else:
                 continue
@@ -633,6 +634,20 @@ def _mutate_sentence(doc, sentence, old, new):
     if seg.count(old) != 1:
         return None
     return doc[:i] + seg.replace(old, new) + doc[i + len(sentence):]
+
+
+def _mutate_raw(doc, old, new, scope=None):
+    """Byte-level mutation used by C43 on the raw (un-normalized) documents."""
+    if scope is not None:
+        lines = doc.split("\n")
+        hits = [i for i, ln in enumerate(lines) if scope in ln]
+        if len(hits) != 1 or lines[hits[0]].count(old) != 1:
+            return None
+        lines[hits[0]] = lines[hits[0]].replace(old, new)
+        return "\n".join(lines)
+    if doc.count(old) != 1:
+        return None
+    return doc.replace(old, new)
 
 
 def _delete_sentence_line(doc, sentence):
@@ -2217,42 +2232,40 @@ def c43():
     # P1: target property 不得 → 可以 (document + record)
     pin = _record_index(crit)["TGT-ADV"]["sentence"]
     d2 = dict(docs)
-    d2["adversarial.md"] = _mutate_sentence(docs["adversarial.md"], pin, "不得返回陈旧读", "可以返回陈旧读")
+    d2["adversarial.md"] = _mutate_raw(docs["adversarial.md"], "不得返回陈旧读", "可以返回陈旧读")
     c2 = copy.deepcopy(crit)
     ok_rec = _mut_record(c2, "TGT-ADV", "不得返回陈旧读", "可以返回陈旧读")
     probe("P1", d2["adversarial.md"] is not None and ok_rec
           and _pin_eval(c2, d2, base, base_docs) and _polarity_eval(c2))
     # P2: VOID-FAIL protocol reversal
-    vf = _record_index(crit)["VF-PRO"]["sentence"]
-    old = "与审计链不连续（fail_conditions[1]）是 FAIL"
-    new = "与审计链不连续（fail_conditions[1]）属于 void（void_conditions[1]），可以作废重跑，不是 FAIL"
+    old = "与**审计链不连续（`fail_conditions[1]`）是 FAIL**"
+    new = "与**审计链不连续（`fail_conditions[1]`）属于 void（void_conditions[1]），可以作废重跑，不是 FAIL**"
     d2 = dict(docs)
-    d2["protocol.md"] = _mutate_sentence(docs["protocol.md"], vf, old, new)
+    d2["protocol.md"] = _mutate_raw(docs["protocol.md"], old, new)
     c2 = copy.deepcopy(crit)
-    ok_rec = _mut_record(c2, "VF-PRO", old, new)
+    ok_rec = _mut_record(c2, "VF-PRO", _norm(old), _norm(new))
     probe("P2", d2["protocol.md"] is not None and ok_rec
           and _sentence_set_eval(c2, d2, base, base_docs) and _polarity_eval(c2))
-    # P3: CR4E-CLS 不得 → 可以
-    cls = _record_index(crit)["CLS-PRO"]["sentence"]
+    # P3: CR4E-CLS 不得 → 可以 (scoped to the classification line)
     d2 = dict(docs)
-    d2["protocol.md"] = _mutate_sentence(docs["protocol.md"], cls, "不得进入 Gate 0", "可以进入 Gate 0")
+    d2["protocol.md"] = _mutate_raw(docs["protocol.md"], "不得进入 Gate 0；", "可以进入 Gate 0；",
+                                    scope="reason 双写")
     c2 = copy.deepcopy(crit)
     ok_rec = _mut_record(c2, "CLS-PRO", "不得进入 Gate 0", "可以进入 Gate 0")
     probe("P3", d2["protocol.md"] is not None and ok_rec
           and _sentence_set_eval(c2, d2, base, base_docs) and _polarity_eval(c2))
     # P4: argv extraction key
-    argv = _record_index(crit)["ARGV-ADV"]["sentence"]
     d2 = dict(docs)
-    d2["adversarial.md"] = _mutate_sentence(docs["adversarial.md"], argv,
-                                            '["commands"]["worker-a"]', '["commands"]["worker-b"]')
+    d2["adversarial.md"] = _mutate_raw(docs["adversarial.md"],
+                                       '["commands"]["worker-a"]', '["commands"]["worker-b"]')
     probe("P4", d2["adversarial.md"] is not None and _structured_eval(crit, d2))
     # P5: six tuple
     d2 = dict(docs)
-    d2["adversarial.md"] = _mutate_sentence(docs["adversarial.md"], argv, "<worker-a>", "<worker-b>")
+    d2["adversarial.md"] = _mutate_raw(docs["adversarial.md"], "<worker-a>", "<worker-b>")
     probe("P5", d2["adversarial.md"] is not None and _structured_eval(crit, d2))
     # P6: delete the target line
     d2 = dict(docs)
-    d2["adversarial.md"] = _delete_sentence_line(docs["adversarial.md"], pin)
+    d2["adversarial.md"] = _delete_sentence_line(docs["adversarial.md"], "目标属性不变（缺陷 B）")
     probe("P6", d2["adversarial.md"] is not None
           and _sentence_set_eval(crit, d2, base, base_docs)
           and _pin_eval(crit, d2, base, base_docs))
