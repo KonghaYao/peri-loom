@@ -18,7 +18,7 @@ Gate 0 是**前置门**：8 项必须全部 `PASS` 才能开始性能腿。
 | 开关 | 用途 |
 |---|---|
 | `PERI_NATIVE_GATE_TRACE=1` | worker stderr 的 `NATIVE_LEASE_REVALIDATE` 汇总行与逐库 `lease_revalidation` 行；**也是 `NATIVE_LEASE_EXPIRED`（本地到期）唯一的打印条件** |
-| `PERI_DIAG_SLOW=1` + `PERI_DIAG_DIR=<私有目录>` + `PERI_DIAG_RPC_LINK=1` | 既有 authority_rpc_link sink（`detail.command` / `duration_ns` / `result` / `parent_id_status`）；**不是新增计数** |
+| `PERI_DIAG_SLOW=1` + `PERI_DIAG_DIR=<私有目录>` + `PERI_DIAG_RPC_LINK=1` | 既有 authority_rpc_link sink（`event=authority_rpc_link` 且 `command` / `duration_ns` / `result` / `parent_id_status`；事件由 `#[serde(flatten)]` 展平，字段名是扁平的 `command`，**没有**嵌套 detail 对象；**不是新增计数** |
 
 上述四个开关在**计时窗口内必须全关**（void 条件之一）。
 
@@ -87,28 +87,32 @@ trace 行本身没有时间戳。需要时点时，用同一 pass 的 `get_datab
 ## G0-2 复核真的访问 authority，且请求路径零新增
 
 - 断言（全部成立才 PASS）：
-  1. 窗口内 `detail.command=get_database_state` 事件数 = 各行 `polled` 之和（±10%）；
-  2. F 臂 `detail.command=validate_session` 事件数 = 0；
-  3. `detail.command=validate_lease` 在**稳定窗口**内全部来自 acquire/renew 上下文：
+  1. 窗口内 `event="authority_rpc_link"` 且 `command=get_database_state` 的事件数 = 各行 `polled` 之和（±10%）。**计数前提**：只统计 `event == "authority_rpc_link"` 的行（同一 jsonl 里还有 `peri-slow-v1` 事件）；`rust-slow-<pid>.status.json` 必须 `dropped == 0` 且 `write_errors == 0`，否则该窗口作废；
+  2. F 臂 `event="authority_rpc_link"` 且 `command=validate_session` 的事件数 = 0；
+  3. `event="authority_rpc_link"` 且 `command=validate_lease` 的事件在**稳定窗口**内全部来自 acquire/renew 上下文：
      (a) 窗口内**不得发生数据库加载**——参与 burst 的库在窗口开始前已 acquire 并保持 resident，
      `RemoteAuthorityProvider::open_store` 不再被调用；(b) 每个 `validate_lease` 事件的
      `parent_id_status` 为 `absent`（控制面路径），或该事件的 parent 不在 burst 的 SQL
      request id 集合内；
   4. A 臂在同一 burst（20 条 F1）下 `validate_session ≈ 1.0/请求`（±10%）——仪器有效性对照；
   5. `get_database_state` 的 `duration_ns`：p50 ≤ 10 ms、p95 ≤ 50 ms、`result=ok` ≥ 99%；
-  6. **候选 diff 的每一处生产代码改动都落在复核路径上**，用三条机械检查同时成立来判定
-     （任一不成立 ⇒ G0-2 FAIL）：
-     (a) `git diff --name-only 5f811433 e5607b14 -- prototypes/v1/src` 的输出集合**必须恰好等于**
-     `{authority_rpc/provider.rs, ownership.rs, ownership/runtime.rs, worker_rpc/server.rs}`
-     ∪ 测试集合 `{ownership/runtime_tests.rs, ownership/tests/session_validation_adversarial.rs,
-     tests/lease_revalidation.rs, tests/p4_runtime_helpers/remote.rs, tests/statement_worker.rs}`
-     （`prototypes/v1/platform/` 侧只允许 `{dev.py, gateway_fenced_write_evidence_test.go,
-     test_dev_sql_observer.py}`）；
-     (b) `git diff -U0 5f811433 e5607b14 -- prototypes/v1/src/authority_rpc/provider.rs` 的每一条 `+` 行
-     都落在新增的 `fn database_state`（候选 `provider.rs:132-150`）内，唯一的 `-` 行是 import 行的改写；
-     (c) `git diff --stat 5f811433 e5607b14 -- prototypes/v1/src/ownership/provider.rs
-     prototypes/v1/src/ownership/context.rs prototypes/v1/src/session` 必须为空
-     （本地校验开关与 `lease_window` 的实现未被本轮修改）。
+  6. **候选 diff 的每一处生产代码改动都落在复核路径上**（任一不成立 ⇒ G0-2 FAIL）：
+     (a1) `git diff --name-only 5f811433 e5607b14 -- prototypes/v1/src`（`LC_ALL=C sort`）恰好 6 项：
+          `prototypes/v1/src/authority_rpc/provider.rs`、`prototypes/v1/src/ownership.rs`、
+          `prototypes/v1/src/ownership/runtime.rs`、`prototypes/v1/src/ownership/runtime_tests.rs`、
+          `prototypes/v1/src/ownership/tests/session_validation_adversarial.rs`、
+          `prototypes/v1/src/worker_rpc/server.rs`；
+     (a2) `-- prototypes/v1/tests` 恰好 3 项：`prototypes/v1/tests/lease_revalidation.rs`、
+          `prototypes/v1/tests/p4_runtime_helpers/remote.rs`、`prototypes/v1/tests/statement_worker.rs`；
+     (a3) `-- prototypes/v1/platform` 恰好 3 项：`prototypes/v1/platform/dev.py`、
+          `prototypes/v1/platform/gateway_fenced_write_evidence_test.go`、
+          `prototypes/v1/platform/test_dev_sql_observer.py`；
+     (a4) 无 pathspec 的全仓 `git diff --name-only 5f811433 e5607b14` 恰好 12 项 = (a1)∪(a2)∪(a3)；
+     (b) `git diff -U0 … -- prototypes/v1/src/authority_rpc/provider.rs` 只有两个 hunk：
+          `@@ -4 +4,3 @@`（3+/1−，import 改写）与 `@@ -122,0 +125,25 @@`（25+/0−，覆盖 125–149；
+          125 空行、126–131 doc、132 签名、149 闭合），合计 28 条 `+`、1 条 `-`；
+          除 import 的 3 条外其余 `+` 行全在 125–149；
+     (c) `git diff --stat … -- src/ownership/provider.rs src/ownership/context.rs src/session` 为空。
 - **窗口性风险与处理**：`validate_lease` 有第二个调用点——`open_store`
   （`src/authority_rpc/provider.rs:163`[cand]；base `e7242ea0` 为 `:136`）也会调它，而 sink 的 parent 取自线程局部
   `CONTEXT.request_id`（`src/slow_diagnostics/rpc_link.rs:84-87`），所以加载期间发生的
@@ -116,10 +120,11 @@ trace 行本身没有时间戳。需要时点时，用同一 pass 的 `get_datab
   上的 `validate_lease`，或从 worker 日志/指标看到期间发生过 DB 加载，则该窗口**作废**
   （延长预热后重跑），**不判候选 FAIL**。每条腿必须在 leg 记录里写出「窗口内是否发生加载」
   的判定依据（激活计数/加载日志），缺失即 PARTIAL。
-- FAIL 条件：F 臂负载窗口出现任何 `validate_session`；事件数与 `polled` 之和不符；三条机械检查任一不成立。
-- 数据来源：sink JSONL + 三条 diff 检查的原始输出（`git diff --name-only 5f811433 e5607b14`、
-  `git diff -U0 … -- prototypes/v1/src/authority_rpc/provider.rs`、
-  `git diff --stat … -- prototypes/v1/src/ownership/provider.rs prototypes/v1/src/ownership/context.rs prototypes/v1/src/session`）。
+- FAIL 条件：F 臂负载窗口出现任何 `validate_session`；事件数与 `polled` 之和不符；六条机械检查（a1/a2/a3/a4/b/c）任一不成立。
+- 数据来源：sink JSONL（只统计 `event == "authority_rpc_link"` 的行）+ 六条 diff 检查的原始输出
+  （写 `gate0/raw/g0-2-diff.txt`）：三条 pathspec 的 `git diff --name-only -- prototypes/v1/{src,tests,platform}`、
+  无 pathspec 的全仓 `git diff --name-only`、`git diff -U0 … -- prototypes/v1/src/authority_rpc/provider.rs`、
+  `git diff --stat … -- prototypes/v1/src/ownership/provider.rs prototypes/v1/src/ownership/context.rs prototypes/v1/src/session`。
 
 ---
 
@@ -179,7 +184,7 @@ trace 行本身没有时间戳。需要时点时，用同一 pass 的 `get_datab
      每条腿必须写出「窗口内是否发生加载」的依据；
   5. Rust harness：authority 已 renew、worker 尚未收到 `renew_lease` 时 `revalidate_leases()`
      不产生 `stop()`（对应 AM-3；实时钟不可靠时用 `FakeClock`，`tests/p4_runtime_helpers/clock_gate.rs:216`）。
-- 已删除的断言：`detail.command=renew` 事件数 ≥10 —— worker 侧无生产构造点
+- 已删除的断言：`event="authority_rpc_link"` 且 `command=renew` 的事件数 ≥10 —— worker 侧无生产构造点
   （`AuthorityCommand::Renew` 7 处命中：`client.rs:215` / `server.rs:1279` /
   `slow_diagnostics/rpc_link.rs:199` + 4 处测试），结构性不可达（FIX-3、KG-3）。
 - FAIL 条件：出现任何 `revoked`/`superseded` 行。

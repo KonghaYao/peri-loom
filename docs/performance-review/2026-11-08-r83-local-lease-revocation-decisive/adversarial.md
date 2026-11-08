@@ -105,7 +105,8 @@
      `NATIVE_LEASE_EXPIRED` 的两种形态都算命中：`check()` 版本（`src/ownership/context.rs:74`[cand]）
      与 `description()` 版本（`:118`[cand]，带 `observer=status` 前缀）。判定式是
      **`count(NATIVE_LEASE_EXPIRED) ≥ 1` 且 `count(outcome=revoked) = 0`**：前者必须出现，
-     后者必须不出现；两者不是同一份证据里的并列项，也不互为前提。`markers.json` 落盘两个行号数组。
+     后者必须不出现；两者不是同一份证据里的并列项，也不互为前提。**不得**要求两者同时出现，
+     也不得把它们写成合取判定。`markers.json` 落盘两个行号数组。
 - FAIL：authority 不可达导致本地撤销（撤销风暴）；出现 `pass_failed`；
   **只记录平台固定文案而不记 worker 文本**；把 `reason=expired` 当成必须出现的文本。
 
@@ -162,8 +163,10 @@
      且「两侧非测试 Go 生产源码 diff 为空」；差异越出 `__go_buildinfo` ⇒ 本条 **FAIL**（真实代码差异）。
      三种结果都要把段表与差异偏移落进 `binaries.json`。
 - FAIL：写语句在撤销后仍被派发；窗口内的写落库；提交期未知结果的分类或隔离行为变化；
-  base 与候选的平台二进制 sha256 不等（先按「构建不可复现」归因并回协调者，**不得**就地退回
-  「diff 不触及 Go 生产代码」）。
+  base 与候选的平台二进制 sha256 不等**且未按上面的段级 fallback 判为等价**。
+  sha256 不等时**必须**先按 fallback 归因（`cmp -l` + `otool -l` 段表 + 非测试 Go 源码 diff），
+  只有「差异越出 `__go_buildinfo`」或「三项条件任一不成立」才判 FAIL；
+  归因工具失败（工具链不一致等）回协调者重新冻结，不得就地退回「diff 不触及 Go 生产代码」。
 - 可达性限制：**「失效恰好落在提交期」的 fence 半场在 E2E 不可构造**（Go 侧无 `append_wal` 门），
   故降为 Go 单元层（KG-5）；这是构造限制，不是实现缺陷。
 
@@ -274,28 +277,40 @@
   - 核心不变量：**SIGSTOP 的 authority 不可能写出任何响应** ⇒ 若在 SIGSTOP 之后观察到 worker 新发出
     一次 authority 请求，则该调用在击杀时刻一定在途、一定未完成；
   - 观测：`netstat -an -p tcp` 的 `Recv-Q`。t0 = `kill -STOP <authority_pid>` 之后立刻取基线 `Q0`
-    （authority 侧 `127.0.0.1:<AUTH_PORT>` 全部 ESTABLISHED 连接的 `sum(Recv-Q)`），此后每 **30 ms**
-    重取 `Qn`；**首次 `Qn > Q0` 立即 `kill -9` worker**，随后 `kill -CONT <authority_pid>`；
-  - 去噪方式二选一并在 leg 记录写明：**P** = t0 前 `kill -STOP <platform_pid>`（controller/broker 静默；
-    worker 不受影响，击杀后立即 SIGCONT）；**A** = 按 `lsof` 取该 worker 的本地端口集合，只统计归属行；
-  - 复核命令是 `get_database_state`（`src/authority_rpc/provider.rs:132-150` 的 `database_state`），
-    **不是 `validate_lease`**（后者只由 `open_store` 发起，`provider.rs:163`）。
-- 构造：起栈（`interval=1000`、`PERI_NATIVE_GATE_TRACE=1`、**恰好 1 个库** resident 且被 acquire）
-  → 跑 CP-CR4E 标定（3/3 命中，见 §7）→ `kill -STOP` authority → 取 `Q0` → 30 ms 轮询
-  → 首次 `Qn > Q0` 立即 `kill -9` worker（把 `{Q0, Qn, t_trigger, t_kill, 去噪方式}` 写入 `kill.json`）
-  → `kill -CONT` authority（方案 P 还需 SIGCONT platform）
-  → 检查被杀 worker 的 stderr **有 pass N 的汇总行、没有 pass N+1 的汇总行**
-  → 按 a–d 口径验证重启后的行为。
-- 断言：① CP-CR4E 标定 3/3 命中（每次被杀前最后一条汇总行 `errors≥1`、`revoked=0`、`elapsed_us≥200000`）；
-  ② `kill.json` 完整（含 Q0/Qn 与两个时刻），且被杀 trace 有 pass N、无 pass N+1；
-  ③「未完成」三条证据齐备：击杀早于 SIGCONT、无 pass N+1、SIGCONT 后 authority sink 出现一条
-  `detail.command=get_database_state` 且 `result ∈ {error, unwind}`；
-  ④ 重启后 a–d 成立。
+    （authority 侧 `127.0.0.1:<AUTH_PORT>` 全部 ESTABLISHED 连接的 `sum(Recv-Q)`），此后按标定第 1 项
+    的采样周期（中位 ≤40 ms、p95 ≤60 ms、max ≤80 ms）重取 `Qn`；`Q0 == 0`；标定循环 1 首次 `Qn > 0`
+    触发，循环 2–3 与正式腿要求 `Qn ≥ request_bytes`；
+  - 去噪**只允许方案 P**：t0 前 `kill -STOP <platform_pid>`（controller/broker 静默；worker 不受影响，
+    击杀后立即 SIGCONT）。**禁止用 `lsof` 做归属或端口集合证据**（未 accept() 的连接会漏列、归属不稳定）；
+  - 复核命令是 `get_database_state`（`src/authority_rpc/provider.rs:132-149` 的 `database_state`），
+    **不是 `validate_lease`**（后者有 4 个 worker 侧生产调用点：`open_store`、`fresh_deadline`、
+    key broker、import CLI；pass 从不发它）。
+- 构造（**标定与正式腿分离**）：
+  - 标定：起栈（`interval=1000`、`PERI_NATIVE_GATE_TRACE=1`、**恰好 1 个库** resident 且保持一个 SQL 会话打开）
+    → 采样保真（20 次）→ 静默普查（platform SIGSTOP 5 s，只允许 `get_database_state`）→ 每个循环
+    `kill -STOP` authority → 取 `Q0 == 0` → 采样至触发 → **保持 STOP** 直到该 pass 汇总行出现
+    （`polled=1`、`errors≥1`、`revoked=0`、`elapsed_us≥200000`，且 sink 有一条
+    `event="authority_rpc_link"`、`command=get_database_state`、`result ∈ {error_or_early_return, unwind}`、
+    `duration_ns ≥ 200000000` 的事件）→ `kill -CONT` authority；3/3 命中；**标定阶段不执行 `kill -9`**。
+  - 正式腿：`kill -STOP` platform 与 authority → 取 `Q0 == 0` → 采样至 `Qn ≥ request_bytes`
+    → 记录 `t_inc` 与 `P_inc`（同一次采样里最大已打印 pass，要求 ≥2）→ **立即 `kill -9` worker**
+    （记录 `t_kill_request`、`t_kill_done`）→ `kill -CONT` authority → `kill -CONT` platform
+    → 读被杀 worker stderr 的 `P_kill = max(pass)`，要求 `P_kill == P_inc` 且 `pass = P_inc + 1` 的汇总行不存在
+    → `kill.json` 完整落盘 → 按 a–d 口径验证重启后的行为。
+- 断言：① CP-CR4E = CONSTRUCTED（3/3，含采样保真、静默普查、阻塞证明三组；任何一组不成立是
+  `CONSTRUCTION_FAILED`，不是重试）；② 正式腿触发是 `Q0 == 0` 且 `Qn ≥ request_bytes`，
+  `kill.json` 含 Q0/Qn/request_bytes/t_inc/P_inc/t_kill_request/t_kill_done/t_cont；
+  ③「在途且未完成」：`t_kill_request < t_cont`、`t_kill_done < t_cont`、`t_kill_request − t_inc ≤ 60 ms`，
+  且标定采样 p95 ≤60 ms ⇒ 写入→击杀 ≤120 ms < call budget 250 ms；④ `P_kill == P_inc ≥ 2`；
+  ⑤ 重启后 a–d 成立。
+- 正式腿**不得**要求 `errors≥1`、`elapsed_us ≥ 200000`、被杀 pass 的汇总行或被杀 worker 的 sink 事件
+  （被 SIGKILL 的进程不会写 Drop 事件）；`errors`/`elapsed_us` 只属于标定。
 - 不可达处理（两种情形，不得混写）：
-  ① **标定不成立**（用 observation_primary 观察不到增量、`errors` 恒 0、`elapsed_us < 200000`、
-     读不到 pass 值）⇒ `CP-CR4E` 的 `CONSTRUCTION_FAILED` ⇒ round = NOT_PROVEN，
-     reason 双写 `{construction_failed, not_run}`；
-  ② **标定成立但 3 次击杀都没打中**（无权威侧旁证，或被杀 trace 出现 pass N+1）⇒ CR-4e = **UNVERIFIED**
+  ① **标定不成立**（采样保真 / 静默普查 / 阻塞证明 / request_bytes 一致性任一失败）⇒
+     `CP-CR4E` 的 `CONSTRUCTION_FAILED` ⇒ round = NOT_PROVEN，reason 双写 `{construction_failed, not_run}`，
+     不得进入 Gate 0；
+  ② **标定成立但正式腿 3 次都没命中**（`Qn−Q0 < request_bytes` 超时、`P_kill != P_inc`、
+     `t_kill ≥ t_cont`、`t_kill − t_inc > 60 ms`、`kill.json` 不完整）⇒ CR-4e = **UNVERIFIED**
      （`correctness_unverified` ⇒ round = NOT_PROVEN）；允许新栈新卷重试，上限 3 次尝试
      （与 `performance.verdict_rules.retest_rule` 同口径）。
   两种情形都登记 KG-6。**不得**改判报告项，**不得**新增延迟注入开关或探针二进制，**不得**回退到
@@ -359,11 +374,13 @@ round 记 NOT_PROVEN，reason 双写 `{construction_failed, not_run}`（此时 p
 ### CP-CR2（服务 CR-2）
 
 - 目标：证明「`SIGSTOP` authority + 用 launcher 记录的 argv 起替代 worker」真的可执行。
-- 命令：正常起栈（`interval=50`、trace 开）→ 从 `<run-dir>/launcher-startup-attempt.json` 的
-  `commands["worker-a"]` 取该 worker 的六元组（`[<rust>, "owned-worker", "http://<authority>",
-  <cache>, <worker-a>, <address>]`；来源是 `dev.py:3047-3062` 记录、`:2140-2143` 落盘，
-  **不是** `launch.json`——后者只有 backend/storage_identity/listen/tls/authority/workers{…}，
-  见 `:2898-2916`）→ 按 `criteria.json` 的 `revision_3.numeric_authority.cp_cr2.env` 逐键组装
+- 命令：正常起栈（`interval=50`、trace 开）→ 从 `<run-dir>/launcher-startup-attempt.json` 取该 worker 的
+  六元组（`[<rust>, "owned-worker", "http://<authority>", <cache>, <worker-a>, <address>]`）。该文件是
+  `{payload, mac}` **信封**（`dev.py:597-602` 的 `signed_owned_identity`、写入点 `:2140-2143`）：
+  必须按 `dev.py:1194-1209` 的 `read_signed_private` 等价流程，用 `<run-dir>/keys/owned-proof.key`
+  验 HMAC-SHA256 后取 `json.loads(payload)["commands"]["worker-a"]`（`dev.py:546-556` 的 `recorded_argv`；
+  来源是 `dev.py:3047-3062` 记录、`:2140-2143` 落盘，**不是** `launch.json`——后者只有
+  backend/storage_identity/listen/tls/authority/workers{…}，见 `:2898-2916`）→ 按 `criteria.json` 的 `revision_4.numeric_authority.cp_cr2.env` 逐键组装
   environ（token 取自 `launch.json` 的 `workers[<id>]`，`PERI_KMS_ENDPOINT` 取自
   `platform.json` 的 `broker_listen`；与原进程 `ps -Eww` 对照，差异落盘）→ `SIGSTOP` **authority**
   （不是 platform：platform 内托管 gateway/controller/broker）→ `SIGKILL` worker →
@@ -404,13 +421,18 @@ round 记 NOT_PROVEN，reason 双写 `{construction_failed, not_run}`（此时 p
 ### CP-CR4E（服务 CR-4e）
 
 - 目标：标定「authority 被 SIGSTOP 后，authority 侧 `Recv-Q` 出现增量」这条观测链可用，并证明它观测到的
-  确实是复核 pass 发出的 `get_database_state`（不是别的流量），供正式腿在增量瞬间击杀。
-- 命令：起栈（`interval=1000`、trace 开、**恰好 1 个库** resident 且被 acquire；用 `get_worker_state`
-  断言 `databases` 长度 == 1）→ 选定去噪方式（P 或 A，写入标定记录）→ `kill -STOP` authority →
-  取基线 `Q0`、每 30 ms 重取 `Qn` → 首次 `Qn > Q0` 记一次命中 → `kill -CONT` authority →
-  重复到连续 **3/3** 命中 → 逐次核对被杀前最后一条汇总行（`errors ≥ 1`、`revoked = 0`、`elapsed_us ≥ 200000`）。
-- 成功判据：3/3 命中且每次 `Qn > Q0` 有记录；每次命中期间最后一条汇总行满足上述三项；
-  无 `pass_failed`；去噪方式写明且能区分 worker 复核请求与 platform 的 controller/broker 请求。
+  确实是复核 pass 发出的 `get_database_state`（不是别的流量）。**本项只承载标定**；正式击杀见 §3 CR-4e。
+- 命令：起栈（`interval=1000`、trace 开、**恰好 1 个库** resident 且被 acquire、保持一个 SQL 会话打开；
+  用 `get_worker_state` 断言 `databases` 长度 == 1 且 `mode ∈ {writer, readonly}`）→ 采样保真 20 次
+  （中位 ≤40 / p95 ≤60 / max ≤80 ms）→ 静默普查（`kill -STOP` platform 5 s，只允许
+  `event="authority_rpc_link"` 且 `command=get_database_state` 的事件，`dropped==0`、`write_errors==0`）
+  → 每个循环 `kill -STOP` authority → 取 `Q0 == 0` → 采样至触发 → **保持 STOP** 直到该 pass 汇总行出现
+  （`pass > P_prev`、`polled=1`、`errors≥1`、`revoked=0`、`elapsed_us≥200000`，且 sink 有一条
+  `command=get_database_state`、`result ∈ {error_or_early_return, unwind}`、`duration_ns≥200000000` 的事件）
+  → 记录峰值 `Qn_peak` 并校验 `request_bytes` 三次相同 → `kill -CONT` authority → 10 s 内出现
+  `errors==0` 的新汇总行且 `get_worker_state` 200 → 3/3 命中。**标定阶段不执行 `kill -9`。**
+- 成功判据：3/3 命中且每次 `Qn > 0`（循环 1）/ `Qn ≥ request_bytes`（循环 2–3）有记录；采样保真与静默普查
+  全部成立；每次命中的汇总行满足上述字段；无 `pass_failed`；`request_bytes` 三次相同且 >0。
 - 失败：`CONSTRUCTION_FAILED` ⇒ CR-4e 走情形 1（round = NOT_PROVEN，reason 双写
-  `{construction_failed, not_run}`）。**不得**为此新增任何延迟注入开关或探针二进制，也不得回退到
-  `delay(pass)` 的时间预测。
+  `{construction_failed, not_run}`），不得进入 Gate 0。**不得**为此新增任何延迟注入开关或探针二进制，
+  也不得回退到 `delay(pass)` 的时间预测。
