@@ -49,59 +49,74 @@ func decodeFencedWorkerReply(test *testing.T, requestID, message string, complet
 // entered") must not leave a commit doubt: the caller is told the statement never
 // ran, and the database is not isolated. This is the shape the native execute
 // pre-dispatch check produces after it attaches NotExecuted.
+//
+// The local revocation is a phrase the platform knows (503 sql_unavailable). The
+// authority text is not in the phrase table, so it stays an upstream rejection
+// (502); both are proven non-execution and neither may isolate the namespace.
 func TestGatewayPredispatchRefusalReportsNotExecutedWithoutIsolation(test *testing.T) {
-	const message = "SQL execution not entered: local ownership revoked or detached"
-	completed := false
-	fixture := newGatewayFixture(test)
-	session := gatewayOpen(test, fixture, fixture.tokenA, fixture.first)
-	requestID := "fenced_predispatch_refusal"
+	for _, scenario := range []struct {
+		name    string
+		message string
+		status  int
+		code    string
+	}{
+		{"local_revocation", "SQL execution not entered: local ownership revoked or detached", 503, "sql_unavailable"},
+		{"authority_rejection", "SQL execution not entered: authority operation rejected", 502, "upstream_rejected"},
+	} {
+		test.Run(scenario.name, func(test *testing.T) {
+			completed := false
+			fixture := newGatewayFixture(test)
+			session := gatewayOpen(test, fixture, fixture.tokenA, fixture.first)
+			requestID := "fenced_predispatch_" + scenario.name
 
-	failure := decodeFencedWorkerReply(test, requestID, message, &completed)
-	if failure.Ambiguous || !failure.evidence.Rejected() || failure.evidence.Executed() {
-		test.Fatalf("the refusal reply was not read as proven non-execution: ambiguous=%t rejected=%t executed=%t",
-			failure.Ambiguous, failure.evidence.Rejected(), failure.evidence.Executed())
-	}
-	fixture.upstream.setHook(func(context.Context, controller.Worker, map[string]any) (any, error) {
-		return nil, failure
-	})
+			failure := decodeFencedWorkerReply(test, requestID, scenario.message, &completed)
+			if failure.Ambiguous || !failure.evidence.Rejected() || failure.evidence.Executed() {
+				test.Fatalf("the refusal reply was not read as proven non-execution: ambiguous=%t rejected=%t executed=%t",
+					failure.Ambiguous, failure.evidence.Rejected(), failure.evidence.Executed())
+			}
+			fixture.upstream.setHook(func(context.Context, controller.Worker, map[string]any) (any, error) {
+				return nil, failure
+			})
 
-	response := gatewayHTTP(test, fixture.gateway, fixture.tokenA, "/v1/sql/execute", map[string]any{
-		"session": session, "sql": "INSERT INTO items VALUES (1)", "request_id": requestID,
-	})
-	if response.Code != 503 {
-		test.Fatalf("pre-execution refusal status=%d body=%s", response.Code, response.Body.String())
-	}
-	var reply struct {
-		RequestID string `json:"request_id"`
-		OK        bool   `json:"ok"`
-		Error     struct {
-			Code               string `json:"code"`
-			ExecutionCompleted *bool  `json:"execution_completed"`
-			MayHaveCommitted   *bool  `json:"may_have_committed"`
-		} `json:"error"`
-	}
-	if json.Unmarshal(response.Body.Bytes(), &reply) != nil || reply.RequestID != requestID || reply.OK ||
-		reply.Error.Code != "sql_unavailable" || reply.Error.ExecutionCompleted == nil ||
-		*reply.Error.ExecutionCompleted || reply.Error.MayHaveCommitted == nil || *reply.Error.MayHaveCommitted {
-		test.Fatalf("pre-execution refusal lost its proof: %s", response.Body.String())
-	}
+			response := gatewayHTTP(test, fixture.gateway, fixture.tokenA, "/v1/sql/execute", map[string]any{
+				"session": session, "sql": "INSERT INTO items VALUES (1)", "request_id": requestID,
+			})
+			if response.Code != scenario.status {
+				test.Fatalf("pre-execution refusal status=%d body=%s", response.Code, response.Body.String())
+			}
+			var reply struct {
+				RequestID string `json:"request_id"`
+				OK        bool   `json:"ok"`
+				Error     struct {
+					Code               string `json:"code"`
+					ExecutionCompleted *bool  `json:"execution_completed"`
+					MayHaveCommitted   *bool  `json:"may_have_committed"`
+				} `json:"error"`
+			}
+			if json.Unmarshal(response.Body.Bytes(), &reply) != nil || reply.RequestID != requestID || reply.OK ||
+				reply.Error.Code != scenario.code || reply.Error.ExecutionCompleted == nil ||
+				*reply.Error.ExecutionCompleted || reply.Error.MayHaveCommitted == nil || *reply.Error.MayHaveCommitted {
+				test.Fatalf("pre-execution refusal lost its proof: %s", response.Body.String())
+			}
 
-	record := operationByRequestID(test, fixture.state, requestID)
-	if record.State != "terminal" || record.BusinessOutcome != "not_executed" || !record.Rejected ||
-		record.ExecutionCompleted || record.MayHaveCommitted || record.ExecutionProven {
-		test.Fatalf("the refusal was recorded as something that may have committed: %+v", record)
-	}
+			record := operationByRequestID(test, fixture.state, requestID)
+			if record.State != "terminal" || record.BusinessOutcome != "not_executed" || !record.Rejected ||
+				record.ExecutionCompleted || record.MayHaveCommitted || record.ExecutionProven {
+				test.Fatalf("the refusal was recorded as something that may have committed: %+v", record)
+			}
 
-	// No isolation: the next request on the same database reaches a worker again.
-	fixture.upstream.setHook(nil)
-	after := gatewayHTTP(test, fixture.gateway, fixture.tokenA, "/v1/sql/execute", map[string]any{
-		"session": session, "sql": "INSERT INTO items VALUES (2)", "request_id": requestID + "_after",
-	})
-	if after.Code == 409 && gatewayCode(test, after) == "database_isolated" {
-		test.Fatalf("a proven pre-execution refusal isolated the database: %s", after.Body.String())
-	}
-	if after.Code != 200 {
-		test.Fatalf("the database stopped serving after a pre-execution refusal: %d %s", after.Code, after.Body.String())
+			// No isolation: the next request on the same database reaches a worker again.
+			fixture.upstream.setHook(nil)
+			after := gatewayHTTP(test, fixture.gateway, fixture.tokenA, "/v1/sql/execute", map[string]any{
+				"session": session, "sql": "INSERT INTO items VALUES (2)", "request_id": requestID + "_after",
+			})
+			if after.Code == 409 && gatewayCode(test, after) == "database_isolated" {
+				test.Fatalf("a proven pre-execution refusal isolated the database: %s", after.Body.String())
+			}
+			if after.Code != 200 {
+				test.Fatalf("the database stopped serving after a pre-execution refusal: %d %s", after.Code, after.Body.String())
+			}
+		})
 	}
 }
 
