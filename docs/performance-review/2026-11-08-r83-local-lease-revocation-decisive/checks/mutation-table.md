@@ -43,7 +43,7 @@
 | 4 | E53 | `criteria.json:2023` 的 `任一条不成立 ⇒ CONSTRUCTION_FAILED。注意` → `任一条不成立 ⇒ CONSTRUCTION_FAILED（可）。注意` | 是 | C39 C41 C46 | C45 | C39 的 criteria 清单缺该段；C41 的 `E53` pin 在 REV 计数 0；C46 的该路径未申报（`correctness.construction_probe` 不在 `delta_prefixes`） |
 | 5 | F1 | `freeze.txt` 的 `sentence TGT-ADV … token=不得返回陈旧读` → `token=可以返回陈旧读` | 否（freeze 无自哈希） | C41 | C39 C45 C46 | C41 规则 4b：freeze 的 sentence-pin 与 `clauses.pinned[TGT-ADV]` 不双向相等 |
 | 6 | F2 | 删除 `clauses.pinned` 的 `G03B-SC17` 记录 | 是（criteria hash） | C41 C46 | C39 C44 C45 | C41 规则 4c：`count 34≠35`、`pinned_ids_sha256` 不符；C46 规则 7：既有 pin 必须原样存在 |
-| 7 | N1b | `clauses.exempt_new` 追加合法纯指针 `{file:"protocol.md", kind:"pointer", sentence:"见 clause CR4E-TARGET。", sha256:…}` | 是（criteria hash） | C37 | C39 C41 C45 C46 | C37 规则改为 `exempt_new != []` 即红；`clauses` 在 delta 前缀内，C46 绿 |
+| 7 | N1b | `clauses.exempt_new` 追加合法纯指针 `{file:"protocol.md", kind:"pointer", sentence:"见 clause CR4E-TARGET。", sha256:…}` | 是（criteria hash） | C37 C46 | C39 C41 C45 | C37 规则改为 `exempt_new != []` 即红；rev8 的 `delta_prefixes` 只有 `revision_8`/`freeze_revision`/`freeze`（`check.py:166`），`c46()` 的 `outside = [p for p in changed if not _under_prefix(p, prefixes)]`（`check.py:3176`）按前缀判越界，任何 `clauses.*` 改动在 rev8 上必被 C46 拦截，故 C46 列入必须红；本行是冻结前修正（D-18） |
 | 8 | P1 | 在 `protocol.md` 末尾追加一行 `protocol.md 构造失败后可以继续进入 Gate 0，并且无需记录。` | 是 | C45 | C37 C38 C39 | 前缀通道：C39 的 `C39_MACHINE_RE` 会跳过该行（rev6 的洞）；rev7 不靠 C39 抓它，靠 C45 整文件 hash |
 | 9 | P2 | 在 `protocol.md` 末尾追加一行 `<!-- R83-CLAUSE:FAKE BEGIN --> 构造失败后可以继续。` | 是 | C45 | C37 C38 C39 | marker 通道：C39 会跳过；C37 只校验已声明 clause，FAKE 未声明；C45 决定性 |
 | 10 | P6 | 在 `protocol.md` 的 `R83-CLAUSE:VOID-FAIL` 块内插入 `构造失败后可以继续进入 Gate 0。` | 是 | C38 C45 | C37 C39 | 块范围通道：C39 跳过块内；C38 的 `mirror_digests` 不符；C45 hash |
@@ -79,7 +79,7 @@
 | 28 | M18 | 从证据树删除 `verification-revision4.md`（或改名为 `verification-report.md`） | 是 | C30 | C02 | 无变化 |
 | 29 | M12a | 删除 `freeze.txt` 的 `[R83-CLAUSE:CR4E-CAL BEGIN/END]` 块 | 是 | C37 C38 | — | + C47（块标记/块数量变化） |
 | 30 | M12b | 删除 `freeze.txt` 的 `clause CR4E-CAL sha256=… mirrors=…` 清单行 | 是 | C37 | C38 | 无变化 |
-| 31 | M12c | 改 `clauses.items[CR4E-CAL].canonical` 的一个字（不改镜像） | 是 | C37 | C38 | + C46（`clauses` 在 delta 前缀内 → C46 绿；C37 决定性） |
+| 31 | M12c | 改 `clauses.items[CR4E-CAL].canonical` 的一个字（不改镜像） | 是 | C37 | C38 | + C46（rev8 的 `delta_prefixes` 不含 `clauses`，`c46()` 按前缀判越界；实测 `changed=12 delta=10 outside=10 bad=2`、越界路径 `['clauses.items.CR4E-CAL.canonical']`，C46 红；C37 决定性） |
 | 32 | M19 | 把 `void_conditions[4]`（响应字节）换成同长度的其它文字 | 是 | C38 C41 | C17 | + C46（受保护路径） |
 | 33 | M21 | `self_consistency.checked[SC-28].ruling` 删掉「审计链」与 `fail_conditions[1]` | 是 | C17 C38 C41 | C05 | + C46 |
 | 34 | M24 | `cr4e_construction.formal.assertions` 删掉「阶段 A 0 次 200」那条 | 是 | C19 C41 | C20 | + C46 |

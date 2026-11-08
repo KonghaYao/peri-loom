@@ -248,6 +248,33 @@ rev8 分支本身**没有**放宽任何条件：锚点、记录块 digest、chec
 而不是「报告提交是 REV 的祖先」——后者在 rev8 树上永远不可能成立：报告提交 `473befbc` 是 rev7 冻结
 `dd3a3660` 的**后代**（复验发生在冻结之后），而 rev8 正是从 `dd3a3660` 分出来的。
 
+### D-18 N1b 判定修正与 M12c 理由修正（2026-11-08，rev8 冻结前）
+
+N1b 的判定理由与 `must_green` 沿用了 rev7 的前提（「`clauses` 在 delta 前缀内 → C46 绿」），
+但 rev8 的 `delta_prefixes` 已经不含 `clauses`。三条独立、无需测量的证据：
+
+- `DELTA_PREFIXES_R8 = ["revision_8", "freeze_revision", "freeze"]`（`check.py:166`）；
+- `c46()` 的 `outside = [p for p in changed if not _under_prefix(p, prefixes)]`（`check.py:3176`），
+  越界即 `bad.append`（`check.py:3178`）并 FAIL（`check.py:3289`）；
+- 反证：rev7 冻结树 `dd3a3660` 上同一 `exempt_new` 变异（rev7 的 `DELTA_PREFIXES` 含 `clauses`）
+  实测 C46 `changed=59 delta=10 outside=10 bad=0` → PASS；rev8 树上同一变异实测
+  `bad=1 || changes outside delta prefixes: ['clauses.exempt_new']` → FAIL。
+
+因此 `clauses.exempt_new` 在 rev8 上必被 C46 拦截：C46 从 `must_green` 移入 `must_red`，
+`must_green` 收缩为 `C39 C41 C45`。选择该修法（β）而非「删掉 C46」的理由：断言数保持 5
+（1 red + 4 green → 2 red + 3 green），覆盖只增不减；「删掉 C46」是只删期望以匹配观测，
+与 rev7 判 FAIL 的 M15 阻断（转录把 `must_red` 收窄为 `C45` 且无 D-* 登记）同构，
+且会把 C46 塞进 §7.4 未列出的允许额外红。
+
+同一陈旧前提也出现在 M12c 的判定理由里（「`clauses` 在 delta 前缀内 → C46 绿」，
+`mutation-table.md:82`）；实测 C46 红：`changed=12 delta=10 outside=10 bad=2 ||
+changes outside delta prefixes: ['clauses.items.CR4E-CAL.canonical'] ; CR4E-CAL: canonical changed`。
+该行只改判定理由，`must_red=C37`、`must_green=C38` 不变。
+
+独立裁定报告：`verification-n1b-adjudication.md`，sha256
+`aae906a5676e39ceb7b8a45edf1568670a309805bf0e7f9f43ffc2895fd50c9c`（414 行）；
+原始副本保留在 `/private/tmp/r83-rev8-stageC2/`（`.peri/plans/` 的副本会被覆盖且被忽略，不作依据）。
+
 ## 输出文件
 
 - `output-rev8.txt`：主基线（49/49，exit 0）。

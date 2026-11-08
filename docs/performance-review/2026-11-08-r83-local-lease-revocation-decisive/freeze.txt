@@ -39,24 +39,24 @@ pinned_values count=24 paths_sha256=b7e08c8cbae47925ad075f1bda9782da2fbdabc6ff42
 checker_manifest functions=244 digest=a36a570d2bff10d3bfed74171909936886de257c88c1a9bb1262688e1b3c18da
 threshold_manifest_sha256=783239c021ebede3e6076d6961dc869011313766d763d320f2ff9c4fb1c0f6cc
 
-frozen_at_utc=2026-11-08T16:30:00Z
+frozen_at_utc=2026-11-08T16:36:00Z
 frozen_by=执行（execution）agent，docs-only 提交
 
-criteria.json    sha256=1d303f3ce46969d6d33d757b750ed820df4944cac4820832f03e98e60fd6d150  lines=6314  bytes=355914
+criteria.json    sha256=faffd132a0e29d60ab4fc7752b6543f9dae8b6f8beff6420c3e3c81eaa2a21b5  lines=6314  bytes=355914
 protocol.md    sha256=bf3051fca8db4c77e2d4bf85772e24b6ffbd3d7d350c1b5ed5c190906f6ee21c  lines=303  bytes=22709
 gate0.md    sha256=a72df6846ad4d4366e417b9207854b65eebf9f313e8df25405a3f420c979a952  lines=288  bytes=19744
 adversarial.md    sha256=e1aaabc5ba41d5ed14afcaf25b23c922eb8700e9f93ad77e092116ed97510d21  lines=480  bytes=37839
 
 checker check.py sha256=666eb4d94a2a6b69c047c7d665ea3dc1a626440c31a86f1b7a4c6d4a0b8ec32b  lines=3744  bytes=178870
 checker checks.sh sha256=b18c67c5c06137648db41f090d641d113ef7923b2816b850e6bfd8bf2f41b088  lines=37  bytes=1492
-checker README.md sha256=17de1424fa01419b41482f4ff8f040359d900ad4da58660ac63d20a7ff6e622f  lines=283  bytes=20463
+checker README.md sha256=33a2b801804a42031177b4a9e583bb1509d4cef27031cc99706494b576ee0b3a  lines=310  bytes=22454
 checker gen_base_inventory.py sha256=91c08c958938af87f558228f647645f16b8d1d037d419dd8057ff5a91635def9  lines=164  bytes=6174
 checker registered=49
 checker base_commit=2477168fe6520d4e5a548c87fb932197c763b59f
 checker_delta=C03,C05,C27,C31,C32,C35,C36,C37,C38,C39,C41,C42,C43,C44,C45,C46,C47,C48,C49
 
-mutation_table sha256=a8a6176564482fb9e482e5cc8d4a2eb461c846aa4cb9086885db17d7d557b195 lines=200 bytes=20658 groups=48
-mutation_expectations sha256=d70c583c2fbf420c158f375d8fb2ebefb351f7477f3d52655bc5fb3f232558f0 lines=1 bytes=3721
+mutation_table sha256=a316af16b8da5f8f0b10d9344a65b7ea50a363f5ebc02de2b2807774c6d76668 lines=200 bytes=21093 groups=48
+mutation_expectations sha256=af6dddd50b5ff714b05d790d53c7c31117e1867b2cddc63d5812969c9519347c lines=1 bytes=3721
 
 report verification-revision3.md sha256=51d1aa5a43acd7838ef4981dc9912dd4b8ec912e4605cf40fa87f069b851a57d lines=450 bytes=45781 status=committed
 report verification-revision4.md sha256=2e0dc0524d84bb72953a86912cd0dee889db117ba50414e8e35e0b8258f9c1d0 lines=1070 bytes=58102 status=committed
