@@ -1,3 +1,3 @@
 EXPECT: registry is exactly C01..C36; CHECK-SUMMARY (when present) reports registered==emitted==36 fail==0
-OBSERVED: registry=36; registry-only (no summary yet)
+OBSERVED: registry=36; summary checked
 RESULT: C32 PASS
