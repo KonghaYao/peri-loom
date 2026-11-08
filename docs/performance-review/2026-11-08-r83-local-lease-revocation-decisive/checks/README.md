@@ -24,7 +24,7 @@ REV=<frozen commit> OUT=/private/tmp/r83-raw \
 | 不动（31） | C01 C02 C04 C06–C30 C33 C34 C40 | 与 revision 6 相同的判据/数值/镜像检查；其中 C27/C30 只更新了 revision 常量（D-4） |
 | 更新（12） | C03 C05 C31 C32 C35 C36 C37 C38 C41 C42 C43 C44 | 修订链、常量化的 59 项门槛、本次 OUT 的日志自检、`revision_7` 白名单、负向对照、`exempt_new` 必须为空、mirror digest、pin 块双向相等与 35/24 计数、checker manifest/patch、12 条自变异 probe、`即停止` 极性 |
 | 重写（1） | C39 | 从 `git show 2477168f` 重算 3,200 条全量清单（md 1,554 / criteria 1,646），逐条在 rev6 与 REV 中做多重集比较 |
-| 新增（4） | C45 C46 C47 C48 | 三份正文整字节 pin、criteria 精确 delta 与受保护路径、freeze 行类封闭与块 digest、rev6 commit/report/checker 外部锚点与逐函数申报 |
+| 新增（4） | C45 C46 C47 C48 | 三份正文整字节 pin、criteria 精确 delta 与受保护路径、freeze 行类封闭与块 digest、rev6 commit/report/checker 外部锚点与逐函数/逐文件申报 |
 
 ### 三层锚定
 
@@ -161,7 +161,17 @@ markdown，两种归一化对它们逐字节等价；E85 只用于 sha 与计数
 `changed[]` 集合精确等于“实际变化 ∪ 新增”，任何新函数/常量不申报即红。这是对规格 schema 的
 扩展（更严格），不是放宽。
 
-### D-11 C44 的否定窗口（继承 rev6 的 N-6）
+### D-11 checker 文件级申报（C48）
+
+规格的 `checker_patch.changed[]` 以“函数/模块常量”为单位。自测发现两类变更不在该粒度内：
+`@check(...)` 的 `EXPECT` 字符串（decorator 参数）与 `checks.sh`/`README.md` 的字节改动。
+C42 能通过文件 hash 与 `checker_delta` 抓住它们，但 C48 的逐函数申报看不到。本实现把
+`checker_patch.changed[]` 扩展为“单元 ∪ 文件”：四个 `CHECKER_FILES` 中任何字节变化都必须在
+`changed[]` 里有一条以文件名为 `name`、带 before/after sha256 与 reason 的记录；未申报 →
+C48 红（M10 / S10 因此命中 C42 + C48）。rev7 自己的四个文件都在 `changed[]` 中申报。
+这是对 schema 的收紧，不改变任何判据。
+
+### D-12 C44 的否定窗口（继承 rev6 的 N-6）
 
 C44 的 token 计数只在 `record.sentence` 内做；否定窗口使用多字符标记表 + `：` 边界，
 不是字面的 40 字符窗口。该偏离在 rev6 已被判非承重：句子本身由 C41 字节 pin，C44 只做极性

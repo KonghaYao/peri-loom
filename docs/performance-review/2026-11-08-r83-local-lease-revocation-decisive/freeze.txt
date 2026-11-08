@@ -30,20 +30,20 @@ inventory total=3200 md=1554 criteria=1646 digest=a95c6677238878994f772f5c7d0149
 inventory file sha256=7453518f95a9dfc4bd280e0089533b25b1c55d0b81f1117944df4d4f29be838b lines=1 bytes=723249
 pinned count=35 ids_sha256=6ced36e2fa45f9724d1fb1726f319c0ef6983fd2af9945f78fa7e9b516ee5f64
 pinned_values count=24 paths_sha256=b7e08c8cbae47925ad075f1bda9782da2fbdabc6ff426c4e40a1a9c9b58b7ec7
-checker_manifest functions=212 digest=14d13a1000f34673704316371a9291af2cdca590249b3d983956f618da5b58d2
+checker_manifest functions=212 digest=2c0d46b8c8a53dcede970a67b545f38260e84cef2989056d6fc5bdf429c77a9e
 threshold_manifest_sha256=783239c021ebede3e6076d6961dc869011313766d763d320f2ff9c4fb1c0f6cc
 
 frozen_at_utc=2026-11-08T15:30:00Z
 frozen_by=执行（execution）agent，docs-only 提交
 
-criteria.json    sha256=e36de5ba787c87806a1d62feb67f1828b0498077d17aa04ff46582e0338f966f  lines=5873  bytes=336599
+criteria.json    sha256=20c3d5cd1832c478fb38fc68ff15ac9ae11895bcf7b509806def51a3b95f22ca  lines=5897  bytes=337712
 protocol.md    sha256=bf3051fca8db4c77e2d4bf85772e24b6ffbd3d7d350c1b5ed5c190906f6ee21c  lines=303  bytes=22709
 gate0.md    sha256=a72df6846ad4d4366e417b9207854b65eebf9f313e8df25405a3f420c979a952  lines=288  bytes=19744
 adversarial.md    sha256=e1aaabc5ba41d5ed14afcaf25b23c922eb8700e9f93ad77e092116ed97510d21  lines=480  bytes=37839
 
-checker check.py sha256=46543071aa70944d50f1f8071167bf300d47cc28afe25872ffca7b4986c710bb  lines=3395  bytes=159261
+checker check.py sha256=2a03cacb75e912ed40820b488872ee57a15d91730f50f35b5ca92cc9b82ff48f  lines=3419  bytes=160537
 checker checks.sh sha256=08b0f2ba78904d80e278824781571802a02dc0280b2d3c01d784e9fec9e1981a  lines=37  bytes=1492
-checker README.md sha256=8fb438be8115bffa2ebbecbe03359479333e9440e19dbe8ffc528691b8295f76  lines=184  bytes=12501
+checker README.md sha256=7f01f6c6eb74ce9bbcf9214359df2e0779d004cfe3ff3d79a661f06a230a152e  lines=194  bytes=13281
 checker gen_base_inventory.py sha256=91c08c958938af87f558228f647645f16b8d1d037d419dd8057ff5a91635def9  lines=164  bytes=6174
 checker registered=48
 checker base_commit=2477168fe6520d4e5a548c87fb932197c763b59f

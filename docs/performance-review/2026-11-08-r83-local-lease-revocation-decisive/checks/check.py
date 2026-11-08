@@ -923,8 +923,32 @@ def _checker_patch_eval(crit, rev6_src, rev_src):
             if after != new[name]:
                 bad.append(f"{name}: declared after_sha256 != REV")
     for name in declared:
-        if name not in actual:
+        if name not in actual and name not in CHECKER_FILES:
             bad.append(f"{name}: declared but unchanged")
+    # File-level declaration: a decorator/EXPECT or checks.sh/README change is
+    # not a top-level def/constant, but it is still a checker change.  Every
+    # changed checker file must appear in changed[] with before/after sha256.
+    file_actual = {}
+    for fname in CHECKER_FILES:
+        try:
+            before = show(f"{D}/checks/{fname}", REV6)
+        except subprocess.CalledProcessError:
+            before = None
+        after = show(f"{D}/checks/{fname}")
+        if before != after:
+            file_actual[fname] = (before, after)
+    for fname, (before, after) in file_actual.items():
+        if fname not in declared:
+            bad.append(f"{fname}: checker file changed without declaration")
+            continue
+        declared_before, declared_after = declared[fname]
+        if declared_before != (sha256_of_bytes(before) if before is not None else None):
+            bad.append(f"{fname}: declared before_sha256 != revision 6 file")
+        if declared_after != sha256_of_bytes(after):
+            bad.append(f"{fname}: declared after_sha256 != REV file")
+    for fname in declared:
+        if fname in CHECKER_FILES and fname not in file_actual:
+            bad.append(f"{fname}: declared checker file but unchanged")
     return bad
 
 

@@ -5475,6 +5475,12 @@
           "reason": "revision 7 closed constant"
         },
         {
+          "name": "README.md",
+          "before_sha256": "a3d1bf5a31c505d2846c16e825380308ed83e3675f88f48c366135d985ba5e60",
+          "after_sha256": "7f01f6c6eb74ce9bbcf9214359df2e0779d004cfe3ff3d79a661f06a230a152e",
+          "reason": "revision 7 checker file pin"
+        },
+        {
           "name": "REPORT_RE",
           "before_sha256": null,
           "after_sha256": "bec958befba5625267e410792487e00f2c31ca2c03b1abf5c352f4498daaea08",
@@ -5615,7 +5621,7 @@
         {
           "name": "_checker_patch_eval",
           "before_sha256": null,
-          "after_sha256": "8645be7b390c64a0ee5fa16c893079fe80d4e9f38c102cdff6fe79d3eafc6904",
+          "after_sha256": "7fe65c77e66aee77add20619d25919ada535acdea3115914ae7b40e5882c4a77",
           "reason": "revision 7 byte-anchor helper"
         },
         {
@@ -5851,6 +5857,24 @@
           "before_sha256": null,
           "after_sha256": "b307ff199a380a49af39408d385c4002d04756b41314a93cf434519976f3e0d4",
           "reason": "revision 7 check update"
+        },
+        {
+          "name": "check.py",
+          "before_sha256": "6c9638bae9d5faf25880092f29f6f6440a06546b58ec5d44391f76ad05e90cf1",
+          "after_sha256": "2a03cacb75e912ed40820b488872ee57a15d91730f50f35b5ca92cc9b82ff48f",
+          "reason": "revision 7 checker file pin"
+        },
+        {
+          "name": "checks.sh",
+          "before_sha256": "d7905f2fa61779e48308dc7e87b2f078dac5aa34faf3adb84b92348a0820caaa",
+          "after_sha256": "08b0f2ba78904d80e278824781571802a02dc0280b2d3c01d784e9fec9e1981a",
+          "reason": "revision 7 checker file pin"
+        },
+        {
+          "name": "gen_base_inventory.py",
+          "before_sha256": null,
+          "after_sha256": "91c08c958938af87f558228f647645f16b8d1d037d419dd8057ff5a91635def9",
+          "reason": "revision 7 checker file pin"
         },
         {
           "name": "git",
