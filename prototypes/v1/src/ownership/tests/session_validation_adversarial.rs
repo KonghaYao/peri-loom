@@ -623,13 +623,18 @@ fn assert_fenced_scenario(stdout: &str) {
         "the stale session wrote past the fence: {insert}"
     );
     // T3 records the current classification of a fenced write. The statement enters
-    // execution and reaches the store fence, and the native abort cannot be proven while
-    // the authority-facing store is unreachable; `UnsettledSqlOutcome` therefore shadows
-    // `SqlEvidence` (`session/execution.rs` run_steps error arm, and
-    // `session/evidence.rs:44-57`). The reply omits `execution_completed`, so the platform
-    // answers an unknown outcome. This is a recorded gap, not a desired result: the test
-    // pins the behaviour so a fix that attaches definite evidence fails here and forces
-    // the assertion to be updated. See the report for the exact `file:line` chain.
+    // execution and reaches the store fence at commit (`files.rs:133` -> `io.rs:494` ->
+    // `wal.rs:984` -> `ownership/provider.rs:145` -> `authority/fenced_store.rs:79-105`),
+    // so `entered=true` by the time it fails. `fenced_store.rs:103` re-checks `live()`
+    // after `append_using` publishes, so a fence error does not prove the append did not
+    // land. The native abort cannot be proven while the authority-facing store is
+    // unreachable; `UnsettledSqlOutcome` therefore shadows `SqlEvidence`
+    // (`session/execution.rs:999` attaches it, and `session/evidence.rs:46-48` adds the
+    // second copy — that is the doubled prefix on the inner error). The reply omits
+    // `execution_completed`, so the platform answers an unknown outcome. This is a
+    // recorded gap, not a desired result: the test pins the behaviour so a fix that
+    // attaches definite evidence fails here and forces the assertion to be updated —
+    // and that fix must not claim `execution_completed=false` for this path.
     let evidence = marker(stdout, "R77T3 evidence=").unwrap_or_default();
     assert_eq!(
         evidence, "none",

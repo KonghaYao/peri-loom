@@ -2022,11 +2022,17 @@ fn a_fenced_session_open_is_refused_with_not_executed_evidence() {
         );
         // T3 contrast. With the authority round trip (`=0`) the statement is refused
         // before execution and the reply carries the definite `NotExecuted` verdict.
-        // With the default local validation the statement reaches the storage fence, the
-        // native abort cannot be proven while that store is fenced, and the reply omits
-        // `execution_completed` (unknown outcome). That second arm is a recorded gap:
-        // this pins the current behaviour so a fix that adds definite evidence must
-        // update the assertion and the R77 report.
+        // With the default local validation the statement reaches the storage fence at
+        // commit (`files.rs:133` -> `io.rs:494` -> `wal.rs:984` -> `ownership/provider.rs:145`
+        // -> `authority/fenced_store.rs:79-105`), after it already stepped
+        // (`entered=true`). The native abort cannot be proven while that store is fenced,
+        // so the reply omits `execution_completed` (unknown outcome). A fence error does
+        // not prove the append did not land: `fenced_store.rs:103` re-checks `live()`
+        // after `append_using` publishes, so a lease expiring during the append fails a
+        // write that may already be durable. That second arm is a recorded gap: this
+        // pins the current behaviour so a fix that adds definite evidence must update the
+        // assertion and the R77 report — and it must not answer
+        // `execution_completed=false` for this path.
         if flag == Some("0") {
             assert_eq!(
                 insert["execution_completed"], false,
