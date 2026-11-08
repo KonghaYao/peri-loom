@@ -1,6 +1,6 @@
-REV=37b9ee98fae00fd4fec1b81b38270521870c548f
-# R83 revision 5 — full check run (40/40 expected)
-REV=37b9ee98fae00fd4fec1b81b38270521870c548f
+REV=82ca412f1bf103b9fd5d0fbe3afba0cb2cdbae8f
+# R83 revision 5 — full check run (40/40)
+REV=82ca412f1bf103b9fd5d0fbe3afba0cb2cdbae8f
 CHECK C01 PASS (rc=0)
 CHECK C02 PASS (rc=0)
 CHECK C03 PASS (rc=0)
