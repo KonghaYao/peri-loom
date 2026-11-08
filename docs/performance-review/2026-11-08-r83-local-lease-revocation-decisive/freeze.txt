@@ -16,10 +16,10 @@ supersedes_frozen_at_utc=2026-11-08T09:25:17Z
 supersedes_commit=39c7fbca912596f25e798d03413b39908e2040ab
 revision_reason=independent verification of revision 3 FAIL (10 blockers + non-reproducible check system), before any measurement
 
-frozen_at_utc=2026-11-08T10:19:31Z
+frozen_at_utc=2026-11-08T10:22:15Z
 frozen_by=执行（execution）agent，docs-only 提交
 
-criteria.json    sha256=0f37180f6563c686c1d35cdea8fe02414f79bea18f58de353e308d8e13f9e4dd  lines=2301  bytes=202725
+criteria.json    sha256=3a6c994a3e995c8a21b490efc6b4e6b8d598f3fc20ea703ec1f2375f3937e4ff  lines=2301  bytes=202759
 protocol.md      sha256=d39f2929b864403dc0af6d0bf1176921fd1ee7197f700a8d04bc46b6d16cb4f6  lines=286  bytes=20468
 gate0.md         sha256=d5fc64675471fe8c312a7441b5b4e4943f655f8cab605a6ecc530c23cb381970  lines=282  bytes=19377
 adversarial.md   sha256=f708ce23b7235413e3e208e397c3cd994a6e8670e5b8f1876cbc6179c6007629  lines=438  bytes=35249
@@ -100,40 +100,6 @@ revision 4 改为可执行检查：`checks/checks.sh` + `checks/check.py`（C01�
 4. 报告头部必须写 `source_commit`、`generated_at_utc`、`checker_sha256`（checks.sh + check.py）、
    `raw_manifest_sha256`（`find checks/raw -type f | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256`）。
 5. 任何重新生成都写新文件名，不得覆盖旧报告；旧报告保留作证据。
-
-R83 判据冻结清单（revision 3）
-
-round=R83
-title=本地租约撤销的决策关键子集：修正 R82 的 6 项判据缺陷后，首次执行性能 A/C/F 三臂、retention 与崩溃恢复 CR-1…CR-4（含 CR-2、CR-4e）
-base_commit=e7242ea028353f050526ce2e5d142de13c010cb9
-candidate_commit=e5607b143ec2101628c7972a680a6362c9869965
-candidate_parent=5f811433645010a352444c1101f255721a873c5e
-candidate_patch_id=5d3d37c9ebe1c80dd79cdd6786f54063703635b5
-r80_original_branch=fix/r80-local-lease-revocation
-r80_original_commit=d8f6e20ab742d9146a926ce7709e2a339f1dc9db（必须保持不动）
-r82_verdict=NOT PASS / 不合入（docs/performance-review/2026-11-08-r82-local-lease-revocation/verification/verdict.md；本轮不改写）
-
-revision=3
-supersedes_freeze_sha256=f78c96b73586656bab1c16cade368c0c348a9fd58a33a50222aef4585c31e319
-supersedes_frozen_at_utc=2026-11-08T08:46:20Z
-supersedes_commit=11a61a4af25de7ae1eba9e31b7f367ff8a4cecd8
-revision_reason=independent verification of revision 2 FAIL (10 blockers), before any measurement
-
-frozen_at_utc=2026-11-08T09:25:17Z
-frozen_by=执行（execution）agent，docs-only 提交
-
-criteria.json    sha256=c5da0cbf1e2ca158bd83f42164e27fb509e65a9882147c72282199c056af1db8  lines=1814  bytes=170309
-protocol.md      sha256=de43028464f9e14c70dd61394a4d0aae39148e03b24e6dbb90869f9d2a1631bb  lines=275  bytes=18449
-gate0.md         sha256=714f1b3f88cbbf89bd757676b426b121788b5be6ee54eefdf428e2c2ad797fcd  lines=277  bytes=18313
-adversarial.md   sha256=6c6eedca8d8f2a4bce34d6aa7761295c259a2f2ead9db3cfcb0a88f39f2076d2  lines=416  bytes=32618
-
-measurement_legs_at_freeze=0
-performance_legs_started=false
-gate0_started=false
-construction_probe_started=false
-
-关于 freeze.txt 自身：文件不能包含自身哈希，因此本文件不列出自己的 sha256 / 行数 / 字节数；
-freeze.txt 的 sha256 由协调者与验证者独立回查（与 R80/R81/R82 同一处理方式）。
 
 ================================================================================
 〇、revision 3 修订记录（本次重新冻结的唯一理由）

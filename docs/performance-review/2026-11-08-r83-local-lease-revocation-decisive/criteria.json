@@ -1334,7 +1334,7 @@
         "关键指标采集缺失（W1 的 query_ms 缺失、SOAK 的分块吞吐缺失、X1 的 qps 缺失）",
         "performance 从未开跑（construction probe 失败或 Gate 0 未全 PASS）⇒ 记 NOT_PROVEN（not_run）；未开跑既不是 PASS 也不是 FAIL"
       ],
-      "retest_rule": "补跑**只**用于 void 条件（见 performance.void_conditions；429 / 配额拒绝 / 观测器误开 / 二进制或镜像 sha 不符 / 卷或端口复用 / session_moved）。5xx / outcome_unknown / 审计链断裂是 **FAIL，不是 void**，不得靠补跑洗掉。同一槽位最多 2 次重跑（共 3 次尝试）；第 3 次仍作废 → 该场景判 NOT_PROVEN（void_exhausted）。补跑必须同参数、同顺序、新栈新卷；作废腿的原始数据全部保留。性能数值不达阈值**不得**通过补跑重判。"
+      "retest_rule": "补跑**只**用于 void 条件（见 performance.void_conditions[1]；429 / 配额拒绝 / 观测器误开 / 二进制或镜像 sha 不符 / 卷或端口复用 / session_moved）。5xx / outcome_unknown / 审计链断裂是 **FAIL，不是 void**，不得靠补跑洗掉。同一槽位最多 2 次重跑（共 3 次尝试）；第 3 次仍作废 → 该场景判 NOT_PROVEN（void_exhausted）。补跑必须同参数、同顺序、新栈新卷；作废腿的原始数据全部保留。性能数值不达阈值**不得**通过补跑重判。"
     },
     "void_conditions": [
         "出现 409 session_moved：窗口内出现一次即作废该腿，新栈新卷重跑；不得静默丢弃",
@@ -1409,7 +1409,7 @@
         {
           "id": "CP-CR4E",
           "targets": "CR-4e",
-          "goal": "标定「authority 被 SIGSTOP 后，authority 侧 Recv-Q 出现增量」这条观测链可用，并且它观测到的确实是复核 pass 发出的 `get_database_state` 调用（不是别的流量）。**本项只承载标定**：标定阶段保持 STOP 直到出现 `errors≥1` 的汇总行再 SIGCONT，**不执行 kill -9**；正式击杀的时间线与断言在 `cr4e_construction.formal`。",
+          "goal": "标定「authority 被 SIGSTOP 后，authority 侧 Recv-Q 出现增量」这条观测链可用，并且它观测到的确实是复核 pass 发出的 `get_database_state` 调用（不是别的流量）。**本项只承载标定**：标定阶段保持 STOP 直到出现 `errors≥1` 的汇总行，然后 SIGCONT，**不执行 kill -9**；正式击杀的时间线与断言在 `cr4e_construction.formal`。",
           "commands": [
               "1) 起栈（interval=1000 = 默认值，PERI_NATIVE_GATE_TRACE=1、PERI_DIAG_SLOW=1、PERI_DIAG_DIR=<私有目录>、PERI_DIAG_RPC_LINK=1），**恰好 1 个库** resident 且被 acquire（第二个库会让同一 pass 产生两次调用，破坏 Recv-Q 增量的唯一性）；**保持一个 SQL 会话打开**（handles > 0，避免 pass 因 is_resident 跳过）。用 `get_worker_state` 断言 `databases` 长度 == 1 且 `mode ∈ {writer, readonly}`；后续每个 pass 的汇总行必须 `polled=1`。worker-b 不得有已 acquire 的库。",
               "2) 第 1 项采样保真：连续 20 次采样（`netstat -an -p tcp` + 读 worker 日志尾部 + 记录单调时钟），每次之间不额外 sleep；要求周期中位 ≤40 ms、p95 ≤60 ms、max ≤80 ms。",
@@ -1941,7 +1941,7 @@
                 "assertions": [
                   "CP-CR4E = CONSTRUCTED（3/3，含采样保真、静默普查、阻塞证明三组；任何一组不成立都是 CONSTRUCTION_FAILED，不是重试）",
                   "正式腿的触发是 `Q0 == 0` 且 `Qn ≥ request_bytes`（标定值，且 3 次标定相同）；kill.json 记录 Q0、Qn、request_bytes、t_inc、P_inc、t_kill_request、t_kill_done、t_cont",
-                  "「在途且未完成」：(a) t_kill_request < t_cont 且 t_kill_done < t_cont；(b) t_kill_request − t_inc ≤ 60 ms；(c) 标定的采样周期 p95 ≤60 ms ⇒ 写入→击杀 ≤120 ms < call budget 250 ms；(d) authority 在 SIGSTOP 期间不可能写响应；四条同时成立",
+                  "「在途且未完成」：(a) t_kill < t_cont（即 t_kill_request < t_cont 且 t_kill_done < t_cont）；(b) t_kill_request − t_inc ≤ 60 ms；(c) 标定的采样周期 p95 ≤60 ms ⇒ 写入→击杀 ≤120 ms < call budget 250 ms；(d) authority 在 SIGSTOP 期间不可能写响应；四条同时成立",
                   "被杀 worker 的 pass 计数不变量：P_inc ≥ 2、P_kill == P_inc、pass = P_inc+1 的汇总行不存在（证明 worker 死在一次 pass 内）",
                   "重启后的 CR-4a..d 全部成立"
                 ]

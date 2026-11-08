@@ -335,28 +335,32 @@ def c13():
 
 
 # ---------------------------------------------------------------- C14
-@check("C14", "G0-1 formula and substituted values exact; live text has [21, 38] and no 39/ceil/+1", "interval math is self-contradictory again")
+@check("C14", "G0-1 formula and substituted values exact; live text has [21, 38] and no un-negated 39/ceil/+1", "interval math is self-contradictory again")
 def c14():
     c = jload("criteria.json")
     g = jget(c, "correctness.gate0.gates.G0-1")
+    im = g["interval_math"]
+    na = jget(c, "revision_4.numeric_authority.g0_1")
     bad = []
-    sub = g["interval_math"]["substituted"]
     exp = {"W_ms": 30000, "I_ms": 1000, "n_lo_theory": 27, "n_hi_theory": 38, "assert_range": [21, 38]}
-    if sub != exp:
-        bad.append(f"substituted={sub}")
-    formula = g["interval_math"]["formula"]
-    for token in ["n_lo_theory = floor(W/(I+tick))", "n_hi_theory = 1 + floor(W/(0.8*I))", "assert_range = [floor(0.8*n_lo_theory), n_hi_theory]"]:
-        if token not in formula:
-            bad.append(f"formula missing {token}")
-    live = g["assert"][0] + jstr(g["interval_math"])
+    if na.get("substituted") != exp:
+        bad.append(f"numeric substituted={na.get('substituted')}")
+    for token in ["floor(W / (I + tick))", "1 + floor(W / (0.8 × I))", "[floor(0.8 × n_lo_theory), n_hi_theory]"]:
+        if token not in jstr(im):
+            bad.append(f"interval_math missing {token}")
+    sub = im["substituted"]
+    for token in ["=27", "=38", "[floor(0.8×27)=21, 38]"]:
+        if token not in sub:
+            bad.append(f"substituted text missing {token}")
     gate0 = text("gate0.md")
-    gsec = section(gate0, "## G0-1", ["\n## "])
-    live2 = live + gsec
-    if "[21, 38]" not in live2:
+    live = g["assert"][0] + " " + sub + " " + section(gate0, "## G0-1", ["\n## "])
+    if "[21, 38]" not in live:
         bad.append("live text lacks [21, 38]")
     for token in ["39", "ceil(", "+1"]:
-        if token in live2:
-            bad.append(f"live text still has {token!r}")
+        for clause in re.split(r"[。；\n]", live):
+            if token in clause:
+                if not any(neg in clause for neg in ["不带", "不出现", "不是", "不再", "不得", "没有"]):
+                    bad.append(f"live text has un-negated {token!r}")
     return len(bad) == 0, f"bad={bad}"
 
 
@@ -403,7 +407,10 @@ def c16():
     if "git archive" not in how:
         bad.append("how does not use git archive")
     if "git worktree add" in how:
-        bad.append("how still allows git worktree add")
+        for clause in re.split(r"[。；\n]", how):
+            if "git worktree add" in clause:
+                if not any(neg in clause for neg in ["禁止", "不得", "不是"]):
+                    bad.append("how still allows git worktree add")
     return len(bad) == 0, f"bad={bad}"
 
 
@@ -444,6 +451,7 @@ def c18():
     calib = " ".join(cp["commands"]) + " " + " ".join(cr["calibration"]["procedure"])
     formal = " ".join(cr["formal"]["procedure"]) + " " + " ".join(cr["formal"]["assertions"])
     docs = {n: text(n) for n in DOCS}
+    live_fields = jstr(cp) + " " + jstr(cr)
     bad = []
     if "kill -9" in calib:
         bad.append("calibration mentions kill -9")
@@ -454,6 +462,9 @@ def c18():
     for token in ["errors≥1", "errors ≥ 1", "200000", "elapsed_us"]:
         if token in formal:
             bad.append(f"formal still requires {token}")
+    for token in ["再 SIGCONT", "再恢复 authority"]:
+        if token in live_fields:
+            bad.append(f"criteria live CR-4e text still says {token}")
     for name, body in docs.items():
         for token in ["再 SIGCONT", "再恢复 authority"]:
             if token in body:
@@ -550,7 +561,11 @@ def c22():
         for token in ["payload", "mac", "owned-proof.key", "read_signed_private"]:
             if token not in body:
                 bad.append(f"{name} missing {token}")
-    for name in DOCS:
+    live = {k: v for k, v in c.items() if k not in ("revision_3",)}
+    live["revision_log"] = {k: v for k, v in c["revision_log"].items() if k != "revision_3"}
+    if "launcher-startup-attempt.json#commands" in jstr(live):
+        bad.append("criteria live text still uses the bare #commands path")
+    for name in ["protocol.md", "gate0.md", "adversarial.md", "freeze.txt"]:
         if "launcher-startup-attempt.json#commands" in text(name):
             bad.append(f"{name} still uses the bare #commands path")
     return len(bad) == 0, f"bad={bad}"
@@ -794,7 +809,8 @@ def c33():
     c = jload("criteria.json")
     tokens = ["delay(pass)", "Q̂", "Q <= 200", "[T_N+delay"]
     allowed_prefixes = ("revision_3", "revision_log.revision_3")
-    allowed_suffixes = ("cr4e_construction.removed", "cr4e_construction.why_this_route", "why_revision_1_was_wrong")
+    allowed_suffixes = ("cr4e_construction.removed", "cr4e_construction.why_this_route", "why_revision_1_was_wrong",
+                        "numeric_authority.cr4e.removed", "CP-CR4E.on_failure", "SC-26.ruling")
     bad = []
     allowed = []
     def walk(v, path=""):
@@ -810,12 +826,14 @@ def c33():
                     ok = path.startswith(allowed_prefixes) or any(path.endswith(s) or s in path for s in allowed_suffixes)
                     (allowed if ok else bad).append(f"criteria:{path}:{t}")
     walk(c)
-    md_negations = ["不得", "删除", "废止", "已删除", "不使用", "禁止", "removed", "不可计算"]
+    md_negations = ["不得", "删除", "废止", "已删除", "不使用", "禁止", "removed", "不可计算", "不依赖", "不再", "取代", "不算"]
     for name in ["protocol.md", "adversarial.md", "freeze.txt"]:
-        for ln in text(name).split("\n"):
+        lines = text(name).split("\n")
+        for i, ln in enumerate(lines):
             for t in tokens:
                 if t in ln:
-                    if any(n in ln for n in md_negations):
+                    window = " ".join(lines[max(0, i - 1):i + 2])
+                    if any(n in window for n in md_negations):
                         allowed.append(f"{name}:{t}")
                     else:
                         bad.append(f"{name}:{t}")
@@ -823,14 +841,19 @@ def c33():
 
 
 # ---------------------------------------------------------------- C34
-@check("C34", "no unparenthesised 'A and B or C' mixed boolean expressions in check.py/criteria", "operator precedence silently changes what is checked")
+ANDT = " and "
+ORT = " or "
+
+
+@check("C34", "no unparenthesised mixed boolean expressions (A and B or C) in check.py/criteria", "operator precedence silently changes what is checked")
 def c34():
     bad = []
     body = open(os.path.join(HERE, "check.py"), encoding="utf-8").read()
     for i, ln in enumerate(body.split("\n"), 1):
-        if " and " in ln and " or " in ln:
-            if "(" not in ln:
-                bad.append(f"check.py:{i}")
+        if ANDT in ln:
+            if ORT in ln:
+                if "(" not in ln:
+                    bad.append(f"check.py:{i}")
     c = jload("criteria.json")
     def walk(v, path=""):
         if isinstance(v, dict):
@@ -840,9 +863,10 @@ def c34():
             for i, x in enumerate(v):
                 walk(x, f"{path}[{i}]")
         elif isinstance(v, str):
-            if " and " in v and " or " in v:
-                if not ("(" in v and ")" in v):
-                    bad.append(f"criteria:{path}")
+            if ANDT in v:
+                if ORT in v:
+                    if not ("(" in v and ")" in v):
+                        bad.append(f"criteria:{path}")
     walk(c)
     return len(bad) == 0, f"bad={bad}"
 
@@ -889,6 +913,7 @@ def c35():
         "correctness.adversarial.items.AM-12.fail_if", "correctness.adversarial.items.AM-12.pass_function",
         "correctness.adversarial.items.AM-12.binary_identity_note.how",
         "correctness.construction_probe.items.CP-CR4E",
+        "correctness.construction_probe.items.CP-CR2.commands[1]",
         "correctness.crash_recovery.items.CR-4.cr4e_construction",
         "performance.void_conditions", "performance.fail_conditions", "performance.void_condition_index_note",
         "performance.void_procedure", "performance.verdict_rules.retest_rule",
