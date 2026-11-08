@@ -1,3 +1,3 @@
-EXPECT: void_conditions has 10 items with no 5xx; fail_conditions has all four 5xx/unknown classes; 429 is void[1]
+EXPECT: void_conditions has exactly 9 items and none mentions the audit chain or 5xx; fail_conditions[0]=5xx/unknown classes, [1]=audit chain, both FAIL not void; 429 is void[1]; retest_rule/SC-28 reference both
 OBSERVED: bad=[]
 RESULT: C17 PASS

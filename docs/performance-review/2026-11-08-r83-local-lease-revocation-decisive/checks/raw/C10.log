@@ -1,3 +1,3 @@
-EXPECT: whole-repo diff == 12 paths == src6 union tests3 union platform3 (no 13th)
-OBSERVED: observed(12)=['prototypes/v1/platform/dev.py', 'prototypes/v1/platform/gateway_fenced_write_evidence_test.go', 'prototypes/v1/platform/test_dev_sql_observer.py', 'prototypes/v1/src/authority_rpc/provider.rs', 'prototypes/v1/src/ownership.rs', 'prototypes/v1/src/ownership/runtime.rs', 'prototypes/v1/src/ownership/runtime_tests.rs', 'prototypes/v1/src/ownership/tests/session_validation_adversarial.rs', 'prototypes/v1/src/worker_rpc/server.rs', 'prototypes/v1/tests/lease_revalidation.rs', 'prototypes/v1/tests/p4_runtime_helpers/remote.rs', 'prototypes/v1/tests/statement_worker.rs']
+EXPECT: G0-2(a4): whole-repo diff == 12 == src6 ∪ tests3 ∪ platform3, the text declares 12 and names no 13th
+OBSERVED: git=12 bad=[]
 RESULT: C10 PASS

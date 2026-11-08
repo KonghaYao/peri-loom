@@ -1,4 +1,4 @@
-# R83 revision 4 — 机械检查（C01…C36）
+# R83 revision 5 — 机械检查（C01…C40）
 
 **唯一规则**：任何一个 `PASS` 都由 `check.py <ID>` 的退出码产生；本目录（以及本仓库）不存在手写的
 结果表。`checks.sh` 只做遍历、重定向与退出码汇总。
@@ -6,7 +6,7 @@
 ## 用法
 
 ```bash
-REV=<rev4 commit> bash docs/performance-review/2026-11-08-r83-local-lease-revocation-decisive/checks/checks.sh
+REV=<rev5 commit> bash docs/performance-review/2026-11-08-r83-local-lease-revocation-decisive/checks/checks.sh
 ```
 
 - 默认把每条检查的原始输出写到 `checks/raw/<ID>.log`（含 `EXPECT:` / `OBSERVED:` / `RESULT:`），
@@ -63,3 +63,26 @@ REV=<rev4 commit> bash docs/performance-review/2026-11-08-r83-local-lease-revoca
 - `output-rev4.txt`：在 revision 4 上的完整跑批转录。
 - `output-rev3-control.txt`：同一脚本在 revision 3 上的负向对照转录（证明检查有牙齿）。
 - `revision3-checks.txt`（上层目录）：rev3 的旧检查记录，**原样保留**，只作为「不可信检查」的证据。
+
+## revision 5 的变更（40 条）
+
+| ID | 查什么 | 期望 | 失败含义 |
+|---|---|---|---|
+| C04 | 四条零/假声明 | `freeze.txt` + `criteria.freeze` + `freeze_revision` 三处一致；**只有 revision 3 的提交走显式豁免表**，其余修订缺任一键即红 | 已有测量后才冻结，或声明缺失/写错 |
+| C05 | 门槛值未变 | 9 条路径同时与 **rev3 和 rev4** 逐字相等 | 放宽或改写门槛 |
+| C06 | 门禁数字与样本量陈述 | 6 条规则的十进制数与 `numeric_authority.gates[*].decimals_in_order` 全等；H1「每腿 N 个 / 共 M 个」= `H1_timed_per_leg` 与 `× legs_per_arm_per_round`；样本量不低于 rev4 | 门槛文本与数值权威脱节，或样本量被减 |
+| C07–C10 | G0-2 的 (a1)(a2)(a3)(a4) | **解析 `assert[5]` 的冻结文本**（pathspec、计数、路径集合），再与 `git diff` 与 `numeric_authority.g0_2_diff_allowlist` 三方比对；缺段即红 | pathspec 与声明集合不一致，或有未声明的第 13 项 |
+| C17 | void/fail 分类 | `void_conditions` 长度 9、无 5xx/审计链；`fail_conditions[0]`=5xx/unknown、`[1]`=审计链，均 FAIL 不是 void；429 仍在 void[1]；retest_rule/SC-28/soak 同步 | fail-open 复辟 |
+| C18 | CR-4e **逐位置** | 6 个标定位置 + 5 个正式位置**各自**判定（禁止跨文件拼接）；标定顺序、禁用词、full 镜像的三个超时；正式腿 `revoke`/`Q0==0`/`Qn≥request_bytes`/`P_kill==P_inc`/`kill -CONT` 在 `kill -9` 之后 | 序列在两处不一致 |
+| C19 | 跨位置语义合约 | 6 个标定位置的步骤签名完全相同；`CP-CR4E.success_criteria == calibration.success_criteria`；正式位置不含标定阈值；可达性锚点只在 `calibration.procedure` | 字面执行会 CONSTRUCTION_FAILED |
+| C30 | 报告落点与存在性 | 无通用名；`freeze.txt` 有 `expected_report_name`；每条 `report … status=committed` 的文件必须在树中且 sha256/行数/字节全等 | 报告未入库或记录与实物不符 |
+| C31 | 无硬编码 PASS 表 | `checks.sh`/`check.py`/`README.md` 不含硬编码 PASS；每个日志恰一条 `RESULT`，ID 与文件名一致，PASS 必须带 EXPECT/OBSERVED | 手写 PASS 表复辟 |
+| C32 | 注册表完整性 | `C01…C40`；`CHECK-SUMMARY` 报 `registered==emitted==40 fail==0` | 有检查被跳过 |
+| C35 | 相邻修订比较 | rev4→rev5 的每个 JSON 变化路径都在白名单内 | 有未声明的改动 |
+| C36 | 三段负向对照 | rev3 A/B 组必红、C 组必绿（C08–C10 按 §6.4 更严：缺段即红）；rev4 A 组必红、B 组必绿；逐条打印 REV 与退出码 | 检查失去牙齿或过严 |
+| C37 | 条款清单 | `clauses` schema/ID/kind/canonical 长度/severity；每个镜像的 criteria 路径可解析、md 锚点恰好一对；`freeze.txt` 的 `clause <ID> sha256=… mirrors=… files=…` 与条款表双向相等 | 权威文本改了而清单没更新 |
+| C38 | 镜像逐位置一致 | 每个镜像按 `form` 检查 steps 顺序 / required / forbidden（否定语境豁免）/ counts / list_lengths；禁止跨位置拼接 | 镜像漂移 |
+| C39 | 受保护句覆盖 | 含受保护词 + 祈使标记的句子必须在条款镜像块内或登记在 `clauses.exempt[]`（每条有 `non_normative_kind` + `reason`）；跨文件重复的长句同样要覆盖 | 新规则从缝里长出来 |
+| C40 | CR-4e 数值可达性 | `min_elapsed_us == 0.8×call_budget×1000`、`sink_duration_ns_min == 1000×min_elapsed_us`、`60+60 ≤ 120 < 250 ≤ 500`、`5 s > 2×interval`，三个超时在每处 full 标定镜像一致 | 阈值与推导脱节 |
+
+**C39 的边界**：覆盖是**词法**的，挡不住完全避开受保护词的改写；语义守护只有 C38 的 steps/forbidden。

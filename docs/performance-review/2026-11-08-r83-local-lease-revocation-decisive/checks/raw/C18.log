@@ -1,3 +1,3 @@
-EXPECT: CR-4e single action path: calibration has no kill -9, formal has no errors/elapsed requirement, no 再 SIGCONT
-OBSERVED: bad=[]
+EXPECT: CR-4e calibration and formal invariants hold in each of 6 + 5 locations independently (no cross-file concatenation)
+OBSERVED: ok
 RESULT: C18 PASS
