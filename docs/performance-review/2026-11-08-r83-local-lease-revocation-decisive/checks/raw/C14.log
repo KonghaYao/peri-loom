@@ -1,0 +1,3 @@
+EXPECT: G0-1 formula and substituted values exact; live text has [21, 38] and no un-negated 39/ceil/+1
+OBSERVED: bad=[]
+RESULT: C14 PASS

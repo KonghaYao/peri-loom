@@ -1,0 +1,3 @@
+EXPECT: the frozen text is red under all eight in-memory semantic-drift probes and green unmutated
+OBSERVED: probes=8 bad=[]
+RESULT: C43 PASS

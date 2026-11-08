@@ -1,0 +1,3 @@
+EXPECT: AM-5: two independent readings, conjunction formula, no 互斥, no un-negated 'must both appear'
+OBSERVED: bad=[]
+RESULT: C15 PASS

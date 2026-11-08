@@ -1,0 +1,3 @@
+EXPECT: KG-6 still says only explicit user authorization may downgrade CR-4e and that none is granted; no other KG moves CR-4e out
+OBSERVED: bad=[]
+RESULT: C26 PASS

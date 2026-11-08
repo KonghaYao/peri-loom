@@ -1,0 +1,3 @@
+EXPECT: all 59 performance gates / retention / arms / round rules / sample sizes equal the rev5 baseline, and 58 of them also equal rev4 (soak.pass_function is the single intended wording fix)
+OBSERVED: compared 59 paths against rev5 and rev4 (58); bad=[]
+RESULT: C05 PASS

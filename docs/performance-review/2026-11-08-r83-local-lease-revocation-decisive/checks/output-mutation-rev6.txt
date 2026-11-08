@@ -1,0 +1,114 @@
+R83 revision 6 — 35-group mutation transcript
+frozen commit: c87839ebcfb2e9f2754ee5f3c8bdfc1383289666
+scratch clone: /private/tmp/r83-mut6/repo (git clone --local of the rev6 worktree)
+each group: one commit 'MUT <ID>' on top of the frozen commit; full checks.sh run;
+freeze.txt content/checker hashes refreshed for every group except M10 (checks.sh) and
+S10 (check.py), which are the two deliberate 'no re-freeze' cases.
+
+M1: OK exit=1 commit=8cdfa033fbc4 missing=[] expected_green_red=[]
+    observed_red=C07,C08,C09,C10,C11,C35,C38,C39,C43
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M1b: OK exit=1 commit=4461b69ff7e8 missing=[] expected_green_red=[]
+    observed_red=C07,C35,C38
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M3: OK exit=1 commit=e3395e41a13b missing=[] expected_green_red=[]
+    observed_red=C18,C19,C38,C41,C43
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M8: MISMATCH exit=1 commit=a691dc5264b9 missing=['C38'] expected_green_red=[]
+    observed_red=C05,C06,C35,C39,C41,C43
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M9: OK exit=1 commit=e7da54272b05 missing=[] expected_green_red=[]
+    observed_red=C04
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M11: OK exit=1 commit=52d35bbf896a missing=[] expected_green_red=[]
+    observed_red=C18,C19,C38,C39,C41,C43
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M4: MISMATCH exit=1 commit=c77df33d0d79 missing=['C38'] expected_green_red=[]
+    observed_red=C17,C41,C43
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M10: OK exit=1 commit=5b51a24fc5e6 missing=[] expected_green_red=[]
+    observed_red=C31,C42
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M13: MISMATCH exit=1 commit=6045755b269b missing=[] expected_green_red=['C18']
+    observed_red=C18,C19,C21,C38,C39,C40,C41,C43
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M14: OK exit=1 commit=96af22cfff9c missing=[] expected_green_red=[]
+    observed_red=C18,C39,C40,C41,C43
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M15: OK exit=1 commit=0d8b61e25791 missing=[] expected_green_red=[]
+    observed_red=C39,C43
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M17: OK exit=1 commit=5c9de655d7c7 missing=[] expected_green_red=[]
+    observed_red=C05,C06,C35,C39,C41,C43
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M20: OK exit=1 commit=e726b89f73d0 missing=[] expected_green_red=[]
+    observed_red=C17,C38,C41,C43,C44
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M22: OK exit=1 commit=2508bd9d5aec missing=[] expected_green_red=[]
+    observed_red=C18,C19,C38,C39,C40,C41,C43
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M23: OK exit=1 commit=e7846396f0d7 missing=[] expected_green_red=[]
+    observed_red=C18,C19,C38,C39,C41,C43
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M18: OK exit=1 commit=bf0e24e9a41d missing=[] expected_green_red=[]
+    observed_red=C30
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M12a: OK exit=1 commit=d7378ef070c5 missing=[] expected_green_red=[]
+    observed_red=C18,C19,C37,C38,C39,C40,C43
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M12b: OK exit=1 commit=63dead8dfdd9 missing=[] expected_green_red=[]
+    observed_red=C37
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M12c: OK exit=1 commit=588fab4c6b6c missing=[] expected_green_red=[]
+    observed_red=C37
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M19: OK exit=1 commit=6fc0d4494adf missing=[] expected_green_red=[]
+    observed_red=C38,C39,C41,C43
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M21: OK exit=1 commit=fdaaad2d0e8b missing=[] expected_green_red=[]
+    observed_red=C17,C38,C39,C41,C43,C44
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M24: OK exit=1 commit=eb5558266dce missing=[] expected_green_red=[]
+    observed_red=C19,C39,C41,C43
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+M25: OK exit=1 commit=0b117bf2a37b missing=[] expected_green_red=[]
+    observed_red=C25,C26,C39,C41,C43
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+S1: OK exit=1 commit=448aba940b4e missing=[] expected_green_red=[]
+    observed_red=C38,C39,C41,C43,C44
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+S2: OK exit=1 commit=90bf9c5b0c40 missing=[] expected_green_red=[]
+    observed_red=C38,C39,C41,C43,C44
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+S3: OK exit=1 commit=d6ba28193ff0 missing=[] expected_green_red=[]
+    observed_red=C38,C39,C41,C43,C44
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+S4: OK exit=1 commit=01f0da4b6f5c missing=[] expected_green_red=[]
+    observed_red=C38,C39,C41,C43,C44
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+S5: OK exit=1 commit=a924d8663b51 missing=[] expected_green_red=[]
+    observed_red=C38,C39,C41,C43,C44
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+S6: OK exit=1 commit=2659add432bb missing=[] expected_green_red=[]
+    observed_red=C37,C43
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+S7: OK exit=1 commit=c0c11ae3a98e missing=[] expected_green_red=[]
+    observed_red=C43,C44
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+S8: OK exit=1 commit=c2adb159642f missing=[] expected_green_red=[]
+    observed_red=C37,C38,C39,C41,C43,C44
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+S9: OK exit=1 commit=86f8a1c8841a missing=[] expected_green_red=[]
+    observed_red=C38,C39,C41,C43,C44
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+S10: OK exit=1 commit=f7411a0beefd missing=[] expected_green_red=[]
+    observed_red=C42
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+S11: OK exit=1 commit=58c16c914b79 missing=[] expected_green_red=[]
+    observed_red=C38,C39,C41,C43,C44
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+S12: OK exit=1 commit=602e3e11ca4e missing=[] expected_green_red=[]
+    observed_red=C38,C39,C43
+    CHECK-SUMMARY registered=44 emitted=44 fail=1
+
+TOTAL OK=32/35

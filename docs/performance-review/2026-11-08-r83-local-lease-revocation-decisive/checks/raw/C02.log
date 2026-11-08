@@ -1,0 +1,3 @@
+EXPECT: 4 content files match freeze.txt sha256/lines/bytes (12/12)
+OBSERVED: criteria.json:409b19fe6e59/4978/298354 | protocol.md:bf3051fca8db/303/22709 | gate0.md:a72df6846ad4/288/19744 | adversarial.md:e1aaabc5ba41/480/37839
+RESULT: C02 PASS

@@ -1,0 +1,3 @@
+EXPECT: checks/check.py, checks/checks.sh and checks/README.md are pinned by freeze.txt (sha256/lines/bytes), the registry matches registered=44, and checker_delta equals the set of EXPECT texts that differ from the rev5 table
+OBSERVED: checkers=3 registered=44 delta=13 bad=[]
+RESULT: C42 PASS

@@ -1,0 +1,3 @@
+EXPECT: every gate rule's decimals equal numeric_authority.gates[*].decimals_in_order; H1 sample statement equals H1_timed_per_leg x legs_per_arm_per_round; sample sizes not reduced
+OBSERVED: 6 gate rules + sample statements compared; bad=[]
+RESULT: C06 PASS

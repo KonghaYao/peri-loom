@@ -1,0 +1,3 @@
+EXPECT: CR-4e numbers are mutually derivable and identical across every full calibration mirror
+OBSERVED: call=250 min_elapsed=200000 bound=120 timeouts={'increment': 5, 'summary': 3, 'recovery': 10} bad=[]
+RESULT: C40 PASS
