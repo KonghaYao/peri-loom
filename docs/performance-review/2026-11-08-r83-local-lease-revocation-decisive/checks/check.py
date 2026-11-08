@@ -1471,7 +1471,8 @@ def _criteria_leaves(v, path=""):
             yield from _criteria_leaves(v[k], f"{path}.{k}" if path else k)
     elif isinstance(v, list):
         for i, x in enumerate(v):
-            yield from _criteria_leaves(x, f"{path}[{i}]")
+            key = x.get("id") if isinstance(x, dict) else None
+            yield from _criteria_leaves(x, f"{path}.{key}" if isinstance(key, str) and key else f"{path}[{i}]")
     elif isinstance(v, str):
         yield path, v
 
