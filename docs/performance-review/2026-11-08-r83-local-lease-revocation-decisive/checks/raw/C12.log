@@ -1,0 +1,3 @@
+EXPECT: diff --stat for ownership/provider.rs, ownership/context.rs, src/session is empty
+OBSERVED: lines=0
+RESULT: C12 PASS

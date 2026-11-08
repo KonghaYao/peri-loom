@@ -1,0 +1,3 @@
+EXPECT: every protected sentence is present the declared number of times, byte-identical to the rev5 frozen baseline; the freeze sentence/value pin blocks equal the criteria records; the 35/24 counts and id/path digests are closed in three places; the migration ledger is empty
+OBSERVED: pins=35 values=24 base=2477168f bad=0
+RESULT: C41 PASS

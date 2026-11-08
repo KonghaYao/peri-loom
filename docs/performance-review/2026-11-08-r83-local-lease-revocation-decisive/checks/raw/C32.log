@@ -1,0 +1,3 @@
+EXPECT: registry is exactly C01..C48; OUT/CHECK-SUMMARY must exist and report registered==emitted==48 fail==0
+OBSERVED: registry=48; summary checked
+RESULT: C32 PASS

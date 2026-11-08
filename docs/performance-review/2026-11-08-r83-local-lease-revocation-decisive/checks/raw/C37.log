@@ -1,0 +1,3 @@
+EXPECT: clauses registry: closed 22-id set, no migrations, exempt_new is exactly empty (revision 7 needs no exemption), polarity lexicon mirrored in the checker, and the freeze.txt clause manifest matches exactly
+OBSERVED: clauses=22 manifest=22 pins=35 values=24 bad=[]
+RESULT: C37 PASS

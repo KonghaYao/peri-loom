@@ -1,0 +1,3 @@
+EXPECT: the complete prose inventory of the revision 5 frozen tree is recomputable from git, counts and digest are closed in three places, and every inventory record is present with its recorded multiplicity in the revision 6 tree and in REV
+OBSERVED: total=3200 md=1554 criteria=1646 digest=a95c667723887899 distinct=3166 bad=0
+RESULT: C39 PASS

@@ -1,0 +1,3 @@
+EXPECT: the revision 6 commit, the revision 6 verification report commit and sha256, and the revision 6 checker/freeze sha256 are immutable ancestors recorded in freeze and criteria; every checker function or module constant that changed is declared with before/after sha256
+OBSERVED: anchors=5 bad=0
+RESULT: C48 PASS

@@ -1,0 +1,3 @@
+EXPECT: no hardcoded 'CHECK <id> PASS' in the checker sources; every PASS log in this OUT has exactly one RESULT matching its filename plus EXPECT and OBSERVED; all other registered checks have a log
+OBSERVED: checker_sources=4 logs=47 bad=[]
+RESULT: C31 PASS

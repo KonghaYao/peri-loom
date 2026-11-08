@@ -1,0 +1,3 @@
+EXPECT: G0-2(a3): exactly one `-- prototypes/v1/platform` claim, count/paths equal git == platform_3; missing section is a failure
+OBSERVED: git=3 bad=[]
+RESULT: C09 PASS

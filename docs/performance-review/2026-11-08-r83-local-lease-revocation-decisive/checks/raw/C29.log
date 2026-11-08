@@ -1,0 +1,3 @@
+EXPECT: revision_3.numeric_authority is marked superseded and no live text references it (historical blocks only)
+OBSERVED: historical hits=9 bad=[]
+RESULT: C29 PASS

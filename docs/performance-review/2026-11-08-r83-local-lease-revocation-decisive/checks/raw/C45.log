@@ -1,0 +1,3 @@
+EXPECT: protocol.md, gate0.md and adversarial.md in REV are byte-identical to the revision 6 frozen tree, and the recorded pins equal the bytes of c87839eb
+OBSERVED: doc_pins=3 strict=revision_7
+RESULT: C45 PASS

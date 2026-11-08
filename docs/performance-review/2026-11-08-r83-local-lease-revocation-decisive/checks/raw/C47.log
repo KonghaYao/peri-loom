@@ -1,0 +1,3 @@
+EXPECT: every line of freeze.txt is a validated machine record, a blank line, a prose line that exists verbatim in the revision 5 or revision 6 frozen tree, or lies inside a declared block whose digest is pinned
+OBSERVED: lines=863 blocks=14 bad=0
+RESULT: C47 PASS

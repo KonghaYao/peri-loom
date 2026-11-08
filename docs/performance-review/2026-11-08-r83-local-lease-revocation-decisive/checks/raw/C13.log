@@ -1,0 +1,3 @@
+EXPECT: no detail.command anywhere in the scoped fields/docs; G0-2 counting premise has dropped==0
+OBSERVED: scanned 7 scopes; bad=[]
+RESULT: C13 PASS

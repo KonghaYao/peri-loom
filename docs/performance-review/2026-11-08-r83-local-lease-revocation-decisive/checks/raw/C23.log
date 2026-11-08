@@ -1,0 +1,3 @@
+EXPECT: what_is_in_flight lists 4 worker-side ValidateLease call sites plus runtime.rs:449, and drops the single-callsite claim
+OBSERVED: bad=[]
+RESULT: C23 PASS

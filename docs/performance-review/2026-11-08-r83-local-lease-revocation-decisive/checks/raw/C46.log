@@ -1,0 +1,3 @@
+EXPECT: criteria.json in REV equals the revision 6 criteria plus exactly the declared delta, every declared delta leaf matches its recorded before/after sha256, no protected path changed, clauses and pins are monotone, and revision_7 has the closed shape
+OBSERVED: changed=58 delta=10 outside=10 bad=0
+RESULT: C46 PASS

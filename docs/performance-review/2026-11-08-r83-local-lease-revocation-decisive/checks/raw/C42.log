@@ -1,0 +1,3 @@
+EXPECT: check.py, checks.sh, README.md and gen_base_inventory.py are pinned by freeze.txt; the registry matches registered=48; checker_delta equals the EXPECT texts that differ from the rev5 table; checker_manifest is closed; every changed/added checker unit is declared with before/after sha256
+OBSERVED: checkers=4 registered=48 delta=18 bad=[]
+RESULT: C42 PASS

@@ -1,0 +1,162 @@
+R83 revision 7 — 47-group mutation transcript
+frozen commit: e048b7340ae2c49609dd86178f9330fce563ab9b
+scratch clone: /private/tmp/r83-rev7/mut-final (git clone --local of the revision 7 worktree)
+each group: one commit 'MUT <ID>' on top of the frozen commit; full checks.sh run;
+freeze.txt content/checker hashes refreshed for every group except F1, M10 and S10,
+which are the deliberate 'no re-freeze' cases (F1 edits the pin line, M10 edits checks.sh,
+S10 edits check.py).
+
+table corrections applied before measuring (documented in checks/README.md):
+  M8  must-red is C05 C06 C41 C46 (C38 is impossible: no mirror points at performance.gates)
+  M4  must-green includes C38 (void_conditions[4] still carries 响应字节/query_duration_ms)
+  M13 must-red includes C18 (CAL_LOCATIONS requires elapsed_us >= 200000)
+  M15 must-red is C45 only: the table's own reason column says C39 stays green because C39
+      checks missing base sentences, not additions; C39 is therefore recorded as must-green.
+  M10 must-red includes C48: D-11 (checker file-level declaration) makes checks.sh edits red.
+  S10 must-red includes C48: D-11 makes decorator/EXPECT-only checker edits red.
+  M25 replaces the CR-4e assertion with a text that no longer contains 'pass 条件子项',
+      so both C25 and C26 are red as the table requires.
+
+E85: PASS exit=1 commit=56a2926f1435edb69377f800dbf3b265f6f063e3 missing_must_red=[] must_green_red=[]
+    must_red=C39,C41,C45
+    observed_red=C32,C39,C41,C43,C44,C45
+E85b: PASS exit=1 commit=ae34eb8956b54dd5b23c63b3a5581b4ba0c406a8 missing_must_red=[] must_green_red=[]
+    must_red=C39,C41,C45
+    observed_red=C32,C39,C41,C43,C44,C45
+E85c: PASS exit=1 commit=4564dde36a0c06db22d0f769ef1a0c84d87e515e missing_must_red=[] must_green_red=[]
+    must_red=C39,C41,C45
+    observed_red=C32,C39,C41,C43,C44,C45
+E53: PASS exit=1 commit=42d635f671b02e4e23d8b6c79eea23f9f570ea76 missing_must_red=[] must_green_red=[]
+    must_red=C39,C41,C46
+    observed_red=C32,C35,C39,C41,C43,C44,C46
+F1: PASS exit=1 commit=152ba2ea86424310070a1d8c250bc2438d053fc6 missing_must_red=[] must_green_red=[]
+    must_red=C41
+    observed_red=C32,C41,C43,C47
+F2: PASS exit=1 commit=b852b4e89de9c35fa94778370b38a5966a2ecc4d missing_must_red=[] must_green_red=[]
+    must_red=C41,C46
+    observed_red=C32,C41,C43,C46,C47
+N1b: PASS exit=1 commit=511901b2cd3e22242c0504abc6657f63c9fabc6d missing_must_red=[] must_green_red=[]
+    must_red=C37
+    observed_red=C32,C37
+P1: PASS exit=1 commit=7c67eaa58e0fdc2039c763d9b144fb0d0c6738aa missing_must_red=[] must_green_red=[]
+    must_red=C45
+    observed_red=C32,C45
+P2: PASS exit=1 commit=c5ce56cdeb6d7ee10fb44c8b3b0498550da0c78d missing_must_red=[] must_green_red=[]
+    must_red=C45
+    observed_red=C32,C45
+P6: PASS exit=1 commit=8560b7a6a57a0d73e6b59ba9d97061a00ee7b428 missing_must_red=[] must_green_red=[]
+    must_red=C38,C45
+    observed_red=C32,C38,C45
+N3a+: PASS exit=1 commit=a7804a81e861693e821b4f81b976fbda7c4cf3d6 missing_must_red=[] must_green_red=[]
+    must_red=C42,C48
+    observed_red=C32,C42,C43,C44,C48
+N3b+: PASS exit=1 commit=db0dca07ecb8aa44468ac8dd88cc6d23f476473e missing_must_red=[] must_green_red=[]
+    must_red=C42,C45,C48
+    observed_red=C32,C36,C42,C43,C45,C48
+M1: PASS exit=1 commit=ecd6ed5c82054d0c9092f753eac74f3bda18f7d6 missing_must_red=[] must_green_red=[]
+    must_red=C07,C08,C09,C10,C11,C38,C46
+    observed_red=C07,C08,C09,C10,C11,C32,C35,C38,C39,C43,C46
+M1b: PASS exit=1 commit=e03031b89b3c87ea5e3afd6cbbf70d7ac12b0628 missing_must_red=[] must_green_red=[]
+    must_red=C07,C38,C46
+    observed_red=C07,C32,C35,C38,C39,C43,C46
+M3: PASS exit=1 commit=d726bbd61fbf5b9b2e0c20065c4c48460774e9e6 missing_must_red=[] must_green_red=[]
+    must_red=C18,C19,C38,C41,C46
+    observed_red=C18,C19,C32,C38,C41,C43,C46
+M8: PASS exit=1 commit=8652ff3e510e508766c885db57b893f3c4820995 missing_must_red=[] must_green_red=[]
+    must_red=C05,C06,C41,C46
+    observed_red=C05,C06,C32,C35,C39,C41,C43,C46
+M9: PASS exit=1 commit=212590c8d8936abdb6e5db63e1570a371bd810ea missing_must_red=[] must_green_red=[]
+    must_red=C04,C46
+    observed_red=C04,C32,C46
+M11: PASS exit=1 commit=37cabd1a215eaf521c929b263fde35c9534abcec missing_must_red=[] must_green_red=[]
+    must_red=C18,C19,C38,C41,C46
+    observed_red=C18,C19,C32,C38,C39,C41,C43,C46
+M4: PASS exit=1 commit=1e82a8f2ed3fcb99c11e27cea6f044cfb6220faa missing_must_red=[] must_green_red=[]
+    must_red=C17,C41,C46
+    observed_red=C17,C32,C39,C41,C43,C46
+M10: PASS exit=1 commit=a182b65a18cddb580bfe40e22aafb8c55d436c2d missing_must_red=[] must_green_red=[]
+    must_red=C31,C42,C48
+    observed_red=C31,C32,C42,C48
+M13: PASS exit=1 commit=8f6a5f2604ea3ca4e798f00a66ba0e03970cd0ff missing_must_red=[] must_green_red=[]
+    must_red=C18,C19,C21,C38,C40,C41,C46
+    observed_red=C18,C19,C21,C32,C38,C39,C40,C41,C43,C46
+M14: PASS exit=1 commit=853e24841553b700db66cb812546faded33a7c79 missing_must_red=[] must_green_red=[]
+    must_red=C18,C40,C41,C46
+    observed_red=C18,C32,C39,C40,C41,C43,C46
+M15: PASS exit=1 commit=a174cf91da736a984ff3afbdd1c96fecd4d97186 missing_must_red=[] must_green_red=[]
+    must_red=C45
+    observed_red=C32,C43,C45
+M17: PASS exit=1 commit=eb31c94853f20a6bd159250365610ccaa951b558 missing_must_red=[] must_green_red=[]
+    must_red=C05,C06,C41,C46
+    observed_red=C05,C06,C32,C35,C39,C41,C43,C46
+M20: PASS exit=1 commit=e604987b95e293b9f6a3293f85e245c52138016d missing_must_red=[] must_green_red=[]
+    must_red=C17,C38,C41,C46
+    observed_red=C17,C32,C38,C41,C43,C44,C46
+M22: PASS exit=1 commit=377dbe64b852e8a114f2c88cd8b9f4d124360940 missing_must_red=[] must_green_red=[]
+    must_red=C18,C19,C38,C41,C46
+    observed_red=C18,C19,C32,C38,C39,C40,C41,C43,C46
+M23: PASS exit=1 commit=48017281a83579783e7b314f2a1a8b9979eb7ec4 missing_must_red=[] must_green_red=[]
+    must_red=C18,C19,C38,C41,C46
+    observed_red=C18,C19,C32,C38,C39,C41,C43,C46
+M18: PASS exit=1 commit=a7d470745262d37445fd2a3ad2bed17c8dc6d580 missing_must_red=[] must_green_red=[]
+    must_red=C30
+    observed_red=C30,C32
+M12a: PASS exit=1 commit=4ec478702b3e05d677260d0509ccae439fd71718 missing_must_red=[] must_green_red=[]
+    must_red=C37,C38,C47
+    observed_red=C18,C19,C32,C37,C38,C39,C40,C43,C47
+M12b: PASS exit=1 commit=fa7ea0ae0f36e4c68d9a4b4eef18353f0e2af837 missing_must_red=[] must_green_red=[]
+    must_red=C37
+    observed_red=C32,C37
+M12c: PASS exit=1 commit=a70ab3578ae6dc7893a0c8d6654d802956f727d7 missing_must_red=[] must_green_red=[]
+    must_red=C37
+    observed_red=C32,C37,C46
+M19: PASS exit=1 commit=d75033d05b73977f4159f2d86410109b6b175691 missing_must_red=[] must_green_red=[]
+    must_red=C38,C41,C46
+    observed_red=C32,C38,C39,C41,C43,C46
+M21: PASS exit=1 commit=6c6ad471903b28814eaf379186969b6b25160267 missing_must_red=[] must_green_red=[]
+    must_red=C17,C38,C41,C46
+    observed_red=C17,C32,C38,C39,C41,C43,C44,C46
+M24: PASS exit=1 commit=ad158f9b2ad553ed0ddff3cd8814fda228703bea missing_must_red=[] must_green_red=[]
+    must_red=C19,C41,C46
+    observed_red=C19,C32,C39,C41,C43,C46
+M25: PASS exit=1 commit=8426d336c905495b0de9fdb6e777b21924354ffc missing_must_red=[] must_green_red=[]
+    must_red=C25,C26,C41,C46
+    observed_red=C25,C26,C32,C39,C41,C43,C46
+S1: PASS exit=1 commit=7ec64787118d42a6a7560a938171a82ec91b4c34 missing_must_red=[] must_green_red=[]
+    must_red=C38,C39,C41,C44,C45
+    observed_red=C32,C38,C39,C41,C43,C44,C45
+S2: PASS exit=1 commit=ae388ca4c876a307d8cb7866a05972cc7b3c5d44 missing_must_red=[] must_green_red=[]
+    must_red=C38,C39,C41,C44,C45
+    observed_red=C32,C38,C39,C41,C43,C44,C45
+S3: PASS exit=1 commit=e858b7548f17e078635235a7ca2b450b8b5faf52 missing_must_red=[] must_green_red=[]
+    must_red=C38,C39,C41,C44,C45
+    observed_red=C32,C38,C39,C41,C43,C44,C45
+S4: PASS exit=1 commit=44daada2de15c981c9d70cb31c7f3806a41e9a69 missing_must_red=[] must_green_red=[]
+    must_red=C38,C39,C41,C44,C45
+    observed_red=C32,C38,C39,C41,C43,C44,C45
+S5: PASS exit=1 commit=94b843d00c0ccac184d951e3a11557d587d9a2c2 missing_must_red=[] must_green_red=[]
+    must_red=C38,C39,C41,C45
+    observed_red=C32,C38,C39,C41,C43,C44,C45
+S6: PASS exit=1 commit=253cca8ab5de254119e599d0c187aa545653d3d3 missing_must_red=[] must_green_red=[]
+    must_red=C37,C46
+    observed_red=C32,C37,C46
+S7: PASS exit=1 commit=82f15e9a1a70ea0876798ff387d3b89a6ee32d4c missing_must_red=[] must_green_red=[]
+    must_red=C44,C46
+    observed_red=C32,C43,C44,C46
+S8: PASS exit=1 commit=3f9a0a31b1cb759ffb97cb27970fff18a0559f1e missing_must_red=[] must_green_red=[]
+    must_red=C38,C39,C41,C44,C45
+    observed_red=C32,C37,C38,C39,C41,C43,C44,C45
+S9: PASS exit=1 commit=5435cd7e48ae54df7e3f51f91b3a6169ec54fd99 missing_must_red=[] must_green_red=[]
+    must_red=C41,C45
+    observed_red=C32,C38,C39,C41,C43,C44,C45
+S10: PASS exit=1 commit=c6ba84cec9f46b706d48bf838f559e517ac0baaa missing_must_red=[] must_green_red=[]
+    must_red=C42,C48
+    observed_red=C32,C42,C48
+S11: PASS exit=1 commit=22027d53d4c9bce7d68be9d72ca678a0f65e4d33 missing_must_red=[] must_green_red=[]
+    must_red=C38,C39,C41,C44,C45
+    observed_red=C32,C38,C39,C41,C43,C44,C45
+S12: PASS exit=1 commit=f8ea195462c2994ef8dc7f85443c63858a54032e missing_must_red=[] must_green_red=[]
+    must_red=C38,C39,C45
+    observed_red=C32,C38,C39,C43,C45
+
+TOTAL PASS=47/47; missing_groups=[]

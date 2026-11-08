@@ -1,0 +1,3 @@
+EXPECT: revision_3.non_blocking has 13 items N-1..N-13, each with issue and a legal status
+OBSERVED: bad=[]
+RESULT: C24 PASS

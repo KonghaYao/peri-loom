@@ -1,0 +1,3 @@
+EXPECT: the 59 threshold paths equal the frozen constant, their canonical [path,value] digest equals THRESHOLD_MANIFEST_SHA256, and criteria.revision_7 + freeze.txt carry the same digest
+OBSERVED: paths=59 digest=783239c021ebede3 bad=[]
+RESULT: C05 PASS

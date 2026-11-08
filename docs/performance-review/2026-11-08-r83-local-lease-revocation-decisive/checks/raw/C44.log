@@ -1,0 +1,3 @@
+EXPECT: each protected record's polarity token is present exactly once, belongs to its closed polarity lexicon, is not negated, and agrees with every witness
+OBSERVED: records=35 bad=0
+RESULT: C44 PASS
