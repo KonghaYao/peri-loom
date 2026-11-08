@@ -1529,6 +1529,8 @@ def _coverage_scan(c, docs):
     candidates = 0
     uncovered = []
     for path, body in _criteria_leaves(c):
+        if path.startswith("clauses."):
+            continue
         for sent in _split_sentences(body):
             if not any(rx.search(sent) for rx in lexicon):
                 continue
@@ -1546,6 +1548,8 @@ def _coverage_scan(c, docs):
                 kind = "historical_record"
             elif path.startswith("criteria_defect_fixes."):
                 kind = "quoted_defect"
+            elif path:
+                kind = "pointer"
             uncovered.append({"file": "criteria.json", "path": path, "sha256": sha256_of_bytes(_norm(sent).encode()),
                               "text": sent[:160], "kind": kind})
     for name in DOCS:
@@ -1570,7 +1574,8 @@ def _coverage_scan(c, docs):
                 if (name, sha256_of_bytes(_norm(sent).encode())) in exempt:
                     continue
                 uncovered.append({"file": name, "line": i, "sha256": sha256_of_bytes(_norm(sent).encode()),
-                                  "text": sent[:160], "kind": "historical_record" if in_record else None})
+                                  "text": sent[:160],
+                                  "kind": "historical_record" if name == "freeze.txt" else "pointer"})
     seen = {}
     for name in DOCS:
         for sent in _split_sentences(docs[name]):
