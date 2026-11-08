@@ -1,0 +1,235 @@
+R82 判据冻结清单
+
+round=R82
+base_commit=5f811433645010a352444c1101f255721a873c5e
+candidate_commit=e5607b143ec2101628c7972a680a6362c9869965
+candidate_parent=5f811433645010a352444c1101f255721a873c5e
+candidate_patch_id=5d3d37c9ebe1c80dd79cdd6786f54063703635b5
+r80_original_branch=fix/r80-local-lease-revocation
+r80_original_commit=d8f6e20ab742d9146a926ce7709e2a339f1dc9db（必须保持不动）
+
+frozen_at_utc=2026-11-08T06:43:50Z
+frozen_by=执行（execution）agent，docs-only 提交
+
+criteria.json    sha256=fc70e8ff6f0d2bf1c985ef47225ff00c0d3830b5cebb671d389694e5450c96a4  lines=1050  bytes=70852
+protocol.md      sha256=579c6fbdbe932d136561ded74232d33c5af7164c1fce08b4de62df94d0a204cd  lines=266   bytes=14178
+gate0.md         sha256=51560eec25ca6d838954107c6431d375ac1314ea8cec277fe9164ebfcd095a2f  lines=283   bytes=12491
+adversarial.md   sha256=0f7d1848a43bf2e045e12c4e1e3e5e0853ab63a5fbb18fde54ca0393aa33b20a  lines=307   bytes=20101
+
+measurement_legs_at_freeze=0
+performance_legs_started=false
+gate0_started=false
+
+关于 freeze.txt 自身：文件不能包含自身哈希，因此本文件不列出自己的 sha256 / 行数 / 字节数；
+freeze.txt 的 sha256 由协调者与验证者独立回查（与 R80/R81 同一处理方式）。
+
+================================================================================
+一、本轮判据的构造来源
+================================================================================
+
+1. correctness 的期望逐条按 D3 的可达性调查调整；调整点全部写在
+   criteria.json 的 correctness.adversarial_matrix.items[].layer /
+   e2e_reachability_note、correctness.crash_recovery.items[].redefinition /
+   unverified_sub_item，以及 known_gaps.KG-3/KG-4/KG-5/KG-6。
+2. performance 的三臂定义、场景、样本量、腿序、门禁、retention 公式逐条沿用 R80 冻结的
+   criteria.json（R80 从未执行这三臂）；本轮不重新设计，只补 NOT_PROVEN 的触发条件与
+   session_moved 的 void 口径。
+3. 用户授权原文（D6）写入 criteria.json 的 user_authorization 与 protocol.md §9。
+4. 未新增任何指标代码（D1）；Gate 0 的全部租约复核类计数取自 PERI_NATIVE_GATE_TRACE=1 的
+   stderr trace，配合既有 PERI_DIAG_RPC_LINK 诊断与行为观测。该限制与补救方式写在
+   criteria.json 的 correctness.gate0.instrumentation_policy 与 known_gaps.KG-2。
+
+================================================================================
+二、已检查的潜在冲突及裁定（D7）
+================================================================================
+
+逐条检查的对象是「同一期望在两处文件/两处表述里可能被读出两种意思」的地方。R81 因
+adversarial.md 与 criteria.json 对「整包 error 帧 / 流内 step_error」给出互斥读法而判 PARTIAL，
+本轮按同一路径自查。
+
+SC-1  撤销后首次拒绝是 502 还是 503
+      裁定：不是二选一。由 worker 返回文本唯一决定（criteria.json 的
+      classification_matrix）：unknown worker session → 502 upstream_rejected；
+      local ownership revoked or detached → 503 sql_unavailable。该表是函数不是集合，
+      不存在「两种都算过」的读法。503 对 unknown worker session 的覆盖需要 R81（PARTIAL、
+      未合入），列为 known_gaps.KG-1，明确不得作为本轮门槛。
+      落点：criteria.json correctness.adversarial_matrix.classification_matrix；
+            adversarial.md §1。
+
+SC-2  整包 error 帧 vs 流内 step_error（R81 的 PARTIAL 成因）
+      裁定：AM-11 只有一种通过读法 —— HTTP 200 + 流内 error 帧 + 撤销后 0 新行。
+      整包 error 帧不计通过；连接被直接切断而无 error 帧判 FAIL。
+      落点：criteria.json AM-11.single_reading_note；adversarial.md §0 与 AM-11。
+
+SC-3  correctness 与 performance 的 applicable 是否都能为 true
+      裁定：都能，且本轮都为 true。两个子判决独立计算，合成规则见 verdict.round_rules；
+      NOT_PROVEN 与 PARTIAL 都不得汇总成 PASS。
+      落点：criteria.json correctness.applicable / performance.applicable / verdict。
+
+SC-4  H1 标 primary=false 却仍有门禁
+      裁定：primary=false 只表示它不承担本轮主结论，不表示它是报告项；H1 保留
+      non_inferiority_h1（CI 上界放宽到 1.25，因 5 样本/腿）。已在 scenarios.note 与
+      gates 两处写明，不构成第二种读法。
+      落点：criteria.json performance.scenarios[H1].note / gates.non_inferiority_h1。
+
+SC-5  AM-9 应记 PASS 还是 PARTIAL（R80 的三处记录互相矛盾）
+      裁定：以信号完整性为准。全部命名信号采集到且为 0 → PASS；任一未采集 →
+      PARTIAL（reporting gap），且阻止 correctness=PASS。禁止同一项在不同文件里一处 PASS
+      一处 PARTIAL。
+      落点：criteria.json AM-9.status_rule；adversarial.md §0 与 AM-9。
+
+SC-6  CR-1 要求 launcher-stop clean 还是 unclean（R80 的判据缺陷）
+      裁定：统一为 unclean 且 reason 含 exited without a clean proof（正面断言）。
+      恢复能力由独立的 CR-1r 承担，两者互不改写。
+      落点：criteria.json crash_recovery.CR-1 + CR-1r；adversarial.md §4。
+
+SC-7  CR-3 要求「不隔离」还是接受「隔离」（R80 的判据缺陷）
+      裁定：统一为「隔离发生 + 只能经受支持路径释放 + ownership marker 哈希不变」。
+      CR-3 不再出现「不隔离」或「clean start 允许」的表述。
+      作用域说明：AM-1/AM-2/AM-10/AM-11 的「不隔离」指撤销后那条语句被派发前拒绝、
+      不得由复核判定引入隔离；CR-3 指崩溃后 pending open 触发既有启动隔离。两者作用域
+      不同，不冲突，任何一处都不得混读。同理 protocol.md §4 第 8 步的「launcher-stop 必须
+      clean」只适用于性能腿，崩溃恢复用例必须 unclean（见 SC-6）。
+      落点：criteria.json crash_recovery.CR-3.redefinition / self_consistency.SC-7；
+            adversarial.md §0 与 CR-3；protocol.md §4 第 8 步。
+
+SC-8  AM-4 的「无会话丢失」在 E2E 不可满足
+      裁定：AM-4 只在 Rust harness（FakeClock）层判定；E2E 只保留
+      「观测到 409 session_moved → 按 void 作废该腿」。这是冻结时写明的可达层，
+      不是事后降级。
+      落点：criteria.json AM-4.layer / e2e_reachability_note；known_gaps.KG-3。
+
+SC-9  void 条件里 session_moved 的「本场景不应出现时」模糊限定（R80 原文）
+      裁定：去掉模糊限定。任何腿出现 409 session_moved 即作废并重跑，不区分场景；
+      作废与重跑次数必须如实报告，不得静默丢弃。
+      落点：criteria.json performance.void_conditions 第 2 项；protocol.md §8。
+
+SC-10 重跑上限是否构成额外加严
+      裁定：这是本轮执行者自行加入的约束（不是协调者指令，也不是沿用的 R80 口径）：
+      同一 (scenario, arm, round) 槽位最多 2 次重跑，第 3 次仍作废则判 NOT_PROVEN
+      （void_exhausted）。理由：无限重跑等于 p-hacking。该约束在冻结前写入，特此标注为
+      本地决定，便于协调者复核与推翻。
+      落点：criteria.json performance.verdict_rules.retest_rule / NOT_PROVEN_triggers；
+            protocol.md §8。
+
+SC-11 PERI_DIAG_RPC_LINK 是否违反「计数一律走 trace」（D1）
+      裁定：不违反。D1 禁止的是新增指标代码；PERI_DIAG_RPC_LINK 是既有诊断 sink，
+      不是新增计数。它在判据中明确标注为「既有诊断」，只作第二条腿（第一条腿是 trace
+      自带字段），且必须在计时窗口内关闭。
+      落点：criteria.json G0-2.instrument 与 instrumentation_policy；
+            gate0.md §0.2 / §0.3；protocol.md §2。
+
+SC-12 base worker/platform 二进制是否参与 A/C/F
+      裁定：不参与。A/C/F 三臂共用候选二进制；base 二进制只用于 G0-5 对照与身份核验。
+      把 base 二进制放进 A/C/F 腿即作废该腿。
+      落点：criteria.json identity / performance.arm_environment_rules；
+            protocol.md §1。
+
+SC-13 「检测上界 ≤ 2 s」与 G0-1 的间隔区间是否同一口径
+      裁定：是。抖动只向下且下一次 due 在本次 pass 结束后计算，故
+      gap ∈ [0.80×interval − 25 ms, interval + min(interval,500 ms) + 100 ms]，
+      interval=1000 时 [775, 1600] ms；文档统一写「检测上界 ≤ 2×interval = 2 s」，
+      不再出现别的计时口径。
+      落点：criteria.json G0-1.assert；gate0.md §0.5 / G0-1。
+
+SC-14 「测量腿 = 0」与 Gate 0 是否冲突
+      裁定：不冲突。measurement_legs=0 指 A/C/F 性能腿为 0；Gate 0 在冻结之后、
+      performance 之前执行，不是性能测量，其绝对数值不得作为性能结论。
+      落点：本文件 measurement_legs_at_freeze / gate0_started / performance_legs_started；
+            gate0.md 末节。
+
+SC-15 T1–T6 的可达性
+      裁定：本仓库只存在 T1–T4（session_validation_adversarial.rs:8/10/14/17），
+      T5/T6 全仓 0 命中。不虚构，逐条标为 Rust harness 层可达。
+      落点：criteria.json correctness.carried_over；adversarial.md §5；known_gaps.KG-11。
+
+================================================================================
+三、冻结时确认的候选事实（从 e5607b14 复核，非照抄协调者）
+================================================================================
+
+1. patch-id：e5607b14 与 d8f6e20a 均为 5d3d37c9ebe1c80dd79cdd6786f54063703635b5；
+   e5607b14 的父提交是 5f811433。属纯 rebase 重放。
+   diffstat：12 files changed, 1511 insertions(+), 12 deletions(-)。
+
+2. 开关一 PERI_LEASE_REVALIDATE_INTERVAL_MS：
+   默认 1000；0 = 精确关闭（返回 None，watchdog 不跑 pass）；合法区间 [50, 30000]；
+   越界与非整数在 worker 启动前报错。出处：
+   src/ownership/runtime.rs:28-30（常量）、:45-63（解析）、:65-79（OnceLock 只读一次）、
+   src/worker_rpc/server.rs:190-192（watchdog 启动前解析）。
+
+3. 开关二 PERI_SESSION_VALIDATION_LOCAL：
+   只有字面量 "0" 关闭本地校验并恢复 authority 往返；未设置 / "1" / 其他任意值都保持本地校验。
+   出处：src/ownership/provider.rs:23-36。
+
+4. dev.py 转发：experimental_environment() 在 :999 增加 worker 参数；:1022 的白名单加入
+   PERI_SESSION_VALIDATION_LOCAL 与 PERI_LEASE_REVALIDATE_INTERVAL_MS（仅 worker=True 时）；
+   :3293 的 worker 启动传 worker=True。authority 与 platform 不转发。
+   PERI_NATIVE_GATE_TRACE 由 :980 显式设置给 worker。
+
+5. trace 精确文本（逐字）：
+   NATIVE_LEASE_REVALIDATE pass=<u64> interval_ms=<u64> polled=<u64> skipped=<u64> ok=<u64> revoked=<u64> mismatch=<u64> errors=<u64> elapsed_us=<u128>
+   出处 src/ownership/runtime.rs:517-523，受 PERI_NATIVE_GATE_TRACE=1 控制。
+   逐库行：
+   level=warn event=lease_revalidation outcome=revoked database=<tenant>/<database> reason=<redeemed|superseded>  （:503-506）
+   level=warn event=lease_revalidation outcome=error database=<tenant>/<database> error=<...>                （:550-555）
+   level=info event=lease_revalidation outcome=recovered databases=<n>                                      （:559-562）
+   level=error event=lease_revalidation outcome=pass_failed reason=<...>  （src/worker_rpc/server.rs:247-251）
+   注意：reason 的取值是 redeemed / superseded（redeemed 是代码里的原文，不是笔误改写）。
+
+6. 没有租约复核/撤销的计数型指标：
+   grep -rn revalidat prototypes/v1/src/metrics.rs prototypes/v1/src/work_metrics/ = 0 命中；
+   src/ownership/runtime.rs 的 revalidation_failures 是内存 ledger，不导出到 metrics；
+   平台 /v1/metrics 与 worker get_metrics 的键集均无相关键。
+   证据：本次检索命令与输出已记录在工作日志；G0-8 会在执行时重跑并落盘。
+
+7. 二进制 sha256（构建产物，非测量）：
+   peri-platform-r82-cand  043b81d0ed2990ed6ac706f77be502e654df922e8418f90cb3d0fd4df64e1feb
+   worker-r82-cand         29c6245931cfb2be412fd9bd2b9733fb241a7b82de6197af05ebdc83af25faac
+   peri-platform-base      722785f4319cbb9cdc54c7f2093a3eae79fb1980ed92be0671b27d7e3a5e382e
+   worker-base             7e341db3b6f195a55ab43f592bf1c4d76fdeef163312a84679839b9f67e00457
+   peri-platform-{base,cand}-novcs 同为
+                           a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560
+   strings 交叉核验：
+   worker-base               lease_revalidation=0、PERI_LEASE_REVALIDATE_INTERVAL_MS=0
+   worker-r82-cand           lease_revalidation=4、PERI_LEASE_REVALIDATE_INTERVAL_MS=3、NATIVE_LEASE_REVALIDATE=1
+   peri-platform-r82-cand    PERI_LEASE_REVALIDATE_INTERVAL_MS=0（该开关只属于 worker）
+
+8. 指标键名（执行时需按此解析，均已核）：
+   平台 /v1/metrics：result.deferred_session_close.{pending,pending_max,maximum,
+   per_database_maximum,enqueued_total,inline_total,failed_total,retried_total,
+   unresolved_total,flushed_total,semantics}（session_close_deferred.go:403-413）；
+   result.deferred_durability.{pending,pending_max,maximum,enqueued_total,inline_total,
+   semantics}（durability_deferred.go:124-138）；result.operation_settle；result.audit。
+   worker POST /control get_metrics：result.retirement.{available,quarantined_databases,
+   retiring_databases,pending_statements,pending_io,retained_engines,retained_connections,
+   quarantine_tombstones,quarantined_live_databases,native_instances,instances,sampling,
+   sampled_after_us}（runtime/health.rs:13-95）；result.ownership_failures（按设计为空）。
+
+================================================================================
+四、不可达 / 降层清单（只报事实，不含自行降级）
+================================================================================
+
+1. AM-4   E2E 不可达 → Rust harness（FakeClock）。原因：控制面 reconcileActive 用整 Binding
+          结构体相等推进 epoch，out-of-band renew 必然触发 epoch+1 re-grant，客户端只见
+          409 session_moved。E2E 仅保留「观测到 409 → void 该腿」。
+2. AM-6   E2E 不可达 → Rust harness（p4_remote_helpers）。原因：裸重启被既有恢复门拒绝
+          （dirty marker without a readiness record or stop proof），dev.py --recover 以
+          SQL 关闭模式启动无法执行读，dirty seal 不能被 --reconciled 接管。
+3. AM-12  后半不可达 → Go 单元（p6_verify_uncertain_test.go:95、
+          gateway_fenced_write_evidence_test.go:16-46）。原因：Go 侧没有 append_wal 门，
+          无法把本地失效卡在提交中间。
+4. CR-4e  「复核 pass 在途」→ UNVERIFIED。原因：无慢 authority 注入开关
+          （slow_diagnostics/ 只记录不加延迟；rpc_link.rs 的 begin 只有 ENABLED）。
+5. AM-7   quarantine 残余缺口（沿用 R80）：钉住现状，不闭合。
+6. KG-8   authority 重启后 authorized 为空的窗口（沿用 R80）：由控制面 re-grant 处置。
+7. KG-9   真实掉电 / 机器崩溃未测：只有进程级 SIGKILL/SIGSTOP 与确定性注入。
+8. KG-1   unknown worker session → 503 需要 R81（PARTIAL、未合入）：本轮不作为通过条件。
+
+================================================================================
+五、待协调者确认的执行者决定
+================================================================================
+
+E1. SC-10 的重跑上限（同一槽位最多 2 次重跑）是本轮执行者自行加入的约束（冻结前已写入，
+    便于协调者复核与推翻）。若协调者要求无上限重跑，必须在任何测量腿之前改写并重新冻结。
+E2. freeze.txt 不列出自身 sha256（文件不能包含自身哈希），沿用 R80/R81 的处理方式。
+E3. 本轮判据不包含「R81 已闭合」的任何断言；R81 的记录与判据文件本轮一律未触碰。
