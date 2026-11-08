@@ -299,7 +299,7 @@
   - 标定：起栈（`interval=1000`、`PERI_NATIVE_GATE_TRACE=1`、**恰好 1 个库** resident 且保持一个 SQL 会话打开）
     → 采样保真（20 次）→ 静默普查（platform SIGSTOP 5 s，只允许 `get_database_state`）→ 每个循环
     `kill -STOP` authority → 取 `Q0 == 0` → 采样至触发（循环 1 `Qn > 0`，循环 2–3 `Qn ≥ request_bytes`）→ 记录 `P_inc` → **保持 STOP** 直到该 pass 汇总行出现
-    （`polled == 1`、`errors >= 1`、`revoked == 0`、`elapsed_us >= 200000`）→ `kill -CONT` authority；3/3 命中；**标定阶段不执行 `kill -9`**。
+    （`pass > P_inc`、`polled == 1`、`errors >= 1`、`revoked == 0`、`elapsed_us >= 200000`）→ `kill -CONT` authority；3/3 命中；**标定阶段不执行 `kill -9`**。
   <!-- R83-CLAUSE:CR4E-CAL END -->
   <!-- R83-CLAUSE:CR4E-THR BEGIN -->
   - 标定阈值（唯一权威）：`polled == 1`、`errors >= 1`、`revoked == 0`、`elapsed_us >= 200000`；sink 事件 `command="get_database_state"`、`result ∈ {error_or_early_return, unwind}`、`duration_ns >= 200000000`。

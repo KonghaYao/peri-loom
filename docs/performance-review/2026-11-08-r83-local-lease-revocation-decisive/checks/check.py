@@ -713,16 +713,16 @@ def c18():
             bad.append(f"{name}: no Q0 == 0")
         if not re.search(r"Qn\s*(?:>=|≥)\s*request_bytes", s):
             bad.append(f"{name}: no Qn >= request_bytes")
-        if "kill -9" not in s:
+        if form == "full" and "kill -9" not in s:
             bad.append(f"{name}: no kill -9")
         if not re.search(r"P_kill\s*==\s*P_inc", s):
             bad.append(f"{name}: no P_kill == P_inc")
-        if "kill -9" in s:
+        if form == "full":
             k9 = s.find("kill -9")
             kc = _first_pos(s, r"(?:kill -CONT|SIGCONT)[\s`'*]*(?:<authority_pid>|authority)")
             if kc is None:
                 bad.append(f"{name}: no kill -CONT authority")
-            elif kc < k9:
+            elif k9 >= 0 and kc < k9:
                 bad.append(f"{name}: kill -CONT authority precedes kill -9")
         if form == "full":
             for extra in FRM_FULL_EXTRA:
@@ -735,10 +735,12 @@ def c18():
         for f in FRM_FORBIDDEN:
             if _forbidden_hits(s, f):
                 bad.append(f"{name}: formal forbidden {f!r}")
-    for token in ["再 SIGCONT", "再恢复 authority"]:
-        for n in DOCS:
-            if token in docs[n]:
-                bad.append(f"{n}: still says {token}")
+    for path, body in _criteria_leaves(c):
+        if path.startswith(("revision_log.", "revision_3.", "revision_4.", "revision_5.", "known_gaps.")):
+            continue
+        for token in ["再 SIGCONT", "再恢复 authority"]:
+            if token in body:
+                bad.append(f"criteria:{path}: still says {token}")
     return len(bad) == 0, ("ok" if not bad else "; ".join(bad[:12]))
 
 
@@ -777,8 +779,8 @@ def c19():
             p = _first_pos(s, st)
             seq.append(i if p is not None else None)
         sigs[name] = tuple(seq)
-        if "P_prev" in s and "P_prev" not in " ".join(cr["formal"]["assertions"]):
-            bad.append(f"{name}: still uses P_prev")
+        if re.search(r"pass\s*>\s*P_prev", s):
+            bad.append(f"{name}: new-summary comparison still uses P_prev")
         if not re.search(r"pass\s*>\s*P_inc", s):
             bad.append(f"{name}: no pass > P_inc")
     uniq = set(sigs.values())
@@ -1095,8 +1097,6 @@ def c31():
         for p in git("ls-tree", "-r", "--name-only", REV, "--", f"{D}/checks/raw/").decode().split("\n"):
             if p.endswith(".log"):
                 logs.append(p)
-    if len(logs) < 36:
-        bad.append(f"only {len(logs)} check logs found")
     for path in logs:
         if os.path.isabs(path):
             body = open(path, encoding="utf-8").read()

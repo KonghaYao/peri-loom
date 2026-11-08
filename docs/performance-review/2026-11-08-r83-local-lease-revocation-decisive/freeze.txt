@@ -19,10 +19,10 @@ revision_reason=independent verification of revision 4 FAIL (2 blockers + 4 chec
 frozen_at_utc=2026-11-08T11:12:35Z
 frozen_by=执行（execution）agent，docs-only 提交
 
-criteria.json    sha256=a7db6181ad63612e8a15e37a753b9276cf4844b8ad62a94d5cef7e9d5e1e5c9b  lines=3797  bytes=272229
+criteria.json    sha256=7370e06e2314c93e4375417b545eeb2085b9454b27b8a8bad285713ce4fb97b3  lines=3797  bytes=272257
 protocol.md      sha256=0709e166880dc0f3eb1a2f581b37b21a2573ff485d98a6c240ba9eca5d8a7289  lines=299  bytes=22567
 gate0.md      sha256=6e59ccd0a7981dbec45a884772919c9cb6c2397b444863404ffac30c25e98429  lines=284  bytes=19608
-adversarial.md      sha256=2f73a8b2b5161cc45c18b2ec6045ccbf0748e9ea4f6c1c95748ca91e79ff3ad5  lines=466  bytes=37336
+adversarial.md      sha256=10c81e715fec30460eb0a07b24103b06990fbd624091c63bcdd9fa07c4f0c08f  lines=466  bytes=37353
 
 report verification-revision4.md sha256=2e0dc0524d84bb72953a86912cd0dee889db117ba50414e8e35e0b8258f9c1d0 lines=1070 bytes=58102 status=committed
 expected_report_name=R83-verification-5.md
@@ -708,7 +708,8 @@ clause CR4E-FRM sha256=11d0bb905925a0e89a84e6d739abc9f6596c7fb6c528f1558518404e5
 clause CR4E-THR sha256=92e7c06a5dfa73219a2c0c10ecefdcc4ed20b54f955372cebffd937068a40be5 mirrors=8 files=adversarial.md,criteria.json,freeze.txt,protocol.md
 clause G02-DIFF sha256=61f2705471c8dc2d0debbbeb640a5d308fab335625e6927d7ff145bd5c5a5990 mirrors=5 files=criteria.json,freeze.txt,gate0.md
 clause UNV-CHAIN sha256=0cbeecafaff115f81958a551f3308440fd67b8de292afdd752be23f1a4cff928 mirrors=6 files=adversarial.md,criteria.json,freeze.txt,protocol.md
-clause VOID-FAIL sha256=326cea1df58d68406d6a03839c365e93c097fabaeb6d236bd6d6218385b56467 mirrors=8 files=criteria.json,freeze.txt,protocol.md
+clause VOID-FAIL sha256=326cea1df58d68406d6a03839c365e93c097fabaeb6d236bd6d6218385b56467 mirrors=10 files=criteria.json,freeze.txt,protocol.md
+
 镜像块用 `[R83-CLAUSE:<ID> BEGIN]` / `[R83-CLAUSE:<ID> END]` 标记；C38 逐块检查 steps/required/forbidden/counts/list_lengths。
 
 [R83-CLAUSE:G02-DIFF BEGIN]
