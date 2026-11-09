@@ -1,0 +1,24 @@
+# r84 revision 12 driver + harness manifest
+# every file the campaign actually executes, plus the one-shot scripts
+# verify with rev12/scripts/selfcheck.py, or recompute sha256 of each listed path
+# legs/LEDGER.jsonl is append-only evidence, not a driver; see check-pins.json
+# append_only_files
+# arm_selfcheck.py was removed in revision 12 (design §1.N7: it imports a module the
+# package does not ship, references a rule revision 11 does not contain, and no gate reads it)
+
+d8f35529361e361b63d503768c1e832042b35a1645d93d856987a9c90acd82b1  plan.txt  lines=86 bytes=3663
+f4ff2195c483fa33f23a8b0db146d44d37cc88aae9e72e85e1a0182363e907a1  scripts/aggregate.py  lines=1695 bytes=81715
+c5e9a4bba3c7aa2d1051286838fd0d13d9d8e043bae0794b33bec8bc53566036  scripts/check_invariants.py  lines=106 bytes=5450
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  scripts/harness/issue28/__init__.py  lines=0 bytes=0
+1e9c06695c6a2af750005caa5f50b7e484e3059f6a8980ddbbc3ef66a0eef121  scripts/harness/issue28/contract.py  lines=197 bytes=6780
+e67f55317b91424b27617a74f870587ad97c89b9f2d1029217550d0c55f63b61  scripts/harness/issue28/fixture.py  lines=224 bytes=8423
+38a87200f1cbf4bd7732696a70f8c0ceff75516fa0cf703f247f6677c4f4cc2d  scripts/harness/issue28/hrana.py  lines=1141 bytes=43755
+773d06d1c56a153a4724970f499e1ac4c2ba4c2793b8cc93d3ca4d7ef3c60800  scripts/harness/issue28/report.py  lines=333 bytes=14836
+499ad87f0d6264f8c387209fcc832204274058119604cd6fea0febacaec36676  scripts/harness/issue28/run.py  lines=312 bytes=12337
+67a2a366027a6cc5d839d34b331ebac53600684df8d5218109e96a80f7a3296f  scripts/harness/issue28/runner.py  lines=868 bytes=40115
+da4d8378780268bba105e2d73048bfc92c689e563985fba1162e50a1e693402f  scripts/leglib.py  lines=476 bytes=20345
+ed258279993954c14a4f29741fb64dd10c83fb68fef123eeffa7be395ab59907  scripts/legrun.py  lines=737 bytes=37969
+d02bd65580d0bc76e804ae53272ba2383a9aec72d82b1224a660ec8a3f51708f  scripts/plan.py  lines=103 bytes=4824
+4ddfd14910dbb3e61b37361d8bc3137865e75952bb87433de3c0a63d9d4c6a31  scripts/r84_campaign.py  lines=328 bytes=16871
+af2f9f16487dffaff407e2f0aca25d17ddb6ef99a357cee8f1ca6e2919df6e67  scripts/resource_check.py  lines=38 bytes=1210
+e7bfd2911590083a864c5d28ba58fd6a9fa45984014b74af4e215b4b7ec5aa6f  scripts/run_campaign.sh  lines=56 bytes=2339
