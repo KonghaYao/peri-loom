@@ -512,3 +512,36 @@ LEDGER/提交形态、以及是否对 B1 采样节奏或配额做判据层修正
 `legs/b1-json-pipeline-f-r1-{1,2}/`。
 
 **状态**：`open`（阻塞阶段 B 收尾）。
+
+---
+
+## D-19（追加更正，2026-11-09）
+
+**性质**：追加式更正。本节只补充登记事实，**不修改 D-18 及任何既有条目的原文**。
+
+**事实（本轮复核；`stageB-fail-analysis/drop-entry-verification.md` P2/P5/P7；`stageB-fail-analysis/corrigendum-1.md` COR-2/COR-3）**：
+
+- 共享 harness `scripts/perf-reliability/issue28/runner.py:538-541` 在 `spec.kind == "batch"` 时
+  无条件把 `outcome`/`error_code` 覆盖为 `mismatch`/`row_count_mismatch`（`runner.py:527-532` 先由
+  `failures[0]` 写入 `quota_exceeded` 与 `outcome="error"`）。该覆盖发生在驱动把记录交给
+  `legrun.py` 之前，使冻结 `criteria.json:1972`（`performance.void_conditions[1]`）的
+  「含 pipeline 内 quota_exceeded」子句**永远不可达**，尽管 `legs/scripts/legrun.py:536-538`
+  已实现该检查。
+- 因此三条 B1 腿（`b1-json-pipeline-c-r1-1`、`b1-json-pipeline-f-r1-1`、`b1-json-pipeline-f-r1-2`）
+  **本应全部 VOID**；实际只有 C 腿因 open 级整包 429（`legs/scripts/legrun.py:532-533`）被标 VOID。
+- 本条同时更正 D-18 第 489 行「它们恰好没有落进计时样本」一句：F 臂两条腿各有 19 条 mismatch，
+  计时内拒绝 **20 / 22** 条，拒绝**确实落进了计时样本**，只是以 step 级 `quota_exceeded` error entry
+  的形式存在、被 harness 覆盖成 `row_count_mismatch`。按追加-only 纪律，**不修改 D-18 原句**。
+- D-18 另写 C 腿 429 在「第 34 条计时样本」，raw 实为 `sample_index=35`（`duration_ms=149.70` 一致），
+  属 1-based/0-based 表述偏差，不影响判定。
+
+**影响**：B1 门在冻结判据下的腿级分类由「3 条 fail」更正为「3 条 void」；门级仍为 `NOT_PROVEN`
+（16 条冻结腿只跑了 3 条），rev8 仍不可合入。判据文本不改。
+
+**处置**：仪器的修复（`runner.py` 的 batch 分类顺序、`void_conditions[1]` 的可达性）在 rev9 处理；
+本轮只登记、不修改驱动（`scripts/perf-reliability/issue28/runner.py` 不在本轮授权范围内）。
+
+**引用**：`stageB-fail-analysis/corrigendum-1.md`（COR-2、COR-3）、
+`stageB-fail-analysis/drop-entry-verification.md`（P2、P5、P7）。
+
+**状态**：`open`（仪器修复待 rev9）。
