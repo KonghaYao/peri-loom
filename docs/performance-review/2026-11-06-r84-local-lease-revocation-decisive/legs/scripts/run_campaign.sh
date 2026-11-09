@@ -1,13 +1,19 @@
 #!/usr/bin/env bash
-# r84 performance campaign: run the frozen leg plan serially, one fresh stack per leg.
+# Refuse to run: this R83-era loop is NOT a legal r84 campaign runner.
 #
-# Usage:
-#   bash legs/scripts/run_campaign.sh            # full frozen plan
-#   bash legs/scripts/run_campaign.sh 3 12       # only plan lines 3..12 (1-based, header excluded)
+# It calls legrun.py directly with no stamp/scenario check, no legs/LEDGER.jsonl append and no
+# `r84-leg:` commit.  Using it produces 84 legs that V12 (criteria.json void_conditions_v84[1])
+# voids *after the fact* -- the missing ledger commits cannot be back-filled (protocol.md §3.2),
+# so the whole campaign would have to be re-run.
 #
-# Every leg: resource gate -> legrun.py (fresh run dir + fresh volume + re-seed + warm-up
-# outside the metrics window + timed pass + before/after snapshots + clean SIGTERM stop),
-# then a >= 2 s gap before the next leg.
+# The only legal entry point is:
+#   python3 legs/scripts/r84_campaign.py            # full 84-leg campaign
+#   python3 legs/scripts/r84_campaign.py --closing   # aggregate + evidence + r84-campaign commit
+# See also: never use checks/checks.sh (it speaks the R83 CLI and the r84 checker rejects it).
+echo "REFUSED: run_campaign.sh is the stale R83 runner and does not write the r84 LEDGER." >&2
+echo "Use: python3 legs/scripts/r84_campaign.py [--first N --last M] then --closing." >&2
+exit 2
+
 set -uo pipefail
 
 WT=/private/tmp/r84-construction/wt

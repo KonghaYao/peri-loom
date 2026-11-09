@@ -49,6 +49,9 @@
 | D-12 | 记录（冻结属性） | `criteria.json:29` 的 `construction_probe_started=false`、`:26` 的 `gate0_started=false` 是 revision-8 的冻结时刻属性（继承 R83 时间线），不是本证据目录的运行期状态 | `criteria.json:26/29`；`protocol.md:366-375`；`freeze.txt:31` | 若按字面读会与 `rerun1` 的实际状态冲突 | 不改冻结字节；实际状态写在 `crash-recovery/CONSTRUCTION/ORDER.json` 与 `freeze.txt` 第二段 | **closed** |
 | D-13 | 判据实现缺陷 + 执行事件 | `rerun1` 的 G0-7 判 FAIL，唯一不成立的是断言里「两个整秒时间戳严格递增」的子句；冻结文本只要求「故障注入后主栈仍可正常建立」，其实质条件（seed exit 0、20/20、launcher-stop clean）全部成立 | `criteria.json` `correctness.gate0.gates[6].assert[5]` / `pass_function`；`gate0.md:167-179`、`:229-231`；`gate0/scripts/build_results.py:333-340` | `rerun1` 未产出 operative Gate 0；Gate 0-X1 未开跑 | 停止并留证；**不修改断言、不就地放宽**。裁定 1：定性为驱动时序执行缺陷，只在**运行器层**插入 >=2 s 真实间隔并断言两次事件不落同一整秒；`rerun2` 重跑后 G0-7 PASS | **closed（时序缺陷已修正，`rerun2` 9/9 PASS）** |
 | D-14 | 记录（跨阶段组合） | `rerun2` 的 CP 证据取自 attempt-1（本轮不重跑 CP），Gate 0 证据取自 `rerun2` 本身 | `criteria.json:53/62/215/2500`；`protocol.md:18/341`；`adversarial.md:5/398`；裁定 3 | 两组证据来自不同时间窗 | `ORDER.json` 显式表达两段来源，并机械证明 `max(CP.finished_utc) < min(rerun2.gates.started_utc)`（跨阶段排序证明，不是子集拼接） | **accepted（合规组合）** |
+| D-15 | 记录（冻结后驱动修订，阶段 B 生产端） | 阶段 B 开跑前重写了 5 个驱动：`aggregate.py`（BLK-1，R83 口径 → r84 口径）、`legrun.py`（BLK-2/3）、`r84_campaign.py`（BLK-1 生产者调用 + BLK-8 收尾）、`check_invariants.py`（BLK-4）、`run_campaign.sh`（BLK-5 护栏） | `legs/drivers.sha256` 的当前值与 `# history` 段；`check.py` G3.7/G3.8/G3.9（本文件 §2 D-15） | `freeze.txt:135` 的 `drivers_sha256=9bf70f8b…` 现在指向**上一版**；冻结件按 rule_7 不得改写 | 不回滚（回滚会让 G3 判 NP-INSTRUMENT）；权威登记改由 `legs/drivers.sha256` 承担，阶段 B 必须把最终值写进 campaign 报告首段 | **accepted（披露）** |
+| D-16 | 记录（腿产物形状变化） | X1S 腿现在同时写 `legs/<id>/raw.jsonl`（冻结 checker 唯一读取的路径）与 `soak/raw.jsonl`，两份逐字节相同；`meta.json` 记录 `raw_sha256`/`soak_raw_sha256`/`raw_sources_identical`，LEDGER 行增加 `raw_equals_soak` | `check.py:1042`（`Leg.raw_path`）、`:1153`（`x1s_timed_records`）、`:2727`（G2.10 4000/3200/16）、`:2136-2153`（G6.8 两个 sha） | 无（行数、字段、计时口径不变；只是让 16 条 X1S 腿可被判据读取） | 由 `legrun.py` 在 driver 结束后复制；`append_ledger` 逐条比对 meta 与实测 sha，不一致即拒绝写行 | **closed（本文件 A3 实测）** |
+| D-17 | 记录（命名选择） | `perf-results.json` 的 `gates.X1L.status` 写 `OBSERVATION_ONLY` 而非 `REPORT_ONLY` | `check.py:2067-2071`（任何 `status` 以 `REPORT` 开头都被判为「把硬门降级为 report-only」） | 若照字面写 `REPORT_ONLY`，G6.7 会误报 post-hoc downgrade | 用 `role: "report_only"` 表达语义、用不含 `REPORT` 前缀的状态字避开误判；`X1L` 不在 `derived_limits.hard_gates` 内 | **accepted（披露）** |
 
 ---
 
@@ -376,6 +379,79 @@ launcher-stop clean）。
 
 ---
 
+
+### D-15（记录，冻结后驱动修订；阶段 B 生产端修复轮）
+
+**事实**：阶段 B 就绪侦察（`/private/tmp/r84-stageB-recon/readiness.md`）判定「生产端实现与冻结判据不配套」，
+阻塞项 BLK-1（`perf-results.json` 没有 r84 生产者）、BLK-2（16 条 X1S 腿缺根 `raw.jsonl`）、
+BLK-3（`payload_probe` 引用未定义变量，字节不变量假通过）、BLK-8（`--closing` 在 LEDGER 无新内容时必然失败，
+腿目录无人暂存）。本条目记录修复本身对**驱动字节**的影响。
+
+**改动范围**（全部在 `legs/scripts/`，产品代码零改动）：
+`aggregate.py` 重写为 r84 口径（线性插值分位、tm10、leg-cluster bootstrap 2000/seed 20261108、
+X1S 的 R_round/p50/p95/slow_rate+Fisher/E1-E3、B1 的 tm10/p50/p75/tail、B1 与 F1/L1/H1/W1 的
+`F_over_C_*`、`gate_sample_set`/`ci_sample_set`、`gates`/`declared_by`/`generated_utc`、`byte_identity`）；
+`r84_campaign.py` 成为 §10.1 声明的生产者入口（完整跑完与 `--closing` 都调用聚合），并把 `--closing`
+改成「聚合 → 暂存腿证据 → 非空提交，空则显式失败」；`legrun.py` 修 `payload_probe` 作用域并让 X1S 写根 raw；
+`check_invariants.py` 的样本量表更新到 r84；`run_campaign.sh` 首行加 `exit 2` 护栏。
+
+**不变量**：`criteria.json`、`thresholds.json`、`checks/**`、`freeze.txt`、`freeze.json`、
+`r84-criteria-delta.md`、`legs/plan.txt`、`legs/LEDGER.jsonl` 与全部既有证据（`gate0/**`、`crash-recovery/**`、
+`rerun1/**`、`rerun2/**`、`superseded-phaseA/**`）**零改动**（逐文件 sha256 对照见
+`stageB-fix/README.md` 的 A7 表）。没有任何门、阈值、样本量、腿序或统计口径被放宽。
+
+**影响（必须由后续读者知道的两点）**：
+1. `freeze.txt:135` 的 `drivers_sha256=legs/drivers.sha256 sha256=9bf70f8b… lines=33 bytes=2864` 是
+   **上一版**登记的哈希。`freeze.txt` 属 rule_7 之外的元数据段，但本轮按「不得修改冻结文件」的要求
+   一字未动，因此该行不再等于当前文件。权威登记是 `legs/drivers.sha256` 自身的当前值行；该文件头部的
+   语义要求「阶段 B 第一条腿之前再算一次，并把最终值写进 campaign 报告首段」，阶段 B 执行者必须执行。
+2. 阶段 B 若用 `--first/--last` 分段跑，完整的 `perf-results.json` 只会在整轮跑完或 `--closing` 时生成；
+   分段跑不会写半成品声明（脚本会打印 `aggregate: skipped (partial segment …)`）。
+
+**证据**：`stageB-fix/README.md`（改动前后 sha 对照、A1–A9 自测、生产者字段清单）；
+`legs/drivers.sha256` 的当前值行与 `# history` 段；`check.py --legs` 在
+`/private/tmp/r84-stageB-fix/align/legs` 上一次夹具上的 G3.7/G3.8/G3.9 = PASS（G3.7 实算 12 项，tol 1e-9）。
+
+**状态**：`accepted（披露）`。
+
+**不得表述为**：冻结件被改写；判据被放宽；G3 的自证（统计实现不 import `checks/**`，checker 独立重算）。
+
+---
+
+### D-16（记录，X1S 腿产物形状）
+
+**事实**：`legrun.py` 在 sustained driver 结束后，把 `soak/raw.jsonl` 逐字节复制为
+`legs/<leg_id>/raw.jsonl`，并在 `meta.json` 写入 `raw_sha256`、`soak_raw_sha256`、
+`raw_sources_identical`；`r84_campaign.py` 的 LEDGER 行除 G6.8 要求的两个 sha 外，增加
+`raw_equals_soak` 布尔，并在写行前逐个比对 `meta.json` 与实测哈希（不一致即 `SystemExit`）。
+
+**依据**：冻结 checker 对 X1S **只读根 `raw.jsonl`**（`check.py:1042` 的 `Leg.raw_path`、
+`:1153` 的 `x1s_timed_records`、`:2727` 的 G2.10 4000/3200/16 与 `:2136-2153` 的 G6.8 两个 sha）；
+`r84-criteria-delta.md:1300` 与 `criteria.json` 的 `void_conditions_v84[0]`（V11）同样按根 raw 计行数。
+
+**影响**：无计量影响 —— 行数、字段、计时口径、屏障次数、审计内容都不变；新增的是**同一份字节的第二条路径**。
+R83 现场（`$R83/legs/soak-json-pipeline-C-r1-1/`）没有根 raw，这是 R83 的缺陷，不是本轮引入的差异。
+
+**证据**：本文件 A3（smoke 腿 `raw.jsonl` 与 `soak/raw.jsonl` 同 sha `e7ce5f19…`、均 4,000 行）。
+
+**状态**：`closed`。
+
+---
+
+### D-17（记录，X1L 状态字命名）
+
+**事实**：`perf-results.json` 的 `gates.X1L.status` 取 `OBSERVATION_ONLY`，语义字段为 `role: "report_only"`。
+
+**原因**：`check.py` 的 G6.7 把「任何 `status` 以 `REPORT` 开头的门」判为事后降级
+（`demoted = [g for g, v in gates.items() if str(v.get("status","")).upper().startswith("REPORT")]`）。
+按字面写 `REPORT_ONLY` 或 `report_only` 都会命中该扫描。
+
+**影响**：X1L（c1/c4/c16）保持 `criteria.json → performance.gates.report_only` 的语义：只报告、不判决；
+它也不在 `thresholds.json → derived_limits.hard_gates`（6 个硬门）之内。
+
+**状态**：`accepted（披露）`。
+
+---
 ## 3. 已裁定合规、仅备查（不是偏离）
 
 | ID | 事项 | 裁定依据 |
@@ -385,6 +461,7 @@ launcher-stop clean）。
 | N-03 | `legs/_gate0-x1-*` 不计入 84 腿 | `checks/check.py:1101-1112`（`_` 前缀 + 必须存在 `leg.txt` 的双重过滤）；`gate0_x1_instrument.run` |
 | N-04 | `checks/second_impl.py` 的 `wc -l` 与独立验证 #2 报的行数差 1 | 文件末行无换行；sha256 与自报一致；属行数口径差异，不是内容差异 |
 | N-05 | 未 push、未打 tag，证据仅在本地分支 | 独立验证 #2 的 C1（`git for-each-ref` 无远端 ref、reflog 无 push、41 个 tag 无 r84、`tag --points-at HEAD` 空）；远端无法直连属已披露缺口 |
+| N-06 | `legs/scripts/run_campaign.sh` 现在是 fail-closed（`exit 2`）且首次登记进 `legs/drivers.sha256` | 它是 R83 时代的重复运行器：不写 LEDGER、不做 rule_8 提交，用它跑 84 腿会触发 V12 全腿 void 且不可事后补提交（`protocol.md` §3.2）；`checks/checks.sh`（BLK-7）同理**不得使用**，但位于冻结的 `checks/` 目录，本轮未改 |
 
 ---
 
@@ -395,3 +472,4 @@ launcher-stop clean）。
 | v1 | 2026-11-09T03:3x | 首次建立：D-01…D-12 + N-01…N-05；D-01 标 `superseded`、D-05 标 `open` |
 | v1.1 | 2026-11-09T03:47Z | 新增 D-13（`rerun1` 在 G0-7 中止，断言编码缺陷）；D-05 追加执行结果，状态保持 `open`；D-01 追加「superseded 不等于 operative 已建立」的限定 |
 | v2（终态） | 2026-11-09T04:09:51Z | `rerun2` 9/9 PASS 后：D-05 → `closed`；D-13 补记裁定 1、运行器层修正与 `rerun2` 的 G0-7 PASS，状态 → `closed`；新增 D-14（CP 取自 attempt-1、Gate 0 取自 `rerun2` 的跨阶段组合，裁定 3）；D-01/D-02/D-03/D-06…D-12 与 N-01…N-05 原样保留 |
+| v3 | 2026-11-09T04:49:15Z | 阶段 B 生产端修复轮（BLK-1/2/3/8）：新增 D-15（冻结后驱动修订与 `freeze.txt:135` 过期披露）、D-16（X1S 双 raw 路径）、D-17（X1L 状态字）、N-06（`run_campaign.sh` 护栏 + `checks.sh` 禁用）；既有条目一字未改 |

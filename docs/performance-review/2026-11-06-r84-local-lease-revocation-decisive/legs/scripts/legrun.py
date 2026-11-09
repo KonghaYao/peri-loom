@@ -17,6 +17,7 @@ import io
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -89,10 +90,32 @@ def mask_duration(body: bytes) -> bytes:
 
 def payload_probe(scenario: str, protocol: str, target, fixture, client: HranaClient,
                   samples: int = 3) -> dict:
-    """Cross-arm byte invariant: same response shape, `query_duration_ms` masked."""
-    spec = next((item for item in build_scenarios(fixture) if item.key == scenario), None)
+    """Cross-arm byte invariant: same response shape, the volatile fields masked.
+
+    ``scenario`` is the frozen r84 id; two of them carry a different harness key
+    (``X1L.ladder`` -> ``X1.concurrency``, ``X1S.c8-sustained`` -> ``SOAK.c8``).  The alias is
+    resolved **here** on purpose: the previous revision read an undefined local name, the
+    ``NameError`` was swallowed by the per-sample handler, ``distinct_masked`` stayed empty and
+    the ``byte_identity`` invariant read as vacuously true.  ``consistent`` is therefore now an
+    explicit tri-state: ``True``/``False`` once at least two samples were compared, ``None``
+    when the probe produced fewer than two comparable samples (an unmeasured invariant must
+    never read as a pass), plus the byte lengths and hash prefixes of every group.
+    """
+    harness_scenario = HARNESS_ALIAS.get(scenario, scenario)
+    spec = next((item for item in build_scenarios(fixture) if item.key == harness_scenario), None)
     out = []
     table = "issue28_probe_table"
+    if protocol == "protobuf-pipeline":
+        mask = {"excluded": [], "covers": ["status", "body_len_prefix", "response_body"]}
+    else:
+        mask = {"excluded": ["query_duration_ms", "baton", "last_insert_rowid"],
+                "covers": ["status", "response_body_after_masking"]}
+    # `SOAK.c8` and `W1.insert` do not need the harness contract entry (their probe SQL is fixed
+    # below); every other scenario does, so a missing spec there is an instrument error.
+    if spec is None and harness_scenario not in ("SOAK.c8", "W1.insert"):
+        return {"samples": [], "distinct_masked": [], "statuses": [], "mask": mask,
+                "consistent": None, "comparisons": 0,
+                "error": "no harness scenario %r in build_scenarios" % harness_scenario}
 
     def run_pipeline(sql_text, args_value, rows=True, batch=1):
         requests = [{"type": "execute", "sql": sql_text, "want_rows": rows,
@@ -136,17 +159,41 @@ def payload_probe(scenario: str, protocol: str, target, fixture, client: HranaCl
             out.append({"status": raw.status, "bytes": len(body),
                         "masked_sha256": leglib.sha256_bytes(masked)})
         except Exception as error:  # noqa: BLE001 - a probe failure is evidence
-            out.append({"status": None, "error": type(error).__name__})
+            out.append({"status": None, "error": "%s: %s" % (type(error).__name__, error)})
             break
     if harness_scenario == "W1.insert":
         try:
             run_pipeline('DROP TABLE IF EXISTS "%s"' % table, (), rows=False)
         except Exception:  # noqa: BLE001 - best effort cleanup
             pass
-    return {"samples": out,
-            "distinct_masked": sorted({item.get("masked_sha256") for item in out
-                                       if item.get("masked_sha256")}),
-            "statuses": sorted({item.get("status") for item in out})}
+    groups = {}
+    for item in out:
+        digest = item.get("masked_sha256")
+        if not digest:
+            continue
+        group = groups.setdefault(digest, {"masked_sha256": digest, "bytes": set(), "count": 0})
+        group["count"] += 1
+        if item.get("bytes") is not None:
+            group["bytes"].add(item["bytes"])
+    comparisons = sum(group["count"] for group in groups.values())
+    consistent = (len(groups) == 1) if comparisons >= 2 else None
+    document = {
+        "samples": out,
+        "distinct_masked": sorted(groups),
+        "statuses": sorted({item.get("status") for item in out}),
+        "mask": mask,
+        "masked_fields": mask["excluded"],
+        "compared_fields": mask["covers"],
+        "comparisons": comparisons,
+        "bytes": sorted({item["bytes"] for item in out if item.get("bytes") is not None}),
+        "consistent": consistent,
+    }
+    if consistent is False:
+        document["groups"] = [
+            {"masked_sha256_prefix": digest[:16], "count": group["count"],
+             "bytes": sorted(group["bytes"])}
+            for digest, group in sorted(groups.items())]
+    return document
 
 
 def snapshot(stack: leglib.Stack) -> dict:
@@ -362,6 +409,25 @@ def main() -> int:
                     "distinct_bytes": sorted(size for size in sizes if size is not None),
                     "not_ok": bad_rows,
                 }
+            # The sustained driver writes soak/raw.jsonl; the frozen checker reads the **root**
+            # raw.jsonl for every X1S leg (G2.10's 4,000 rows / 3,200 timed / 16 blocks, G6.8's
+            # raw_sha256 anchor, and the x1s_* statistics).  Publish the same bytes at the leg
+            # root so both paths exist and hash identically; nothing else about the leg changes.
+            if raw_path.exists():
+                root_raw = leg_dir / "raw.jsonl"
+                if not root_raw.exists():
+                    shutil.copyfile(raw_path, root_raw)
+                document["raw_sha256"] = leglib.sha256_file(root_raw)
+                document["soak_raw_sha256"] = leglib.sha256_file(raw_path)
+                document["raw_sources_identical"] = (
+                    document["raw_sha256"] == document["soak_raw_sha256"])
+                if not document["raw_sources_identical"]:
+                    void.append("soak_root_raw_mismatch")
+            else:
+                document["raw_sha256"] = None
+                document["soak_raw_sha256"] = None
+                document["raw_sources_identical"] = False
+                void.append("soak_raw_missing")
             result = None
         elif harness_scenario == "X1.concurrency":
             merged = None
@@ -542,6 +608,19 @@ def main() -> int:
         if leglib.disk_free_gb() < 8.0:
             document["disk_low_at_end"] = True
 
+        # Both raw anchors are recorded in meta.json as well as in the LEDGER line, so a reader
+        # can see that the root raw (the file the checker reads) is the same content as
+        # soak/raw.jsonl for the sustained legs and absent (None) elsewhere.
+        if "raw_sha256" not in document:
+            root_raw = leg_dir / "raw.jsonl"
+            document["raw_sha256"] = leglib.sha256_file(root_raw) if root_raw.is_file() else None
+        if "soak_raw_sha256" not in document:
+            soak_raw = leg_dir / "soak" / "raw.jsonl"
+            document["soak_raw_sha256"] = (leglib.sha256_file(soak_raw)
+                                           if soak_raw.is_file() else None)
+        if document.get("raw_sha256") and document.get("soak_raw_sha256"):
+            document["raw_sources_identical"] = (document["raw_sha256"]
+                                                 == document["soak_raw_sha256"])
         document["void_reasons"] = sorted(set(void))
         document["fail_reasons"] = sorted(set(fail))
         document["void"] = document["void_reasons"][0] if document["void_reasons"] else None

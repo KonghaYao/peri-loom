@@ -20,15 +20,18 @@ import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 LEGS = HERE.parent
+# r84 per-leg timed sample counts (thresholds.json -> derived_limits.timed_samples_per_leg /
+# x1s).  ``samples_timed`` is per leg, so B1 is 60 here (4 legs x 60 = 240 per arm per round is
+# the *gate* sample set, not a per-leg number) and X1S is 3,200 per leg.
 EXPECTED_SAMPLES = {
     ("F1.select-1", "json-pipeline"): 125,
     ("F1.select-1", "protobuf-pipeline"): 125,
     ("L1.list-20", "json-pipeline"): 125,
-    ("B1.batch-20", "json-pipeline"): 20,
+    ("B1.batch-20", "json-pipeline"): 60,
     ("H1.content-20mb", "json-cursor"): 20,
-    ("X1.concurrency", "json-pipeline"): 200,
+    ("X1L.ladder", "json-pipeline"): 200,          # raw.jsonl has 204 rows: +4 concurrency_metrics
     ("W1.insert", "json-pipeline"): 20,
-    ("SOAK.c8", "json-pipeline"): 3200,
+    ("X1S.c8-sustained", "json-pipeline"): 3200,   # raw.jsonl has 4000 rows: +800 warm-up
 }
 
 
@@ -61,6 +64,11 @@ def main() -> int:
             "durability_v1": (after.get("audit") or {}).get("durability_source")
             == "audit_file_v1",
             "samples_match_frozen": meta.get("samples_timed") == expected,
+            # BLK-2: every leg must publish the root raw.jsonl the checker reads, and a leg that
+            # also has soak/raw.jsonl must carry the same anchor for both copies.
+            "root_raw_present": meta.get("raw_sha256") is not None,
+            "raw_anchor_consistent": (meta.get("soak_raw_sha256") is None
+                                      or meta.get("raw_sha256") == meta.get("soak_raw_sha256")),
         }
         codes = {str(key): value for key, value in (meta.get("status_counts") or {}).items()}
         checks["no_429"] = "429" not in codes
