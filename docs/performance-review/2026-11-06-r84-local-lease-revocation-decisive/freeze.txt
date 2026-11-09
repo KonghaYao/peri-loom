@@ -70,7 +70,6 @@ submit_orchestration=freeze.txt 的 freeze_commit 无法在自身内容中自指
   freeze_commit=0de49d9aa7ff5863ca2159becbd603f6364ea9fd
 freeze_tree=d6566d50d5ce741e204904eb9b2188edbc000c58
 freeze_txt_blob_at_content_commit=79e67490c3077ea49f36a5902a522ab554ffbce6
-freeze_txt_blob_final=0f482508ac525791c134777876308cf12529b466
 rule_7_note=五个内容文件的 sha256/行数/字节数在提交 A 与 B 之间不变；本行是两次提交之间唯一的新增内容
 
 =================================================================================
@@ -91,7 +90,13 @@ deviation_d_02=Gate 0-X1 的第一次合格装载（attempt 2）未通过 repeat
 deviation_d_03=Gate 0 的每个栈未逐栈落盘资源门两项（只记录了窗口前后的两次采样 10.389/9.816 GiB 与 163/161 GiB）；阶段 B 的性能腿由 leglib 逐腿记录
 
 提交编排核对（提交后由执行者填写）
-content_commit=0de49d9aa7ff5863ca2159becbd603f6364ea9fd
+content_commit=0de49d9aa7ff5863ca2159becbd603f6364ea9fd（五个内容文件 + 本文件初版）
 content_commit_tree=d6566d50d5ce741e204904eb9b2188edbc000c58
+freeze_identity_commit=37baf8850e3f359e4802c5074df6ad595b8ceaa3（写入 freeze_commit / freeze_tree / blob）
 freeze_txt_blob_at_content_commit=79e67490c3077ea49f36a5902a522ab554ffbce6
-freeze_txt_blob_final=0f482508ac525791c134777876308cf12529b466
+freeze_txt_blob_after_identity_commit=0f482508ac525791c134777876308cf12529b466
+freeze_txt_final_blob=不写入本文件（会自指）。由验证者用 `git hash-object <工作区>/freeze.txt`
+  或 `git rev-parse HEAD:`+path 现算，并与本报告「Key files」一行的值比对
+稳定化说明=本文件在 content_commit 之后只追加/修订单一的 freeze 元数据块；五个内容文件在
+  content_commit 之后零改动（rule_7 比较的正是它们），因此后续提交只影响本文件的 blob，
+  不影响 rule_7 的任何一项
