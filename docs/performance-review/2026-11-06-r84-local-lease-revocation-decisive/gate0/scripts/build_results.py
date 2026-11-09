@@ -13,6 +13,9 @@ import g0lib as L  # noqa: E402
 D = L.D
 RAW = L.RAW
 RERUN_DIR = D / "gate0" / "rerun1"
+SKIP_X1 = os.environ.get("R84_G0_SKIP_X1") == "1"
+RESULTS_OUT = pathlib.Path(os.environ.get(
+    "R84_G0_RESULTS_OUT", str(D / "gate0" / "gate0-results.json")))
 
 
 def rerun_metadata() -> dict | None:
@@ -351,49 +354,52 @@ results.append(result("G0-8", [
               g8_diff_zero),
 ], ["gate0/raw/g0-8-static.txt", "gate0/raw/g0-1-g0-2-g0-6f-g0-8-s1-eval.json"]))
 
-# ---------------------------------------------------------------- Gate 0-X1
-x1 = json.loads((RAW / "g0-x1-eval.json").read_text())
-x1v = x1["verdict"]
-x1_runs = x1["runs"]
-x1_evidence = ["gate0/raw/g0-x1-eval.json", "gate0/raw/g0-x1-run1.json",
-               "gate0/raw/g0-x1-run2.json", "legs/_gate0-x1-run1/summary.json",
-               "legs/_gate0-x1-run1/raw.jsonl", "legs/_gate0-x1-run2/summary.json",
-               "legs/_gate0-x1-run2/raw.jsonl",
-               "legs/_gate0-x1-attempt2-repeat-fail/eval-g0-x1.json"]
-x1_assertions = [
-    assertion("repeat：abs(ln(tp1/tp2)) <= 0.10（summary.blocks[warmup=false] 的 "
-              "Σrequests / Σwall_ms）",
-              "tp1=%.1f qps tp2=%.1f qps ratio=%.4f abs_ln=%.4f ceiling=%.2f"
-              % (x1v["repeat"]["tp1"], x1v["repeat"]["tp2"], x1v["repeat"]["ratio"],
-                 x1v["repeat"]["abs_ln_ratio"], x1v["repeat"]["ceiling"]),
-              x1v["repeat"]["pass"]),
-    assertion("stall：两次运行 slow_rate 都 <= 0.35（slow_rate = #{duration_ns > 4*p50}/n）",
-              "slow_rate=%s max=%.2f"
-              % (["%.4f" % value for value in x1v["stall"]["slow_rate"]], x1v["stall"]["max"]),
-              x1v["stall"]["pass"]),
-    assertion("idle_gap：block_gap_seconds 与 initial_refill_seconds 都 <= 5.0；"
-              "calibration.requests == concurrency 且 failures == 0",
-              "gaps=%s refill=%s calibration=%s concurrency=%s"
-              % (x1v["idle_gap"]["block_gap_seconds"], x1v["idle_gap"]["initial_refill_seconds"],
-                 x1v["idle_gap"]["calibration"], x1v["idle_gap"]["concurrency"]),
-              x1v["idle_gap"]["pass"]),
-]
-history_path = RERUN_DIR / "x1_history.json"
-history = json.loads(history_path.read_text()) if history_path.exists() else {}
-attempt2 = (history.get("attempt2_repeat_fail") or {})
-phase_a_adopted = (history.get("phase_a_adopted") or {})
-history_code = history.get("deviation_code", "D-02")
-results.append(result("Gate 0-X1", x1_assertions, x1_evidence,
-    deviation=("[%s] 第一次合格装载（attempt 2）的两次运行未通过 repeat：tp1=%.1f / tp2=%.1f qps、"
-               "abs(ln)=%.4f（判据本体见 criteria.json 的 gate0_x1_instrument）；按冻结文本保留数据"
-               "（`legs/_gate0-x1-attempt2-repeat-fail/`）并使用一次允许的重跑。更早的 attempt 1 因平台未设 "
-               "PERI_HRANA_EXPERIMENTAL=1 全部 404，未构成测量，原始产物保留在 "
-               "`legs/_gate0-x1-attempt1-404/`。rerun1 的采纳对 abs(ln)=%.4f；phase A 的采纳对"
-               "（abs(ln)=%.4f）完整保存在 `gate0/superseded-phaseA/raw/g0-x1-eval.json`。"
-               "X1 预算按最严口径 2/2 用尽，不再有第三次。"
-               % (history_code, attempt2.get("tp1", float("nan")), attempt2.get("tp2", float("nan")),
-                  attempt2.get("abs_ln_ratio", float("nan")), x1v["repeat"]["abs_ln_ratio"],
-                  phase_a_adopted.get("abs_ln_ratio", float("nan"))))))
+# rerun1 的开跑前筛查模式（R84_G0_SKIP_X1=1）：只求值 G0-1…G0-8，绝不写 canonical 产物。
+# 它不是判定模式；最终 9 项判定由不带该环境变量的正常运行给出。
+if not SKIP_X1:
+    # ---------------------------------------------------------------- Gate 0-X1
+    x1 = json.loads((RAW / "g0-x1-eval.json").read_text())
+    x1v = x1["verdict"]
+    x1_runs = x1["runs"]
+    x1_evidence = ["gate0/raw/g0-x1-eval.json", "gate0/raw/g0-x1-run1.json",
+                   "gate0/raw/g0-x1-run2.json", "legs/_gate0-x1-run1/summary.json",
+                   "legs/_gate0-x1-run1/raw.jsonl", "legs/_gate0-x1-run2/summary.json",
+                   "legs/_gate0-x1-run2/raw.jsonl",
+                   "legs/_gate0-x1-attempt2-repeat-fail/eval-g0-x1.json"]
+    x1_assertions = [
+        assertion("repeat：abs(ln(tp1/tp2)) <= 0.10（summary.blocks[warmup=false] 的 "
+                  "Σrequests / Σwall_ms）",
+                  "tp1=%.1f qps tp2=%.1f qps ratio=%.4f abs_ln=%.4f ceiling=%.2f"
+                  % (x1v["repeat"]["tp1"], x1v["repeat"]["tp2"], x1v["repeat"]["ratio"],
+                     x1v["repeat"]["abs_ln_ratio"], x1v["repeat"]["ceiling"]),
+                  x1v["repeat"]["pass"]),
+        assertion("stall：两次运行 slow_rate 都 <= 0.35（slow_rate = #{duration_ns > 4*p50}/n）",
+                  "slow_rate=%s max=%.2f"
+                  % (["%.4f" % value for value in x1v["stall"]["slow_rate"]], x1v["stall"]["max"]),
+                  x1v["stall"]["pass"]),
+        assertion("idle_gap：block_gap_seconds 与 initial_refill_seconds 都 <= 5.0；"
+                  "calibration.requests == concurrency 且 failures == 0",
+                  "gaps=%s refill=%s calibration=%s concurrency=%s"
+                  % (x1v["idle_gap"]["block_gap_seconds"], x1v["idle_gap"]["initial_refill_seconds"],
+                     x1v["idle_gap"]["calibration"], x1v["idle_gap"]["concurrency"]),
+                  x1v["idle_gap"]["pass"]),
+    ]
+    history_path = RERUN_DIR / "x1_history.json"
+    history = json.loads(history_path.read_text()) if history_path.exists() else {}
+    attempt2 = (history.get("attempt2_repeat_fail") or {})
+    phase_a_adopted = (history.get("phase_a_adopted") or {})
+    history_code = history.get("deviation_code", "D-02")
+    results.append(result("Gate 0-X1", x1_assertions, x1_evidence,
+        deviation=("[%s] 第一次合格装载（attempt 2）的两次运行未通过 repeat：tp1=%.1f / tp2=%.1f qps、"
+                   "abs(ln)=%.4f（判据本体见 criteria.json 的 gate0_x1_instrument）；按冻结文本保留数据"
+                   "（`legs/_gate0-x1-attempt2-repeat-fail/`）并使用一次允许的重跑。更早的 attempt 1 因平台未设 "
+                   "PERI_HRANA_EXPERIMENTAL=1 全部 404，未构成测量，原始产物保留在 "
+                   "`legs/_gate0-x1-attempt1-404/`。rerun1 的采纳对 abs(ln)=%.4f；phase A 的采纳对"
+                   "（abs(ln)=%.4f）完整保存在 `gate0/superseded-phaseA/raw/g0-x1-eval.json`。"
+                   "X1 预算按最严口径 2/2 用尽，不再有第三次。"
+                   % (history_code, attempt2.get("tp1", float("nan")), attempt2.get("tp2", float("nan")),
+                      attempt2.get("abs_ln_ratio", float("nan")), x1v["repeat"]["abs_ln_ratio"],
+                      phase_a_adopted.get("abs_ln_ratio", float("nan"))))))
 
 document = {"round": "r84", "kind": "gate0", "generated_utc": L.now_utc(),
             "rerun": rerun_metadata(),
@@ -407,8 +413,14 @@ document = {"round": "r84", "kind": "gate0", "generated_utc": L.now_utc(),
                          "dev_py_sha256": L.sha256_file(L.DEV_PY)},
             "gates": results,
             "status": "PASS" if all(item["status"] == "PASS" for item in results) else "FAIL"}
-L.write_json(D / "gate0" / "gate0-results.json", document)
+L.write_json(RESULTS_OUT, document)
 
+x1_key = ("skipped（开跑前筛查模式）" if SKIP_X1 else
+          "repeat abs(ln)=%.4f≤%.2f；slow_rate %s≤%.2f；idle_gap gaps=%s/refill=%s"
+          % (x1v["repeat"]["abs_ln_ratio"], x1v["repeat"]["ceiling"],
+             ["%.4f" % value for value in x1v["stall"]["slow_rate"]], x1v["stall"]["max"],
+             x1v["idle_gap"]["block_gap_seconds"],
+             x1v["idle_gap"]["initial_refill_seconds"]))
 key = {
     "G0-1": "%d 行 / 区间 [%d,%d]（W=%.3f s）；间隔 %s–%s ms；pass %s..%s 连续"
             % (g1["lines_in_window"], g1["assert_range"][0], g1["assert_range"][1],
@@ -444,11 +456,7 @@ key = {
     "G0-7": "8/8 注入按预期；0/50/30000 启动成功，49/30001/abc/-1/空串失败",
     "G0-8": "grep_exit=%s（0 命中）；平台/worker result 键 0 命中；diff touched=%s"
             % ("1" if g8_grep_zero else "?", "0" if g8_diff_zero else "?"),
-    "Gate 0-X1": "repeat abs(ln)=%.4f≤%.2f；slow_rate %s≤%.2f；idle_gap gaps=%s/refill=%s"
-                 % (x1v["repeat"]["abs_ln_ratio"], x1v["repeat"]["ceiling"],
-                    ["%.4f" % value for value in x1v["stall"]["slow_rate"]], x1v["stall"]["max"],
-                    x1v["idle_gap"]["block_gap_seconds"],
-                    x1v["idle_gap"]["initial_refill_seconds"]),
+    "Gate 0-X1": x1_key,
 }
 lines = ["# r84 Gate 0 — summary", "",
          "| ID | 状态 | 关键数字 | 偏离 |", "|---|---|---|---|"]
@@ -476,7 +484,10 @@ lines += ["", "## 环境与端口", "",
           "- 观测开关只在 Gate 0 开启；所有 Gate 0 栈以 SIGTERM 干净停止。",
           "",
           "状态词只有 PASS/FAIL；本文件由 `gate0/scripts/build_results.py` 从原始记录生成。"]
-(D / "gate0" / "summary.md").write_text("\n".join(lines) + "\n")
+if not SKIP_X1:
+    (D / "gate0" / "summary.md").write_text("\n".join(lines) + "\n")
+else:
+    print("PARTIAL: G0-1..G0-8 only; canonical gate0-results.json/summary.md untouched")
 print(document["status"])
 for item in results:
     print(item["id"], item["status"])
