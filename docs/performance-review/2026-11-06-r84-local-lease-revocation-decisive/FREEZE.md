@@ -1,8 +1,25 @@
-# r84 判据冻结（R83 criteria + r84 delta v6，26 op / 6 叶子）
+# r84 判据冻结（R83 criteria + r84 delta v7，26 op / 6 叶子 + v7 的 1 个叶子）
 
 **冻结对象**：`docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/`
-**判据版本**：`r84-v6`（`merge_version = "r84-v6"`，`statistics_v84.version = "r84-stats-v6"`）
-**冻结时刻（UTC）**：`2026-11-08T23:32:31Z`
+**判据版本**：`r84-v7`（`merge_version = "r84-v7"`，`statistics_v84.version = "r84-stats-v6"` —— v7 只改
+`rule_8` 的臂字符类，统计口径未变，故统计版本号保持 v6）
+**冻结时刻（UTC）**：`2026-11-09T01:23:26Z`
+
+> **v7 修订说明（本文件据此更新）**：v7 只做一处语义改动 ——
+> `performance.preregistration_v84.rule_8_commit_message` 的臂字符类 `[CF]` → `[ACF]`。原因是 v6 的正则
+> 与自身臂表互斥：F1 json / F1 pb 的 `arms = ["A","C","F"]`，每协议每轮 2 条 A 腿 ⇒ 共 8 条 A 腿，
+> 而 A 臂是必需臂；按 v6 字面忠实执行的 campaign 会让
+> G6.10/G6.11 必然 FAIL ⇒ `NOT_PROVEN(NP-VOID)` / `merge_allowed=false`（见
+> `verify-checker2/checker-audit-2.md` §6.1 的实测）。v7 **只**放宽这一个字符类；
+> `scenario`/`round`/`index`/`criteria_sha16`/`freeze`/`legs=(?P<n>[0-9]+)` 与 24 条断言逐字不变。
+> 逐条落点与影响面见 `v7-changelog.md`；`/private/tmp/r84-rulings/frozen-facts.md` 与
+> `FO-rulings.md` **保留 v6 原文、本轮未修改**（它们是历史证据）。
+>
+> **本文件的叙述范围**：§1 输入指纹、§0 的「可复现」行、§3.1、§6.7 的 `rule_8` 字面、
+> §10 的复现输出与 §10.5 的预期 sha256 已更新为 **v7 冻结现状**；§3.4（v5→v6 的 6 个叶子）、
+> §5–§9（审计、阈值、legacy 钉、冻结时观察）与 §12（v6 冻结当时的声明）保留 **v6 冻结当时的
+> 事实与措辞**，v7 没有重跑或重写它们；v6 的完整原文见 git 历史（提交 `8e660d8a` 及更早）。
+> §3.5 新增 v6→v7 的 1 个叶子变更。
 **首条 r84 腿之前**：是。本冻结完成时，仓库内**没有任何 r84 测量数据**；`legs/`、`gate0/`、
 `freeze.txt` 等测量期产物均不存在。
 **性质**：纯机械合并。只读 R83 `criteria.json` 与 v6 delta 文档，按 §0.4 文法应用 26 个 op；
@@ -16,11 +33,12 @@
 |---|---|
 | 合并 | **PASS**：26 op（13 replace / 13 add / 0 delete）全部按 §0.4 解析并应用；顺序应用与独立解析应用逐字节相同 |
 | 输出风格 | **PASS**：R83 原文件可被 `json.dumps(indent=2, ensure_ascii=False) + "\n"` 逐字节还原（356,075 B / `9e88918e…`），因此输出沿用同一风格 |
-| 可复现 | **PASS**：同一输入两次独立运行产出同一 sha256 `424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df` |
-| 与独立实现对照 | **PASS**：`verify-v6/scripts/v6merge.py` 的 canonical sha256 = `946d5e31…`，与本生成器一致；两边叶子映射逐项相等 |
-| 叶子统计 | R83 标量叶子 4,001 → 4,383；含 46 个空容器 4,047 → 4,429 |
-| R83→r84 叶子 diff | changed=**23**、deleted=**6**、added=**388**（与审计 H7 一致） |
+| 可复现 | **PASS**：同一输入两次独立运行产出同一 sha256 `a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56`（v7；v6 为 `424aded1…`） |
+| 与独立实现对照 | **PASS**（v6 阶段实测）：`verify-v6/scripts/v6merge.py` 的 canonical sha256 = `946d5e31…`，与本生成器一致；两边叶子映射逐项相等。v7 的 canonical sha256 见 §3.1 |
+| 叶子统计 | R83 标量叶子 4,001 → 4,383；含 46 个空容器 4,047 → 4,429（v7 未变） |
+| R83→r84 叶子 diff | changed=**23**、deleted=**6**、added=**388**（与审计 H7 一致；v7 未变） |
 | v5→v6 叶子 diff | changed=**6**、added=**0**、deleted=**0**（恰为 6 个声明叶子，与审计 A1/A2 一致） |
+| v6→v7 叶子 diff | changed=**1**、added=**0**、deleted=**0**（`performance.preregistration_v84.rule_8_commit_message`，见 §3.5） |
 | 审计 | `OVERALL: PARTIAL` / `BLOCKING: 0` / 7 条非阻断报告项（R-A…R-G） |
 | 审计硬门 | A1/A2 6/0/0、B1 28/28（v5 27/28）、H9 `b92cc3f7…` 全部 PASS |
 
@@ -34,14 +52,14 @@
 | 角色 | 路径 | 行 | 字节 | sha256 |
 |---|---|---:|---:|---|
 | R83 合并基底 | `/private/tmp/r83-construction/wt/docs/performance-review/2026-11-08-r83-local-lease-revocation-decisive/criteria.json`（worktree @ `f75ff67a3fc3bf833403cf70f807e065f6c5eae2`） | 6,319 | 356,075 | `9e88918e137409861d82f34b76c44ce69abea7cec37741b813ff080fb5806af3` |
-| v6 delta（判据正文） | `/private/tmp/r84-spec/r84-criteria-delta-v6.md` → 本目录 `r84-criteria-delta.md` | 2,572 | 224,750 | `b92cc3f7d5948e2f9062ffa3cbb5b14ad39d0b75d6f69911481f9b0e6c5c0bec` |
+| v7 delta（判据正文；v6 原文 `/private/tmp/r84-spec/r84-criteria-delta-v6.md` 见 git 历史） | 本目录 `r84-criteria-delta.md` | 2,593 | 226,756 | `2f7098273bebd821a62dcb22f165a0a2780789b7ea35e35fc69cbb95160bf66b` |
 | v6 changelog | `/private/tmp/r84-spec/v6-changelog.md` → 本目录 `v6-changelog.md` | 244 | 23,383 | `4a67b7e11e783135222210bc62da16bb00a40668662f06d858f27047b2bf8139` |
 | v6 独立审计 | `/private/tmp/r84-spec/verify-v6/v6-audit.md` → 本目录 `verify-v6/v6-audit.md` | 259 | 25,615 | `ec55e7c865e9a9d6630184c24ba273ef8acb5bc9a617f6c76bf8617c0bf16c80` |
 
 冻结前后核对：
 
-- R83 `criteria.json` 的 sha256 仍为 `9e88918e…86af3`；v6 delta 仍为 `b92cc3f7…c0bec`；
-  changelog 仍为 `4a67b7e1…f8139`；审计仍为 `ec55e7c8…16c80`。
+- R83 `criteria.json` 的 sha256 仍为 `9e88918e…86af3`；v7 delta 为 `2f709827…bf66b`；
+  changelog 仍为 `4a67b7e1…f8139`；审计仍为 `ec55e7c8…16c80`（后两者 v7 未触碰）。
 - `/private/tmp/r84-spec/` 在本次冻结中**零写入**（只读、复制读取）；`verify-v6/` 的复制
   不含 `__pycache__` / `.pyc`（复制时 `--exclude '__pycache__'`，复制后 `find` 复核为 0）。
 - 本冻结不触碰 `/private/tmp/r83-construction/wt` 的 index/工作区，不触碰
@@ -69,7 +87,7 @@ delete   : r84 不使用（本清单计数 = 0）
 
 `make_r84_criteria.py`（282 行 / 11,025 B / sha256 `c03049d28ec970401920b9d8de21489c184995f38adaba44f871d9271a785547`）：
 
-- 只读 `--base`（R83 criteria）与 `--delta`（v6 文档）；只写 `--out`。
+- 只读 `--base`（R83 criteria）与 `--delta`（delta 文档）；只写 `--out`。
 - 从 delta 文档的 6 个 ` ```json ` 块中选出唯一 `"merge_target": "criteria.json"` 的块
   （block 5，文档 `:1696` 起）；断言 `op_kinds_allowed == ["add","replace"]`。
 - 断言 op 计数为 `13 replace + 13 add`（本版本硬校验；与本冻结一致）。
@@ -87,14 +105,17 @@ B=/private/tmp/r83-construction/wt/docs/performance-review/2026-11-08-r83-local-
 python3 make_r84_criteria.py --base "$B" --delta r84-criteria-delta.md --out criteria.json
 python3 make_r84_criteria.py --base "$B" --delta r84-criteria-delta.md --out /private/tmp/r84-construction/gen2.json
 shasum -a 256 criteria.json /private/tmp/r84-construction/gen2.json
-# 两次均为 424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df
+# 两次均为 a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56
 ```
 
-独立实现对照（审计者 `verify-v6/scripts/v6merge.py`，本冻结未修改它）：
+独立实现对照（审计者 `verify-v6/scripts/v6merge.py`，本冻结未修改它；下列一致性是 **v6 阶段**
+的实测，v7 只改一个字符串值，不改变「两套实现同构」这一结论）：
 
 - 两套实现均得到 26 op（13 replace / 13 add）；`apply_seq == apply_indep`。
-- 本生成器的 merged canonical sha256 = `946d5e31a10487dca471df44c38c21088dc412de9b31c07fdb6e2009ca5ed80f`。
-- 审计实现的 canonical sha256 = `946d5e31a10487dca471df44c38c21088dc412de9b31c07fdb6e2009ca5ed80f`。
+- v6 阶段：本生成器的 merged canonical sha256 = `946d5e31a10487dca471df44c38c21088dc412de9b31c07fdb6e2009ca5ed80f`。
+- v6 阶段：审计实现的 canonical sha256 = `946d5e31a10487dca471df44c38c21088dc412de9b31c07fdb6e2009ca5ed80f`。
+- v7 阶段：同一 canonical 口径（`json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=False)`）
+  在 v7 树上为 `c14d972fce7594a097ff9530f79bbb53d2cd9eadc18a0a810057e7db034e5427`。
 - 两套实现的叶子映射（同一展平函数、同一 path 规则）逐项相等：`roots_equal = True`、
   `leaves_equal = True`；v5 merged 的 canonical sha256 也同为 `2f17c038…`。
 - 因此两套实现产出的叶子集合与值**逐字节相同**（canonical JSON 相等 ⇒ 同一棵树 ⇒ 同一
@@ -109,10 +130,10 @@ shasum -a 256 criteria.json /private/tmp/r84-construction/gen2.json
 | 项 | 值 |
 |---|---|
 | 路径 | `criteria.json` |
-| sha256 | `424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df` |
+| sha256 | `a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56` |
 | 行数 | 6,841 |
-| 字节 | 397,691 |
-| canonical sha256 | `946d5e31a10487dca471df44c38c21088dc412de9b31c07fdb6e2009ca5ed80f` |
+| 字节 | 397,692 |
+| canonical sha256 | `c14d972fce7594a097ff9530f79bbb53d2cd9eadc18a0a810057e7db034e5427` |
 | `round` | `"R84"`（R83 原值，未被 op 触及） |
 | `performance.scenarios` | 9 个（原 8 + `X1S.c8-sustained`） |
 | `performance.thresholds` | 40 项（新增） |
@@ -240,6 +261,18 @@ changed=6 / added=0 / deleted=0；`not-declared = []`、`declared-but-unchanged 
 6. `performance.verdict_rules.NOT_PROVEN_triggers[6]`
    - v5：`slow_rate 比 ∈ (1.20,1.50] 或 B1 尾率差 >= +5pp 但 p >= 0.05 => NOT_PROVEN(NP-TAIL)`
    - v6：`slow_rate 比 > 1.20（含 > 1.50 但 p >= 0.01；> 1.50 且 p < 0.01 先由 X1-F5 判 FAIL）或 B1 尾率差 >= +5pp 但 p >= 0.05 => NOT_PROVEN(NP-TAIL)`
+
+### 3.5 v6 → v7 的 1 个叶子变更（本轮唯一语义改动）
+
+| # | path | 声明 op | v7 文档行 | 变化摘要 |
+|---|---|---|---|---|
+| 1 | `performance.preregistration_v84.rule_8_commit_message` | 18（`add performance.preregistration_v84`） | §0 顶部 v7 修订说明、附录 C op18 | 臂字符类 `[CF]` → `[ACF]` |
+
+- 叶子口径不变：字符串值替换 ⇒ changed=1、added=0、deleted=0；标量叶子 4,383、空容器 46、总 4,429
+  与 v6 完全相同（生成器实测）。
+- 该叶子在 v6 的取值是「与本文件 §6.7 引用的正则相同」的那一条；v7 只把臂字符类从 `[CF]` 扩到 `[ACF]`，
+  使 `performance.scenarios[0]/[1].arms = ["A","C","F"]` 的 A 腿能被同一正则接受。
+- 其余 5 个 v5→v6 叶子、以及 R83→r84 的 23 个 changed 叶子集合均未变化。
 
 ---
 
@@ -647,7 +680,7 @@ delta §9 的「完整版 84」把 B1 记为 16 条（4 腿/臂/轮 × 2 臂 × 
   `adversarial.md`）的 sha256 必须与 `freeze.txt` 一致；ancestry 必须成立；若 tag 存在其对象
   sha 必须恒定；任一不成立 ⇒ 该腿 void 且该轮不得 PASS。不得以远端分支 tip 变化作为 void 条件。
 - `rule_8`：每腿 commit message 必须匹配冻结正则
-  `^r84-leg: leg_id=(?P<leg>[a-z0-9-]+) scenario=(?P<sc>[A-Za-z0-9._-]+) arm=(?P<arm>[CF]) round=(?P<r>[12]) index=(?P<i>[1-4]) criteria_sha16=(?P<c>[0-9a-f]{16}) freeze=(?P<f>[0-9a-f]{40})$`；
+  `^r84-leg: leg_id=(?P<leg>[a-z0-9-]+) scenario=(?P<sc>[A-Za-z0-9._-]+) arm=(?P<arm>[ACF]) round=(?P<r>[12]) index=(?P<i>[1-4]) criteria_sha16=(?P<c>[0-9a-f]{16}) freeze=(?P<f>[0-9a-f]{40})$`；
   收尾 commit 必须匹配
   `^r84-campaign: criteria_sha16=(?P<c>[0-9a-f]{16}) freeze=(?P<f>[0-9a-f]{40}) legs=(?P<n>[0-9]+)$`。
 - `freeze_txt_two_sections`：`freeze.txt` 必须分「判据冻结」（5 个内容文件的 sha256/lines/bytes +
@@ -896,12 +929,12 @@ python3 make_r84_criteria.py --base "$B" --delta r84-criteria-delta.md --out cri
 
 ```
 base_sha256      9e88918e137409861d82f34b76c44ce69abea7cec37741b813ff080fb5806af3
-delta_sha256     b92cc3f7d5948e2f9062ffa3cbb5b14ad39d0b75d6f69911481f9b0e6c5c0bec
+delta_sha256     2f7098273bebd821a62dcb22f165a0a2780789b7ea35e35fc69cbb95160bf66b
 json_blocks      6 (plan = block 5)
 ops              26 {'replace': 13, 'add': 13}
-merged_sha256    424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df
+merged_sha256    a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56
 merged_lines     6841
-merged_bytes     397691
+merged_bytes     397692
 scalar_leaves    R83=4001 merged=4383
 empty_containers R83=46 merged=46
 leaves_total     R83=4047 merged=4429
@@ -913,8 +946,8 @@ leaf_diff        changed=23 added=388 deleted=6
 ```bash
 python3 make_r84_criteria.py --base "$B" --delta r84-criteria-delta.md --out /tmp/r84-gen2.json
 shasum -a 256 criteria.json /tmp/r84-gen2.json
-# 424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df  criteria.json
-# 424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df  /tmp/r84-gen2.json
+# a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56  criteria.json
+# a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56  /tmp/r84-gen2.json
 ```
 
 ### 10.3 JSON 可解析与叶子统计
@@ -970,18 +1003,19 @@ print('equal', mod.flatten(root)==mod.flatten(mine))
 PY
 ```
 
-预期：`ops 26`、`canonical 946d5e31a10487dca471df44c38c21088dc412de9b31c07fdb6e2009ca5ed80f`、
-`equal True`。
+预期：`ops 26`、`canonical c14d972fce7594a097ff9530f79bbb53d2cd9eadc18a0a810057e7db034e5427`、
+`equal True`（v6 时为 `946d5e31…`）。
 
 ### 10.5 预期 sha256（冻结时实测）
 
 | 文件 | 行 | 字节 | sha256 |
 |---|---:|---:|---|
-| `criteria.json` | 6,841 | 397,691 | `424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df` |
-| `r84-criteria-delta.md` | 2,572 | 224,750 | `b92cc3f7d5948e2f9062ffa3cbb5b14ad39d0b75d6f69911481f9b0e6c5c0bec` |
+| `criteria.json` | 6,841 | 397,692 | `a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56` |
+| `r84-criteria-delta.md` | 2,593 | 226,756 | `2f7098273bebd821a62dcb22f165a0a2780789b7ea35e35fc69cbb95160bf66b` |
+| `v7-changelog.md` | 201 | 14,150 | `e9ee6dae39eaccea0519821fd86cc21bea559bfbefbf62565cc5b34bf3de0854` |
 | `v6-changelog.md` | 244 | 23,383 | `4a67b7e11e783135222210bc62da16bb00a40668662f06d858f27047b2bf8139` |
 | `v6-changelog-corrigendum.md` | 182 | 10,869 | `a20145d94e224c3d879ff1f2d6f748fa9cd796d1be764e666ebe3fd6612e958d` |
-| `freeze.json` | 352 | 17,748 | `67dc75c4e3ea5eeea723b302bef13af2f194a79a3a8feb54c2359aafe239e12a` |
+| `freeze.json` | 409 | 20,733 | `2d54e6bd188b04185f74759feed4961a11a6a361294e50141688af693413045c` |
 | `make_r84_criteria.py` | 282 | 11,025 | `c03049d28ec970401920b9d8de21489c184995f38adaba44f871d9271a785547` |
 | `verify-v6/v6-audit.md` | 259 | 25,615 | `ec55e7c865e9a9d6630184c24ba273ef8acb5bc9a617f6c76bf8617c0bf16c80` |
 | `verify-v6/MANIFEST.sha256` | 50 | 4,372 | `992124c1faa5dac30113ff8445262946bcd74e9a8036a1234b908ef8b6138e49` |
@@ -1007,7 +1041,8 @@ cd verify-v6 && shasum -a 256 -c MANIFEST.sha256
 |---|---|
 | R83 合并基底 | `/private/tmp/r83-construction/wt/docs/performance-review/2026-11-08-r83-local-lease-revocation-decisive/criteria.json` |
 | R83 全部证据（legacy 8 数用） | `/private/tmp/r83-construction/wt/docs/performance-review/2026-11-08-r83-local-lease-revocation-decisive/` |
-| v6 delta（源） | `/private/tmp/r84-spec/r84-criteria-delta-v6.md` |
+| v6 delta（源，v7 之前的原文） | `/private/tmp/r84-spec/r84-criteria-delta-v6.md`（**只读、未修改**；本目录的 `r84-criteria-delta.md` 是它的 v7 修订副本） |
+| v7 修订记录 | `…/2026-11-06-r84-local-lease-revocation-decisive/v7-changelog.md` |
 | v6 changelog（源） | `/private/tmp/r84-spec/v6-changelog.md` |
 | v6 独立审计（源） | `/private/tmp/r84-spec/verify-v6/` |
 | 本冻结目录 | `/private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/` |
@@ -1032,8 +1067,11 @@ cd verify-v6 && shasum -a 256 -c MANIFEST.sha256
 3. **未运行任何测量**：没有起容器、没有建卷、没有跑 Gate 0、没有跑任何性能腿。
 4. **未修改判据语义**：没有改任何阈值、断言表达式、§6.2 真值表、CC-6 哈希钉、
    配额、耐久时点、审计链语义或隔离/fail-closed 规则。
-5. **未修改输入**：R83 `criteria.json` 仍为 `9e88918e…`；v6 delta 仍为 `b92cc3f7…`；
-   changelog 仍为 `4a67b7e1…`；审计仍为 `ec55e7c8…`；`/private/tmp/r84-spec/` 零写入。
+5. **未修改输入**：R83 `criteria.json` 仍为 `9e88918e…`；`/private/tmp/r84-spec/` 的 v6 delta 源文件
+   仍为 `b92cc3f7…`（v7 只改本目录的副本，未写回 spec 目录）；changelog 仍为 `4a67b7e1…`；
+   审计仍为 `ec55e7c8…`；`/private/tmp/r84-spec/` 零写入。
+   **v7 补记**：`/private/tmp/r84-rulings/frozen-facts.md` 与 `FO-rulings.md` 也**未修改**，
+   它们记录的是 v6 文本；v6 与 v7 的唯一字面差异是 `rule_8` 的臂字符类。
 6. **未 push / 未打 tag / 未 amend / 未 reset / 未 stash / 未删除 worktree**；
    只在新 worktree `round/r84-construction` 上新增文件并做一次提交（见提交信息）。
 7. **偏离**：无判据语义偏离。5 条冻结时观察（F-O1…F-O5）见 §9；F-O1/F-O2 建议在首条腿

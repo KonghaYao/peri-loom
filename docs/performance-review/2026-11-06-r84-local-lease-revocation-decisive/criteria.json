@@ -2371,7 +2371,7 @@
       "rule_5_time_order": "min(start_utc) >= freeze_commit committer time + 1 s（严格大于，避免秒级时间戳下的 <1 s 假通过）；freeze.txt.frozen_at_utc <= min(start_utc)；差值 < 5 s 时报告写出实际值",
       "rule_6_analysis": "两个独立实现：checks/check.py（主）与 checks/second_impl.py（冻结在 freeze.txt 的 sha256，只实现 4 阶段与记录分类）。有 CI 的门差异 > CI 宽度/10 => NP-EFFICACY；无 CI 的门相对差 > 1e-6 或 Fisher p 落在 alpha 两侧不同侧 => NP-EFFICACY；两个实现的标签不一致 => checker 报错（不得择一采信）",
       "rule_7_anchor_immutability": "5 个内容文件（criteria.json/thresholds.json/protocol.md/gate0.md/adversarial.md）的 sha256 必须与 freeze.txt 一致；ancestry 必须成立；若 tag 存在其对象 sha 必须恒定；任一不成立 => 该腿 void 且该轮不得 PASS。不得以远端分支 tip 变化作为 void 条件",
-      "rule_8_commit_message": "每腿：^r84-leg: leg_id=(?P<leg>[a-z0-9-]+) scenario=(?P<sc>[A-Za-z0-9._-]+) arm=(?P<arm>[CF]) round=(?P<r>[12]) index=(?P<i>[1-4]) criteria_sha16=(?P<c>[0-9a-f]{16}) freeze=(?P<f>[0-9a-f]{40})$；收尾：^r84-campaign: criteria_sha16=(?P<c>[0-9a-f]{16}) freeze=(?P<f>[0-9a-f]{40}) legs=(?P<n>[0-9]+)$",
+      "rule_8_commit_message": "每腿：^r84-leg: leg_id=(?P<leg>[a-z0-9-]+) scenario=(?P<sc>[A-Za-z0-9._-]+) arm=(?P<arm>[ACF]) round=(?P<r>[12]) index=(?P<i>[1-4]) criteria_sha16=(?P<c>[0-9a-f]{16}) freeze=(?P<f>[0-9a-f]{40})$；收尾：^r84-campaign: criteria_sha16=(?P<c>[0-9a-f]{16}) freeze=(?P<f>[0-9a-f]{40}) legs=(?P<n>[0-9]+)$",
       "anchor_must_not_block_evidence": "向 r84 工作分支追加/推送每腿证据 commit 不得使任何锚失效；锚只认内容哈希与不可前进的 tag 对象",
       "freeze_txt_self_hash_exemption": "freeze.txt 不能包含自身 sha256。G1 只比对 5 个内容文件；freeze.txt 的完整性由 git rev-parse <freeze_commit>:freeze.txt 的 blob sha 与可选 annotated tag 对象 sha 共同承担",
       "freeze_txt_two_sections": "freeze.txt 必须分两段：『判据冻结』（5 个内容文件的 sha256/lines/bytes + freeze_commit）与『证据提交』（evidence_head 与逐腿 commit 链，允许在冻结后追加）。rule_7 只对前一段求值"

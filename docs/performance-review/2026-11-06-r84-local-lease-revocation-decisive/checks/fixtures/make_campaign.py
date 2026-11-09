@@ -47,7 +47,7 @@ BYTES = {"F1.select-1|json-pipeline": 312, "F1.select-1|protobuf-pipeline": 40,
          "L1.list-20|json-pipeline": 15627, "B1.batch-20|json-pipeline": 4968,
          "H1.content-20mb|json-cursor": 20608525, "W1.insert|json-pipeline": 256,
          "X1L.ladder|json-pipeline": 312, "X1S.c8-sustained|json-pipeline": 312}
-STAMPS = {"criteria_sha256": "424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df",
+STAMPS = {"criteria_sha256": "a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56",
           "criteria_commit": "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
           "freeze_tree": "cafebabecafebabecafebabecafebabecafebabe",
           "protocol_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
@@ -147,10 +147,12 @@ def build(out, variant="clean"):
         for rnd in (1, 2):
             for arm in arms:
                 for li in range(1, lpr + 1):
+                    # rule_8 pins leg_id to [a-z0-9-]+, so the arm suffix is lowercased here;
+                    # meta.json / leg.txt keep the canonical uppercase arm ("A"/"C"/"F").
                     lid = "%s-%s-r%d-%d-%s" % (scenario.split(".")[0].lower(),
                                                protocol.split("-")[0], rnd,
                                                (len(arms) * lpr * (rnd - 1))
-                                               + (arms.index(arm) * lpr) + li, arm)
+                                               + (arms.index(arm) * lpr) + li, arm.lower())
                     p = os.path.join(legs_dir, lid)
                     os.makedirs(p)
                     tick += 1

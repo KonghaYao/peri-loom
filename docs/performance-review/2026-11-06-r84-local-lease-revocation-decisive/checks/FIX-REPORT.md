@@ -1,5 +1,12 @@
 # r84 checker repair report (construction round)
 
+> **Snapshot notice (added by r84-v7)**: this report describes the round that created `checks/`, and
+> its hash table below is that round's (v6) identity. r84-v7 later changed `criteria.json`
+> (`rule_8` arm class), `checks/check.py` (G1/G2/G6 `NOT_PROVEN` now blocks the merge; G1.2b accepts
+> the declared `thresholds_lineage`) and the pins. The operative hashes are in
+> `checks/check-pins.json`; the v7 rationale is in `../v7-changelog.md` and `README.md`
+> ("G-series items and `MERGE_ALLOWED` (v7)").
+
 Scope: this round repaired **only** `checks/`. Nothing outside `checks/` was modified; the frozen
 sources (`criteria.json`, `r84-criteria-delta.md`, `freeze.json`, `FREEZE.md`, both changelogs,
 `make_r84_criteria.py`) were re-hashed after every run and are byte-identical to their pins.

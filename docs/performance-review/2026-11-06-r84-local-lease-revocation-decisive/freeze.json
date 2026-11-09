@@ -1,9 +1,9 @@
 {
   "schema_version": "r84-freeze-v1",
   "round": "R84",
-  "criteria_version": "r84-v6",
+  "criteria_version": "r84-v7",
   "directory": "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive",
-  "frozen_at_utc": "2026-11-08T23:32:31Z",
+  "frozen_at_utc": "2026-11-09T01:23:26Z",
   "frozen_before_any_r84_leg": true,
   "r84_measurement_data_in_repo": false,
   "inputs": {
@@ -17,9 +17,10 @@
     "delta": {
       "path": "r84-criteria-delta.md",
       "source_path": "/private/tmp/r84-spec/r84-criteria-delta-v6.md",
-      "sha256": "b92cc3f7d5948e2f9062ffa3cbb5b14ad39d0b75d6f69911481f9b0e6c5c0bec",
-      "lines": 2572,
-      "bytes": 224750
+      "revision": "v7 (local copy revised from the read-only v6 source; v7 只改 rule_8 的臂字符类)",
+      "sha256": "2f7098273bebd821a62dcb22f165a0a2780789b7ea35e35fc69cbb95160bf66b",
+      "lines": 2593,
+      "bytes": 226756
     },
     "changelog": {
       "path": "v6-changelog.md",
@@ -43,14 +44,20 @@
         "R-F",
         "R-G"
       ]
+    },
+    "changelog_v7": {
+      "path": "v7-changelog.md",
+      "sha256": "e9ee6dae39eaccea0519821fd86cc21bea559bfbefbf62565cc5b34bf3de0854",
+      "lines": 201,
+      "bytes": 14150
     }
   },
   "merged_criteria": {
     "path": "criteria.json",
-    "sha256": "424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df",
+    "sha256": "a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56",
     "lines": 6841,
-    "bytes": 397691,
-    "canonical_sha256": "946d5e31a10487dca471df44c38c21088dc412de9b31c07fdb6e2009ca5ed80f",
+    "bytes": 397692,
+    "canonical_sha256": "c14d972fce7594a097ff9530f79bbb53d2cd9eadc18a0a810057e7db034e5427",
     "serialization": "json.dumps(indent=2, ensure_ascii=False) + one trailing LF (byte-identical round-trip of the R83 file)"
   },
   "generator": {
@@ -348,5 +355,55 @@
     }
   ],
   "verify_v6_manifest_sha256": "992124c1faa5dac30113ff8445262946bcd74e9a8036a1234b908ef8b6138e49",
-  "reproduction": "python3 make_r84_criteria.py --base <R83 criteria.json> --delta r84-criteria-delta.md --out criteria.json"
+  "reproduction": "python3 make_r84_criteria.py --base <R83 criteria.json> --delta r84-criteria-delta.md --out criteria.json",
+  "leaf_diff_v6_to_v7": {
+    "changed": 1,
+    "added": 0,
+    "deleted": 0,
+    "v6_canonical_sha256": "946d5e31a10487dca471df44c38c21088dc412de9b31c07fdb6e2009ca5ed80f",
+    "v7_canonical_sha256": "c14d972fce7594a097ff9530f79bbb53d2cd9eadc18a0a810057e7db034e5427",
+    "changes": [
+      {
+        "path": "performance.preregistration_v84.rule_8_commit_message",
+        "v6": "arm character class [CF] (allowed C or F only)",
+        "v7": "arm character class [ACF] (allows the mandatory A arm; every other character of the regex is unchanged)",
+        "declared_by_op": 18,
+        "source_line_v7_doc": "§0 top v7 note / appendix C op18",
+        "reason": "v6 rule_8 was mutually exclusive with scenarios[0]/[1].arms = [A,C,F]: 8 of 84 legs are A legs and must stay; a faithful campaign failed G6.10/G6.11"
+      }
+    ]
+  },
+  "thresholds_lineage": {
+    "path": "checks/thresholds.json",
+    "sha256": "1613697c2fe602e2398446e03d55e57f6d9e004537f8718c7ceb3d4304757f28",
+    "lines": 676,
+    "bytes": 23815,
+    "recorded_criteria_identity": {
+      "sha256": "424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df",
+      "lines": 6841,
+      "bytes": 397691
+    },
+    "superseded_criteria_identities": [
+      {
+        "sha256": "424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df",
+        "lines": 6841,
+        "bytes": 397691,
+        "label": "r84-v6"
+      }
+    ],
+    "rule": "G1.2b accepts thresholds.json.criteria_identity iff it equals the live criteria.json, or it appears verbatim (sha256+lines+bytes) in this list AND the live criteria.json is the tree pinned by merged_criteria; thresholds.json is byte-frozen (G1.2) and v7 moved no threshold line, so it was not re-cut",
+    "v7_evidence": "G1.7 pins all 40 threshold entries' criteria_line + literal + parsed value against the live criteria.json; the 40 values and line numbers are identical in v6 and v7 (v7 only moved one string inside preregistration_v84)"
+  },
+  "checker": {
+    "path": "checks/check.py",
+    "sha256": "315eadaf0172fda6f638bcca66a2b3521473fd7adacb8b9acd44dbd511e95538",
+    "lines": 4476,
+    "bytes": 217524,
+    "thresholds_sha256_unchanged": "1613697c2fe602e2398446e03d55e57f6d9e004537f8718c7ceb3d4304757f28",
+    "second_impl_sha256_unchanged": "4160cd33a5c15de61547065dd57e6fc4280bc9335bb91aa7901f1b03dd79331e",
+    "v7_changes": [
+      "G1/G2/G6 NOT_PROVEN now downgrades a would-be PASS to NOT_PROVEN(<the item's own NP id>) and sets merge_allowed=false (FAIL still maps to NP-VOID)",
+      "G1.2b accepts the thresholds.json criteria_identity declared in freeze.json.thresholds_lineage (v7 lineage only; any other mismatch is still FAIL)"
+    ]
+  }
 }

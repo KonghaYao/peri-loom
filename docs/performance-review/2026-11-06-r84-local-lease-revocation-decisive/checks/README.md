@@ -29,6 +29,15 @@ criteria file and a tampered threshold set would move together and A03 would deg
 4. value equality against the appendix-C literal `thresholds` block of `r84-criteria-delta.md`
    (G1.8) — plus the block's own sha256 and the canonical assertion/threshold hashes (G1.10).
 
+`thresholds.json` also records the `criteria_identity` it was cut against. Since the file itself is
+byte-frozen (G1.2) it cannot be re-cut for a revision that moves no threshold, so G1.2b accepts the
+recorded triple either when it equals the live `criteria.json` **or** when (i) `freeze.json` declares
+that exact `(sha256, lines, bytes)` under `thresholds_lineage.superseded_criteria_identities` **and**
+(ii) the live `criteria.json` is the tree pinned by `freeze.json.merged_criteria` (the r84-v7 case:
+one string inside `preregistration_v84` changed, all 40 threshold lines stayed put and are pinned by
+G1.7). A replaced, edited or blank-line-appended `criteria.json` still fails G1.2b, so the tamper
+matrix rows 1/5/11 keep their original behaviour.
+
 `pins.freeze_json` is enforced by G1.11 (file sha256, `frozen_at_utc`, `frozen_before_any_r84_leg`,
 `merged_criteria` identity). One recorded sub-field, `merged_criteria.canonical_sha256`, cannot be
 reproduced from the frozen bytes (the declared serializer yields `424aded1…`, the pin says
@@ -57,6 +66,24 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B checks/check.py --legs /private/tmp/r84-cle
 
 Exit codes: `0` pass, `1` fail / not-mergeable / not executable / unpinnable legacy item,
 `2` checker error, `3` `STATUS: NO_LEGS`, `4` legacy `DRIFT` (> 5e-5).
+
+## G-series items and `MERGE_ALLOWED` (v7)
+
+`merge_allowed` is derived from the campaign verdict label, so the G-series has to feed it:
+
+- a G1/G2/G6 **FAIL** maps to `NOT_PROVEN(NP-VOID)` exactly as the delta table says
+  ("该腿 void（V12/V11）→ 重跑 → 耗尽 ⇒ NP-VOID");
+- a G1/G2/G6 **NOT_PROVEN** is *not* a failure and does not borrow the FAIL mapping. It still closes
+  the merge channel (`verdict.merge_policy_override_v84`: "r84 中任何 NOT_PROVEN 一律不得合入"), so
+  the verdict becomes `NOT_PROVEN(<the G item's own NP id>)` — today always `NP-INSTRUMENT` — and
+  `MERGE_ALLOWED: false`. Carrying the item's own reason instead of `NP-VOID` keeps an unevaluable
+  check distinguishable from a failed one in the label;
+- a performance **FAIL** is never rewritten; it already blocks the merge.
+
+The delta's "G1–G7 失败时的判决映射" table only covers failures. The NOT_PROVEN half is therefore an
+explicit v7 completion of `merge_policy_override_v84`, not a transcription; see `v7-changelog.md` §3.2.
+`--self-test` check `T22` drives the four cases (PASS+NP -> `NOT_PROVEN(NP-INSTRUMENT)`, PASS+FAIL ->
+`NOT_PROVEN(NP-VOID)`, perf NOT_PROVEN+NP -> INSTRUMENT wins by `reason_priority`, perf FAIL unchanged).
 
 ## What each gate evaluates
 

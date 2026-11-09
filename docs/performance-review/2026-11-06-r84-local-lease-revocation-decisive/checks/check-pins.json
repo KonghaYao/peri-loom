@@ -8,21 +8,21 @@
   },
   "criteria": {
     "path": "criteria.json",
-    "sha256": "424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df",
+    "sha256": "a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56",
     "lines": 6841,
-    "bytes": 397691
+    "bytes": 397692
   },
   "freeze_json": {
     "path": "freeze.json",
-    "sha256": "67dc75c4e3ea5eeea723b302bef13af2f194a79a3a8feb54c2359aafe239e12a",
-    "frozen_at_utc": "2026-11-08T23:32:31Z",
+    "sha256": "2d54e6bd188b04185f74759feed4961a11a6a361294e50141688af693413045c",
+    "frozen_at_utc": "2026-11-09T01:23:26Z",
     "frozen_before_any_r84_leg": true,
     "merged_criteria": {
       "path": "criteria.json",
-      "sha256": "424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df",
+      "sha256": "a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56",
       "lines": 6841,
-      "bytes": 397691,
-      "canonical_sha256": "946d5e31a10487dca471df44c38c21088dc412de9b31c07fdb6e2009ca5ed80f",
+      "bytes": 397692,
+      "canonical_sha256": "c14d972fce7594a097ff9530f79bbb53d2cd9eadc18a0a810057e7db034e5427",
       "serialization": "json.dumps(indent=2, ensure_ascii=False) + one trailing LF (byte-identical round-trip of the R83 file)"
     },
     "r83_input": {
@@ -42,9 +42,9 @@
   },
   "appendix_c": {
     "path": "r84-criteria-delta.md",
-    "sha256": "b92cc3f7d5948e2f9062ffa3cbb5b14ad39d0b75d6f69911481f9b0e6c5c0bec",
+    "sha256": "2f7098273bebd821a62dcb22f165a0a2780789b7ea35e35fc69cbb95160bf66b",
     "selector": "single ```json fenced block whose top-level keys include 'post_merge_assertions'",
-    "block_sha256": "9ddb3862293057e7298df9710a725a0ce8f9c1c13c6b71ca45b7a1b2cdc633c8",
+    "block_sha256": "d03e0993fa474b65901dbfbb13bd5a4e9ece4dec5307f792b764e7271f255a5d",
     "operations": 26,
     "post_merge_assertions": 24,
     "assertion_ids": [
@@ -79,24 +79,24 @@
   },
   "frozen_files": {
     "criteria.json": {
-      "sha256": "424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df",
+      "sha256": "a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56",
       "lines": 6841,
-      "bytes": 397691
+      "bytes": 397692
     },
     "freeze.json": {
-      "sha256": "67dc75c4e3ea5eeea723b302bef13af2f194a79a3a8feb54c2359aafe239e12a",
-      "lines": 352,
-      "bytes": 17748
+      "sha256": "2d54e6bd188b04185f74759feed4961a11a6a361294e50141688af693413045c",
+      "lines": 409,
+      "bytes": 20733
     },
     "FREEZE.md": {
-      "sha256": "0538a89175bdb7947ff999acad26d888a0899d67858c4e439029b11d3b737be4",
-      "lines": 1040,
-      "bytes": 71072
+      "sha256": "bde702a70a259360d26f4945f9834876452578c7f20bbdf5478bc3243c499917",
+      "lines": 1078,
+      "bytes": 74742
     },
     "r84-criteria-delta.md": {
-      "sha256": "b92cc3f7d5948e2f9062ffa3cbb5b14ad39d0b75d6f69911481f9b0e6c5c0bec",
-      "lines": 2572,
-      "bytes": 224750
+      "sha256": "2f7098273bebd821a62dcb22f165a0a2780789b7ea35e35fc69cbb95160bf66b",
+      "lines": 2593,
+      "bytes": 226756
     },
     "v6-changelog.md": {
       "sha256": "4a67b7e11e783135222210bc62da16bb00a40668662f06d858f27047b2bf8139",

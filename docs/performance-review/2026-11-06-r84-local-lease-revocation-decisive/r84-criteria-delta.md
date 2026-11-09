@@ -1,5 +1,21 @@
-# r84 判据增量修订版 v6
+# r84 判据增量修订版 v7
 
+> **v7 修订（唯一一次语义改动）**：`performance.preregistration_v84.rule_8_commit_message`
+> 的臂字符类 `[CF]` → `[ACF]`（即 `arm` 分组只允许 C 或 F 改为允许 A、C 或 F）。v6 的正则**与自身臂表互斥**：
+> `performance.scenarios[0]`（F1 json）与 `[1]`（F1 pb）的 `arms = ["A","C","F"]`，
+> `legs_order_round1/2` 各 6 条 ⇒ 每协议每轮 2 条 A 腿、两轮两协议共 **8 条 A 腿（84 腿的 9.52%）**，
+> 而 A 臂是**必需臂**（`legs_order` 要求；`performance.arm_environment_rules` 第 3 条要求把
+> `PERI_SESSION_VALIDATION_LOCAL=0` 实际观察并写入 `leg.txt`，`void_conditions` 反向要求 C/F 臂
+> 不得出现该变量；Gate 0 用 A 臂证明 `validate_session ≈ 1.0/请求`）。
+> 按 v6 字面，忠实执行的 campaign 会让 G6.11/G6.10 对这 8 条腿必然 FAIL，进而
+> `NOT_PROVEN(NP-VOID)` / `merge_allowed=false`。本修订**只**放宽臂的字符类，`scenario`、`round`、
+> `index`、`criteria_sha16`、`freeze`、锚点与 `legs=(?P<n>[0-9]+)` 全部逐字不变；`index` 仍是
+> `[1-4]`，对每个场景的每臂每轮腿数都够用（F1 2、L1 2、B1 4、H1 2、X1L 1、W1 2、SOAK 0、X1S 4 ⇒
+> 最大 4 = `[1-4]` 的上界）。
+> **v6 原文保留**：`/private/tmp/r84-rulings/frozen-facts.md` 与 `/private/tmp/r84-rulings/FO-rulings.md`
+> 是历史证据、记录的是 v6 文本，本轮**未修改**；它们的 v6 正文字面与 v7 的唯一差异就是本条字符类。
+> 逐条落点与影响面见同批 `v7-changelog.md`。
+>
 > 状态：设计草案（只读产出）。本文件不冻结任何东西、不改写 R83 的任何判决、不触碰仓库、不起栈。
 >
 > 修订基线（v6）：v5 `/private/tmp/r84-spec/r84-criteria-delta-v5.md`（2,525 行 / 215,541 B /
@@ -1011,7 +1027,7 @@ NOT_PROVEN。v3 采用 **`:1706`/`:1708`** 读法，理由：(a) 它是 `verdict
 | `rule_5` 时间序 | `min(start_utc) >= freeze_commit committer time + 1 s`（严格大于，避免秒级时间戳下的 <1 s 假通过）；`freeze.txt.frozen_at_utc <= min(start_utc)`；差值 <5 s 时报告写出实际值 |
 | `rule_6` 双实现 | 必须有两个**独立**实现：`checks/check.py`（主）与 `checks/second_impl.py`（冻结在 `freeze.txt` 的 sha256），后者只实现 §4.0.1 的 4 阶段与 §4.0.3 的分类。有 CI 的门：两者差异 > CI 宽度/10 ⇒ `NP-EFFICACY`；无 CI 的门：相对差 >1e-6 或 Fisher p 落在 α 两侧不同侧 ⇒ `NP-EFFICACY`。两个实现的**标签不一致** ⇒ checker 报错（不得择一采信） |
 | `rule_7` 锚不可变 | **5 个内容文件**的 sha256 与 `freeze.txt` 一致（`freeze.txt` 自身豁免自哈希，其完整性由 `freeze_commit` 与 tag 对象 sha 承担）；ancestry 成立；tag 对象 sha 恒定；任一不成立 ⇒ 该腿 void 且该轮不得 PASS。**不得**以远端分支 tip 变化作为 void 条件 |
-| `rule_8` commit message | 每腿 `^r84-leg: leg_id=(?P<leg>[a-z0-9-]+) scenario=(?P<sc>[A-Za-z0-9._-]+) arm=(?P<arm>[CF]) round=(?P<r>[12]) index=(?P<i>[1-4]) criteria_sha16=(?P<c>[0-9a-f]{16}) freeze=(?P<f>[0-9a-f]{40})$`；收尾 `^r84-campaign: criteria_sha16=(?P<c>[0-9a-f]{16}) freeze=(?P<f>[0-9a-f]{40}) legs=(?P<n>[0-9]+)$` |
+| `rule_8` commit message | 每腿 `^r84-leg: leg_id=(?P<leg>[a-z0-9-]+) scenario=(?P<sc>[A-Za-z0-9._-]+) arm=(?P<arm>[ACF]) round=(?P<r>[12]) index=(?P<i>[1-4]) criteria_sha16=(?P<c>[0-9a-f]{16}) freeze=(?P<f>[0-9a-f]{40})$`；收尾 `^r84-campaign: criteria_sha16=(?P<c>[0-9a-f]{16}) freeze=(?P<f>[0-9a-f]{40}) legs=(?P<n>[0-9]+)$` |
 | `anchor_must_not_block_evidence` | 向工作分支追加/推送每腿证据 commit **不得**使任何锚失效；锚只认内容哈希与不可前进的 tag 对象 |
 | `freeze_txt_self_hash_exemption` | `freeze.txt` **不能**包含自身 sha256（文件不能哈希自己）。r84 规定：G1 只比对 5 个内容文件；`freeze.txt` 的完整性由 `freeze_commit` 的 blob sha（`git rev-parse <freeze_commit>:freeze.txt`）与可选的 annotated tag 对象 sha 共同承担。R83 的 `freeze.txt:65-67` 已有同类说明，r84 逐字沿用该做法（V-C R2 的闭合） |
 
@@ -1693,10 +1709,15 @@ print("json blocks:", len(blocks), "all parse OK")
 （`delete` 的语义见 §0.4，但本清单不使用，计数 = 0；v5 报告项 E3）。执行后必须通过 `json.loads`
 与 G1/G3/G4 的全部断言；任何 `path` 解析失败即合并失败（不得跳过）。
 
+**v7 与 v6 的唯一差异**：本块的 `merge_version` 为 `r84-v7`，且 op18（`add
+performance.preregistration_v84`）里 `rule_8_commit_message` 的臂字符类是 `arm=(?P<arm>[ACF])`
+（v6 为 `[CF]`）。26 个 op 的 path/顺序、24 条断言、以及块内的 `thresholds` 字面全部不变；
+`performance.statistics_v84.version` 仍是 `r84-stats-v6`（统计口径未变，它也不是本轮获得授权的改动对象）。
+
 ```json
 {
   "merge_target": "criteria.json",
-  "merge_version": "r84-v6",
+  "merge_version": "r84-v7",
   "path_grammar": "segment := key | key \"[\" index \"]\" | \"[\" index \"]\"；index 只允许十进制非负整数；禁止 id 选择器（如 scenarios[id=...]）",
   "ordering": "按 operations 数组顺序应用；每条 path 相对上一条应用后的树解析。执行器必须实现 §0.4 的解析/写入语义；任何 path 解析失败即整体合并失败（不得跳过）。",
   "op_kinds_allowed": [
@@ -2261,7 +2282,7 @@ print("json blocks:", len(blocks), "all parse OK")
         "rule_5_time_order": "min(start_utc) >= freeze_commit committer time + 1 s（严格大于，避免秒级时间戳下的 <1 s 假通过）；freeze.txt.frozen_at_utc <= min(start_utc)；差值 < 5 s 时报告写出实际值",
         "rule_6_analysis": "两个独立实现：checks/check.py（主）与 checks/second_impl.py（冻结在 freeze.txt 的 sha256，只实现 4 阶段与记录分类）。有 CI 的门差异 > CI 宽度/10 => NP-EFFICACY；无 CI 的门相对差 > 1e-6 或 Fisher p 落在 alpha 两侧不同侧 => NP-EFFICACY；两个实现的标签不一致 => checker 报错（不得择一采信）",
         "rule_7_anchor_immutability": "5 个内容文件（criteria.json/thresholds.json/protocol.md/gate0.md/adversarial.md）的 sha256 必须与 freeze.txt 一致；ancestry 必须成立；若 tag 存在其对象 sha 必须恒定；任一不成立 => 该腿 void 且该轮不得 PASS。不得以远端分支 tip 变化作为 void 条件",
-        "rule_8_commit_message": "每腿：^r84-leg: leg_id=(?P<leg>[a-z0-9-]+) scenario=(?P<sc>[A-Za-z0-9._-]+) arm=(?P<arm>[CF]) round=(?P<r>[12]) index=(?P<i>[1-4]) criteria_sha16=(?P<c>[0-9a-f]{16}) freeze=(?P<f>[0-9a-f]{40})$；收尾：^r84-campaign: criteria_sha16=(?P<c>[0-9a-f]{16}) freeze=(?P<f>[0-9a-f]{40}) legs=(?P<n>[0-9]+)$",
+        "rule_8_commit_message": "每腿：^r84-leg: leg_id=(?P<leg>[a-z0-9-]+) scenario=(?P<sc>[A-Za-z0-9._-]+) arm=(?P<arm>[ACF]) round=(?P<r>[12]) index=(?P<i>[1-4]) criteria_sha16=(?P<c>[0-9a-f]{16}) freeze=(?P<f>[0-9a-f]{40})$；收尾：^r84-campaign: criteria_sha16=(?P<c>[0-9a-f]{16}) freeze=(?P<f>[0-9a-f]{40}) legs=(?P<n>[0-9]+)$",
         "anchor_must_not_block_evidence": "向 r84 工作分支追加/推送每腿证据 commit 不得使任何锚失效；锚只认内容哈希与不可前进的 tag 对象",
         "freeze_txt_self_hash_exemption": "freeze.txt 不能包含自身 sha256。G1 只比对 5 个内容文件；freeze.txt 的完整性由 git rev-parse <freeze_commit>:freeze.txt 的 blob sha 与可选 annotated tag 对象 sha 共同承担",
         "freeze_txt_two_sections": "freeze.txt 必须分两段：『判据冻结』（5 个内容文件的 sha256/lines/bytes + freeze_commit）与『证据提交』（evidence_head 与逐腿 commit 链，允许在冻结后追加）。rule_7 只对前一段求值"

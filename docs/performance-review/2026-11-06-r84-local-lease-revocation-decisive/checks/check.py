@@ -80,21 +80,32 @@ NP_IDS = (NP_REPORTING, NP_VOID, NP_INSTRUMENT, NP_NOT_RUN, NP_TAIL, NP_EFFICACY
 # results & formatting
 # --------------------------------------------------------------------------------------
 class Res(object):
-    """One checker line: ``STATUS  ID  evidence``."""
+    """One checker line: ``STATUS  ID  evidence``.
 
-    __slots__ = ("id", "status", "evidence")
+    ``reason`` is the closed-vocabulary NP id an unevaluable check is limited by
+    (``NP-INSTRUMENT`` for a missing instrument/data source).  It is carried so that a
+    NOT_PROVEN G-item can be propagated into the campaign verdict *without* rewriting it as
+    the FAIL mapping ``NP-VOID`` (r84 delta 10, "G1-G7 失败时的判决映射").
+    """
 
-    def __init__(self, rid, status, evidence):
+    __slots__ = ("id", "status", "evidence", "reason")
+
+    def __init__(self, rid, status, evidence, reason=None):
         assert status in STATUSES, status
+        assert reason is None or reason in NP_IDS, reason
         self.id = rid
         self.status = status
         self.evidence = evidence
+        self.reason = reason
 
     def line(self):
         return "%-10s %-8s %s" % (self.status, self.id, self.evidence)
 
     def as_dict(self):
-        return {"id": self.id, "status": self.status, "evidence": self.evidence}
+        out = {"id": self.id, "status": self.status, "evidence": self.evidence}
+        if self.reason is not None:
+            out["reason"] = self.reason
+        return out
 
 
 def ok(rid, ev):
@@ -105,8 +116,8 @@ def bad(rid, ev):
     return Res(rid, "FAIL", ev)
 
 
-def np_(rid, ev):
-    return Res(rid, "NOT_PROVEN", ev)
+def np_(rid, ev, reason=None):
+    return Res(rid, "NOT_PROVEN", ev, reason)
 
 
 def skip(rid, ev):
@@ -647,13 +658,42 @@ def g1_frozen_pins(src, r83_root):
                           pin_t["sha256"][:16], pin_t["lines"], pin_t["bytes"])))
 
     # thresholds.json must describe the criteria it is pinned against, and must agree with it.
+    #
+    # thresholds.json is itself byte-frozen (G1.2) and must not be re-cut for a revision that moves
+    # no threshold, so its recorded `criteria_identity` can legitimately name the *predecessor* of
+    # the current tree.  That is accepted ONLY when BOTH hold:
+    #   (a) freeze.json declares the exact same (sha256, lines, bytes) triple under
+    #       `thresholds_lineage.superseded_criteria_identities` (a declared, pinned lineage), and
+    #   (b) the live criteria.json IS the pinned tree (== freeze.json merged_criteria).
+    # (b) keeps this a real pin: any tampered/blanked/replaced criteria.json fails here too, exactly
+    # as it did in v6 (verify-checker2 §5 tamper rows 1/5/11), while a legitimate one-string revision
+    # with a byte-frozen threshold list still passes.
     ci = src.thr_doc.get("criteria_identity", {})
-    self_ok = [ci.get("sha256"), ci.get("lines"), ci.get("bytes")] == \
-              [got["sha256"], got["lines"], got["bytes"]]
-    out.append(ok("G1.2b", "thresholds.json criteria_identity == criteria.json identity (%s)"
-                  % got["sha256"][:16]) if self_ok else
-               bad("G1.2b", "thresholds.json declares criteria_identity %s but criteria.json is %s"
-                   % (str(ci.get("sha256"))[:16], got["sha256"][:16])))
+    declared = [ci.get("sha256"), ci.get("lines"), ci.get("bytes")]
+    live = [got["sha256"], got["lines"], got["bytes"]]
+    lineage = src.freeze.get("thresholds_lineage") or {}
+    predecessors = [[p.get("sha256"), p.get("lines"), p.get("bytes")]
+                    for p in (lineage.get("superseded_criteria_identities") or [])]
+    mc0 = src.freeze.get("merged_criteria", {})
+    pinned_live = [mc0.get("sha256"), mc0.get("lines"), mc0.get("bytes")] == live
+    if declared == live:
+        out.append(ok("G1.2b", "thresholds.json criteria_identity == criteria.json identity (%s)"
+                      % got["sha256"][:16]))
+    elif declared in predecessors and pinned_live:
+        out.append(ok("G1.2b", "thresholds.json criteria_identity %s is the predecessor declared in "
+                               "freeze.json.thresholds_lineage; live criteria.json %s/%d/%d is the "
+                               "pinned tree (freeze.json merged_criteria) and v7 moved no threshold "
+                               "line (G1.7 pins all 40)"
+                      % (str(declared[0])[:16], got["sha256"][:16], got["lines"], got["bytes"])))
+    elif declared in predecessors:
+        out.append(bad("G1.2b", "thresholds.json names the declared predecessor %s, but criteria.json "
+                                "%s/%d/%d is NOT the pinned tree %s "
+                                "(freeze.json merged_criteria)"
+                       % (str(declared[0])[:16], got["sha256"][:16], got["lines"], got["bytes"],
+                          str(mc0.get("sha256"))[:16])))
+    else:
+        out.append(bad("G1.2b", "thresholds.json declares criteria_identity %s but criteria.json is %s"
+                       % (str(ci.get("sha256"))[:16], got["sha256"][:16])))
 
     mc = src.freeze.get("merged_criteria", {})
     f_ok = [mc.get("sha256"), mc.get("lines"), mc.get("bytes")] == \
@@ -668,7 +708,7 @@ def g1_frozen_pins(src, r83_root):
     pin_r83 = src.pins["r83_criteria"]
     if r83_path is None:
         out.append(np_("G1.4", "R83 criteria.json not found under %s (glob *-r83-local-lease-revocation-decisive)"
-                       % (r83_root or "<no --r83-root>")))
+                       % (r83_root or "<no --r83-root>"), NP_INSTRUMENT))
     else:
         rid = file_identity(r83_path)
         r_ok = [rid["sha256"], rid["lines"], rid["bytes"]] == \
@@ -691,7 +731,8 @@ def g1_frozen_pins(src, r83_root):
 
     # merge replay: the 26 frozen ops applied to R83 must reproduce the merged tree exactly.
     if r83_path is None:
-        out.append(np_("G1.6", "merge replay needs the R83 criteria tree (not found)"))
+        out.append(np_("G1.6", "merge replay needs the R83 criteria tree (not found)",
+                       NP_INSTRUMENT))
     else:
         r83 = read_json(r83_path)
         try:
@@ -1975,7 +2016,7 @@ def g6_data(src, legs):
         if s:
             starts.append((parse_utc(s), leg.leg_id))
     if not starts:
-        out.append(np_("G6.4", "no leg carries start_utc"))
+        out.append(np_("G6.4", "no leg carries start_utc", NP_INSTRUMENT))
     else:
         first_at, first_id = min(starts)
         delta = (first_at - frozen).total_seconds()
@@ -2011,7 +2052,7 @@ def g6_data(src, legs):
         stamps.setdefault(key, []).append(leg.leg_id)
     if len(stamps) <= 1:
         out.append(ok("G6.6", "per-leg stamps constant across %d legs" % len(legs)) if stamps else
-                   np_("G6.6", "no leg carries the 5 stamp fields"))
+                   np_("G6.6", "no leg carries the 5 stamp fields", NP_INSTRUMENT))
     else:
         out.append(bad("G6.6", "%d distinct stamp tuples across legs: %s"
                        % (len(stamps), [v[:2] for v in stamps.values()][:3])))
@@ -2074,7 +2115,8 @@ def g6_ledger_and_git(src, legs, legs_dir):
     have_ledger = rows is not None
     if not have_ledger:
         note = "legs/LEDGER.jsonl absent => rule_3b content anchors not checkable (NP-INSTRUMENT)"
-        out += [np_("G6.8", note), np_("G6.9", note), np_("G6.10", note)]
+        out += [np_("G6.8", note, NP_INSTRUMENT), np_("G6.9", note, NP_INSTRUMENT),
+                np_("G6.10", note, NP_INSTRUMENT)]
         rows = []
     ids = [r.get("leg_id") for r in rows]
     anchor_bad, checked = [], 0
@@ -2141,8 +2183,9 @@ def g6_ledger_and_git(src, legs, legs_dir):
         note = ("evidence is not inside a git worktree (%s) => rule_8 / ancestry / tag not "
                 "checkable (NP-INSTRUMENT)" % (err.strip()[:60] or "no rev-parse"))
         if have_ledger:
-            out.append(np_("G6.10", note))
-        return out + [np_("G6.11", note), np_("G6.12", note), np_("G6.13", note)]
+            out.append(np_("G6.10", note, NP_INSTRUMENT))
+        return out + [np_("G6.11", note, NP_INSTRUMENT), np_("G6.12", note, NP_INSTRUMENT),
+                      np_("G6.13", note, NP_INSTRUMENT)]
     repo = top.strip()
     rc, head, _ = _git(["rev-parse", "HEAD"], repo)
     head = head.strip() if rc == 0 else ""
@@ -2266,15 +2309,16 @@ def g6_ledger_and_git(src, legs, legs_dir):
     # ancestry
     freezes = sorted({str(l.meta.get("criteria_commit")) for l in legs if l.meta.get("criteria_commit")})
     if not head:
-        out.append(np_("G6.12", "git HEAD unresolvable => ancestry not checkable (NP-INSTRUMENT)"))
+        out.append(np_("G6.12", "git HEAD unresolvable => ancestry not checkable (NP-INSTRUMENT)",
+                       NP_INSTRUMENT))
     elif len(freezes) != 1:
         out.append(np_("G6.12", "per-leg criteria_commit not a single value (%s) => ancestry not "
-                                "checkable (NP-INSTRUMENT)" % freezes[:3]))
+                                "checkable (NP-INSTRUMENT)" % freezes[:3], NP_INSTRUMENT))
     else:
         rc, _o, _e = _git(["cat-file", "-e", freezes[0] + "^{commit}"], repo)
         if rc != 0:
             out.append(np_("G6.12", "freeze commit %s is not an object in this repo => ancestry not "
-                                    "checkable (NP-INSTRUMENT)" % freezes[0][:12]))
+                                    "checkable (NP-INSTRUMENT)" % freezes[0][:12], NP_INSTRUMENT))
         else:
             rc, _o, err = _git(["merge-base", "--is-ancestor", freezes[0], head], repo)
             out.append(ok("G6.12", "git merge-base --is-ancestor %s %s holds"
@@ -2295,7 +2339,7 @@ def g6_ledger_and_git(src, legs, legs_dir):
         out.append(ok("G6.13", "freeze_tag_object %s resolves to a %s object"
                       % (tags[0][:12], typ.strip())) if rc == 0 else
                    np_("G6.13", "freeze_tag_object %s is not an object in this repo => tag sha not "
-                                "checkable (NP-INSTRUMENT)" % tags[0][:12]))
+                                "checkable (NP-INSTRUMENT)" % tags[0][:12], NP_INSTRUMENT))
     return out
 
 
@@ -3356,23 +3400,53 @@ def run_r84(src, legs_dir, r83_root):
     data += g5_safety(src, legs)
     data += g6_data(src, legs)
     gate_results, perf_label, lines = evaluate_campaign(src, legs)
-    # delta 10-G1/G2/G6 mapping: a FAILED pre-registration / roster / time-order check means the
-    # evidence chain is untrustworthy => that leg is void => NP-VOID.  NOT_PROVEN G-items stay
-    # NOT_PROVEN (an unevaluable check is not a failure) and never silently upgrade a PASS.
-    blocking = [r.id for r in static + data
-                if r.status == "FAIL" and r.id.split(".")[0] in ("G1", "G2", "G6")]
-    if blocking:
-        if perf_label[0] == "PASS":
-            perf_label = ("NOT_PROVEN", [NP_VOID],
-                          list(perf_label[1]) + ["G-series blocking FAIL: %s" % ",".join(blocking)])
-        elif perf_label[0] == "NOT_PROVEN":
-            perf_label = ("NOT_PROVEN",
-                          [reduce_reasons(set(perf_label[1]) | {NP_VOID}, _priority(src))],
-                          list(perf_label[1]) + ["G-series blocking FAIL: %s" % ",".join(blocking)])
+    g_items = [r for r in static + data if r.id.split(".")[0] in ("G1", "G2", "G6")]
+    perf_label, lines = gate_mapping(perf_label, lines, g_items, _priority(src))
     report["gates"] = gate_results
     report["performance"] = {"label": perf_label[0], "reasons": perf_label[1], "evidence": lines}
     report["merge_allowed"] = (perf_label[0] == "PASS")
     return static, data, report, perf_label, gate_results
+
+
+def gate_mapping(perf_label, evidence, g_items, priority):
+    """Fold the G1/G2/G6 checks into the campaign label (delta 10 + merge_policy_override_v84).
+
+    delta 10 "G1-G7 失败时的判决映射" maps a *failure* of G1/G6/G7b to V12 (and G2 to V11):
+    该腿 void -> 重跑 -> 耗尽 => NP-VOID.  That half is transcribed verbatim.
+
+    The table says nothing about a G-item that is *unevaluable* (NOT_PROVEN).  It is not a failure,
+    so it must not borrow the FAIL label; but `verdict.merge_policy_override_v84` closes every merge
+    channel for ANY NOT_PROVEN, and `merge_allowed` is derived from the campaign label alone.  v7
+    therefore downgrades a would-be PASS to NOT_PROVEN carrying the G item's *own* NP reason
+    (NP-INSTRUMENT for a missing instrument / data source), reduced by the frozen reason_priority
+    when several apply.  A performance FAIL is never rewritten: it already blocks the merge and is
+    the stronger label.  See v7-changelog.md §3.2 (explicit completion, not a transcription).
+    """
+    blocking = [r.id for r in g_items if r.status == "FAIL"]
+    blocking_np = [r for r in g_items if r.status == "NOT_PROVEN"]
+    if blocking:
+        note = "G-series blocking FAIL (-> NP-VOID): %s" % ",".join(blocking)
+        evidence = list(evidence) + [note]
+        if perf_label[0] == "PASS":
+            perf_label = ("NOT_PROVEN", [NP_VOID], list(perf_label[1]) + [note])
+        elif perf_label[0] == "NOT_PROVEN":
+            perf_label = ("NOT_PROVEN",
+                          [reduce_reasons(set(perf_label[1]) | {NP_VOID}, priority)],
+                          list(perf_label[1]) + [note])
+    elif blocking_np:
+        carried = [r.reason or NP_INSTRUMENT for r in blocking_np]
+        note = ("G-series NOT_PROVEN (not a failure; merge channel closed by "
+                "verdict.merge_policy_override_v84): %s"
+                % ",".join("%s(%s)" % (r.id, r.reason or NP_INSTRUMENT) for r in blocking_np))
+        evidence = list(evidence) + [note]
+        if perf_label[0] == "PASS":
+            perf_label = ("NOT_PROVEN", [reduce_reasons(carried, priority)],
+                          list(perf_label[1]) + [note])
+        elif perf_label[0] == "NOT_PROVEN":
+            perf_label = ("NOT_PROVEN",
+                          [reduce_reasons(set(perf_label[1]) | set(carried), priority)],
+                          list(perf_label[1]) + [note])
+    return perf_label, evidence
 
 
 # --------------------------------------------------------------------------------------
@@ -4084,6 +4158,28 @@ def self_test(src, r83):
                      res2["G6.10"].status))
         finally:
             _rmtree(tmp3)
+
+    # T22: the G-series -> campaign-label mapping (delta 10 + merge_policy_override_v84, v7)
+    prio = _priority(src)
+    obs = Res("G6.11", "NOT_PROVEN", "no git history (NP-INSTRUMENT)", NP_INSTRUMENT)
+    fail = Res("G1.1", "FAIL", "criteria hash drift")
+    np_perf = ("NOT_PROVEN", [NP_EFFICACY], [])
+    m_pass_np, ev_np = gate_mapping(("PASS", [], []), ["x"], [obs], prio)
+    m_pass_fail, _ev_fail = gate_mapping(("PASS", [], []), ["x"], [fail], prio)
+    m_np_np, _ = gate_mapping(np_perf, [], [obs], prio)
+    m_fail_np, _ = gate_mapping(("FAIL", [], []), [], [obs], prio)
+    m_clean, ev_clean = gate_mapping(("PASS", [], []), [], [], prio)
+    check("T22",
+          m_pass_np[0] == "NOT_PROVEN" and m_pass_np[1] == [NP_INSTRUMENT]
+          and m_pass_fail[1] == [NP_VOID]
+          and m_np_np[1] == [NP_INSTRUMENT]          # reason_priority: INSTRUMENT > EFFICACY
+          and m_fail_np == ("FAIL", [], [])          # a performance FAIL is never rewritten
+          and m_clean == ("PASS", [], []) and ev_clean == []
+          and any("NOT_PROVEN" in line for line in ev_np),
+          "gate mapping: PASS + G NOT_PROVEN -> %s(%s) [not NP-VOID]; PASS + G FAIL -> %s(%s); "
+          "perf NOT_PROVEN + G NOT_PROVEN -> %s(%s); perf FAIL stays %s"
+          % (m_pass_np[0], ",".join(m_pass_np[1]), m_pass_fail[0], ",".join(m_pass_fail[1]),
+             m_np_np[0], ",".join(m_np_np[1]), m_fail_np[0]))
     return out
 
 
