@@ -2166,9 +2166,12 @@ def slot_layout_state(leg):
         vdir = os.path.join(leg.path, "void")
         D = sorted(os.listdir(vdir)) if os.path.isdir(vdir) else []
         if se:
+            # §3.6(4): the terminal third attempt stays at the top level, so its raw.jsonl must
+            # be there (a deleted terminal raw is an unaccountable slot, not a legal layout).
+            terminal_raw = (os.path.isfile(leg.raw_path) and os.path.getsize(leg.raw_path) > 0)
             return ("void_exhausted"
                     if (status_norm == "VOID" and r == 2 and len(V) == 2
-                        and set(D) == {"attempt-0", "attempt-1"}) else "third")
+                        and set(D) == {"attempt-0", "attempt-1"} and terminal_raw) else "third")
         if (status_norm in ("OK", "FAIL") and len(V) == r == len(D)
                 and set(D) == {"attempt-%d" % a["k"] for a in V}):
             return "accepted"
