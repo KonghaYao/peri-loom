@@ -647,3 +647,96 @@ field 8 fixed64 / field 4 varint 的 wire 级掩码）+ span 与独立结构扫�
 **定稿声明**：第 3 条是本 epoch 的**冻结定稿提交**；此后不再有任何改动触及 `rev9/` 的字节。
 
 **状态**：`closed`。
+
+## D-25（rev9 在第 13 腿发现仪器缺陷：纪元终止、无判决，2026-11-09）
+
+**事实**：rev9 测量于 `2026-11-09T07:15:52Z` 开始，12 条腿
+（`f1-json-pipeline-{a,c,f}-r{1,2}-{1,2}`，端口 25000–25011，共 1,500 个 timed 样本）完成并各提交一行
+LEDGER；第 13 条腿 `f1-protobuf-pipeline-a-r1-1`（端口 25012）在 `07:19:21Z` 以 `harness_exception` 终止
+（`AttributeError: 'Measurement' object has no attribute 'get'`），`status=FAIL`、`samples_timed=null`、
+`raw_sha256=null`，目录只有 `leg.txt`/`meta.json`/`metrics.json`，无 LEDGER 行、无 rev9 提交。
+冻结驱动 `rev9/legs/scripts/harness/issue28/runner.py`（`025c3ea7…`）经独立复核确认 **5 个阻断项（A–E）**：
+A 读错响应结构（`doc["pipeline"]["entries"]` vs 真实 `{baton, results}`）、B 在 `Measurement` 上调用
+`.get()`、C 五戳位置与 checker 读取位置不一致、D `check-pins.json` 把 `legs/LEDGER.jsonl` 钉成空文件、
+E protobuf 无 wire 级 entry 计数器。独立复核结论：`CONFIRMS_BLOCKER=yes`、`REV9_VIABLE=no`、`blockers=5`。
+
+**处置**：
+1. 纪元终止，**无判决**：未运行 `--closing`，不产出 `PASS`/`FAIL`/`NOT_PROVEN`；候选不得据此合入。
+2. 12 条已完成腿与第 13 条不完整腿**仅作证据保留**：不补跑、不洗掉、不计 PASS/FAIL。
+3. 未 push、未打 tag、local `main` 未动（`ea63e9f6`）；冻结件（`criteria.json`/`thresholds.json`/
+   `checks/`/`legs/plan.txt`）字节未改，`MANIFEST.sha256` 65/66，唯一差异为 `legs/LEDGER.jsonl`
+   （0→12 行 append-only）。
+4. 终态记录：`round-r84-rev9-verdict.md`；复核报告逐字节归档于
+   `rev9-run/verify/{report.md,verdict.txt}`（`cmp` 相同）。
+
+**状态**：`open`（需 rev10 新冻结 + 新独立验证 + 新 84 腿）。
+
+## D-26（独立复核对执行者陈述的四项更正，2026-11-09）
+
+**事实**（`rev9-run/instrument-defect/corrigendum-1.md` COR-1/COR-2/COR-6/COR-7；`verify/report.md:503-515`）：
+
+1. **缺陷数量**：不是「两处」而是 **5 个**（`blockers=5`）；C/D/E 为执行者未报告项（详见 D-27）。
+2. **B 的触发面**：不是「任意腿的第 2 个样本」。`_run_concurrency`（X1L 4 + X1S 16 = 20 条）在全部
+   future 收敛后才 append，构建期间列表为空；H1 `json-cursor` 8 条走 `_cursor_measurement`，两者都
+   不触发 B。必撞的是**顺序腿**（`_run_standard`/`_run_write`/`_run_baton`）。
+3. **64 与 44 的口径**：**64** = 受缺陷 A 影响的 JSON pipeline 腿总数（F1 12 + L1 8 + B1 16 + X1L 4 +
+   W1 8 + X1S 16，与冻结 `legs/plan.txt` 复算一致）；**44** = 修好 A 后必撞 B 的顺序 JSON pipeline 腿
+   （F1 12 + L1 8 + B1 16 + W1 8）。禁止写成「64 条顺序腿必撞 B」。
+4. **第 13 腿的归属**：`rev9-run/legs-facts.tsv` 第 13 行 `leg_commit=26c0a9f9…` 实为 **rev8** 同名腿的
+   提交（`criteria_sha16=a31caaac…`、`freeze=0de49d9a…`，`05:18:16Z`，早于 rev9 冻结 `06:48:58Z`），
+   与 `README.md` §6「没有提交」自相矛盾；该列应留空或标注 rev8。另：第 13 腿无 timed 样本，
+   `fail_conditions[2]` 的「任一 timed 样本」**不字面适用**，它属不完整腿/采集缺失，不是
+   entry-mismatch 的 FAIL 样本。
+
+**处置**：新增 `corrigendum-1.md` 登记上述更正；**不修改** `instrument-defect/README.md`、`probe.json`、
+`legs-facts.tsv` 的既有字节（sha256 见 `corrigendum-1.md` §0）。
+
+**状态**：`closed`（记录性更正）。
+
+## D-27（复核新发现的三个独立阻断项 C/D/E，2026-11-09）
+
+**事实**（`verify/report.md:363-388`、`:503-509`）：
+
+- **C（元数据 schema 不匹配）**：`rev9/legs/scripts/legrun.py:326` 把五戳写在 `meta["stamp"]` 下，而
+  `rev9/checks/check.py` 的 G6.6（`:2607-2616`）、G6.12（`:2929`）、G6.13（`:2949-2950`）读 `meta`
+  **顶层** ⇒ `G6.6 NOT_PROVEN`、`G6.12 NOT_PROVEN`、`G6.13 FAIL`。这是「写入嵌套 / 读取顶层」的结构性
+  错配，**完整 84 腿同样 NP/FAIL**，并经 `gate_mapping`（`:4109-4114`）折成 `NP-VOID`。
+- **D（pins 把 LEDGER 钉成空文件）**：`rev9/checks/check-pins.json` 的
+  `frozen_files["legs/LEDGER.jsonl"] = {sha256: e3b0c442…, lines: 0, bytes: 0}`；`verify_frozen_files`
+  （`check.py:925`）对每条目逐字节比较、无 LEDGER 例外 ⇒ `protocol.md §7` 要求的每腿 append 一行
+  **一追加就 G1.9 FAIL**（实测 12 行即 `81cf5ae0…/12/3672 != pin e3b0c442…/0/0`）⇒ `NP-VOID`。
+- **E（protobuf 无 wire 级计数器）**：真实 protobuf pipeline 为 40 B 二进制，`json.loads` 抛
+  `UnicodeDecodeError`；冻结驱动与 `second_impl.py` 都没有 protobuf 计数器，而
+  `criteria.json performance.response_entry_invariant.expected` 要求
+  `{request_entries:2, execute:1, close:1, error:0}` ⇒ G5.8 硬 FAIL。该项与 A 的 JSON 结构错误**独立**。
+
+**处置**：
+1. 登记为独立阻断项（`blockers=5`）；终态见 `round-r84-rev9-verdict.md` §2。
+2. rev10 修复清单需补 C/D 两项（`corrigendum-1.md` §10）——rev9 `README.md` §5 的 5 条建议未覆盖它们。
+3. **不改冻结件**：修 `check.py` 或 `check-pins.json` 同样改变冻结包身份，必须走新冻结 + 新独立验证。
+
+**状态**：`open`（rev10）。
+
+## D-28（冻结前验证缺口：Gate 0 只用合成响应体，未做全链路 84 腿形态干跑，2026-11-09）
+
+**事实**：rev9 的 Gate 0-BYTE 字节样本是脚本按 rev8 形状合成的，**不是新抓的真实 body**
+（`rev9-run/DISCLOSURES.md` §12/R12；`rev9-run/instrument-defect/README.md` §5 第 4 条亦承认这一点）。
+因此：
+
+- 缺陷 A（JSON entry 记账读错结构）与 E（protobuf 无计数器）直到**第 13 条腿**才暴露；
+- 缺陷 B（`Measurement.get`）同样只在真实顺序腿的第 2 个样本才触发；
+- 缺陷 C（`meta["stamp"]` 与 checker 顶层读取）与 D（LEDGER pin）在 Gate 0 的合成样本上**不可见**，
+  它们只在「完整 campaign 形态」的腿目录 + LEDGER 追加下才出现。
+
+**处置**：rev10 的冻结前门必须包含**全链路形态干跑**（真实栈，不是合成字节）：
+
+1. 用真实栈跑至少一条 JSON pipeline 与一条 protobuf pipeline，断言 JSON 的
+   `count_pipeline_entries` 返回 `(1,1,0,2)`、protobuf 经 wire 级计数器得到 execute=1/close=1/error=0/
+   total=2，并**存档真实响应体**；
+2. 生成一份完整 84 腿形态的腿目录（含 `meta["stamp"]` 与 `legs/LEDGER.jsonl` 追加），用冻结 checker
+   端到端跑一遍，断言 G1.9/G6.6/G6.12/G6.13 不因**结构原因**失败；
+3. 保留负向控制（删 close entry、把 execute 换成 error entry 必须 FAIL）。
+
+本项不改变 rev9 的任何字节，只登记「为什么 5 个阻断项在冻结前未被发现」。
+
+**状态**：`open`（rev10 前置门）。
