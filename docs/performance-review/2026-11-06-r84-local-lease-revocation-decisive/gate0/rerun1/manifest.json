@@ -242,5 +242,14 @@
     "x1_run_dir_moves": "447d548f35dc956ccf209fb6a7179f0375d3d18c",
     "rerun1_runner": "5901c4b0416dc188f3b954045a4266ae3b5fa8b2",
     "gate0_rerun_attempt1_failed": "ddf6994bdd52166076f7358d6d19a28059955678"
+  },
+  "freeze_txt_append": {
+    "file": "freeze.txt",
+    "rule": "只在第 77 行之后追加；第 1-76 行（含两段分隔线）逐字节不变",
+    "this_task_hunk": "@@ -101,0 +102,15 @@（起点 102 >= 77）",
+    "lines_1_101_identical_to_pretask_head": true,
+    "pretask_head": "2b87b19f66e6924643cc8ec87b9feadb8d8711fe",
+    "note": "plan Step 12 的验收命令用 0de49d9a 作基准，但 0de49d9a 之后还有 identity 提交 37baf885 与元数据修订，第一段元数据块已被那两次提交改过；正确判据见 freeze-append-verification.txt",
+    "verification": "gate0/rerun1/freeze-append-verification.txt"
   }
 }
