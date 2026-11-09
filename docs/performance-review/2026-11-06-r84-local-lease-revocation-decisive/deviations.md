@@ -1,0 +1,295 @@
+# r84 偏离登记（deviations.md）
+
+- 轮次：r84（`docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive`）
+- 分支：`round/r84-construction`；本文件首次建立于 HEAD `2b87b19f` 之后的阶段 A 修复提交
+- 冻结对象：`freeze.txt` 第一段（commit `0de49d9aa7ff5863ca2159becbd603f6364ea9fd`，`frozen_at_utc=2026-11-09T02:53:43Z`）
+
+## 0. 依据、效力与授权
+
+**依据**：`criteria.json:28` 与 `criteria.json:5631` 要求「任何偏离必须写进 `deviations.md` 并在结论里显式降级」；
+`protocol.md:189` 的证据树把 `deviations.md` 列为交付物。本文件是这两条要求的唯一载体。
+
+**效力**：本文件只做记录、指向与降级，不改变任何冻结字节，不把任何 FAIL 改写成 PASS，也不推翻独立验证结论。
+冻结的五个内容文件（`criteria.json` / `thresholds.json` / `protocol.md` / `gate0.md` / `adversarial.md`）
+在本轮修复中零改动。
+
+**授权（用户原文，逐字）**：
+
+> `/perf-iteration 不用问我，你能自动执行，就自动执行，所有的能力都授权你执行`
+
+该原文覆盖耐久提交时点、审计/日志写入时点、安全/校验语义变更的批准。本文件与本轮修复中，
+凡涉及上述三类语义的表述一律引用该原文，不写「协调者批准」。本轮修复本身**未改变**耐久提交时点、
+审计/日志写入时点或任何校验语义：它只重跑既有判据、补齐证据与登记（见 D-01、D-05）。
+
+**状态词表**：`open`（未闭合）/ `accepted`（接受并降级）/ `superseded`（已有新 operative 证据，历史事实仍在）/
+`closed`（已补齐且不再影响判定）。
+
+**编号规则**：`D-01…D-12` 为权威编号；与 `freeze.txt:87-89` 已有的键 `deviation_d_01/02/03` 用 `alias` 行对齐，
+不另起一套编号。`gate0-results.json` 与 `gate0.md` 只以散文写「偏离」，其映射由本文件给出。
+另设「已裁定合规、仅备查」的 `N-01…N-05`，它们**不是偏离**。
+
+**卫生声明**：本文件只写 `file:line` 指针与事实数字（时间、sha、字节、请求数、文件数），
+不重述任何判据阈值、样本量或判定函数；阈值以冻结文件为唯一来源。
+
+## 1. 汇总表
+
+| ID | 类型 | 事实（要点） | 依据 | 影响 / 降级 | 处置 | 状态 |
+|---|---|---|---|---|---|---|
+| D-01 | 判据偏离（执行顺序） | 阶段 A 的 Gate 0 早于构造探针 CP-CR2/CP-CR3/CP-CR4E | `criteria.json:53/62/215/2500`；`protocol.md:18/341`；`adversarial.md:5/398` | 使「Gate 0 已按冻结顺序完成」这一顺序主张不成立；机制数值不受影响 | 先执行三项构造探针，再把 Gate 0（8 项 + X1）重跑为 `rerun1`；phase A 全部字节移入 `gate0/superseded-phaseA/` 与 `legs/_gate0-x1-superseded-phaseA-run{1,2}/` | **superseded（历史事实保留）** |
+| D-02 | 披露（合规） | Gate 0-X1 第一次合格装载（attempt 2）的 `repeat` 判据未过，使用允许的一次重跑后通过；两组数据与两次未采用尝试全部保留 | `criteria.json` 的 `gate0_x1_instrument`；`gate0.md:211-216`；`gate0-results.json` 的 `Gate 0-X1.deviation` | 无（合规披露）；消耗 1 次允许的重跑 | 保留产物，不重跑到通过；`rerun1` 再计入 1 次（见 D-05） | **accepted**（alias `deviation_d_02`） |
+| D-03 | 披露（缺口） | Gate 0 的每个栈没有逐栈落盘资源门两项，只有窗口前后的两次采样 | `gate0/README.md:66-73`；`freeze.txt:89` | 资源门在 Gate 0 侧只有窗口级证据 | 不回填（回填即伪造）；阶段 B 的性能腿由 `leglib` 逐腿记录 | **accepted**（alias `deviation_d_03`） |
+| D-04 | 流程违规（已处置） | 阶段 A 执行者曾把两个 R83 门原始文件写入 `$R83` 目录（内容零差异，`cmp` IDENTICAL，R83 `status --porcelain` 空，无新 `__pycache__`） | 独立验证 #2 的 C2；`$R83/gate0/raw/…` 的 mtime 记录 | 无内容污染；仅 mtime 变化 | 不再追责；本轮及阶段 B 对 `$R83` 只做 `git show` 只读读取 | **closed** |
+| D-05 | 执行事件（修复） | 同一 round 的 Gate 0 执行两次：phase A 与 `rerun1`；`rerun1` 的目的仅修复 D-01 | `criteria.json:2581`（任一 FAIL 停轮）；`gate0_x1_instrument.on_failure` | 两代证据并存；operative 只有 `rerun1` | `PRECOMMIT.md` 在首栈启动前提交并冻结停止规则；X1 按最严口径计为第 2/2 次，失败即 NP-INSTRUMENT，不再有第 3 次 | **open → closed（rerun1 完成后）** |
+| D-06 | 记录（冻结后修订） | 冻结后修改了 `legs/plan.txt`、`legs/scripts/legrun.py`、`legs/scripts/r84_campaign.py` | `criteria.json:2374`（`rule_8` 的 index 与 leg_id 形状）；`git diff 0de49d9a -- <三文件>` | 阶段 B 将运行「冻结之后才写的驱动代码」 | 不回滚（回滚会让腿发现与 `rule_8` 失败）；sha/lines/bytes 登记在 `legs/drivers.sha256` 与本文件 | **closed** |
+| D-07 | 记录（可复现性） | 5 个二进制只在易失 scratch；cargo 不 remap 源码路径，跨目录不可逐字节重建 | `freeze.txt:53-57/63`；独立验证 #2 的 C5 | 无法从源码逐字节重放 worker 二进制 | 归档到 `/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/`（`bin/` + `src/` + `MANIFEST.sha256` + `README.md`）；不入 git；sha 写入本文件与 `freeze.txt` 第二段 | **closed（有条件：归档可用）** |
+| D-08 | 披露（时间戳不一致） | `freeze.json.frozen_at_utc=2026-11-09T01:23:26Z` 与 `freeze.txt` 的 `2026-11-09T02:53:43Z` 不同 | 本文件实测；`criteria.json:2371`；`checks/check.py:2012-2028` | `rule_5` 取 `freeze.txt` 的更严值；checker 的 G6.4 取 `freeze.json` 的值；两者都早于任何未来腿 | 不修正（改 `freeze.json` 会级联 `check-pins.json` 与 `freeze.txt` 第一段） | **accepted** |
+| D-09 | 披露（冻结文本与 artifact） | 冻结的 `gate0.md` 的「实际观测」对应 phase A 数字；`rerun1` 后 operative artifact 不再是 phase A | `gate0.md:9-10/233`；`criteria.json:2373` | 冻结文本不能改写；读者可能误读 | `gate0/superseded-phaseA/README.md` 给路径映射；`gate0/README.md`（非冻结）重写为双 epoch 导航；`gate0/rerun1/SUPERSEDES.md` 双向互指 | **accepted** |
+| D-10 | 披露（补编号） | G0-6 的 backend 对象数两臂不同，此前只在 `gate0-results.json` 与 `gate0.md:157` 以散文出现 | `gate0.md:157`；`gate0-results.json` 的 `G0-6.deviation` | 断言强度上限（内容寻址库跨 run 不可比） | 补编号；不改变断言 | **accepted** |
+| D-11 | 记录（入库口径） | `gate0/raw/*.log` 与 `gate0/raw/` 被 `.gitignore:7/8` 忽略，靠 `git add -f` 入库；`legs/_gate0-x1-*/driver.log` 未入库 | `.gitignore:7-8`；独立验证 #2 的 C3 附加观察 3 | 同类文件两种待遇 | `rerun1` 沿用 `-f` 并逐文件登记；`driver.log` 在 `manifest.json` 里逐条列出「未入库 + 理由」 | **accepted** |
+| D-12 | 记录（冻结属性） | `criteria.json:29` 的 `construction_probe_started=false`、`:26` 的 `gate0_started=false` 是 revision-8 的冻结时刻属性（继承 R83 时间线），不是本证据目录的运行期状态 | `criteria.json:26/29`；`protocol.md:366-375`；`freeze.txt:31` | 若按字面读会与 `rerun1` 的实际状态冲突 | 不改冻结字节；实际状态写在 `crash-recovery/CONSTRUCTION/ORDER.json` 与 `freeze.txt` 第二段 | **closed** |
+
+---
+
+## 2. 逐条登记
+
+### D-01（判据偏离；别名 `freeze.txt:87 deviation_d_01`；独立验证 #2 的 B-1）
+
+**事实**：阶段 A 在构造探针 CP-CR2 / CP-CR3 / CP-CR4E 之前执行了 Gate 0。时间线：
+Gate 0 各栈起于 `2026-11-09T02:2xZ`，`gate0/gate0-results.json.generated_utc=2026-11-09T02:50:07Z`；
+同期 `criteria.json` 的 `freeze.construction_probe_started=false`、`freeze.txt:30` 的
+`construction_probe_started=false`，且 `$D/crash-recovery/CONSTRUCTION/` 尚不存在。
+`gate0.md:12-15` 在冻结内容文件内逐字披露了该顺序，并把 phase A 的 Gate 0 降级为「机制证据」。
+
+**依据原文**：`criteria.json:53`（「**在 Gate 0 之前**」）、`criteria.json:62`（「阻止进入 Gate 0」）、
+`criteria.json:215`（「**在 Gate 0 之前**新增**构造探针阶段**…**不得跳过**」）、
+`criteria.json:2500`（「在 Gate 0 **之前**、在任何性能腿之前执行」）、
+`protocol.md:18`（「**执行顺序固定**：构造探针 → Gate 0 → 性能腿」）、`protocol.md:341`（§13 标题）、
+`adversarial.md:5`、`adversarial.md:398`（§7 标题）。
+
+**影响**：本目录 phase A 的 Gate 0 证据**不能**作为「按冻结顺序完成的 Gate 0」。
+它不改变任何机制数值，但使「Gate 0 已完成」这一**顺序主张**不成立。该结论由独立验证 #2 判为阻断（B-1），
+本条原样保留该判定，不主张它无效。
+
+**处置**：先按 `criteria.json:2504-2571` 执行三项构造探针，把全部产物写入
+`crash-recovery/CONSTRUCTION/`；三项全部 `CONSTRUCTED` 后，把 Gate 0 的 8 项机制门 + Gate 0-X1 重跑为
+**`rerun1`**（`gate0/rerun1/`、`gate0/raw/`、`gate0/gate0-results.json`、`gate0/summary.md` 等 canonical 路径），
+使 operative 证据满足「构造探针 → Gate 0」的顺序。phase A 的全部字节移入
+`gate0/superseded-phaseA/` 与 `legs/_gate0-x1-superseded-phaseA-run{1,2}/`，不删除、不改写。
+序列证明见 `crash-recovery/CONSTRUCTION/ORDER.json`（`pass` 字段 + 两条独立时间链）。
+
+**证据**：`crash-recovery/CONSTRUCTION/{CP-CR2,CP-CR3,CP-CR4E}/` 与 `ORDER.json`；
+`gate0/rerun1/{PRECOMMIT.md,SUPERSEDES.md,manifest.json,run.log}`；
+`gate0/superseded-phaseA/{README.md,MANIFEST.sha256}`；
+`legs/_gate0-x1-superseded-phaseA-run{1,2}/`；`freeze.txt` 第二段的 `construction_probe*` 与 `gate0_operative*` 行。
+
+**状态**：`superseded（历史事实保留）`。**operative 的 Gate 0 是 `rerun1`；phase A 的 Gate 0 永不被表述为合规。**
+
+**别名**：`deviation_d_01`（对齐 `freeze.txt:87`）。
+
+**结论中的降级句（固定写法）**：「阶段 A 的 Gate 0 早于构造探针执行（D-01）；本轮以 CP → Gate 0(rerun1) 的
+合规顺序重新建立 operative 证据，原证据完整保留并标注 superseded。」
+
+**不得表述为**：「修复完成」「从未发生」「原始 Gate 0 合规」「顺序问题已消除」。
+（本条按独立复验口径不出现「已 + 修复」的连写；处置只到 `superseded`，不到「修复」结论。）
+
+### D-02（披露，合规；别名 `freeze.txt:88 deviation_d_02`）
+
+**事实**：Gate 0-X1 的第一次合格装载（`legs/_gate0-x1-attempt2-repeat-fail/`）的两次运行未通过 `repeat` 判据；
+按冻结文本保留全部数据，使用一次允许的重跑，重跑对通过 `repeat`。
+更早的 `legs/_gate0-x1-attempt1-404/` 因平台未设 `PERI_HRANA_EXPERIMENTAL=1` 全部 404，未构成测量。
+
+**依据原文**：`criteria.json` 的 `performance.gate0_x1_instrument`（`repeat` / `stall` / `idle_gap` 三条与
+`on_failure` 的重跑上限）；`gate0.md:211-216`；`gate0-results.json` 的 `Gate 0-X1.deviation`。
+
+**影响**：无隐藏偏离；重跑预算被消耗 1 次，这一点必须在 `rerun1` 的预算口径里体现（见 D-05）。
+
+**处置**：保留两组数据与两次未采用尝试，不重跑到通过；`rerun1` 的 X1 按最严口径计为第 2/2 次。
+
+**证据**：`legs/_gate0-x1-attempt1-404/`、`legs/_gate0-x1-attempt2-repeat-fail/`、
+`gate0/superseded-phaseA/raw/g0-x1-run{1,2}.json`、`gate0/superseded-phaseA/raw/g0-x1-eval.json`。
+
+**状态**：`accepted`。**别名**：`deviation_d_02`。
+
+### D-03（披露，缺口；别名 `freeze.txt:89 deviation_d_03`）
+
+**事实**：Gate 0 的每个栈未逐栈落盘资源门两项；`gate0/README.md:66-73` 记录的是 Gate 0 窗口前后的两次采样。
+
+**依据原文**：`gate0/README.md:66-73`；`freeze.txt:89`。
+
+**影响**：Gate 0 的资源门只有窗口级证据，不能按栈复算。
+
+**处置**：不回填（回填等于伪造）；阶段 B 的性能腿由 `legs/scripts/leglib.py` 逐腿记录两项指标。
+
+**证据**：`gate0/README.md`、`gate0/superseded-phaseA/README.md`。
+
+**状态**：`accepted`。**别名**：`deviation_d_03`。
+
+### D-04（流程违规，已处置）
+
+**事实**：阶段 A 执行者曾把两个 R83 门原始文件写入 `$R83` 目录。独立验证 #2 的 C2 复核：
+内容零差异（`cmp` IDENTICAL）、R83 工作区 `status --porcelain` 为空、无新增 `__pycache__`，仅 mtime 变化。
+
+**影响**：无内容污染；`$R83` 的证据字节未变。
+
+**处置**：不再追责。本轮与阶段 B 对 `$R83` 只做只读访问（`git show <commit>:<path>`、读 worktree），
+不写入任何文件；需要源码时用 `git archive` 导出到 scratch。
+
+**证据**：独立验证 #2 的 C2 段（`/private/tmp/r84-stageA-verify2/report.md`）；`$R83` 的 `git status`。
+
+**状态**：`closed`。
+
+### D-05（执行事件，修复；`rerun1`）
+
+**事实**：同一 round 的 Gate 0 被执行两次——phase A（先于构造探针，违反 D-01）与 `rerun1`
+（在三项构造探针 `CONSTRUCTED` 之后）。`rerun1` 只修复顺序，不改变任何数值判决、不新增豁免、不降低断言。
+
+**依据原文**：`criteria.json:2581`（任一 FAIL 即停轮）、`criteria.json:2255`（重跑上限与「不得重跑到通过」）、
+`criteria.json` 的 `gate0_x1_instrument.on_failure`。
+
+**影响**：两代 Gate 0 证据并存；operative 只有 `rerun1`。X1 的预算按最严口径计为第 2/2 次
+（attempt2-repeat-fail 记 1 次、`rerun1` 记 1 次），**不再有第 3 次**；`rerun1` 的 X1 若不为 PASS，
+`concurrency_x1` 与 `soak` 同时判 `NP-INSTRUMENT`，round 不得 PASS。
+
+**处置**：在 `rerun1` 首栈启动之前提交 `gate0/rerun1/PRECOMMIT.md`，冻结停止规则与预算承诺；
+`rerun1` 任一门 FAIL 时写 `gate0/rerun1/FAILED.md` 并停止（不进入 performance、不做第 3 次 Gate 0）。
+
+**证据**：`gate0/rerun1/PRECOMMIT.md`（committer time 早于首栈 `started_utc`）、`gate0/rerun1/manifest.json`、
+`gate0/rerun1/run.log`、`gate0/rerun1/SUPERSEDES.md`；`legs/_gate0-x1-run{1,2}/`（`rerun1` 的采纳对）。
+
+**状态**：`open` → **`closed`（`rerun1` 完成后）**。
+
+### D-06（记录，冻结后修订）
+
+**事实**：`0de49d9a` 之后修订了三个驱动文件：`legs/plan.txt`（`leg_index` 的语义改为「臂内序号」）、
+`legs/scripts/legrun.py`（+2/−1）、`legs/scripts/r84_campaign.py`（±2）。
+原因是 `rule_8` 的 `leg_id` 形状与 `index` 取值区间在原实现下不可同时满足。
+
+**依据原文**：`criteria.json:2374`（`rule_8`）。
+
+**影响**：阶段 B 将运行「冻结之后才写的驱动代码」；这一事实不得被掩盖。
+
+**处置**：不回滚（回滚会让腿发现与 `rule_8` 失败）。当前值与冻结时的历史值都登记在
+`legs/drivers.sha256`（机器可读，`check.py` 不读该文件）与本条（人读），并在 `freeze.txt` 第二段给出该文件的 sha256。
+阶段 B 第一条腿之前必须再算一次并追加。
+
+**证据**：`legs/drivers.sha256`（当前行 + `# history` 行）；`git diff 0de49d9a -- <三文件>`。
+
+**状态**：`closed`。
+
+### D-07（记录，可复现性）
+
+**事实**：5 个二进制与候选 `dev.py` 原只存在于 `/private/tmp/r84-stageA-exec/`（易失）。
+cargo 不 remap 源码路径，导出树的绝对路径进入 worker 二进制，跨目录重建必然改变 sha，
+因此 worker 二进制无法从源码逐字节重建。该限制已由 `freeze.txt:63` 披露。
+
+**影响**：若归档缺失，只能用 sha256 复核身份，无法重放字节。
+
+**处置**：归档到 `/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/`：
+`bin/`（5 个二进制）、`src/{cand,base}/prototypes/v1/platform/dev.py`、`MANIFEST.sha256`、`README.md`。
+`.peri/` 被 `.gitignore:31` 忽略，故**不入 git**；sha 写入本条与 `freeze.txt` 第二段；
+`crash-recovery/CONSTRUCTION/binaries.sha256` 与 `binaries.verify.txt` 是入库的清单与校验输出。
+
+**证据**：`crash-recovery/CONSTRUCTION/binaries.sha256`（7 行 sha，与 `freeze.txt:53-57` 逐字相同）、
+`crash-recovery/CONSTRUCTION/binaries.verify.txt`（`shasum -a 256 -c` 全 OK）。
+
+**状态**：`closed（有条件：归档可用）`。
+
+### D-08（披露，时间戳不一致）
+
+**事实**：`freeze.json` 的 `frozen_at_utc` 是 `2026-11-09T01:23:26Z`，`freeze.txt` 的是 `2026-11-09T02:53:43Z`。
+
+**依据原文**：`criteria.json:2371`（`rule_5`）；`checks/check.py:2012-2028`（G6.4 的实际取值）。
+
+**影响**：两种读法都安全——`rule_5` 字面用 `freeze.txt` 的更严值，checker 的 G6.4 用 `freeze.json` 的值，
+两者都远早于任何未来测量腿。
+
+**处置**：不修正。改 `freeze.json` 会级联 `checks/check-pins.json`、`freeze.txt` 第一段的
+`freeze_json=` 与 `check_pins=` 行，并需要重验 G1.9/G1.11；零收益、高连锁风险。
+
+**证据**：`freeze.json`、`freeze.txt:20`、`checks/check.py:2012-2028`。
+
+**状态**：`accepted`。
+
+### D-09（披露，冻结文本与 artifact 的永久张力）
+
+**事实**：冻结的 `gate0.md` 的「实际观测」与 phase A 的 `gate0-results.json` / `summary.md` 逐项一致；
+`rerun1` 之后 operative artifact 不再是 phase A 的数字，而 `gate0.md` 作为冻结内容文件不可改写。
+
+**依据原文**：`gate0.md:9-10/233`；`criteria.json:2373`（`rule_7`）。
+
+**影响**：读者若只看 `gate0.md` 会以为 phase A 的数字是 operative。
+
+**处置**：`gate0/superseded-phaseA/README.md` 给出 `gate0.md` 行号 → 快照路径的映射；
+`gate0/README.md`（非冻结）重写为双 epoch 导航；`gate0/rerun1/SUPERSEDES.md` 与被取代文件双向互指。
+任何「改 `gate0.md` 让它重新一致」的做法都是修改冻结判据，禁止。
+
+**证据**：`gate0/superseded-phaseA/README.md`、`gate0/README.md`、`gate0/rerun1/SUPERSEDES.md`。
+
+**状态**：`accepted`。
+
+### D-10（披露，补编号）
+
+**事实**：G0-6 的 backend 对象数两臂不同（F 与 C 各一组），此前只在 `gate0-results.json` 的
+`G0-6.deviation` 与 `gate0.md:157` 以散文出现，没有编号。
+
+**影响**：使「无新增写入点」这条只能弱证明——内容寻址库跨 run 不可比。这不是缺陷，是断言强度的上限。
+
+**处置**：补编号；不改变断言判据。
+
+**证据**：`gate0/superseded-phaseA/raw/g0-6-eval.json`、`gate0/superseded-phaseA/raw/g0-6-dir-inventory.json`、
+`gate0.md:157`。
+
+**状态**：`accepted`。
+
+### D-11（记录，入库口径）
+
+**事实**：`gate0/raw/*.log` 与整个 `gate0/raw/` 被 `.gitignore:7`（`*.log`）与 `.gitignore:8`（`raw/`）忽略，
+靠 `git add -f` 入库；`legs/_gate0-x1-*/driver.log` 则未入库。
+
+**依据原文**：`.gitignore:7-8`。
+
+**影响**：同类文件两种待遇，证据清单若引用 `driver.log` 会指向未入库文件。
+
+**处置**：`rerun1` 沿用 `git add -f` 并逐文件登记；`driver.log` 在 `gate0/rerun1/manifest.json` 里
+逐条标注「未入库 + 理由」，不假装它可复核。
+
+**证据**：`gate0/rerun1/manifest.json` 的 `not_committed[]`；`git ls-files` 的 raw 清单。
+
+**状态**：`accepted`。
+
+### D-12（记录，冻结属性）
+
+**事实**：`criteria.json:29` 的 `construction_probe_started=false` 与 `:26` 的 `gate0_started=false`
+是 revision-8 的**冻结时刻属性**（继承 R83 时间线），不是本证据目录的运行期状态。
+
+**依据原文**：`criteria.json:26/29`；`protocol.md:366-375`；`freeze.txt:31`。
+
+**影响**：若按字面读，会与 `rerun1` 之后的实际状态冲突。
+
+**处置**：不改冻结字节；实际状态写在 `crash-recovery/CONSTRUCTION/ORDER.json` 与 `freeze.txt` 第二段
+（`construction_probe_started_actual=true`）。
+
+**证据**：`crash-recovery/CONSTRUCTION/ORDER.json`、`freeze.txt` 第二段。
+
+**状态**：`closed`。
+
+---
+
+## 3. 已裁定合规、仅备查（不是偏离）
+
+| ID | 事项 | 裁定依据 |
+|---|---|---|
+| N-01 | 阶段 A 用了 6 个提交（内容提交 + 身份提交 + 元数据修订） | 六个规范文件对 `single commit|one commit|一条提交|一个提交|单个提交|同一提交` 零命中（独立验证 #2 的 C1 复跑）；`criteria.json:2370` 明写「追加证据 commit 不影响本断言」 |
+| N-02 | Gate 0-X1 的重跑不消耗性能重跑预算 | `criteria.json:1968` 的作用域逐字限定为 `performance.void_conditions`；`gate0_x1_instrument` 的预算是独立预算 |
+| N-03 | `legs/_gate0-x1-*` 不计入 84 腿 | `checks/check.py:1101-1112`（`_` 前缀 + 必须存在 `leg.txt` 的双重过滤）；`gate0_x1_instrument.run` |
+| N-04 | `checks/second_impl.py` 的 `wc -l` 与独立验证 #2 报的行数差 1 | 文件末行无换行；sha256 与自报一致；属行数口径差异，不是内容差异 |
+| N-05 | 未 push、未打 tag，证据仅在本地分支 | 独立验证 #2 的 C1（`git for-each-ref` 无远端 ref、reflog 无 push、41 个 tag 无 r84、`tag --points-at HEAD` 空）；远端无法直连属已披露缺口 |
+
+---
+
+## 4. 变更历史
+
+| 版本 | 时间（UTC） | 变更 |
+|---|---|---|
+| v1 | 2026-11-09T03:3x | 首次建立：D-01…D-12 + N-01…N-05；D-01 标 `superseded`、D-05 标 `open` |
+| v2（终态） | `rerun1` 完成后 | D-05 → `closed`；补记 CP / `rerun1` 的 commit sha、时间、X1 结果与预算消耗 |
