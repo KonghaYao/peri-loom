@@ -56,3 +56,9 @@ phaseA  ──(D-01 顺序违规)──▶  rerun1  ──(D-13 G0-7 驱动时�
 
 `rerun1` 与 `phaseA` 的证据字节全部保留：`rerun2` 的 `R84_G0_RAW` 指向 `rerun2/raw/`，
 因此 `raw/`（rerun1）从未被写入或覆盖。
+
+## 复验记录：阶段 A 修复（verify3）
+
+- 结论：`VERDICT: PASS`（0 阻断；裁定 1「G0-7 属驱动时序执行缺陷、只新增真实等待与更严断言」成立；裁定 2「X1 重跑预算按重跑次数计，rerun2 为第 2 次、未超限」成立）
+- 报告：`gate0/verify3-stageA-report.md`（逐字节入库，sha256 见提交正文）
+- 范围：只读复验，未重跑 Gate 0 / Gate 0-X1，未修改任何证据文件
