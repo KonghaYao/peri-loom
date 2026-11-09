@@ -456,6 +456,213 @@ class ConcurrencyArgumentTests(unittest.TestCase):
             issue28_run._parse_args([
                 "--connection-file", "private.json", "--concurrency-requests", "0"])
 
+# ---------------------------------------------------------------------------------------
+# r84 revision 10 -- real-body wire contract (issue #30 instrumentation)
+#
+# Both vectors below are *real platform replies*, not fixtures: they were captured from a
+# live peri-loom stack and archived read-only in
+# docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9-run/
+# instrument-defect/probe.json (F1.select-1, 312 B JSON / 40 B protobuf).  The JSON body is
+# byte-identical to the frozen ``body_masked`` field of that probe; the protobuf body is the
+# ``first_bytes_hex`` field (its trailer 8 bytes are the reference query_duration_ms).
+# ---------------------------------------------------------------------------------------
+REAL_JSON_F1 = (
+    b'{"baton":null,"results":[{"response":{"result":{"affected_row_count":0,"cols":[{"decltyp'
+    b'e":null,"name":"1"}],"last_insert_rowid":null,"query_duration_ms":0.194542,"rows":[[{"ty'
+    b'pe":"integer","value":"1"}]],"rows_read":0,"rows_written":0},"type":"execute"},"type":"o'
+    b'k"},{"response":{"type":"close"},"type":"ok"}]}\n'
+)
+REAL_PROTO_F1 = bytes.fromhex(
+    "1a200a1e121c0a1a0a030a013112040a02100218003000380041"
+    "93a7aca6eb89b63f1a040a020a00"
+)
+
+
+class Revision10WireContractTests(unittest.TestCase):
+    def test_real_json_body_is_312_bytes_and_accounts_exactly(self):
+        self.assertEqual(len(REAL_JSON_F1), 312)
+        counts = hrana.count_pipeline_entries(REAL_JSON_F1, "json")
+        self.assertEqual((counts["execute"], counts["close"], counts["error"], counts["total"]),
+                         (1, 1, 0, 2))
+        self.assertFalse(counts["baton"])
+
+    def test_real_protobuf_body_is_40_bytes_and_accounts_exactly(self):
+        self.assertEqual(len(REAL_PROTO_F1), 40)
+        counts = hrana.count_pipeline_entries(REAL_PROTO_F1, "protobuf")
+        self.assertEqual((counts["execute"], counts["close"], counts["error"], counts["total"]),
+                         (1, 1, 0, 2))
+        self.assertFalse(counts["baton"])
+        top = [number for number, _wire, _start, _end in hrana.iter_proto_fields(REAL_PROTO_F1)]
+        self.assertEqual(top, [3, 3])
+
+    def test_real_json_mask_touches_only_the_duration(self):
+        masked, spans, keys = hrana.mask_response(REAL_JSON_F1, "json")
+        self.assertEqual(keys, ["query_duration_ms"])
+        self.assertEqual(spans[0][0], "query_duration_ms")
+        self.assertEqual(len(masked), len(REAL_JSON_F1) - len(b"0.194542") + 1)
+        self.assertEqual(masked.count(b'"baton":null'), 1)      # null baton is never masked
+
+    def test_real_protobuf_mask_touches_only_the_fixed64_value(self):
+        masked, spans, keys = hrana.mask_response(REAL_PROTO_F1, "protobuf")
+        self.assertEqual(keys, ["field-8-fixed64"])
+        self.assertEqual(len(masked), len(REAL_PROTO_F1))
+        differing = [i for i, (a, b) in enumerate(zip(REAL_PROTO_F1, masked)) if a != b]
+        start, length = spans[0][1], spans[0][2]
+        self.assertEqual(differing, list(range(start, start + length)))
+
+    def test_json_shape_errors_are_named(self):
+        cases = [
+            b'{"baton":null,"pipeline":{"entries":[]}}',
+            b'{"results":null}',
+            b'{"results":[{"type":"ok"}]}',
+            b'{"results":[{"type":"nope","response":{}}]}',
+            b'{"results":[{"type":"ok","response":{"type":"nope"}}]}',
+            b'{"results":[{"type":"error","error":"flat"}]}',
+            b'[]',
+            b'not json',
+            b'\xff\xfe',
+        ]
+        for body in cases:
+            with self.assertRaises(hrana.PipelineShapeError):
+                hrana.count_pipeline_entries(body, "json")
+
+    def test_protobuf_shape_errors_are_named(self):
+        cases = [
+            REAL_PROTO_F1[:-1],
+            REAL_PROTO_F1[:2],
+            bytes.fromhex("1a040a020801"),                       # StreamResponse.1 not length-delimited
+            bytes.fromhex("1a040a021a00"),                       # StreamResponse.3 outside the scope
+            bytes.fromhex("1a040a020d00"),                       # field 13 inside StreamResponse
+            bytes.fromhex("1a060a040a000a00"),                   # two ok responses
+            bytes.fromhex("1a00"),                               # neither ok nor error
+        ]
+        for body in cases:
+            with self.assertRaises(hrana.ProtoShapeError):
+                hrana.count_pipeline_entries(body, "protobuf")
+
+    def test_batch_shape_counts_twenty_plus_close(self):
+        entries = []
+        for index in range(20):
+            entries.append({"type": "ok", "response": {"type": "execute", "result": {
+                "cols": [], "rows": [], "affected_row_count": 0, "query_duration_ms": 0.1}}})
+        entries.append({"type": "ok", "response": {"type": "close"}})
+        body = json.dumps({"baton": None, "results": entries}, separators=(",", ":")).encode()
+        counts = hrana.count_pipeline_entries(body, "json")
+        self.assertEqual((counts["execute"], counts["close"], counts["total"]), (20, 1, 21))
+
+    def test_cursor_steps_are_structural_not_mask_derived(self):
+        lines = [b'{"baton":"b-1"}',
+                 b'{"type":"step_begin","step":0,"cols":[{"name":"content"}]}',
+                 b'{"type":"row","row":["a"]}',
+                 b'{"type":"step_end","affected_row_count":0,"last_insert_rowid":null}']
+        body = b"\n".join(lines) + b"\n"
+        self.assertEqual(hrana.count_cursor_steps(body, "json"),
+                         {"steps": 1, "rows": 1, "errors": 0, "frames": 4})
+        dropped = b"\n".join(lines[:1] + lines[2:]) + b"\n"
+        self.assertEqual(hrana.count_cursor_steps(dropped, "json")["steps"], 0)
+        frames = (b"\x02\x0a\x00" + b"\x02\x0a\x00" + b"\x03\x22\x01a" + b"\x02\x12\x00")
+        self.assertEqual(hrana.count_cursor_steps(frames, "protobuf"),
+                         {"steps": 1, "rows": 1, "errors": 0, "frames": 4})
+
+    def test_prior_masked_sha_predicate_is_value_identical_to_the_dict_form(self):
+        import random
+        rnd = random.Random(20261110)
+        owner = runner.Runner.__new__(runner.Runner)
+        scenarios = ["F1.select-1", "L1.list-20", "B1.batch-20"]
+        protocols = ["json-pipeline", "protobuf-pipeline", "json-cursor"]
+        for _ in range(2000):
+            spec = SimpleNamespace(key=rnd.choice(scenarios))
+            protocol = SimpleNamespace(name=rnd.choice(protocols))
+            owner.result = RunResult()
+            for _sample in range(rnd.randrange(0, 4)):
+                owner.result.measurements.append(Measurement(
+                    scenario=rnd.choice(scenarios), protocol=rnd.choice(protocols),
+                    kind="read", phase="timed", round_index=1, sample_index=1,
+                    status=200, duration_ms=1.0, ttfb_ms=0.5, request_bytes=1,
+                    response_bytes=1, rows=1, rows_read=0, rows_written=0,
+                    affected_row_count=0, query_ms=0.1, outcome="ok",
+                    response_masked_sha256=rnd.choice([None, "a", "b"])))
+            masked_sha = rnd.choice(["a", "b"])
+            records = [record.as_record() for record in owner.result.measurements]
+            legacy = any(record.get("response_masked_sha256") not in (None, masked_sha)
+                         for record in records
+                         if record.get("scenario") == spec.key
+                         and record.get("protocol") == protocol.name)
+            current = owner._prior_masked_sha_differs(spec, protocol, masked_sha)
+            self.assertEqual(legacy, current)
+
+
+class Revision10RequestEntryTests(unittest.TestCase):
+    """A/B regression guards: request_entries comes from the request, shape errors are fatal."""
+
+    def _runner(self, body, codec="json"):
+        spec = contract.ScenarioSpec(
+            key="F1.select-1", title="F1", kind="read",
+            protocols=(contract.JSON_PIPELINE,), sql="SELECT 1", expected_rows=None)
+        run = runner.Runner(target=_FakeTarget.build(), fixture=None, scenarios=[spec],
+                            metrics=_FakeMetrics(), concurrency_requests=1)
+        raw = hrana.RawResponse(
+            status=200, headers={}, body=body, started_ns=0, headers_ns=1,
+            completed_ns=2, request_bytes=10, connection_id=1, connection_reused=True)
+        reply = hrana.parse_pipeline_json(body) if codec == "json" else None
+        protocol = contract.JSON_PIPELINE
+        measurement = run._pipeline_measurement(
+            spec, protocol, raw, reply, "timed", 1, 1, "", 0, False, 2)
+        return run, measurement
+
+    def test_request_entries_is_the_request_length(self):
+        one_execute = json.dumps({"baton": None, "results": [
+            {"type": "ok", "response": {"type": "execute", "result": {
+                "cols": [], "rows": [], "affected_row_count": 0, "query_duration_ms": 1.0}}},
+            {"type": "ok", "response": {"type": "close"}}]},
+            separators=(",", ":")).encode()
+        _run, measurement = self._runner(one_execute)
+        self.assertEqual(measurement.request_entries, 2)
+        self.assertEqual(measurement.response_total_entries, 2)
+        self.assertEqual(measurement.outcome, "ok")
+
+    def test_dropped_execute_is_detected(self):
+        close_only = b'{"baton":null,"results":[{"type":"ok","response":{"type":"close"}}]}'
+        _run, measurement = self._runner(close_only)
+        self.assertEqual(measurement.request_entries, 2)
+        self.assertEqual(measurement.response_execute_entries, 0)
+        self.assertEqual(measurement.outcome, "entry_mismatch")
+        self.assertEqual(measurement.error_code, "execute_entry_count_mismatch")
+
+    def test_old_pipeline_shape_is_an_instrument_failure_not_a_zero(self):
+        legacy = b'{"baton":null,"pipeline":{"entries":[{"type":"ok","response":{"type":"close"}}]}}'
+        run, measurement = self._runner(legacy)
+        self.assertTrue(run.result.instrument_fatal)
+        self.assertIn("PipelineShapeError", run.result.instrument_error)
+        self.assertIn("PipelineShapeError", measurement.entry_count_error)
+        self.assertIsNone(measurement.response_execute_entries)
+        self.assertIsNone(measurement.response_total_entries)
+
+class Revision10ScalarEncodingTests(unittest.TestCase):
+    """The platform emits ``last_insert_rowid`` as a JSON string; the mask must accept it."""
+
+    def test_quoted_rowid_is_masked_like_a_bare_integer(self):
+        quoted = b'{"baton":null,"results":[{"response":{"result":{"cols":[],"rows":[],' \
+                 b'"affected_row_count":1,"last_insert_rowid":"6","query_duration_ms":1.0},' \
+                 b'"type":"execute"},"type":"ok"}]}'
+        bare = quoted.replace(b'"last_insert_rowid":"6"', b'"last_insert_rowid":6')
+        masked_quoted, spans_quoted, _keys = hrana.mask_response(quoted, "json")
+        masked_bare, spans_bare, _keys2 = hrana.mask_response(bare, "json")
+        self.assertEqual([span[0] for span in spans_quoted],
+                         ["last_insert_rowid", "query_duration_ms"])
+        self.assertEqual([span[0] for span in spans_bare],
+                         ["last_insert_rowid", "query_duration_ms"])
+        self.assertIn(b'"last_insert_rowid":0', masked_quoted)
+        self.assertIn(b'"last_insert_rowid":0', masked_bare)
+
+    def test_null_and_object_tokens_are_not_masked(self):
+        for token in (b"null", b"{}", b'[]', b'"abc"'):
+            body = (b'{"baton":null,"results":[{"response":{"result":{"cols":[],"rows":[],'
+                    b'"affected_row_count":0,"last_insert_rowid":' + token +
+                    b',"query_duration_ms":1.0},"type":"execute"},"type":"ok"}]}')
+            masked, spans, _keys = hrana.mask_response(body, "json")
+            self.assertEqual([span[0] for span in spans], ["query_duration_ms"], token)
+
 
 if __name__ == "__main__":
     unittest.main()

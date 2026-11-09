@@ -632,3 +632,510 @@ def redact_error(message: str, target: Target) -> str:
         if secret:
             redacted = redacted.replace(secret, "<REDACTED>")
     return redacted
+
+
+# -- wire-level accounting, masking and structural frame scans (r84 revision 10) ----------
+#
+# One contract, three implementations (this module is the driver's; checks/check.py and
+# checks/second_impl.py carry their own).  The rules below are the executable form of
+# criteria.json performance.response_entry_invariant / performance.byte_invariant:
+#
+#   * JSON pipeline reply  := {"baton": <string|null>, "results": [entry, ...]}
+#       entry := {"type": "ok", "response": {"type": <one of the eight>, ...}}
+#              | {"type": "error", "error": {"message": str, "code": str}}
+#   * protobuf pipeline reply := PipelineResp
+#       field 1 (string, optional) = baton
+#       field 3 (repeated message) = StreamResult
+#         StreamResult := oneof { 1: StreamResponse, 2: Error }
+#         Error        := { 1: message(string), 2: code(string) }
+#         StreamResponse := oneof { 1: close, 2: execute, 3..8: the other six }
+#         ExecuteStreamResp := { 1: StmtResult }
+#         StmtResult := { 1: Stmt*, 2: Row*, 3: varint, 4: varint(zigzag),
+#                         6: varint, 7: varint, 8: fixed64 }
+#
+# Anything outside those closed sets raises a named error: an instrument that cannot read a
+# reply must FAIL the leg, never report a zero.
+
+
+class WireShapeError(HranaError):
+    """A reply body is not one of the frozen wire shapes."""
+
+
+class PipelineShapeError(WireShapeError):
+    """A pipeline reply cannot be accounted for entry by entry."""
+
+
+class ProtoShapeError(WireShapeError):
+    """A protobuf message violates the frozen field walk."""
+
+
+JSON_MASK_KEYS = ("query_duration_ms", "last_insert_rowid", "baton")
+PROTO_MASK_FIELDS = (4, 8)
+
+JSON_RESPONSE_TYPES = ("execute", "close", "batch", "sequence", "describe",
+                       "store_sql", "close_sql", "get_autocommit")
+PROTO_STREAM_RESPONSES = {1: "close", 2: "execute", 3: "batch", 4: "sequence",
+                          5: "describe", 6: "store_sql", 7: "close_sql",
+                          8: "get_autocommit"}
+PROTO_SCOPE_STREAM_RESPONSES = (1, 2)
+
+
+def _proto_varint(buf: bytes, index: int) -> tuple[int, int]:
+    value = 0
+    shift = 0
+    while True:
+        if index >= len(buf):
+            raise ProtoShapeError("truncated varint at %d" % index)
+        byte = buf[index]
+        index += 1
+        value |= (byte & 0x7F) << shift
+        shift += 7
+        if not byte & 0x80:
+            return value, index
+
+
+def iter_proto_fields(buf: bytes, base: int = 0):
+    """Yield ``(number, wire, value_start, value_end)`` with absolute offsets into ``buf``.
+
+    ``value_start`` is the first byte of the *value* (for wire 2 the length prefix is
+    consumed first, so the span covers exactly the payload).  Wire types 3/4/6/7 are not
+    part of any message this harness accepts and raise ``ProtoShapeError``.
+    """
+    index = 0
+    length = len(buf)
+    while index < length:
+        header, index = _proto_varint(buf, index)
+        number = header >> 3
+        wire = header & 7
+        if number == 0:
+            raise ProtoShapeError("invalid field number 0 at %d" % (base + index))
+        if wire == 0:
+            _value, end = _proto_varint(buf, index)
+            yield number, wire, base + index, base + end
+            index = end
+        elif wire == 1:
+            end = index + 8
+            if end > length:
+                raise ProtoShapeError("truncated fixed64 at %d" % (base + index))
+            yield number, wire, base + index, base + end
+            index = end
+        elif wire == 2:
+            size, header_end = _proto_varint(buf, index)
+            end = header_end + size
+            if end > length:
+                raise ProtoShapeError("truncated length-delimited field %d at %d"
+                                      % (number, base + index))
+            yield number, wire, base + header_end, base + end
+            index = end
+        elif wire == 5:
+            end = index + 4
+            if end > length:
+                raise ProtoShapeError("truncated fixed32 at %d" % (base + index))
+            yield number, wire, base + index, base + end
+            index = end
+        else:
+            raise ProtoShapeError("unsupported wire type %d (field %d) at %d"
+                                  % (wire, number, base + index))
+
+
+def _proto_one(buf: bytes, number: int):
+    """The single field ``number`` of ``buf`` (or None); more than one is a shape error."""
+    found = None
+    for field_number, wire, start, end in iter_proto_fields(buf):
+        if field_number != number:
+            continue
+        if found is not None:
+            raise ProtoShapeError("duplicate singular field %d" % number)
+        found = (wire, start, end)
+    return found
+
+
+def _proto_text(buf: bytes, number: int, allow_absent: bool = True):
+    field = _proto_one(buf, number)
+    if field is None:
+        if allow_absent:
+            return None
+        raise ProtoShapeError("missing string field %d" % number)
+    wire, start, end = field
+    if wire != 2:
+        raise ProtoShapeError("field %d is not length-delimited" % number)
+    return buf[start:end].decode("utf-8", "replace")
+
+
+def _json_document(body: bytes) -> dict:
+    try:
+        document = json.loads(body.decode("utf-8"))
+    except UnicodeDecodeError as error:
+        raise PipelineShapeError("reply is not UTF-8 JSON: %s" % error) from None
+    except json.JSONDecodeError as error:
+        raise PipelineShapeError("reply is not JSON: %s" % error) from None
+    if not isinstance(document, dict):
+        raise PipelineShapeError("pipeline reply must be an object, got %s"
+                                 % type(document).__name__)
+    return document
+
+
+def _json_pipeline_results(document: dict) -> list:
+    if "pipeline" in document:
+        raise PipelineShapeError(
+            "legacy/websocket shape {'pipeline': {...}} is not accepted on HTTP v3")
+    if "results" not in document:
+        raise PipelineShapeError("pipeline reply has no 'results' key (keys=%s)"
+                                 % sorted(document.keys())[:8])
+    results = document["results"]
+    if not isinstance(results, list):
+        raise PipelineShapeError("'results' must be a list, got %s" % type(results).__name__)
+    return results
+
+
+def _json_entry_kind(entry) -> str:
+    """Classify one results[] entry: execute / close / other / error."""
+    if not isinstance(entry, dict):
+        raise PipelineShapeError("pipeline entry must be an object, got %s"
+                                 % type(entry).__name__)
+    kind = entry.get("type")
+    if kind == "error":
+        if not isinstance(entry.get("error"), dict):
+            raise PipelineShapeError("error entry without an 'error' object")
+        return "error"
+    if kind != "ok":
+        raise PipelineShapeError("unknown pipeline entry type %r" % (kind,))
+    response = entry.get("response")
+    if not isinstance(response, dict):
+        raise PipelineShapeError("ok entry without a 'response' object")
+    response_type = response.get("type")
+    if response_type not in JSON_RESPONSE_TYPES:
+        raise PipelineShapeError("unknown pipeline response type %r" % (response_type,))
+    if response_type in ("execute", "close"):
+        return response_type
+    return "other"
+
+
+def count_pipeline_entries_json(body: bytes) -> dict:
+    """Fast, strict entry accounting for a JSON HTTP-v3 pipeline reply."""
+    document = _json_document(body)
+    results = _json_pipeline_results(document)
+    counts = {"execute": 0, "close": 0, "error": 0, "other": 0}
+    for entry in results:
+        counts[_json_entry_kind(entry)] += 1
+    total = len(results)
+    if sum(counts.values()) != total:
+        raise PipelineShapeError("entry accounting does not add up: %r != %d"
+                                 % (counts, total))
+    counts["total"] = total
+    counts["baton"] = isinstance(document.get("baton"), str)
+    return counts
+
+
+def _proto_stream_result(data: bytes) -> str:
+    """Classify one PipelineResp.field3 payload: execute / close / other / error."""
+    ok = error = None
+    for number, wire, start, end in iter_proto_fields(data):
+        if number == 1:
+            if ok is not None:
+                raise ProtoShapeError("StreamResult carries two ok responses")
+            if wire != 2:
+                raise ProtoShapeError("StreamResult.ok is not length-delimited")
+            ok = data[start:end]
+        elif number == 2:
+            if error is not None:
+                raise ProtoShapeError("StreamResult carries two errors")
+            if wire != 2:
+                raise ProtoShapeError("StreamResult.error is not length-delimited")
+            error = data[start:end]
+        else:
+            raise ProtoShapeError("StreamResult has unexpected field %d" % number)
+    if ok is not None and error is not None:
+        raise ProtoShapeError("StreamResult carries both ok and error")
+    if ok is None and error is None:
+        raise ProtoShapeError("StreamResult carries neither ok nor error")
+    if error is not None:
+        _proto_text(error, 1)                      # message
+        _proto_text(error, 2)                      # code
+        for number, _wire, _start, _end in iter_proto_fields(error):
+            if number not in (1, 2):
+                raise ProtoShapeError("Error has unexpected field %d" % number)
+        return "error"
+    seen = 0
+    kind = "other"
+    for number, wire, start, end in iter_proto_fields(ok):
+        if number not in PROTO_STREAM_RESPONSES:
+            raise ProtoShapeError("StreamResponse has unexpected field %d" % number)
+        if number not in PROTO_SCOPE_STREAM_RESPONSES:
+            raise ProtoShapeError("unsupported stream response %d (%s) inside the frozen scope"
+                                  % (number, PROTO_STREAM_RESPONSES[number]))
+        if wire != 2:
+            raise ProtoShapeError("StreamResponse.%d is not length-delimited" % number)
+        seen += 1
+        kind = PROTO_STREAM_RESPONSES[number]
+        if number == 2:
+            _proto_execute_scope(ok[start:end])
+    if seen != 1:
+        raise ProtoShapeError("StreamResponse carries %d responses" % seen)
+    return kind
+
+
+def _proto_execute_scope(data: bytes) -> None:
+    """Validate ExecuteStreamResp: exactly one StmtResult under field 1."""
+    statement = None
+    for number, wire, start, end in iter_proto_fields(data):
+        if number != 1:
+            raise ProtoShapeError("ExecuteStreamResp has unexpected field %d" % number)
+        if wire != 2:
+            raise ProtoShapeError("ExecuteStreamResp.result is not length-delimited")
+        if statement is not None:
+            raise ProtoShapeError("ExecuteStreamResp carries two results")
+        statement = data[start:end]
+    if statement is None:
+        raise ProtoShapeError("ExecuteStreamResp carries no result")
+
+
+def count_pipeline_entries_protobuf(body: bytes) -> dict:
+    counts = {"execute": 0, "close": 0, "error": 0, "other": 0, "total": 0, "baton": False}
+    for number, wire, start, end in iter_proto_fields(body):
+        if number == 1:
+            if wire != 2:
+                raise ProtoShapeError("PipelineResp.baton is not length-delimited")
+            counts["baton"] = True
+            continue
+        if number != 3:
+            continue
+        if wire != 2:
+            raise ProtoShapeError("PipelineResp.results is not a message list")
+        counts["total"] += 1
+        counts[_proto_stream_result(body[start:end])] += 1
+    if sum(counts[key] for key in ("execute", "close", "error", "other")) != counts["total"]:
+        raise ProtoShapeError("protobuf entry accounting does not add up: %r" % (counts,))
+    return counts
+
+
+def count_pipeline_entries(body: bytes, codec: str) -> dict:
+    """Dispatch on the codec; a protobuf body is never fed to ``json.loads``."""
+    if str(codec) == "protobuf":
+        return count_pipeline_entries_protobuf(body)
+    if str(codec) == "json":
+        return count_pipeline_entries_json(body)
+    raise PipelineShapeError("unknown codec %r" % (codec,))
+
+
+def _json_value_spans(body: bytes):
+    """``(key, value_start, value_end)`` for every object member, string-aware, one pass."""
+    index = 0
+    length = len(body)
+    pending = None
+    while index < length:
+        if pending is not None:
+            while index < length and body[index] in b" \t\r\n":
+                index += 1
+            if index >= length:
+                return
+            if body[index] == 0x22:
+                end = index + 1
+                while end < length:
+                    if body[end] == 0x5C:
+                        end += 2
+                        continue
+                    if body[end] == 0x22:
+                        end += 1
+                        break
+                    end += 1
+                yield pending, index, end
+                index = end
+            else:
+                end = index
+                while end < length and body[end] in b"-+.0123456789eE":
+                    end += 1
+                if end > index:
+                    yield pending, index, end
+                    index = end
+            pending = None
+            continue
+        if body[index] == 0x22:
+            end = index + 1
+            raw = bytearray()
+            while end < length:
+                byte = body[end]
+                if byte == 0x5C:
+                    raw += body[end:end + 2]
+                    end += 2
+                    continue
+                if byte == 0x22:
+                    break
+                raw.append(byte)
+                end += 1
+            if end >= length:
+                raise PipelineShapeError("unterminated string at %d" % index)
+            after = end + 1
+            while after < length and body[after] in b" \t\r\n":
+                after += 1
+            if after < length and body[after] == 0x3A:
+                pending = bytes(raw).decode("utf-8", "replace")
+                index = after + 1
+                continue
+            index = end + 1
+            pending = None
+            continue
+        index += 1
+
+
+def mask_spans_json(body: bytes):
+    """Return ``(masked, spans)`` for the closed JSON key set, document order.
+
+    Only a *string* baton and *numeric* durations/rowids are masked: ``"baton": null`` is
+    not a string and masking it would invent bytes the platform never emitted.
+    """
+    spans = []
+    out = bytearray()
+    cursor = 0
+    for key, start, end in _json_value_spans(body):
+        if key not in JSON_MASK_KEYS:
+            continue
+        token = body[start:end]
+        if key == "baton":
+            if token[:1] != b'"':
+                continue
+            replacement = b'"<MASKED>"'
+        else:
+            # ``last_insert_rowid`` is emitted as a JSON *string* by the platform
+            # ("last_insert_rowid":"6"), so a quoted number is masked exactly like a bare one;
+            # null / objects / arrays are not (masking them would invent bytes).
+            text = token
+            if text[:1] == b'"':
+                if len(text) < 3 or text[-1:] != b'"' or b"\\" in text[1:-1]:
+                    continue
+                text = text[1:-1]
+            try:
+                float(text)
+            except ValueError:
+                continue
+            replacement = b"0"
+        out += body[cursor:start]
+        out += replacement
+        spans.append((key, start, end - start))
+        cursor = end
+    out += body[cursor:]
+    return bytes(out), spans
+
+
+def mask_spans_protobuf(body: bytes):
+    """Mask StmtResult field 4 (varint) / field 8 (fixed64) in place, recursively."""
+    spans = []
+    mutated = bytearray(body)
+    for statement_start, statement_length in _proto_statement_spans(body):
+        statement_end = statement_start + statement_length
+        for number, wire, start, end in iter_proto_fields(
+                bytes(mutated[statement_start:statement_end])):
+            if number not in PROTO_MASK_FIELDS:
+                continue
+            absolute_start = statement_start + start
+            absolute_end = statement_start + end
+            if wire == 1 and number == 8:
+                spans.append(("field-8-fixed64", absolute_start, 8))
+                mutated[absolute_start:absolute_end] = b"\x00" * 8
+            elif wire == 0 and number == 4:
+                spans.append(("field-4-varint", absolute_start, end - start))
+                mutated[absolute_start:absolute_end] = (
+                    b"\x80" * (end - start - 1) + b"\x00")
+            else:
+                raise ProtoShapeError("masked field %d has wire type %d" % (number, wire))
+    return bytes(mutated), spans
+
+
+def _proto_statement_spans(body: bytes):
+    """Yield ``(absolute_start, length)`` for every StmtResult in a pipeline reply.
+
+    The path is fixed by the frozen contract:
+    ``PipelineResp.3 -> StreamResult.1(ok) -> StreamResponse.2(execute)
+      -> ExecuteStreamResp.1(result) -> StmtResult``.
+    """
+    for number, wire, start, end in iter_proto_fields(body):
+        if number != 3 or wire != 2:
+            continue
+        payload = body[start:end]
+        if _proto_stream_result(payload) != "execute":
+            continue
+        ok = _proto_one(payload, 1)
+        if ok is None:
+            raise ProtoShapeError("execute entry without an ok StreamResponse")
+        response = payload[ok[1]:ok[2]]
+        execute = _proto_one(response, 2)
+        if execute is None:
+            raise ProtoShapeError("StreamResponse has no execute payload")
+        execute_payload = response[execute[1]:execute[2]]
+        statement = _proto_one(execute_payload, 1)
+        if statement is None:
+            raise ProtoShapeError("ExecuteStreamResp has no result")
+        absolute = start + ok[1] + execute[1] + statement[1]
+        yield absolute, statement[2] - statement[1]
+
+
+def mask_response(body: bytes, codec: str):
+    """``(masked_bytes, spans, span_keys)`` for the codec's closed mask set."""
+    if str(codec) == "protobuf":
+        masked, spans = mask_spans_protobuf(body)
+    elif str(codec) == "json":
+        masked, spans = mask_spans_json(body)
+    else:
+        raise WireShapeError("unknown codec %r" % (codec,))
+    return masked, spans, [span[0] for span in spans]
+
+
+def count_cursor_steps(body: bytes, codec: str) -> dict:
+    """Structural frame scan of a cursor stream: steps counted, never inferred from a mask.
+
+    JSON: one JSON object per line; ``{"type": "step_begin"}`` opens a step.
+    protobuf: varint-length-prefixed frames; frame 0 is the baton header, every later
+    frame is a CursorEntry with exactly one of 1 step_begin / 2 step_end / 3 step_error /
+    4 row.
+    """
+    if str(codec) == "json":
+        steps = rows = errors = frames = 0
+        for line in body.splitlines():
+            if not line.strip():
+                continue
+            frames += 1
+            try:
+                entry = json.loads(line)
+            except json.JSONDecodeError as error:
+                raise PipelineShapeError("cursor line is not JSON: %s" % error) from None
+            if not isinstance(entry, dict):
+                raise PipelineShapeError("cursor line is not an object")
+            kind = entry.get("type")
+            if kind == "step_begin":
+                steps += 1
+            elif kind == "row":
+                rows += 1
+            elif kind == "step_error":
+                errors += 1
+            elif kind not in ("step_end", None):
+                raise PipelineShapeError("unknown cursor frame type %r" % (kind,))
+        if frames == 0:
+            raise PipelineShapeError("empty cursor stream")
+        return {"steps": steps, "rows": rows, "errors": errors, "frames": frames}
+    if str(codec) == "protobuf":
+        steps = rows = errors = frames = 0
+        index = 0
+        length = len(body)
+        while index < length:
+            size, index = _proto_varint(body, index)
+            end = index + size
+            if end > length:
+                raise ProtoShapeError("truncated cursor frame at %d" % index)
+            frame = body[index:end]
+            index = end
+            frames += 1
+            if frames == 1:
+                continue                                   # baton header
+            kinds = [number for number, _wire, _start, _end in iter_proto_fields(frame)]
+            if len(kinds) != 1 or kinds[0] not in (1, 2, 3, 4):
+                raise ProtoShapeError("cursor frame carries fields %r" % (kinds,))
+            if kinds[0] == 1:
+                steps += 1
+            elif kinds[0] == 4:
+                rows += 1
+            elif kinds[0] == 3:
+                errors += 1
+        if frames == 0:
+            raise ProtoShapeError("empty cursor stream")
+        return {"steps": steps, "rows": rows, "errors": errors, "frames": frames}
+    raise WireShapeError("unknown codec %r" % (codec,))

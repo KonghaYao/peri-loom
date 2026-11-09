@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import concurrent.futures
+import hashlib
 import json
 import sys
 import threading
@@ -15,13 +16,18 @@ from .hrana import (
     FatalTransportError,
     HranaClient,
     HranaError,
+    WireShapeError,
     Target,
+    count_cursor_steps,
+    count_pipeline_entries,
+    mask_response,
     parse_cursor_json,
     parse_cursor_protobuf,
     parse_pipeline_json,
     parse_pipeline_protobuf,
     redact_error,
 )
+from . import hrana as hrana
 
 
 @dataclass
@@ -53,6 +59,21 @@ class Measurement:
     baton_out: str = ""
     cleanup_ms: float = 0.0
     cleanup_error: str = ""
+    # ---- revision 9 evidence fields (performance.byte_invariant / response_entry_invariant)
+    request_entries: int | None = None
+    response_execute_entries: int | None = None
+    response_close_entries: int | None = None
+    response_error_entries: int | None = None
+    response_total_entries: int | None = None
+    mask_spec_id: str = ""
+    response_masked_sha256: str = ""
+    response_masked_bytes: int | None = None
+    response_mask_span_count: int | None = None
+    response_mask_span_keys: list | None = None
+    response_step_count: int | None = None
+    request_steps: int | None = None
+    entry_count_error: str = ""
+    mask_error: str = ""
 
     def as_record(self) -> dict:
         record = self.__dict__.copy()
@@ -79,6 +100,11 @@ class RunResult:
     concurrency: list[ConcurrencyMetrics] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     fatal: str = ""
+    # revision 10: a reply the instrument cannot read stops the scenario instead of
+    # producing 125 guaranteed-failing samples.  legrun turns this into
+    # status=FAIL / fail_reasons=["instrument_shape_error"].
+    instrument_fatal: bool = False
+    instrument_error: str = ""
 
     @property
     def timed(self) -> list[Measurement]:
@@ -95,7 +121,9 @@ class Runner:
             warmup: int = 1,
             samples: int = 5,
             metrics: MetricsApi | None = None,
-            concurrency_requests: int = 100):
+            concurrency_requests: int = 100,
+            sample_pause_every: int = 0,
+            sample_pause_seconds: float = 0.0):
         if concurrency_requests < 1:
             raise ValueError("concurrency_requests must be at least 1")
         self.target = target
@@ -106,6 +134,12 @@ class Runner:
         self.samples = samples
         self.metrics = metrics
         self.concurrency_requests = concurrency_requests
+        # revision 9, performance.b1_pacing: pause between blocks of *timed* samples.  The
+        # default (0) reproduces the revision-8 behaviour exactly; the campaign passes
+        # 20 / 2.0 for B1 only.  The pause never lands inside a block, so a block is still
+        # 20 back-to-back requests.
+        self.sample_pause_every = int(sample_pause_every)
+        self.sample_pause_seconds = float(sample_pause_seconds)
         self.result = RunResult()
         self._clients: dict[str, HranaClient] = {}
         self._concurrency_clients: list[HranaClient] = []
@@ -114,6 +148,8 @@ class Runner:
     def run(self) -> RunResult:
         try:
             for spec in self.scenarios:
+                if self.result.instrument_fatal:
+                    break
                 if spec.kind == "concurrency":
                     self._run_concurrency(spec)
                     continue
@@ -143,6 +179,7 @@ class Runner:
         for round_index in range(1, self.rounds + 1):
             for phase, count in (("warmup", self.warmup), ("timed", self.samples)):
                 for sample_index in range(1, count + 1):
+                    self._pause_between_blocks(phase, sample_index)
                     measurement = self._request_once(
                         spec=spec,
                         protocol=protocol,
@@ -161,6 +198,8 @@ class Runner:
                             "%s/%s cursor close failed: %s" % (
                                 spec.key, protocol.name, measurement.cleanup_error))
                     self.result.measurements.append(measurement)
+                    if self.result.instrument_fatal:
+                        return
         self._progress(spec, protocol)
 
     def _run_write(self, spec: ScenarioSpec, protocol) -> None:
@@ -168,6 +207,7 @@ class Runner:
         for round_index in range(1, self.rounds + 1):
             for phase, count in (("warmup", self.warmup), ("timed", self.samples)):
                 for sample_index in range(1, count + 1):
+                    self._pause_between_blocks(phase, sample_index)
                     table = "issue28_w_%s" % uuid.uuid4().hex[:12]
                     sql = _write_sql(spec.write_operation, table)
                     try:
@@ -258,6 +298,12 @@ class Runner:
             if first_error:
                 break
         self._progress(spec, protocol)
+
+    def _pause_between_blocks(self, phase, sample_index):
+        if phase != "timed" or self.sample_pause_every <= 0:
+            return
+        if sample_index > 1 and (sample_index - 1) % self.sample_pause_every == 0:
+            time.sleep(self.sample_pause_seconds)
 
     def _progress(self, spec: ScenarioSpec, protocol) -> None:
         timed = [item for item in self.result.measurements
@@ -451,7 +497,7 @@ class Runner:
                     reply = parse_pipeline_protobuf(raw.body) if raw.status == 200 else None
                 return self._pipeline_measurement(
                     spec, protocol, raw, reply, phase, round_index, sample_index,
-                    operation, concurrency, baton_reused)
+                    operation, concurrency, baton_reused, len(requests))
             if protocol.mode == "cursor":
                 if protocol.codec == "json":
                     raw = client.cursor_json(sql, args=args, want_rows=want_rows, baton=baton)
@@ -495,9 +541,23 @@ class Runner:
                 detail=self._redact(str(error)), operation=operation,
                 concurrency=concurrency, baton_reused=baton_reused)
 
+    def _prior_masked_sha_differs(self, spec, protocol, masked_sha) -> bool:
+        """True when an earlier sample of the same (scenario, protocol) has another masked sha.
+
+        The predicate is the revision-9 one verbatim -- ``not in (None, masked_sha)`` -- only the
+        access is by attribute: ``Measurement`` is a dataclass and has no ``.get``.  A sample with
+        no masked sha (``None``) never triggers; ``outcome`` is the only field this can change and
+        no estimator reads ``outcome`` (see r84-criteria-rev10.md section 3.2).
+        """
+        return any(m.response_masked_sha256 not in (None, masked_sha)
+                   for m in self.result.measurements
+                   if m.scenario == spec.key and m.protocol == protocol.name)
+
+
+
     def _pipeline_measurement(self, spec, protocol, raw, reply, phase,
                               round_index, sample_index, operation, concurrency,
-                              baton_reused) -> Measurement:
+                              baton_reused, request_entries) -> Measurement:
         error_code = ""
         detail = ""
         if raw.status != 200:
@@ -525,6 +585,10 @@ class Runner:
             else:
                 query_ms = None
             if failures:
+                # revision 9 (NEW-1 / D-19): the step-level code is preserved.  Revision 8
+                # let the ``kind == "batch"`` branch below overwrite it with
+                # ``row_count_mismatch``, which made void_conditions[1]'
+                # "quota_exceeded inside a pipeline" clause unreachable.
                 error_code = failures[0].error_code or "error"
                 detail = failures[0].error_message or ""
                 outcome = "expected_limit" if _is_result_limit(error_code) else "error"
@@ -535,7 +599,7 @@ class Runner:
                     outcome = "mismatch"
                     error_code = "row_count_mismatch"
                     detail = "expected %d rows, got %d" % (spec.expected_rows, rows)
-            if spec.kind == "batch" and spec.expected_rows is not None:
+            if spec.kind == "batch" and spec.expected_rows is not None and not failures:
                 if rows != spec.expected_rows:
                     outcome = "mismatch"
                     error_code = "row_count_mismatch"
@@ -544,6 +608,58 @@ class Runner:
                 outcome = "mismatch"
                 error_code = "affected_row_count_mismatch"
                 detail = "expected 1 affected row, got %d" % affected
+        extra = {}
+        if reply is not None and raw.status == 200:
+            # revision 10 (A): the entry count comes from the *request* the platform was
+            # asked to run, never from the response length.  ``total == len(results)`` made
+            # ``execute == total - close`` self-satisfying, so a wholly dropped execute entry
+            # still passed the accounting.
+            req_entries = request_entries
+            try:
+                counts = hrana.count_pipeline_entries(raw.body, protocol.codec)
+            except hrana.WireShapeError as exc:
+                # An unreadable reply is an instrument failure: record it once, mark the
+                # scenario fatal (no further guaranteed-failing samples) and let legrun turn
+                # it into FAIL/instrument_shape_error.  It must never become (0,0,0,0).
+                extra["entry_count_error"] = "%s: %s" % (type(exc).__name__, exc)
+                self.result.instrument_fatal = True
+                self.result.instrument_error = "%s: %s" % (type(exc).__name__, exc)
+            else:
+                ex = counts["execute"]
+                cl = counts["close"]
+                er = counts["error"]
+                total = counts["total"]
+                extra.update({"request_entries": req_entries,
+                              "response_execute_entries": ex,
+                              "response_close_entries": cl,
+                              "response_error_entries": er,
+                              "response_total_entries": total})
+                if outcome == "ok" and not (cl == 1 and er == 0 and ex == req_entries - cl
+                                            and total == req_entries):
+                    # An otherwise-clean sample whose entries do not add up: this is the
+                    # fail_conditions[2] shape.  ``want`` is irrelevant here.
+                    outcome = "entry_mismatch"
+                    error_code = "execute_entry_count_mismatch"
+                    detail = ("entries: request=%d execute=%d close=%d error=%d total=%d"
+                              % (req_entries, ex, cl, er, total))
+            try:
+                masked, spans, span_keys = hrana.mask_response(raw.body, protocol.codec)
+            except hrana.WireShapeError as exc:
+                extra["mask_error"] = "%s: %s" % (type(exc).__name__, exc)
+                self.result.instrument_fatal = True
+                self.result.instrument_error = "%s: %s" % (type(exc).__name__, exc)
+            else:
+                masked_sha = hashlib.sha256(masked).hexdigest()
+                if outcome == "ok" and self._prior_masked_sha_differs(spec, protocol, masked_sha):
+                    outcome = "mismatch"
+                    error_code = "masked_bytes_mismatch"
+                    detail = "masked response bytes differ from the first sample of this scenario"
+                extra.update({"mask_spec_id": MASK_SPEC_ID,
+                              "response_masked_sha256": masked_sha,
+                              "response_masked_bytes": len(masked),
+                              "response_mask_span_count": len(spans),
+                              "response_mask_span_keys": span_keys,
+                              "response_step_count": None})
         return Measurement(
             scenario=spec.key, protocol=protocol.name, kind=spec.kind,
             phase=phase, round_index=round_index, sample_index=sample_index,
@@ -554,7 +670,8 @@ class Runner:
             error_code=error_code, detail=self._redact(detail), operation=operation,
             concurrency=concurrency, baton_reused=baton_reused,
             connection_reused=raw.connection_reused, request_id=raw.request_id,
-            baton_out=(reply.baton or "") if reply is not None else "")
+            baton_out=(reply.baton or "") if reply is not None else "",
+            **extra)
 
     def _cursor_measurement(self, spec, protocol, client, raw, reply, phase,
                             round_index, sample_index, operation, concurrency) -> Measurement:
@@ -603,6 +720,36 @@ class Runner:
             except (HranaError, OSError) as error:
                 cleanup_ms = (time.monotonic_ns() - started) / 1_000_000.0
                 cleanup_error = type(error).__name__
+        cextra = {}
+        if raw.status == 200 and raw.body:
+            # revision 10 (G): the step count is a structural scan of the cursor frames, not
+            # a re-reading of the mask result.  Using ``okeys.count("query_duration_ms")``
+            # made G5.7 compare the mask against itself, i.e. vacuously true.
+            try:
+                frames = count_cursor_steps(raw.body, protocol.codec)
+                steps = frames["steps"]
+            except WireShapeError as exc:
+                cextra["mask_error"] = "%s: %s" % (type(exc).__name__, exc)
+                self.result.instrument_fatal = True
+                self.result.instrument_error = "%s: %s" % (type(exc).__name__, exc)
+            else:
+                # one batch step per cursor request: the driver sends
+                # ``{"batch": {"steps": [{"stmt": ...}]}}`` (hrana.cursor_json/encode_cursor)
+                cextra["response_step_count"] = steps
+                cextra["request_steps"] = 1
+                cextra["response_cursor_rows"] = frames["rows"]
+            try:
+                cmasked, cspans, ckeys = mask_response(raw.body, protocol.codec)
+            except WireShapeError as exc:
+                cextra["mask_error"] = "%s: %s" % (type(exc).__name__, exc)
+                self.result.instrument_fatal = True
+                self.result.instrument_error = "%s: %s" % (type(exc).__name__, exc)
+            else:
+                cextra.update({"mask_spec_id": MASK_SPEC_ID,
+                               "response_masked_sha256": hashlib.sha256(cmasked).hexdigest(),
+                               "response_masked_bytes": len(cmasked),
+                               "response_mask_span_count": len(cspans),
+                               "response_mask_span_keys": ckeys})
         return Measurement(
             scenario=spec.key, protocol=protocol.name, kind=spec.kind,
             phase=phase, round_index=round_index, sample_index=sample_index,
@@ -613,7 +760,7 @@ class Runner:
             detail=self._redact(detail), operation=operation,
             concurrency=concurrency, connection_reused=raw.connection_reused,
             request_id=raw.request_id, cleanup_ms=cleanup_ms,
-            cleanup_error=cleanup_error)
+            cleanup_error=cleanup_error, **cextra)
 
     def _client(self, protocol_name: str) -> HranaClient:
         client = self._clients.get(protocol_name)
@@ -676,6 +823,13 @@ def _http_error(raw) -> tuple[str, str]:
     if isinstance(error, str):
         return error, error
     return "http_%d" % raw.status, ""
+
+
+# revision 10: one mask implementation for the whole harness lives in ``hrana``.
+# The three call sites below are thin aliases so that nothing in this module re-implements
+# the closed set (the revision-9 copies disagreed with each other: the driver's protobuf
+# masker only walked the top level, so a real reply produced zero spans).
+MASK_SPEC_ID = "r84-v9-mask-1"
 
 
 def _is_result_limit(code: str) -> bool:
