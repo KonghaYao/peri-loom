@@ -47,9 +47,9 @@
     },
     "changelog_v7": {
       "path": "v7-changelog.md",
-      "sha256": "418bce547c04d787e6af88272e3110580aa0aafd774100c5c23fb75ed558da5e",
-      "lines": 211,
-      "bytes": 14719
+      "sha256": "9a4249e4e6e56b726780f253c27013e05efe7bd4b4499b6f1aff97576af7e3cd",
+      "lines": 377,
+      "bytes": 26111
     }
   },
   "merged_criteria": {
@@ -396,14 +396,19 @@
   },
   "checker": {
     "path": "checks/check.py",
-    "sha256": "315eadaf0172fda6f638bcca66a2b3521473fd7adacb8b9acd44dbd511e95538",
-    "lines": 4476,
-    "bytes": 217524,
+    "sha256": "f42d6f4ff05acf8b23bcadd1444f4fe2adee49c225441b9913bb24ba4f038d13",
+    "lines": 4629,
+    "bytes": 225579,
     "thresholds_sha256_unchanged": "1613697c2fe602e2398446e03d55e57f6d9e004537f8718c7ceb3d4304757f28",
     "second_impl_sha256_unchanged": "4160cd33a5c15de61547065dd57e6fc4280bc9335bb91aa7901f1b03dd79331e",
     "v7_changes": [
       "G1/G2/G6 NOT_PROVEN now downgrades a would-be PASS to NOT_PROVEN(<the item's own NP id>) and sets merge_allowed=false (FAIL still maps to NP-VOID)",
       "G1.2b accepts the thresholds.json criteria_identity declared in freeze.json.thresholds_lineage (v7 lineage only; any other mismatch is still FAIL)"
+    ],
+    "v7b_changes": [
+      "v7b B-1: gate_mapping now folds EVERY evaluated check line (G1-G6 + A01-A24) into the one campaign label, and merge_allowed / the process exit code read only that label (merge_permitted()); a G3 FAIL -> NOT_PROVEN(NP-EFFICACY), a G5 FAIL -> FAIL, a G4 FAIL -> CheckerError (exit 2, no MERGE_ALLOWED line), a G8 FAIL -> NOT_PROVEN(NP-REPORTING) (unreachable while G8 is U-3)",
+      "v7b B-1: deterministic precedence written into checks/README.md and v7-changelog.md 9.4 -- G4 error > FAIL (performance or G5) > NP-VOID > NP-EFFICACY > NP-REPORTING; multiple NOT_PROVEN reasons still reduce by the frozen statistics_v84.reason_priority",
+      "v7b: --self-test T23-T29 cover the four foldings, the A-series case, the G5+G1 combination, the G4 error path and the single-source predicate (PASS 77 -> 84)"
     ]
   }
 }
