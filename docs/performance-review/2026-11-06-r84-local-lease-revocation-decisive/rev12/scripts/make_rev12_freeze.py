@@ -397,9 +397,9 @@ def render_freeze_txt(freeze, pins):
         "revision_11_unchanged=true",
         "revision_11_measurement_legs=0",
         "checks_pins=checks/check-pins.json",
-        "checks_pins_sha256=%s" % freeze["identity"]["pins"]["sha256"],
+        # manifest / check-pins 的 sha 不写进本文件：freeze.txt 是 MANIFEST 的一行，
+        # 任何写进这里的 manifest sha 都会形成一个没有不动点的自指（见 freeze.json.identity）
         "manifest=MANIFEST.sha256",
-        "manifest_sha256=%s" % freeze["identity"]["manifest"]["sha256"],
         "checker_sha256=%s" % files["checks/check.py"]["sha256"],
         "second_impl_sha256=%s" % files["checks/second_impl.py"]["sha256"],
         "drivers_rows=%d" % len([l for l in open(
