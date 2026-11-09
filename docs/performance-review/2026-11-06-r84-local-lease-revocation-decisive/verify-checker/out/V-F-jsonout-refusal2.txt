@@ -1,0 +1,1 @@
+--json-out must point inside /private/tmp (read-only elsewhere); refused: /Users/kk/should-be-refused.json

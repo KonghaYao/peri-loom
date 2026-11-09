@@ -1,0 +1,322 @@
+[
+ {
+  "tag": "i1",
+  "injection": "criteria.json: b1_tm10_ceiling 1.1 -> 1.25",
+  "exit": 3,
+  "picked": [
+   [
+    "G1.1",
+    "PASS",
+    "FAIL"
+   ],
+   [
+    "G1.7",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "i2a",
+  "injection": "checks/thresholds.json: thresholds.x1_p95_ceiling 1.1 -> 1.12 (top-level only)",
+  "exit": 3,
+  "picked": [
+   [
+    "G1.2",
+    "PASS",
+    "FAIL"
+   ],
+   [
+    "G1.8",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "i2b",
+  "injection": "checks/thresholds.json: thresholds + entries x1_p95_ceiling 1.1 -> 1.12",
+  "exit": 3,
+  "picked": [
+   [
+    "G1.2",
+    "PASS",
+    "FAIL"
+   ],
+   [
+    "G1.7",
+    "PASS",
+    "FAIL"
+   ],
+   [
+    "G1.8",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "i3a",
+  "injection": "criteria.json: thresholds.b1_samples_per_leg 60 -> 30",
+  "exit": 3,
+  "picked": [
+   [
+    "G1.1",
+    "PASS",
+    "FAIL"
+   ],
+   [
+    "G1.7",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "i3b",
+  "injection": "criteria.json rule_b1.legs_per_arm_per_round 4 -> 2 + full re-pin (check-pins.criteria + freeze.json merged_criteria)",
+  "exit": 3,
+  "picked": [
+   [
+    "G1.6",
+    "PASS",
+    "FAIL"
+   ],
+   [
+    "G2.1",
+    "PASS",
+    "FAIL"
+   ],
+   [
+    "G2.3",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "i4",
+  "injection": "check-pins.json: criteria.sha256 -> 0*64",
+  "exit": 3,
+  "picked": [
+   [
+    "G1.1",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "i5",
+  "injection": "criteria.json: insert one blank line (still valid JSON), lines 6841 -> 6842",
+  "exit": 3,
+  "picked": [
+   [
+    "G1.1",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "i11",
+  "injection": "double edit: criteria b1_tm10_ceiling 1.1 -> 1.25 AND thresholds.json (thresholds+entries+criteria_line_text) the same",
+  "exit": 3,
+  "picked": [
+   [
+    "G1.1",
+    "PASS",
+    "FAIL"
+   ],
+   [
+    "G1.2",
+    "PASS",
+    "FAIL"
+   ],
+   [
+    "G1.8",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "i6a",
+  "injection": "delete one leg (b1-json-r1-3-C)",
+  "exit": 1,
+  "picked": [
+   [
+    "G2.11",
+    "PASS",
+    "FAIL"
+   ],
+   [
+    "G2.8",
+    "PASS",
+    "FAIL"
+   ],
+   [
+    "G2.9",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "i6b",
+  "injection": "duplicate one leg (f1-json-r1-1-A copied as f1-json-r1-1-A-copy)",
+  "exit": 1,
+  "picked": [
+   [
+    "G2.11",
+    "PASS",
+    "FAIL"
+   ],
+   [
+    "G2.8",
+    "PASS",
+    "FAIL"
+   ],
+   [
+    "G2.9",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "i6c",
+  "injection": "leg_index of b1-json-r1-3-C 3 -> 9 (non-contiguous 1,2,4,9)",
+  "exit": 1,
+  "picked": [
+   [
+    "G2.11",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "i7",
+  "injection": "tamper a leg's summary.json tm10 10.0 -> 1.0 (b1-json-r1-1-C)",
+  "exit": 1,
+  "picked": [],
+  "stderr_tail": []
+ },
+ {
+  "tag": "i7b",
+  "injection": "tamper legs/perf-results.json declared F_over_C_tm10 (B1 r1) -> 1.0",
+  "exit": 1,
+  "picked": [
+   [
+    "G3.7",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "i8a",
+  "injection": "inject a 502 outcome_unknown record into f1-json-r1-1-A raw.jsonl",
+  "exit": 1,
+  "picked": [
+   [
+    "G5.1",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "i8b",
+  "injection": "break the audit chain (head_equals_tail=false, 2 gaps) in f1-json-r1-1-A",
+  "exit": 1,
+  "picked": [
+   [
+    "G5.2",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "i8c",
+  "injection": "leak 3 session seats in f1-json-r1-1-A metrics.json",
+  "exit": 1,
+  "picked": [
+   [
+    "G5.3",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "i9",
+  "injection": "backdate h1-json-r1-1-C/raw.jsonl mtime to 2023-11-14 (before the freeze)",
+  "exit": 1,
+  "picked": [
+   [
+    "G6.5",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "i10",
+  "injection": "demote gate non_inferiority_latency to status=REPORT_ONLY in perf-results.json",
+  "exit": 1,
+  "picked": [
+   [
+    "G6.7",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "ix1",
+  "injection": "tamper the NORMATIVE soak/summary.json blocks[].requests x2 on an X1S C leg",
+  "exit": 1,
+  "picked": [
+   [
+    "G3.8",
+    "PASS",
+    "FAIL"
+   ]
+  ],
+  "stderr_tail": []
+ },
+ {
+  "tag": "ix2",
+  "injection": "replace every leg's criteria_sha256 stamp with 0*64 (constant, hence 'agreeing')",
+  "exit": 1,
+  "picked": [],
+  "stderr_tail": []
+ },
+ {
+  "tag": "ix3",
+  "injection": "meta.json.arm C -> F while leg.txt still says arm: C (identity disagreement)",
+  "exit": 1,
+  "picked": [],
+  "stderr_tail": []
+ }
+]

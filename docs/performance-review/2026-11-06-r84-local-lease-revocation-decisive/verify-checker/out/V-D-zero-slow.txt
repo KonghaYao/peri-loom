@@ -1,0 +1,18 @@
+== r84 performance-only checker (check.py) ==
+criteria   /private/tmp/r84-verify-checker/inj/iz1/criteria.json  424aded18d4dfd82 / 6841 lines
+thresholds /private/tmp/r84-verify-checker/inj/iz1/checks/thresholds.json  1613697c2fe602e2 / 676 lines (static pin)
+pins       /private/tmp/r84-verify-checker/inj/iz1/checks/check-pins.json
+Traceback (most recent call last):
+  File "/private/tmp/r84-verify-checker/inj/iz1/checks/check.py", line 3036, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/private/tmp/r84-verify-checker/inj/iz1/checks/check.py", line 2997, in main
+    static, data, report, perf_label, gate_results = run_r84(src, args.legs, args.r83_root)
+                                                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/r84-verify-checker/inj/iz1/checks/check.py", line 2532, in run_r84
+    data += g3_data(src, legs)
+            ~~~~~~~^^^^^^^^^^^
+  File "/private/tmp/r84-verify-checker/inj/iz1/checks/check.py", line 1361, in g3_data
+    slow_ratio = (sf / float(nf)) / (sc / float(nc))
+                 ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+ZeroDivisionError: division by zero
