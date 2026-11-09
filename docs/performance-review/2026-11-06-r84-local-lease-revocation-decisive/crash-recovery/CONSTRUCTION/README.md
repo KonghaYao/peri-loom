@@ -63,12 +63,17 @@ Python 3.14.7
 
 ## 1. 状态
 
-| 探针 | 状态 | run 目录 | 端口 | 产物 |
-|---|---|---|---|---|
-| CP-CR2 | PENDING | `/private/tmp/r84-stageA-exec/cp/CP-CR2/run` | 24200 | `CP-CR2/` |
-| CP-CR3 base 对照 | PENDING | `/private/tmp/r84-stageA-exec/cp/CP-CR3-base/run` | 24211 | `CP-CR3/base-control/` |
-| CP-CR3 候选 | PENDING | `/private/tmp/r84-stageA-exec/cp/CP-CR3-candidate/run` | 24210 | `CP-CR3/` |
-| CP-CR4E | PENDING | `/private/tmp/r84-stageA-exec/cp/CP-CR4E/run` | 24212 | `CP-CR4E/` |
+| 探针 | 状态 | 窗口（UTC） | run 目录 | 端口 | 产物 |
+|---|---|---|---|---|---|
+| CP-CR2 | **CONSTRUCTED**（1/1） | `03:33:21Z → 03:33:39Z` | `/private/tmp/r84-stageA-exec/cp/CP-CR2/run` | 24200 | `CP-CR2/` |
+| CP-CR3 base 对照 | **CONSTRUCTED**（1/1，第 0 步） | `03:34:23Z → 03:34:41Z` | `/private/tmp/r84-stageA-exec/cp/CP-CR3-base/run` | 24211 | `CP-CR3/base-control/` |
+| CP-CR3 候选 | **CONSTRUCTED**（1/1） | `03:35:16Z → 03:35:33Z` | `/private/tmp/r84-stageA-exec/cp/CP-CR3-candidate/run` | 24210 | `CP-CR3/` |
+| CP-CR4E | **CONSTRUCTED**（1/1；`kill9_count=0`） | `03:36:42Z → 03:37:08Z` | `/private/tmp/r84-stageA-exec/cp/CP-CR4E/run` | 24212 | `CP-CR4E/` |
+
+四项全部 `CONSTRUCTED`、且每项的全部 success_criteria 成立 ⇒ `G-CONSTRUCTION` 的前置条件满足，
+Gate 0 才被重跑（`gate0/rerun1`）。机器可判的顺序证明见 `ORDER.json`
+（`construction.max_finished_utc = 2026-11-09T03:37:08Z`；`gate0.min_started_utc` 与 `pass` 在 `rerun1` 完成后填入）。
+
 
 ## 2. 身份（代码与二进制）
 
@@ -94,7 +99,12 @@ Python 3.14.7
 
 ## 4. 每项的判据 → 证据映射
 
-（执行后逐条填写；见各 `CP-*/README.md`）
+| 探针 | success_criteria 条数 | 全部成立 | 映射文件 |
+|---|---|---|---|
+| CP-CR2 | 5 | 是（`criteria` 的 10 个键全 `true`） | `CP-CR2/README.md` |
+| CP-CR3（两臂） | 5 | 是（每臂 6 个键全 `true`） | `CP-CR3/README.md` |
+| CP-CR4E | 6 | 是（6 个 `verdict=PASS`） | `CP-CR4E/README.md` |
+
 
 ## 5. 未入库的文件
 
