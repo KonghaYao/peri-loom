@@ -121,3 +121,196 @@ E1/E2/E3 与两轮吞吐的实测值；**不得单方归因为候选回归**，�
 ## 8. 时间线与逐腿结果
 
 见本文件 §9 起（收尾时追加）。
+
+---
+
+## 9. 执行结果（**BLOCKED**：第 33 腿 VOID，按冻结作业卡停止）
+
+- **进度**：35 / 84 腿已执行（34 OK、1 VOID），完成度 41.7%；**未跑**第 36–84 腿。
+- **时间线**：首腿 `start_utc = 2026-11-09T05:14:18Z`，末腿（第 35 腿）`end_utc = 2026-11-09T05:24:23Z`；
+  35 腿墙钟 **605 s（10.1 min）**；单腿时长 min/中位/max = 12 / 14 / 16 s；相邻腿
+  `end_utc → 下一 start_utc` 最小间隔 **2.0 s**（满足 ≥2 s）。
+- **LEDGER**：35 行（`wc -l`），`start_utc` 严格单调；35 行的 `raw_sha256` 与实测
+  `legs/<leg>/raw.jsonl` **逐条相等（35/35）**；`soak_raw_sha256` 全为 `null`（前 35 腿无 X1S/soak 腿）。
+- **提交**：35 条 `r84-leg:`（每条只含 `legs/LEDGER.jsonl`）+ 3 条非腿文档提交（见 §14）。
+- **腿级不变量（35/35 全部成立）**：`launcher-stop` clean + `terminal_proof_written` +
+  `unresolved_operations=false`；审计链 `head_equals_tail`；结束时 `session_seats=0`、
+  `active_permits=0`、`unknown_held_permits=0`；`observer_check.clean=true`（观测器全 0）；
+  `audit.durability_source=audit_file_v1`。34 腿 `void_reasons=[] ∧ fail_reasons=[]`。
+
+### 9.1 逐腿表（35 腿）
+
+| # | leg_id | port | 场景 / 协议 / 臂 / 轮 / 臂内序号 | status | commit | rerun |
+|---:|---|---:|---|---|---|---:|
+| 1 | `f1-json-pipeline-a-r1-1` | 25000 | F1.select-1 / json-pipeline / A / 1 / 1 | **OK** | `8ea5718` | 0 |
+| 2 | `f1-json-pipeline-c-r1-1` | 25001 | F1.select-1 / json-pipeline / C / 1 / 1 | **OK** | `52f4da3` | 0 |
+| 3 | `f1-json-pipeline-f-r1-1` | 25002 | F1.select-1 / json-pipeline / F / 1 / 1 | **OK** | `2072e19` | 0 |
+| 4 | `f1-json-pipeline-f-r1-2` | 25003 | F1.select-1 / json-pipeline / F / 1 / 2 | **OK** | `b0748a4` | 0 |
+| 5 | `f1-json-pipeline-c-r1-2` | 25004 | F1.select-1 / json-pipeline / C / 1 / 2 | **OK** | `340bfde` | 0 |
+| 6 | `f1-json-pipeline-a-r1-2` | 25005 | F1.select-1 / json-pipeline / A / 1 / 2 | **OK** | `64f1af9` | 0 |
+| 7 | `f1-json-pipeline-f-r2-1` | 25006 | F1.select-1 / json-pipeline / F / 2 / 1 | **OK** | `4efaeaa` | 0 |
+| 8 | `f1-json-pipeline-c-r2-1` | 25007 | F1.select-1 / json-pipeline / C / 2 / 1 | **OK** | `dbef042` | 0 |
+| 9 | `f1-json-pipeline-a-r2-1` | 25008 | F1.select-1 / json-pipeline / A / 2 / 1 | **OK** | `9f87a32` | 0 |
+| 10 | `f1-json-pipeline-a-r2-2` | 25009 | F1.select-1 / json-pipeline / A / 2 / 2 | **OK** | `e585998` | 0 |
+| 11 | `f1-json-pipeline-c-r2-2` | 25010 | F1.select-1 / json-pipeline / C / 2 / 2 | **OK** | `127ef9e` | 0 |
+| 12 | `f1-json-pipeline-f-r2-2` | 25011 | F1.select-1 / json-pipeline / F / 2 / 2 | **OK** | `fb44253` | 0 |
+| 13 | `f1-protobuf-pipeline-a-r1-1` | 25012 | F1.select-1 / protobuf-pipeline / A / 1 / 1 | **OK** | `26c0a9f` | 0 |
+| 14 | `f1-protobuf-pipeline-c-r1-1` | 25013 | F1.select-1 / protobuf-pipeline / C / 1 / 1 | **OK** | `f3136f0` | 0 |
+| 15 | `f1-protobuf-pipeline-f-r1-1` | 25014 | F1.select-1 / protobuf-pipeline / F / 1 / 1 | **OK** | `1d4320b` | 0 |
+| 16 | `f1-protobuf-pipeline-f-r1-2` | 25015 | F1.select-1 / protobuf-pipeline / F / 1 / 2 | **OK** | `62b0d1f` | 0 |
+| 17 | `f1-protobuf-pipeline-c-r1-2` | 25016 | F1.select-1 / protobuf-pipeline / C / 1 / 2 | **OK** | `05a0540` | 0 |
+| 18 | `f1-protobuf-pipeline-a-r1-2` | 25017 | F1.select-1 / protobuf-pipeline / A / 1 / 2 | **OK** | `d3e000f` | 0 |
+| 19 | `f1-protobuf-pipeline-f-r2-1` | 25018 | F1.select-1 / protobuf-pipeline / F / 2 / 1 | **OK** | `fdddfe6` | 0 |
+| 20 | `f1-protobuf-pipeline-c-r2-1` | 25019 | F1.select-1 / protobuf-pipeline / C / 2 / 1 | **OK** | `6ad563e` | 0 |
+| 21 | `f1-protobuf-pipeline-a-r2-1` | 25020 | F1.select-1 / protobuf-pipeline / A / 2 / 1 | **OK** | `13febdc` | 0 |
+| 22 | `f1-protobuf-pipeline-a-r2-2` | 25021 | F1.select-1 / protobuf-pipeline / A / 2 / 2 | **OK** | `7f5f75e` | 0 |
+| 23 | `f1-protobuf-pipeline-c-r2-2` | 25022 | F1.select-1 / protobuf-pipeline / C / 2 / 2 | **OK** | `aff7671` | 0 |
+| 24 | `f1-protobuf-pipeline-f-r2-2` | 25023 | F1.select-1 / protobuf-pipeline / F / 2 / 2 | **OK** | `81d47b7` | 0 |
+| 25 | `l1-json-pipeline-c-r1-1` | 25024 | L1.list-20 / json-pipeline / C / 1 / 1 | **OK** | `4e4d406` | 0 |
+| 26 | `l1-json-pipeline-f-r1-1` | 25025 | L1.list-20 / json-pipeline / F / 1 / 1 | **OK** | `4e22c0b` | 0 |
+| 27 | `l1-json-pipeline-f-r1-2` | 25026 | L1.list-20 / json-pipeline / F / 1 / 2 | **OK** | `f46328f` | 0 |
+| 28 | `l1-json-pipeline-c-r1-2` | 25027 | L1.list-20 / json-pipeline / C / 1 / 2 | **OK** | `9c6f97b` | 0 |
+| 29 | `l1-json-pipeline-f-r2-1` | 25028 | L1.list-20 / json-pipeline / F / 2 / 1 | **OK** | `1b5c3ed` | 0 |
+| 30 | `l1-json-pipeline-c-r2-1` | 25029 | L1.list-20 / json-pipeline / C / 2 / 1 | **OK** | `dd694fe` | 0 |
+| 31 | `l1-json-pipeline-c-r2-2` | 25030 | L1.list-20 / json-pipeline / C / 2 / 2 | **OK** | `7185d0b` | 0 |
+| 32 | `l1-json-pipeline-f-r2-2` | 25031 | L1.list-20 / json-pipeline / F / 2 / 2 | **OK** | `2e71d43` | 0 |
+| 33 | `b1-json-pipeline-c-r1-1` | 25032 | B1.batch-20 / json-pipeline / C / 1 / 1 | **VOID** | `9c9b7f6` | 0 |
+| 34 | `b1-json-pipeline-f-r1-1` | 25033 | B1.batch-20 / json-pipeline / F / 1 / 1 | **OK** | `33c9252` | 0 |
+| 35 | `b1-json-pipeline-f-r1-2` | 25034 | B1.batch-20 / json-pipeline / F / 1 / 2 | **OK** | `ad96f0b` | 0 |
+
+## 10. 第 33 腿 VOID 的证据
+
+`legs/b1-json-pipeline-c-r1-1/meta.json`：
+
+| 字段 | 值 |
+|---|---|
+| `status` | `VOID` |
+| `void_reasons` | `["http_429", "quota_rejection"]` |
+| `fail_reasons` | `["5xx_or_unknown_or_transport"]` |
+| `samples_timed` | 60 |
+| `status_counts` | `{"200": 59, "429": 1}` |
+| `outcome_counts` | `{"ok": 40, "mismatch": 19, "http_error": 1}` |
+| `timed_seconds` | 1.47 |
+| `stop_clean` | `true`（非环境问题） |
+
+`raw.jsonl` 中命中 void 的样本（第 34 条计时样本）：
+
+```json
+{"phase":"timed","status":429,"outcome":"http_error","error_code":"quota_exceeded",
+ "detail":"quota_exceeded","duration_ms":149.702541,"rows":0}
+```
+
+平台侧计数器（同一腿 `metrics_before` → `metrics_after` 差分）：
+
+```
+admitted_requests_total: 470 → 1811（差 1,341）
+rejected_requests_total:   0 →   24
+rejection_reasons_total:            {"rate_limit": 24}
+```
+
+**该腿同时被 `legrun.py` 记成 FAIL 原因**，原因是它的粗判据把 `http_error` 归入
+「5xx/unknown/transport」；冻结 checker 的 `classify_record`（`checks/check.py:1348-1352`）
+对 `status==429` 先判 `void`。故按冻结判据这是 **VOID（`void_conditions[1]`：出现 429 或任何配额拒绝）**，
+不是 FAIL。`legrun.py` 的 `fail_reasons` 是过粗分类，不改变冻结口径。
+
+## 11. 根因：B1 的准入消耗贴近冻结的 500 rps 令牌桶边界
+
+同批 3 条 B1 腿（第 33–35 腿）的平台侧读数对照（同一 before/after 快照口径）：
+
+| 腿 | 臂 | status | timed_s | admitted 差分 | rejected 差分 | `rejection_reasons_total` |
+|---|---|---|---|---:|---:|---|
+| `b1-json-pipeline-c-r1-1` | C | **VOID** | 1.47 | 1,341 | **24** | `{"rate_limit":24}` |
+| `b1-json-pipeline-f-r1-1` | F | OK | 1.52 | 1,364 | 22 | `{"rate_limit":22}` |
+| `b1-json-pipeline-f-r1-2` | F | OK | 1.51 | 1,361 | 25 | `{"rate_limit":25}` |
+
+同一时期 **32 条 F1/L1 腿**（F1 json 12、F1 protobuf 12、L1 8）的同一读数是
+**admitted 384、rejected 0、`{}`**（逐腿完全一致）。即：
+
+- B1 每条腿在 before/after 两次快照之间约 **1,341–1,364 次准入**（覆盖 60 个计时样本 +
+  3 次 payload probe，约 22 次/样本），而令牌桶容量 = `RequestsPerSecond` = **500**、补充速率 500/s
+  （`prototypes/v1/platform/admission.go:154`、`:218-235`）；F1/L1 腿每次只有 384 次准入，
+  落在桶的突发容量内，故 0 拒绝。
+- 因此 **B1 腿整体坐在配额边界上**：是否有一条拒绝落进计时样本取决于时序。本批 3 腿中命中 1 次
+  （1/3）。这正是冻结前的 `scenario_sample_size_note` 想避免、却在 B1 的 20→60 上调后重新出现的
+  形态（R62 记录的 X1 100 请求/级 429 风暴是同一类问题，当时以「降到 50/级」在**冻结前**修掉）。
+- 同一条腿的平台计数 24 次拒绝而客户端只看到 1 次 429：其余 23 次没有落到这 60 个顶层样本的
+  `status` 上（本轮不做代码级追踪，未归因）。这一差异意味着「429 是否落在计时窗口」更接近抽签，
+  而不是「跑得慢就不会中」。
+
+## 12. 停止依据（为什么没有自行重跑）
+
+1. **任务书 §2 必读第 1 项 / `stageB-fix/README.md` §12.4**：`meta.status == VOID` 时
+   **停下来报告协调者**，不得自行改 `legs/plan.txt` 或 `LEDGER.jsonl`；重跑键是
+   `legrun.py --rerun-index 1` 同参数，且 **BLK-6 明确「未自动化」**。
+2. **冻结的 `void_procedure`（`criteria.json`）** 要求把该腿原始数据整体移入
+   `legs/<leg>/void/` 后重跑。但冻结驱动**没有实现**这条路径：`legrun.py` 遇到同名腿目录直接
+   `SystemExit`，`r84_campaign.py` 只按 `plan.txt` 的 `rerun_index=0` 驱动。若要执行，必须
+   **手工拼装**（新端口、`--rerun-index 1`、手写 LEDGER 行与 `r84-leg:` 提交），这属于
+   「自行发明执行程序」，不在执行者授权内。
+3. **落地布局与冻结 checker 互相冲突（未裁定）**：
+   - 新增 `…-rerun1` 目录会让 `legs/` 出现 85 个腿目录 → `G2.9`（总数必须 84）、`G2.8`
+     （每场景腿数）、`G2.11`（臂内 index 必须 1..n 连续，重跑腿 index 重复）、`G2.12`
+     （每 `(场景,轮,臂)` 腿数）全部失败；
+   - 按 `void_procedure` 只把 `raw.jsonl` 移入 `<leg>/void/` 则 `Leg.raw` 为空 →
+     `G2.10`（每腿计时样本数必须等于冻结值）失败；
+   - 冻结包里**没有**重跑端口分配（`plan.txt` 一腿一端口，协议禁止复用端口，
+     25084–25099 是 Gate 0 块），也没有「重跑腿如何与被替代腿对账」的规则。
+   以上任何一条都属**判据/协议层决定**，执行者不得自行选择。
+4. **重跑解决不了根因**：§11 显示这是冻结样本量（60/腿）与冻结配额（500 rps）的结构性冲突，
+   重跑只是重掷骰子，并且会让「哪条腿活下来」与计时抖动相关，引入选择偏差。
+5. **任务书 §10 边界**：涉及「是否改判据 / 是否补跑 / 是否改冻结件」的判断一律停下报告。
+
+**另需披露的执行事实**：`r84_campaign.py` 不检查 `legrun.py` 的退出码（只做 stamp/scenario 校验后
+即写 LEDGER），所以第 33 腿 VOID 之后，包装器继续跑了第 34、35 腿，执行者才从日志看到 VOID。
+第 34、35 腿本身是冻结顺序里的正当腿（各自新栈新卷、端口 25033/25034、LEDGER 与提交齐全、
+G6.10 窗口不受影响），但它们是在 VOID 之后执行的，需在收尾说明中如实记录。这是驱动行为，
+本轮未修改驱动。
+
+## 13. 恢复点与需要协调者裁定的事项
+
+**已固定的现场**：第 1–32 腿 OK、第 33 腿 VOID、第 34–35 腿 OK；下一条待跑腿是 **第 36 腿
+`b1-json-pipeline-c-r1-2`（port 25035）**。35 条 LEDGER 行与 35 条 `r84-leg:` 提交已入库，
+腿证据目录在 `legs/` 下**未暂存**（按冻结协议由 `--closing` 统一入库）。
+
+**需要裁定（三选一或另行指示）**：
+
+- **(a) 授权具体重跑程序**：给出重跑端口（例如 25084 起的 Gate 0 空闲块）、被替代腿的落盘布局
+  （保留目录 + `void/` 子目录，还是以 `_` 前缀移出发现范围）、LEDGER 行与 `r84-leg:` 消息形态、
+  以及 checker 侧对「重跑腿 vs 被替代腿」的对账口径。执行者按此重跑第 33 腿后从第 36 腿继续。
+- **(b) 判据/协议层修正**：例如给 B1 计时加样本间隔（降低每腿峰值准入率）、或调整
+  `RequestsPerSecond` 与样本量的组合。这会改冻结件，**必须由协调者/owner 决定并走 deviations**，
+  执行者不实施。
+- **(c) 接受该 VOID 并继续 36–84**：B1 的 `non_inferiority_latency` 门将按
+  `slot_exhausted / rerun_pending` 走 `NOT_PROVEN(NP-VOID)`，按 r84 的
+  `merge_policy_override`，整轮**不可合入**。若协调者选择此路，执行者继续跑完剩余 48 腿并如实出报告。
+
+**不建议**：把该腿当作 FAIL 直接判 B1 门失败（冻结判据里 429 是 void，不是 fail），
+或删/改该腿证据。
+
+## 14. 栈结算与留证状态
+
+- **无残留运行中的栈**：`pgrep` 无 `r84_campaign.py` / `legrun.py` / `dev.py --listen 250xx` /
+  `peri-platform-cand` / `peri-loom-cand`；`lsof -nP -iTCP -sTCP:LISTEN` 在 **25000–25099 命中 0**；
+  `docker ps -a` / `docker volume ls` 无 `r84` 条目；未触碰 `peri-r71-diag` 及其它既有容器/卷。
+- **磁盘现场**：`/private/tmp/r84-stageA-exec/runs/` 下 36 个 run 目录（35 条性能腿 + A 臂自证），
+  每腿独立、未复用；`legs/` 下 35 个腿目录 + `_selfcheck/` + `_gate0-x1-*`（Gate 0，非腿）。
+- **git 现场**：分支 `round/r84-construction`；`HEAD` = 本报告提交的父提交 +
+  1 条 `docs(r84)：…` 提交（见 §15）；`git status --porcelain` 为 **35 条未跟踪腿目录**
+  （冻结协议要求 `--closing` 才暂存证据）。未 push、未打 tag、未动 `main`、
+  未 `amend` / `rebase` / `reset`，未使用 `git add -A`。
+- **未修改的冻结件**：`criteria.json` `a31caaac…`、`thresholds.json` `1613697c…`、
+  `protocol.md` `0ab3341f…`、`gate0.md` `c7f15b71…`、`adversarial.md` `129d1e17…`、
+  `freeze.txt` `a6b30dbb…`、`freeze.json` `39a59699…`、`r84-criteria-delta.md` `2f709827…`、
+  `FREEZE.md` `8c58a990…`、`checks/check.py` `f42d6f4f…`、`checks/second_impl.py` `4160cd33…`、
+  `checks/checks.sh` `a648b9bd…`、`checks/check-pins.json` `6e4e77d7…`、`legs/plan.txt` `d8f35529…`
+  （开跑后未变动；`legs/LEDGER.jsonl` 按协议只由驱动追加）。
+- **未做的事**：未跑 `--closing`（会生成半套 `perf-results.json` 并做收尾提交，在 VOID 未裁定前
+  没有意义）；未跑 `check.py`（判据侧自检属复验方职责，且 84 腿未齐）；未改任何产品代码。
+
+## 15. 本轮新增的提交（非腿）
+
+| sha | 标题 | 内容 |
+|---|---|---|
+| `9c72284e` | `docs(r84)：阶段 B campaign 开跑前预检与驱动 sha 首段（非腿证据）` | 本文件 §1–§8 |
+| `15e3027f` | `chore(r84)：A 臂自证产物入库（非腿证据）` | `legs/_selfcheck/arm-selfcheck.json` |
+| （本条） | `docs(r84)：阶段 B 第 33 腿 VOID 停跑报告（35/84，非腿证据）` | 本文件 §9–§15 |

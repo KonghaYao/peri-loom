@@ -473,3 +473,42 @@ R83 现场（`$R83/legs/soak-json-pipeline-C-r1-1/`）没有根 raw，这是 R83
 | v1.1 | 2026-11-09T03:47Z | 新增 D-13（`rerun1` 在 G0-7 中止，断言编码缺陷）；D-05 追加执行结果，状态保持 `open`；D-01 追加「superseded 不等于 operative 已建立」的限定 |
 | v2（终态） | 2026-11-09T04:09:51Z | `rerun2` 9/9 PASS 后：D-05 → `closed`；D-13 补记裁定 1、运行器层修正与 `rerun2` 的 G0-7 PASS，状态 → `closed`；新增 D-14（CP 取自 attempt-1、Gate 0 取自 `rerun2` 的跨阶段组合，裁定 3）；D-01/D-02/D-03/D-06…D-12 与 N-01…N-05 原样保留 |
 | v3 | 2026-11-09T04:49:15Z | 阶段 B 生产端修复轮（BLK-1/2/3/8）：新增 D-15（冻结后驱动修订与 `freeze.txt:135` 过期披露）、D-16（X1S 双 raw 路径）、D-17（X1L 状态字）、N-06（`run_campaign.sh` 护栏 + `checks.sh` 禁用）；既有条目一字未改 |
+| v4 | 2026-11-09T05:29:42Z | 阶段 B 执行（第 33 腿 VOID 停跑）：新增 D-18（B1 准入消耗贴近 500 rps 令牌桶 → 3 条 B1 腿全部出现 22–25 次 `rate_limit` 拒绝，1 条落进计时样本而 VOID；冻结 `void_procedure` 的重跑落盘布局在驱动中未实现）；既有条目一字未改 |
+
+---
+
+### D-18（open，阻塞执行：B1 采样与 500 rps 令牌桶冲突 + 重跑程序未实现）
+
+**事实（实测，2026-11-09T05:14–05:24Z，35 腿）**：
+
+- 第 33 腿 `b1-json-pipeline-c-r1-1` 在计时样本中出现 1 次 `429 quota_exceeded`
+  （`raw.jsonl` 第 34 条计时样本，`duration_ms=149.70`），命中
+  `performance.void_conditions[1]`（429/配额拒绝）⇒ 该腿 **VOID**。
+- 平台 `metrics_before → metrics_after` 差分：`admitted_requests_total` +1,341、
+  `rejected_requests_total` +24、`rejection_reasons_total={"rate_limit":24}`。
+  同批 F 臂两条 B1 腿同样有 22 / 25 次 `rate_limit` 拒绝（它们恰好没有落进计时样本）。
+- 同期 32 条 F1/L1 腿（F1 json 12、F1 protobuf 12、L1 8）的同一读数逐腿一致为
+  admitted 384 / rejected 0 / `{}`。
+- 机制：B1 每腿在两次快照之间约 1,341–1,364 次准入（60 个计时样本 + 3 次 payload probe，
+  约 22 次/样本），而令牌桶容量 = `RequestsPerSecond` = 500、补充 500/s
+  （`prototypes/v1/platform/admission.go:154`、`:218-235`）；F1/L1 的 384 次落在突发容量内。
+  即 **B1 的 60 样本/腿（r84 由 20 上调）与冻结的 500 rps 配额存在结构性冲突**：
+  拒绝是否落进计时样本取决于时序，3 条 B1 腿中命中 1 条。
+- 冻结 `void_procedure` 要求「把原始数据整体移入 `legs/<leg>/void/` 后按 retest_rule 重跑」，
+  但冻结驱动未实现该路径：`r84_campaign.py` 只按 `plan.txt`（全部 `rerun_index=0`）驱动，
+  `legrun.py --rerun-index 1` 会新建 `…-rerun1` 目录；而冻结 checker 的
+  `G2.8/G2.9/G2.11/G2.12` 要求腿目录恰为 84 个且臂内 index 连续，`G2.10` 要求每腿根
+  `raw.jsonl` 的计时样本数等于冻结值 ⇒ **重跑腿的落盘布局无论取哪种都与至少一条 G2 检查冲突**，
+  且 `plan.txt`/协议没有为重跑分配端口。
+
+**影响**：阶段 B 在第 33 腿处停止（35/84，34 OK + 1 VOID）。若不解决，
+`non_inferiority_latency` 的 B1 项将走 `rerun_pending → slot_exhausted → NOT_PROVEN(NP-VOID)`，
+按 `verdict_rules_addendum_v84.merge_policy_override` 整轮不可合入。
+
+**处置**：执行者**未**自行重跑、未改 `plan.txt`/`LEDGER.jsonl`、未改任何冻结件；
+按 `stageB-fix/README.md` §12.4 与任务书 §10 停下报告。重跑端口、被替代腿的落盘布局、
+LEDGER/提交形态、以及是否对 B1 采样节奏或配额做判据层修正，均待协调者裁定。
+证据：`stageB-campaign/README.md` §9–§15、`legs/b1-json-pipeline-c-r1-1/`、
+`legs/b1-json-pipeline-f-r1-{1,2}/`。
+
+**状态**：`open`（阻塞阶段 B 收尾）。
