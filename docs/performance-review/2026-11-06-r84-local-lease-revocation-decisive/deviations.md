@@ -545,3 +545,105 @@ LEDGER/提交形态、以及是否对 B1 采样节奏或配额做判据层修正
 `stageB-fail-analysis/drop-entry-verification.md`（P2、P5、P7）。
 
 **状态**：`open`（仪器修复待 rev9）。
+
+---
+
+## D-20（revision 9 的纪元重置与非回溯，2026-11-09）
+
+**性质**：本文件是追加式日志。本节及以下各节只新增，**不修改 D-01…D-19 的任何一行**。
+
+**事实**：revision 8 的 campaign 在 35/84 腿终止（`round-r84-verdict.md`）。revision 9 是**新的
+epoch**（`r84-rev9`），不继承 rev8 的任何腿数据：rev9 的驱动在 `raw.jsonl` 里新增 6 个掩码/entry
+字段，rev8 的 raw 不含这些字段，无法在 rev9 的 checker 下举证。
+
+**处置**：
+- rev8 的 35 条腿**原地保留、保持未跟踪、字节不变**；rev9 只在
+  `rev9/legs/_prior-epoch-r84-rev8/MANIFEST.sha256` 记录其 `raw.jsonl` 的 sha256 清单（35/35
+  复核一致），供 `checks/check.py` 的 G1.5 纪元断言与人工复核使用。
+- rev8 的冻结件、`round-r84-verdict.md`、`stageB-fail-analysis/corrigendum-1.md` 逐字节不变。
+- rev9 不重评 rev8 的 35 条腿，不把 rev8 的 `NOT_PROVEN` 当作 rev9 的起点。
+
+**与设计正文的偏差**：设计 §F 步骤 6 要求把 35 条腿 `git mv` 成 `_superseded-v8/`；本任务书要求
+「35 条未跟踪项必须保持未跟踪、内容不变」。**按任务书执行**，改用只读清单归档。该差异不改变任何
+门的强度（G1.5 仍要求清单与计数一致，且 `prior_epoch_archive.legs` 必须等于
+`measurement_legs_at_freeze_prior_epochs`）。
+
+**状态**：`closed`。
+
+## D-21（B1 到达节奏：测量条件变更，非放宽，2026-11-09）
+
+**事实**：B1 每样本约 22 次准入（20 execute + open + close）；60 样本 = 1,320 次准入，在无间隔的
+冻结流程下结构性贴近 `requests_per_second=500` 的令牌桶（初始 500、补充 500/s）。rev8 的三条 B1
+腿因此各有 20–22 条 step 级 `quota_exceeded`。
+
+**处置（协调者裁定 A1，pre-freeze）**：B1 改为 **3 块 × 20 样本、块间 2.0 s**（warmup 1，
+payload probe 置于最后一块之后并间隔 2.0 s）。每块约 441 次准入 < 500，2.0 s 停顿按 500/s 补满。
+块内仍是背靠背 20 连发，不插入任何 sleep。
+
+**为什么不是放宽**：阈值（40 个）、样本量（60/腿）、统计口径（tm10 / 线性分位 / bootstrap
+2000/seed 20261108 / Fisher / tail 4.0 ms）、配额（500 rps / 16 sessions / 100 concurrent）、
+腿数（16 条 B1）与 `legs_order` 全部不变；改变的只有样本的到达节奏，它在任何统计公式之外。
+
+**被拒绝的替代**：A3（恢复 n=20）违反 `revision_4.numeric_authority.sample_sizes` 的「只允许
+上调」，MDE 退化到 19.4%–33.7%；A4（提高 B1 配额）违反 `identity.quotas` 的「不放宽」，且会改变
+被测系统本身。二者均未进入 rev9。
+
+**落盘**：`rev9/criteria.json performance.b1_pacing`、`rev9/protocol.md` §5、
+`rev9/legs/scripts/legrun.py` 的 `B1_PACING_*`、`rev9/thresholds.json derived_limits.b1_pacing`。
+
+**状态**：`closed`。
+
+## D-22（rev8 的「丢 entry」归因与 rev9 的更严处置，2026-11-09）
+
+**事实**（`corrigendum-1.md` COR-1/COR-2/NEW-1、`drop-entry-verification.md` P1–P8、D-19）：
+rev8 的 B1 三腿**没有丢条目**。每个被令牌桶拒绝的顶层 execute 被平台按 Hrana 语义替换为一条 77 B 的
+`type:"error"`、`code=quota_exceeded` step entry（HTTP 仍 200），随后被 `runner.py` 的 batch 分类
+覆盖成 `row_count_mismatch`，使 `void_conditions[1]` 不可达。Branch A（候选专属缺陷）由三条彼此
+独立的否证排除（三臂同二进制、C 臂复现、候选 diff 不含 Hrana 组装/准入/`sqlcontract`）。
+
+**处置**：
+1. 驱动修复：`runner.py` 不再在 `kind=="batch"` 时覆盖 step 级 `error_code` ⇒
+   `void_conditions[1]` 恢复可达（判据文本一字未改）。
+2. entry 记账升级为硬不变量（G5.8 + `performance.response_entry_invariant` +
+   `fail_conditions[2]`）。
+3. **比设计更严**：设计的 Branch B 处置对任何「记账不符」都映射 `NOT_PROVEN(NP-PLATFORM)`；
+   rev9 只在违规样本 `response_error_entries > 0`（error-entry 签名）时才允许该映射，
+   `response_error_entries == 0` 的记账不符一律 **FAIL**。理由：COR-1 已证明没有条目被删除，
+   把无签名的记账不符也免责会掩盖一个真正未知的缺陷。
+4. `known_gaps[17]`（KG-17）记录本项为**已闭合**的已知缺口，并写明不得把它当作 rev9 的免责理由。
+
+**状态**：`closed`。
+
+## D-23（G5.7：checker 自增约束的判据化，2026-11-09）
+
+**事实**：rev8 的 `checks/check.py` G5.7 比较**未掩码**的 `response_bytes` 并要求每场景恒定；
+`criteria.json` 全文 0 次提到 `response_bytes`，`void_conditions[4]` 写的是「掩码
+`query_duration_ms` 后必须逐字节相同」。真实 F1 json 的 `response_bytes` 为 309–325、L1 为
+15,624–15,638，差异精确等于 `query_duration_ms` 的文本长度差 ⇒ 真实数据必 FAIL。
+
+**处置**：rev9 把 `void_conditions[4]` 的原文实现成可执行规格（`performance.byte_invariant`）：
+闭集掩码（`query_duration_ms` / `last_insert_rowid` / `baton`，JSON 字符串感知；protobuf 走
+field 8 fixed64 / field 4 varint 的 wire 级掩码）+ span 与独立结构扫描一致 + `payload_probe` 三态
+（`false` ⇒ FAIL，`null`/`<2` ⇒ `NOT_PROVEN(NP-BYTE)`）；`response_bytes` 转**报告项**。
+
+**这不是删除门槛**：删除的是一条 checker 自增且与判据冲突的约束，新增的是两条更细的约束（掩码后
+唯一性 + span 计数），并有负向控制（改任一未掩码字节必须 FAIL）与 Gate 0-BYTE 的差异发现。
+
+**状态**：`closed`。
+
+## D-24（revision 9 的提交链与冻结定稿，2026-11-09）
+
+**事实**：revision 9 的冻结记录在三个提交里定稿（`round/r84-construction` 分支，未 push）：
+- `be0dcbbb` 判据包全量（67 文件）；
+- `a02e02b1` 重钉 `legs/drivers.sha256` 与冻结记录（逐项复核发现两条一次性构建脚本的 sha 是
+  编辑前的值）；
+- `c4c0ecb3` 包清单完整性修正（原按 basename 跳过 `MANIFEST.sha256`，连带漏掉
+  `legs/_prior-epoch-r84-rev8/MANIFEST.sha256`）。
+
+**为什么不是一条提交**：任务书禁止 `commit --amend`、`git rebase`、`git reset`。每次发现记账
+缺陷只能追加提交。判据、阈值、checker、驱动、`plan.txt` 与 LEGACY 在三次提交之间**一字未改**；
+`frozen_at_utc=2026-11-09T06:48:58Z` 与 `criteria` sha `b0ba4820…` 三次相同。
+
+**定稿声明**：第 3 条是本 epoch 的**冻结定稿提交**；此后不再有任何改动触及 `rev9/` 的字节。
+
+**状态**：`closed`。
