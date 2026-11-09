@@ -47,6 +47,7 @@
 | D-10 | 披露（补编号） | G0-6 的 backend 对象数两臂不同，此前只在 `gate0-results.json` 与 `gate0.md:157` 以散文出现 | `gate0.md:157`；`gate0-results.json` 的 `G0-6.deviation` | 断言强度上限（内容寻址库跨 run 不可比） | 补编号；不改变断言 | **accepted** |
 | D-11 | 记录（入库口径） | `gate0/raw/*.log` 与 `gate0/raw/` 被 `.gitignore:7/8` 忽略，靠 `git add -f` 入库；`legs/_gate0-x1-*/driver.log` 未入库 | `.gitignore:7-8`；独立验证 #2 的 C3 附加观察 3 | 同类文件两种待遇 | `rerun1` 沿用 `-f` 并逐文件登记；`driver.log` 在 `manifest.json` 里逐条列出「未入库 + 理由」 | **accepted** |
 | D-12 | 记录（冻结属性） | `criteria.json:29` 的 `construction_probe_started=false`、`:26` 的 `gate0_started=false` 是 revision-8 的冻结时刻属性（继承 R83 时间线），不是本证据目录的运行期状态 | `criteria.json:26/29`；`protocol.md:366-375`；`freeze.txt:31` | 若按字面读会与 `rerun1` 的实际状态冲突 | 不改冻结字节；实际状态写在 `crash-recovery/CONSTRUCTION/ORDER.json` 与 `freeze.txt` 第二段 | **closed** |
+| D-13 | 判据实现缺陷 + 执行事件 | `rerun1` 的 G0-7 判 FAIL，唯一不成立的是断言里「两个整秒时间戳严格递增」的子句；冻结文本只要求「故障注入后主栈仍可正常建立」，其实质条件（seed exit 0、20/20、launcher-stop clean）全部成立 | `criteria.json` `correctness.gate0.gates[6].assert[5]` / `pass_function`；`gate0.md:167-179`、`:229-231`；`gate0/scripts/build_results.py:333-340` | `rerun1` 未产出 operative Gate 0；Gate 0-X1 未开跑 | 停止并留证；**不修改断言、不就地放宽**；可选处置见 `gate0/rerun1/DIAGNOSIS.md`，待协调者裁定 | **open** |
 
 ---
 
@@ -85,6 +86,9 @@ Gate 0 各栈起于 `2026-11-09T02:2xZ`，`gate0/gate0-results.json.generated_ut
 **状态**：`superseded（历史事实保留）`。**operative 的 Gate 0 是 `rerun1`；phase A 的 Gate 0 永不被表述为合规。**
 
 **别名**：`deviation_d_01`（对齐 `freeze.txt:87`）。
+
+**当前补充（2026-11-09T03:47Z）**：`rerun1` 未完成（见 D-13），因此本条的 `superseded`
+只描述 phase A 证据的地位（不再 operative），**不**表示 operative 的替代证据已经建立。
 
 **结论中的降级句（固定写法）**：「阶段 A 的 Gate 0 早于构造探针执行（D-01）；本轮以 CP → Gate 0(rerun1) 的
 合规顺序重新建立 operative 证据，原证据完整保留并标注 superseded。」
@@ -161,7 +165,8 @@ Gate 0 各栈起于 `2026-11-09T02:2xZ`，`gate0/gate0-results.json.generated_ut
 `build_results.py` 对「注入后主栈」的断言里那条**整秒时间戳严格递增**的子句（两次事件落在同一秒），
 而冻结文本只要求「注入完成后主栈仍可正常建立」，其余实质条件（seed exit 0、20/20 请求、
 launcher-stop clean）全部成立。按 `gate0.md` 的「判据缺陷不得就地放宽」与本文件的停止规则，
-本轮**未修改任何断言、未开跑 X1**（第 2/2 次预算未消耗），失败证据完整保留在
+本轮**未修改任何断言、未开跑 X1**（`rerun1` 占用的第 2/2 个槽位未被使用；重执行只能复用该槽位，
+不得新增第 3 次），失败证据完整保留在
 `gate0/rerun1/FAILED.md`、`gate0/rerun1/DIAGNOSIS.md`、`gate0/rerun1/attempt-1/`。
 本条状态仍为 **`open`**：`rerun1` 未完成，operative Gate 0 尚未建立。
 
@@ -282,6 +287,37 @@ cargo 不 remap 源码路径，导出树的绝对路径进入 worker 二进制�
 
 **状态**：`closed`。
 
+### D-13（判据实现缺陷 + 执行事件；`rerun1` 在 G0-7 中止）
+
+**事实**：`rerun1` 的 8 项机制门中 7 项 PASS，**G0-7 判 FAIL**。逐子句复算（`gate0/raw/g0-7-post-injection.json`）：
+
+- 「注入后主栈建立」实质成立：authority + platform + worker-a/worker-b 全部建立，`seed.exit_code=0`，
+  请求 `20/20` 成功，`launcher_stop={outcome:"clean", terminal_proof_written, unresolved_operations:false}`；
+- 唯一不成立的是**整秒时间戳严格递增**：`post.started_utc = 2026-11-09T03:47:14Z` 与
+  `g07.started_utc = 2026-11-09T03:47:14Z` 相同，`"…14Z" > "…14Z"` 为 `false`；
+  `g07.finished_utc` 为 `null`（`g07.py` 不写该字段），编码只能用 `started_utc` 比较。
+
+**依据原文**：`criteria.json` 的 `correctness.gate0.gates[6].assert[5]`＝「故障注入后主栈仍可正常建立」，
+同 gate 的 `pass_function`＝「8 个注入值逐条比对 ⇒ 全部符合 ⇒ PASS」；`gate0.md:167-179` 的期望与实测口径
+都只要求「注入完成后主栈建立、seed exit 0、20/20、launcher-stop clean」，**没有**整秒间隔要求；
+`gate0.md:229-231`：判据缺陷「只能回协调者改写后重新冻结，**不得就地放宽**」。
+
+**影响**：`rerun1` 未产生 operative 的 `gate0/gate0-results.json` / `summary.md`；
+Gate 0-X1 **未开跑**（`rerun1` 占用的第 2/2 个槽位未被使用，重执行只能复用该槽位，不得新增第 3 次）。
+本轮因此**没有**可用的 operative Gate 0。
+
+**处置**：按 `gate0/rerun1/PRECOMMIT.md` 的停止规则中止；完整留证
+（`gate0/rerun1/FAILED.md`、`DIAGNOSIS.md`、`attempt-1/`、`run.log`）；
+**未修改任何断言、未改冻结文件、未复跑**。可选处置（重跑注入后主栈并留出可判读间隔 / 改写断言并重新冻结 /
+接受终止）见 `DIAGNOSIS.md` §5，需协调者裁定。
+
+**证据**：`gate0/raw/g0-7-injection.json`、`gate0/raw/g0-7-post-injection.json`、
+`gate0/rerun1/attempt-1/gate0-results.partial.json`（8 门逐项 status）、`gate0/rerun1/manifest.json`。
+
+**状态**：`open`。
+
+**不得表述为**：候选缺陷、候选回归、Gate 0 已按顺序完成、`rerun1` 已通过。
+
 ---
 
 ## 3. 已裁定合规、仅备查（不是偏离）
@@ -301,4 +337,5 @@ cargo 不 remap 源码路径，导出树的绝对路径进入 worker 二进制�
 | 版本 | 时间（UTC） | 变更 |
 |---|---|---|
 | v1 | 2026-11-09T03:3x | 首次建立：D-01…D-12 + N-01…N-05；D-01 标 `superseded`、D-05 标 `open` |
-| v2（终态） | `rerun1` 完成后 | D-05 → `closed`；补记 CP / `rerun1` 的 commit sha、时间、X1 结果与预算消耗 |
+| v1.1 | 2026-11-09T03:47Z | 新增 D-13（`rerun1` 在 G0-7 中止，断言编码缺陷）；D-05 追加执行结果，状态保持 `open`；D-01 追加「superseded 不等于 operative 已建立」的限定 |
+| v2（终态，未发生） | `rerun1` 完成后 | D-05 → `closed`；补记 CP / `rerun1` 的 commit sha、时间、X1 结果与预算消耗 |

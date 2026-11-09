@@ -99,3 +99,18 @@ freeze_txt_final_blob=不写入本文件（会自指）。由验证者用 `git h
 稳定化说明=本文件在 content_commit 之后只追加/修订单一的 freeze 元数据块；五个内容文件在
   content_commit 之后零改动（rule_7 比较的正是它们），因此后续提交只影响本文件的 blob，
   不影响 rule_7 的任何一项
+
+--- 阶段 A 修复轮（2026-11-09；仅追加，第一段与两条分隔线零改动）---
+gate0_epoch_note=本文件第 78-90 行描述 phase A（superseded）；operative 尚未建立，见下两行；phase A 的机器产物完整保存在 gate0/superseded-phaseA/
+gate0_superseded_phaseA=gate0/superseded-phaseA/（gate0-results.json sha256=5626d27e5cc102696128cc756c5a55daa5935e89974e0c11103fefcf94006d1c；summary.md sha256=5073d4379ea2c8a855222e604a76b0b45266c61a196c93ad6364ae32d2de7d35；raw 27 文件 + scripts 12 文件，见该目录 MANIFEST.sha256）
+gate0_operative=pending（rerun1 未完成：gate0/rerun1/FAILED.md、DIAGNOSIS.md）
+gate0_operative_sha256=n/a（canonical 的 gate0/gate0-results.json 与 summary.md 尚未生成；不得用 phase A 的 sha 代替）
+gate0_rerun1_status=failed_before_x1（G0-1…G0-8 = 7 PASS / G0-7 FAIL；Gate 0-X1 not_run）
+construction_probe=crash-recovery/CONSTRUCTION/ORDER.json sha256=145ab304b7acc97b4edd9611904acbcddab57d701e6353b73c652d869a9d322a（CP-CR2 / CP-CR3 两臂 / CP-CR4E 全部 CONSTRUCTED，均为 1/1 尝试）
+construction_probe_started_actual=true（freeze.txt 第 30 行的 construction_probe_started=false 是 revision-8 的冻结时刻属性，见 deviations.md D-12）
+construction_probe_max_finished_utc=2026-11-09T03:37:08Z
+rerun1_gate0_first_stack_started_utc=2026-11-09T03:41:27Z
+deviations=deviations.md sha256=dc8f85701d81a274ab64702931875841a15e685ed2265320a00cd97d9098aa47 lines=341 bytes=26023
+drivers_sha256=legs/drivers.sha256 sha256=784507eff04fc08e09468fa038df2ef37638d711b78d71ad6bf85dbd81bfe0b6 lines=29 bytes=2542
+x1_retry_budget=2/2 used（attempt2-repeat-fail=1，rerun1=2）；rerun1 的 X1 未开跑，重执行只能复用该槽位，不得有第 3 次
+stage_a_fix_head=2b87b19f66e6924643cc8ec87b9feadb8d8711fe 之上的证据提交链；见 git log --oneline

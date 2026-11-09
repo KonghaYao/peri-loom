@@ -4,7 +4,8 @@
 - 失败步骤：`gatecheck_8` —— 用 `R84_G0_SKIP_X1=1` 只求值 G0-1…G0-8 的开跑前筛查（写 scratch，
   不碰 canonical 产物）得到 `status=FAIL`，唯一失败项是 **G0-7 的第 5 条断言**。
 - 处理：按 `gate0/rerun1/PRECOMMIT.md` 的停止规则，**不进入 performance 阶段**；
-  **Gate 0-X1 没有开跑**（第 2/2 次预算未被消耗），也没有第 3 次 Gate 0。
+  **Gate 0-X1 没有开跑**。按最严口径，`rerun1` 这个 epoch 占用的就是最后一个槽位（第 2/2 次），
+  本次只是没有使用它；**不得**把它当作「还剩一次可以另开第三轮」的理由。
 - 原始输出：`gate0/rerun1/run.log`；本轮 raw 证据：`gate0/raw/`（完整副本 `gate0/rerun1/attempt-1/`）。
 - 未清 marker、未强启、未删卷、未裁减测试集、未就地放宽任何断言。
 
@@ -36,7 +37,8 @@
 
 ## 预算与后续
 
-- Gate 0-X1：`rerun1` 的这一次**未使用**；已用仍是 `attempt2-repeat-fail` 的那 1 次。
+- Gate 0-X1：预算按最严口径 **2/2 已用尽**（`attempt2-repeat-fail` 记 1，`rerun1` 记 2）。
+  `rerun1` 的 X1 本次未开跑，该槽位只能用于 `rerun1` 本身的重执行，**不得**作为第 3 次使用。
 - 若协调者决定重跑 G0-7 的注入后主栈（加一段可判读的时间间隔，不改任何断言），
   需要重新执行 `g0_7_post.py` → `eval_rest.py` → 开跑前筛查 → X1 → `build_results.py`；
   `run-rerun1.sh` 可以从 `g0_7_post` 起重跑（其余 7 门的 raw 已存在）。
