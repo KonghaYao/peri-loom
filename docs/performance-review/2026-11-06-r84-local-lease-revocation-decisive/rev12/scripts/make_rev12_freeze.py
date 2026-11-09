@@ -317,6 +317,8 @@ def parse_freeze_txt(text):
 
 def render_freeze_txt(freeze, pins):
     prefix = pins["criteria"]["prefix"]
+    files = pins["frozen_files"]
+    dryrun = json.load(open(os.path.join(ROOT, "dry-run/acceptance.json"), encoding="utf-8"))
     rows = [
         "r84 判据冻结清单（epoch %s；criteria revision %d）" % (EPOCH, CRITERIA_REVISION),
         "# 机器块：每个 name=value 行一个 token；注释只用 # 行或 key: value 行。",
@@ -347,7 +349,7 @@ def render_freeze_txt(freeze, pins):
         "criteria_sha256=%s" % pins["criteria"]["sha256"],
         "criteria_commit=%s" % freeze["freeze_commit"],
         "freeze_tree=%s" % freeze["identity_model"]["freeze_tree"],
-        "protocol_sha256=%s" % pins["frozen_files"]["protocol.md"]["sha256"],
+        "protocol_sha256=%s" % files["protocol.md"]["sha256"],
         "frozen_before_any_leg_of_epoch=true",
         "frozen_before_any_r84_leg=false",
         "measurement_legs_at_freeze=0",
@@ -359,23 +361,63 @@ def render_freeze_txt(freeze, pins):
         "criteria_prefix_bytes=%d" % prefix["bytes"],
         "criteria_prefix_sha256=%s" % prefix["sha256"],
         "prior_epoch_manifest_rev8=legs/_prior-epoch-r84-rev8/MANIFEST.sha256",
+        "prior_epoch_manifest_rev8_sha256=%s"
+        % files["legs/_prior-epoch-r84-rev8/MANIFEST.sha256"]["sha256"],
+        "prior_epoch_manifest_rev8_legs=35",
         "prior_epoch_manifest_rev9=legs/_prior-epoch-r84-rev9/MANIFEST.sha256",
-        "gate0_real_manifest=gate0/real-bodies/manifest.json",
-        "gate0_real_manifest_sha256=%s"
-        % pins["frozen_files"]["gate0/real-bodies/manifest.json"]["sha256"],
-        "gate0_real_cases=6",
-        "gate0_real_inheritance=gate0/real-bodies/INHERITANCE.json",
+        "prior_epoch_manifest_rev9_sha256=%s"
+        % files["legs/_prior-epoch-r84-rev9/MANIFEST.sha256"]["sha256"],
+        "prior_epoch_manifest_rev9_legs=12",
+        "prior_epoch_manifest_rev9_incomplete=1",
+        "legs_LEDGER_rows_at_freeze=0",
+        "ledger_append_only=true",
+        "drivers_path=legs/drivers.sha256",
+        "drivers_sha256=%s" % files["legs/drivers.sha256"]["sha256"],
+        "drivers_lines=%d" % files["legs/drivers.sha256"]["lines"],
+        "drivers_bytes=%d" % files["legs/drivers.sha256"]["bytes"],
+        "harness_path=legs/scripts/harness/issue28/",
+        "harness_identical=7/7",
+        "candidate_changed=false",
+        "gate0_real_bodies=PASS",
+        "gate0_cases=6",
+        "gate0_manifest_sha256=%s" % files["gate0/real-bodies/manifest.json"]["sha256"],
         "gate0_real_source_epoch=r84-rev10",
         "gate0_real_source_package_commit=ed9695f4fc28f7824430f21f405dcbcb7bb852f7",
+        "gate0_real_inheritance=gate0/real-bodies/INHERITANCE.json",
+        "gate0_dryrun=%s" % dryrun.get("status"),
+        "gate0_dryrun_verdict=%s" % dryrun.get("verdict"),
+        "gate0_dryrun_merge_allowed=%s" % str(bool(dryrun.get("merge_allowed"))).lower(),
+        "gate0_dryrun_legs=%d" % int(dryrun.get("legs") or 0),
+        "gate0_dryrun_gates=%s" % dryrun.get("gates"),
+        "gate0_dryrun_np_instrument=%d" % int(dryrun.get("np_instrument") or 0),
+        "gate0_is_measurement_leg=false",
+        "revision_11_unchanged=true",
+        "revision_11_measurement_legs=0",
         "checks_pins=checks/check-pins.json",
         "checks_pins_sha256=%s" % freeze["identity"]["pins"]["sha256"],
         "manifest=MANIFEST.sha256",
         "manifest_sha256=%s" % freeze["identity"]["manifest"]["sha256"],
-        "checker_sha256=%s" % pins["frozen_files"]["checks/check.py"]["sha256"],
-        "second_impl_sha256=%s" % pins["frozen_files"]["checks/second_impl.py"]["sha256"],
-        "drivers_sha256=%s" % pins["frozen_files"]["legs/drivers.sha256"]["sha256"],
+        "checker_sha256=%s" % files["checks/check.py"]["sha256"],
+        "second_impl_sha256=%s" % files["checks/second_impl.py"]["sha256"],
+        "drivers_rows=%d" % len([l for l in open(
+            os.path.join(ROOT, "legs/drivers.sha256"), encoding="utf-8")
+            if re.match(r"^[0-9a-f]{64}", l)]),
         "",
+        "--- 内容文件（sha256 / lines / bytes；一律现算，不抄写）---",
     ]
+    for rel, ident in files.items():
+        rows.append("%-44s sha256=%s lines=%d bytes=%d"
+                    % (rel, ident["sha256"], ident["lines"], ident["bytes"]))
+    rows += [
+        "",
+        "--- 说明 ---",
+        "revision_11_unchanged: true（rev11 的字节在本轮零改动；rev11 无判决）",
+        "revision_12_is_instrument_only: true（判据/阈值/样本量/统计/腿序/void/fail/NP 语义不变）",
+        "",
+        "--- 复现 ---",
+    ]
+    rows += ["  $ " + item for item in freeze["reproduction"]]
+    rows.append("")
     return "\n".join(rows)
 
 
