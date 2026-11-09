@@ -70,7 +70,7 @@ submit_orchestration=freeze.txt 的 freeze_commit 无法在自身内容中自指
   freeze_commit=0de49d9aa7ff5863ca2159becbd603f6364ea9fd
 freeze_tree=d6566d50d5ce741e204904eb9b2188edbc000c58
 freeze_txt_blob_at_content_commit=79e67490c3077ea49f36a5902a522ab554ffbce6
-freeze_txt_blob_final=<本次提交的 blob；见下方核对块>
+freeze_txt_blob_final=0f482508ac525791c134777876308cf12529b466
 rule_7_note=五个内容文件的 sha256/行数/字节数在提交 A 与 B 之间不变；本行是两次提交之间唯一的新增内容
 
 =================================================================================
@@ -94,4 +94,4 @@ deviation_d_03=Gate 0 的每个栈未逐栈落盘资源门两项（只记录了�
 content_commit=0de49d9aa7ff5863ca2159becbd603f6364ea9fd
 content_commit_tree=d6566d50d5ce741e204904eb9b2188edbc000c58
 freeze_txt_blob_at_content_commit=79e67490c3077ea49f36a5902a522ab554ffbce6
-freeze_txt_blob_final=pending（本段写入后由 git hash-object 现算并回填）
+freeze_txt_blob_final=0f482508ac525791c134777876308cf12529b466
