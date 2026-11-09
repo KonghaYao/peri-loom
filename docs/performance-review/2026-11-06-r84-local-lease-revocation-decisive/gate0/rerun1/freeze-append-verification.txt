@@ -24,3 +24,14 @@ $ git diff -U0 0de49d9a 2b87b19f -- freeze.txt | grep -E "^@@"
 ## 4) 第一段 19-73 行与任务起点
 $ git show 2b87b19f:freeze.txt | sed -n 19,73p | cmp - <(sed -n 19,73p freeze.txt)
 IDENTICAL (lines 19-73)
+
+## 5) 第二次追加（ORDER.json rev2 的 sha 行）
+$ git diff -U0 2b87b19f HEAD -- freeze.txt | grep -E "^@@"   # 提交后重跑
+预期仍只有 >=102 的 hunk（追加行落在第 117 行）
+
+## 6) 第 1-76 行仍逐字节不变
+IDENTICAL (lines 1-76)
+
+## 7) 当前 freeze.txt 身份
+     117   10700 docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/freeze.txt
+bdaafc72bb1360f68852e7859ece11c98b2f8ca26da454ea1b4fca9ffb661dcf  docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/freeze.txt

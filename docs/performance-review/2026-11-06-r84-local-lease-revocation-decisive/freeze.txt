@@ -114,3 +114,4 @@ deviations=deviations.md sha256=dc8f85701d81a274ab64702931875841a15e685ed2265320
 drivers_sha256=legs/drivers.sha256 sha256=784507eff04fc08e09468fa038df2ef37638d711b78d71ad6bf85dbd81bfe0b6 lines=29 bytes=2542
 x1_retry_budget=2/2 used（attempt2-repeat-fail=1，rerun1=2）；rerun1 的 X1 未开跑，重执行只能复用该槽位，不得有第 3 次
 stage_a_fix_head=2b87b19f66e6924643cc8ec87b9feadb8d8711fe 之上的证据提交链；见 git log --oneline
+construction_probe_sha256_rev2=73cf81da8b1bca251a1e979a0e397c09c947a0ad4e785ff515327c3e386bfcc3（ORDER.json 在 rerun1 中止后补记 commits 与 X1 预算口径；以本行为准，覆盖上面的 construction_probe 行的 sha）
