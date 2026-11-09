@@ -32,7 +32,7 @@
     },
     "manifest": {
       "path": "MANIFEST.sha256",
-      "sha256": "74e8577861e79c1e7c0e33b1c01943ffe8b3e13949780d22c8b1dbb6a610b60b"
+      "sha256": "979ba6113f76df7127baf904ec4f4ffe8c2a12687c57329eb0f82e8d7b254881"
     },
     "package_commit_note": "package_commit 是**加入这三个身份文件**的提交；由于提交无法包含自身的 sha，freeze.json 随后在 finalize 提交里把该值写回并把 freeze.txt/MANIFEST 一并重算——finalize 提交的 sha 只记录在它的提交信息里。git diff --name-only content_commit..package_commit 仍然恰好是这三个路径。",
     "manifest_excludes": [
@@ -69,6 +69,15 @@
       "verdict": "none (round-r84-rev9-verdict.md: NO_VERDICT, blockers A-E)"
     }
   ],
+  "inputs": {
+    "r83_criteria": {
+      "path": "/private/tmp/r83-construction/wt/docs/performance-review/2026-11-08-r83-local-lease-revocation-decisive/criteria.json",
+      "sha256": "9e88918e137409861d82f34b76c44ce69abea7cec37741b813ff080fb5806af3",
+      "lines": 6319,
+      "bytes": 356075,
+      "role": "base tree every appendix-C op resolves against (G1.4/G1.6)"
+    }
+  },
   "merged_criteria": {
     "sha256": "f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff",
     "lines": 7357,

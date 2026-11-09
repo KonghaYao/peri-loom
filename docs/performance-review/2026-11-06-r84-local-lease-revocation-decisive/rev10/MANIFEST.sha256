@@ -41,6 +41,6 @@ f7fdf3effba0a96df20da95d7922a6bb886c166cab32f609f344dd5dca0668ce  1718  123412  
 e37b4a677acc9256b3ca0175bc8952c12d266f35f97a4f58cb807bf4763b9b0b  77  3424  scripts/dryrun_accept.py
 6eea0c039e229e3a19aed45b2c5cf6feab1f44d4cad0b9bc85bb251e61db6fb7  469  25259  scripts/gate0_real_bodies.py
 e6f3c3fdea4d56bfc1211bac38bae109dcbc3664ea996772408abd99476ea3e1  184  11844  scripts/make_rev10_criteria.py
-6fcbc7563b83f0bc4e071c6e7dc3ae44af445e8d949e2d2dd0d94f32963ecd79  581  29806  scripts/make_rev10_freeze.py
+badaa19c940255aa89754d79f5e8f745e664e584d9ed0f39c3b2d189e4b560ed  591  30297  scripts/make_rev10_freeze.py
 c7013db15f01c017319103d7a6fa9f7feb9c110af02b58af69791b5aea7d926d  219  9164  scripts/selfcheck.py
 bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e  726  26162  thresholds.json
