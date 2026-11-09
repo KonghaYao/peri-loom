@@ -1,0 +1,232 @@
+{
+  "schema_version": "r84-freeze-v2",
+  "round": "R84",
+  "criteria_version": "r84-v10",
+  "revision": 10,
+  "epoch": "r84-rev10",
+  "identity_frame": "package",
+  "directory": "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev10",
+  "frozen_at_utc": "2026-11-09T08:29:07Z",
+  "freeze_commit": "035ebcf7a066dfb7412d071cd50968a8e13a52f4",
+  "package_commit": "PENDING",
+  "frozen_before_any_leg_of_epoch": true,
+  "frozen_before_any_r84_leg": false,
+  "measurement_legs_at_freeze": 0,
+  "measurement_legs_at_freeze_prior_epochs": 47,
+  "r84_measurement_data_in_repo": false,
+  "r84_rev10_measurement_legs_in_repo": 0,
+  "identity_model": {
+    "model": "content_commit + package_commit (no git tag)",
+    "content_commit": "035ebcf7a066dfb7412d071cd50968a8e13a52f4",
+    "package_commit": "PENDING",
+    "rule": "content_commit holds every frozen file except freeze.json, freeze.txt and MANIFEST.sha256; package_commit adds exactly those three",
+    "self_check": "git diff --name-only content_commit..package_commit == the three paths",
+    "freeze_tag_object": "absent"
+  },
+  "identity": {
+    "pins": {
+      "path": "checks/check-pins.json",
+      "sha256": "0e0a3d9d75404628a2b932e5af21de23e391ffe60dd661a83f769a63d0b96ed6",
+      "lines": 399,
+      "bytes": 13011
+    },
+    "manifest": {
+      "path": "MANIFEST.sha256",
+      "sha256": "946defa14b95091d96ce539482ec0ef7fe544e6a50bbd1a3d8aa2cacf68830d8"
+    },
+    "package_commit_note": "package_commit 是**加入这三个身份文件**的提交；由于提交无法包含自身的 sha，freeze.json 随后在 finalize 提交里把该值写回并把 freeze.txt/MANIFEST 一并重算——finalize 提交的 sha 只记录在它的提交信息里。git diff --name-only content_commit..package_commit 仍然恰好是这三个路径。",
+    "manifest_excludes": [
+      "MANIFEST.sha256",
+      "freeze.json"
+    ],
+    "manifest_excludes_reason": "freeze.json records the manifest's sha256, so the manifest cannot list freeze.json without a fixed point"
+  },
+  "supersedes": {
+    "revision": 9,
+    "criteria_sha256": "b0ba48200f155296c2f2b6f87c43e71a50ed6d8e8c4135959b10afc74bf5a4b5",
+    "freeze_txt_sha256": "8fb3275f67456df6eceb6f41ade77eba2577fc066d9d2bf60d916393463bff3e",
+    "freeze_commit": "bda9d3968d2d984eff762503ba2c8a882eaacd46",
+    "verdict_document": "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/round-r84-rev9-verdict.md",
+    "note": "rev9 的 12 条腿与 1 条 incomplete 腿只作证据，不并入 rev10 的判决集合；rev9 无判决"
+  },
+  "prior_epoch_archives": [
+    {
+      "epoch": "r84-rev8",
+      "legs": 35,
+      "manifest": "legs/_prior-epoch-r84-rev8/MANIFEST.sha256",
+      "manifest_sha256": "f3d35c58af0ca962898bf0edcce98460c1e452cb406abdf236a2e72aec06ecdb",
+      "verdict": "none (round-r84-verdict.md: three independent reasons, not mergeable)"
+    },
+    {
+      "epoch": "r84-rev9",
+      "legs": 12,
+      "incomplete_legs": 1,
+      "incomplete": [
+        "f1-protobuf-pipeline-a-r1-1 (leg.txt/meta.json/metrics.json, no raw)"
+      ],
+      "manifest": "legs/_prior-epoch-r84-rev9/MANIFEST.sha256",
+      "manifest_sha256": "a94e580f556f154e0f90c4bb50545099c6e64cbde7839544495de4679d7e6475",
+      "verdict": "none (round-r84-rev9-verdict.md: NO_VERDICT, blockers A-E)"
+    }
+  ],
+  "merged_criteria": {
+    "sha256": "f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff",
+    "lines": 7357,
+    "bytes": 432839,
+    "prefix": {
+      "lines": 7263,
+      "bytes": 424455,
+      "sha256": "cf1eb46ad4cffa8b0e50589450bc79e62e7d8269a0542c53684adf304218d81e",
+      "rule": "everything above the root's closing brace is the frozen revision-9 file; only the final brace line changed"
+    },
+    "serialization": "revision-9 bytes with the root's closing brace replaced by the appended revision_10 object (json.dumps indent=2, ensure_ascii=False)"
+  },
+  "thresholds_lineage": {
+    "path": "checks/thresholds.json",
+    "sha256": "bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e",
+    "lines": 726,
+    "bytes": 26162,
+    "recorded_criteria_identity": {
+      "sha256": "cf1eb46ad4cffa8b0e50589450bc79e62e7d8269a0542c53684adf304218d81e",
+      "lines": 7263,
+      "bytes": 424455
+    },
+    "superseded_criteria_identities": [
+      {
+        "sha256": "b0ba48200f155296c2f2b6f87c43e71a50ed6d8e8c4135959b10afc74bf5a4b5",
+        "lines": 7264,
+        "bytes": 424457,
+        "label": "r84-v9"
+      },
+      {
+        "sha256": "a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56",
+        "lines": 6841,
+        "bytes": 397692,
+        "label": "r84-v8"
+      },
+      {
+        "sha256": "424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df",
+        "lines": 6841,
+        "bytes": 397691,
+        "label": "r84-v6/v7"
+      }
+    ],
+    "rule": "40 thresholds byte-identical; rev10 appends revision_10 at the end of the file and moves no criteria line"
+  },
+  "checker": {
+    "path": "checks/check.py",
+    "sha256": "f79d62dcf51f6370fc2e345b5ea4a194670231f0ba6df890bd52e9c7b03a8de2",
+    "lines": 6734,
+    "bytes": 338299,
+    "second_impl": {
+      "sha256": "591ff6443cf2fb839ba377efd410f3f6fd03da8d418558840410ec7c5d74e76f",
+      "lines": 482,
+      "bytes": 17846
+    },
+    "rev10_changes": [
+      "G1.0 freeze identity frame (default vs dry-run)",
+      "G1.12 append-only prefix + per-line JSON",
+      "G5.7 cursor premise correction + structural step count",
+      "G5.8 total == request_entries",
+      "G5.9 X1 extension entry invariant (revision_10.extension_invariants)",
+      "G6.6/G6.12/G6.13 read leg.txt + meta.stamp and FAIL on missing/mismatch",
+      "G6.16 forged/frozen identity comparison",
+      "G6.17 LEDGER git prefix replay",
+      "--mutation-matrix-rev10 (20 mutations)"
+    ]
+  },
+  "gate0": {
+    "real_bodies": {
+      "status": "PASS",
+      "manifest": "gate0/real-bodies/manifest.json",
+      "manifest_sha256": "7830c33e3cf6bcbafb8861eba97587d79d7a9bfb87dab6990d1e18adb54e5370",
+      "cases": 6,
+      "mismatches": [],
+      "binaries": {
+        "platform": {
+          "path": "/private/tmp/r84-stageA-exec/bin/peri-platform-cand",
+          "sha256": "a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560"
+        },
+        "worker_candidate": {
+          "path": "/private/tmp/r84-stageA-exec/bin/peri-loom-cand",
+          "sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61"
+        },
+        "worker_baseline": {
+          "path": "/private/tmp/r84-stageA-exec/bin/peri-loom-base",
+          "sha256": "1330e3990042eb5d311fc481e841ba42f78c7777758af76bc8a9883edf467987"
+        },
+        "peri_cli": {
+          "path": "/private/tmp/r84-stageA-exec/bin/peri",
+          "sha256": "22f32d099e0499be177a16ee2ddcc3717039e91862b97339a887a9ea18cd3e26"
+        },
+        "launcher": {
+          "path": "/private/tmp/r84-stageA-exec/src/cand/prototypes/v1/platform/dev.py",
+          "sha256": "10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793"
+        },
+        "seed_fixture": {
+          "path": "/private/tmp/r84-construction/wt/docs/performance-review/2026-11-04-r56-cursor-page-pipeline/fixture/seed_fixture.py",
+          "sha256": "092c2ad78024084cc9364de6b7710276e2fd04a03a552cc61dd1699f86626210"
+        }
+      }
+    },
+    "dryrun": {
+      "status": "PASS",
+      "checker_verdict": "PASS",
+      "merge_allowed": true,
+      "legs": 84,
+      "gates": "6/6 PASS",
+      "np_instrument": 0,
+      "negative_controls": "17/17",
+      "dataset_manifest": "dry-run/dataset-manifest.txt",
+      "note": "pre-freeze draft identity; the post-freeze replay is V9's job"
+    },
+    "is_a_measurement_leg": false,
+    "consumes_rerun_budget": false,
+    "must_not_write": [
+      "legs/<leg>",
+      "legs/LEDGER.jsonl"
+    ]
+  },
+  "drivers": {
+    "path": "legs/drivers.sha256",
+    "sha256": "354fbee0b9b2847ee1286824ca306a370dbcd463185ed142c4c9f1daae3854f6",
+    "source": {
+      "repo": "/private/tmp/r84-construction/wt",
+      "branch": "round/r84-construction",
+      "main_checkout_untouched": "/Users/kk/code/peri-loom (main == ea63e9f6, no file changed)",
+      "path": "scripts/perf-reliability/issue28/",
+      "vendored": "verbatim copy of the fixed source harness",
+      "diff": [],
+      "files": [
+        "__init__.py",
+        "contract.py",
+        "fixture.py",
+        "hrana.py",
+        "report.py",
+        "run.py",
+        "runner.py"
+      ],
+      "local_only": [
+        "leglib.py",
+        "legrun.py",
+        "plan.py",
+        "r84_campaign.py",
+        "aggregate.py",
+        "arm_selfcheck.py",
+        "check_invariants.py",
+        "resource_check.py",
+        "run_campaign.sh"
+      ],
+      "local_only_reason": "the campaign wrappers do not exist in the source repo; they are revision-specific and carry only the epoch string and the instrument-failure latch"
+    }
+  },
+  "reproduction": [
+    "python3 -B rev10/scripts/make_rev10_criteria.py --rev9 rev9/criteria.json --out rev10/criteria.json",
+    "python3 -B rev10/scripts/gate0_real_bodies.py --out rev10/gate0/real-bodies --port 25100",
+    "python3 -B rev10/checks/fixtures/make_campaign_rev10.py /private/tmp/r84-rev10-dryrun",
+    "python3 -B rev10/checks/fixtures/make_campaign_git_rev10.py /private/tmp/r84-rev10-dryrun",
+    "python3 -B rev10/checks/check.py --legs /private/tmp/r84-rev10-dryrun/legs --freeze /private/tmp/r84-rev10-dryrun/identity/freeze.json --freeze-txt /private/tmp/r84-rev10-dryrun/identity/freeze.txt",
+    "python3 -B rev10/scripts/dryrun_accept.py /private/tmp/r84-rev10-dryrun/checker.json",
+    "python3 -B rev10/scripts/selfcheck.py"
+  ]
+}
