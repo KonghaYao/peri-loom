@@ -24,8 +24,10 @@ import urllib.error
 import urllib.request
 import uuid
 
-D = pathlib.Path("/private/tmp/r84-construction/wt/docs/performance-review/"
-                 "2026-11-06-r84-local-lease-revocation-decisive")
+# revision 9 is a self-contained epoch: the evidence dir is resolved from this file
+# (legs/scripts/leglib.py -> rev9/), never hard-coded to the revision-8 directory.
+# parents[0]=scripts, parents[1]=legs, parents[2]=rev9
+D = pathlib.Path(__file__).resolve().parents[2]
 LEGS = D / "legs"
 BIN = pathlib.Path("/private/tmp/r84-stageA-exec/bin")
 DEV_PY = pathlib.Path("/private/tmp/r84-stageA-exec/src/cand/prototypes/v1/platform/dev.py")

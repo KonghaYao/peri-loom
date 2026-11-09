@@ -64,6 +64,9 @@ def main():
     ap.add_argument("--gate0-entry", required=True, help="manifest.json of Gate 0-ENTRY")
     ap.add_argument("--gate0-byte", required=True, help="manifest.json of Gate 0-BYTE")
     ap.add_argument("--generator-report", required=True, help="text of two generator runs")
+    ap.add_argument("--freeze-commit", default=None,
+                    help="40-hex commit that carries this freeze record (identity commit B); "
+                         "written as freeze_commit= so rule_8 can stamp legs")
     ap.add_argument("--rev8-pins", required=True,
                     help="revision-8 check-pins.json (read-only): legacy_expectations + owner_rulings")
     args = ap.parse_args()
@@ -131,6 +134,7 @@ def main():
         "epoch": "r84-rev9",
         "directory": "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9",
         "frozen_at_utc": args.frozen_at,
+        "freeze_commit": args.freeze_commit,
         "frozen_before_any_leg_of_epoch": True,
         "frozen_before_any_r84_leg": False,
         "measurement_legs_at_freeze": 0,
@@ -365,6 +369,7 @@ def main():
         "=" * 81,
         "",
         "frozen_at_utc=%s" % args.frozen_at,
+        "freeze_commit=%s" % (args.freeze_commit or "PENDING_IDENTITY_COMMIT"),
         "frozen_before_any_leg_of_epoch=true",
         "frozen_before_any_r84_leg=false（revision 8 的 35 条腿已存在；本 epoch 一条腿都没有）",
         "measurement_legs_at_freeze=0",

@@ -1,7 +1,6 @@
 # r84 revision 9 driver + harness manifest
 # every file the campaign actually executes, plus the one-shot construction scripts
-# verify with rev9/scripts/selfcheck.py or:
-#   python3 -B -c "...sha256 each listed path..."
+# verify with rev9/scripts/selfcheck.py, or recompute sha256 of each listed path
 #
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  legs/LEDGER.jsonl  lines=0 bytes=0
 d8f35529361e361b63d503768c1e832042b35a1645d93d856987a9c90acd82b1  legs/plan.txt  lines=86 bytes=3663
@@ -15,7 +14,7 @@ dd9242ac00e0ff3293afa3bfd7d2a8d6701ef6595b9a6c056e7d32f96ba568f1  legs/scripts/h
 773d06d1c56a153a4724970f499e1ac4c2ba4c2793b8cc93d3ca4d7ef3c60800  legs/scripts/harness/issue28/report.py  lines=333 bytes=14836
 499ad87f0d6264f8c387209fcc832204274058119604cd6fea0febacaec36676  legs/scripts/harness/issue28/run.py  lines=312 bytes=12337
 025c3ea72081792539dd95b5edd0180cff27f7827576c8b74ea3e73ae83670c4  legs/scripts/harness/issue28/runner.py  lines=956 bytes=41554
-dae866a6a554f33b95d238ff03ca016306b9447134a199e0f186fbdce1c4ef8f  legs/scripts/leglib.py  lines=474 bytes=20212
+1d18a093c326f477f8443caffba2c757853af387494a4b50ae8064607a2d1ddd  legs/scripts/leglib.py  lines=476 bytes=20338
 35afafb77ff585577bc65acccefd1e6f1d0f447c1ccca3d30fafa328084b3791  legs/scripts/legrun.py  lines=731 bytes=37493
 c28170c5174143e70f1092da7fd20a993642f5f332650a0f1e7003743e0dc578  legs/scripts/plan.py  lines=103 bytes=4823
 4ddfd14910dbb3e61b37361d8bc3137865e75952bb87433de3c0a63d9d4c6a31  legs/scripts/r84_campaign.py  lines=328 bytes=16871
@@ -24,7 +23,7 @@ e7bfd2911590083a864c5d28ba58fd6a9fa45984014b74af4e215b4b7ec5aa6f  legs/scripts/r
 b6ec9242c0f07829ce1a0224f8ba2b49d184b5c09e6aff29ad07cbf8457598e3  scripts/build_rev9_delta.py  lines=775 bytes=54045
 94c4dcda3aaf888d4f360e532821c06cb42470b66fdde9014947b9ca53a7f569  scripts/gate0_entry_byte.py  lines=345 bytes=16814
 79308eb7ffee9edc772c92ae1cefbd018cbd8c91f1a3d13848c0a007e24aeca8  scripts/make_rev9_criteria.py  lines=295 bytes=11779
-6f7a6446f7ee1f2300b690d7d73935f0dde6e2c1ef42eac93086f7f27f911295  scripts/make_rev9_freeze.py  lines=475 bytes=25486
+2e0b5848401a90f99196e106ec253693ed00bb7c9af4a554f0bce13d30a82416  scripts/make_rev9_freeze.py  lines=480 bytes=25838
 0d3adaef120d56ffa6f8e2351ea1aeca5f816b55ad27d4e8122c24d98327d520  scripts/make_rev9_thresholds.py  lines=177 bytes=8610
 bba94ae85394dffe1c369a68a4ccec0a5f01a625e0a86b6480cb181c7bfd6856  scripts/patch_check_1.py  lines=152 bytes=8013
 a7b834d57916a02fd4f0825299c5be3b2fb11b9a1cc9c47edc93e9250b3f0510  scripts/patch_check_2.py  lines=559 bytes=24184
