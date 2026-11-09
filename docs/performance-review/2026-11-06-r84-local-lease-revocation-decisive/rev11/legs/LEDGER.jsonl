@@ -1,0 +1,1 @@
+{"arm": "A", "end_utc": "2026-11-09T10:12:46Z", "index": 1, "leg_id": "f1-json-pipeline-a-r1-1", "raw_equals_soak": false, "raw_sha256": "18b429c4021ddc60c3639e0b1ba11f091ef3d03e7440512028e55a61716502bd", "round": 1, "scenario": "F1.select-1", "soak_raw_sha256": null, "start_utc": "2026-11-09T10:12:31Z"}
