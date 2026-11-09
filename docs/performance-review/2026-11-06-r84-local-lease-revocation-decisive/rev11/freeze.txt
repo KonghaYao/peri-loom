@@ -20,7 +20,7 @@ supersedes_measurement_legs=0
 # revision_reason: rev10 的 freeze_tag_object 被 split()[0] 截断为 `absent（rule_3c`，包级仪器缺陷导致无判决；rev11 只修身份仪器，判据逐字节不变。
 frozen_at_utc=2026-11-09T09:41:46Z
 freeze_commit=a17e1320c20ffc4a7e6d9530b12cea1df1ff6ee3
-package_commit=PENDING
+package_commit=2e104319b3d8dfdf8ae3002a6b28d0454bb8d9c9
 identity_model=content_commit+package_commit
 freeze_tag_object=absent
 criteria_sha256=f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff
