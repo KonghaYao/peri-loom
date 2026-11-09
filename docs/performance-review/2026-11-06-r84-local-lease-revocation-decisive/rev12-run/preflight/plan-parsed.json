@@ -1,0 +1,986 @@
+{
+  "rows": [
+    {
+      "arm": "A",
+      "index": 1,
+      "leg_id": "f1-json-pipeline-a-r1-1",
+      "port": 25000,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "C",
+      "index": 1,
+      "leg_id": "f1-json-pipeline-c-r1-1",
+      "port": 25001,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "F",
+      "index": 1,
+      "leg_id": "f1-json-pipeline-f-r1-1",
+      "port": 25002,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "F",
+      "index": 2,
+      "leg_id": "f1-json-pipeline-f-r1-2",
+      "port": 25003,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "C",
+      "index": 2,
+      "leg_id": "f1-json-pipeline-c-r1-2",
+      "port": 25004,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "A",
+      "index": 2,
+      "leg_id": "f1-json-pipeline-a-r1-2",
+      "port": 25005,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "F",
+      "index": 1,
+      "leg_id": "f1-json-pipeline-f-r2-1",
+      "port": 25006,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "C",
+      "index": 1,
+      "leg_id": "f1-json-pipeline-c-r2-1",
+      "port": 25007,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "A",
+      "index": 1,
+      "leg_id": "f1-json-pipeline-a-r2-1",
+      "port": 25008,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "A",
+      "index": 2,
+      "leg_id": "f1-json-pipeline-a-r2-2",
+      "port": 25009,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "C",
+      "index": 2,
+      "leg_id": "f1-json-pipeline-c-r2-2",
+      "port": 25010,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "F",
+      "index": 2,
+      "leg_id": "f1-json-pipeline-f-r2-2",
+      "port": 25011,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "A",
+      "index": 1,
+      "leg_id": "f1-protobuf-pipeline-a-r1-1",
+      "port": 25012,
+      "protocol": "protobuf-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "C",
+      "index": 1,
+      "leg_id": "f1-protobuf-pipeline-c-r1-1",
+      "port": 25013,
+      "protocol": "protobuf-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "F",
+      "index": 1,
+      "leg_id": "f1-protobuf-pipeline-f-r1-1",
+      "port": 25014,
+      "protocol": "protobuf-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "F",
+      "index": 2,
+      "leg_id": "f1-protobuf-pipeline-f-r1-2",
+      "port": 25015,
+      "protocol": "protobuf-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "C",
+      "index": 2,
+      "leg_id": "f1-protobuf-pipeline-c-r1-2",
+      "port": 25016,
+      "protocol": "protobuf-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "A",
+      "index": 2,
+      "leg_id": "f1-protobuf-pipeline-a-r1-2",
+      "port": 25017,
+      "protocol": "protobuf-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "F",
+      "index": 1,
+      "leg_id": "f1-protobuf-pipeline-f-r2-1",
+      "port": 25018,
+      "protocol": "protobuf-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "C",
+      "index": 1,
+      "leg_id": "f1-protobuf-pipeline-c-r2-1",
+      "port": 25019,
+      "protocol": "protobuf-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "A",
+      "index": 1,
+      "leg_id": "f1-protobuf-pipeline-a-r2-1",
+      "port": 25020,
+      "protocol": "protobuf-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "A",
+      "index": 2,
+      "leg_id": "f1-protobuf-pipeline-a-r2-2",
+      "port": 25021,
+      "protocol": "protobuf-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "C",
+      "index": 2,
+      "leg_id": "f1-protobuf-pipeline-c-r2-2",
+      "port": 25022,
+      "protocol": "protobuf-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "F",
+      "index": 2,
+      "leg_id": "f1-protobuf-pipeline-f-r2-2",
+      "port": 25023,
+      "protocol": "protobuf-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "F1.select-1"
+    },
+    {
+      "arm": "C",
+      "index": 1,
+      "leg_id": "l1-json-pipeline-c-r1-1",
+      "port": 25024,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "L1.list-20"
+    },
+    {
+      "arm": "F",
+      "index": 1,
+      "leg_id": "l1-json-pipeline-f-r1-1",
+      "port": 25025,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "L1.list-20"
+    },
+    {
+      "arm": "F",
+      "index": 2,
+      "leg_id": "l1-json-pipeline-f-r1-2",
+      "port": 25026,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "L1.list-20"
+    },
+    {
+      "arm": "C",
+      "index": 2,
+      "leg_id": "l1-json-pipeline-c-r1-2",
+      "port": 25027,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "L1.list-20"
+    },
+    {
+      "arm": "F",
+      "index": 1,
+      "leg_id": "l1-json-pipeline-f-r2-1",
+      "port": 25028,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "L1.list-20"
+    },
+    {
+      "arm": "C",
+      "index": 1,
+      "leg_id": "l1-json-pipeline-c-r2-1",
+      "port": 25029,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "L1.list-20"
+    },
+    {
+      "arm": "C",
+      "index": 2,
+      "leg_id": "l1-json-pipeline-c-r2-2",
+      "port": 25030,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "L1.list-20"
+    },
+    {
+      "arm": "F",
+      "index": 2,
+      "leg_id": "l1-json-pipeline-f-r2-2",
+      "port": 25031,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "L1.list-20"
+    },
+    {
+      "arm": "C",
+      "index": 1,
+      "leg_id": "b1-json-pipeline-c-r1-1",
+      "port": 25032,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "B1.batch-20"
+    },
+    {
+      "arm": "F",
+      "index": 1,
+      "leg_id": "b1-json-pipeline-f-r1-1",
+      "port": 25033,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "B1.batch-20"
+    },
+    {
+      "arm": "F",
+      "index": 2,
+      "leg_id": "b1-json-pipeline-f-r1-2",
+      "port": 25034,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "B1.batch-20"
+    },
+    {
+      "arm": "C",
+      "index": 2,
+      "leg_id": "b1-json-pipeline-c-r1-2",
+      "port": 25035,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "B1.batch-20"
+    },
+    {
+      "arm": "C",
+      "index": 3,
+      "leg_id": "b1-json-pipeline-c-r1-3",
+      "port": 25036,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "B1.batch-20"
+    },
+    {
+      "arm": "F",
+      "index": 3,
+      "leg_id": "b1-json-pipeline-f-r1-3",
+      "port": 25037,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "B1.batch-20"
+    },
+    {
+      "arm": "F",
+      "index": 4,
+      "leg_id": "b1-json-pipeline-f-r1-4",
+      "port": 25038,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "B1.batch-20"
+    },
+    {
+      "arm": "C",
+      "index": 4,
+      "leg_id": "b1-json-pipeline-c-r1-4",
+      "port": 25039,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "B1.batch-20"
+    },
+    {
+      "arm": "F",
+      "index": 1,
+      "leg_id": "b1-json-pipeline-f-r2-1",
+      "port": 25040,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "B1.batch-20"
+    },
+    {
+      "arm": "C",
+      "index": 1,
+      "leg_id": "b1-json-pipeline-c-r2-1",
+      "port": 25041,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "B1.batch-20"
+    },
+    {
+      "arm": "C",
+      "index": 2,
+      "leg_id": "b1-json-pipeline-c-r2-2",
+      "port": 25042,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "B1.batch-20"
+    },
+    {
+      "arm": "F",
+      "index": 2,
+      "leg_id": "b1-json-pipeline-f-r2-2",
+      "port": 25043,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "B1.batch-20"
+    },
+    {
+      "arm": "F",
+      "index": 3,
+      "leg_id": "b1-json-pipeline-f-r2-3",
+      "port": 25044,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "B1.batch-20"
+    },
+    {
+      "arm": "C",
+      "index": 3,
+      "leg_id": "b1-json-pipeline-c-r2-3",
+      "port": 25045,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "B1.batch-20"
+    },
+    {
+      "arm": "C",
+      "index": 4,
+      "leg_id": "b1-json-pipeline-c-r2-4",
+      "port": 25046,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "B1.batch-20"
+    },
+    {
+      "arm": "F",
+      "index": 4,
+      "leg_id": "b1-json-pipeline-f-r2-4",
+      "port": 25047,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "B1.batch-20"
+    },
+    {
+      "arm": "C",
+      "index": 1,
+      "leg_id": "h1-json-cursor-c-r1-1",
+      "port": 25048,
+      "protocol": "json-cursor",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "H1.content-20mb"
+    },
+    {
+      "arm": "F",
+      "index": 1,
+      "leg_id": "h1-json-cursor-f-r1-1",
+      "port": 25049,
+      "protocol": "json-cursor",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "H1.content-20mb"
+    },
+    {
+      "arm": "F",
+      "index": 2,
+      "leg_id": "h1-json-cursor-f-r1-2",
+      "port": 25050,
+      "protocol": "json-cursor",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "H1.content-20mb"
+    },
+    {
+      "arm": "C",
+      "index": 2,
+      "leg_id": "h1-json-cursor-c-r1-2",
+      "port": 25051,
+      "protocol": "json-cursor",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "H1.content-20mb"
+    },
+    {
+      "arm": "F",
+      "index": 1,
+      "leg_id": "h1-json-cursor-f-r2-1",
+      "port": 25052,
+      "protocol": "json-cursor",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "H1.content-20mb"
+    },
+    {
+      "arm": "C",
+      "index": 1,
+      "leg_id": "h1-json-cursor-c-r2-1",
+      "port": 25053,
+      "protocol": "json-cursor",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "H1.content-20mb"
+    },
+    {
+      "arm": "C",
+      "index": 2,
+      "leg_id": "h1-json-cursor-c-r2-2",
+      "port": 25054,
+      "protocol": "json-cursor",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "H1.content-20mb"
+    },
+    {
+      "arm": "F",
+      "index": 2,
+      "leg_id": "h1-json-cursor-f-r2-2",
+      "port": 25055,
+      "protocol": "json-cursor",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "H1.content-20mb"
+    },
+    {
+      "arm": "C",
+      "index": 1,
+      "leg_id": "x1l-json-pipeline-c-r1-1",
+      "port": 25056,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "X1L.ladder"
+    },
+    {
+      "arm": "F",
+      "index": 1,
+      "leg_id": "x1l-json-pipeline-f-r1-1",
+      "port": 25057,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "X1L.ladder"
+    },
+    {
+      "arm": "F",
+      "index": 1,
+      "leg_id": "x1l-json-pipeline-f-r2-1",
+      "port": 25058,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "X1L.ladder"
+    },
+    {
+      "arm": "C",
+      "index": 1,
+      "leg_id": "x1l-json-pipeline-c-r2-1",
+      "port": 25059,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "X1L.ladder"
+    },
+    {
+      "arm": "C",
+      "index": 1,
+      "leg_id": "w1-json-pipeline-c-r1-1",
+      "port": 25060,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "W1.insert"
+    },
+    {
+      "arm": "F",
+      "index": 1,
+      "leg_id": "w1-json-pipeline-f-r1-1",
+      "port": 25061,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "W1.insert"
+    },
+    {
+      "arm": "F",
+      "index": 2,
+      "leg_id": "w1-json-pipeline-f-r1-2",
+      "port": 25062,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "W1.insert"
+    },
+    {
+      "arm": "C",
+      "index": 2,
+      "leg_id": "w1-json-pipeline-c-r1-2",
+      "port": 25063,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "W1.insert"
+    },
+    {
+      "arm": "F",
+      "index": 1,
+      "leg_id": "w1-json-pipeline-f-r2-1",
+      "port": 25064,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "W1.insert"
+    },
+    {
+      "arm": "C",
+      "index": 1,
+      "leg_id": "w1-json-pipeline-c-r2-1",
+      "port": 25065,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "W1.insert"
+    },
+    {
+      "arm": "C",
+      "index": 2,
+      "leg_id": "w1-json-pipeline-c-r2-2",
+      "port": 25066,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "W1.insert"
+    },
+    {
+      "arm": "F",
+      "index": 2,
+      "leg_id": "w1-json-pipeline-f-r2-2",
+      "port": 25067,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "W1.insert"
+    },
+    {
+      "arm": "C",
+      "index": 1,
+      "leg_id": "x1s-json-pipeline-c-r1-1",
+      "port": 25068,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "X1S.c8-sustained"
+    },
+    {
+      "arm": "F",
+      "index": 1,
+      "leg_id": "x1s-json-pipeline-f-r1-1",
+      "port": 25069,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "X1S.c8-sustained"
+    },
+    {
+      "arm": "F",
+      "index": 2,
+      "leg_id": "x1s-json-pipeline-f-r1-2",
+      "port": 25070,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "X1S.c8-sustained"
+    },
+    {
+      "arm": "C",
+      "index": 2,
+      "leg_id": "x1s-json-pipeline-c-r1-2",
+      "port": 25071,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "X1S.c8-sustained"
+    },
+    {
+      "arm": "C",
+      "index": 3,
+      "leg_id": "x1s-json-pipeline-c-r1-3",
+      "port": 25072,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "X1S.c8-sustained"
+    },
+    {
+      "arm": "F",
+      "index": 3,
+      "leg_id": "x1s-json-pipeline-f-r1-3",
+      "port": 25073,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "X1S.c8-sustained"
+    },
+    {
+      "arm": "F",
+      "index": 4,
+      "leg_id": "x1s-json-pipeline-f-r1-4",
+      "port": 25074,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "X1S.c8-sustained"
+    },
+    {
+      "arm": "C",
+      "index": 4,
+      "leg_id": "x1s-json-pipeline-c-r1-4",
+      "port": 25075,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 1,
+      "scenario": "X1S.c8-sustained"
+    },
+    {
+      "arm": "F",
+      "index": 1,
+      "leg_id": "x1s-json-pipeline-f-r2-1",
+      "port": 25076,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "X1S.c8-sustained"
+    },
+    {
+      "arm": "C",
+      "index": 1,
+      "leg_id": "x1s-json-pipeline-c-r2-1",
+      "port": 25077,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "X1S.c8-sustained"
+    },
+    {
+      "arm": "C",
+      "index": 2,
+      "leg_id": "x1s-json-pipeline-c-r2-2",
+      "port": 25078,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "X1S.c8-sustained"
+    },
+    {
+      "arm": "F",
+      "index": 2,
+      "leg_id": "x1s-json-pipeline-f-r2-2",
+      "port": 25079,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "X1S.c8-sustained"
+    },
+    {
+      "arm": "F",
+      "index": 3,
+      "leg_id": "x1s-json-pipeline-f-r2-3",
+      "port": 25080,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "X1S.c8-sustained"
+    },
+    {
+      "arm": "C",
+      "index": 3,
+      "leg_id": "x1s-json-pipeline-c-r2-3",
+      "port": 25081,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "X1S.c8-sustained"
+    },
+    {
+      "arm": "C",
+      "index": 4,
+      "leg_id": "x1s-json-pipeline-c-r2-4",
+      "port": 25082,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "X1S.c8-sustained"
+    },
+    {
+      "arm": "F",
+      "index": 4,
+      "leg_id": "x1s-json-pipeline-f-r2-4",
+      "port": 25083,
+      "protocol": "json-pipeline",
+      "rerun_index": 0,
+      "round": 2,
+      "scenario": "X1S.c8-sustained"
+    }
+  ],
+  "summary": {
+    "arm_counts": {
+      "A": 8,
+      "C": 38,
+      "F": 38
+    },
+    "derivation_problems": [],
+    "derived_legs": 84,
+    "legs": 84,
+    "line_mismatches": [],
+    "plan_sha256": "d8f35529361e361b63d503768c1e832042b35a1645d93d856987a9c90acd82b1",
+    "ports_contiguous": true,
+    "ports_first_last": [
+      25000,
+      25083
+    ],
+    "ports_unique": true,
+    "rerun_index_all_zero": true,
+    "segments": [
+      {
+        "expected": [
+          "F1.select-1",
+          "json-pipeline",
+          1,
+          12
+        ],
+        "observed": [
+          [
+            "F1.select-1",
+            "json-pipeline"
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "expected": [
+          "F1.select-1",
+          "protobuf-pipeline",
+          13,
+          24
+        ],
+        "observed": [
+          [
+            "F1.select-1",
+            "protobuf-pipeline"
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "expected": [
+          "L1.list-20",
+          "json-pipeline",
+          25,
+          32
+        ],
+        "observed": [
+          [
+            "L1.list-20",
+            "json-pipeline"
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "expected": [
+          "B1.batch-20",
+          "json-pipeline",
+          33,
+          48
+        ],
+        "observed": [
+          [
+            "B1.batch-20",
+            "json-pipeline"
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "expected": [
+          "H1.content-20mb",
+          "json-cursor",
+          49,
+          56
+        ],
+        "observed": [
+          [
+            "H1.content-20mb",
+            "json-cursor"
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "expected": [
+          "X1L.ladder",
+          "json-pipeline",
+          57,
+          60
+        ],
+        "observed": [
+          [
+            "X1L.ladder",
+            "json-pipeline"
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "expected": [
+          "W1.insert",
+          "json-pipeline",
+          61,
+          68
+        ],
+        "observed": [
+          [
+            "W1.insert",
+            "json-pipeline"
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "expected": [
+          "X1S.c8-sustained",
+          "json-pipeline",
+          69,
+          84
+        ],
+        "observed": [
+          [
+            "X1S.c8-sustained",
+            "json-pipeline"
+          ]
+        ],
+        "ok": true
+      }
+    ],
+    "segments_all_ok": true
+  }
+}

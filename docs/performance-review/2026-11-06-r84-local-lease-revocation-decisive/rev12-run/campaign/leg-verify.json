@@ -1,0 +1,4203 @@
+{
+  "ledger_rows": 84,
+  "legs": 84,
+  "problems": 0,
+  "results": [
+    {
+      "arm": "C",
+      "audit_records": 1866,
+      "commit": "3299bdbb4b226b775de3b46115a37dc0d746b172",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "b1-json-pipeline-c-r1-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        4789
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 60
+      },
+      "p50_ms": 2.4598335000000002,
+      "p95_ms": 14.407166,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 60,
+      "raw_sha256": "2b1bc300e31f6d88d137005c7f348a919112e74c3c11ab14c406e8ff90bd6d0e",
+      "rerun_index": 0,
+      "response_bytes": 4978,
+      "round": 1,
+      "rows_value": 20,
+      "samples": 60,
+      "scenario": "B1.batch-20",
+      "scenario_key": "B1.batch-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 60
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 1866,
+      "commit": "cdddb7c73dabb67dc3d8c2b3dcc8f291d0b07c5e",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "b1-json-pipeline-c-r1-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        4789
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 60
+      },
+      "p50_ms": 1.4627295,
+      "p95_ms": 13.392416,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 60,
+      "raw_sha256": "dd65090058f35e0e53c4fe0dbcf118fecc62fdb1795cbfc84144e095361ffa87",
+      "rerun_index": 0,
+      "response_bytes": 4993,
+      "round": 1,
+      "rows_value": 20,
+      "samples": 60,
+      "scenario": "B1.batch-20",
+      "scenario_key": "B1.batch-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 60
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 1866,
+      "commit": "d6dcd727ef2efc695e24f1e87cdb5d02ae6ea226",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 3,
+      "leg_id": "b1-json-pipeline-c-r1-3",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        4789
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 60
+      },
+      "p50_ms": 2.700042,
+      "p95_ms": 14.510916,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 60,
+      "raw_sha256": "9969f34a96453d1051a91dd95e3b5906263a4e5b95bf6348dcee95aa16ac1d65",
+      "rerun_index": 0,
+      "response_bytes": 4989,
+      "round": 1,
+      "rows_value": 20,
+      "samples": 60,
+      "scenario": "B1.batch-20",
+      "scenario_key": "B1.batch-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 60
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 1866,
+      "commit": "4f8417f47438968ccf930f458fb42de3ad2501b3",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 4,
+      "leg_id": "b1-json-pipeline-c-r1-4",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        4789
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 60
+      },
+      "p50_ms": 2.1974795,
+      "p95_ms": 13.296333,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 60,
+      "raw_sha256": "2bccd229158bf5cbf975634f216a0a5d497d30bc2da5b07cca22052515f68676",
+      "rerun_index": 0,
+      "response_bytes": 4981,
+      "round": 1,
+      "rows_value": 20,
+      "samples": 60,
+      "scenario": "B1.batch-20",
+      "scenario_key": "B1.batch-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 60
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 1866,
+      "commit": "db2c64db2f413cf056869c918a7becc1005d6dc0",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "b1-json-pipeline-c-r2-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        4789
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 60
+      },
+      "p50_ms": 2.2562914999999997,
+      "p95_ms": 14.449083,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 60,
+      "raw_sha256": "367fc5c828630c7752323f175af11764f66201acbd58f84425e55151ce69eb77",
+      "rerun_index": 0,
+      "response_bytes": 4981,
+      "round": 2,
+      "rows_value": 20,
+      "samples": 60,
+      "scenario": "B1.batch-20",
+      "scenario_key": "B1.batch-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 60
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 1866,
+      "commit": "ded5c713747b32b70737f60ced2f3b2e0f5ca171",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "b1-json-pipeline-c-r2-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        4789
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 60
+      },
+      "p50_ms": 2.3510415,
+      "p95_ms": 13.287875,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 60,
+      "raw_sha256": "7ca9768315bf05b166ca6e6af32e482844f8865ae4e4bc6c61de12efdf4de6b3",
+      "rerun_index": 0,
+      "response_bytes": 4981,
+      "round": 2,
+      "rows_value": 20,
+      "samples": 60,
+      "scenario": "B1.batch-20",
+      "scenario_key": "B1.batch-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 60
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 1866,
+      "commit": "a45316f863d7318a6b69e3d37a1391de89da6c30",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 3,
+      "leg_id": "b1-json-pipeline-c-r2-3",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        4789
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 60
+      },
+      "p50_ms": 2.008229,
+      "p95_ms": 12.757042,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 60,
+      "raw_sha256": "fb762463d7bbe26641466dbd1569838c1f8ed3db2e02f553da96b538ebafd253",
+      "rerun_index": 0,
+      "response_bytes": 4989,
+      "round": 2,
+      "rows_value": 20,
+      "samples": 60,
+      "scenario": "B1.batch-20",
+      "scenario_key": "B1.batch-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 60
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 1866,
+      "commit": "ec7ea407c30882bdd8b0d0625d7d1846dce30500",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 4,
+      "leg_id": "b1-json-pipeline-c-r2-4",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        4789
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 60
+      },
+      "p50_ms": 1.648563,
+      "p95_ms": 13.475875,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 60,
+      "raw_sha256": "fa375ec4d2e727fd8442447dc5a8851aadca07b025a2325877f67902463f8ac9",
+      "rerun_index": 0,
+      "response_bytes": 4983,
+      "round": 2,
+      "rows_value": 20,
+      "samples": 60,
+      "scenario": "B1.batch-20",
+      "scenario_key": "B1.batch-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 60
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 1866,
+      "commit": "c3d94ff7c449489ca9e8947997ee95567c9f15e9",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "b1-json-pipeline-f-r1-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        4789
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 60
+      },
+      "p50_ms": 2.1093545000000002,
+      "p95_ms": 12.305792,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 60,
+      "raw_sha256": "350b74b06c4e38dca1df923355bda55a2593011dc34128b159a8638206d5fc5c",
+      "rerun_index": 0,
+      "response_bytes": 4974,
+      "round": 1,
+      "rows_value": 20,
+      "samples": 60,
+      "scenario": "B1.batch-20",
+      "scenario_key": "B1.batch-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 60
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 1866,
+      "commit": "1986f846ad942a7b39af0c8953f23a1950c666a8",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "b1-json-pipeline-f-r1-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        4789
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 60
+      },
+      "p50_ms": 2.2089585,
+      "p95_ms": 13.586667,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 60,
+      "raw_sha256": "830d5d4eaa974038cd068420e5275adb756c97ee483cdd7f74d7c272e5c27816",
+      "rerun_index": 0,
+      "response_bytes": 4979,
+      "round": 1,
+      "rows_value": 20,
+      "samples": 60,
+      "scenario": "B1.batch-20",
+      "scenario_key": "B1.batch-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 60
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 1866,
+      "commit": "dd4c56218ec0635e9ded60acd2905935b1f8c8a6",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 3,
+      "leg_id": "b1-json-pipeline-f-r1-3",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        4789
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 60
+      },
+      "p50_ms": 1.694375,
+      "p95_ms": 14.514166,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 60,
+      "raw_sha256": "70d0ba2041a44d624fe582481ddb8659201d3d6c1b2600b701144a3b541ac537",
+      "rerun_index": 0,
+      "response_bytes": 4969,
+      "round": 1,
+      "rows_value": 20,
+      "samples": 60,
+      "scenario": "B1.batch-20",
+      "scenario_key": "B1.batch-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 60
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 1866,
+      "commit": "2efc38e58241129c3e352251f56e7c750e6b3b8b",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 4,
+      "leg_id": "b1-json-pipeline-f-r1-4",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        4789
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 60
+      },
+      "p50_ms": 2.821542,
+      "p95_ms": 15.434917,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 60,
+      "raw_sha256": "753cfb695e4421be678035100f8c73c0bb85a487119ab600a03f80e2613c04c8",
+      "rerun_index": 0,
+      "response_bytes": 4978,
+      "round": 1,
+      "rows_value": 20,
+      "samples": 60,
+      "scenario": "B1.batch-20",
+      "scenario_key": "B1.batch-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 60
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 1866,
+      "commit": "b8ba8c7f581524f4f99ad482e9a2406cdd72f7b0",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "b1-json-pipeline-f-r2-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        4789
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 60
+      },
+      "p50_ms": 2.7360625,
+      "p95_ms": 14.131375,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 60,
+      "raw_sha256": "c31e9123cd9d6f1cb60a2973d7a4da2313d9305c427d910a8aa5030833cb8f5d",
+      "rerun_index": 0,
+      "response_bytes": 4976,
+      "round": 2,
+      "rows_value": 20,
+      "samples": 60,
+      "scenario": "B1.batch-20",
+      "scenario_key": "B1.batch-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 60
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 1866,
+      "commit": "7e0996c603683d67b7615b2ef499495622e4b42c",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "b1-json-pipeline-f-r2-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        4789
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 60
+      },
+      "p50_ms": 2.1163540000000003,
+      "p95_ms": 16.805625,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 60,
+      "raw_sha256": "2eab4d855e461883f211a38bddfc04c39c395a241b4e6445671ba82aaaa7415f",
+      "rerun_index": 0,
+      "response_bytes": 4991,
+      "round": 2,
+      "rows_value": 20,
+      "samples": 60,
+      "scenario": "B1.batch-20",
+      "scenario_key": "B1.batch-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 60
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 1866,
+      "commit": "161bc5205bef98dc9b3a21dae40e7c5d4c1d5e10",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 3,
+      "leg_id": "b1-json-pipeline-f-r2-3",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        4789
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 60
+      },
+      "p50_ms": 2.2563744999999997,
+      "p95_ms": 14.204875,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 60,
+      "raw_sha256": "c718a9e9cbef3bfffae17a486b1a0a8dffcf46c774b384bdd7eebffd7612044f",
+      "rerun_index": 0,
+      "response_bytes": 4981,
+      "round": 2,
+      "rows_value": 20,
+      "samples": 60,
+      "scenario": "B1.batch-20",
+      "scenario_key": "B1.batch-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 60
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 1866,
+      "commit": "30f964e31b0a9d7b97ebc0c51caaa9859ec9278e",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 4,
+      "leg_id": "b1-json-pipeline-f-r2-4",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        4789
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 60
+      },
+      "p50_ms": 2.2493749999999997,
+      "p95_ms": 14.043875,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 60,
+      "raw_sha256": "ec8a56e55f013a1ef7814f4633b13f0b83b5d212ff873db8d08bf070be9f1509",
+      "rerun_index": 0,
+      "response_bytes": 4988,
+      "round": 2,
+      "rows_value": 20,
+      "samples": 60,
+      "scenario": "B1.batch-20",
+      "scenario_key": "B1.batch-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 60
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "A",
+      "audit_records": 845,
+      "commit": "9f3576a7cc9855502b75c9f4cf50b4425a0c0802",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "f1-json-pipeline-a-r1-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        305
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.399,
+      "p95_ms": 0.555084,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "2ab304e85995d5bb8cb24fdcd345dbf968a3ad87631731257d2218db25a62fb3",
+      "rerun_index": 0,
+      "response_bytes": 312,
+      "round": 1,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "A",
+      "audit_records": 845,
+      "commit": "34f4a08fe45e00a1d12f1998c4b798792e2f395f",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "f1-json-pipeline-a-r1-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        305
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.409792,
+      "p95_ms": 0.571083,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "7fa9a87b47702e29bb2b78cae44af0fb13ac77bc2f643d5cd89aab409c00b243",
+      "rerun_index": 0,
+      "response_bytes": 312,
+      "round": 1,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "A",
+      "audit_records": 845,
+      "commit": "36e9b90b5a70b94fd29ae3f0bd1e6de1717ae575",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "f1-json-pipeline-a-r2-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        305
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.391375,
+      "p95_ms": 0.476542,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "a76ff0f51b6945a5615efb8fc733f055127804082d965b966c060cafcbda621c",
+      "rerun_index": 0,
+      "response_bytes": 312,
+      "round": 2,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "A",
+      "audit_records": 845,
+      "commit": "afa7f42e1f13730c81a586902200d9ab09652952",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "f1-json-pipeline-a-r2-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        305
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.414542,
+      "p95_ms": 0.568375,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "adc64f1a28456e3b9801bff349a9952a9f43e5609435f2765e89ef0986919166",
+      "rerun_index": 0,
+      "response_bytes": 312,
+      "round": 2,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 845,
+      "commit": "4e29faf1528122e486bfe1f49ea51d17cf40dc9e",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "f1-json-pipeline-c-r1-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        305
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.310334,
+      "p95_ms": 1.203,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "36874ebee673f9d8356686c19d95087acef6d3bf31f7fb40241aa46b0d882588",
+      "rerun_index": 0,
+      "response_bytes": 312,
+      "round": 1,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 845,
+      "commit": "7ded3dd5d13d641659f0684f1c01641944b3772a",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "f1-json-pipeline-c-r1-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        305
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.2835,
+      "p95_ms": 0.50975,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "ace79b22ab2d67cf2c686db799991f4d3a10f1cb29911a293950763273b24053",
+      "rerun_index": 0,
+      "response_bytes": 312,
+      "round": 1,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 845,
+      "commit": "f1f48178127be9f29a855de066c56abf402d4ccf",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "f1-json-pipeline-c-r2-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        305
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.286375,
+      "p95_ms": 0.531291,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "61f52aa99564c4e9e7971d76b68a41c485c91ea2e444f0271318990fa0ed4f4b",
+      "rerun_index": 0,
+      "response_bytes": 312,
+      "round": 2,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 845,
+      "commit": "27760e282474539591ab79c1c4688c6ce29679d2",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "f1-json-pipeline-c-r2-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        305
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.337542,
+      "p95_ms": 0.557875,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "c000920e97cdfbf83f5a48125743a09a25f8194eaa427462124493e32130afc1",
+      "rerun_index": 0,
+      "response_bytes": 312,
+      "round": 2,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 845,
+      "commit": "9e288debbc57b172e3d50185fd0dffc5669a8121",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "f1-json-pipeline-f-r1-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        305
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.278125,
+      "p95_ms": 0.34325,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "59bf3bc3ab7bb5bc50069614c65190d73d183fb1e8bfcd037dee9d2f4b69e47f",
+      "rerun_index": 0,
+      "response_bytes": 312,
+      "round": 1,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 845,
+      "commit": "07bb1879499fbb21ad7b0140f50efd3b7599f8f4",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "f1-json-pipeline-f-r1-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        305
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.2955,
+      "p95_ms": 0.442,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "cb9d0cc2a60f0e3bc36124fc24c78c960546a7fe60f5959ce4784b494b0a2ce8",
+      "rerun_index": 0,
+      "response_bytes": 312,
+      "round": 1,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 845,
+      "commit": "10a6d343b3c19c13f9b6c4692cb1d9fd2a3d1c3b",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "f1-json-pipeline-f-r2-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        305
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.275417,
+      "p95_ms": 0.403583,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "c133c518cb201fade30b123cf1e5d92ae290519d078c8e857076d979caddb2f6",
+      "rerun_index": 0,
+      "response_bytes": 312,
+      "round": 2,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 845,
+      "commit": "4c48aae9a875625aa96d3b88defe7e3824595c76",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "f1-json-pipeline-f-r2-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        305
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.283291,
+      "p95_ms": 0.591958,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "8938104146fec70292339020ae8b6c68044c9b6b424c2b31e2efaf9620a2cbea",
+      "rerun_index": 0,
+      "response_bytes": 312,
+      "round": 2,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "A",
+      "audit_records": 845,
+      "commit": "d0a966edb59a39134dd6239b8488fbed3ac72359",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "f1-protobuf-pipeline-a-r1-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        40
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.424042,
+      "p95_ms": 0.575333,
+      "payload_probe_consistent": false,
+      "problems": [],
+      "protocol": "protobuf-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "8d88f7f1f0f5f2b6c1f7b38cac073184d6b91cc79657ec0b022e7197e7f41102",
+      "rerun_index": 0,
+      "response_bytes": 40,
+      "round": 1,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "A",
+      "audit_records": 845,
+      "commit": "07b53bdd281aabc5eb1231c430af0686ccdbfe20",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "f1-protobuf-pipeline-a-r1-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        40
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.40925,
+      "p95_ms": 0.654375,
+      "payload_probe_consistent": false,
+      "problems": [],
+      "protocol": "protobuf-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "f3f6c031fc0d465cae3c2edc9dd2d5bd78126ca29c72b347672f4730236010b1",
+      "rerun_index": 0,
+      "response_bytes": 40,
+      "round": 1,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "A",
+      "audit_records": 845,
+      "commit": "4ae09619676c528b2b55e8e9db5021e7f5013c8e",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "f1-protobuf-pipeline-a-r2-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        40
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.409167,
+      "p95_ms": 0.619375,
+      "payload_probe_consistent": false,
+      "problems": [],
+      "protocol": "protobuf-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "e4b78ba0923e4b583e0c1e9781b61f57d4cc0585a500c14760724550da3dab65",
+      "rerun_index": 0,
+      "response_bytes": 40,
+      "round": 2,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "A",
+      "audit_records": 845,
+      "commit": "7f6640dd88f64ae795afb9e77fd53d51d6cd082b",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "f1-protobuf-pipeline-a-r2-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        40
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.405584,
+      "p95_ms": 0.579208,
+      "payload_probe_consistent": false,
+      "problems": [],
+      "protocol": "protobuf-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "50b2cf99d88c506b357cd8cdd177794e44b95b91774211a766266976ee850e0f",
+      "rerun_index": 0,
+      "response_bytes": 40,
+      "round": 2,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 845,
+      "commit": "ea0079a2524154bc13a6abb00327f9f92d723215",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "f1-protobuf-pipeline-c-r1-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        40
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.281292,
+      "p95_ms": 0.349583,
+      "payload_probe_consistent": false,
+      "problems": [],
+      "protocol": "protobuf-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "7f60d341257f54b00e4a36ec944a3d52daa9f283b63aa92efa6b00e7fb5b19aa",
+      "rerun_index": 0,
+      "response_bytes": 40,
+      "round": 1,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 845,
+      "commit": "928b71e14ef4fd4146d156a132af5bc25672c1a7",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "f1-protobuf-pipeline-c-r1-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        40
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.296833,
+      "p95_ms": 0.619625,
+      "payload_probe_consistent": false,
+      "problems": [],
+      "protocol": "protobuf-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "c09b7a10a3284bb68b4d66dc2a5ce579038d9d5078e9ca4734799a0f52fc01dc",
+      "rerun_index": 0,
+      "response_bytes": 40,
+      "round": 1,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 845,
+      "commit": "159f568e89e9982c75051a5accf9f2be6dec0466",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "f1-protobuf-pipeline-c-r2-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        40
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.284125,
+      "p95_ms": 0.39975,
+      "payload_probe_consistent": false,
+      "problems": [],
+      "protocol": "protobuf-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "069a759da1fb0cc0dd6f32ed7c6a806eb071c298e6a43448040624325a9eaa1e",
+      "rerun_index": 0,
+      "response_bytes": 40,
+      "round": 2,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 845,
+      "commit": "43db22452f7edf6a6c9ec9e89651c05dc269bee6",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "f1-protobuf-pipeline-c-r2-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        40
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.290625,
+      "p95_ms": 0.410333,
+      "payload_probe_consistent": false,
+      "problems": [],
+      "protocol": "protobuf-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "05c379ea8303a2afc02a9bdda654a44d64b31a528d0bdef2d5ae6658081dd02f",
+      "rerun_index": 0,
+      "response_bytes": 40,
+      "round": 2,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 845,
+      "commit": "9f1e6680e89bde028b0f5903498ac389a63b64ae",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "f1-protobuf-pipeline-f-r1-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        40
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.291917,
+      "p95_ms": 0.515542,
+      "payload_probe_consistent": false,
+      "problems": [],
+      "protocol": "protobuf-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "bb2a4f9567ccb931081dc02149b36335dcf0375067984616da1c623069e1212f",
+      "rerun_index": 0,
+      "response_bytes": 40,
+      "round": 1,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 845,
+      "commit": "15b304f0added6777a2422469460807f58fc9504",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "f1-protobuf-pipeline-f-r1-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        40
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.289125,
+      "p95_ms": 0.394083,
+      "payload_probe_consistent": false,
+      "problems": [],
+      "protocol": "protobuf-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "32b84c7d44c1579343c980c5fb3c637e252741eaad92622da76d35bbced2827c",
+      "rerun_index": 0,
+      "response_bytes": 40,
+      "round": 1,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 845,
+      "commit": "47a70f497f34bb2c30f5f6d2cb2379a15f454b62",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "f1-protobuf-pipeline-f-r2-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        40
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.282292,
+      "p95_ms": 0.345666,
+      "payload_probe_consistent": false,
+      "problems": [],
+      "protocol": "protobuf-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "bb7bdd9b6880e4b181dc00546fedd8a267b2abdafd1669f9dee842dce614a5b1",
+      "rerun_index": 0,
+      "response_bytes": 40,
+      "round": 2,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 845,
+      "commit": "67cb5f5b85e6c477412d4130c8cdf018b0d6c9e4",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "f1-protobuf-pipeline-f-r2-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        40
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.289458,
+      "p95_ms": 0.538875,
+      "payload_probe_consistent": false,
+      "problems": [],
+      "protocol": "protobuf-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "eab6c9f2dc97ad2173d0d4a5708a5d83d5444bba1e438a36c8675cc92c291cdd",
+      "rerun_index": 0,
+      "response_bytes": 40,
+      "round": 2,
+      "rows_value": 1,
+      "samples": 125,
+      "scenario": "F1.select-1",
+      "scenario_key": "F1.select-1",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 1322,
+      "commit": "d222872a5c2ca2139618ce0b51d98e47bfc56ace",
+      "cursor_rows": [
+        8625
+      ],
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "h1-json-cursor-c-r1-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        20608501
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 20
+      },
+      "p50_ms": 40.0692915,
+      "p95_ms": 44.133958,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-cursor",
+      "raw_lines": 20,
+      "raw_sha256": "267362fb3f71d04d7b80fe1711dd8a185856438cb54825631647c8fb3984bb32",
+      "rerun_index": 0,
+      "response_bytes": 20608525,
+      "round": 1,
+      "rows_value": 8625,
+      "samples": 20,
+      "scenario": "H1.content-20mb",
+      "scenario_key": "H1.content-20mb",
+      "status": "OK",
+      "status_counts": {
+        "200": 20
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 1322,
+      "commit": "100a6fa1d03c585492048076122c4424d96e6d05",
+      "cursor_rows": [
+        8625
+      ],
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "h1-json-cursor-c-r1-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        20608501
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 20
+      },
+      "p50_ms": 39.4734585,
+      "p95_ms": 45.831958,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-cursor",
+      "raw_lines": 20,
+      "raw_sha256": "8f5747f6897bb895154e48faa9ffa64dc1f3d9ac896ae3be610f0473da0f90a8",
+      "rerun_index": 0,
+      "response_bytes": 20608525,
+      "round": 1,
+      "rows_value": 8625,
+      "samples": 20,
+      "scenario": "H1.content-20mb",
+      "scenario_key": "H1.content-20mb",
+      "status": "OK",
+      "status_counts": {
+        "200": 20
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 1322,
+      "commit": "20354e6f0747951716ea5b08549fdeeaea2a9edc",
+      "cursor_rows": [
+        8625
+      ],
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "h1-json-cursor-c-r2-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        20608501
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 20
+      },
+      "p50_ms": 39.527729,
+      "p95_ms": 46.167875,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-cursor",
+      "raw_lines": 20,
+      "raw_sha256": "acdc3ae9b927c7f024e594cba82c7723bb58d98cecc44644efcc79c1af2cba89",
+      "rerun_index": 0,
+      "response_bytes": 20608525,
+      "round": 2,
+      "rows_value": 8625,
+      "samples": 20,
+      "scenario": "H1.content-20mb",
+      "scenario_key": "H1.content-20mb",
+      "status": "OK",
+      "status_counts": {
+        "200": 20
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 1322,
+      "commit": "f830e000741c877a74bd850d66cc413d6b847ff2",
+      "cursor_rows": [
+        8625
+      ],
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "h1-json-cursor-c-r2-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        20608501
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 20
+      },
+      "p50_ms": 40.0753335,
+      "p95_ms": 43.684709,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-cursor",
+      "raw_lines": 20,
+      "raw_sha256": "14e4e510ed476b04eeeff61327e94c7a9e599cc326b26f1083fc2965f7ec60ce",
+      "rerun_index": 0,
+      "response_bytes": 20608525,
+      "round": 2,
+      "rows_value": 8625,
+      "samples": 20,
+      "scenario": "H1.content-20mb",
+      "scenario_key": "H1.content-20mb",
+      "status": "OK",
+      "status_counts": {
+        "200": 20
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 1322,
+      "commit": "03c0c931cfed08f01c4d22b16ed4e01ec1716670",
+      "cursor_rows": [
+        8625
+      ],
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "h1-json-cursor-f-r1-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        20608501
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 20
+      },
+      "p50_ms": 38.582062500000006,
+      "p95_ms": 44.933,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-cursor",
+      "raw_lines": 20,
+      "raw_sha256": "dd86ad4977b355860ec9a1a611666d2190f87450baa81633597d9c8c7485c2e2",
+      "rerun_index": 0,
+      "response_bytes": 20608525,
+      "round": 1,
+      "rows_value": 8625,
+      "samples": 20,
+      "scenario": "H1.content-20mb",
+      "scenario_key": "H1.content-20mb",
+      "status": "OK",
+      "status_counts": {
+        "200": 20
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 1322,
+      "commit": "d7783085be6df419fcc0e72a230f51e49c04122f",
+      "cursor_rows": [
+        8625
+      ],
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "h1-json-cursor-f-r1-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        20608501
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 20
+      },
+      "p50_ms": 41.107979,
+      "p95_ms": 44.734167,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-cursor",
+      "raw_lines": 20,
+      "raw_sha256": "b8a6a0326a9a8544eb0e4fdaccd78d26aa7aadbf1aabd20aa7d8a8544a4ce964",
+      "rerun_index": 0,
+      "response_bytes": 20608525,
+      "round": 1,
+      "rows_value": 8625,
+      "samples": 20,
+      "scenario": "H1.content-20mb",
+      "scenario_key": "H1.content-20mb",
+      "status": "OK",
+      "status_counts": {
+        "200": 20
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 1322,
+      "commit": "b622e3cc3381cf80968ee02d71a152a8b4243a78",
+      "cursor_rows": [
+        8625
+      ],
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "h1-json-cursor-f-r2-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        20608501
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 20
+      },
+      "p50_ms": 39.050416999999996,
+      "p95_ms": 46.631875,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-cursor",
+      "raw_lines": 20,
+      "raw_sha256": "d16632fe36ead41d3f9d1d8274a2a1d806527a133e4ccd4f16e3e4cbc51c6a26",
+      "rerun_index": 0,
+      "response_bytes": 20608525,
+      "round": 2,
+      "rows_value": 8625,
+      "samples": 20,
+      "scenario": "H1.content-20mb",
+      "scenario_key": "H1.content-20mb",
+      "status": "OK",
+      "status_counts": {
+        "200": 20
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 1322,
+      "commit": "0f44ddc31a729a87b9ef271c4679c8a9edbcc74a",
+      "cursor_rows": [
+        8625
+      ],
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "h1-json-cursor-f-r2-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        20608501
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 20
+      },
+      "p50_ms": 39.376521,
+      "p95_ms": 47.695792,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-cursor",
+      "raw_lines": 20,
+      "raw_sha256": "8059360bba01d1e8ba0f3aae4b6ba0a3c25fdc2cb374542234840c72a1ad49cb",
+      "rerun_index": 0,
+      "response_bytes": 20608525,
+      "round": 2,
+      "rows_value": 8625,
+      "samples": 20,
+      "scenario": "H1.content-20mb",
+      "scenario_key": "H1.content-20mb",
+      "status": "OK",
+      "status_counts": {
+        "200": 20
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 845,
+      "commit": "95d2fa419931cee52cb26df80cf139ae563ea55a",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "l1-json-pipeline-c-r1-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        15620
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.511,
+      "p95_ms": 8.838375,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "9354d1ffb0e5f17bc810beec25116e2f7936ee4f36c9ccfb1735d868af3fbc6a",
+      "rerun_index": 0,
+      "response_bytes": 15627,
+      "round": 1,
+      "rows_value": 40,
+      "samples": 125,
+      "scenario": "L1.list-20",
+      "scenario_key": "L1.list-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 845,
+      "commit": "74166ea6ac36234b28afb77ec72f3ae5d93af452",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "l1-json-pipeline-c-r1-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        15620
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.522875,
+      "p95_ms": 11.010542,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "2156a30dad28d966ae1a9027071dd367a7da2ba657c77788e6fb8a9a72b8b225",
+      "rerun_index": 0,
+      "response_bytes": 15627,
+      "round": 1,
+      "rows_value": 40,
+      "samples": 125,
+      "scenario": "L1.list-20",
+      "scenario_key": "L1.list-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 845,
+      "commit": "7cf2495eb352c20f195b815016fed2728581ba4e",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "l1-json-pipeline-c-r2-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        15620
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.504791,
+      "p95_ms": 7.542167,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "52dc40d96611bfa10b91e324f2ac9384ef2436a11839824a934edeb46a22f111",
+      "rerun_index": 0,
+      "response_bytes": 15627,
+      "round": 2,
+      "rows_value": 40,
+      "samples": 125,
+      "scenario": "L1.list-20",
+      "scenario_key": "L1.list-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 845,
+      "commit": "2243d7cf0c1119e925431a0787c65f05b4eada18",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "l1-json-pipeline-c-r2-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        15620
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.48975,
+      "p95_ms": 11.79,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "1c47175b38c1393fef94aa05a51c4ce6151fcb7ae55c6b1e6e8a85b00030ee48",
+      "rerun_index": 0,
+      "response_bytes": 15627,
+      "round": 2,
+      "rows_value": 40,
+      "samples": 125,
+      "scenario": "L1.list-20",
+      "scenario_key": "L1.list-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 845,
+      "commit": "ad95e133c31e4ae3071373917f97d947b58e8c5b",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "l1-json-pipeline-f-r1-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        15620
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.488125,
+      "p95_ms": 11.716583,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "9c2e4d736d4143a6465a9aa39ab898b16fa28c0f2b6412d8f068d0c19a673c8d",
+      "rerun_index": 0,
+      "response_bytes": 15627,
+      "round": 1,
+      "rows_value": 40,
+      "samples": 125,
+      "scenario": "L1.list-20",
+      "scenario_key": "L1.list-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 845,
+      "commit": "f43101fd343ecb5de1ce8545e31a8f15e9ae5b97",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "l1-json-pipeline-f-r1-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        15620
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.488083,
+      "p95_ms": 6.950667,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "afb3cbbde55a8e84ac123491ce48c8f78275192afeb3089304aa097a85977cda",
+      "rerun_index": 0,
+      "response_bytes": 15627,
+      "round": 1,
+      "rows_value": 40,
+      "samples": 125,
+      "scenario": "L1.list-20",
+      "scenario_key": "L1.list-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 845,
+      "commit": "54c2fb9a09c5c5d67fb1b903efb5a9b0b5afb9af",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "l1-json-pipeline-f-r2-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        15620
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.513708,
+      "p95_ms": 9.200792,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "606d9ef9ccdab2d31d8a57b3c91f47f9b7b11a60cd33491f7cd6ba6db731ea85",
+      "rerun_index": 0,
+      "response_bytes": 15627,
+      "round": 2,
+      "rows_value": 40,
+      "samples": 125,
+      "scenario": "L1.list-20",
+      "scenario_key": "L1.list-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 845,
+      "commit": "d36980ecb8917626f54ee1d62518fb68b0e55974",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "l1-json-pipeline-f-r2-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        15620
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 125
+      },
+      "p50_ms": 0.505541,
+      "p95_ms": 9.208541,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 125,
+      "raw_sha256": "a6bc564d75b9ce25775f91660c589cdc8a7fbdbd547f73f3680ff04c2f8db644",
+      "rerun_index": 0,
+      "response_bytes": 15627,
+      "round": 2,
+      "rows_value": 40,
+      "samples": 125,
+      "scenario": "L1.list-20",
+      "scenario_key": "L1.list-20",
+      "status": "OK",
+      "status_counts": {
+        "200": 125
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 677,
+      "commit": "6fac712b776b3e5fdde637c04ecde8ba00165e58",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "w1-json-pipeline-c-r1-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        242
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 20
+      },
+      "p50_ms": 38.4661245,
+      "p95_ms": 47.735917,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 20,
+      "raw_sha256": "7c0497a8936f8b3c29a93c31e70675252130af6529e3a097cd456196f21a23eb",
+      "rerun_index": 0,
+      "response_bytes": 252,
+      "round": 1,
+      "rows_value": 0,
+      "samples": 20,
+      "scenario": "W1.insert",
+      "scenario_key": "W1.insert",
+      "status": "OK",
+      "status_counts": {
+        "200": 20
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 677,
+      "commit": "c63ecd3bfb5c0baeddc44bcc8d1b94c6c4eaeea7",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "w1-json-pipeline-c-r1-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        242
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 20
+      },
+      "p50_ms": 43.786125,
+      "p95_ms": 50.075375,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 20,
+      "raw_sha256": "e2fd2097819b06265dd4844f57a98353e17ddf6157742c3f5afcd588ec0fb10b",
+      "rerun_index": 0,
+      "response_bytes": 252,
+      "round": 1,
+      "rows_value": 0,
+      "samples": 20,
+      "scenario": "W1.insert",
+      "scenario_key": "W1.insert",
+      "status": "OK",
+      "status_counts": {
+        "200": 20
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 677,
+      "commit": "d9371b08d36fe03598318be5bad7e1d6948931c7",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "w1-json-pipeline-c-r2-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        242
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 20
+      },
+      "p50_ms": 44.27870849999999,
+      "p95_ms": 50.710917,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 20,
+      "raw_sha256": "69a08a4c4e5d0e49315284bf37a488c878383e1b44aac953d441f13197086fd0",
+      "rerun_index": 0,
+      "response_bytes": 252,
+      "round": 2,
+      "rows_value": 0,
+      "samples": 20,
+      "scenario": "W1.insert",
+      "scenario_key": "W1.insert",
+      "status": "OK",
+      "status_counts": {
+        "200": 20
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 677,
+      "commit": "eb43ddf25e344606ade643ab1da3781db82c83fe",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "w1-json-pipeline-c-r2-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        242
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 20
+      },
+      "p50_ms": 35.0698125,
+      "p95_ms": 45.534,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 20,
+      "raw_sha256": "d8cb0ed23927bab94f8130ec96f8b42dd4d62e51415b8f43b8d90a60ad79c9df",
+      "rerun_index": 0,
+      "response_bytes": 252,
+      "round": 2,
+      "rows_value": 0,
+      "samples": 20,
+      "scenario": "W1.insert",
+      "scenario_key": "W1.insert",
+      "status": "OK",
+      "status_counts": {
+        "200": 20
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 677,
+      "commit": "ebba953e38f3d1e91dca9f4a86d3dac9caeb871d",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "w1-json-pipeline-f-r1-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        242
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 20
+      },
+      "p50_ms": 44.122646,
+      "p95_ms": 47.861167,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 20,
+      "raw_sha256": "aeb9e20af28946c3a665d47b485e667a4af37c07faf2d90543f179d4d2dfa008",
+      "rerun_index": 0,
+      "response_bytes": 252,
+      "round": 1,
+      "rows_value": 0,
+      "samples": 20,
+      "scenario": "W1.insert",
+      "scenario_key": "W1.insert",
+      "status": "OK",
+      "status_counts": {
+        "200": 20
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 677,
+      "commit": "5ae2c1ed08275a4ba69cdceadc594288beec4955",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "w1-json-pipeline-f-r1-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        242
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 20
+      },
+      "p50_ms": 37.9423125,
+      "p95_ms": 45.26525,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 20,
+      "raw_sha256": "6d55c85073b05eaddc1c35e53a30dcf86815b1e548be4749e261c227a15eb9b9",
+      "rerun_index": 0,
+      "response_bytes": 252,
+      "round": 1,
+      "rows_value": 0,
+      "samples": 20,
+      "scenario": "W1.insert",
+      "scenario_key": "W1.insert",
+      "status": "OK",
+      "status_counts": {
+        "200": 20
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 677,
+      "commit": "ae28c38e6948a8a6cfffd7d41fd2144d82d3cb76",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "w1-json-pipeline-f-r2-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        242
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 20
+      },
+      "p50_ms": 36.4875835,
+      "p95_ms": 50.112041,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 20,
+      "raw_sha256": "bac5e17b0346415ccf77e941db5b2b63a303c86829009a22b4f14ff4f4ab5de6",
+      "rerun_index": 0,
+      "response_bytes": 252,
+      "round": 2,
+      "rows_value": 0,
+      "samples": 20,
+      "scenario": "W1.insert",
+      "scenario_key": "W1.insert",
+      "status": "OK",
+      "status_counts": {
+        "200": 20
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 677,
+      "commit": "fcefe20e5d4baf1648a0453763f77b432bec120c",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "w1-json-pipeline-f-r2-2",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        242
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 20
+      },
+      "p50_ms": 42.7920625,
+      "p95_ms": 51.530042,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 20,
+      "raw_sha256": "1a7b63b194edf7d469547aeee146d884cd69fd73514af3f8190518ef69256105",
+      "rerun_index": 0,
+      "response_bytes": 252,
+      "round": 2,
+      "rows_value": 0,
+      "samples": 20,
+      "scenario": "W1.insert",
+      "scenario_key": "W1.insert",
+      "status": "OK",
+      "status_counts": {
+        "200": 20
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 1,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 1,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 1211,
+      "commit": "781dc7419b17d8904e3c6fe3c52a37630a4673de",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "ladder": [
+        {
+          "errors": 0,
+          "level": 1,
+          "median_ms": 0.299667,
+          "p95_ms": 0.490625,
+          "requests": 50,
+          "status_429": 0
+        },
+        {
+          "errors": 0,
+          "level": 4,
+          "median_ms": 2.0555835,
+          "p95_ms": 7.507,
+          "requests": 50,
+          "status_429": 0
+        },
+        {
+          "errors": 0,
+          "level": 8,
+          "median_ms": 2.846375,
+          "p95_ms": 28.132834,
+          "requests": 50,
+          "status_429": 0
+        },
+        {
+          "errors": 0,
+          "level": 16,
+          "median_ms": 3.0911875,
+          "p95_ms": 36.322458,
+          "requests": 50,
+          "status_429": 0
+        }
+      ],
+      "leg_id": "x1l-json-pipeline-c-r1-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        305
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 200
+      },
+      "p50_ms": 0.299667,
+      "p95_ms": 36.322458,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 204,
+      "raw_sha256": "1dd6c45d4648e796068c1cfb950e3d5c93f3c9c97cb1817d8a203aa23aa18f7c",
+      "rerun_index": 0,
+      "round": 1,
+      "samples": 200,
+      "scenario": "X1L.ladder",
+      "scenario_key": "X1L.ladder",
+      "status": "OK",
+      "status_counts": {
+        "200": 200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 15,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 15,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 1211,
+      "commit": "7e8a53d4ea39fd20a23f5e7f547baef972a8abf1",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "ladder": [
+        {
+          "errors": 0,
+          "level": 1,
+          "median_ms": 0.3069375,
+          "p95_ms": 4.636,
+          "requests": 50,
+          "status_429": 0
+        },
+        {
+          "errors": 0,
+          "level": 4,
+          "median_ms": 2.538354,
+          "p95_ms": 13.286208,
+          "requests": 50,
+          "status_429": 0
+        },
+        {
+          "errors": 0,
+          "level": 8,
+          "median_ms": 3.7062295,
+          "p95_ms": 20.740458,
+          "requests": 50,
+          "status_429": 0
+        },
+        {
+          "errors": 0,
+          "level": 16,
+          "median_ms": 6.118042,
+          "p95_ms": 25.658667,
+          "requests": 50,
+          "status_429": 0
+        }
+      ],
+      "leg_id": "x1l-json-pipeline-c-r2-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        305
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 200
+      },
+      "p50_ms": 0.3069375,
+      "p95_ms": 25.658667,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 204,
+      "raw_sha256": "53258b593cce74d7116bd23b3ab9b062fddd090c12ac17e277a4c26ba5a0500a",
+      "rerun_index": 0,
+      "round": 2,
+      "samples": 200,
+      "scenario": "X1L.ladder",
+      "scenario_key": "X1L.ladder",
+      "status": "OK",
+      "status_counts": {
+        "200": 200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 14,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 14,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 1211,
+      "commit": "5d02c1829b8ca9e6db59ac36598a031c54a61816",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "ladder": [
+        {
+          "errors": 0,
+          "level": 1,
+          "median_ms": 0.3072915,
+          "p95_ms": 7.112916,
+          "requests": 50,
+          "status_429": 0
+        },
+        {
+          "errors": 0,
+          "level": 4,
+          "median_ms": 2.0309585,
+          "p95_ms": 6.370375,
+          "requests": 50,
+          "status_429": 0
+        },
+        {
+          "errors": 0,
+          "level": 8,
+          "median_ms": 2.92625,
+          "p95_ms": 15.429083,
+          "requests": 50,
+          "status_429": 0
+        },
+        {
+          "errors": 0,
+          "level": 16,
+          "median_ms": 7.774229500000001,
+          "p95_ms": 24.975875,
+          "requests": 50,
+          "status_429": 0
+        }
+      ],
+      "leg_id": "x1l-json-pipeline-f-r1-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        305
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 200
+      },
+      "p50_ms": 0.3072915,
+      "p95_ms": 24.975875,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 204,
+      "raw_sha256": "e39382719222258e4d10420092f8f1b0aa1c75bee916d2fc8586ace18fc80fec",
+      "rerun_index": 0,
+      "round": 1,
+      "samples": 200,
+      "scenario": "X1L.ladder",
+      "scenario_key": "X1L.ladder",
+      "status": "OK",
+      "status_counts": {
+        "200": 200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 15,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 15,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 1211,
+      "commit": "7c696c23a9ce54e5d399916cca9e94e535fdbf53",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "ladder": [
+        {
+          "errors": 0,
+          "level": 1,
+          "median_ms": 0.2817915,
+          "p95_ms": 0.384541,
+          "requests": 50,
+          "status_429": 0
+        },
+        {
+          "errors": 0,
+          "level": 4,
+          "median_ms": 0.770125,
+          "p95_ms": 4.944,
+          "requests": 50,
+          "status_429": 0
+        },
+        {
+          "errors": 0,
+          "level": 8,
+          "median_ms": 4.615833,
+          "p95_ms": 18.643542,
+          "requests": 50,
+          "status_429": 0
+        },
+        {
+          "errors": 0,
+          "level": 16,
+          "median_ms": 12.5075205,
+          "p95_ms": 51.521167,
+          "requests": 50,
+          "status_429": 0
+        }
+      ],
+      "leg_id": "x1l-json-pipeline-f-r2-1",
+      "mask_spec_id": [
+        "r84-v9-mask-1"
+      ],
+      "masked_bytes": [
+        305
+      ],
+      "masked_sha_distinct": 1,
+      "notes": [],
+      "outcome_counts": {
+        "ok": 200
+      },
+      "p50_ms": 0.2817915,
+      "p95_ms": 51.521167,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 204,
+      "raw_sha256": "c1249c005ac5db760553544f25c41051d9a226b83fcbcdb04a50ebe4d9f1914d",
+      "rerun_index": 0,
+      "round": 2,
+      "samples": 200,
+      "scenario": "X1L.ladder",
+      "scenario_key": "X1L.ladder",
+      "status": "OK",
+      "status_counts": {
+        "200": 200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 16,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 16,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 12491,
+      "commit": "5a2252818f6391d954588a0fab912308988c22de",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "x1s-json-pipeline-c-r1-1",
+      "mask_spec_id": [],
+      "masked_bytes": null,
+      "masked_sha_distinct": null,
+      "notes": [],
+      "outcome_counts": {},
+      "p50_ms": 2.2537,
+      "p95_ms": 35.6175,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 4000,
+      "raw_sha256": "7307a329d66db71d9361d4a3fdc318803b5bc410089c5a52e084d2e49ad3e1c2",
+      "rerun_index": 0,
+      "round": 1,
+      "rows_value": null,
+      "samples": 3200,
+      "scenario": "X1S.c8-sustained",
+      "soak_calibration": {
+        "failures": 0,
+        "requests": 8
+      },
+      "soak_timed": {
+        "failures": 0,
+        "p50_ms": 2.2537,
+        "p95_ms": 35.6175,
+        "qps": 996.767,
+        "requests": 3200,
+        "status_counts": {
+          "200": 3200
+        }
+      },
+      "status": "OK",
+      "status_counts": {
+        "200": 3200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 8,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 8,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 12491,
+      "commit": "e427963a770ea13779fc86be344f2676ea0c0071",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "x1s-json-pipeline-c-r1-2",
+      "mask_spec_id": [],
+      "masked_bytes": null,
+      "masked_sha_distinct": null,
+      "notes": [],
+      "outcome_counts": {},
+      "p50_ms": 2.6465,
+      "p95_ms": 34.3675,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 4000,
+      "raw_sha256": "fce87413d1baa09763fe6815f11e23090e7981131e4d88d6bcf0c7fdb8f18c3e",
+      "rerun_index": 0,
+      "round": 1,
+      "rows_value": null,
+      "samples": 3200,
+      "scenario": "X1S.c8-sustained",
+      "soak_calibration": {
+        "failures": 0,
+        "requests": 8
+      },
+      "soak_timed": {
+        "failures": 0,
+        "p50_ms": 2.6465,
+        "p95_ms": 34.3675,
+        "qps": 959.582,
+        "requests": 3200,
+        "status_counts": {
+          "200": 3200
+        }
+      },
+      "status": "OK",
+      "status_counts": {
+        "200": 3200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 8,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 8,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 12491,
+      "commit": "24b07cf4ec2e1d201ab031da8215d815ade997b2",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 3,
+      "leg_id": "x1s-json-pipeline-c-r1-3",
+      "mask_spec_id": [],
+      "masked_bytes": null,
+      "masked_sha_distinct": null,
+      "notes": [],
+      "outcome_counts": {},
+      "p50_ms": 2.5181,
+      "p95_ms": 30.574,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 4000,
+      "raw_sha256": "5c5cad3eb85d0f4fb138e166412010b2dac96a551f5c4b28c3ce6ef4e61a3cee",
+      "rerun_index": 0,
+      "round": 1,
+      "rows_value": null,
+      "samples": 3200,
+      "scenario": "X1S.c8-sustained",
+      "soak_calibration": {
+        "failures": 0,
+        "requests": 8
+      },
+      "soak_timed": {
+        "failures": 0,
+        "p50_ms": 2.5181,
+        "p95_ms": 30.574,
+        "qps": 1135.561,
+        "requests": 3200,
+        "status_counts": {
+          "200": 3200
+        }
+      },
+      "status": "OK",
+      "status_counts": {
+        "200": 3200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 8,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 8,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 12491,
+      "commit": "3ddba5ab0d73e9ae9c1385b963eb0ec0754f050b",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 4,
+      "leg_id": "x1s-json-pipeline-c-r1-4",
+      "mask_spec_id": [],
+      "masked_bytes": null,
+      "masked_sha_distinct": null,
+      "notes": [],
+      "outcome_counts": {},
+      "p50_ms": 2.2311,
+      "p95_ms": 29.796,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 4000,
+      "raw_sha256": "5171166573f1766be3fcb180e4f34b586981f9ab3dab7ef8ebb6f4e59b9cca7a",
+      "rerun_index": 0,
+      "round": 1,
+      "rows_value": null,
+      "samples": 3200,
+      "scenario": "X1S.c8-sustained",
+      "soak_calibration": {
+        "failures": 0,
+        "requests": 8
+      },
+      "soak_timed": {
+        "failures": 0,
+        "p50_ms": 2.2311,
+        "p95_ms": 29.796,
+        "qps": 1249.828,
+        "requests": 3200,
+        "status_counts": {
+          "200": 3200
+        }
+      },
+      "status": "OK",
+      "status_counts": {
+        "200": 3200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 8,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 8,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 12491,
+      "commit": "b15cc98ae6c6853a86a1c65b8a9c690b2e2057b6",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "x1s-json-pipeline-c-r2-1",
+      "mask_spec_id": [],
+      "masked_bytes": null,
+      "masked_sha_distinct": null,
+      "notes": [],
+      "outcome_counts": {},
+      "p50_ms": 2.1858,
+      "p95_ms": 50.3526,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 4000,
+      "raw_sha256": "dfa4c59556ab87e3fe765c824c441a3730180fd99b0f59f0eaa7eb849f9c0d51",
+      "rerun_index": 0,
+      "round": 2,
+      "rows_value": null,
+      "samples": 3200,
+      "scenario": "X1S.c8-sustained",
+      "soak_calibration": {
+        "failures": 0,
+        "requests": 8
+      },
+      "soak_timed": {
+        "failures": 0,
+        "p50_ms": 2.1858,
+        "p95_ms": 50.3526,
+        "qps": 769.642,
+        "requests": 3200,
+        "status_counts": {
+          "200": 3200
+        }
+      },
+      "status": "OK",
+      "status_counts": {
+        "200": 3200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 8,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 8,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 12491,
+      "commit": "69b2ced49f7029266a5f5ec912cfdd9c9e09ef87",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "x1s-json-pipeline-c-r2-2",
+      "mask_spec_id": [],
+      "masked_bytes": null,
+      "masked_sha_distinct": null,
+      "notes": [],
+      "outcome_counts": {},
+      "p50_ms": 2.3662,
+      "p95_ms": 28.9021,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 4000,
+      "raw_sha256": "5fed505b36dc25b68ecb0fc324364fe458701ff243b6ff01525c6e444382046f",
+      "rerun_index": 0,
+      "round": 2,
+      "rows_value": null,
+      "samples": 3200,
+      "scenario": "X1S.c8-sustained",
+      "soak_calibration": {
+        "failures": 0,
+        "requests": 8
+      },
+      "soak_timed": {
+        "failures": 0,
+        "p50_ms": 2.3662,
+        "p95_ms": 28.9021,
+        "qps": 1225.604,
+        "requests": 3200,
+        "status_counts": {
+          "200": 3200
+        }
+      },
+      "status": "OK",
+      "status_counts": {
+        "200": 3200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 8,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 8,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 12491,
+      "commit": "3938327daa1f1f81f44bd659eaeb0d699952a784",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 3,
+      "leg_id": "x1s-json-pipeline-c-r2-3",
+      "mask_spec_id": [],
+      "masked_bytes": null,
+      "masked_sha_distinct": null,
+      "notes": [],
+      "outcome_counts": {},
+      "p50_ms": 2.4795,
+      "p95_ms": 30.6892,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 4000,
+      "raw_sha256": "3a80afa7c839868b625f7a7f18104c4c83d4e297a02b2e24eef9696488068294",
+      "rerun_index": 0,
+      "round": 2,
+      "rows_value": null,
+      "samples": 3200,
+      "scenario": "X1S.c8-sustained",
+      "soak_calibration": {
+        "failures": 0,
+        "requests": 8
+      },
+      "soak_timed": {
+        "failures": 0,
+        "p50_ms": 2.4795,
+        "p95_ms": 30.6892,
+        "qps": 1154.979,
+        "requests": 3200,
+        "status_counts": {
+          "200": 3200
+        }
+      },
+      "status": "OK",
+      "status_counts": {
+        "200": 3200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 8,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 8,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "C",
+      "audit_records": 12491,
+      "commit": "ecf93258ebca9d8990464c3b3a8001a9ae725fd8",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 4,
+      "leg_id": "x1s-json-pipeline-c-r2-4",
+      "mask_spec_id": [],
+      "masked_bytes": null,
+      "masked_sha_distinct": null,
+      "notes": [],
+      "outcome_counts": {},
+      "p50_ms": 2.9044,
+      "p95_ms": 34.1963,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 4000,
+      "raw_sha256": "a4312750a94d8fd32f0937a01ee37572154574aa15a5359d31088a499e8296e4",
+      "rerun_index": 0,
+      "round": 2,
+      "rows_value": null,
+      "samples": 3200,
+      "scenario": "X1S.c8-sustained",
+      "soak_calibration": {
+        "failures": 0,
+        "requests": 8
+      },
+      "soak_timed": {
+        "failures": 0,
+        "p50_ms": 2.9044,
+        "p95_ms": 34.1963,
+        "qps": 912.338,
+        "requests": 3200,
+        "status_counts": {
+          "200": 3200
+        }
+      },
+      "status": "OK",
+      "status_counts": {
+        "200": 3200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 8,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 8,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 12491,
+      "commit": "d99981d6d02acaa38ceac03a14d5a3df3b89dbe0",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "x1s-json-pipeline-f-r1-1",
+      "mask_spec_id": [],
+      "masked_bytes": null,
+      "masked_sha_distinct": null,
+      "notes": [],
+      "outcome_counts": {},
+      "p50_ms": 2.1589,
+      "p95_ms": 30.7372,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 4000,
+      "raw_sha256": "074c98dd999c107e59e370c5d8c28c6ae32efebd4dc584c56b74b387b68d7d6d",
+      "rerun_index": 0,
+      "round": 1,
+      "rows_value": null,
+      "samples": 3200,
+      "scenario": "X1S.c8-sustained",
+      "soak_calibration": {
+        "failures": 0,
+        "requests": 8
+      },
+      "soak_timed": {
+        "failures": 0,
+        "p50_ms": 2.1589,
+        "p95_ms": 30.7372,
+        "qps": 1251.187,
+        "requests": 3200,
+        "status_counts": {
+          "200": 3200
+        }
+      },
+      "status": "OK",
+      "status_counts": {
+        "200": 3200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 8,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 8,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 12491,
+      "commit": "5aae813bc79a1ed1d5d6bb4ee2b53c2f62bfbbc2",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "x1s-json-pipeline-f-r1-2",
+      "mask_spec_id": [],
+      "masked_bytes": null,
+      "masked_sha_distinct": null,
+      "notes": [],
+      "outcome_counts": {},
+      "p50_ms": 2.3468,
+      "p95_ms": 31.3958,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 4000,
+      "raw_sha256": "ffb84ff30596becb2417c7c39118c60c66d51e04ac345f34f63c7141a6bf911f",
+      "rerun_index": 0,
+      "round": 1,
+      "rows_value": null,
+      "samples": 3200,
+      "scenario": "X1S.c8-sustained",
+      "soak_calibration": {
+        "failures": 0,
+        "requests": 8
+      },
+      "soak_timed": {
+        "failures": 0,
+        "p50_ms": 2.3468,
+        "p95_ms": 31.3958,
+        "qps": 1122.657,
+        "requests": 3200,
+        "status_counts": {
+          "200": 3200
+        }
+      },
+      "status": "OK",
+      "status_counts": {
+        "200": 3200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 8,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 8,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 12491,
+      "commit": "98d9f90cf9f78432de7ed04dcf4857a65e6e80a7",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 3,
+      "leg_id": "x1s-json-pipeline-f-r1-3",
+      "mask_spec_id": [],
+      "masked_bytes": null,
+      "masked_sha_distinct": null,
+      "notes": [],
+      "outcome_counts": {},
+      "p50_ms": 2.299,
+      "p95_ms": 29.9699,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 4000,
+      "raw_sha256": "e701b7ff158a2647461d67fa5160b88b66b71979152c899d7ec42fc1cea6873c",
+      "rerun_index": 0,
+      "round": 1,
+      "rows_value": null,
+      "samples": 3200,
+      "scenario": "X1S.c8-sustained",
+      "soak_calibration": {
+        "failures": 0,
+        "requests": 8
+      },
+      "soak_timed": {
+        "failures": 0,
+        "p50_ms": 2.299,
+        "p95_ms": 29.9699,
+        "qps": 1141.186,
+        "requests": 3200,
+        "status_counts": {
+          "200": 3200
+        }
+      },
+      "status": "OK",
+      "status_counts": {
+        "200": 3200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 8,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 8,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 12491,
+      "commit": "5c19d3f16e49664538d61706af6735f9c8865230",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 4,
+      "leg_id": "x1s-json-pipeline-f-r1-4",
+      "mask_spec_id": [],
+      "masked_bytes": null,
+      "masked_sha_distinct": null,
+      "notes": [],
+      "outcome_counts": {},
+      "p50_ms": 2.6004,
+      "p95_ms": 29.9204,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 4000,
+      "raw_sha256": "aca8ca29470683d60b93f372343332d0dd4dc34a6a31640fa4fcb97bb651345f",
+      "rerun_index": 0,
+      "round": 1,
+      "rows_value": null,
+      "samples": 3200,
+      "scenario": "X1S.c8-sustained",
+      "soak_calibration": {
+        "failures": 0,
+        "requests": 8
+      },
+      "soak_timed": {
+        "failures": 0,
+        "p50_ms": 2.6004,
+        "p95_ms": 29.9204,
+        "qps": 1139.689,
+        "requests": 3200,
+        "status_counts": {
+          "200": 3200
+        }
+      },
+      "status": "OK",
+      "status_counts": {
+        "200": 3200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 8,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 8,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 12491,
+      "commit": "68860042141fabc86451a037d8d4b6097b4b5c4e",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 1,
+      "leg_id": "x1s-json-pipeline-f-r2-1",
+      "mask_spec_id": [],
+      "masked_bytes": null,
+      "masked_sha_distinct": null,
+      "notes": [],
+      "outcome_counts": {},
+      "p50_ms": 2.0728,
+      "p95_ms": 28.3934,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 4000,
+      "raw_sha256": "9fcb9eebb34571b3515574521e593dea1492f4d849a9e6553ee02067d0314be1",
+      "rerun_index": 0,
+      "round": 2,
+      "rows_value": null,
+      "samples": 3200,
+      "scenario": "X1S.c8-sustained",
+      "soak_calibration": {
+        "failures": 0,
+        "requests": 8
+      },
+      "soak_timed": {
+        "failures": 0,
+        "p50_ms": 2.0728,
+        "p95_ms": 28.3934,
+        "qps": 1312.575,
+        "requests": 3200,
+        "status_counts": {
+          "200": 3200
+        }
+      },
+      "status": "OK",
+      "status_counts": {
+        "200": 3200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 8,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 8,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 12491,
+      "commit": "95487091fba43bc28ccdb793153d46a8fe09d8c0",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 2,
+      "leg_id": "x1s-json-pipeline-f-r2-2",
+      "mask_spec_id": [],
+      "masked_bytes": null,
+      "masked_sha_distinct": null,
+      "notes": [],
+      "outcome_counts": {},
+      "p50_ms": 2.3546,
+      "p95_ms": 30.8072,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 4000,
+      "raw_sha256": "5de96510add1561d843398fac92e639d65e814bd0d34d4c59c26acb21ab37ae3",
+      "rerun_index": 0,
+      "round": 2,
+      "rows_value": null,
+      "samples": 3200,
+      "scenario": "X1S.c8-sustained",
+      "soak_calibration": {
+        "failures": 0,
+        "requests": 8
+      },
+      "soak_timed": {
+        "failures": 0,
+        "p50_ms": 2.3546,
+        "p95_ms": 30.8072,
+        "qps": 1140.988,
+        "requests": 3200,
+        "status_counts": {
+          "200": 3200
+        }
+      },
+      "status": "OK",
+      "status_counts": {
+        "200": 3200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 8,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 8,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 12491,
+      "commit": "6bc54f908a0312285d759af9fb96dc9fb51b350c",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 3,
+      "leg_id": "x1s-json-pipeline-f-r2-3",
+      "mask_spec_id": [],
+      "masked_bytes": null,
+      "masked_sha_distinct": null,
+      "notes": [],
+      "outcome_counts": {},
+      "p50_ms": 2.5012,
+      "p95_ms": 29.4832,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 4000,
+      "raw_sha256": "d8d5f23da607890a69577ca418dc750a2cc5a2d344471a1238f9c1aee387f5a5",
+      "rerun_index": 0,
+      "round": 2,
+      "rows_value": null,
+      "samples": 3200,
+      "scenario": "X1S.c8-sustained",
+      "soak_calibration": {
+        "failures": 0,
+        "requests": 8
+      },
+      "soak_timed": {
+        "failures": 0,
+        "p50_ms": 2.5012,
+        "p95_ms": 29.4832,
+        "qps": 1166.974,
+        "requests": 3200,
+        "status_counts": {
+          "200": 3200
+        }
+      },
+      "status": "OK",
+      "status_counts": {
+        "200": 3200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 8,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 8,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    },
+    {
+      "arm": "F",
+      "audit_records": 12491,
+      "commit": "f86172f3c91fa5cc81b1ce49871ad12d08e4ffc9",
+      "durability_source": "audit_file_v1",
+      "entry_bad": 0,
+      "index": 4,
+      "leg_id": "x1s-json-pipeline-f-r2-4",
+      "mask_spec_id": [],
+      "masked_bytes": null,
+      "masked_sha_distinct": null,
+      "notes": [],
+      "outcome_counts": {},
+      "p50_ms": 2.4716,
+      "p95_ms": 32.2,
+      "payload_probe_consistent": true,
+      "problems": [],
+      "protocol": "json-pipeline",
+      "raw_lines": 4000,
+      "raw_sha256": "5047576f3d7371e2de47bd4aecfd30b42725f72df9315349643eaac29a76b593",
+      "rerun_index": 0,
+      "round": 2,
+      "rows_value": null,
+      "samples": 3200,
+      "scenario": "X1S.c8-sustained",
+      "soak_calibration": {
+        "failures": 0,
+        "requests": 8
+      },
+      "soak_timed": {
+        "failures": 0,
+        "p50_ms": 2.4716,
+        "p95_ms": 32.2,
+        "qps": 1097.098,
+        "requests": 3200,
+        "status_counts": {
+          "200": 3200
+        }
+      },
+      "status": "OK",
+      "status_counts": {
+        "200": 3200
+      },
+      "zero_fields": {
+        "platform.active_permits": 0,
+        "platform.native.workers.worker-a.memory.peak_sessions": 8,
+        "platform.native.workers.worker-b.memory.peak_sessions": 0,
+        "platform.session_seats": 0,
+        "platform.unknown_held_permits": 0,
+        "workers.worker-a.result.memory.peak_sessions": 8,
+        "workers.worker-b.result.memory.peak_sessions": 0
+      }
+    }
+  ]
+}
