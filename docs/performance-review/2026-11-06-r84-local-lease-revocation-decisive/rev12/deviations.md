@@ -19,8 +19,8 @@
 
 若引用该差异，必须用更正后的归因：**90 B 来自 `G6.10–G6.13` 因 legs 不在 git worktree 内转
 `NP-INSTRUMENT`**，不是「proto7 缺 `design/`、`gate0/` 旁文件」，也不是 `G1.*`。
-本包的 `README.md` / `protocol.md` **没有**写入该数字（`grep -n '29,880' rev12/**` 零命中）；
-设计原文（只读）仍保留旧归因，rev12 不改其字节。
+本包的 `README.md` / `protocol.md` / `H-decisions.md` **没有**写入该数字；只有本文件在更正归因时
+引用它，设计原文（只读）第 3165 行仍保留旧归因，rev12 不改其字节。
 
 ## 3. 本包**未实现**的设计项（scope 边界，必须随任何引用一起读）
 
