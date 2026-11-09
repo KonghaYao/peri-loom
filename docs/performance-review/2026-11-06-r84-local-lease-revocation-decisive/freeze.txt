@@ -67,7 +67,11 @@ submit_orchestration=freeze.txt 的 freeze_commit 无法在自身内容中自指
   (B) 冻结记录提交：只把 freeze_commit=<A 的 40 位 sha> 追加到本段末尾
   rule_7 比较的是五个内容文件的 sha256（A 与 B 之间不变）；rule_4 的 ancestry 从 A 起成立；
   rule_5 用 A 的 committer time；git rev-parse <A>:freeze.txt 可解析（blob 为 A 的版本，B 只多一行 freeze_commit）
-  freeze_txt_blob_at_content_commit 与 freeze_txt_blob_final 由执行者在提交后写入下方的『提交编排核对』块
+  freeze_commit=0de49d9aa7ff5863ca2159becbd603f6364ea9fd
+freeze_tree=d6566d50d5ce741e204904eb9b2188edbc000c58
+freeze_txt_blob_at_content_commit=79e67490c3077ea49f36a5902a522ab554ffbce6
+freeze_txt_blob_final=<本次提交的 blob；见下方核对块>
+rule_7_note=五个内容文件的 sha256/行数/字节数在提交 A 与 B 之间不变；本行是两次提交之间唯一的新增内容
 
 =================================================================================
 二、证据提交（冻结后追加，rule_7 不对本段求值）
@@ -85,3 +89,9 @@ gate0_x1_runs=legs/_gate0-x1-run1、legs/_gate0-x1-run2（不计入 84 腿）；
 deviation_d_01=Gate 0 在构造探针（CP-CR2/CP-CR3/CP-CR4E）之前执行；阶段 B 必须在任何性能腿之前补齐构造探针，任一项 CONSTRUCTION_FAILED 即停止本轮
 deviation_d_02=Gate 0-X1 的第一次合格装载（attempt 2）未通过 repeat（|ln(1319.4/1111.9)|=0.1711>0.10），使用 1 次允许的重跑后通过（|ln|=0.0584）；两组数据与全部尝试均保留
 deviation_d_03=Gate 0 的每个栈未逐栈落盘资源门两项（只记录了窗口前后的两次采样 10.389/9.816 GiB 与 163/161 GiB）；阶段 B 的性能腿由 leglib 逐腿记录
+
+提交编排核对（提交后由执行者填写）
+content_commit=0de49d9aa7ff5863ca2159becbd603f6364ea9fd
+content_commit_tree=d6566d50d5ce741e204904eb9b2188edbc000c58
+freeze_txt_blob_at_content_commit=79e67490c3077ea49f36a5902a522ab554ffbce6
+freeze_txt_blob_final=pending（本段写入后由 git hash-object 现算并回填）
