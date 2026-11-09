@@ -368,7 +368,8 @@ def main(argv=None):
     # *evaluation inputs* identical while the *subject* becomes the rehearsal.
     for relative in ("criteria.json", "thresholds.json", "protocol.md", "r84-criteria-rev10.md",
                      "MANIFEST.sha256", "H-decisions.md", "README.md", "adversarial.md",
-                     "gate0.md", "EPOCH-TERMINATION-rev10.md", "freeze.json", "freeze.txt"):
+                     "gate0.md", "EPOCH-TERMINATION-rev10.md", "freeze.json", "freeze.txt",
+                     "replay-expectations.json"):
         source = ROOT / relative
         if source.is_file():
             shutil.copyfile(source, out / ROUND_DIR / relative)
@@ -654,6 +655,22 @@ def main(argv=None):
                            ("b1", ("_gate0-b1-run1", "_gate0-b1-run2", "_gate0-b1-run3"))):
         manifest = leglib.gate0_manifest([legs_dir / run for run in runs], scenario, True)
         write_json(out / ROUND_DIR / "gate0" / scenario / "manifest.json", manifest)
+    # the rehearsal carries its **own** pins: the three files this generator rewrites
+    # (the two Gate 0 manifests and the copied replay-expectations.json) are re-derived here,
+    # so G1.9 judges the rehearsal instead of reporting the package's identities as drift.
+    copied_pins_path = out / ROUND_DIR / "checks" / "check-pins.json"
+    if copied_pins_path.is_file():
+        copied_pins = json.loads(copied_pins_path.read_text())
+        for rel in ("gate0/x1/manifest.json", "gate0/b1/manifest.json",
+                    "replay-expectations.json"):
+            path = out / ROUND_DIR / rel
+            if path.is_file():
+                payload = path.read_bytes()
+                copied_pins.setdefault("frozen_files", {})[rel] = {
+                    "sha256": sha256_bytes(payload),
+                    "lines": len(payload.decode("utf-8").splitlines()),
+                    "bytes": len(payload)}
+        write_json(copied_pins_path, copied_pins)
 
     write_jsonl(legs_dir / "LEDGER.jsonl", ledger)
     # ``perf-results.json`` is produced by the **real** producer (``aggregate.write_documents``),
