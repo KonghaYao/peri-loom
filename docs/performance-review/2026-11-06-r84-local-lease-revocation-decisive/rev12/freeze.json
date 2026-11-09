@@ -7,9 +7,9 @@
   "epoch": "r84-rev12",
   "identity_frame": "package",
   "directory": "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev12",
-  "frozen_at_utc": "2026-11-09T16:01:16Z",
-  "freeze_commit": "91aa30fdaa871e510eef6e173f669e240c5dde70",
-  "package_commit": "2d3042462f39b6a08660982a1e18a719a9422757",
+  "frozen_at_utc": "2026-11-09T16:57:00Z",
+  "freeze_commit": "068b66e20100697aa5250fac876071bed7241121",
+  "package_commit": null,
   "freeze_tag_object": "absent",
   "frozen_before_any_leg_of_epoch": true,
   "frozen_before_any_r84_leg": false,
@@ -19,9 +19,9 @@
   "r84_rev12_measurement_legs_in_repo": 0,
   "identity_model": {
     "model": "content_commit + package_commit (no git tag)",
-    "content_commit": "91aa30fdaa871e510eef6e173f669e240c5dde70",
-    "package_commit": "2d3042462f39b6a08660982a1e18a719a9422757",
-    "freeze_tree": "f3c4aa2be81867e4856b5c3845685c33e34289d3",
+    "content_commit": "068b66e20100697aa5250fac876071bed7241121",
+    "package_commit": null,
+    "freeze_tree": "8dd8f19e24229258279644e832046fe356b8626e",
     "rule": "content_commit holds every frozen file except freeze.json, freeze.txt and MANIFEST.sha256; package_commit adds exactly those three",
     "self_check": "git diff --name-only content_commit..package_commit == the three paths",
     "freeze_tag_object": "absent"
@@ -29,13 +29,13 @@
   "identity": {
     "pins": {
       "path": "checks/check-pins.json",
-      "sha256": "4f4f83cefb8ec517a978f6138867878ecacd6dffda2e62c500d3b5dd9489588d",
+      "sha256": "b0e571323dd1f31d0fe0cb0cbee7142a97f783cf56153ebe46de83c640e45ccb",
       "lines": 555,
-      "bytes": 18385
+      "bytes": 18387
     },
     "manifest": {
       "path": "MANIFEST.sha256",
-      "sha256": "80e5aadd2fc0eaa462751ec75046628ddbf3ef40f0ccaa4315b28fedea43a610"
+      "sha256": "8afcfb3a99f24d2ec437882a0ad61742538bce3613198ee52723079f52e27fcf"
     },
     "package_commit_note": "package_commit 是**加入这三个身份文件**的提交；由于提交无法包含自身的 sha，freeze.json 随后在 finalize 提交里把该值写回并把 freeze.txt/MANIFEST 一并重算——finalize 提交的 sha 只记录在它的提交信息里。git diff --name-only content_commit..package_commit 仍然恰好是这三个路径。",
     "manifest_excludes": [
@@ -127,9 +127,9 @@
   },
   "checker": {
     "path": "checks/check.py",
-    "sha256": "8d2e528cec0246a951145de92025f12c252c8cf7cf56ee377ede8095cc26344a",
-    "lines": 8848,
-    "bytes": 460027,
+    "sha256": "ed2c1aeb1cb3b0f21ec038a6ac121839f4c9d9cc3cd46aec8ba626e7c609c8fa",
+    "lines": 9021,
+    "bytes": 470060,
     "second_impl": {
       "sha256": "591ff6443cf2fb839ba377efd410f3f6fd03da8d418558840410ec7c5d74e76f",
       "lines": 482,
@@ -196,7 +196,7 @@
       "legs": 84,
       "gates": "6/6 PASS",
       "np_instrument": 0,
-      "negative_controls": "17/17",
+      "negative_controls": "28/28",
       "dataset_manifest": "dry-run/dataset-manifest.txt",
       "note": "pre-freeze draft identity; the post-freeze replay is V9's job"
     },
@@ -209,7 +209,7 @@
   },
   "drivers": {
     "path": "legs/drivers.sha256",
-    "sha256": "c6d8f21697d86b16290eb915241e23d5de188f30f0506266a9af22cd8acdc666",
+    "sha256": "8c99e7d8df4de6f7fe7867e2773f44adb1fef54174f4868993e29b79236f1cc6",
     "source": {
       "repo": "/private/tmp/r84-construction/wt",
       "branch": "round/r84-construction",
