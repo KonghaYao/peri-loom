@@ -1,0 +1,610 @@
+#!/usr/bin/env python3
+"""Run one R83 performance leg (one scenario x one protocol x one arm x one round).
+
+Frozen procedure: docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/
+protocol.md sections 4-8. Every leg gets a brand-new run directory (hence a brand-new
+local volume), a re-seed of the frozen fixture, a warm-up outside the metrics window,
+one timed pass at the frozen sample size, before/after metric snapshots, and a clean
+SIGTERM stop.
+
+Nothing here changes a threshold, a sample size or the frozen leg order.
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import io
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import time
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[4] / "scripts" / "perf-reliability"))
+
+import leglib  # noqa: E402
+from issue28 import run as harness_run  # noqa: E402
+from issue28.contract import build_scenarios  # noqa: E402
+from issue28.fixture import MetricsApi, discover  # noqa: E402
+from issue28.hrana import (  # noqa: E402
+    FatalTransportError,
+    HranaClient,
+    HranaError,
+    Target,
+    parse_cursor_json,
+)
+from issue28.runner import Runner  # noqa: E402
+
+# r84 frozen ids -> timed samples per leg (criteria.json scenarios + thresholds.json
+# derived_limits.timed_samples_per_leg).  X1S.c8-sustained is driven by the sustained
+# driver (8 clients x 500 requests, 100 warm-up + 400 timed per client).
+SAMPLES = {
+    ("F1.select-1", "json-pipeline"): 125,
+    ("F1.select-1", "protobuf-pipeline"): 125,
+    ("L1.list-20", "json-pipeline"): 125,
+    ("B1.batch-20", "json-pipeline"): 60,
+    ("H1.content-20mb", "json-cursor"): 20,
+    ("W1.insert", "json-pipeline"): 20,
+    ("X1L.ladder", "json-pipeline"): 50,
+    ("X1S.c8-sustained", "json-pipeline"): 500,
+}
+# frozen r84 id -> harness (scripts/perf-reliability/issue28) scenario key
+HARNESS_ALIAS = {"X1L.ladder": "X1.concurrency", "X1S.c8-sustained": "SOAK.c8"}
+SCENARIO_ORDER = ["F1.select-1", "L1.list-20", "B1.batch-20", "H1.content-20mb",
+                  "X1L.ladder", "W1.insert", "X1S.c8-sustained"]
+RUNS_FROM = {
+    "F1.select-1": 1, "L1.list-20": 1, "B1.batch-20": 1, "H1.content-20mb": 1,
+    "X1L.ladder": 4, "W1.insert": 1, "X1S.c8-sustained": 1,
+}
+MASK = re.compile(rb'"query_duration_ms":[-0-9eE+.\s]+')
+MASK_BATON = re.compile(rb'"baton":"[^"\\]*"')
+MASK_ROWID = re.compile(rb'"last_insert_rowid":[-0-9]+')
+X1_LINE = re.compile(
+    r"X1 concurrency=\s*(\d+)\s+n=(\d+)/(\d+)\s+elapsed=([0-9.]+)ms\s+"
+    r"p50=([0-9.]+)ms\s+p95=([0-9.]+)ms\s+p99=([0-9.]+)ms\s+429=(\d+)")
+
+
+class Tee:
+    def __init__(self, real):
+        self.real = real
+        self.buffer = io.StringIO()
+
+    def write(self, text):
+        self.real.write(text)
+        self.buffer.write(text)
+
+    def flush(self):
+        self.real.flush()
+
+
+def mask_duration(body: bytes) -> bytes:
+    """Mask the three fields that legitimately vary between identical requests."""
+    body = MASK.sub(b'"query_duration_ms":0', body)
+    body = MASK_BATON.sub(b'"baton":"<MASKED>"', body)
+    return MASK_ROWID.sub(b'"last_insert_rowid":0', body)
+
+
+def payload_probe(scenario: str, protocol: str, target, fixture, client: HranaClient,
+                  samples: int = 3) -> dict:
+    """Cross-arm byte invariant: same response shape, `query_duration_ms` masked."""
+    spec = next((item for item in build_scenarios(fixture) if item.key == scenario), None)
+    out = []
+    table = "issue28_probe_table"
+
+    def run_pipeline(sql_text, args_value, rows=True, batch=1):
+        requests = [{"type": "execute", "sql": sql_text, "want_rows": rows,
+                     "args": list(args_value)} for _ in range(batch)]
+        requests.append({"type": "close"})
+        return client.pipeline_json(requests)
+
+    for _ in range(samples):
+        try:
+            if harness_scenario == "W1.insert":
+                # Same starting state for every sample, otherwise last_insert_rowid moves.
+                run_pipeline('DROP TABLE IF EXISTS "%s"' % table, (), rows=False)
+                run_pipeline('CREATE TABLE "%s" (payload TEXT)' % table, (), rows=False)
+                sql, args, batch = ('INSERT INTO "%s" (payload) VALUES (\'issue28\')' % table,
+                                    (), 1)
+            elif harness_scenario == "B1.batch-20":
+                sql, args, batch = spec.sql, spec.args, 20
+            elif harness_scenario == "SOAK.c8":
+                # the sustained driver's request is the implicit-open F1 pipeline
+                sql, args, batch = "SELECT 1", (), 1
+            else:
+                sql, args, batch = spec.sql, spec.args, 1
+            if protocol == "json-cursor":
+                raw = client.cursor_json(sql, args=args, want_rows=True)
+                body = raw.body
+                if raw.status == 200:
+                    reply = parse_cursor_json(body)
+                    client.close_cursor(reply.baton, "json")
+            elif protocol == "protobuf-pipeline":
+                raw = client.pipeline_protobuf([{"type": "execute", "sql": sql,
+                                                 "want_rows": True, "args": list(args)},
+                                                {"type": "close"}])
+                body = raw.body
+            else:
+                raw = run_pipeline(sql, args, batch=batch)
+                body = raw.body
+            if protocol == "protobuf-pipeline":
+                masked = len(body).to_bytes(8, "big") + body
+            else:
+                masked = mask_duration(body)
+            out.append({"status": raw.status, "bytes": len(body),
+                        "masked_sha256": leglib.sha256_bytes(masked)})
+        except Exception as error:  # noqa: BLE001 - a probe failure is evidence
+            out.append({"status": None, "error": type(error).__name__})
+            break
+    if harness_scenario == "W1.insert":
+        try:
+            run_pipeline('DROP TABLE IF EXISTS "%s"' % table, (), rows=False)
+        except Exception:  # noqa: BLE001 - best effort cleanup
+            pass
+    return {"samples": out,
+            "distinct_masked": sorted({item.get("masked_sha256") for item in out
+                                       if item.get("masked_sha256")}),
+            "statuses": sorted({item.get("status") for item in out})}
+
+
+def snapshot(stack: leglib.Stack) -> dict:
+    metrics = stack.metrics()
+    result = metrics.get("result") or {}
+    worker = {name: stack.worker_metrics(name).get("result") for name in stack.worker_control}
+    return {
+        "utc": leglib.now_utc(),
+        "http_status": metrics.get("status"),
+        "error": metrics.get("error"),
+        "platform": result,
+        "workers": worker,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--scenario", required=True)
+    parser.add_argument("--protocol", required=True)
+    parser.add_argument("--arm", required=True, choices=("A", "C", "F"))
+    parser.add_argument("--round", type=int, required=True, choices=(1, 2))
+    parser.add_argument("--leg-index", type=int, required=True,
+                        help="1-based index inside the frozen arm order of that round")
+    parser.add_argument("--port", type=int, required=True)
+    parser.add_argument("--rerun-index", type=int, default=0)
+    parser.add_argument("--note", default="")
+    parser.add_argument("--scratch", action="store_true",
+                        help="plumbing smoke only: write outside the evidence tree, "
+                             "never a measurement leg")
+    arguments = parser.parse_args()
+
+    scenario, protocol, arm = arguments.scenario, arguments.protocol, arguments.arm
+    if (scenario, protocol) not in SAMPLES:
+        raise SystemExit("unsupported scenario/protocol: %s %s" % (scenario, protocol))
+    samples = SAMPLES[(scenario, protocol)]
+    harness_scenario = HARNESS_ALIAS.get(scenario, scenario)
+    slug = "%s-%s-%s-r%d-%d" % (scenario.split(".")[0].lower(), protocol, arm,
+                                arguments.round, arguments.leg_index)
+    if arguments.rerun_index:
+        slug += "-rerun%d" % arguments.rerun_index
+    leg_dir = leglib.LEGS / slug
+    run_dir = leglib.RUNS / ("perf-" + slug)
+    if arguments.scratch:
+        leg_dir = leglib.WORK / "scratch" / slug
+        run_dir = leglib.RUNS / ("scratch-" + slug)
+    if leg_dir.exists():
+        raise SystemExit("leg directory already exists: %s" % leg_dir)
+
+    started = leglib.now_utc()
+    platform_sha_start = leglib.sha256_file(leglib.PLATFORM)
+    worker_sha_start = leglib.sha256_file(leglib.WORKER_CAND)
+    launcher_sha = leglib.sha256_file(leglib.DEV_PY)
+    fixture_sha = leglib.sha256_file(leglib.SEED_FIXTURE)
+    host = {"uname_srm": leglib.uname_srm(), "load_avg": leglib.load_average(),
+            "disk_free_gb": leglib.disk_free_gb(), "memory": leglib.memory_facts()}
+
+    preflight = {
+        "port": arguments.port,
+        "port_listening_before": leglib.port_listening(arguments.port),
+        "run_dir_exists": run_dir.exists(),
+        "leg_dir_exists": leg_dir.exists(),
+        "platform_sha256": platform_sha_start,
+        "platform_sha256_frozen": leglib.SHA_PLATFORM,
+        "worker_sha256": worker_sha_start,
+        "worker_sha256_frozen": leglib.SHA_WORKER_CAND,
+        "launcher_sha256": launcher_sha,
+        "fixture_sha256": fixture_sha,
+        "fixture_sha256_frozen": leglib.SHA_FIXTURE,
+        "head": leglib.git("rev-parse", "HEAD"),
+        "prototypes_diff_vs_5f811433": leglib.git("diff", "--stat", leglib.PRE_BASE_COMMIT,
+                                                  "HEAD", "--", "prototypes/"),
+        "prototypes_diff_vs_head": leglib.git("diff", "--stat", "HEAD", "--", "prototypes/"),
+    }
+    if (preflight["port_listening_before"] or preflight["run_dir_exists"]
+            or preflight["leg_dir_exists"]):
+        raise SystemExit("preflight failed: %s" % json.dumps(preflight, ensure_ascii=False))
+    if platform_sha_start != leglib.SHA_PLATFORM or worker_sha_start != leglib.SHA_WORKER_CAND:
+        raise SystemExit("binary sha mismatch: %s" % json.dumps(preflight, ensure_ascii=False))
+    if launcher_sha != leglib.SHA_DEV_PY:
+        raise SystemExit("launcher sha mismatch: %s != %s" % (launcher_sha, leglib.SHA_DEV_PY))
+
+    leg_dir.mkdir(parents=True, exist_ok=True)
+    document = {
+        "leg_id": slug, "scenario": scenario, "protocol": protocol, "arm": arm,
+        "round": arguments.round, "leg_index": arguments.leg_index,
+        "rerun_index": arguments.rerun_index, "note": arguments.note,
+        "kind": "performance-leg", "measurement_leg": True,
+        "start_utc": started, "host": host, "preflight": preflight,
+        "frozen_samples_timed": samples,
+        "arm_env_injected": leglib.arm_environment(arm),
+        "stamp": leglib.frozen_identity(),
+        "quote_command_reference": "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/protocol.md",
+    }
+    stack = leglib.Stack(label=slug, run_dir=run_dir, port=arguments.port,
+                         env_extra=leglib.arm_environment(arm))
+    void = []
+    fail = []
+    try:
+        if not stack.launch():
+            document["launch_failed"] = True
+            void.append("launch_failed")
+            raise RuntimeError("stack did not become ready")
+        document["launch"] = stack.document["launch"]
+
+        observed = stack.worker_environ()
+        environ_check = leglib.check_worker_environ(arm, observed)
+        document["worker_environ_observed"] = environ_check
+        if not environ_check["ok"]:
+            void.append("worker_environ_mismatch")
+
+        # void_conditions[7]: no throughput-changing observer may be on in the window.
+        observer_names = ("PERI_DIAG_SLOW", "PERI_DIAG_DIR", "PERI_DIAG_GROUP_PHASE",
+                          "PERI_DIAG_RPC_LINK", "PERI_NATIVE_GATE_TRACE",
+                          "PERI_DURABILITY_OBSERVER", "PERI_REQUEST_READ_TRACE",
+                          "PERI_ADMISSION_TRACE", "PERI_WORK_METRICS")
+        process_env = {name: leglib.ps_environ(pid) for name, pid in stack.pids.items()}
+        observers = {}
+        observed_switches = {}
+        for name, environ in process_env.items():
+            seen = {key: environ.get(key) for key in observer_names if key in environ}
+            if seen:
+                observed_switches[name] = seen
+            enabled = {key: value for key, value in seen.items()
+                       if value not in ("0", "", "false", "False")}
+            if enabled:
+                observers[name] = enabled
+        document["observer_check"] = {"enabled": observers, "clean": not observers,
+                                      "observed_switches": observed_switches,
+                                      "launcher_sql_open_observer": False}
+        if observers:
+            void.append("observer_enabled")
+
+        seed = stack.seed()
+        document["seed"] = seed
+        if seed["exit_code"] != 0:
+            void.append("seed_failed")
+            raise RuntimeError("seed failed: %r" % seed)
+
+        target = Target.from_file(run_dir / "connection.json")
+        fixture = discover(target)
+        document["fixture"] = fixture.as_record()
+        if not fixture.complete:
+            void.append("fixture_incomplete")
+        metrics_api = MetricsApi(target)
+        scenarios = build_scenarios(fixture)
+
+        def selected(kind_levels=None, concurrency_requests=None):
+            spec = next(item for item in scenarios if item.key == harness_scenario)
+            protocols = tuple(item for item in spec.protocols if item.name == protocol)
+            spec = harness_run._with_protocols(spec, protocols)
+            if kind_levels is not None:
+                from dataclasses import replace
+                spec = replace(spec, concurrency_levels=kind_levels)
+            return spec
+
+        # --- warm-up (outside both metric snapshots) -------------------------
+        warmup_started = time.perf_counter()
+        if harness_scenario == "SOAK.c8":
+            pass  # the sustained driver owns its 4 warm-up blocks (100/client)
+        elif harness_scenario == "X1.concurrency":
+            for level in (1, 4, 8, 16):
+                runner = Runner(target=target, fixture=fixture,
+                                scenarios=[selected((level,), 10)],
+                                rounds=1, warmup=0, samples=1, metrics=metrics_api,
+                                concurrency_requests=10)
+                runner.run()
+        else:
+            runner = Runner(target=target, fixture=fixture, scenarios=[selected()],
+                            rounds=1, warmup=0, samples=1, metrics=metrics_api,
+                            concurrency_requests=50)
+            runner.run()
+        document["warmup_seconds"] = round(time.perf_counter() - warmup_started, 2)
+
+        # --- before snapshot -------------------------------------------------
+        document["metrics_before"] = snapshot(stack)
+
+        # --- timed pass ------------------------------------------------------
+        timed_started = time.perf_counter()
+        if harness_scenario == "SOAK.c8":
+            soak_out = leg_dir / "soak"
+            command = [sys.executable,
+                       str(leglib.WT / "docs/performance-review/2026-11-05-r72-deferred-close-default-ab/"
+                                      "sustained_c8_driver.py"),
+                       "--connection-file", str(run_dir / "connection.json"),
+                       "--out", str(soak_out), "--leg", slug]
+            completed = subprocess.run(command, capture_output=True, text=True, timeout=900)
+            (leg_dir / "soak-driver.log").write_text(
+                "exit=%d\n--- stdout ---\n%s\n--- stderr ---\n%s\n"
+                % (completed.returncode, completed.stdout, completed.stderr))
+            document["soak"] = {"exit_code": completed.returncode,
+                                "summary": json.loads((soak_out / "summary.json").read_text())
+                                if (soak_out / "summary.json").exists() else None}
+            raw_path = soak_out / "raw.jsonl"
+            if raw_path.exists() and document["soak"]["summary"]:
+                timed_blocks = {block["block"] for block in
+                                document["soak"]["summary"]["blocks"] if not block["warmup"]}
+                sizes = set()
+                bad_rows = 0
+                timed_records = 0
+                for line in raw_path.read_text().splitlines():
+                    if not line.strip():
+                        continue
+                    record = json.loads(line)
+                    if record.get("block") not in timed_blocks:
+                        continue
+                    timed_records += 1
+                    sizes.add(record.get("bytes"))
+                    if not record.get("ok"):
+                        bad_rows += 1
+                document["soak"]["byte_probe"] = {
+                    "timed_records": timed_records,
+                    "distinct_bytes": sorted(size for size in sizes if size is not None),
+                    "not_ok": bad_rows,
+                }
+            result = None
+        elif harness_scenario == "X1.concurrency":
+            merged = None
+            per_level = []
+            for index, level in enumerate((1, 4, 8, 16)):
+                if index:
+                    time.sleep(2.0)  # frozen inter-level pacing: >= 2 s
+                runner = Runner(target=target, fixture=fixture,
+                                scenarios=[selected((level,), 50)],
+                                rounds=1, warmup=0, samples=50, metrics=metrics_api,
+                                concurrency_requests=50)
+                tee = Tee(sys.stderr)
+                with contextlib.redirect_stderr(tee):
+                    piece = runner.run()
+                parsed = {}
+                for match in X1_LINE.finditer(tee.buffer.getvalue()):
+                    parsed[int(match.group(1))] = {
+                        "n": int(match.group(2)), "planned": int(match.group(3)),
+                        "elapsed_ms": float(match.group(4)), "p50_ms": float(match.group(5)),
+                        "p95_ms": float(match.group(6)), "p99_ms": float(match.group(7)),
+                        "status_429": int(match.group(8)),
+                    }
+                record = parsed.get(level) or {}
+                if record.get("n") and record.get("elapsed_ms"):
+                    record["qps"] = round(1000.0 * record["n"] / record["elapsed_ms"], 3)
+                per_level.append({"level": level, "measurements": len(piece.measurements),
+                                  "harness_line": record,
+                                  "warnings": piece.warnings, "fatal": piece.fatal})
+                if merged is None:
+                    merged = piece
+                else:
+                    merged.measurements.extend(piece.measurements)
+                    merged.concurrency.extend(piece.concurrency)
+                    merged.warnings.extend(piece.warnings)
+                    merged.fatal = merged.fatal or piece.fatal
+            result = merged
+            document["x1_levels"] = per_level
+        else:
+            runner = Runner(target=target, fixture=fixture, scenarios=[selected()],
+                            rounds=1, warmup=0, samples=samples, metrics=metrics_api,
+                            concurrency_requests=50)
+            result = runner.run()
+        document["timed_seconds"] = round(time.perf_counter() - timed_started, 2)
+
+        if result is not None:
+            harness_run._write_raw(result, leg_dir / "raw.jsonl")
+            rows = harness_run.summarize(result, [selected()], fixture)
+            concurrency = harness_run.concurrency_summary(result)
+            metadata = {"platform_label": "native-local",
+                        "py": sys.version.split()[0], "head": leglib.git("rev-parse", "HEAD"),
+                        "samples": samples, "warmup": 0, "rounds": 1}
+            document["harness"] = {
+                "rows": [row.as_record() for row in rows],
+                "concurrency": concurrency,
+                "warnings": result.warnings, "fatal": result.fatal,
+            }
+            (leg_dir / "summary.json").write_text(json.dumps(
+                {"metadata": metadata, "fixture": fixture.as_record(),
+                 "rows": [row.as_record() for row in rows], "concurrency": concurrency,
+                 "warnings": result.warnings, "fatal": result.fatal},
+                ensure_ascii=False, indent=2) + "\n")
+            (leg_dir / "summary.md").write_text(
+                harness_run.render_markdown(rows, concurrency, fixture, metadata,
+                                            result.warnings, result.fatal))
+
+        # --- byte-shape invariant probe (outside the timed window) ----------
+        try:
+            probe_client = HranaClient(target, timeout=120.0)
+            try:
+                document["payload_probe"] = payload_probe(scenario, protocol, target,
+                                                          fixture, probe_client)
+            finally:
+                probe_client.close()
+        except Exception as error:  # noqa: BLE001 - recorded, not fatal
+            document["payload_probe"] = {"error": "%s: %s" % (type(error).__name__, error)}
+
+        # --- after snapshot --------------------------------------------------
+        if harness_scenario == "SOAK.c8":
+            time.sleep(1.0)
+        else:
+            drained = 0
+            while drained < 20:
+                snap = stack.metrics().get("result") or {}
+                if (int(snap.get("session_seats") or 0) == 0
+                        and int(snap.get("active_permits") or 0) == 0):
+                    break
+                drained += 1
+                time.sleep(0.25)
+        document["metrics_after"] = snapshot(stack)
+
+        # --- invariants from the harness records -----------------------------
+        if result is not None:
+            timed = [item for item in result.timed]
+            document["samples_timed"] = len(timed)
+            statuses = {}
+            outcomes = {}
+            for item in timed:
+                statuses[str(item.status)] = statuses.get(str(item.status), 0) + 1
+                outcomes[item.outcome] = outcomes.get(item.outcome, 0) + 1
+            document["status_counts"] = statuses
+            document["outcome_counts"] = outcomes
+            if any(item.status == 429 for item in timed):
+                void.append("http_429")
+            if any(item.outcome == "expected_limit" for item in timed):
+                void.append("quota_rejection")
+            if any(item.error_code in ("quota_exceeded", "session_limit",
+                                       "concurrency_limit") for item in timed):
+                void.append("quota_rejection")
+            if any(item.status >= 500 or item.outcome in ("outcome_unknown", "transport_error",
+                                                          "http_error", "decode_error")
+                   for item in timed):
+                fail.append("5xx_or_unknown_or_transport")
+            if any(item.error_code == "session_moved" or "session_moved" in (item.detail or "")
+                   for item in timed):
+                void.append("session_moved")
+            if any(item.status == 409 for item in timed):
+                void.append("http_409")
+            if harness_scenario == "L1.list-20" and any(item.rows != fixture.list_threads
+                                                for item in timed):
+                void.append("row_count_mismatch")
+        else:
+            soak = document.get("soak") or {}
+            summary = soak.get("summary") or {}
+            timed_block = summary.get("timed") or {}
+            document["samples_timed"] = int(timed_block.get("requests") or 0)
+            codes = (timed_block.get("error_codes") or {})
+            statuses = {str(k): v for k, v in (timed_block.get("status_counts") or {}).items()}
+            document["status_counts"] = statuses
+            document["outcome_counts"] = codes
+            # The sustained driver populates error_codes with the Hrana error code or a
+            # synthetic http_/decode/row_count marker; the R72 collector is not used here.
+            if any(int(v) for k, v in statuses.items() if k == "429"):
+                void.append("http_429")
+            if any("quota" in str(key) for key in codes):
+                void.append("quota_rejection")
+            if any(str(key).startswith("http_5") for key in codes):
+                fail.append("5xx")
+            if "outcome_unknown" in codes:
+                fail.append("outcome_unknown")
+            if int(timed_block.get("failures") or 0):
+                fail.append("soak_request_failures")
+            if (soak.get("summary") or {}).get("worker_errors"):
+                fail.append("soak_worker_errors")
+            if soak.get("exit_code") not in (0, None):
+                fail.append("soak_driver_exit")
+    except Exception as error:  # noqa: BLE001 - keep partial evidence and stop the stack
+        document["exception"] = "%s: %s" % (type(error).__name__, error)
+        if "seed_failed" not in void and "launch_failed" not in void:
+            fail.append("harness_exception")
+    finally:
+        document["stop"] = stack.stop()
+        document["launcher_stop"] = stack.launcher_stop_record()
+        try:
+            document["audit_chain"] = leglib.audit_chain(run_dir)
+        except Exception as error:  # noqa: BLE001
+            document["audit_chain"] = {"error": "%s: %s" % (type(error).__name__, error)}
+        document["end_utc"] = leglib.now_utc()
+        document["platform_sha256_end"] = leglib.sha256_file(leglib.PLATFORM)
+        document["worker_sha256_end"] = leglib.sha256_file(leglib.WORKER_CAND)
+        document["platform_sha256_start"] = platform_sha_start
+        document["worker_sha256_start"] = worker_sha_start
+
+        stop_ok = (document["stop"].get("exit_code") == 0
+                   and document["launcher_stop"].get("outcome") == "clean"
+                   and document["launcher_stop"].get("reason") == "terminal_proof_written"
+                   and document["launcher_stop"].get("unresolved_operations") is False)
+        document["stop_clean"] = stop_ok
+        if not stop_ok:
+            void.append("launcher_stop_not_clean")
+        if document["launcher_stop"].get("hmac_verified") is not True:
+            void.append("launcher_stop_unverified")
+        chain = document["audit_chain"]
+        if not chain.get("head_equals_tail"):
+            fail.append("audit_chain_discontinuous")
+        if (document["platform_sha256_end"] != platform_sha_start
+                or document["worker_sha256_end"] != worker_sha_start):
+            void.append("binary_sha_changed")
+        if leglib.disk_free_gb() < 8.0:
+            document["disk_low_at_end"] = True
+
+        document["void_reasons"] = sorted(set(void))
+        document["fail_reasons"] = sorted(set(fail))
+        document["void"] = document["void_reasons"][0] if document["void_reasons"] else None
+        if document["void_reasons"]:
+            document["status"] = "VOID"
+        elif document["fail_reasons"]:
+            document["status"] = "FAIL"
+        else:
+            document["status"] = "OK"
+
+        leglib.write_json(leg_dir / "meta.json", document)
+        leglib.write_json(leg_dir / "metrics.json",
+                          {"before": document.get("metrics_before"),
+                           "after": document.get("metrics_after")})
+        (leg_dir / "leg.txt").write_text("\n".join([
+            "leg_id: %s" % slug,
+            "scenario: %s" % scenario,
+            "protocol: %s" % protocol,
+            "arm: %s" % arm,
+            "round: %d" % arguments.round,
+            "start_utc: %s" % started,
+            "end_utc: %s" % document["end_utc"],
+            "uname_srm: %s" % host["uname_srm"],
+            "load_avg: %s" % host["load_avg"],
+            "disk_free_gb: %s" % host["disk_free_gb"],
+            "memory_free_gib_strict: %s" % host["memory"]["free_gib_strict"],
+            "memory_reclaimable_gib_with_inactive: %s"
+            % host["memory"]["reclaimable_gib_with_inactive"],
+            "platform_sha256_start: %s" % platform_sha_start,
+            "platform_sha256_end: %s" % document["platform_sha256_end"],
+            "worker_sha256_start: %s" % worker_sha_start,
+            "worker_sha256_end: %s" % document["worker_sha256_end"],
+            "launcher_sha256: %s" % launcher_sha,
+            "fixture_sha256: %s" % fixture_sha,
+            "image_digest: native-local (%s)" % host["uname_srm"],
+            "quotas: %s" % json.dumps((document.get("fixture") or {}).get("quotas") or {}),
+            "arm_env_injected: %s" % json.dumps(leglib.arm_environment(arm)),
+            "worker_environ_observed: %s" % json.dumps(
+                document.get("worker_environ_observed") or {}),
+            "observer_check: %s" % json.dumps(document.get("observer_check") or {}),
+            "durability_source: %s"
+            % (((document.get("metrics_after") or {}).get("platform") or {}).get("audit")
+               or {}).get("durability_source"),
+            "samples_timed: %s" % document.get("samples_timed"),
+            "port: %d" % arguments.port,
+            "run_dir: %s" % run_dir,
+            "void: %s" % document["void"],
+            "fail_reasons: %s" % document["fail_reasons"],
+            "criteria_sha256: %s" % (document["stamp"]["criteria_sha256"]),
+            "criteria_commit: %s" % (document["stamp"]["criteria_commit"]),
+            "freeze_tree: %s" % (document["stamp"]["freeze_tree"]),
+            "protocol_sha256: %s" % (document["stamp"]["protocol_sha256"]),
+            "freeze_tag_object: %s" % (document["stamp"]["freeze_tag_object"]),
+            "rerun_index: %d" % arguments.rerun_index,
+            "status: %s" % document["status"],
+            "",
+        ]))
+    print(json.dumps({"leg": slug, "status": document.get("status"),
+                      "samples_timed": document.get("samples_timed"),
+                      "void": document.get("void_reasons"),
+                      "fail": document.get("fail_reasons"),
+                      "stop_clean": document.get("stop_clean")}, ensure_ascii=False))
+    return 0 if document.get("status") == "OK" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

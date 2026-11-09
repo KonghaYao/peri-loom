@@ -1,0 +1,81 @@
+{
+  "id": "gate0-x1-run2",
+  "label": "g0-x1-run2",
+  "started_utc": "2026-11-09T02:43:50Z",
+  "run_dir": "/private/tmp/r84-stageA-exec/runs/g0-x1-run2",
+  "port": 25084,
+  "out_dir": "/private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/_gate0-x1-run2",
+  "arm": "C",
+  "arm_env": {
+    "PERI_LEASE_REVALIDATE_INTERVAL_MS": "0",
+    "PERI_HRANA_EXPERIMENTAL": "1",
+    "PERI_SESSION_VALIDATION_LOCAL": "<unset>"
+  },
+  "stack": {
+    "gateway": "http://127.0.0.1:25084",
+    "authority": "http://127.0.0.1:61894/",
+    "workers": {
+      "worker-a": "http://127.0.0.1:61896",
+      "worker-b": "http://127.0.0.1:61897"
+    },
+    "pids": {
+      "authority": 85811,
+      "platform": 85812,
+      "worker-a": 85813,
+      "worker-b": 85814
+    }
+  },
+  "binaries": {
+    "worker_sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+    "platform_sha256": "a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560",
+    "dev_py_sha256": "10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793"
+  },
+  "worker_environ": {
+    "authority": null,
+    "platform": null,
+    "worker-a": "0",
+    "worker-b": "0"
+  },
+  "seed": {
+    "exit_code": 0,
+    "stdout_tail": [
+      "verify threads=201 messages=8625 chars=20177069 focus=8625"
+    ],
+    "stderr_tail": [
+      "inserted 8620/8625 messages",
+      "inserted 8625/8625 messages"
+    ]
+  },
+  "driver": {
+    "command": [
+      "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "/private/tmp/r84-construction/wt/docs/performance-review/2026-11-05-r72-deferred-close-default-ab/sustained_c8_driver.py",
+      "<connection>",
+      "--out",
+      "/private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/_gate0-x1-run2",
+      "--leg",
+      "g0-x1-run2"
+    ],
+    "exit_code": 0,
+    "seconds": 30.09,
+    "stdout_tail": [
+      "block 18 timed n=200 225.4ms 887.3 qps failures=0",
+      "block 19 timed n=200 170.0ms 1176.5 qps failures=0",
+      "{\"leg\": \"g0-x1-run2\", \"timed\": {\"requests\": 3200, \"failures\": 0, \"first_failure\": null, \"wall_ms\": 2877.907294, \"throughput_qps\": 1111.919, \"p50_ms\": 2.7656, \"p95_ms\": 30.746, \"mean_ms\": 7.0374, \"min_ms\": 0.374, \"max_ms\": 67.2605, \"status_counts\": {\"200\": 3200}, \"error_codes\": {}}, \"warmup\": {\"requests\": 800, \"failures\": 0}, \"deferred\": {\"enqueued_total\": 3958, \"inline_total\": 42, \"failed_total\": 0, \"retried_total\": 0, \"unresolved_total\": 0, \"flushed_total\": 0, \"pending\": 0, \"pending_max\": 4, \"maximum\": 256, \"per_database_maximum\": 4, \"semantics\": \"read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger\"}}"
+    ],
+    "stderr_tail": []
+  },
+  "stop": {
+    "stopped": true,
+    "exit_code": 0,
+    "signal": "SIGTERM"
+  },
+  "launcher_stop": {
+    "outcome": "clean",
+    "reason": "terminal_proof_written",
+    "unresolved_operations": false,
+    "terminal_proof_written": null,
+    "hmac_verified": true
+  },
+  "finished_utc": "2026-11-09T02:44:33Z"
+}

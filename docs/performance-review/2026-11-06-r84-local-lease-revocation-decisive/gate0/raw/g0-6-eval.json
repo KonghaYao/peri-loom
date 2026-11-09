@@ -1,0 +1,70 @@
+{
+  "id": "G0-6",
+  "F_run_dir": "/private/tmp/r84-stageA-exec/runs/g0-s1-f8b",
+  "C_run_dir": "/private/tmp/r84-stageA-exec/runs/g0-s6-c",
+  "F": {
+    "audit_before": 454,
+    "audit_after": 1378,
+    "audit_delta": 924,
+    "journal_before": 881,
+    "journal_after": 1497,
+    "journal_delta": 616,
+    "head_equals_tail": true,
+    "next_expected": 1379,
+    "gaps": [],
+    "window_seconds": 32.312,
+    "requests": 305
+  },
+  "C": {
+    "audit_before": 454,
+    "audit_after": 1378,
+    "audit_delta": 924,
+    "journal_before": 881,
+    "journal_after": 1497,
+    "journal_delta": 616,
+    "head_equals_tail": true,
+    "next_expected": 1379,
+    "gaps": null,
+    "window_seconds": 30.515,
+    "requests": 305
+  },
+  "comparison": {
+    "audit_delta_equal": true,
+    "journal_delta_equal": true,
+    "both_chains_ok": true
+  },
+  "worker_state_metrics": {
+    "F": {
+      "owned_proof": {
+        "root": "/private/tmp/r84-stageA-exec/runs/g0-s1-f8b/owned-proof",
+        "exists": true,
+        "files": 2,
+        "max_mtime_ns": 1794191616243122715,
+        "digest": "88efb1f2aeb25597029f3d7a7dc402ab8d07fa46100e0c131f92fe44294fce7a"
+      },
+      "audit_after": {
+        "root": "/private/tmp/r84-stageA-exec/runs/g0-s1-f8b/owned-proof",
+        "exists": true,
+        "files": 2,
+        "max_mtime_ns": 1794191616243122715,
+        "digest": "88efb1f2aeb25597029f3d7a7dc402ab8d07fa46100e0c131f92fe44294fce7a"
+      }
+    },
+    "C": {
+      "owned_proof": {
+        "root": "/private/tmp/r84-stageA-exec/runs/g0-s6-c/owned-proof",
+        "exists": true,
+        "files": 2,
+        "max_mtime_ns": 1794191971923587159,
+        "digest": "fc85eedeb4de5563169c2bf03c045cbb197019ff3ea61e029c6e2a783a3cf2bf"
+      },
+      "audit_after": {
+        "root": "/private/tmp/r84-stageA-exec/runs/g0-s6-c/owned-proof",
+        "exists": true,
+        "files": 2,
+        "max_mtime_ns": 1794191971923587159,
+        "digest": "fc85eedeb4de5563169c2bf03c045cbb197019ff3ea61e029c6e2a783a3cf2bf"
+      }
+    }
+  }
+}

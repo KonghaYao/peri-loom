@@ -1,0 +1,165 @@
+{
+  "id": "Gate 0-X1",
+  "evaluated_utc": "2026-11-09T02:46:31Z",
+  "driver": "/private/tmp/r84-construction/wt/docs/performance-review/2026-11-05-r72-deferred-close-default-ab/sustained_c8_driver.py",
+  "driver_sha256": "37b89208f4fdaaf817b57156992e2cf1f10cb30ded1418a92b5b0f342d218a4c",
+  "slow_rate_definition": "#{duration_ns > 4*p50}/n over the run's timed records",
+  "runs": [
+    {
+      "timed_blocks": 16,
+      "timed_requests": 3200,
+      "timed_wall_ms": 2476.51079,
+      "throughput_qps": 1292.1405442372413,
+      "telemetry_throughput_qps": 1292.141,
+      "p50_ns": 2215792.0,
+      "slow_threshold_ns": 8863168.0,
+      "slow_count": 473,
+      "slow_rate": 0.1478125,
+      "raw_records": 4000,
+      "block_gap_seconds": 1.2,
+      "initial_refill_seconds": 1.5,
+      "calibration": {
+        "failures": 0,
+        "first_failure": null,
+        "requests": 8
+      },
+      "concurrency": 8,
+      "errors": {
+        "timed": 0,
+        "warmup": 0,
+        "worker_errors": []
+      },
+      "status_counts": {
+        "200": 3200
+      },
+      "error_codes": {},
+      "deferred_session_close": {
+        "enqueued_total": 3970,
+        "failed_total": 0,
+        "flushed_total": 0,
+        "inline_total": 30,
+        "maximum": 256,
+        "pending": 0,
+        "pending_max": 4,
+        "per_database_maximum": 4,
+        "retried_total": 0,
+        "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+        "unresolved_total": 0
+      },
+      "session_seats_after": 0,
+      "active_permits_after": 0
+    },
+    {
+      "timed_blocks": 16,
+      "timed_requests": 3200,
+      "timed_wall_ms": 2625.397002,
+      "throughput_qps": 1218.8632795582052,
+      "telemetry_throughput_qps": 1218.863,
+      "p50_ns": 2267833.0,
+      "slow_threshold_ns": 9071332.0,
+      "slow_count": 536,
+      "slow_rate": 0.1675,
+      "raw_records": 4000,
+      "block_gap_seconds": 1.2,
+      "initial_refill_seconds": 1.5,
+      "calibration": {
+        "failures": 0,
+        "first_failure": null,
+        "requests": 8
+      },
+      "concurrency": 8,
+      "errors": {
+        "timed": 0,
+        "warmup": 0,
+        "worker_errors": []
+      },
+      "status_counts": {
+        "200": 3200
+      },
+      "error_codes": {},
+      "deferred_session_close": {
+        "enqueued_total": 3977,
+        "failed_total": 0,
+        "flushed_total": 0,
+        "inline_total": 23,
+        "maximum": 256,
+        "pending": 0,
+        "pending_max": 4,
+        "per_database_maximum": 4,
+        "retried_total": 0,
+        "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+        "unresolved_total": 0
+      },
+      "session_seats_after": 0,
+      "active_permits_after": 0
+    }
+  ],
+  "launcher_stop": [
+    {
+      "outcome": "clean",
+      "reason": "terminal_proof_written",
+      "unresolved_operations": false,
+      "terminal_proof_written": null,
+      "hmac_verified": true
+    },
+    {
+      "outcome": "clean",
+      "reason": "terminal_proof_written",
+      "unresolved_operations": false,
+      "terminal_proof_written": null,
+      "hmac_verified": true
+    }
+  ],
+  "driver_exit_codes": [
+    0,
+    0
+  ],
+  "verdict": {
+    "status": "PASS",
+    "repeat": {
+      "tp1": 1292.1405442372413,
+      "tp2": 1218.8632795582052,
+      "ratio": 1.0601193471884693,
+      "abs_ln_ratio": 0.058381493473242715,
+      "ceiling": 0.1,
+      "pass": true
+    },
+    "stall": {
+      "slow_rate": [
+        0.1478125,
+        0.1675
+      ],
+      "max": 0.35,
+      "pass": true
+    },
+    "idle_gap": {
+      "block_gap_seconds": [
+        1.2,
+        1.2
+      ],
+      "initial_refill_seconds": [
+        1.5,
+        1.5
+      ],
+      "calibration": [
+        {
+          "failures": 0,
+          "first_failure": null,
+          "requests": 8
+        },
+        {
+          "failures": 0,
+          "first_failure": null,
+          "requests": 8
+        }
+      ],
+      "concurrency": [
+        8,
+        8
+      ],
+      "max": 5.0,
+      "pass": true
+    }
+  },
+  "note": "instrument check only; not a gate leg, not counted in the 84 legs"
+}
