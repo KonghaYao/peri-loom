@@ -1,0 +1,36 @@
+leg_id: x1s-json-pipeline-f-r2-4
+scenario: X1S.c8-sustained
+protocol: json-pipeline
+arm: F
+round: 2
+start_utc: 2026-11-09T10:45:26Z
+end_utc: 2026-11-09T10:46:10Z
+uname_srm: Darwin 25.5.0 arm64
+load_avg: [2.57, 2.27, 2.36]
+disk_free_gb: 132.72
+memory_free_gib_strict: 0.39
+memory_reclaimable_gib_with_inactive: 9.57
+platform_sha256_start: a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560
+platform_sha256_end: a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560
+worker_sha256_start: b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61
+worker_sha256_end: b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61
+launcher_sha256: 10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793
+fixture_sha256: 092c2ad78024084cc9364de6b7710276e2fd04a03a552cc61dd1699f86626210
+image_digest: native-local (Darwin 25.5.0 arm64)
+quotas: {"max_databases": 8, "max_sessions": 16, "max_concurrent": 100, "requests_per_second": 500, "max_sql_bytes": 65536, "max_result_bytes": 4194304}
+arm_env_injected: {"PERI_LEASE_REVALIDATE_INTERVAL_MS": "1000"}
+worker_environ_observed: {"ok": true, "workers": {"worker-a": {"PERI_SESSION_VALIDATION_LOCAL": null, "PERI_LEASE_REVALIDATE_INTERVAL_MS": "1000", "matches_arm": true}, "worker-b": {"PERI_SESSION_VALIDATION_LOCAL": null, "PERI_LEASE_REVALIDATE_INTERVAL_MS": "1000", "matches_arm": true}}}
+observer_check: {"enabled": {}, "clean": true, "observed_switches": {"authority": {"PERI_NATIVE_GATE_TRACE": "0"}, "platform": {"PERI_DURABILITY_OBSERVER": "0"}, "worker-a": {"PERI_NATIVE_GATE_TRACE": "0"}, "worker-b": {"PERI_NATIVE_GATE_TRACE": "0"}}, "launcher_sql_open_observer": false}
+durability_source: audit_file_v1
+samples_timed: 3200
+port: 25083
+run_dir: /private/tmp/r84-stageA-exec/runs/perf-x1s-json-pipeline-f-r2-4
+void: None
+fail_reasons: []
+criteria_sha256: f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff
+criteria_commit: 7f27eb95943efdfb8ec84ac9c1cb8b28a84a63d1
+freeze_tree: bdf5ed1a5905cf1bb91f1f017a88bcf2b1a1023e
+protocol_sha256: 4d7f524a043a771c8719d22504893e26e0dcb87128c7de448a0c0a09d2d0ba2c
+freeze_tag_object: absent
+rerun_index: 0
+status: OK

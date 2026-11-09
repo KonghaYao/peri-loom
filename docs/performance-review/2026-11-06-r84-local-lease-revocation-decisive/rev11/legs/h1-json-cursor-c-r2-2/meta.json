@@ -1,0 +1,214 @@
+{
+  "leg_id": "h1-json-cursor-c-r2-2",
+  "scenario": "H1.content-20mb",
+  "protocol": "json-cursor",
+  "arm": "C",
+  "round": 2,
+  "leg_index": 2,
+  "rerun_index": 0,
+  "note": "",
+  "void_attempts": [],
+  "epoch": "r84-rev11",
+  "kind": "performance-leg",
+  "measurement_leg": true,
+  "start_utc": "2026-11-09T10:29:04Z",
+  "host": {
+    "uname_srm": "Darwin 25.5.0 arm64",
+    "load_avg": [
+      2.81,
+      2.72,
+      2.47
+    ],
+    "disk_free_gb": 136.46,
+    "memory": {
+      "page_size": 16384,
+      "pages_free": 29759,
+      "pages_inactive": 592619,
+      "pages_speculative": 2952,
+      "pages_wired": 143526,
+      "free_gib_strict": 0.45,
+      "reclaimable_gib_with_inactive": 9.54
+    }
+  },
+  "preflight": {
+    "port": 25054,
+    "port_listening_before": false,
+    "run_dir_exists": false,
+    "leg_dir_exists": false,
+    "platform_sha256": "a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560",
+    "platform_sha256_frozen": "a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560",
+    "worker_sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+    "worker_sha256_frozen": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+    "launcher_sha256": "10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793",
+    "fixture_sha256": "092c2ad78024084cc9364de6b7710276e2fd04a03a552cc61dd1699f86626210",
+    "fixture_sha256_frozen": "092c2ad78024084cc9364de6b7710276e2fd04a03a552cc61dd1699f86626210",
+    "head": "3a749a46acac16521105b61a8b9265ba4558ce0d",
+    "prototypes_diff_vs_5f811433": "",
+    "prototypes_diff_vs_head": ""
+  },
+  "frozen_samples_timed": 20,
+  "arm_env_injected": {
+    "PERI_LEASE_REVALIDATE_INTERVAL_MS": "0"
+  },
+  "stamp": {
+    "criteria_sha256": "f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff",
+    "criteria_commit": "7f27eb95943efdfb8ec84ac9c1cb8b28a84a63d1",
+    "freeze_tree": "bdf5ed1a5905cf1bb91f1f017a88bcf2b1a1023e",
+    "protocol_sha256": "4d7f524a043a771c8719d22504893e26e0dcb87128c7de448a0c0a09d2d0ba2c",
+    "freeze_tag_object": "absent"
+  },
+  "quote_command_reference": "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/protocol.md",
+  "launch": {
+    "command": [
+      "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "/private/tmp/r84-stageA-exec/src/cand/prototypes/v1/platform/dev.py",
+      "--run-dir",
+      "/private/tmp/r84-stageA-exec/runs/perf-h1-json-cursor-c-r2-2",
+      "--no-build",
+      "--listen",
+      "127.0.0.1:25054"
+    ],
+    "launcher_pid": 33378,
+    "log": "/private/tmp/r84-stageA-exec/perf/logs/h1-json-cursor-c-r2-2-launcher.log",
+    "ready": {
+      "ready": true,
+      "seconds": 0.62
+    }
+  },
+  "worker_environ_observed": {
+    "ok": true,
+    "workers": {
+      "worker-a": {
+        "PERI_SESSION_VALIDATION_LOCAL": null,
+        "PERI_LEASE_REVALIDATE_INTERVAL_MS": "0",
+        "matches_arm": true
+      },
+      "worker-b": {
+        "PERI_SESSION_VALIDATION_LOCAL": null,
+        "PERI_LEASE_REVALIDATE_INTERVAL_MS": "0",
+        "matches_arm": true
+      }
+    }
+  },
+  "observer_check": {
+    "enabled": {},
+    "clean": true,
+    "observed_switches": {
+      "authority": {
+        "PERI_NATIVE_GATE_TRACE": "0"
+      },
+      "platform": {
+        "PERI_DURABILITY_OBSERVER": "0"
+      },
+      "worker-a": {
+        "PERI_NATIVE_GATE_TRACE": "0"
+      },
+      "worker-b": {
+        "PERI_NATIVE_GATE_TRACE": "0"
+      }
+    },
+    "launcher_sql_open_observer": false
+  },
+  "seed": {
+    "exit_code": 0,
+    "stdout_tail": [
+      "verify threads=201 messages=8625 chars=20177069 focus=8625"
+    ],
+    "stderr_tail": [
+      "inserted 8620/8625 messages",
+      "inserted 8625/8625 messages"
+    ]
+  },
+  "fixture": {
+    "threads": 201,
+    "messages": 8625,
+    "content_chars": 20177069,
+    "content_bytes": 20177069,
+    "focus_thread": "issue28-focus",
+    "focus_messages": 8625,
+    "focus_content_bytes": 20177069,
+    "list_cwd": "/workspace/issue28",
+    "list_threads": 40,
+    "empty_cwd": "/workspace/issue28/__issue28_missing__",
+    "projection_non_null": 0,
+    "projection_bytes": 0,
+    "quotas": {
+      "max_databases": 8,
+      "max_sessions": 16,
+      "max_concurrent": 100,
+      "requests_per_second": 500,
+      "max_sql_bytes": 65536,
+      "max_result_bytes": 4194304
+    },
+    "complete": true,
+    "checks": [
+      {
+        "name": "threads",
+        "expected": 201,
+        "actual": 201,
+        "ok": true
+      },
+      {
+        "name": "messages",
+        "expected": 8625,
+        "actual": 8625,
+        "ok": true
+      },
+      {
+        "name": "content_chars",
+        "expected": 20177069,
+        "actual": 20177069,
+        "ok": true
+      },
+      {
+        "name": "focus_messages",
+        "expected": 8625,
+        "actual": 8625,
+        "ok": true
+      }
+    ]
+  },
+  "exception": "TypeError: Measurement.__init__() got an unexpected keyword argument 'response_cursor_rows'",
+  "stop": {
+    "stopped": true,
+    "exit_code": 0,
+    "signal": "SIGTERM",
+    "seconds": 0.31
+  },
+  "launcher_stop": {
+    "outcome": "clean",
+    "reason": "terminal_proof_written",
+    "unresolved_operations": false,
+    "terminal_proof_written": null,
+    "hmac_verified": true
+  },
+  "audit_chain": {
+    "files": [
+      "events.json"
+    ],
+    "records": 494,
+    "first_sequence": 1,
+    "last_sequence": 494,
+    "sequence_gaps": [],
+    "sequence_gap_count": 0,
+    "previous_mismatches": [],
+    "previous_mismatch_count": 0,
+    "tail_hash": "ecc530cf65d3f57f7e745b4867c6fe5e46f5fa40186aeb177933e03659a0ee51",
+    "head_equals_tail": true,
+    "next_expected_sequence": 495
+  },
+  "end_utc": "2026-11-09T10:29:19Z",
+  "platform_sha256_end": "a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560",
+  "worker_sha256_end": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+  "platform_sha256_start": "a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560",
+  "worker_sha256_start": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+  "stop_clean": true,
+  "raw_sha256": null,
+  "soak_raw_sha256": null,
+  "void_reasons": [],
+  "fail_reasons": [
+    "harness_exception"
+  ],
+  "void": null,
+  "status": "FAIL"
+}
