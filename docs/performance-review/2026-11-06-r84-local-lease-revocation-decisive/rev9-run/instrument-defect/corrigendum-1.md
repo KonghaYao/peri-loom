@@ -49,7 +49,7 @@ of every leg」。这是**过宽**的表述：B 只在**顺序腿**上必撞。
 - **44** = 缺陷 A 修好后**必撞 B 的顺序 JSON pipeline 腿**（F1 12 + L1 8 + B1 16 + W1 8，`verify/report.md:248`）。
 
 因此「64 条顺序 JSON pipeline 腿必撞 B」是错误写法：64 是 A 的影响面，B 的必撞面是其中 44 条顺序腿
-（另有 12 条 protobuf pipeline 腿同样顺序执行、同样撞 B，实测见 §6）。
+（另有 12 条 protobuf pipeline 腿同样顺序执行、同样撞 B，实测见 `verify/report.md:200-224` 与 COR-7）。
 
 ## 3. COR-3 缺陷 C（执行者未报告）：五戳写在 `meta["stamp"]`，checker 读 `meta` 顶层
 
@@ -173,4 +173,4 @@ G5.8，复核针对的是 G5.7：12 腿 raw 已在 checker 下让 **G5.7 FAIL**�
   closing（`verify/report.md:525`）。
 - 未验证 `pipeline.entries` 这一 shape 的确切来源（`verify/report.md:526`）。
 - `origin/main=d79b7f4b` 与 local `main=ea63e9f6` 的分叉**原因未追查**（`verify/report.md:528`）；相关
-  ref 观测记录在 `$D/round-r84-rev9-verdict.md` §5。
+  ref 观测记录在 `$D/round-r84-rev9-verdict.md` §8。

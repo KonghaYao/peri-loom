@@ -99,7 +99,8 @@ e5b232a7  docs(r84-rev9)：记录阻断性仪器缺陷（entry 记账读错响�
 - **`main` 未动**：local `main = ea63e9f69ba07458cdf150b1dc1c967faf1c61de`（与起点相同）。
 - 工作树：本次归档前 `git status --porcelain | wc -l = 48`，全部为未跟踪的 campaign 腿目录
   （`rev9/legs` 13 项 + 顶层 rev8 legs 35 项）；**无 modified tracked 文件**（`verify/report.md:490`）。
-  本次归档**未添加**这些腿目录，只添加显式路径的 4 个文档/副本路径。
+  本次归档**未添加**这些腿目录，只按显式路径添加 5 个文件（2 份复核副本 + 3 份文档，
+  `git add -A` 未使用）。
 
 ## 7. 环境
 
