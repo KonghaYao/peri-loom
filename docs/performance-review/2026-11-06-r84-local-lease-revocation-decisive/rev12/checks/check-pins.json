@@ -185,9 +185,9 @@
       "bytes": 38319
     },
     "scripts/selfcheck.py": {
-      "sha256": "3a9d889ac903156250c0191c3b3d6bc57a48c5963edbbfe7da1d60e0338d3964",
-      "lines": 530,
-      "bytes": 24745
+      "sha256": "d5ad94c963c62fc44f26b598253456ac6d2ece305f9039aacdb86e03359c802f",
+      "lines": 537,
+      "bytes": 25223
     },
     "legs/scripts/aggregate.py": {
       "sha256": "4da407bbf924ccbd30f7b33f8b6a4f2e24491c46485035991de93b725cd625a2",

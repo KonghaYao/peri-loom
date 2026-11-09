@@ -411,8 +411,15 @@ def main(argv=None):
         model = freeze.get("identity_model") or {}
         content, package = model.get("content_commit"), model.get("package_commit")
         problems = []
+        # The second leg compares the package commit with **HEAD**: the finalize commit cannot
+        # record its own sha (a commit cannot contain itself), so ``freeze.json`` records the
+        # package commit and this check measures ``package..HEAD``.  When a later commit has
+        # moved HEAD, the recorded ``finalize_commit`` is used instead.
+        finalize = freeze.get("finalize_commit") or "HEAD"
+        if str(finalize).upper().startswith("PENDING"):
+            finalize = "HEAD"
         for left, right, label in ((content, package, "content..package"),
-                                   (package, freeze.get("finalize_commit"), "package..finalize")):
+                                   (package, finalize, "package..finalize")):
             if not left or not right or str(right).upper().startswith("PENDING"):
                 problems.append("%s: commit not recorded yet" % label)
                 continue
