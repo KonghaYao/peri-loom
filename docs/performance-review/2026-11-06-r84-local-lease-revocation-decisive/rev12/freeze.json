@@ -9,7 +9,7 @@
   "directory": "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev12",
   "frozen_at_utc": "2026-11-09T15:58:11Z",
   "freeze_commit": "e11ffe098975bae0fbbefc261af0fa5b782fd2a0",
-  "package_commit": null,
+  "package_commit": "8a3a723d1679e4a7b3dcd4e9f7547b2ff4400474",
   "freeze_tag_object": "absent",
   "frozen_before_any_leg_of_epoch": true,
   "frozen_before_any_r84_leg": false,
@@ -20,7 +20,7 @@
   "identity_model": {
     "model": "content_commit + package_commit (no git tag)",
     "content_commit": "e11ffe098975bae0fbbefc261af0fa5b782fd2a0",
-    "package_commit": null,
+    "package_commit": "8a3a723d1679e4a7b3dcd4e9f7547b2ff4400474",
     "freeze_tree": "db1325b25cbf958c3d5b4426891fec8a8552998c",
     "rule": "content_commit holds every frozen file except freeze.json, freeze.txt and MANIFEST.sha256; package_commit adds exactly those three",
     "self_check": "git diff --name-only content_commit..package_commit == the three paths",
@@ -35,7 +35,7 @@
     },
     "manifest": {
       "path": "MANIFEST.sha256",
-      "sha256": "dfa11d0b4f700eb34dd6c5fb1c2a34e0300ecf24e3c666c43b3b2c409ab203a2"
+      "sha256": "f3b38534552cfb495e6549db0f435f72c299816f2dcf4a9cf099bb9ea66a7e9f"
     },
     "package_commit_note": "package_commit 是**加入这三个身份文件**的提交；由于提交无法包含自身的 sha，freeze.json 随后在 finalize 提交里把该值写回并把 freeze.txt/MANIFEST 一并重算——finalize 提交的 sha 只记录在它的提交信息里。git diff --name-only content_commit..package_commit 仍然恰好是这三个路径。",
     "manifest_excludes": [
