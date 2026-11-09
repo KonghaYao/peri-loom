@@ -122,8 +122,8 @@ APPEND_ONLY = {
 SKIP_DIRS = {"__pycache__", ".git"}
 STAMP_NAMES = ("criteria_sha256", "criteria_commit", "freeze_tree",
                "protocol_sha256", "freeze_tag_object")
-STAMP_TYPES = {"criteria_sha256": "blob", "protocol_sha256": "blob",
-               "criteria_commit": "commit", "freeze_tree": "tree"}
+SHA256_STAMPS = {"criteria_sha256": "criteria.json", "protocol_sha256": "protocol.md"}
+GIT_STAMPS = {"criteria_commit": "commit", "freeze_tree": "tree"}
 
 
 def sha_file(path):
@@ -211,7 +211,15 @@ def assert_freeze_txt_v2(text, intended):
     assert fields["freeze_tag_object"] == "absent"
     assert fields["epoch"] == EPOCH and fields["revision"] == str(REVISION)
     assert fields["criteria_revision"] == str(CRITERIA_REVISION)
-    for name, want_type in STAMP_TYPES.items():
+    # The two *_sha256 stamps are SHA-256 digests of live files, not git object names: this
+    # repository uses the SHA-1 object format, so `git cat-file -t <sha256>` cannot resolve
+    # them by construction.  Verify them by recomputation (the same guarantee the checker
+    # uses); only the commit and the tree are git objects.
+    for name, rel in SHA256_STAMPS.items():
+        value = intended[name]
+        assert re.fullmatch(r"[0-9a-f]{64}", value), name
+        assert value == sha_file(os.path.join(ROOT, rel)), name
+    for name, want_type in GIT_STAMPS.items():
         value = intended[name]
         assert re.fullmatch(r"[0-9a-f]{40}", value), name
         rc, typ, _err = git("cat-file", "-t", value)

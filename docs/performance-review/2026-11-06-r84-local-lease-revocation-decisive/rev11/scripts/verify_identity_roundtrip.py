@@ -10,8 +10,10 @@ on real bytes.  This verifier closes that gap:
   1. parse the real ``rev11/freeze.txt`` with the unmodified checker parser;
   2. evaluate the frozen producer path (``leglib.frozen_identity()``) on the real package;
   3. require the five stamps to agree across ``freeze.txt``, ``leglib`` and the live
-     ``criteria.json`` / ``protocol.md`` / ``freeze_commit`` tree, and each non-``absent``
-     value to resolve with ``git cat-file -t`` to the expected object type;
+     ``criteria.json`` / ``protocol.md`` / ``freeze_commit`` tree; the two ``*_sha256``
+     stamps must equal the recomputed SHA-256 of the live files (they are file digests, not
+     git object names: this repository uses the SHA-1 object format), and ``criteria_commit``
+     / ``freeze_tree`` must resolve with ``git cat-file -t`` to ``commit`` / ``tree``;
   4. require ``freeze.json`` to agree with ``freeze.txt`` and with the live
      ``criteria.json`` / ``check-pins.json`` / ``MANIFEST.sha256``;
   5. clone the repository into ``/private/tmp``, synthesize one leg with the frozen producer
@@ -38,8 +40,9 @@ import time
 
 STAMP_NAMES = ("criteria_sha256", "criteria_commit", "freeze_tree",
                "protocol_sha256", "freeze_tag_object")
-STAMP_TYPES = {"criteria_sha256": "blob", "protocol_sha256": "blob",
-               "criteria_commit": "commit", "freeze_tree": "tree"}
+#: SHA-256 digests of live files (not git object names; the repository uses SHA-1)
+SHA256_STAMPS = {"criteria_sha256": "criteria.json", "protocol_sha256": "protocol.md"}
+GIT_STAMPS = {"criteria_commit": "commit", "freeze_tree": "tree"}
 VERDICT_GATES = ("G6.6", "G6.12", "G6.13", "G6.16")
 
 
@@ -219,12 +222,20 @@ def main(argv=None):
     if fields.get("freeze_commit") != fields.get("criteria_commit"):
         problems.append("freeze_commit != criteria_commit")
 
-    # (2) each stamp resolves to the expected git object type (absent is disclosed)
+    # (2) each stamp is checkable: the two SHA-256 digests equal the live files (recompute),
+    # and the commit/tree are real git objects of the expected type.  `absent` is disclosed.
     git_types = {}
-    for name, want_type in STAMP_TYPES.items():
+    for name, rel in SHA256_STAMPS.items():
+        value = live[name]
+        recomputed = sha_file(root / rel)
+        git_types[name] = {"value": value, "recomputed": recomputed, "kind": "sha256"}
+        if value != recomputed:
+            problems.append("%s %s != recomputed %s" % (name, str(value)[:16],
+                                                        recomputed[:16]))
+    for name, want_type in GIT_STAMPS.items():
         value = live[name]
         typ, rc = git_type(args.repo, value)
-        git_types[name] = {"value": value, "type": typ, "rc": rc}
+        git_types[name] = {"value": value, "type": typ, "rc": rc, "kind": "git"}
         if rc != 0 or typ != want_type:
             problems.append("%s %s does not resolve to a %s (rc=%d, type=%r)"
                             % (name, str(value)[:12], want_type, rc, typ))
