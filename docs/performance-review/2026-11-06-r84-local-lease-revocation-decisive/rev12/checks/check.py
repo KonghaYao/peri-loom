@@ -6849,9 +6849,10 @@ def mutation_matrix_catalogue():
     unchanged, exactly 12 added, nothing deleted).
     """
     rows = []
-    for mid, exp, _got, _ok, _note in MUTATION_CATALOGUE_REV10:
+    for entry in MUTATION_CATALOGUE_REV10:
+        mid, expected = entry[0], entry[1]
         rows.append({"id": mid, "gate": MUTATION_CATALOGUE_GATE_REV10.get(mid, "?"),
-                     "expected": exp, "source": "rev10"})
+                     "expected": expected, "source": "rev10"})
     for mid, gate, expected, source in MUTATION_CATALOGUE_REV12:
         rows.append({"id": mid, "gate": gate, "expected": expected, "source": source})
     return rows
