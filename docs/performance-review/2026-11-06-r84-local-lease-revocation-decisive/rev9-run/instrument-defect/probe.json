@@ -1,0 +1,91 @@
+{
+  "purpose": "prove two frozen-driver defects on a real platform response",
+  "port": 25084,
+  "is_measurement_leg": false,
+  "writes_ledger": false,
+  "launch": {
+    "ok": true,
+    "document": {
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "/private/tmp/r84-stageA-exec/src/cand/prototypes/v1/platform/dev.py",
+        "--run-dir",
+        "/private/tmp/r84-stageA-exec/runs/scratch-instrument-defect",
+        "--no-build",
+        "--listen",
+        "127.0.0.1:25084"
+      ],
+      "launcher_pid": 52198,
+      "log": "/private/tmp/r84-stageA-exec/perf/logs/scratch-instrument-defect-launcher.log",
+      "ready": {
+        "ready": true,
+        "seconds": 0.62
+      }
+    }
+  },
+  "json_pipeline": {
+    "status": 200,
+    "response_bytes": 312,
+    "top_level_keys": [
+      "baton",
+      "results"
+    ],
+    "has_pipeline_key": false,
+    "has_results_key": true,
+    "results_len": 2,
+    "results_types": [
+      [
+        "ok",
+        "execute"
+      ],
+      [
+        "ok",
+        "close"
+      ]
+    ],
+    "body_masked": "{\"baton\":null,\"results\":[{\"response\":{\"result\":{\"affected_row_count\":0,\"cols\":[{\"decltype\":null,\"name\":\"1\"}],\"last_insert_rowid\":null,\"query_duration_ms\":0.194542,\"rows\":[[{\"type\":\"integer\",\"value\":\"1\"}]],\"rows_read\":0,\"rows_written\":0},\"type\":\"execute\"},\"type\":\"ok\"},{\"response\":{\"type\":\"close\"},\"type\":\"ok\"}]}\n",
+    "frozen_count_pipeline_entries": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frozen_count_error": null,
+    "correct_counts_from_results": {
+      "execute": 1,
+      "close": 1,
+      "error": 0,
+      "total": 2
+    }
+  },
+  "protobuf_pipeline": {
+    "status": 200,
+    "response_bytes": 40,
+    "first_bytes_hex": "1a200a1e121c0a1a0a030a013112040a0210021800300038004193a7aca6eb89b63f1a040a020a00",
+    "json_parses": false,
+    "json_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 26: invalid start byte",
+    "frozen_count_pipeline_entries": null,
+    "frozen_count_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 26: invalid start byte"
+  },
+  "measurement_object_probe": {
+    "measurement_class_has_get": false,
+    "instance_is_dict": false,
+    "record_type": "Measurement",
+    "get_works": false,
+    "get_error": "AttributeError: 'Measurement' object has no attribute 'get'",
+    "note": "runner.py:608-612 evaluates any(r.get(...) for r in self.result.measurements) whenever outcome == 'ok' and a prior sample of the same scenario/protocol exists, i.e. from the 2nd sample of every leg"
+  },
+  "stop": {
+    "stopped": true,
+    "exit_code": 0,
+    "signal": "SIGTERM",
+    "seconds": 0.3
+  },
+  "launcher_stop": {
+    "outcome": "clean",
+    "reason": "terminal_proof_written",
+    "unresolved_operations": false,
+    "terminal_proof_written": null,
+    "hmac_verified": true
+  }
+}
