@@ -14,7 +14,7 @@
   },
   "freeze_json": {
     "path": "freeze.json",
-    "sha256": "2d54e6bd188b04185f74759feed4961a11a6a361294e50141688af693413045c",
+    "sha256": "197e928dbee0787ab38f4d434c9d9c10072d0b14fb29ae70ef31be3d1bb7078a",
     "frozen_at_utc": "2026-11-09T01:23:26Z",
     "frozen_before_any_r84_leg": true,
     "merged_criteria": {
@@ -84,12 +84,12 @@
       "bytes": 397692
     },
     "freeze.json": {
-      "sha256": "2d54e6bd188b04185f74759feed4961a11a6a361294e50141688af693413045c",
+      "sha256": "197e928dbee0787ab38f4d434c9d9c10072d0b14fb29ae70ef31be3d1bb7078a",
       "lines": 409,
       "bytes": 20733
     },
     "FREEZE.md": {
-      "sha256": "bde702a70a259360d26f4945f9834876452578c7f20bbdf5478bc3243c499917",
+      "sha256": "5bf4b600a588216561895654a605db3bedf1873758d56584e9fbf5602a656650",
       "lines": 1078,
       "bytes": 74742
     },

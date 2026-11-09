@@ -191,6 +191,16 @@ shasum -a 256 criteria.json /private/tmp/r84-gen-v7a.json /private/tmp/r84-gen-v
 # 三行相同：a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56
 ```
 
+git 版合成 campaign（验收 G6.10/G6.11 用；84 腿，含 8 条 `arm=A`）：
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -B checks/fixtures/make_campaign_git.py /private/tmp/r84-v7-fixture
+PYTHONDONTWRITEBYTECODE=1 python3 -B checks/check.py --legs /private/tmp/r84-v7-fixture/legs \
+    --criteria criteria.json --r83-root /private/tmp/r83-construction/wt
+# 期望：G6.10/G6.11 PASS、六门 PASS、VERDICT: PASS、MERGE_ALLOWED: true、exit 0
+# 负向对照：R84_LIE_ARM_LEG=f1-json-r1-1-a 重建 => G6.11 FAIL（message fields disagree with meta.json）
+```
+
 ## 8. 未在本轮范围（记录为已知缺口，不修）
 
 1. 「`thresholds.json` 本身失败 ⇒ checker 报错且不输出任何标签」仍未实现（当前输出

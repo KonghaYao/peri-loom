@@ -47,9 +47,9 @@
     },
     "changelog_v7": {
       "path": "v7-changelog.md",
-      "sha256": "e9ee6dae39eaccea0519821fd86cc21bea559bfbefbf62565cc5b34bf3de0854",
-      "lines": 201,
-      "bytes": 14150
+      "sha256": "418bce547c04d787e6af88272e3110580aa0aafd774100c5c23fb75ed558da5e",
+      "lines": 211,
+      "bytes": 14719
     }
   },
   "merged_criteria": {

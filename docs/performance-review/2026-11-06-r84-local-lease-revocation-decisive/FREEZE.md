@@ -1012,10 +1012,10 @@ PY
 |---|---:|---:|---|
 | `criteria.json` | 6,841 | 397,692 | `a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56` |
 | `r84-criteria-delta.md` | 2,593 | 226,756 | `2f7098273bebd821a62dcb22f165a0a2780789b7ea35e35fc69cbb95160bf66b` |
-| `v7-changelog.md` | 201 | 14,150 | `e9ee6dae39eaccea0519821fd86cc21bea559bfbefbf62565cc5b34bf3de0854` |
+| `v7-changelog.md` | 211 | 14,719 | `418bce547c04d787e6af88272e3110580aa0aafd774100c5c23fb75ed558da5e` |
 | `v6-changelog.md` | 244 | 23,383 | `4a67b7e11e783135222210bc62da16bb00a40668662f06d858f27047b2bf8139` |
 | `v6-changelog-corrigendum.md` | 182 | 10,869 | `a20145d94e224c3d879ff1f2d6f748fa9cd796d1be764e666ebe3fd6612e958d` |
-| `freeze.json` | 409 | 20,733 | `2d54e6bd188b04185f74759feed4961a11a6a361294e50141688af693413045c` |
+| `freeze.json` | 409 | 20,733 | `197e928dbee0787ab38f4d434c9d9c10072d0b14fb29ae70ef31be3d1bb7078a` |
 | `make_r84_criteria.py` | 282 | 11,025 | `c03049d28ec970401920b9d8de21489c184995f38adaba44f871d9271a785547` |
 | `verify-v6/v6-audit.md` | 259 | 25,615 | `ec55e7c865e9a9d6630184c24ba273ef8acb5bc9a617f6c76bf8617c0bf16c80` |
 | `verify-v6/MANIFEST.sha256` | 50 | 4,372 | `992124c1faa5dac30113ff8445262946bcd74e9a8036a1234b908ef8b6138e49` |
