@@ -3400,53 +3400,128 @@ def run_r84(src, legs_dir, r83_root):
     data += g5_safety(src, legs)
     data += g6_data(src, legs)
     gate_results, perf_label, lines = evaluate_campaign(src, legs)
-    g_items = [r for r in static + data if r.id.split(".")[0] in ("G1", "G2", "G6")]
-    perf_label, lines = gate_mapping(perf_label, lines, g_items, _priority(src))
+    campaign_label = perf_label
+    perf_label, lines = gate_mapping(perf_label, lines, static + data, _priority(src))
     report["gates"] = gate_results
-    report["performance"] = {"label": perf_label[0], "reasons": perf_label[1], "evidence": lines}
-    report["merge_allowed"] = (perf_label[0] == "PASS")
+    report["performance"] = {"label": perf_label[0], "reasons": perf_label[1],
+                             "campaign_label": campaign_label[0],
+                             "campaign_reasons": campaign_label[1],
+                             "evidence": lines}
+    report["verdict"] = (perf_label[0] if not perf_label[1]
+                         else "%s(%s)" % (perf_label[0], ",".join(perf_label[1])))
+    report["merge_allowed"] = merge_permitted(perf_label)
     return static, data, report, perf_label, gate_results
 
 
-def gate_mapping(perf_label, evidence, g_items, priority):
-    """Fold the G1/G2/G6 checks into the campaign label (delta 10 + merge_policy_override_v84).
+def merge_permitted(perf_label):
+    """The ONE source of ``MERGE_ALLOWED`` and of the campaign exit code (v7b B-1 fix).
 
-    delta 10 "G1-G7 失败时的判决映射" maps a *failure* of G1/G6/G7b to V12 (and G2 to V11):
-    该腿 void -> 重跑 -> 耗尽 => NP-VOID.  That half is transcribed verbatim.
-
-    The table says nothing about a G-item that is *unevaluable* (NOT_PROVEN).  It is not a failure,
-    so it must not borrow the FAIL label; but `verdict.merge_policy_override_v84` closes every merge
-    channel for ANY NOT_PROVEN, and `merge_allowed` is derived from the campaign label alone.  v7
-    therefore downgrades a would-be PASS to NOT_PROVEN carrying the G item's *own* NP reason
-    (NP-INSTRUMENT for a missing instrument / data source), reduced by the frozen reason_priority
-    when several apply.  A performance FAIL is never rewritten: it already blocks the merge and is
-    the stronger label.  See v7-changelog.md §3.2 (explicit completion, not a transcription).
+    Any state other than "the final label is PASS with no reason" is non-mergeable, so a G3/G5/G8
+    failure can never leave the process exiting 1 while the verdict line says PASS.
     """
-    blocking = [r.id for r in g_items if r.status == "FAIL"]
-    blocking_np = [r for r in g_items if r.status == "NOT_PROVEN"]
-    if blocking:
-        note = "G-series blocking FAIL (-> NP-VOID): %s" % ",".join(blocking)
-        evidence = list(evidence) + [note]
-        if perf_label[0] == "PASS":
-            perf_label = ("NOT_PROVEN", [NP_VOID], list(perf_label[1]) + [note])
-        elif perf_label[0] == "NOT_PROVEN":
-            perf_label = ("NOT_PROVEN",
-                          [reduce_reasons(set(perf_label[1]) | {NP_VOID}, priority)],
-                          list(perf_label[1]) + [note])
-    elif blocking_np:
-        carried = [r.reason or NP_INSTRUMENT for r in blocking_np]
-        note = ("G-series NOT_PROVEN (not a failure; merge channel closed by "
-                "verdict.merge_policy_override_v84): %s"
-                % ",".join("%s(%s)" % (r.id, r.reason or NP_INSTRUMENT) for r in blocking_np))
-        evidence = list(evidence) + [note]
-        if perf_label[0] == "PASS":
-            perf_label = ("NOT_PROVEN", [reduce_reasons(carried, priority)],
-                          list(perf_label[1]) + [note])
-        elif perf_label[0] == "NOT_PROVEN":
-            perf_label = ("NOT_PROVEN",
-                          [reduce_reasons(set(perf_label[1]) | set(carried), priority)],
-                          list(perf_label[1]) + [note])
-    return perf_label, evidence
+    return perf_label[0] == "PASS" and not perf_label[1]
+
+
+def _group_of(rid):
+    return str(rid).split(".")[0]
+
+
+def _lab(label, reasons=(), notes=()):
+    """The frozen three-part verdict tuple (label, reasons, notes) -- notes are diagnostic only."""
+    return (label, list(reasons), list(notes))
+
+
+def gate_mapping(perf_label, evidence, items, priority):
+    """Fold EVERY evaluated check line into the campaign label (delta 10 + merge_policy_override).
+
+    ``items`` is the union of the static and data-dependent check lines, so the label computed
+    here is the *only* thing ``MERGE_ALLOWED`` and the exit code read (v7b B-1: the earlier
+    implementation fed only G1/G2/G6 in and let G3/G5/G8 failures escape through the exit code).
+
+    Deterministic order (v7b explicitation; the frozen table fixes the per-group mapping, not the
+    precedence between two non-PASS groups -- see v7-changelog.md §9 and checks/README.md):
+
+      (0) G4 FAIL                       -> CheckerError, no label at all (delta 10 G4 row)
+      (1) performance FAIL or G5 FAIL   -> FAIL               (delta 10 G5 row; perf FAIL is never
+                                                              rewritten, v7 §3.2)
+      (2) G1/G2/G6/G7b/A-series FAIL    -> NOT_PROVEN(NP-VOID) (delta 10 G1/G6/G7b/G2 rows: the leg
+                                                              is void -> rerun -> exhausted)
+      (3) G3 FAIL                       -> NOT_PROVEN(NP-EFFICACY) (delta 10 G3 row)
+      (4) G8 FAIL                       -> NOT_PROVEN(NP-REPORTING) (delta 10 G8 row; "does not
+                                                              override FAIL" -- step 1 already won)
+      (5) any NOT_PROVEN                -> NOT_PROVEN(<own NP id, reduced by the frozen
+                                          statistics_v84.reason_priority>); merge channel closed by
+                                          verdict.merge_policy_override_v84
+      (6) otherwise                     -> PASS
+
+    A G item that is *unevaluable* keeps its own NP id instead of borrowing the FAIL mapping
+    ``NP-VOID`` (v7 §3.2).  The A-series (appendix-C post-merge assertions) are not a G group, but
+    they are part of the same evidence chain: a FAIL there is folded as NP-VOID (v7b explicitation).
+    """
+    label, reasons = perf_label[0], list(perf_label[1])
+    evidence = list(evidence)
+
+    # (0) the frozen table orders a checker error, not a label
+    g4_fail = [r for r in items if _group_of(r.id) == "G4" and r.status in ("FAIL", "ERROR")]
+    if g4_fail:
+        raise CheckerError(
+            "G4 decision-procedure check failed (%s): r84-criteria-delta.md 10 maps G4 to a "
+            "checker error, so no campaign label may be produced"
+            % ", ".join(r.id for r in g4_fail))
+
+    # (1) hard FAIL -- a performance gate or the safety invariants.  Never rewritten.
+    g5_fail = [r for r in items if _group_of(r.id) == "G5" and r.status in ("FAIL", "ERROR")]
+    if label == "FAIL" or g5_fail:
+        note = ("G5 safety invariant broken (-> FAIL): %s"
+                % ",".join(r.id for r in g5_fail)) if g5_fail else None
+        if note:
+            evidence.append(note)
+        return _lab("FAIL", [], [note] if note else []), evidence
+
+    # (2) every other FAIL means the evidence chain is not trustworthy -> void -> NP-VOID
+    void = [r for r in items
+            if r.status in ("FAIL", "ERROR")
+            and _group_of(r.id) not in ("G3", "G4", "G5", "G8")]
+    if void:
+        note = ("blocking FAIL outside G3/G5 (-> NP-VOID): %s"
+                % ",".join(r.id for r in void))
+        evidence.append(note)
+        return _lab("NOT_PROVEN", [NP_VOID], [note]), evidence
+
+    # (3) declared/recomputed disagreement -> NP-EFFICACY
+    g3_fail = [r for r in items if _group_of(r.id) == "G3" and r.status in ("FAIL", "ERROR")]
+    if g3_fail:
+        note = ("G3 declaration/recompute mismatch (-> NP-EFFICACY): %s"
+                % ",".join(r.id for r in g3_fail))
+        evidence.append(note)
+        return _lab("NOT_PROVEN", [NP_EFFICACY], [note]), evidence
+
+    # (4) report non-compliance (only reachable once G8 is evaluated; registered as U-3 today)
+    g8_fail = [r for r in items if _group_of(r.id) == "G8" and r.status in ("FAIL", "ERROR")]
+    if g8_fail:
+        note = ("G8 reporting non-compliance (-> NP-REPORTING): %s"
+                % ",".join(r.id for r in g8_fail))
+        evidence.append(note)
+        return _lab("NOT_PROVEN", [NP_REPORTING], [note]), evidence
+
+    # (5) not a failure, but verdict.merge_policy_override_v84 closes every merge channel
+    nps = [r for r in items if r.status == "NOT_PROVEN"]
+    carried = set(reasons) | {r.reason or NP_INSTRUMENT for r in nps}
+    if label == "NOT_PROVEN" or carried:
+        note = None
+        if nps:
+            note = ("G-series NOT_PROVEN (not a failure; merge channel closed by "
+                    "verdict.merge_policy_override_v84): %s"
+                    % ",".join("%s(%s)" % (r.id, r.reason or NP_INSTRUMENT) for r in nps))
+            evidence.append(note)
+        return _lab("NOT_PROVEN", [reduce_reasons(carried or {NP_EFFICACY}, priority)],
+                    [note] if note else []), evidence
+
+    # (6) every evaluated line is PASS
+    if label != "PASS":
+        # PENDING_RERUN and any future state: never mergeable
+        return _lab(label), evidence
+    return _lab("PASS"), evidence
 
 
 # --------------------------------------------------------------------------------------
@@ -4180,6 +4255,82 @@ def self_test(src, r83):
           "perf NOT_PROVEN + G NOT_PROVEN -> %s(%s); perf FAIL stays %s"
           % (m_pass_np[0], ",".join(m_pass_np[1]), m_pass_fail[0], ",".join(m_pass_fail[1]),
              m_np_np[0], ",".join(m_np_np[1]), m_fail_np[0]))
+
+    # T23-T29: v7b B-1 -- every gate group reaches the label, and MERGE_ALLOWED has one source.
+    g5 = Res("G5.1", "FAIL", "leg x: HTTP 502 (fail_conditions[0])")
+    g5b = Res("G5.3", "FAIL", "leg y: session_seats=3")
+    m_g5, _ = gate_mapping(("PASS", [], []), [], [g5], prio)
+    m_g5b, _ = gate_mapping(("PASS", [], []), [], [g5, g5b], prio)
+    check("T23",
+          m_g5[0] == "FAIL" and m_g5[1] == [] and m_g5b[0] == "FAIL"
+          and merge_permitted(m_g5) is False and merge_permitted(m_g5b) is False,
+          "G5 FAIL folds into the label: G5.1 -> %s, G5.1+G5.3 -> %s, merge_allowed=%r "
+          "(was VERDICT: PASS + MERGE_ALLOWED: true + exit 1)"
+          % (m_g5[0], m_g5b[0], merge_permitted(m_g5)))
+
+    g3 = Res("G3.7", "FAIL", "declared/recomputed mismatch")
+    g3np = Res("G3.7", "NOT_PROVEN", "perf-results.json absent", NP_INSTRUMENT)
+    m_g3, _ = gate_mapping(("PASS", [], []), [], [g3], prio)
+    m_void_g3, _ = gate_mapping(("PASS", [], []), [], [fail, g3], prio)
+    m_g3_np, _ = gate_mapping(("PASS", [], []), [], [g3, obs], prio)
+    m_g3_missing, _ = gate_mapping(("PASS", [], []), [], [g3np], prio)
+    check("T24",
+          m_g3[:2] == ("NOT_PROVEN", [NP_EFFICACY])
+          and m_void_g3[:2] == ("NOT_PROVEN", [NP_VOID])
+          and m_g3_np[:2] == ("NOT_PROVEN", [NP_EFFICACY])
+          and m_g3_missing[:2] == ("NOT_PROVEN", [NP_INSTRUMENT])
+          and not any(merge_permitted(x) for x in (m_g3, m_void_g3, m_g3_np, m_g3_missing)),
+          "G3 FAIL -> %s(%s); with a G1 FAIL the NP-VOID arm wins (%s); a G6 NOT_PROVEN cannot "
+          "weaken it (%s); a missing declaration is %s (NP-INSTRUMENT, not a failure)"
+          % (m_g3[0], ",".join(m_g3[1]), ",".join(m_void_g3[1]), ",".join(m_g3_np[1]),
+             ",".join(m_g3_missing[1])))
+
+    g8 = Res("G8.1", "FAIL", "front page lacks the ceiling block")
+    m_g8, _ = gate_mapping(("PASS", [], []), [], [g8], prio)
+    m_g8_g3, _ = gate_mapping(("PASS", [], []), [], [g8, g3], prio)
+    check("T25",
+          m_g8[:2] == ("NOT_PROVEN", [NP_REPORTING])
+          and m_g8_g3[:2] == ("NOT_PROVEN", [NP_EFFICACY])
+          and not any(merge_permitted(x) for x in (m_g8, m_g8_g3)),
+          "G8 FAIL -> %s(%s); G8 + G3 FAIL -> %s(%s) (v7b precedence: EFFICACY before REPORTING)"
+          % (m_g8[0], ",".join(m_g8[1]), m_g8_g3[0], ",".join(m_g8_g3[1])))
+
+    raised = None
+    try:
+        gate_mapping(("PASS", [], []), [], [Res("G4.3", "FAIL", "closure/priority drifted")], prio)
+    except CheckerError as exc:
+        raised = str(exc)
+    check("T26",
+          raised is not None and "G4" in raised and "checker error" in raised,
+          "G4 FAIL raises CheckerError instead of producing a label: %s"
+          % (raised[:96] if raised else "<no exception>"))
+
+    a_series = Res("A03", "FAIL", "append-only threshold drift")
+    m_a, _ = gate_mapping(("PASS", [], []), [], [a_series], prio)
+    m_v4, _ = gate_mapping(("PASS", [], []), [], [g5, fail], prio)
+    m_v4b, _ = gate_mapping(("PASS", [], []), [], [fail, g5b], prio)
+    check("T27",
+          m_a[:2] == ("NOT_PROVEN", [NP_VOID])
+          and m_v4[:2] == ("FAIL", []) and m_v4b[:2] == ("FAIL", [])
+          and not any(merge_permitted(x) for x in (m_a, m_v4, m_v4b)),
+          "A-series (appendix-C assertion) FAIL -> %s(%s); V4 combination G5 FAIL + G1 FAIL -> "
+          "%s regardless of order (%s)"
+          % (m_a[0], ",".join(m_a[1]), m_v4[0], m_v4b[0]))
+
+    m_perf_g3, _ = gate_mapping(("FAIL", [], []), [], [g3], prio)
+    m_npperf_g5, _ = gate_mapping(("NOT_PROVEN", [NP_EFFICACY], []), [], [g5], prio)
+    check("T28",
+          m_perf_g3[:2] == ("FAIL", []) and m_npperf_g5[:2] == ("FAIL", []),
+          "hard FAIL dominates: perf FAIL + G3 FAIL -> %s; perf NOT_PROVEN + G5 FAIL -> %s"
+          % (m_perf_g3[0], m_npperf_g5[0]))
+
+    cases = [m_g5, m_g5b, m_g3, m_void_g3, m_g3_np, m_g3_missing, m_g8, m_g8_g3, m_a, m_v4,
+             m_v4b, m_perf_g3, m_npperf_g5, m_np_np, m_pass_np, m_pass_fail, m_fail_np]
+    check("T29",
+          merge_permitted(("PASS", [], [])) is True
+          and not any(merge_permitted(x) for x in cases),
+          "merge_permitted() is the single source: true only for (PASS, []); all %d non-PASS "
+          "combinations above are false" % len(cases))
     return out
 
 
@@ -4437,8 +4588,10 @@ def main(argv=None):
             print("STATUS: NO_LEGS")
             print("GATES: (skipped: no legs)")
             print("VERDICT: NOT_PROVEN(NP-NOT-RUN)")
+            print("MERGE_ALLOWED: false")
             report["status"] = "NO_LEGS"
             report["verdict"] = "NOT_PROVEN(NP-NOT-RUN)"
+            report["merge_allowed"] = False
             _write_json_out(args.json_out, report)
             return EXIT_NO_LEGS
         print("-- data-dependent checks --")
@@ -4458,9 +4611,9 @@ def main(argv=None):
         statuses = [r.status for r in static + data]
         if "ERROR" in statuses:
             return EXIT_CHECKER_ERROR
-        if label == "PASS" and all(s == "PASS" for s in statuses):
-            return EXIT_OK
-        return EXIT_FAIL
+        # v7b B-1: the exit code reads the same single source as MERGE_ALLOWED.  No independent
+        # gate list may keep the process at 1 while the verdict line says PASS.
+        return EXIT_OK if report["merge_allowed"] else EXIT_FAIL
 
     print("nothing to do: pass --legacy-r83 --r83-root DIR, or --legs DIR --criteria FILE, "
           "or --self-test / --crosscheck / --self-check-mutation")

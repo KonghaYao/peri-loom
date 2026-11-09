@@ -7,7 +7,7 @@ builds, never measures, and never writes outside `/private/tmp`.
 
 | file | role |
 |---|---|
-| `check.py` | the checker: G1–G7 + A01–A24 + legacy R83 regression pins + mutation/liveness harnesses |
+| `check.py` | the checker: G1–G7 + A01–A24 + legacy R83 regression pins + mutation/liveness harnesses; since v7b every evaluated group folds into one verdict, and `MERGE_ALLOWED` / the exit code read only that verdict |
 | `second_impl.py` | independent second implementation of percentile / trimmed mean / leg-cluster bootstrap / Fisher |
 | `thresholds.json` | **static** threshold pin: 40 values with `criteria_line` + `source`, never derived at run time |
 | `check-pins.json` | sha256/lines/bytes of the frozen sources, the appendix-C block pins, the legacy expectations |
@@ -67,23 +67,59 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B checks/check.py --legs /private/tmp/r84-cle
 Exit codes: `0` pass, `1` fail / not-mergeable / not executable / unpinnable legacy item,
 `2` checker error, `3` `STATUS: NO_LEGS`, `4` legacy `DRIFT` (> 5e-5).
 
-## G-series items and `MERGE_ALLOWED` (v7)
+## G-series items and `MERGE_ALLOWED` (v7b)
 
-`merge_allowed` is derived from the campaign verdict label, so the G-series has to feed it:
+`MERGE_ALLOWED` and the campaign exit code read **one** value: the final verdict label computed by
+`gate_mapping`, which folds **every** evaluated check line (`static + data`: G1–G6 and the
+appendix-C `A01`–`A24` assertions). `merge_permitted(label)` is the only predicate:
 
-- a G1/G2/G6 **FAIL** maps to `NOT_PROVEN(NP-VOID)` exactly as the delta table says
-  ("该腿 void（V12/V11）→ 重跑 → 耗尽 ⇒ NP-VOID");
-- a G1/G2/G6 **NOT_PROVEN** is *not* a failure and does not borrow the FAIL mapping. It still closes
-  the merge channel (`verdict.merge_policy_override_v84`: "r84 中任何 NOT_PROVEN 一律不得合入"), so
-  the verdict becomes `NOT_PROVEN(<the G item's own NP id>)` — today always `NP-INSTRUMENT` — and
-  `MERGE_ALLOWED: false`. Carrying the item's own reason instead of `NP-VOID` keeps an unevaluable
-  check distinguishable from a failed one in the label;
-- a performance **FAIL** is never rewritten; it already blocks the merge.
+```
+merge_allowed := (final verdict == "PASS" and reasons == [])
+exit code      := 0 iff merge_allowed   (EXIT_CHECKER_ERROR still wins when a line is ERROR)
+```
 
-The delta's "G1–G7 失败时的判决映射" table only covers failures. The NOT_PROVEN half is therefore an
-explicit v7 completion of `merge_policy_override_v84`, not a transcription; see `v7-changelog.md` §3.2.
-`--self-test` check `T22` drives the four cases (PASS+NP -> `NOT_PROVEN(NP-INSTRUMENT)`, PASS+FAIL ->
-`NOT_PROVEN(NP-VOID)`, perf NOT_PROVEN+NP -> INSTRUMENT wins by `reason_priority`, perf FAIL unchanged).
+There is no second gate list. v7 fed only G1/G2/G6 into the label and let G3/G5/G8 failures escape
+through the exit code — `VERDICT: PASS` + `MERGE_ALLOWED: true` + exit 1 on a campaign with a 502, a
+broken audit chain, a non-zero seat count, or a false `tm10` declaration. v7b closes that
+(`v7-changelog.md` §9).
+
+Folding, per `r84-criteria-delta.md` §10:
+
+| group | frozen mapping | v7b implementation |
+|---|---|---|
+| G1 / G6 / G7b | leg void (V12) → rerun → exhausted ⇒ `NP-VOID` | FAIL → `NOT_PROVEN(NP-VOID)` |
+| G2 | leg void (V11) → rerun → exhausted ⇒ `NP-VOID` | FAIL → `NOT_PROVEN(NP-VOID)` |
+| G3 | 该门 `NP-EFFICACY` | FAIL → `NOT_PROVEN(NP-EFFICACY)` |
+| G4 | checker error (no label) | FAIL → `CheckerError`: exit 2, `VERDICT: CHECKER_ERROR`, no `MERGE_ALLOWED` line |
+| G5 | `FAIL` (`fail_conditions[0]/[1]`), never re-runnable | FAIL → `FAIL` |
+| G7 | legacy self-check failure ⇒ checker not qualified | `--legacy-r83` is a separate mode (non-zero exit when the pinned FAIL is not reproduced); campaign mode does not run it |
+| G8 | phase D D3 ⇒ `NP-REPORTING` (does not override FAIL) | FAIL → `NOT_PROVEN(NP-REPORTING)`; **unreachable today** because G8 is registered as `U-3` |
+| A01–A24 | not covered by §10 (appendix-C post-merge assertions) | FAIL → `NOT_PROVEN(NP-VOID)`, same evidence-chain class as G1 |
+
+The NOT_PROVEN half is still an explicit v7 completion of `verdict.merge_policy_override_v84`
+("r84 中任何 NOT_PROVEN 一律不得合入"), not a transcription: a G item that is *unevaluable* keeps
+its own NP id instead of borrowing the FAIL mapping `NP-VOID` (`v7-changelog.md` §3.2).
+
+### Deterministic precedence (v7b explicitation, **not** a transcription)
+
+The frozen table maps each group in isolation and says nothing about two non-PASS groups at once.
+v7b fixes the order; the hard constraint is that no non-PASS combination may ever print
+`MERGE_ALLOWED: true` or exit 0.
+
+1. **Which label** — G4 error first; then
+   `FAIL` (performance FAIL or G5 FAIL) > `NP-VOID` (G1/G2/G6/G7b/A-series) > `NP-EFFICACY` (G3) >
+   `NP-REPORTING` (G8).
+2. **Which reason inside NOT_PROVEN** — unchanged from v7: the frozen
+   `statistics_v84.reason_priority`, i.e. `min(reason set, key=reason_priority.index)`
+   (`NP-REPORTING > NP-VOID > NP-INSTRUMENT > NP-NOT-RUN > NP-TAIL > NP-EFFICACY`).
+
+The two levels answer different questions (label class vs. reason inside NOT_PROVEN), so
+`G3 FAIL + G6 NOT_PROVEN` yields `NP-EFFICACY` while `performance NOT_PROVEN(NP-EFFICACY) + G6
+NOT_PROVEN` yields `NP-INSTRUMENT`. Both are non-mergeable.
+
+`--self-test` checks `T23`–`T29` drive the four foldings, the A-series case, the `G5+G1`
+combination, the G4 error path and the single-source predicate.
+
 
 ## What each gate evaluates
 
@@ -146,6 +182,11 @@ criteria wording.
 Every campaign run prints `-- unimplemented (registered, never silently missing) --` with `U-1..U-7`
 (id, item, reason, needed artifact) and carries the same list in the JSON report. A check that
 cannot be evaluated is therefore visible in the output instead of being absent from it.
+
+`U-3` (G8 report front page) is the reason the G8 row in the folding table is **unreachable today**:
+no `G8.*` line exists, so a `G8 FAIL` cannot occur. The branch is implemented and pinned by
+`T25`, but nothing exercises it in a real campaign until `round-r84-verdict.md` parsing lands. Do not
+read "G8 folded" as "G8 verified".
 
 ## Notes
 

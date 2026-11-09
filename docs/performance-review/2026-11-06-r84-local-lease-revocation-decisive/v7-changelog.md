@@ -159,6 +159,22 @@ v7 的处置是**声明血缘**而不是放宽比较：
 `leaf_diff_v5_to_v6` **未变**（v7 只替换一个字符串值，叶子数与路径不变：标量 4,383 / 空容器 46 /
 总 4,429；changed=23 added=388 deleted=6）；新增 `leaf_diff_v6_to_v7 = 1/0/0`。
 
+### 4.3 两处易误读的表述（v7b 补记）
+
+1. **`merge_version` 与 `statistics_v84.version` 为什么不对称**：本节只改 `rule_8`，附录 C 的
+   `merge_version` 随之从 `r84-v6` 升到 `r84-v7`（合并清单的版本号），而
+   `performance.statistics_v84.version` 保持 `r84-stats-v6`。两者不在同一层：前者标识「这份合并
+   清单是第几版」，后者标识「统计口径是第几版」。v7 与 v7b 都没有改动任何阈值、样本量、估计量
+   或检验，也没有获得改动统计口径的授权，所以后者不动。delta `:1712`、`FREEZE.md:4` /
+   `:890-891`、`freeze.json` 已按此记录；本小节只是把它补进 changelog，避免「版本号不一致 =
+   遗漏重钉」的误读。
+2. **附录 C 块变化的原因不是只有 `rule_8`**：`appendix_c.block_sha256` 从 `9ddb3862…` 变为
+   `d03e0993…`，因为 v6→v7 的 fenced block 有 **2 处叶子**变化——`merge_version`
+   （`r84-v6`→`r84-v7`）与 `operations[17].value.rule_8_commit_message`（`[CF]`→`[ACF]`，
+   即列表里第 18 条 op）。`assertions_sha256`（`c22b7951…`）与
+   `inline_thresholds_sha256`（`bd1df483…`）均未变，24 条断言与 40 项阈值逐字未动。
+
+
 ---
 
 ## 5. 未改项（逐条）
@@ -209,3 +225,153 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B checks/check.py --legs /private/tmp/r84-v7-
 3. 篡改矩阵第 7 项（腿内 `summary.json.tm10`）仍 missed；该文件不是规范来源，规范值由 `G3.7` 覆盖。
 4. `G6.5` 用文件 mtime 判「leg 文件不早于冻结」：合成夹具靠 `os.utime` 把 mtime 钉在首个
    `start_utc` 之后；真实 campaign 依赖包装器不复制旧文件。
+
+---
+
+## 9. v7b：合入判定收敛为单一来源（独立验证 B-1）
+
+> 本节记录 v7 冻结之后、同一修订轮次内的第二处改动。**判据本体未动**：`criteria.json`、
+> `r84-criteria-delta.md`、`checks/thresholds.json`、`checks/second_impl.py` 四个文件与 §4.2
+> 记录的身份逐字节相同。改的是 checker 的合入判定、它的自测、以及因此必须重钉的
+> `freeze.json` / `checks/check-pins.json`。
+
+### 9.1 缺陷（验证编号 B-1）
+
+v7 的 `checks/check.py` 里合入判定有两个独立来源：
+
+- `run_r84` 计算 `merge_allowed = (perf_label[0] == "PASS")`，而 `perf_label` 只来自六门性能标签
+  （`concurrency_x1` / `soak` / `non_inferiority_latency` / `write_w1` / `retention` /
+  `non_inferiority_h1`）；
+- `gate_mapping` 只把 **G1 / G2 / G6** 的 FAIL 与 NOT_PROVEN 折进 `perf_label`。
+
+于是 G3、G5、G8 的失败不改变 verdict，只由进程退出码拦阻。以同一份合法的 84 腿 git campaign
+（`checks/fixtures/make_campaign_git.py`，含 8 条 `arm=A`）为底，四个最小注入各自单独重放，
+在 v7 上都得到 **`VERDICT: PASS` + `MERGE_ALLOWED: true` + exit 1**：
+
+| # | 注入 | 触发的检查 | 冻结文本要求 |
+|---|---|---|---|
+| 1 | H1 腿插入一条 `phase=warmup` 的 502 记录（LEDGER `raw_sha256` 同步） | `G5.1` FAIL | `fail_conditions[0]`：任一腿 502 ⇒ **FAIL，不是 void** |
+| 2 | L1 腿 `audit_chain.head_equals_tail=false`、`sequence_gap_count=2` | `G5.2` FAIL | `fail_conditions[1]`：审计链断裂 ⇒ **FAIL** |
+| 3 | 两条腿 `metrics.after.platform.session_seats=3` | `G5.3` FAIL | delta §10 G5 行「⇒ FAIL」 |
+| 4 | `perf-results.json` 的 `scenarios["F1.select-1\|json-pipeline"].rounds["1"].F_over_C_tm10` 改成 1.0 | `G3.7` FAIL | delta §10 G3 行「⇒ 该门 NP-EFFICACY」 |
+
+**该缺陷在 v6 同样存在**（`gate_mapping` 自 v6 起只覆盖 G1/G2/G6），**不是 v7 引入**。但 v7 的
+P3 标题与 §3.1 的映射表引用了 G3/G5，实现没有覆盖，文档也没有把残留登记为缺口——「文档承诺
+大于实现」本身是一处必须修的偏差，v7b 一并修正。
+
+### 9.2 修复：单一来源
+
+```
+merge_allowed := (最终 verdict == "PASS" 且 reasons 为空)
+exit code      := 0 当且仅当 merge_allowed
+```
+
+- `merge_permitted(perf_label)` 是唯一判据，`report["merge_allowed"]`、`MERGE_ALLOWED:` 行与
+  进程退出码都只读它；
+- `gate_mapping` 的输入从「G1/G2/G6 的检查项」改为**全部已求值检查项**（`static + data`，含
+  G1–G6 与附录 C 的 A01–A24），因此 G3/G5/G8 的失败必然进入 verdict；
+- 删除了 `if label == "PASS" and all(s == "PASS" for s in statuses)` 这条与 verdict 无关的放行
+  分支；`statuses` 只在出现 `ERROR` 时用来判 `EXIT_CHECKER_ERROR`。
+
+### 9.3 逐门映射（delta §10 原文，逐条落点）
+
+| 组 | 冻结映射（§10 逐字） | v7b 实现 | 检查项来源 |
+|---|---|---|---|
+| G1 / G6 / G7b | 该腿 void（V12）→ 重跑 → 耗尽 ⇒ `NP-VOID` | FAIL → `NOT_PROVEN(NP-VOID)` | `G1.*`、`G6.*`；G7b 无独立 item，其失败体现为 `G1.2`/`G1.7` |
+| G2 | 该腿 void（V11）→ 重跑 → 耗尽 ⇒ `NP-VOID` | FAIL → `NOT_PROVEN(NP-VOID)` | `G2.*` |
+| G3 | 该门 `NP-EFFICACY` | FAIL → `NOT_PROVEN(NP-EFFICACY)` | `G3.*` |
+| G4 | **checker 报错**（不得输出标签） | FAIL → `raise CheckerError`，进程 exit 2，只打印 `VERDICT: CHECKER_ERROR`，不打印 `MERGE_ALLOWED` | `G4.*` |
+| G5 | **FAIL**（`fail_conditions[0]/[1]`），不可重跑 | FAIL → `FAIL` | `G5.*` |
+| G7 | legacy 自检失败 ⇒ **checker 不合格**（不得输出任何 r84 标签） | `--legacy-r83` 是独立入口：复现不出 FAIL 时 exit 1；它从不产生 r84 标签，campaign 模式不执行 G7 | `G7.*`（`legacy_r83`） |
+| G8 | 阶段 D 的 D3 ⇒ `NP-REPORTING`（不覆盖 FAIL） | FAIL → `NOT_PROVEN(NP-REPORTING)`；当前 G8 注册为 `U-3` 未实现，故该分支**不可达**（见 §9.6） | `G8.*` |
+| A01–A24 | 原文未覆盖（附录 C 的 post-merge assertions，不是 G 门） | FAIL → `NOT_PROVEN(NP-VOID)`（与 G1 同属证据链不可信）；NOT_PROVEN → 自身 NP 原因 | `A0x` |
+
+「不覆盖 FAIL」按字面实现：硬 FAIL 分支（性能门 FAIL 或 G5 FAIL）在 G8 之前判定，所以 G8 的
+`NP-REPORTING` 永远不会把已经成立的 FAIL 改写成 NOT_PROVEN。
+
+### 9.4 确定性优先级（**v7b 显式化，不是原文转录**）
+
+冻结原文只给「逐门」映射，没有规定「两门同时非 PASS 时取哪个标签」。v7b 定义如下两级，二者
+来源不同、必须分开读：
+
+**第一级：G 门 FAIL 产生的判决标签**（本节新定义）
+
+```
+G4 FAIL                                 → checker 报错（不产生标签）
+硬 FAIL（性能门 FAIL 或 G5 FAIL）        → FAIL
+G1/G2/G6/G7b/A 系列 FAIL                → NOT_PROVEN(NP-VOID)
+G3 FAIL                                 → NOT_PROVEN(NP-EFFICACY)
+G8 FAIL                                 → NOT_PROVEN(NP-REPORTING)
+```
+
+即 `FAIL > NP-VOID > NP-EFFICACY > NP-REPORTING`。理由：FAIL 是冻结文本里最强、且明确
+「不可重跑」的标签；证据链不可信（void）比「某一门的声明不可复算」更根本；「报告首页不合规」
+是阶段 D 的最后一环，不应盖过前面的实质失败。这与协调者建议的顺序一致。
+
+**第二级：多个 NOT_PROVEN 原因并存**（沿用 v7 §3.2 与冻结的 `statistics_v84.reason_priority`）
+
+`NOT_PROVEN(<reason>)` 的 reason 取 `min(原因集合, key=reason_priority.index)`，即
+`NP-REPORTING > NP-VOID > NP-INSTRUMENT > NP-NOT-RUN > NP-TAIL > NP-EFFICACY`。这条**没有变**：
+v7 已确立「多个 G 项同时 NOT_PROVEN 时按冻结的 reason_priority 取最小元」，v7b 不改。
+
+两级的差别只在「谁先决定标签类型」：第一级决定「是 FAIL 还是哪一类 NP」，第二级只在同一类
+（NOT_PROVEN）内部裁决原因。今天可观察到的差异是：`G3 FAIL + G6 NOT_PROVEN` → `NP-EFFICACY`
+（第一级先命中 G3），而 `性能 NOT_PROVEN(NP-EFFICACY) + G6 NOT_PROVEN` → `NP-INSTRUMENT`
+（第二级按冻结 priority）。两者都不可合入。
+
+硬约束：任何非 PASS 组合都不产生 `MERGE_ALLOWED: true`、不 exit 0。
+
+### 9.5 自测与验收
+
+- `--self-test` 新增 `T23`–`T29`：G5 折叠（T23）、G3 折叠与 G1 抢占（T24）、G8 折叠与 G3 抢占
+  （T25）、G4 抛 `CheckerError`（T26）、A 系列折叠与「G5+G1 组合」（T27）、硬 FAIL 支配
+  （T28）、`merge_permitted` 单一来源（T29）。四件套合计 **PASS=84 / FAIL=0**（v7 为 77）。
+- 合法 84 腿 git campaign 仍 `VERDICT: PASS` / `MERGE_ALLOWED: true` / exit 0（G6.10、G6.11、
+  G1.9、G1.10、G1.11 全 PASS）。
+- 两个反向对照（消息 `arm=A` 而 meta 改 `C`；消息 `arm=C` 而 meta 仍 `A`）均为
+  `NOT_PROVEN(NP-VOID)` / `MERGE_ALLOWED: false` / exit 1。
+- 四个注入的标签：502 → `FAIL`；审计链断裂 → `FAIL`；`session_seats=3` → `FAIL`；
+  `tm10` 声明 1.0 → `NOT_PROVEN(NP-EFFICACY)`；均 `MERGE_ALLOWED: false`、exit 1。
+- 组合态 G5 FAIL + G1 FAIL → `FAIL`（按 §9.4 第一级）。
+- G4 报错路径：把 `criteria.json` 的 `statistics_v84.reason_reduction` 改空后
+  `G4.4` FAIL → exit 2、`ERROR G4 …`、`VERDICT: CHECKER_ERROR`，输出里没有 `MERGE_ALLOWED`。
+- `--legacy-r83` 仍 exit 0、13 项 PASS、十个数字与 X1 c16 `1134.22` 全部一致（容差 5e-5）。
+
+### 9.6 残余缺口（如实登记，不当作已修好）
+
+1. **`checks/check.py` 不被任何 pin 覆盖**：`check-pins.json.frozen_files` 只有 7 个根文件
+   （`criteria.json`、`freeze.json`、`FREEZE.md`、`r84-criteria-delta.md`、两个 v6 changelog、
+   `make_r84_criteria.py`），不含 `checks/**`。把 `thresholds.json` 或 `second_impl.py` 改掉会
+   被 G1.2 / crosscheck 抓住，但**改 `check.py` 不会让任何检查转红**。
+   缓解：`freeze.json.checker` 记录运行时 `check.py` 的 sha256/lines/bytes；后续每一份 r84 报告
+   必须记录实际使用的 `check.py` sha256 并与该字段比对（v7b 已按新值重钉）。
+2. **G8 未实现**（注册为 `U-3`）：`G8.*` 检查项在当前代码里不存在，§9.3 的 G8 行是为实现预留
+   的映射；今天不可能出现 `G8 FAIL`，所以这条折叠**不可达**，不是「已验证」。报告首页检查一旦
+   实现，必须直接接上本节的分支，不得另开路径。
+3. **G7 只在 `--legacy-r83` 执行**：campaign 模式不运行 legacy 自检，所以「G7 失败 ⇒ checker
+   不合格」由 legacy 模式的非零退出承担，而不是 campaign 的 verdict。两者不共享一条输出。
+4. `thresholds.json` 自身的失败仍输出 `NOT_PROVEN` 而不是 checker 报错（§8 第 1 条，未变）。
+5. 本节第一级优先级是 v7b 的新语义，冻结原文没有这段文字；下一轮修订若把优先级写入判据本体，
+   应以本节为起点而不是重新发明。
+
+### 9.7 复现
+
+```bash
+D=docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive
+S=/private/tmp/r84-v7b-<suffix>            # 任意 scratch，不写进证据目录
+
+# 合法 84 腿 git campaign
+PYTHONDONTWRITEBYTECODE=1 python3 -B "$D/checks/fixtures/make_campaign_git.py" "$S/campaign"
+PYTHONDONTWRITEBYTECODE=1 python3 -B "$D/checks/check.py" --legs "$S/campaign/legs" \
+    --criteria "$D/criteria.json" --r83-root /private/tmp/r83-construction/wt
+# 期望：VERDICT: PASS / MERGE_ALLOWED: true / exit 0
+
+# 反向对照 1（消息 arm=A、meta 改 C）：改 meta.json 的 arm 后重跑 => G2.13/G6.11 FAIL
+# 反向对照 2（消息 arm=C、meta 仍 A）：
+PYTHONDONTWRITEBYTECODE=1 R84_LIE_ARM_LEG=f1-json-r1-1-a \
+    python3 -B "$D/checks/fixtures/make_campaign_git.py" "$S/lie"
+# 期望：VERDICT: NOT_PROVEN(NP-VOID) / MERGE_ALLOWED: false / exit 1
+
+# 四个 B-1 注入：见本文件 §9.1 表格（各在 campaign 的独立副本上做，LEDGER raw_sha256 同步）
+```
+
