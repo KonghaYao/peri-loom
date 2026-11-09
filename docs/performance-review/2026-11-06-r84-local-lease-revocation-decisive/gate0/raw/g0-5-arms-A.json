@@ -1,0 +1,3244 @@
+{
+  "A": {
+    "label": "g05-a",
+    "run_dir": "/private/tmp/r84-stageA-exec/runs-rerun1/g0-s2-a",
+    "port": 25085,
+    "worker": "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-cand",
+    "worker_sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+    "env": {
+      "PERI_SESSION_VALIDATION_LOCAL": "0",
+      "PERI_LEASE_REVALIDATE_INTERVAL_MS": "0",
+      "PERI_HRANA_EXPERIMENTAL": "1",
+      "PERI_NATIVE_GATE_TRACE": "1",
+      "PERI_DIAG_SLOW": "1",
+      "PERI_DIAG_DIR": "/private/tmp/r84-stageA-exec/g0-rerun1/diag-g0-s2-a",
+      "PERI_DIAG_RPC_LINK": "1"
+    },
+    "started_utc": "2026-11-09T03:42:14Z",
+    "stack": {
+      "gateway": "http://127.0.0.1:25085",
+      "authority": "http://127.0.0.1:59480/",
+      "workers": {
+        "worker-a": "http://127.0.0.1:59482",
+        "worker-b": "http://127.0.0.1:59483"
+      },
+      "pids": {
+        "authority": 99476,
+        "platform": 99477,
+        "worker-a": 99478,
+        "worker-b": 99479
+      }
+    },
+    "binaries": {
+      "worker_sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+      "platform_sha256": "a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560"
+    },
+    "seed": {
+      "exit_code": 0,
+      "stdout_tail": [
+        "verify threads=201 messages=8625 chars=20177069 focus=8625"
+      ],
+      "stderr_tail": [
+        "inserted 8620/8625 messages",
+        "inserted 8625/8625 messages"
+      ]
+    },
+    "fixture_read": [
+      [
+        201
+      ]
+    ],
+    "requests": [
+      {
+        "n": 1,
+        "status": 200,
+        "request_id": "3b3b93f9052a40eca791787b34600de6",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 2,
+        "status": 200,
+        "request_id": "a976875ee71c44ce89ef4807f88e0577",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 3,
+        "status": 200,
+        "request_id": "d9e0f0fd3eb742958a08f392c94bd345",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 4,
+        "status": 200,
+        "request_id": "18899cf97a8b477bac92770d4adc0110",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 5,
+        "status": 200,
+        "request_id": "3507db512a8b4209b5385b46c2116439",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 6,
+        "status": 200,
+        "request_id": "10ca5275e19a4a69978f9f31a40c9885",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 7,
+        "status": 200,
+        "request_id": "777726b58bae417391f457509c94a054",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 8,
+        "status": 200,
+        "request_id": "0440dc2a496f480799d22279d56735c6",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 9,
+        "status": 200,
+        "request_id": "dcf620d94b7f4d65bf0d1590cc4b35ac",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 10,
+        "status": 200,
+        "request_id": "b70b507a06e04a70829f12f9ee79e88b",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 11,
+        "status": 200,
+        "request_id": "4f26ee0d8c26403187d1d6bdc18c98c6",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 12,
+        "status": 200,
+        "request_id": "6329b1b0e1c043cd9b642e7e4fe78503",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 13,
+        "status": 200,
+        "request_id": "440f8e6c7fa44df7b923f1d10b741d59",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 14,
+        "status": 200,
+        "request_id": "7d8c4a9db5214f8f9da13736ed840a9c",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 15,
+        "status": 200,
+        "request_id": "b237cdaaca51426ba97bb760fe1a687d",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 16,
+        "status": 200,
+        "request_id": "f0da71975b56437c8835b24b4801e058",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 17,
+        "status": 200,
+        "request_id": "fc417f7d6d43470689adabd4b8fa8677",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 18,
+        "status": 200,
+        "request_id": "005003ac12864c8ebc08e902858e8239",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 19,
+        "status": 200,
+        "request_id": "8c6b5fe26c8b4243b8dab697da30a72d",
+        "ok": true,
+        "error": null
+      },
+      {
+        "n": 20,
+        "status": 200,
+        "request_id": "8f22e93b69d24b6dba156fea830b9b6b",
+        "ok": true,
+        "error": null
+      }
+    ],
+    "metrics_before": {
+      "error": null,
+      "ok": true,
+      "request_id": "",
+      "result": {
+        "action_latency_ns_total": {
+          "close": 654917,
+          "open": 9763417,
+          "query": 12581192262
+        },
+        "action_latency_semantics": "all_answered_requests_including_refusals",
+        "actions_total": {
+          "close": 1,
+          "open": 2,
+          "query": 441
+        },
+        "active_permits": 0,
+        "admitted_requests_semantics": "held_an_admission_permit_a_refusal_after_the_permit_counts_as_admitted_and_rejected",
+        "admitted_requests_total": 444,
+        "audit": {
+          "admitted_by_class": {
+            "completion": 0,
+            "rejection": 0,
+            "request": 0
+          },
+          "admitted_bytes": 0,
+          "admitted_bytes_by_class": {
+            "completion": 0,
+            "rejection": 0,
+            "request": 0
+          },
+          "admitted_count": 0,
+          "dropped_by_class": {
+            "completion": 0,
+            "rejection": 0,
+            "request": 0
+          },
+          "dropped_semantics": "records refused before admission; accepted records are never dropped",
+          "dropped_total": 0,
+          "durability_source": "audit_file_v1",
+          "fsync_count": 454,
+          "fsync_ns_max": 7256792,
+          "fsync_ns_total": 1657715578,
+          "fsync_scope": "audit_file",
+          "head_checkpoint_attempts_total": 14,
+          "head_checkpoint_failures_total": 0,
+          "head_checkpoint_in_progress": false,
+          "head_checkpoint_ns_total": 294700418,
+          "in_flight_count": 0,
+          "limits": {
+            "completion_bytes": 4194304,
+            "completion_slot_bytes": 4096,
+            "completion_slots": 1024,
+            "queue_bytes": 8388608,
+            "queue_count": 4096,
+            "rejection_bytes": 524288,
+            "rejection_count": 256,
+            "request_bytes": 2097152,
+            "request_count": 1024
+          },
+          "observed_admitted_bytes_max": 4096,
+          "observed_admitted_max": 1,
+          "queue_age_ms": 0,
+          "queue_bytes": 0,
+          "queue_count": 0,
+          "reserved_completion_bytes": 0,
+          "reserved_completion_slots": 0
+        },
+        "cleanup_age_semantics": "in_process_observation_durable_operation_records_carry_no_timestamp",
+        "cleanup_ledger": {
+          "isolated_records": {
+            "count": 0,
+            "oldest_age_ms": 0,
+            "state_read": "ok"
+          },
+          "orphan_sessions": {
+            "count": 0,
+            "oldest_age_ms": 0
+          },
+          "pending_close": {
+            "count": 0,
+            "exhausted": 0,
+            "last_failure": "",
+            "oldest_age_ms": 0
+          }
+        },
+        "cleanup_retry": "bounded_close_retry_no_sql_replay",
+        "cold_load_instrumentation": "not_exposed_by_worker_sql_protocol",
+        "deferred_durability": {
+          "enqueued_total": 8,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 3,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 0,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 0,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "errors_total": {},
+        "execute_latency_semantics": "execute_not_all_commits",
+        "native": {
+          "authority": {
+            "authority_sessions": {
+              "capacity": 4096,
+              "closed_total": 0,
+              "live": 1,
+              "oldest_age_ms": 15338,
+              "opened_total": 1,
+              "orphan": 0,
+              "reaped_total": 0,
+              "retire_failures": 0,
+              "retiring": 0,
+              "reused_total": 3,
+              "unavailable": 0
+            },
+            "capacity_trace": {
+              "enabled": false,
+              "schemaVersion": 1,
+              "status": "disabled"
+            },
+            "checkpoint": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "cold_open": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "delete": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "execute": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "get": {
+              "bytes": 99946045,
+              "errors": 0,
+              "latency_buckets": [
+                6237,
+                9591,
+                9653,
+                9653,
+                9653,
+                9653,
+                9653
+              ],
+              "latency_max_ns": 4120000,
+              "latency_total_ns": 1140770759,
+              "total": 9653
+            },
+            "latency_bounds_ns": [
+              100000,
+              1000000,
+              10000000,
+              100000000,
+              1000000000,
+              5000000000
+            ],
+            "list": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "measurement_scopes": {
+              "bytes": "successful segment object payload or WAL batch Write payload bytes; excludes transport/envelope bytes; failed operations contribute zero",
+              "cold_open": "one WorkerRuntime cold load including store admission, key resolution when encrypted, native open and recovery; excludes waiting/coalesced or reused sessions",
+              "native_commit_durability": "wal_durability subset with a newly validated native WAL commit position; identical append elapsed time; not full SQL COMMIT statement latency",
+              "segment_cache": "ResourceUsage segment_cache_hit_ratio = (RAM hits + SSD hits) / segment cache lookups (RAM hits + SSD hits + misses); null before any lookup; not native pager hit ratio",
+              "segment_io": "logical RemoteStore segment session RPC including key/role validation, authority fencing, transport and response decoding; not raw backend IO",
+              "wal_durability": "RemoteWal.append_commit through confirmed durable WAL index publication (authority root CAS for RemoteStore); excludes preceding sync_wal preflight validation and SQL execution"
+            },
+            "native_commit_durability": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "put": {
+              "bytes": 99400136,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                5276,
+                5407,
+                5407,
+                5407,
+                5407,
+                5407
+              ],
+              "latency_max_ns": 5537875,
+              "latency_total_ns": 3453668405,
+              "total": 5407
+            },
+            "query": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "recovery": {
+              "mode": "normal"
+            },
+            "segment_get": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "segment_put": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "shutdown_protocol": 1,
+            "wal_durability": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            }
+          },
+          "scope": "actual_process_metrics_not_cluster_HA",
+          "workers": {
+            "worker-a": {
+              "capacity_trace": {
+                "enabled": false,
+                "schemaVersion": 1,
+                "status": "disabled"
+              },
+              "http_inflight": 1,
+              "lifecycle": {
+                "database_idle_unload_ms": 60000,
+                "orphan": {
+                  "count": 0,
+                  "oldest_age_ms": 0
+                },
+                "pending_close": {
+                  "count": 0,
+                  "oldest_age_ms": 0
+                },
+                "quarantined": {
+                  "count": 0,
+                  "oldest_age_ms": 0
+                },
+                "session_idle_ms": 900000,
+                "session_max_age_ms": 3600000
+              },
+              "lifecycle_protocol": 1,
+              "memory": {
+                "available_bytes": null,
+                "headroom_bytes": 0,
+                "inflight_reserved_bytes": 6356992,
+                "last_rejection": null,
+                "observed_dirty_bytes": 0,
+                "observed_minus_reserved_bytes": 10772368,
+                "observed_over_budget_bytes": null,
+                "observed_segment_bytes": 131072,
+                "observed_wal_bytes": 42164112,
+                "observed_wal_capacity_bytes": 0,
+                "over_budget_peak_bytes": 0,
+                "peak_inflight_reserved_bytes": 12761270,
+                "peak_resident_reserved_bytes": 25165824,
+                "peak_sessions": 1,
+                "peak_used_bytes": 37927094,
+                "rejected_bytes": 0,
+                "rejections": 0,
+                "resident_segment_reserved_bytes": 8388608,
+                "session_reserved_bytes": 16777216,
+                "source": "none",
+                "total_bytes": null,
+                "uncontrolled": [
+                  {
+                    "enforcement": "sampled and reported; held by the storage publication, not reservable before write",
+                    "name": "dirty_pages"
+                  },
+                  {
+                    "enforcement": "PERI_WAL_BUDGET_BYTES refuses writes before dispatch when configured; otherwise process isolation",
+                    "name": "wal_mirror_and_replay"
+                  },
+                  {
+                    "enforcement": "native TEMP files use host disk rather than the worker heap; process isolation is the bound",
+                    "name": "temp_workspace"
+                  },
+                  {
+                    "enforcement": "PERI_SQL_MAX_VALUE_BYTES bounds one blob/value; copies inside the engine remain engine-level",
+                    "name": "large_scalars"
+                  },
+                  {
+                    "enforcement": "not observable from inside the process; the cgroup OOM kill is the final bound",
+                    "name": "allocator_overhead"
+                  },
+                  {
+                    "enforcement": "input and result reservations bound the request payload; native planner and VM workspace remain engine-level",
+                    "name": "engine_request_workspace"
+                  }
+                ],
+                "used_bytes": 31522816
+              },
+              "metrics": {
+                "checkpoint": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "cold_open": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "latency_max_ns": 77909458,
+                  "latency_total_ns": 77909458,
+                  "total": 1
+                },
+                "delete": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "execute": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "get": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "latency_bounds_ns": [
+                  100000,
+                  1000000,
+                  10000000,
+                  100000000,
+                  1000000000,
+                  5000000000
+                ],
+                "list": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "measurement_scopes": {
+                  "bytes": "successful segment object payload or WAL batch Write payload bytes; excludes transport/envelope bytes; failed operations contribute zero",
+                  "cold_open": "one WorkerRuntime cold load including store admission, key resolution when encrypted, native open and recovery; excludes waiting/coalesced or reused sessions",
+                  "native_commit_durability": "wal_durability subset with a newly validated native WAL commit position; identical append elapsed time; not full SQL COMMIT statement latency",
+                  "segment_cache": "ResourceUsage segment_cache_hit_ratio = (RAM hits + SSD hits) / segment cache lookups (RAM hits + SSD hits + misses); null before any lookup; not native pager hit ratio",
+                  "segment_io": "logical RemoteStore segment session RPC including key/role validation, authority fencing, transport and response decoding; not raw backend IO",
+                  "wal_durability": "RemoteWal.append_commit through confirmed durable WAL index publication (authority root CAS for RemoteStore); excludes preceding sync_wal preflight validation and SQL execution"
+                },
+                "native_commit_durability": {
+                  "bytes": 42164080,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    14,
+                    437,
+                    437,
+                    437,
+                    437
+                  ],
+                  "latency_max_ns": 26043708,
+                  "latency_total_ns": 6005148129,
+                  "total": 437
+                },
+                "put": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "query": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    2,
+                    13,
+                    442,
+                    442,
+                    442,
+                    442
+                  ],
+                  "latency_max_ns": 48429083,
+                  "latency_total_ns": 6659497294,
+                  "total": 442
+                },
+                "segment_get": {
+                  "bytes": 131072,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "latency_max_ns": 7102417,
+                  "latency_total_ns": 7102417,
+                  "total": 1
+                },
+                "segment_put": {
+                  "bytes": 131072,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "latency_max_ns": 14092291,
+                  "latency_total_ns": 14092291,
+                  "total": 1
+                },
+                "wal_durability": {
+                  "bytes": 42164112,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    15,
+                    438,
+                    438,
+                    438,
+                    438
+                  ],
+                  "latency_max_ns": 26043708,
+                  "latency_total_ns": 6011076296,
+                  "total": 438
+                }
+              },
+              "ownership_failures": [],
+              "ownership_failures_count": 0,
+              "resources": {
+                "active_sessions": 1,
+                "databases": [
+                  {
+                    "active_sessions": 1,
+                    "epoch": 1,
+                    "identifier": {
+                      "branch": "main",
+                      "namespace": {
+                        "database": "demo",
+                        "tenant": "local_default"
+                      }
+                    },
+                    "idle_ms": null,
+                    "lifecycle": "open",
+                    "resource_error": null,
+                    "resources": {
+                      "activation": {
+                        "elapsed_ms": 15345,
+                        "epoch": 1,
+                        "phase": "ready",
+                        "replayed_bytes": 0,
+                        "waiters": 0
+                      },
+                      "dirty_segment_bytes": 0,
+                      "pending_wal_bytes": 0,
+                      "segment_cache_evictions": 0,
+                      "segment_cache_hit_ratio": 0.0,
+                      "segment_cache_hits_disk": 0,
+                      "segment_cache_hits_ram": 0,
+                      "segment_cache_lookups": 1,
+                      "segment_cache_misses": 1,
+                      "segment_disk_bytes": 131072,
+                      "segment_loads": 1,
+                      "segment_ram_bytes": 131072,
+                      "wal_bytes": 42164112,
+                      "wal_capacity_bytes": 0,
+                      "wal_pressure": false
+                    }
+                  }
+                ],
+                "loaded_databases": 1,
+                "loading_databases": 0,
+                "oldest_quarantined_age_ms": 0,
+                "oldest_resident_age_ms": 15345,
+                "quarantined_count": 0,
+                "resident_count": 1
+              },
+              "retirement": {
+                "available": true,
+                "instances": [
+                  {
+                    "available": true,
+                    "cleanup_active": false,
+                    "io": {
+                      "callback_tracking": "synchronous_callbacks_included_in_operations",
+                      "native_dispatch_disabled": false,
+                      "pending_native_operations": 0
+                    },
+                    "live_connections": 2,
+                    "live_engines": 1,
+                    "pending_retained_statements": 0,
+                    "quarantined": false,
+                    "retained_connections": 0,
+                    "retained_engines": 0,
+                    "sampled_after_us": 7
+                  }
+                ],
+                "native_instances": 1,
+                "pending_io": 0,
+                "pending_statements": 0,
+                "quarantine_tombstones": 0,
+                "quarantined_databases": 0,
+                "quarantined_live_databases": 0,
+                "retained_connections": 0,
+                "retained_engines": 0,
+                "retiring_databases": 0,
+                "sampled_after_us": 24,
+                "sampling": "non_atomic_read_only; http_inflight_and_control_lane_include_this_metrics_rpc; pending_io_counts_native_dispatch_including_synchronous_callbacks_not_remote_network_requests; retained_counts_are_quarantined_native_refs; not_completion_proof"
+              },
+              "rpc_lanes": {
+                "cleanup_headroom": 0,
+                "cleanup_sql": 0,
+                "control": 1,
+                "control_headroom": 127,
+                "general_sql": 0,
+                "owner": {
+                  "borrow_total": 0,
+                  "borrowed": 0,
+                  "capacity": 0,
+                  "conflicts": 0,
+                  "databases": 0,
+                  "fairness_gap": 0,
+                  "grants_max": 0,
+                  "grants_min": 0,
+                  "guaranteed": 0,
+                  "long_holds": 0,
+                  "overheld": 0,
+                  "queue_full": 0,
+                  "rejections": 0,
+                  "reservation_ms": 0,
+                  "wait_limit_ms": 0,
+                  "wait_max_ms": 0,
+                  "wait_timeouts": 0,
+                  "wait_total_ms": 0,
+                  "waiters": 0,
+                  "waiters_limit": 0,
+                  "waits": 0
+                },
+                "owner_sql": 0,
+                "sql_headroom": 112
+              },
+              "sessions": 1,
+              "shutdown_protocol": 1,
+              "sql_inflight": 0,
+              "writer_profile": false
+            },
+            "worker-b": {
+              "capacity_trace": {
+                "enabled": false,
+                "schemaVersion": 1,
+                "status": "disabled"
+              },
+              "http_inflight": 1,
+              "lifecycle": {
+                "database_idle_unload_ms": 60000,
+                "orphan": {
+                  "count": 0,
+                  "oldest_age_ms": 0
+                },
+                "pending_close": {
+                  "count": 0,
+                  "oldest_age_ms": 0
+                },
+                "quarantined": {
+                  "count": 0,
+                  "oldest_age_ms": 0
+                },
+                "session_idle_ms": 900000,
+                "session_max_age_ms": 3600000
+              },
+              "lifecycle_protocol": 1,
+              "memory": {
+                "available_bytes": null,
+                "headroom_bytes": 0,
+                "inflight_reserved_bytes": 6356992,
+                "last_rejection": null,
+                "observed_dirty_bytes": 0,
+                "observed_minus_reserved_bytes": -6356992,
+                "observed_over_budget_bytes": null,
+                "observed_segment_bytes": 0,
+                "observed_wal_bytes": 0,
+                "observed_wal_capacity_bytes": 0,
+                "over_budget_peak_bytes": 0,
+                "peak_inflight_reserved_bytes": 6356992,
+                "peak_resident_reserved_bytes": 0,
+                "peak_sessions": 0,
+                "peak_used_bytes": 6356992,
+                "rejected_bytes": 0,
+                "rejections": 0,
+                "resident_segment_reserved_bytes": 0,
+                "session_reserved_bytes": 0,
+                "source": "none",
+                "total_bytes": null,
+                "uncontrolled": [
+                  {
+                    "enforcement": "sampled and reported; held by the storage publication, not reservable before write",
+                    "name": "dirty_pages"
+                  },
+                  {
+                    "enforcement": "PERI_WAL_BUDGET_BYTES refuses writes before dispatch when configured; otherwise process isolation",
+                    "name": "wal_mirror_and_replay"
+                  },
+                  {
+                    "enforcement": "native TEMP files use host disk rather than the worker heap; process isolation is the bound",
+                    "name": "temp_workspace"
+                  },
+                  {
+                    "enforcement": "PERI_SQL_MAX_VALUE_BYTES bounds one blob/value; copies inside the engine remain engine-level",
+                    "name": "large_scalars"
+                  },
+                  {
+                    "enforcement": "not observable from inside the process; the cgroup OOM kill is the final bound",
+                    "name": "allocator_overhead"
+                  },
+                  {
+                    "enforcement": "input and result reservations bound the request payload; native planner and VM workspace remain engine-level",
+                    "name": "engine_request_workspace"
+                  }
+                ],
+                "used_bytes": 6356992
+              },
+              "metrics": {
+                "checkpoint": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "cold_open": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "delete": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "execute": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "get": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "latency_bounds_ns": [
+                  100000,
+                  1000000,
+                  10000000,
+                  100000000,
+                  1000000000,
+                  5000000000
+                ],
+                "list": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "measurement_scopes": {
+                  "bytes": "successful segment object payload or WAL batch Write payload bytes; excludes transport/envelope bytes; failed operations contribute zero",
+                  "cold_open": "one WorkerRuntime cold load including store admission, key resolution when encrypted, native open and recovery; excludes waiting/coalesced or reused sessions",
+                  "native_commit_durability": "wal_durability subset with a newly validated native WAL commit position; identical append elapsed time; not full SQL COMMIT statement latency",
+                  "segment_cache": "ResourceUsage segment_cache_hit_ratio = (RAM hits + SSD hits) / segment cache lookups (RAM hits + SSD hits + misses); null before any lookup; not native pager hit ratio",
+                  "segment_io": "logical RemoteStore segment session RPC including key/role validation, authority fencing, transport and response decoding; not raw backend IO",
+                  "wal_durability": "RemoteWal.append_commit through confirmed durable WAL index publication (authority root CAS for RemoteStore); excludes preceding sync_wal preflight validation and SQL execution"
+                },
+                "native_commit_durability": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "put": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "query": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "segment_get": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "segment_put": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "wal_durability": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                }
+              },
+              "ownership_failures": [],
+              "ownership_failures_count": 0,
+              "resources": {
+                "active_sessions": 0,
+                "databases": [],
+                "loaded_databases": 0,
+                "loading_databases": 0,
+                "oldest_quarantined_age_ms": 0,
+                "oldest_resident_age_ms": 0,
+                "quarantined_count": 0,
+                "resident_count": 0
+              },
+              "retirement": {
+                "available": true,
+                "instances": [],
+                "native_instances": 0,
+                "pending_io": 0,
+                "pending_statements": 0,
+                "quarantine_tombstones": 0,
+                "quarantined_databases": 0,
+                "quarantined_live_databases": 0,
+                "retained_connections": 0,
+                "retained_engines": 0,
+                "retiring_databases": 0,
+                "sampled_after_us": 5,
+                "sampling": "non_atomic_read_only; http_inflight_and_control_lane_include_this_metrics_rpc; pending_io_counts_native_dispatch_including_synchronous_callbacks_not_remote_network_requests; retained_counts_are_quarantined_native_refs; not_completion_proof"
+              },
+              "rpc_lanes": {
+                "cleanup_headroom": 0,
+                "cleanup_sql": 0,
+                "control": 1,
+                "control_headroom": 127,
+                "general_sql": 0,
+                "owner": {
+                  "borrow_total": 0,
+                  "borrowed": 0,
+                  "capacity": 0,
+                  "conflicts": 0,
+                  "databases": 0,
+                  "fairness_gap": 0,
+                  "grants_max": 0,
+                  "grants_min": 0,
+                  "guaranteed": 0,
+                  "long_holds": 0,
+                  "overheld": 0,
+                  "queue_full": 0,
+                  "rejections": 0,
+                  "reservation_ms": 0,
+                  "wait_limit_ms": 0,
+                  "wait_max_ms": 0,
+                  "wait_timeouts": 0,
+                  "wait_total_ms": 0,
+                  "waiters": 0,
+                  "waiters_limit": 0,
+                  "waits": 0
+                },
+                "owner_sql": 0,
+                "sql_headroom": 112
+              },
+              "sessions": 0,
+              "shutdown_protocol": 1,
+              "sql_inflight": 0,
+              "writer_profile": false
+            }
+          }
+        },
+        "observed_workers": {
+          "worker-a": {
+            "healthy": true,
+            "last_heartbeat_ms": 1794195750019,
+            "observed_load": 1
+          },
+          "worker-b": {
+            "healthy": true,
+            "last_heartbeat_ms": 1794195750019,
+            "observed_load": 0
+          }
+        },
+        "operation_settle": {
+          "exhausted_total": 0,
+          "refusal_values": [
+            "queue_full",
+            "state_closed",
+            "state_uncertain",
+            "state_frozen",
+            "operation_refused",
+            "other"
+          ],
+          "refused_total": {},
+          "retry_budget_ms": 300,
+          "retry_success_total": 0,
+          "retry_total": 0,
+          "semantics": "only a local journal queue refusal before any write is retried; the SQL call is never replayed and no lock is held across a backoff"
+        },
+        "projects": {
+          "default": {
+            "active": 0,
+            "classifying": 0,
+            "control_active": 0,
+            "observed_rate_tokens": 499,
+            "owner_active": 0,
+            "owner_rate_tokens": 0,
+            "sessions": 1,
+            "unknown_held": 0,
+            "writer_admission": false
+          }
+        },
+        "quota_scope": "single_gateway_process",
+        "rejected_requests_total": 0,
+        "rejection_reason_semantics": "named_platform_refusals_recorded_at_the_refusal_site_the_client_reply_keeps_its_published_code_and_fields",
+        "rejection_reason_values": [
+          "session_limit",
+          "concurrency_limit",
+          "rate_limit",
+          "writer_busy",
+          "classify_limit",
+          "close_lane_busy",
+          "quarantine",
+          "placement_unavailable",
+          "memory_budget",
+          "sql_bytes",
+          "deadline",
+          "operation_capacity",
+          "operation_queue_full",
+          "audit_capacity"
+        ],
+        "rejection_reasons_total": {},
+        "request_id_semantics": "correlation_only_not_sql_deduplication",
+        "session_seats": 1,
+        "session_seats_semantics": "occupied_session_seats_not_concurrency_permits_an_open_keeps_its_seat_until_close_or_idle_expiry",
+        "state_operation_cost": {
+          "operation_commits_total": 881,
+          "operation_index_entries_total": 0,
+          "operation_index_rebuilds_total": 1,
+          "operation_journal_appends_total": 881,
+          "operation_journal_assemble_ns_total": 336087,
+          "operation_journal_batch_limit": 32,
+          "operation_journal_batch_max": 1,
+          "operation_journal_coalesced_total": 0,
+          "operation_journal_compact_record_limit": 4096,
+          "operation_journal_compaction_failures_total": 0,
+          "operation_journal_compaction_max_ns": 0,
+          "operation_journal_compaction_ns_total": 0,
+          "operation_journal_compaction_snapshot_ns_total": 0,
+          "operation_journal_compaction_sync_ns_total": 0,
+          "operation_journal_compaction_truncate_ns_total": 0,
+          "operation_journal_compactions_total": 0,
+          "operation_journal_encode_ns_total": 21396925,
+          "operation_journal_maximum_bytes": 8388608,
+          "operation_journal_ordered_total": 881,
+          "operation_journal_queue_limit": 256,
+          "operation_journal_queue_max": 1,
+          "operation_journal_queued": 0,
+          "operation_journal_records": 881,
+          "operation_journal_sync_ns_total": 3492814169,
+          "operation_journal_syncs_total": 881,
+          "operation_journal_verify_ns_total": 9087290,
+          "operation_journal_wait_max_ns": 417,
+          "operation_journal_wait_ns_total": 77377,
+          "operation_journal_witness_ns_total": 19250461,
+          "operation_journal_write_ns_total": 65781487,
+          "state_lock_wait_max_ns": 792,
+          "state_lock_wait_ns_total": 202372,
+          "state_lock_waits_total": 3115
+        },
+        "streaming_semantics": "bounded_worker_response_then_ndjson",
+        "successful_latency_ns_total": {
+          "close": 654917,
+          "open": 9763417,
+          "query": 12581192262
+        },
+        "successful_latency_semantics": "successful_requests_only_refusals_never_enter_this_account",
+        "successful_requests_total": 444,
+        "unknown_held_permits": 0,
+        "unknown_recovery": "operator_worker_terminal_proof_required_no_automatic_release"
+      },
+      "version": 1
+    },
+    "metrics_after": {
+      "error": null,
+      "ok": true,
+      "request_id": "",
+      "result": {
+        "action_latency_ns_total": {
+          "close": 3819918,
+          "open": 51105501,
+          "query": 12581192262,
+          "statement": 2546709
+        },
+        "action_latency_semantics": "all_answered_requests_including_refusals",
+        "actions_total": {
+          "close": 21,
+          "open": 22,
+          "query": 441,
+          "statement": 20
+        },
+        "active_permits": 0,
+        "admitted_requests_semantics": "held_an_admission_permit_a_refusal_after_the_permit_counts_as_admitted_and_rejected",
+        "admitted_requests_total": 504,
+        "audit": {
+          "admitted_by_class": {
+            "completion": 0,
+            "rejection": 0,
+            "request": 0
+          },
+          "admitted_bytes": 0,
+          "admitted_bytes_by_class": {
+            "completion": 0,
+            "rejection": 0,
+            "request": 0
+          },
+          "admitted_count": 0,
+          "dropped_by_class": {
+            "completion": 0,
+            "rejection": 0,
+            "request": 0
+          },
+          "dropped_semantics": "records refused before admission; accepted records are never dropped",
+          "dropped_total": 0,
+          "durability_source": "audit_file_v1",
+          "fsync_count": 493,
+          "fsync_ns_max": 8703917,
+          "fsync_ns_total": 1873582079,
+          "fsync_scope": "audit_file",
+          "head_checkpoint_attempts_total": 16,
+          "head_checkpoint_failures_total": 0,
+          "head_checkpoint_in_progress": false,
+          "head_checkpoint_ns_total": 341695294,
+          "in_flight_count": 0,
+          "limits": {
+            "completion_bytes": 4194304,
+            "completion_slot_bytes": 4096,
+            "completion_slots": 1024,
+            "queue_bytes": 8388608,
+            "queue_count": 4096,
+            "rejection_bytes": 524288,
+            "rejection_count": 256,
+            "request_bytes": 2097152,
+            "request_count": 1024
+          },
+          "observed_admitted_bytes_max": 4547,
+          "observed_admitted_max": 2,
+          "queue_age_ms": 0,
+          "queue_bytes": 0,
+          "queue_count": 0,
+          "reserved_completion_bytes": 0,
+          "reserved_completion_slots": 0
+        },
+        "cleanup_age_semantics": "in_process_observation_durable_operation_records_carry_no_timestamp",
+        "cleanup_ledger": {
+          "isolated_records": {
+            "count": 0,
+            "oldest_age_ms": 0,
+            "state_read": "ok"
+          },
+          "orphan_sessions": {
+            "count": 0,
+            "oldest_age_ms": 0
+          },
+          "pending_close": {
+            "count": 0,
+            "exhausted": 0,
+            "last_failure": "",
+            "oldest_age_ms": 0
+          }
+        },
+        "cleanup_retry": "bounded_close_retry_no_sql_replay",
+        "cold_load_instrumentation": "not_exposed_by_worker_sql_protocol",
+        "deferred_durability": {
+          "enqueued_total": 108,
+          "inline_total": 0,
+          "maximum": 4096,
+          "pending": 0,
+          "pending_max": 5,
+          "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+        },
+        "deferred_session_close": {
+          "enqueued_total": 20,
+          "failed_total": 0,
+          "flushed_total": 0,
+          "inline_total": 0,
+          "maximum": 256,
+          "pending": 0,
+          "pending_max": 1,
+          "per_database_maximum": 4,
+          "retried_total": 0,
+          "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+          "unresolved_total": 0
+        },
+        "errors_total": {},
+        "execute_latency_semantics": "execute_not_all_commits",
+        "native": {
+          "authority": {
+            "authority_sessions": {
+              "capacity": 4096,
+              "closed_total": 0,
+              "live": 1,
+              "oldest_age_ms": 17140,
+              "opened_total": 1,
+              "orphan": 0,
+              "reaped_total": 0,
+              "retire_failures": 0,
+              "retiring": 0,
+              "reused_total": 3,
+              "unavailable": 0
+            },
+            "capacity_trace": {
+              "enabled": false,
+              "schemaVersion": 1,
+              "status": "disabled"
+            },
+            "checkpoint": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "cold_open": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "delete": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "execute": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "get": {
+              "bytes": 101188769,
+              "errors": 0,
+              "latency_buckets": [
+                6272,
+                9660,
+                9731,
+                9731,
+                9731,
+                9731,
+                9731
+              ],
+              "latency_max_ns": 4120000,
+              "latency_total_ns": 1180319804,
+              "total": 9731
+            },
+            "latency_bounds_ns": [
+              100000,
+              1000000,
+              10000000,
+              100000000,
+              1000000000,
+              5000000000
+            ],
+            "list": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "measurement_scopes": {
+              "bytes": "successful segment object payload or WAL batch Write payload bytes; excludes transport/envelope bytes; failed operations contribute zero",
+              "cold_open": "one WorkerRuntime cold load including store admission, key resolution when encrypted, native open and recovery; excludes waiting/coalesced or reused sessions",
+              "native_commit_durability": "wal_durability subset with a newly validated native WAL commit position; identical append elapsed time; not full SQL COMMIT statement latency",
+              "segment_cache": "ResourceUsage segment_cache_hit_ratio = (RAM hits + SSD hits) / segment cache lookups (RAM hits + SSD hits + misses); null before any lookup; not native pager hit ratio",
+              "segment_io": "logical RemoteStore segment session RPC including key/role validation, authority fencing, transport and response decoding; not raw backend IO",
+              "wal_durability": "RemoteWal.append_commit through confirmed durable WAL index publication (authority root CAS for RemoteStore); excludes preceding sync_wal preflight validation and SQL execution"
+            },
+            "native_commit_durability": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "put": {
+              "bytes": 99430732,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                5276,
+                5408,
+                5408,
+                5408,
+                5408,
+                5408
+              ],
+              "latency_max_ns": 5537875,
+              "latency_total_ns": 3458822530,
+              "total": 5408
+            },
+            "query": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "recovery": {
+              "mode": "normal"
+            },
+            "segment_get": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "segment_put": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            },
+            "shutdown_protocol": 1,
+            "wal_durability": {
+              "bytes": 0,
+              "errors": 0,
+              "latency_buckets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "latency_max_ns": 0,
+              "latency_total_ns": 0,
+              "total": 0
+            }
+          },
+          "scope": "actual_process_metrics_not_cluster_HA",
+          "workers": {
+            "worker-a": {
+              "capacity_trace": {
+                "enabled": false,
+                "schemaVersion": 1,
+                "status": "disabled"
+              },
+              "http_inflight": 1,
+              "lifecycle": {
+                "database_idle_unload_ms": 60000,
+                "orphan": {
+                  "count": 0,
+                  "oldest_age_ms": 0
+                },
+                "pending_close": {
+                  "count": 0,
+                  "oldest_age_ms": 0
+                },
+                "quarantined": {
+                  "count": 0,
+                  "oldest_age_ms": 0
+                },
+                "session_idle_ms": 900000,
+                "session_max_age_ms": 3600000
+              },
+              "lifecycle_protocol": 1,
+              "memory": {
+                "available_bytes": null,
+                "headroom_bytes": 0,
+                "inflight_reserved_bytes": 6356992,
+                "last_rejection": null,
+                "observed_dirty_bytes": 0,
+                "observed_minus_reserved_bytes": 10772368,
+                "observed_over_budget_bytes": null,
+                "observed_segment_bytes": 131072,
+                "observed_wal_bytes": 42164112,
+                "observed_wal_capacity_bytes": 0,
+                "over_budget_peak_bytes": 0,
+                "peak_inflight_reserved_bytes": 12761270,
+                "peak_resident_reserved_bytes": 41943040,
+                "peak_sessions": 2,
+                "peak_used_bytes": 54657032,
+                "rejected_bytes": 0,
+                "rejections": 0,
+                "resident_segment_reserved_bytes": 8388608,
+                "session_reserved_bytes": 16777216,
+                "source": "none",
+                "total_bytes": null,
+                "uncontrolled": [
+                  {
+                    "enforcement": "sampled and reported; held by the storage publication, not reservable before write",
+                    "name": "dirty_pages"
+                  },
+                  {
+                    "enforcement": "PERI_WAL_BUDGET_BYTES refuses writes before dispatch when configured; otherwise process isolation",
+                    "name": "wal_mirror_and_replay"
+                  },
+                  {
+                    "enforcement": "native TEMP files use host disk rather than the worker heap; process isolation is the bound",
+                    "name": "temp_workspace"
+                  },
+                  {
+                    "enforcement": "PERI_SQL_MAX_VALUE_BYTES bounds one blob/value; copies inside the engine remain engine-level",
+                    "name": "large_scalars"
+                  },
+                  {
+                    "enforcement": "not observable from inside the process; the cgroup OOM kill is the final bound",
+                    "name": "allocator_overhead"
+                  },
+                  {
+                    "enforcement": "input and result reservations bound the request payload; native planner and VM workspace remain engine-level",
+                    "name": "engine_request_workspace"
+                  }
+                ],
+                "used_bytes": 31522816
+              },
+              "metrics": {
+                "checkpoint": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "cold_open": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "latency_max_ns": 77909458,
+                  "latency_total_ns": 77909458,
+                  "total": 1
+                },
+                "delete": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "execute": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "get": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "latency_bounds_ns": [
+                  100000,
+                  1000000,
+                  10000000,
+                  100000000,
+                  1000000000,
+                  5000000000
+                ],
+                "list": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "measurement_scopes": {
+                  "bytes": "successful segment object payload or WAL batch Write payload bytes; excludes transport/envelope bytes; failed operations contribute zero",
+                  "cold_open": "one WorkerRuntime cold load including store admission, key resolution when encrypted, native open and recovery; excludes waiting/coalesced or reused sessions",
+                  "native_commit_durability": "wal_durability subset with a newly validated native WAL commit position; identical append elapsed time; not full SQL COMMIT statement latency",
+                  "segment_cache": "ResourceUsage segment_cache_hit_ratio = (RAM hits + SSD hits) / segment cache lookups (RAM hits + SSD hits + misses); null before any lookup; not native pager hit ratio",
+                  "segment_io": "logical RemoteStore segment session RPC including key/role validation, authority fencing, transport and response decoding; not raw backend IO",
+                  "wal_durability": "RemoteWal.append_commit through confirmed durable WAL index publication (authority root CAS for RemoteStore); excludes preceding sync_wal preflight validation and SQL execution"
+                },
+                "native_commit_durability": {
+                  "bytes": 42164080,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    14,
+                    437,
+                    437,
+                    437,
+                    437
+                  ],
+                  "latency_max_ns": 26043708,
+                  "latency_total_ns": 6005148129,
+                  "total": 437
+                },
+                "put": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "query": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    10,
+                    22,
+                    33,
+                    462,
+                    462,
+                    462,
+                    462
+                  ],
+                  "latency_max_ns": 48429083,
+                  "latency_total_ns": 6661401918,
+                  "total": 462
+                },
+                "segment_get": {
+                  "bytes": 131072,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "latency_max_ns": 7102417,
+                  "latency_total_ns": 7102417,
+                  "total": 1
+                },
+                "segment_put": {
+                  "bytes": 131072,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "latency_max_ns": 14092291,
+                  "latency_total_ns": 14092291,
+                  "total": 1
+                },
+                "wal_durability": {
+                  "bytes": 42164112,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    15,
+                    438,
+                    438,
+                    438,
+                    438
+                  ],
+                  "latency_max_ns": 26043708,
+                  "latency_total_ns": 6011076296,
+                  "total": 438
+                }
+              },
+              "ownership_failures": [],
+              "ownership_failures_count": 0,
+              "resources": {
+                "active_sessions": 1,
+                "databases": [
+                  {
+                    "active_sessions": 1,
+                    "epoch": 1,
+                    "identifier": {
+                      "branch": "main",
+                      "namespace": {
+                        "database": "demo",
+                        "tenant": "local_default"
+                      }
+                    },
+                    "idle_ms": null,
+                    "lifecycle": "open",
+                    "resource_error": null,
+                    "resources": {
+                      "activation": {
+                        "elapsed_ms": 17148,
+                        "epoch": 1,
+                        "phase": "ready",
+                        "replayed_bytes": 0,
+                        "waiters": 0
+                      },
+                      "dirty_segment_bytes": 0,
+                      "pending_wal_bytes": 0,
+                      "segment_cache_evictions": 0,
+                      "segment_cache_hit_ratio": 0.9523809523809523,
+                      "segment_cache_hits_disk": 0,
+                      "segment_cache_hits_ram": 20,
+                      "segment_cache_lookups": 21,
+                      "segment_cache_misses": 1,
+                      "segment_disk_bytes": 131072,
+                      "segment_loads": 1,
+                      "segment_ram_bytes": 131072,
+                      "wal_bytes": 42164112,
+                      "wal_capacity_bytes": 0,
+                      "wal_pressure": false
+                    }
+                  }
+                ],
+                "loaded_databases": 1,
+                "loading_databases": 0,
+                "oldest_quarantined_age_ms": 0,
+                "oldest_resident_age_ms": 17148,
+                "quarantined_count": 0,
+                "resident_count": 1
+              },
+              "retirement": {
+                "available": true,
+                "instances": [
+                  {
+                    "available": true,
+                    "cleanup_active": false,
+                    "io": {
+                      "callback_tracking": "synchronous_callbacks_included_in_operations",
+                      "native_dispatch_disabled": false,
+                      "pending_native_operations": 0
+                    },
+                    "live_connections": 2,
+                    "live_engines": 1,
+                    "pending_retained_statements": 0,
+                    "quarantined": false,
+                    "retained_connections": 0,
+                    "retained_engines": 0,
+                    "sampled_after_us": 6
+                  }
+                ],
+                "native_instances": 1,
+                "pending_io": 0,
+                "pending_statements": 0,
+                "quarantine_tombstones": 0,
+                "quarantined_databases": 0,
+                "quarantined_live_databases": 0,
+                "retained_connections": 0,
+                "retained_engines": 0,
+                "retiring_databases": 0,
+                "sampled_after_us": 27,
+                "sampling": "non_atomic_read_only; http_inflight_and_control_lane_include_this_metrics_rpc; pending_io_counts_native_dispatch_including_synchronous_callbacks_not_remote_network_requests; retained_counts_are_quarantined_native_refs; not_completion_proof"
+              },
+              "rpc_lanes": {
+                "cleanup_headroom": 0,
+                "cleanup_sql": 0,
+                "control": 1,
+                "control_headroom": 127,
+                "general_sql": 0,
+                "owner": {
+                  "borrow_total": 0,
+                  "borrowed": 0,
+                  "capacity": 0,
+                  "conflicts": 0,
+                  "databases": 0,
+                  "fairness_gap": 0,
+                  "grants_max": 0,
+                  "grants_min": 0,
+                  "guaranteed": 0,
+                  "long_holds": 0,
+                  "overheld": 0,
+                  "queue_full": 0,
+                  "rejections": 0,
+                  "reservation_ms": 0,
+                  "wait_limit_ms": 0,
+                  "wait_max_ms": 0,
+                  "wait_timeouts": 0,
+                  "wait_total_ms": 0,
+                  "waiters": 0,
+                  "waiters_limit": 0,
+                  "waits": 0
+                },
+                "owner_sql": 0,
+                "sql_headroom": 112
+              },
+              "sessions": 1,
+              "shutdown_protocol": 1,
+              "sql_inflight": 0,
+              "writer_profile": false
+            },
+            "worker-b": {
+              "capacity_trace": {
+                "enabled": false,
+                "schemaVersion": 1,
+                "status": "disabled"
+              },
+              "http_inflight": 1,
+              "lifecycle": {
+                "database_idle_unload_ms": 60000,
+                "orphan": {
+                  "count": 0,
+                  "oldest_age_ms": 0
+                },
+                "pending_close": {
+                  "count": 0,
+                  "oldest_age_ms": 0
+                },
+                "quarantined": {
+                  "count": 0,
+                  "oldest_age_ms": 0
+                },
+                "session_idle_ms": 900000,
+                "session_max_age_ms": 3600000
+              },
+              "lifecycle_protocol": 1,
+              "memory": {
+                "available_bytes": null,
+                "headroom_bytes": 0,
+                "inflight_reserved_bytes": 6356992,
+                "last_rejection": null,
+                "observed_dirty_bytes": 0,
+                "observed_minus_reserved_bytes": -6356992,
+                "observed_over_budget_bytes": null,
+                "observed_segment_bytes": 0,
+                "observed_wal_bytes": 0,
+                "observed_wal_capacity_bytes": 0,
+                "over_budget_peak_bytes": 0,
+                "peak_inflight_reserved_bytes": 6356992,
+                "peak_resident_reserved_bytes": 0,
+                "peak_sessions": 0,
+                "peak_used_bytes": 6356992,
+                "rejected_bytes": 0,
+                "rejections": 0,
+                "resident_segment_reserved_bytes": 0,
+                "session_reserved_bytes": 0,
+                "source": "none",
+                "total_bytes": null,
+                "uncontrolled": [
+                  {
+                    "enforcement": "sampled and reported; held by the storage publication, not reservable before write",
+                    "name": "dirty_pages"
+                  },
+                  {
+                    "enforcement": "PERI_WAL_BUDGET_BYTES refuses writes before dispatch when configured; otherwise process isolation",
+                    "name": "wal_mirror_and_replay"
+                  },
+                  {
+                    "enforcement": "native TEMP files use host disk rather than the worker heap; process isolation is the bound",
+                    "name": "temp_workspace"
+                  },
+                  {
+                    "enforcement": "PERI_SQL_MAX_VALUE_BYTES bounds one blob/value; copies inside the engine remain engine-level",
+                    "name": "large_scalars"
+                  },
+                  {
+                    "enforcement": "not observable from inside the process; the cgroup OOM kill is the final bound",
+                    "name": "allocator_overhead"
+                  },
+                  {
+                    "enforcement": "input and result reservations bound the request payload; native planner and VM workspace remain engine-level",
+                    "name": "engine_request_workspace"
+                  }
+                ],
+                "used_bytes": 6356992
+              },
+              "metrics": {
+                "checkpoint": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "cold_open": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "delete": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "execute": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "get": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "latency_bounds_ns": [
+                  100000,
+                  1000000,
+                  10000000,
+                  100000000,
+                  1000000000,
+                  5000000000
+                ],
+                "list": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "measurement_scopes": {
+                  "bytes": "successful segment object payload or WAL batch Write payload bytes; excludes transport/envelope bytes; failed operations contribute zero",
+                  "cold_open": "one WorkerRuntime cold load including store admission, key resolution when encrypted, native open and recovery; excludes waiting/coalesced or reused sessions",
+                  "native_commit_durability": "wal_durability subset with a newly validated native WAL commit position; identical append elapsed time; not full SQL COMMIT statement latency",
+                  "segment_cache": "ResourceUsage segment_cache_hit_ratio = (RAM hits + SSD hits) / segment cache lookups (RAM hits + SSD hits + misses); null before any lookup; not native pager hit ratio",
+                  "segment_io": "logical RemoteStore segment session RPC including key/role validation, authority fencing, transport and response decoding; not raw backend IO",
+                  "wal_durability": "RemoteWal.append_commit through confirmed durable WAL index publication (authority root CAS for RemoteStore); excludes preceding sync_wal preflight validation and SQL execution"
+                },
+                "native_commit_durability": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "put": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "query": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "segment_get": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "segment_put": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                },
+                "wal_durability": {
+                  "bytes": 0,
+                  "errors": 0,
+                  "latency_buckets": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "latency_max_ns": 0,
+                  "latency_total_ns": 0,
+                  "total": 0
+                }
+              },
+              "ownership_failures": [],
+              "ownership_failures_count": 0,
+              "resources": {
+                "active_sessions": 0,
+                "databases": [],
+                "loaded_databases": 0,
+                "loading_databases": 0,
+                "oldest_quarantined_age_ms": 0,
+                "oldest_resident_age_ms": 0,
+                "quarantined_count": 0,
+                "resident_count": 0
+              },
+              "retirement": {
+                "available": true,
+                "instances": [],
+                "native_instances": 0,
+                "pending_io": 0,
+                "pending_statements": 0,
+                "quarantine_tombstones": 0,
+                "quarantined_databases": 0,
+                "quarantined_live_databases": 0,
+                "retained_connections": 0,
+                "retained_engines": 0,
+                "retiring_databases": 0,
+                "sampled_after_us": 21,
+                "sampling": "non_atomic_read_only; http_inflight_and_control_lane_include_this_metrics_rpc; pending_io_counts_native_dispatch_including_synchronous_callbacks_not_remote_network_requests; retained_counts_are_quarantined_native_refs; not_completion_proof"
+              },
+              "rpc_lanes": {
+                "cleanup_headroom": 0,
+                "cleanup_sql": 0,
+                "control": 1,
+                "control_headroom": 127,
+                "general_sql": 0,
+                "owner": {
+                  "borrow_total": 0,
+                  "borrowed": 0,
+                  "capacity": 0,
+                  "conflicts": 0,
+                  "databases": 0,
+                  "fairness_gap": 0,
+                  "grants_max": 0,
+                  "grants_min": 0,
+                  "guaranteed": 0,
+                  "long_holds": 0,
+                  "overheld": 0,
+                  "queue_full": 0,
+                  "rejections": 0,
+                  "reservation_ms": 0,
+                  "wait_limit_ms": 0,
+                  "wait_max_ms": 0,
+                  "wait_timeouts": 0,
+                  "wait_total_ms": 0,
+                  "waiters": 0,
+                  "waiters_limit": 0,
+                  "waits": 0
+                },
+                "owner_sql": 0,
+                "sql_headroom": 112
+              },
+              "sessions": 0,
+              "shutdown_protocol": 1,
+              "sql_inflight": 0,
+              "writer_profile": false
+            }
+          }
+        },
+        "observed_workers": {
+          "worker-a": {
+            "healthy": true,
+            "last_heartbeat_ms": 1794195752020,
+            "observed_load": 1
+          },
+          "worker-b": {
+            "healthy": true,
+            "last_heartbeat_ms": 1794195752020,
+            "observed_load": 0
+          }
+        },
+        "operation_settle": {
+          "exhausted_total": 0,
+          "refusal_values": [
+            "queue_full",
+            "state_closed",
+            "state_uncertain",
+            "state_frozen",
+            "operation_refused",
+            "other"
+          ],
+          "refused_total": {},
+          "retry_budget_ms": 300,
+          "retry_success_total": 0,
+          "retry_total": 0,
+          "semantics": "only a local journal queue refusal before any write is retried; the SQL call is never replayed and no lock is held across a backoff"
+        },
+        "projects": {
+          "default": {
+            "active": 0,
+            "classifying": 0,
+            "control_active": 0,
+            "observed_rate_tokens": 499,
+            "owner_active": 0,
+            "owner_rate_tokens": 0,
+            "sessions": 1,
+            "unknown_held": 0,
+            "writer_admission": false
+          }
+        },
+        "quota_scope": "single_gateway_process",
+        "rejected_requests_total": 0,
+        "rejection_reason_semantics": "named_platform_refusals_recorded_at_the_refusal_site_the_client_reply_keeps_its_published_code_and_fields",
+        "rejection_reason_values": [
+          "session_limit",
+          "concurrency_limit",
+          "rate_limit",
+          "writer_busy",
+          "classify_limit",
+          "close_lane_busy",
+          "quarantine",
+          "placement_unavailable",
+          "memory_budget",
+          "sql_bytes",
+          "deadline",
+          "operation_capacity",
+          "operation_queue_full",
+          "audit_capacity"
+        ],
+        "rejection_reasons_total": {},
+        "request_id_semantics": "correlation_only_not_sql_deduplication",
+        "session_seats": 1,
+        "session_seats_semantics": "occupied_session_seats_not_concurrency_permits_an_open_keeps_its_seat_until_close_or_idle_expiry",
+        "state_operation_cost": {
+          "operation_commits_total": 921,
+          "operation_index_entries_total": 0,
+          "operation_index_rebuilds_total": 1,
+          "operation_journal_appends_total": 921,
+          "operation_journal_assemble_ns_total": 390754,
+          "operation_journal_batch_limit": 32,
+          "operation_journal_batch_max": 1,
+          "operation_journal_coalesced_total": 0,
+          "operation_journal_compact_record_limit": 4096,
+          "operation_journal_compaction_failures_total": 0,
+          "operation_journal_compaction_max_ns": 0,
+          "operation_journal_compaction_ns_total": 0,
+          "operation_journal_compaction_snapshot_ns_total": 0,
+          "operation_journal_compaction_sync_ns_total": 0,
+          "operation_journal_compaction_truncate_ns_total": 0,
+          "operation_journal_compactions_total": 0,
+          "operation_journal_encode_ns_total": 22520425,
+          "operation_journal_maximum_bytes": 8388608,
+          "operation_journal_ordered_total": 921,
+          "operation_journal_queue_limit": 256,
+          "operation_journal_queue_max": 1,
+          "operation_journal_queued": 0,
+          "operation_journal_records": 921,
+          "operation_journal_sync_ns_total": 3786035836,
+          "operation_journal_syncs_total": 921,
+          "operation_journal_verify_ns_total": 10062290,
+          "operation_journal_wait_max_ns": 8039875,
+          "operation_journal_wait_ns_total": 146875212,
+          "operation_journal_witness_ns_total": 21096709,
+          "operation_journal_write_ns_total": 70973950,
+          "state_lock_wait_max_ns": 12083,
+          "state_lock_wait_ns_total": 326995,
+          "state_lock_waits_total": 3296
+        },
+        "streaming_semantics": "bounded_worker_response_then_ndjson",
+        "successful_latency_ns_total": {
+          "close": 3819918,
+          "open": 51105501,
+          "query": 12581192262,
+          "statement": 2546709
+        },
+        "successful_latency_semantics": "successful_requests_only_refusals_never_enter_this_account",
+        "successful_requests_total": 504,
+        "unknown_held_permits": 0,
+        "unknown_recovery": "operator_worker_terminal_proof_required_no_automatic_release"
+      },
+      "version": 1
+    },
+    "audit_before": {
+      "files": [
+        "events.json"
+      ],
+      "records": 454,
+      "first_sequence": 1,
+      "last_sequence": 454,
+      "tail_hash": "158edf10770501ecb36a54fef7e3b6077bd22b8cc30e94bd302682812f76b115",
+      "head_equals_tail": true,
+      "next_expected_sequence": 455
+    },
+    "audit_after": {
+      "files": [
+        "events.json"
+      ],
+      "records": 514,
+      "first_sequence": 1,
+      "last_sequence": 514,
+      "tail_hash": "f0f19ca7e2cafd0616e78a09065de019f6b7676a224d3d9a057f9c469ae2bced",
+      "head_equals_tail": true,
+      "next_expected_sequence": 515
+    },
+    "audit_gaps": [],
+    "audit_mismatches": [],
+    "trace_lines": [],
+    "sink_events": [
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "9ce33068d71fed197d1511b3f5041741",
+        "parent_request_id": "79ac0034a5b618c171945206aa2ebc54",
+        "op_id": null,
+        "start_mono_ns": 15544142833,
+        "end_mono_ns": 15545067833,
+        "ts_unix_ms": 1794195750595,
+        "duration_ns": 925000,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "68944f01b97b172ebe7fc2aa03fc0e94",
+        "parent_request_id": "1a57f696c8c8a675c4f805ee6ef43260",
+        "op_id": null,
+        "start_mono_ns": 15570784166,
+        "end_mono_ns": 15571912333,
+        "ts_unix_ms": 1794195750622,
+        "duration_ns": 1128167,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "a9082b2d681859bf11e71eec0a2b0b36",
+        "parent_request_id": "8c2be70106f4dac1867ea4d108e9f39e",
+        "op_id": null,
+        "start_mono_ns": 15598319333,
+        "end_mono_ns": 15599378333,
+        "ts_unix_ms": 1794195750649,
+        "duration_ns": 1059000,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "3b34162c366402f9e8d629e1df6a6e3e",
+        "parent_request_id": "4a5b790392a77ba2818c75e671f574e0",
+        "op_id": null,
+        "start_mono_ns": 15634177750,
+        "end_mono_ns": 15635671458,
+        "ts_unix_ms": 1794195750686,
+        "duration_ns": 1493708,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "26ffe941b85ff47c0c32324d74468a7b",
+        "parent_request_id": "2891527851e31869ecca57b3af2c9c4a",
+        "op_id": null,
+        "start_mono_ns": 15661463750,
+        "end_mono_ns": 15662784250,
+        "ts_unix_ms": 1794195750713,
+        "duration_ns": 1320500,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "aa7c242430f7f513a2f868012774c6d6",
+        "parent_request_id": "6be3305e8be37d0de3520585b048cc68",
+        "op_id": null,
+        "start_mono_ns": 15688492541,
+        "end_mono_ns": 15689828708,
+        "ts_unix_ms": 1794195750740,
+        "duration_ns": 1336167,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "cdac17c362aab1414971ca2ebcf93bd7",
+        "parent_request_id": "b2fdca88f5ee0f1cea5b55f1bdfe560a",
+        "op_id": null,
+        "start_mono_ns": 15723733083,
+        "end_mono_ns": 15725166166,
+        "ts_unix_ms": 1794195750775,
+        "duration_ns": 1433083,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "52d798343f9026da7fc4a6ac2c30fcc2",
+        "parent_request_id": "e75b1c122b6191816da143b3fa9e1239",
+        "op_id": null,
+        "start_mono_ns": 15752120708,
+        "end_mono_ns": 15753573625,
+        "ts_unix_ms": 1794195750804,
+        "duration_ns": 1452917,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "2f831249b908aafa8b21c438a52fc77f",
+        "parent_request_id": "b5ba7b098e1d3508a7fee10518117585",
+        "op_id": null,
+        "start_mono_ns": 15786265416,
+        "end_mono_ns": 15787418541,
+        "ts_unix_ms": 1794195750838,
+        "duration_ns": 1153125,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "12ebabc254ae5f1341f1610f32f3dbf7",
+        "parent_request_id": "4b6abf650c3541386d415410c72791b5",
+        "op_id": null,
+        "start_mono_ns": 15821401958,
+        "end_mono_ns": 15822322000,
+        "ts_unix_ms": 1794195750872,
+        "duration_ns": 920042,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "8eb9b1384a35c253160ae4dd7a8a52a3",
+        "parent_request_id": "bb94787b88629a31668b9a93a5b5b768",
+        "op_id": null,
+        "start_mono_ns": 15849329000,
+        "end_mono_ns": 15849674458,
+        "ts_unix_ms": 1794195750900,
+        "duration_ns": 345458,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "fa498d56a36868806d5e33a8c608c2bc",
+        "parent_request_id": "705bd1e91113ab8cb4827c3e00a94c4c",
+        "op_id": null,
+        "start_mono_ns": 15879750416,
+        "end_mono_ns": 15880032875,
+        "ts_unix_ms": 1794195750930,
+        "duration_ns": 282459,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "15517e03fc0db3581459d851b42f6cf2",
+        "parent_request_id": "00b4335ea2dbb0587048b0232cb85c5f",
+        "op_id": null,
+        "start_mono_ns": 15911042291,
+        "end_mono_ns": 15911314416,
+        "ts_unix_ms": 1794195750961,
+        "duration_ns": 272125,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "bd3b6f7e5fd92b89a7f1d450b31fc774",
+        "parent_request_id": "0af68e6a04ce6e1b83f7047ae9b85697",
+        "op_id": null,
+        "start_mono_ns": 15932416916,
+        "end_mono_ns": 15932641458,
+        "ts_unix_ms": 1794195750983,
+        "duration_ns": 224542,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "cf83ec70e7c6ec7f02be1d39daba1972",
+        "parent_request_id": "7628de5caae90f8ff6d773b49486b726",
+        "op_id": null,
+        "start_mono_ns": 15963586041,
+        "end_mono_ns": 15963889000,
+        "ts_unix_ms": 1794195751014,
+        "duration_ns": 302959,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "da75889d4283ab4da346e7512c7395d3",
+        "parent_request_id": "bfac5d9c65840f48f98df39e1cb20beb",
+        "op_id": null,
+        "start_mono_ns": 15987127916,
+        "end_mono_ns": 15987399791,
+        "ts_unix_ms": 1794195751037,
+        "duration_ns": 271875,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "27f3a8cd489184cbbd6149692ee6bd29",
+        "parent_request_id": "e4c3ebc6d1d559d4fd693bbb774c6be8",
+        "op_id": null,
+        "start_mono_ns": 16013183708,
+        "end_mono_ns": 16013476000,
+        "ts_unix_ms": 1794195751064,
+        "duration_ns": 292292,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "18e146cd137552d817bc3684ccea958c",
+        "parent_request_id": "f77d01376f0ca90358ccd03b919ff2cc",
+        "op_id": null,
+        "start_mono_ns": 16013493125,
+        "end_mono_ns": 16013745083,
+        "ts_unix_ms": 1794195751064,
+        "duration_ns": 251958,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_lease",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "ae1b9e0924508ddfc6372a854e0e8601",
+        "parent_request_id": "1a68672531410300dd554f6b1befaeea",
+        "op_id": null,
+        "start_mono_ns": 16042658708,
+        "end_mono_ns": 16043039125,
+        "ts_unix_ms": 1794195751093,
+        "duration_ns": 380417,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "b09ddd1f1911b54535062759ec52b94e",
+        "parent_request_id": "f80fdc35c7c8c378033288fb55546cf8",
+        "op_id": null,
+        "start_mono_ns": 16074576000,
+        "end_mono_ns": 16075066333,
+        "ts_unix_ms": 1794195751125,
+        "duration_ns": 490333,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      },
+      {
+        "schema": "peri-authority-rpc-link-v1",
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "request_id": "f18dadb050e4ae5e6c6514cb8fa97d9c",
+        "parent_request_id": "c105f6600aca47c250671d4b15236938",
+        "op_id": null,
+        "start_mono_ns": 16097664125,
+        "end_mono_ns": 16101332500,
+        "ts_unix_ms": 1794195751151,
+        "duration_ns": 3668375,
+        "result": "ok",
+        "retry_count": null,
+        "retry_scope": "not_observed_by_rpc_link",
+        "event": "authority_rpc_link",
+        "scope": "local_authority_client_call",
+        "command": "validate_session",
+        "phase": "complete",
+        "parent_id_status": "present",
+        "child_id_status": "present",
+        "link_available": true,
+        "send_invoked": true,
+        "response_headers_received": true,
+        "capture": "all_call_completions_when_enabled",
+        "complete": false
+      }
+    ],
+    "status_json": {
+      "authority": {
+        "capped_or_failed": false,
+        "complete": false,
+        "dropped_events": 0,
+        "evidence_class": "non_harness",
+        "pid": 99476,
+        "schema": "peri-slow-status-v1",
+        "ts_unix_ms": 1794195751943,
+        "write_errors": 0,
+        "written_bytes": 0
+      },
+      "worker-a": {
+        "capped_or_failed": false,
+        "complete": false,
+        "dropped_events": 0,
+        "evidence_class": "non_harness",
+        "pid": 99478,
+        "schema": "peri-slow-status-v1",
+        "ts_unix_ms": 1794195752159,
+        "write_errors": 0,
+        "written_bytes": 636099
+      },
+      "worker-b": {
+        "capped_or_failed": false,
+        "complete": false,
+        "dropped_events": 0,
+        "evidence_class": "non_harness",
+        "pid": 99479,
+        "schema": "peri-slow-status-v1",
+        "ts_unix_ms": 1794195752179,
+        "write_errors": 0,
+        "written_bytes": 0
+      }
+    },
+    "stop": {
+      "stopped": true,
+      "exit_code": 0,
+      "signal": "SIGTERM"
+    },
+    "launcher_stop": {
+      "outcome": "clean",
+      "reason": "terminal_proof_written",
+      "unresolved_operations": false,
+      "terminal_proof_written": null,
+      "hmac_verified": true
+    },
+    "finished_utc": "2026-11-09T03:42:32Z"
+  }
+}

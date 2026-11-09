@@ -1,0 +1,60 @@
+{
+  "id": "G0-6",
+  "note": "worker-side directories only drive the original load",
+  "arms": {
+    "F": {
+      "owned-proof": {
+        "exists": true,
+        "files": 4,
+        "max_mtime_ns": 1794195734537418790
+      },
+      "audit": {
+        "exists": true,
+        "files": 4,
+        "max_mtime_ns": 1794195734287044209
+      },
+      "state": {
+        "exists": false,
+        "files": 0,
+        "max_mtime_ns": 0
+      },
+      "cache-a": {
+        "exists": true,
+        "files": 2,
+        "max_mtime_ns": 1794195701588292275
+      },
+      "cache-b": {
+        "exists": true,
+        "files": 0,
+        "max_mtime_ns": 0
+      }
+    },
+    "C": {
+      "owned-proof": {
+        "exists": true,
+        "files": 4,
+        "max_mtime_ns": 1794196026985554093
+      },
+      "audit": {
+        "exists": true,
+        "files": 4,
+        "max_mtime_ns": 1794196026828613536
+      },
+      "state": {
+        "exists": false,
+        "files": 0,
+        "max_mtime_ns": 0
+      },
+      "cache-a": {
+        "exists": true,
+        "files": 2,
+        "max_mtime_ns": 1794195995936477563
+      },
+      "cache-b": {
+        "exists": true,
+        "files": 0,
+        "max_mtime_ns": 0
+      }
+    }
+  }
+}

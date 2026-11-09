@@ -71,17 +71,32 @@
     "epoch": "rerun1",
     "canonical_results": "gate0/gate0-results.json",
     "items": {
-      "status": "pending_rerun1"
+      "status": "failed_before_x1",
+      "passed": [
+        "G0-1",
+        "G0-2",
+        "G0-3",
+        "G0-4",
+        "G0-5",
+        "G0-6",
+        "G0-8"
+      ],
+      "failed": [
+        "G0-7"
+      ],
+      "x1": "not_run (budget preserved)"
     },
-    "min_started_utc": null,
-    "note": "rerun1 完成后由本轮最终提交填入 9 个 id 的 started_utc 与 min_started_utc，并把 pass 置为布尔值"
+    "min_started_utc": "2026-11-09T03:41:27Z",
+    "note": "rerun1 完成后由本轮最终提交填入 9 个 id 的 started_utc 与 min_started_utc，并把 pass 置为布尔值",
+    "outcome": "rerun1 aborted before Gate 0-X1: 7/8 gates PASS, G0-7 FAIL on the whole-second timestamp clause of the post-injection assertion (see gate0/rerun1/FAILED.md and DIAGNOSIS.md)"
   },
-  "pass": null,
+  "pass": false,
   "pass_rule": "construction.all_constructed 且 construction.all_criteria_true 且 max_finished_utc < min(gate0.items[*].started_utc)",
   "commits": {
     "construction": null,
     "precommit": null,
     "gate0_rerun": null
   },
-  "written_utc": "2026-11-09T03:37:08Z"
+  "written_utc": "2026-11-09T03:37:08Z",
+  "pass_rule_note": "pass=false 表示 construction → Gate 0 的顺序证明尚未完成；construction 段的 both 条件已成立（见 construction.all_constructed/all_criteria_true）"
 }

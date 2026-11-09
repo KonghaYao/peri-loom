@@ -156,6 +156,15 @@ Gate 0 各栈起于 `2026-11-09T02:2xZ`，`gate0/gate0-results.json.generated_ut
 **证据**：`gate0/rerun1/PRECOMMIT.md`（committer time 早于首栈 `started_utc`）、`gate0/rerun1/manifest.json`、
 `gate0/rerun1/run.log`、`gate0/rerun1/SUPERSEDES.md`；`legs/_gate0-x1-run{1,2}/`（`rerun1` 的采纳对）。
 
+**执行结果（2026-11-09T03:47Z，如实记录）**：`rerun1` 在 Gate 0-X1 **之前**停止——开跑前筛查
+（`R84_G0_SKIP_X1=1`，只求值 G0-1…G0-8）得到 8 门中 7 门 PASS、**G0-7 FAIL**，唯一不成立的是
+`build_results.py` 对「注入后主栈」的断言里那条**整秒时间戳严格递增**的子句（两次事件落在同一秒），
+而冻结文本只要求「注入完成后主栈仍可正常建立」，其余实质条件（seed exit 0、20/20 请求、
+launcher-stop clean）全部成立。按 `gate0.md` 的「判据缺陷不得就地放宽」与本文件的停止规则，
+本轮**未修改任何断言、未开跑 X1**（第 2/2 次预算未消耗），失败证据完整保留在
+`gate0/rerun1/FAILED.md`、`gate0/rerun1/DIAGNOSIS.md`、`gate0/rerun1/attempt-1/`。
+本条状态仍为 **`open`**：`rerun1` 未完成，operative Gate 0 尚未建立。
+
 **状态**：`open` → **`closed`（`rerun1` 完成后）**。
 
 ### D-06（记录，冻结后修订）

@@ -1,0 +1,191 @@
+{
+  "id": "g0-7-post-injection",
+  "started_utc": "2026-11-09T03:47:14Z",
+  "run_dir": "/private/tmp/r84-stageA-exec/runs-rerun1/g0-s7-post",
+  "port": 25084,
+  "stack": {
+    "gateway": "http://127.0.0.1:25084",
+    "authority": "http://127.0.0.1:52897/",
+    "workers": {
+      "worker-a": "http://127.0.0.1:52899",
+      "worker-b": "http://127.0.0.1:52900"
+    },
+    "pids": {
+      "authority": 842,
+      "platform": 843,
+      "worker-a": 844,
+      "worker-b": 845
+    }
+  },
+  "binaries": {
+    "worker_sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+    "platform_sha256": "a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560"
+  },
+  "seed": {
+    "exit_code": 0,
+    "stdout_tail": [
+      "verify threads=201 messages=8625 chars=20177069 focus=8625"
+    ],
+    "stderr_tail": [
+      "inserted 8620/8625 messages",
+      "inserted 8625/8625 messages"
+    ]
+  },
+  "requests": [
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    },
+    {
+      "status": 200,
+      "steps": 2,
+      "step_error": false,
+      "ok": true,
+      "error": null
+    }
+  ],
+  "ok": 20,
+  "trace_lines": 0,
+  "stop": {
+    "stopped": true,
+    "exit_code": 0,
+    "signal": "SIGTERM"
+  },
+  "launcher_stop": {
+    "outcome": "clean",
+    "reason": "terminal_proof_written",
+    "unresolved_operations": false,
+    "terminal_proof_written": null,
+    "hmac_verified": true
+  },
+  "finished_utc": "2026-11-09T03:47:27Z"
+}

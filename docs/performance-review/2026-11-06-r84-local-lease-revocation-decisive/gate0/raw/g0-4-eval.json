@@ -1,0 +1,115 @@
+{
+  "id": "G0-4",
+  "summaries": 1581,
+  "revoked_nonzero": 0,
+  "mismatch_nonzero": 0,
+  "requests": 1650,
+  "ok": 1650,
+  "status_counts": {
+    "200": 1650
+  },
+  "renewal_sequence_before": 0,
+  "renewal_sequence_after": 11,
+  "renewal_delta": 11,
+  "validate_lease": 11,
+  "validate_lease_parent_status": [
+    "present",
+    "present",
+    "present",
+    "present",
+    "present",
+    "present",
+    "present",
+    "present",
+    "present",
+    "present",
+    "present"
+  ],
+  "validate_lease_parents_in_burst": [],
+  "window": {
+    "seconds": 165.016,
+    "requests": 1650
+  },
+  "pass_failed_lines": [],
+  "status_json": {
+    "authority": {
+      "capped_or_failed": false,
+      "complete": false,
+      "dropped_events": 0,
+      "evidence_class": "non_harness",
+      "pid": 99730,
+      "schema": "peri-slow-status-v1",
+      "ts_unix_ms": 1794195981875,
+      "write_errors": 0,
+      "written_bytes": 0
+    },
+    "worker-a": {
+      "capped_or_failed": false,
+      "complete": false,
+      "dropped_events": 0,
+      "evidence_class": "non_harness",
+      "pid": 99732,
+      "schema": "peri-slow-status-v1",
+      "ts_unix_ms": 1794195981313,
+      "write_errors": 0,
+      "written_bytes": 1360713
+    },
+    "worker-b": {
+      "capped_or_failed": false,
+      "complete": false,
+      "dropped_events": 0,
+      "evidence_class": "non_harness",
+      "pid": 99733,
+      "schema": "peri-slow-status-v1",
+      "ts_unix_ms": 1794195981992,
+      "write_errors": 0,
+      "written_bytes": 0
+    }
+  },
+  "launcher_stop": {
+    "outcome": "clean",
+    "reason": "terminal_proof_written",
+    "unresolved_operations": false,
+    "terminal_proof_written": null,
+    "hmac_verified": true
+  },
+  "db_load_evidence": {
+    "note": "the controller renews the lease every window tick; validate_lease events carry no burst SQL parent id, and no open_store happened inside the window",
+    "lease_before": {
+      "authority_term": 1,
+      "branch_incarnation": 1,
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 1,
+      "grant_id": "470b84059922ecc0bebdca6d903b4aca",
+      "lease_id": "8dfe0fd8d5e667ac8da53472f1bbd1ba",
+      "renewal_sequence": 0,
+      "role": "writer",
+      "root_incarnation": "b835efe03d6af739341c555d16ecc30da6da74e7411d1302bd344fd355c726f9",
+      "worker_id": "worker-a"
+    },
+    "lease_after": {
+      "authority_term": 1,
+      "branch_incarnation": 1,
+      "database": {
+        "branch": "main",
+        "namespace": {
+          "database": "demo",
+          "tenant": "local_default"
+        }
+      },
+      "epoch": 1,
+      "grant_id": "470b84059922ecc0bebdca6d903b4aca",
+      "lease_id": "8dfe0fd8d5e667ac8da53472f1bbd1ba",
+      "renewal_sequence": 11,
+      "role": "writer",
+      "root_incarnation": "b835efe03d6af739341c555d16ecc30da6da74e7411d1302bd344fd355c726f9",
+      "worker_id": "worker-a"
+    }
+  }
+}
