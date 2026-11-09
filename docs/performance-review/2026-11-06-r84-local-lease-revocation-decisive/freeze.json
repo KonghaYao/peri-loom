@@ -345,7 +345,7 @@
     {
       "id": "F-O5",
       "severity": "metadata note; no criteria change",
-      "summary": "The merged tree still carries round=\"R83\", title and kind from the R83 base; none of the 26 ops changes them. The r84 identity is carried by the delta merge_version \"r84-v6\", statistics_v84.version \"r84-stats-v6\", and this freeze. If the campaign or report expects criteria.round == \"R84\", that is a metadata change not included in v6 and must be decided before measurement.",
+      "summary": "The merged tree still carries round=\"R83\", title and kind from the R83 base; none of the 26 ops changes them. The r84 identity is carried by the delta merge_version \"r84-v7\" (v6: \"r84-v6\"), statistics_v84.version \"r84-stats-v6\", and this freeze. If the campaign or report expects criteria.round == \"R84\", that is a metadata change not included in v6 and must be decided before measurement.",
       "paths": [
         "round",
         "title",

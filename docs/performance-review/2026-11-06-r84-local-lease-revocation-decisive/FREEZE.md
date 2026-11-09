@@ -887,7 +887,7 @@ G2 同样失败。
 ### 9.5 F-O5：合并树仍带 R83 的 `round` / `title` / `kind`（元数据注意）
 
 **事实**：合并后 `criteria.json` 的 `round = "R83"`、`title` / `kind` 也是 R83 原文；
-26 个 op 没有任何一条修改它们。r84 的身份由 delta 的 `merge_version = "r84-v6"`、
+26 个 op 没有任何一条修改它们。r84 的身份由 delta 的 `merge_version = "r84-v7"`（v6 时为 `r84-v6`）、
 `performance.statistics_v84.version = "r84-stats-v6"` 与本冻结承担。
 
 **影响**：若 campaign 的 `leg.txt` / `meta.json` 或报告直接读 `criteria.round`，会显示 R83；
@@ -1015,7 +1015,7 @@ PY
 | `v7-changelog.md` | 211 | 14,719 | `418bce547c04d787e6af88272e3110580aa0aafd774100c5c23fb75ed558da5e` |
 | `v6-changelog.md` | 244 | 23,383 | `4a67b7e11e783135222210bc62da16bb00a40668662f06d858f27047b2bf8139` |
 | `v6-changelog-corrigendum.md` | 182 | 10,869 | `a20145d94e224c3d879ff1f2d6f748fa9cd796d1be764e666ebe3fd6612e958d` |
-| `freeze.json` | 409 | 20,733 | `197e928dbee0787ab38f4d434c9d9c10072d0b14fb29ae70ef31be3d1bb7078a` |
+| `freeze.json` | 409 | 20,750 | `0f838e4ccb60f6d68599cc453d9412ec312bd5811d9cddfb67dd6c80be4e7acb` |
 | `make_r84_criteria.py` | 282 | 11,025 | `c03049d28ec970401920b9d8de21489c184995f38adaba44f871d9271a785547` |
 | `verify-v6/v6-audit.md` | 259 | 25,615 | `ec55e7c865e9a9d6630184c24ba273ef8acb5bc9a617f6c76bf8617c0bf16c80` |
 | `verify-v6/MANIFEST.sha256` | 50 | 4,372 | `992124c1faa5dac30113ff8445262946bcd74e9a8036a1234b908ef8b6138e49` |

@@ -14,7 +14,7 @@
   },
   "freeze_json": {
     "path": "freeze.json",
-    "sha256": "197e928dbee0787ab38f4d434c9d9c10072d0b14fb29ae70ef31be3d1bb7078a",
+    "sha256": "0f838e4ccb60f6d68599cc453d9412ec312bd5811d9cddfb67dd6c80be4e7acb",
     "frozen_at_utc": "2026-11-09T01:23:26Z",
     "frozen_before_any_r84_leg": true,
     "merged_criteria": {
@@ -84,14 +84,14 @@
       "bytes": 397692
     },
     "freeze.json": {
-      "sha256": "197e928dbee0787ab38f4d434c9d9c10072d0b14fb29ae70ef31be3d1bb7078a",
+      "sha256": "0f838e4ccb60f6d68599cc453d9412ec312bd5811d9cddfb67dd6c80be4e7acb",
       "lines": 409,
-      "bytes": 20733
+      "bytes": 20750
     },
     "FREEZE.md": {
-      "sha256": "5bf4b600a588216561895654a605db3bedf1873758d56584e9fbf5602a656650",
+      "sha256": "8c58a990e5f2a86caecb77b67e33ef342a4a357f5021437f38e5fcebd6d8c2b9",
       "lines": 1078,
-      "bytes": 74742
+      "bytes": 74766
     },
     "r84-criteria-delta.md": {
       "sha256": "2f7098273bebd821a62dcb22f165a0a2780789b7ea35e35fc69cbb95160bf66b",
