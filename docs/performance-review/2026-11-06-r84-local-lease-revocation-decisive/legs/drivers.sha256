@@ -1,0 +1,29 @@
+# r84 阶段 B 驱动与计划文件 sha256 登记（非腿证据；check.py 不读本文件）
+#
+# 格式（当前行，4 列）：<sha256>  <lines>  <bytes>  <path>
+# 语义：每次驱动改动后重算并追加新行，保留旧行作历史。阶段 B 第一条腿之前必须再算一次，
+#       并把最终值写进 campaign 报告首段。
+# 冻结时间点（commit 0de49d9a）之后被修订的三个文件，其冻结时的值以 `# history` 行保留。
+# 首次登记：2026-11-09（r84 阶段 A 修复轮，HEAD 2b87b19f）
+
+# ---- 当前值（工作区实测）----
+8e277ef5e451a3cb4e840ddee0d04aad25ede5bb0e8da1b880a8de87c4983a5f  95  4196  legs/scripts/plan.py
+2f1ee0c2ad1722af48272aae43838ba306dc73d0ec4265d6371517a6d85c4b1a  611  30594  legs/scripts/legrun.py
+6260d5a2ab768d89b4b0c8722f25bd21ed095c3cb97b1ae372b05134f358c34c  207  9690  legs/scripts/r84_campaign.py
+dae866a6a554f33b95d238ff03ca016306b9447134a199e0f186fbdce1c4ef8f  474  20212  legs/scripts/leglib.py
+040e4223ae3d302ad8c5b78a61d0dc80c554677caf0005c4b07941556c617dea  740  35564  legs/scripts/aggregate.py
+07720dff339e47baa31283a37797ba1d4d2a6aeda8cd6826f93669323f954342  99  4141  legs/scripts/arm_selfcheck.py
+7128a5b6c19c5230c11feb18fa6fc9855eacb240ee3b6dd0fb9ae37cdec545f7  98  4665  legs/scripts/check_invariants.py
+af2f9f16487dffaff407e2f0aca25d17ddb6ef99a357cee8f1ca6e2919df6e67  38  1210  legs/scripts/resource_check.py
+d8f35529361e361b63d503768c1e832042b35a1645d93d856987a9c90acd82b1  86  3663  legs/plan.txt
+
+# ---- 未入库：plan 草案列表中的 preflight.py 在仓库中不存在（计划为阶段 B 新增）----
+# 事实：`find docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive -name 'preflight.py'` 为空；
+#       R83 的 legs/scripts 同样没有该文件。本轮不新建驱动代码（阶段 A 修复只做证据与探测），
+#       阶段 B 引入该文件时必须在此追加一行并在 campaign 报告首段重述。
+absent  -  -  legs/scripts/preflight.py
+
+# ---- 冻结后修订历史（commit 0de49d9a 的 blob；保留作 D-06 的机器可核证据）----
+# history sha256=2bf1e0b7f70cb34e4a9e52845eea48cc18afe5e385c2855426ca72fdbedba5f2  lines=207  bytes=9674  path=legs/scripts/r84_campaign.py  at=0de49d9a
+# history sha256=d5308c38318ccaf16f5b72b4c7a545e8a089b5d58bfea9ecb0a2fe538667db22  lines=610  bytes=30484  path=legs/scripts/legrun.py  at=0de49d9a
+# history sha256=a75cbedfc4fac42a06ad70ca722c3c5d9de226fff6d3627b6d9981d56ba1e0db  lines=86  bytes=3663  path=legs/plan.txt  at=0de49d9a
