@@ -1,0 +1,8 @@
+threshold                from->to before     after      flip
+f1_l1_ci_upper           1.2->1.6       NOT_PROVEN PASS       YES
+w1_total_ratio           1.15->2.5      FAIL       PASS       YES
+x1_throughput_floor      0.9->1.1       PASS       FAIL       YES
+retention_floor          0.9->0.99      PASS       FAIL       YES
+b1_tail_absolute_ms      4.0->7.0       FAIL       PASS       YES
+soak_decay_floor         0.9->1.05      PASS       FAIL       YES
+x1_ci_lower              0.8->1.1       PASS       NOT_PROVEN YES

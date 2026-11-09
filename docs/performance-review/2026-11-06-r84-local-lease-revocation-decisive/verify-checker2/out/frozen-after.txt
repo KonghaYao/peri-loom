@@ -1,0 +1,7 @@
+424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df  docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/criteria.json
+b92cc3f7d5948e2f9062ffa3cbb5b14ad39d0b75d6f69911481f9b0e6c5c0bec  docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/r84-criteria-delta.md
+4a67b7e11e783135222210bc62da16bb00a40668662f06d858f27047b2bf8139  docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/v6-changelog.md
+a20145d94e224c3d879ff1f2d6f748fa9cd796d1be764e666ebe3fd6612e958d  docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/v6-changelog-corrigendum.md
+67dc75c4e3ea5eeea723b302bef13af2f194a79a3a8feb54c2359aafe239e12a  docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/freeze.json
+c03049d28ec970401920b9d8de21489c184995f38adaba44f871d9271a785547  docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/make_r84_criteria.py
+0538a89175bdb7947ff999acad26d888a0899d67858c4e439029b11d3b737be4  docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/FREEZE.md

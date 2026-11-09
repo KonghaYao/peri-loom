@@ -1,0 +1,22 @@
+== r84 performance-only checker (check.py) ==
+criteria   /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/criteria.json  424aded18d4dfd82 / 6841 lines
+thresholds /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/checks/thresholds.json  1613697c2fe602e2 / 676 lines (static pin)
+pins       /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/checks/check-pins.json
+PASS       G7.0     R83 criteria 9e88918e13740986 / 6319 lines / 356075 B == pin (2026-11-08-r83-local-lease-revocation-decisive)
+PASS       G7.1     0.867538 (expected 0.8675, delta 3.79e-05 <= 5e-05) (soak_C_r1: block-equal, 6 first / 6 last blocks, perf-results.json:3130)
+PASS       G7.2     0.891293 (expected 0.8913, delta 7.01e-06 <= 5e-05) (soak_F_r1: block-equal, 6 first / 6 last blocks, perf-results.json:3143)
+PASS       G7.3     0.912352 (expected 0.9124, delta 4.77e-05 <= 5e-05) (soak_C_r2: block-equal, 6 first / 6 last blocks, perf-results.json:3160)
+PASS       G7.4     0.904830 (expected 0.9048, delta 3.03e-05 <= 5e-05) (soak_F_r2: block-equal, 6 first / 6 last blocks, perf-results.json:3173)
+PASS       G7.5     0.830189 (expected 0.8302, delta 1.13e-05 <= 5e-05) (x1_qps_r1: level wall clock C 88.0ms / F 106.0ms -> qps 1136.364 / 943.396; perf-results.json:3044)
+PASS       G7.6     1.500000 (expected 1.5000, delta 2.22e-16 <= 5e-05) (x1_qps_r2: level wall clock C 111.0ms / F 74.0ms -> qps 900.901 / 1351.351; perf-results.json:3109)
+PASS       G7.7     0.757254 (expected 0.7573, delta 4.59e-05 <= 5e-05) (x1_p95_r1: n=100/100 linear p95 C 39.6418 / F 30.0189; r84-criteria-delta.md:1290 (G7))
+PASS       G7.8     0.687731 (expected 0.6877, delta 3.12e-05 <= 5e-05) (x1_p95_r2: n=100/100 linear p95 C 31.3381 / F 21.5522; r84-criteria-delta.md:1290 (G7))
+PASS       G7.9     1.094390 (expected 1.0944, delta 9.72e-06 <= 5e-05) (B1 r2 tm10 point estimate, n=40/40, r84-criteria-delta.md:1290 G7③; perf-results.json:1533-1539 / :2891-2897)
+PASS       G7.10    1.325507 (expected 1.3255, delta 6.85e-06 <= 5e-05) (B1 r2 tm10 CI upper, 2000 iters seed 20261108; CI = [0.8834, 1.3255])
+PASS       G7.c16   X1 c16 = 1134.22 qps (8-leg arithmetic mean) == expected; ladder c1/c4/c8/c16 = 1531/1050/1149/1134
+PASS       G7.verdict legacy verdict FAIL: soak ['soak_F_r1'], concurrency_x1 ['x1_qps_r1'], B1 r2 NOT_PROVEN (tm10 1.0944 point ok, CI upper 1.3255 > 1.20)
+NOTE      disclosure: per-request duration_ms summation (the FORBIDDEN qps field) would give {'x1_qps_r1': 0.8405, 'x1_qps_r2': 1.5844} -- not used
+NOTE      R83 self-reported p95 [0.7567, 0.6872] vs pinned interpolation [0.7573, 0.6877] (delta [-0.0006, -0.0005]) -- percentile implementation difference
+NOTE      nearest-rank p95 reading would give {'x1_p95_r1': 0.7567, 'x1_p95_r2': 0.6872}
+GATES: concurrency_x1=FAIL non_inferiority_latency_B1=NOT_PROVEN soak=FAIL
+VERDICT: FAIL
