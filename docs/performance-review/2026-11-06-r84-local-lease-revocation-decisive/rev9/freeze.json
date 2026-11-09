@@ -6,7 +6,7 @@
   "epoch": "r84-rev9",
   "directory": "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9",
   "frozen_at_utc": "2026-11-09T06:48:58Z",
-  "freeze_commit": null,
+  "freeze_commit": "bda9d3968d2d984eff762503ba2c8a882eaacd46",
   "frozen_before_any_leg_of_epoch": true,
   "frozen_before_any_r84_leg": false,
   "measurement_legs_at_freeze": 0,

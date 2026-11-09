@@ -21,9 +21,9 @@
     "path": "checks/second_impl.py"
   },
   "freeze_json": {
-    "sha256": "ea828ce20ea7789b7b44f379b87a98f2f17d1b7de2cb42c45c447e82843bee9a",
+    "sha256": "a6697ad35277d967366540e4a6d657a1e2d1a8d7b4476f26d37d33e712700951",
     "lines": 184,
-    "bytes": 7045,
+    "bytes": 7083,
     "path": "freeze.json",
     "frozen_at_utc": "2026-11-09T06:48:58Z",
     "frozen_before_any_r84_leg": false,
@@ -126,9 +126,9 @@
       "bytes": 0
     },
     "freeze.json": {
-      "sha256": "ea828ce20ea7789b7b44f379b87a98f2f17d1b7de2cb42c45c447e82843bee9a",
+      "sha256": "a6697ad35277d967366540e4a6d657a1e2d1a8d7b4476f26d37d33e712700951",
       "lines": 184,
-      "bytes": 7045
+      "bytes": 7083
     },
     "legs/_prior-epoch-r84-rev8/MANIFEST.sha256": {
       "sha256": "f3d35c58af0ca962898bf0edcce98460c1e452cb406abdf236a2e72aec06ecdb",
