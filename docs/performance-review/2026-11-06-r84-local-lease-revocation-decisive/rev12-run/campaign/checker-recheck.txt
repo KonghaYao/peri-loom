@@ -1,0 +1,14 @@
+# checker re-run after the evidence commit (HEAD b4c4de70)
+# command: python3 -B rev12/checks/check.py --legs rev12/legs --criteria rev12/criteria.json --r83-root /private/tmp/r83-construction/wt --frame package --json-out /private/tmp/r84-checker-recheck.json
+
+GATES: concurrency_x1=PASS non_inferiority_h1=PASS non_inferiority_latency=FAIL retention=PASS soak=FAIL write_w1=PASS
+VERDICT: FAIL
+MERGE_ALLOWED: false
+EXIT_SEMANTICS: FAIL
+
+# FAIL gates this run:
+FAIL       G5.7     payload_probe.byte_identity: ['F1.select-1|protobuf-pipeline:false']
+FAIL       G6.17    LEDGER history is not append-only: ['7be6a78d (f1-json-pipeline-a-r1-1): LEDGER absent at that commit', '18745892 (f1-json-pipeline-c-r1-1): LEDGER absent at that commit', 'c9f7396
+
+# comparison with rev12-run/campaign/checker.json: verdict/merge/exit/identity_frame and all six gate labels are identical
+# conclusion: the evidence commit does not change the verdict
