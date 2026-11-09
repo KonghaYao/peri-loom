@@ -18,9 +18,9 @@ supersedes_package_commit=8da441ff68ef8ff67c11781dadcb93302d3e05a2
 supersedes_finalize_commit=9adaf113
 supersedes_measurement_legs=0
 # revision_reason: rev11 的 84 腿 campaign 未产出可合入判决；rev12 只修仪器（checker 的 判决可得性与槽位类型判据），判据逐字节不变；Gate 0-REAL 按 R1 继承 rev10。
-frozen_at_utc=2026-11-09T16:01:15Z
+frozen_at_utc=2026-11-09T16:01:16Z
 freeze_commit=91aa30fdaa871e510eef6e173f669e240c5dde70
-package_commit=None
+package_commit=2d3042462f39b6a08660982a1e18a719a9422757
 identity_model=content_commit+package_commit
 freeze_tag_object=absent
 criteria_sha256=f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff
