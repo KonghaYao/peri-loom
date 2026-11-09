@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "platform_label": "native-local",
+    "py": "3.14.7",
+    "head": "cdddb7c73dabb67dc3d8c2b3dcc8f291d0b07c5e",
+    "samples": 60,
+    "warmup": 0,
+    "rounds": 1
+  },
+  "fixture": {
+    "threads": 201,
+    "messages": 8625,
+    "content_chars": 20177069,
+    "content_bytes": 20177069,
+    "focus_thread": "issue28-focus",
+    "focus_messages": 8625,
+    "focus_content_bytes": 20177069,
+    "list_cwd": "/workspace/issue28",
+    "list_threads": 40,
+    "empty_cwd": "/workspace/issue28/__issue28_missing__",
+    "projection_non_null": 0,
+    "projection_bytes": 0,
+    "quotas": {
+      "max_databases": 8,
+      "max_sessions": 16,
+      "max_concurrent": 100,
+      "requests_per_second": 500,
+      "max_sql_bytes": 65536,
+      "max_result_bytes": 4194304
+    },
+    "complete": true,
+    "checks": [
+      {
+        "name": "threads",
+        "expected": 201,
+        "actual": 201,
+        "ok": true
+      },
+      {
+        "name": "messages",
+        "expected": 8625,
+        "actual": 8625,
+        "ok": true
+      },
+      {
+        "name": "content_chars",
+        "expected": 20177069,
+        "actual": 20177069,
+        "ok": true
+      },
+      {
+        "name": "focus_messages",
+        "expected": 8625,
+        "actual": 8625,
+        "ok": true
+      }
+    ]
+  },
+  "rows": [
+    {
+      "scenario": "B1.batch-20",
+      "title": "同 pipeline 20 个 select 1",
+      "protocol": "json-pipeline",
+      "kind": "batch",
+      "samples": 60,
+      "median_ms": 2.700042,
+      "p95_ms": 14.510916,
+      "min_ms": 1.259208,
+      "max_ms": 19.534459,
+      "round_medians_ms": [
+        2.700042
+      ],
+      "rows": 20,
+      "response_bytes": 4989,
+      "query_ms": 0.1269995,
+      "status_counts": {
+        "200": 60
+      },
+      "error_codes": {},
+      "outcomes": {
+        "ok": 60
+      },
+      "verdict": "PASS",
+      "verdict_detail": ""
+    }
+  ],
+  "concurrency": [],
+  "warnings": [],
+  "fatal": ""
+}

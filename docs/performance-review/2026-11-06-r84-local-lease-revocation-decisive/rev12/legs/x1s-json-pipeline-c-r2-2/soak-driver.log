@@ -1,0 +1,26 @@
+exit=0
+--- stdout ---
+block 00 warmup n=200 154.9ms 1290.8 qps failures=0
+block 01 warmup n=200 194.7ms 1027.1 qps failures=0
+block 02 warmup n=200 124.7ms 1603.8 qps failures=0
+block 03 warmup n=200 134.2ms 1490.5 qps failures=0
+block 04 timed n=200 232.3ms 861.0 qps failures=0
+block 05 timed n=200 179.1ms 1116.5 qps failures=0
+block 06 timed n=200 77.2ms 2590.0 qps failures=0
+block 07 timed n=200 154.1ms 1298.1 qps failures=0
+block 08 timed n=200 161.0ms 1242.4 qps failures=0
+block 09 timed n=200 240.8ms 830.7 qps failures=0
+block 10 timed n=200 128.1ms 1561.0 qps failures=0
+block 11 timed n=200 137.9ms 1450.7 qps failures=0
+block 12 timed n=200 206.1ms 970.6 qps failures=0
+block 13 timed n=200 133.5ms 1498.5 qps failures=0
+block 14 timed n=200 165.9ms 1205.5 qps failures=0
+block 15 timed n=200 118.5ms 1688.2 qps failures=0
+block 16 timed n=200 159.3ms 1255.5 qps failures=0
+block 17 timed n=200 124.9ms 1601.1 qps failures=0
+block 18 timed n=200 198.1ms 1009.7 qps failures=0
+block 19 timed n=200 194.3ms 1029.2 qps failures=0
+{"leg": "x1s-json-pipeline-c-r2-2", "timed": {"requests": 3200, "failures": 0, "first_failure": null, "wall_ms": 2610.956542, "throughput_qps": 1225.604, "p50_ms": 2.3662, "p95_ms": 28.9021, "mean_ms": 6.2931, "min_ms": 0.277, "max_ms": 91.2347, "status_counts": {"200": 3200}, "error_codes": {}}, "warmup": {"requests": 800, "failures": 0}, "deferred": {"enqueued_total": 3970, "inline_total": 30, "failed_total": 0, "retried_total": 0, "unresolved_total": 0, "flushed_total": 0, "pending": 0, "pending_max": 4, "maximum": 256, "per_database_maximum": 4, "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger"}}
+
+--- stderr ---
+
