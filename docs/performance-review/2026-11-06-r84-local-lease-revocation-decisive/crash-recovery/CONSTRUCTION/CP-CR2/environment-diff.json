@@ -1,0 +1,41 @@
+{
+  "missing_in_process": [],
+  "extra_in_process": [],
+  "value_mismatches": [],
+  "expected_names": [
+    "HOME",
+    "LANG",
+    "PATH",
+    "PERI_CAPACITY_TRACE",
+    "PERI_KMS_ENDPOINT",
+    "PERI_LEASE_REVALIDATE_INTERVAL_MS",
+    "PERI_NATIVE_GATE_TRACE",
+    "PERI_SQL_MAX_DURATION_MS",
+    "PERI_WORKER_AUTHORITY_TOKEN",
+    "PERI_WORKER_CONTROL_TOKEN",
+    "PERI_WORKER_KEY_TOKEN",
+    "PERI_WORKER_MAX_REQUEST_BYTES",
+    "PERI_WORKER_SQL_TOKEN",
+    "PERI_WORKER_WRITER_PROFILE",
+    "TMPDIR",
+    "TZ"
+  ],
+  "expected_values_redacted": {
+    "HOME": "/Users/kk",
+    "LANG": "zh_CN.UTF-8",
+    "PATH": "/Users/kk/.local/bin:/Users/kk/.local/share/mise/installs/github-kongha-yao-mac-panel/0.4.7:/Users/kk/.local/share/mise/shims:/opt/homebrew/opt/rustup/bin:/Users/kk/.nvm/versions/node/v24.21.0/bin:/Users/kk/.peri:/Users/kk/.bun/bin:/Users/kk/.deno/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/opt/homebrew/bin:/Users/kk/.orbstack/bin",
+    "PERI_CAPACITY_TRACE": "0",
+    "PERI_KMS_ENDPOINT": "http://127.0.0.1:55044",
+    "PERI_LEASE_REVALIDATE_INTERVAL_MS": "50",
+    "PERI_NATIVE_GATE_TRACE": "1",
+    "PERI_SQL_MAX_DURATION_MS": "5000",
+    "PERI_WORKER_AUTHORITY_TOKEN": "<REDACTED>",
+    "PERI_WORKER_CONTROL_TOKEN": "<REDACTED>",
+    "PERI_WORKER_KEY_TOKEN": "<REDACTED>",
+    "PERI_WORKER_MAX_REQUEST_BYTES": "524288",
+    "PERI_WORKER_SQL_TOKEN": "<REDACTED>",
+    "PERI_WORKER_WRITER_PROFILE": "0",
+    "TMPDIR": "/var/folders/5x/w4_kp8qn07bb2s0qzk8wtdvc0000gn/T/",
+    "TZ": "UTC"
+  }
+}

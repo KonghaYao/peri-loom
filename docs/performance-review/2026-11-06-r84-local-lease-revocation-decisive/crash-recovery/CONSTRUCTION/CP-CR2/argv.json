@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-cand",
+    "owned-worker",
+    "http://127.0.0.1:55043",
+    "/private/tmp/r84-stageA-exec/cp/CP-CR2/run/cache-a",
+    "worker-a",
+    "127.0.0.1:55045"
+  ],
+  "shape_ok": true,
+  "shape": "argv must be [<rust>, 'owned-worker', 'http://<authority>', <cache>, 'worker-a', <address>]",
+  "attempt_path": "/private/tmp/r84-stageA-exec/cp/CP-CR2/run/launcher-startup-attempt.json",
+  "attempt_sha256": "d64f660d8fc17ac73716fe4f9240c3eccf6d40dcf9825070f1e5c76e3542f069",
+  "key_file": "/private/tmp/r84-stageA-exec/cp/CP-CR2/run/keys/owned-proof.key",
+  "envelope_verified": true,
+  "candidate_worker_binary_matches_argv0": true,
+  "exit_code": 0,
+  "finished_utc": "2026-11-09T03:33:39Z"
+}

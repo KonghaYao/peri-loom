@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "error_text": null,
+  "result": {
+    "databases": [],
+    "failures": [],
+    "resources": {
+      "active_sessions": 0,
+      "databases": [],
+      "loaded_databases": 0,
+      "loading_databases": 0,
+      "oldest_quarantined_age_ms": 0,
+      "oldest_resident_age_ms": 0,
+      "quarantined_count": 0,
+      "resident_count": 0
+    },
+    "worker_id": "worker-a"
+  }
+}
