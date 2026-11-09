@@ -20,8 +20,8 @@ revision_reason=rev9 的仪器在 12 条腿上暴露出 5 项阻断（A-E）与 
 =================================================================================
 
 frozen_at_utc=2026-11-09T08:29:07Z
-freeze_commit=70c26869bf95fd9e28cf9fb20e2859dc351ddbaf
-package_commit=3d5a5e00cb776c622eb7a61517ac28001573b793
+freeze_commit=e634bccf94949e0f65b79f0e2639ee07bb92c03c
+package_commit=PENDING
 identity_model=content_commit + package_commit（无 git tag）
 frozen_before_any_leg_of_epoch=true
 frozen_before_any_r84_leg=false（rev8 的 35 条与 rev9 的 12 条腿已存在；本 epoch 一条腿都没有）
@@ -41,14 +41,14 @@ criteria_identity=f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56
 criteria.json                                sha256=f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff lines=7357 bytes=432839
 thresholds.json                              sha256=bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e lines=726 bytes=26162
 checks/thresholds.json                       sha256=bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e lines=726 bytes=26162
-checks/check.py                              sha256=f79d62dcf51f6370fc2e345b5ea4a194670231f0ba6df890bd52e9c7b03a8de2 lines=6734 bytes=338299
+checks/check.py                              sha256=05c1393634d060937a61a14e90a157a1bdec8db4fb75b4ad9518872db476d5f3 lines=6763 bytes=340168
 checks/second_impl.py                        sha256=591ff6443cf2fb839ba377efd410f3f6fd03da8d418558840410ec7c5d74e76f lines=482 bytes=17846
-checks/README.md                             sha256=dbcdba31493d01e0d934722f58264decce0f109f43f47a534e18e82a15103a3b lines=60 bytes=3846
+checks/README.md                             sha256=8a9b3daba93408514966ff3bcda54eae246842bff584f9c693705872ad00b239 lines=60 bytes=3870
 r84-criteria-rev10.md                        sha256=f7fdf3effba0a96df20da95d7922a6bb886c166cab32f609f344dd5dca0668ce lines=1718 bytes=123412
 protocol.md                                  sha256=5280750e59e9e275add6302b2559da2d1415ddd605b2fa4a793b6d39b6d216a1 lines=122 bytes=8326
 gate0.md                                     sha256=ca81f794fd7e3eb157a9a586ad1c04d74e5c19c939ca0ac1d0159efb7aed5fcc lines=43 bytes=2780
 adversarial.md                               sha256=340ba03755070f1197e73b7ff98e35ea5f0ef39516ed1b1debc34aa161d3533c lines=34 bytes=4641
-README.md                                    sha256=feb7289d3013a1d6884afa1be7a99f5f428617a1da90aa48805e9037eee39e1c lines=80 bytes=5261
+README.md                                    sha256=20cd59dfe4cdb34cecb2946731ee037b449b9c491a416e376361441bc2621f02 lines=80 bytes=5261
 H-decisions.md                               sha256=7b9a2ea579c187023b4d8e0da566464faec540deb238adbe098caf7038af9148 lines=146 bytes=10184
 legs/plan.txt                                sha256=d8f35529361e361b63d503768c1e832042b35a1645d93d856987a9c90acd82b1 lines=86 bytes=3663
 legs/drivers.sha256                          sha256=354fbee0b9b2847ee1286824ca306a370dbcd463185ed142c4c9f1daae3854f6 lines=23 bytes=2294
