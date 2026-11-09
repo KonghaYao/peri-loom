@@ -597,6 +597,22 @@ def _ratio(numerator, denominator):
     return value
 
 
+def _trimmed_or_none(values, trim_fraction):
+    """``trimmed_mean`` as a *partial* function: an empty pool is ``None``, never an exception.
+
+    rev12 D2 (verify2 B-1): the gate blocks ask "is this ratio computable?" -- ``_ratio(None,
+    ...)`` already answers ``None`` (serialised as ``null``, which the checker reports as
+    NOT_PROVEN through G3.7).  Evaluating ``trimmed_mean`` first made that branch unreachable:
+    a W1 arm with zero timed samples crashed ``gates_block`` before ``_ratio`` could answer,
+    so ``write_documents`` produced **no** document at all.  A zero-sample pool is an absent
+    measurement, exactly like an absent denominator.
+    """
+    try:
+        return trimmed_mean(values, trim_fraction)
+    except NotComputable:
+        return None
+
+
 def _declared_arm(stats):
     """Per-arm block: the four declared statistics plus the report-only ones."""
     return {"n": stats["n"], "tm10": stats["tm10"], "trimmed_mean": stats["tm10"],
@@ -1109,6 +1125,25 @@ def _gate_object(round_labels, priority):
                                                "merged": merged[2]}}
 
 
+# the seven gate keys the document declares (``render_summary``/``retention.json``/G6.7 read
+# them by name, so a fallback must keep every key present)
+GATE_NAMES = ("concurrency_x1", "soak", "non_inferiority_latency", "non_inferiority_h1",
+              "write_w1", "retention", "X1L")
+
+
+def _np_gate(reason):
+    """A fully shaped NOT_PROVEN gate object (the total fallback of ``gates_block``).
+
+    Declaring NOT_PROVEN can never widen a gate: the checker recomputes every statistic from
+    raw legs and compares against the declared artefact (G3.7), and ``merge_permitted`` only
+    accepts ``("PASS", [])``.
+    """
+    per_round = {rnd: ("NOT_PROVEN", ["NP-INSTRUMENT"], reason) for rnd in (1, 2)}
+    gate = _gate_object(per_round, ["NP-INSTRUMENT"])
+    gate["thresholds"] = {}
+    return gate
+
+
 def gates_block(legs, grouped, blocks, thr, derived, priority, instrument_limited):
     """Declare every hard gate; the checker recomputes all of them independently."""
     rules = _thresholds_for_rules(thr)
@@ -1312,17 +1347,29 @@ def gates_block(legs, grouped, blocks, thr, derived, priority, instrument_limite
             per_round[rnd] = ("NOT_PROVEN", ["NP-INSTRUMENT"], str(error))
             continue
         flat = lambda clusters: [value for cluster in clusters for value in cluster]
-        platform_ratio = _ratio(trimmed_mean(flat(platform_f), thr["_tm10_trim_fraction"]),
-                                trimmed_mean(flat(platform_c), thr["_tm10_trim_fraction"]))
-        total_ratio = _ratio(trimmed_mean(flat(total_f), thr["_tm10_trim_fraction"]),
-                             trimmed_mean(flat(total_c), thr["_tm10_trim_fraction"]))
-        ci = bootstrap_ratio_of_stat(
-            platform_c, platform_f,
-            lambda pool: trimmed_mean(pool, thr["_tm10_trim_fraction"]), boot)
+        trim = thr["_tm10_trim_fraction"]
+        # rev12 D2 (verify2 B-1): the ratio is asked for first; a zero-sample arm answers
+        # "not computable" through ``_ratio(None, ...)`` instead of raising from the pool.
+        platform_ratio = _ratio(_trimmed_or_none(flat(platform_f), trim),
+                                _trimmed_or_none(flat(platform_c), trim))
+        total_ratio = _ratio(_trimmed_or_none(flat(total_f), trim),
+                             _trimmed_or_none(flat(total_c), trim))
         fails, unmet = [], set()
         if platform_ratio is None or total_ratio is None:
             per_round[rnd] = ("NOT_PROVEN", ["NP-INSTRUMENT"],
-                              "W1 r%d: platform/total ratio not computable" % rnd)
+                              "W1 r%d: platform/total ratio not computable "
+                              "(a timed sample pool is empty)" % rnd)
+            continue
+        try:
+            ci = bootstrap_ratio_of_stat(
+                platform_c, platform_f,
+                lambda pool: trimmed_mean(pool, trim), boot)
+        except NotComputable as error:
+            # only reachable when a cluster itself is empty (the ratios above already said
+            # "not computable" for a fully empty arm); declaring NOT_PROVEN keeps the
+            # document producible without inventing a statistic.
+            per_round[rnd] = ("NOT_PROVEN", ["NP-INSTRUMENT"],
+                              "W1 r%d: CI not computable (%s)" % (rnd, error))
             continue
         if platform_ratio > rules["w1_platform_ratio"]:
             fails.append("W1 platform %.4f > %.2f" % (platform_ratio,
@@ -1557,11 +1604,25 @@ def build_document(legs_dir=None, d_root=None, generated_utc=None):
         """
         try:
             return fn()
-        except NotComputable as error:
+        except (NotComputable, ValueError) as error:
             notes.append("%s: not computable (%s); block declared without statistics"
                          % (label, error))
             return {"kind": "latency" if label != "X1S.c8-sustained|json-pipeline" else "x1s",
                     "not_computable": str(error)}
+
+    def _total_block(label, fn, fallback):
+        """rev12 D2: every block call point is total (§1.D2 fix item 2).
+
+        ``gates_block``/``retention_block`` compute over the *whole* leg set, so one shape the
+        individual gates do not anticipate must still not abort the three documents: the
+        fallback declares NOT_PROVEN (never PASS) and the reason lands in ``warnings``.
+        """
+        try:
+            return fn()
+        except (NotComputable, ValueError) as error:
+            notes.append("%s: not computable (%s: %s); block declared NOT_PROVEN"
+                         % (label, type(error).__name__, error))
+            return fallback(error)
 
     for scenario, protocol in LATENCY_KEYS:
         key = "%s|%s" % (scenario, protocol)
@@ -1578,12 +1639,27 @@ def build_document(legs_dir=None, d_root=None, generated_utc=None):
         blocks[x1l_key] = _guarded(x1l_key, lambda: x1l_block(grouped[x1l_key], notes))
 
     instrument_limited = False
-    gate0 = gate0_instrument(d_root, derived, thr, notes)
-    if gate0.get("instrument_limited"):
-        instrument_limited = True
+    gate0 = _total_block(
+        "gate0",
+        lambda: gate0_instrument(d_root, derived, thr, notes),
+        lambda error: {"runs": [], "instrument_limited": True,
+                       "source": "legs/_gate0-x1-run1|run2/summary.json",
+                       "not_computable": str(error)})
+    # "not limited" is the only state that leaves the two instrument gates evaluable; every
+    # other answer (True, absent, unreadable) is treated as instrument limited.
+    instrument_limited = gate0.get("instrument_limited") is not False
 
-    gates = gates_block(legs, grouped, blocks, thr, derived, priority, instrument_limited)
-    retention = retention_block(grouped, thr, _thresholds_for_rules(thr))
+    gates = _total_block(
+        "gates",
+        lambda: gates_block(legs, grouped, blocks, thr, derived, priority, instrument_limited),
+        lambda error: {name: _np_gate("%s: %s" % (type(error).__name__, error))
+                       for name in GATE_NAMES})
+    retention = _total_block(
+        "retention",
+        lambda: retention_block(grouped, thr, _thresholds_for_rules(thr)),
+        lambda error: {rnd: {"tm10": {}, "label": "NOT_PROVEN", "retained": None,
+                             "note": "%s: %s" % (type(error).__name__, error)}
+                       for rnd in (1, 2)})
     document = {
         "round": "r84",
         "kind": "performance-results",

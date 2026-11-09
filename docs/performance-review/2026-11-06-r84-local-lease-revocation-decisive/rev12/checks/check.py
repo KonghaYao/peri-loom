@@ -1127,6 +1127,118 @@ def _gate0_manifest(ev_dir, scenario):
         return None, "gate0/%s/manifest.json unreadable: %s" % (scenario, exc)
 
 
+def gate0_b1_rejections(legs_dir, runs=GATE0_B1_RUNS, frame="package"):
+    """The frozen ``b1_pacing.gate0_b1`` text, asserted instead of only quoted.
+
+    ``criteria.json`` says: *"连续 3 条 B1 腿 rejected_requests_total 增量 = 0、
+    rejection_reasons_total 无 rate_limit、pipeline 内无 quota_exceeded；任一非零 ⇒ 不冻结、
+    不得靠重跑洗掉"*.  revision 11/12 collected the three runs but G1.14 only proved the pause;
+    a run that had been rate limited could still pass.
+
+    Two independent readings, because the Gate 0-B1 collector does not snapshot ``/v1/metrics``:
+
+    * **counters, where they exist** -- ``window-before.json``/``window-after.json`` (the Gate
+      0-X1 shape) or ``driver-summary.json``; the delta must be 0 and no ``rate_limit`` reason;
+    * **the raw rows themselves** -- a rejected request is a row that is not a ``200`` ``ok``
+      row, and a pipeline-level ``quota_exceeded`` is an error entry, so every row must be
+      ``status 200`` / ``outcome ok`` with no error entries and no rejection token anywhere.
+
+    A missing run directory is reported by the caller (it is already a FAIL there); this
+    function never invents a pass for an absent run.  ``frame="dryrun"`` is the *rehearsal*
+    frame: its synthetic Gate 0-B1 frames carry no raw rows by construction, so the row-level
+    requirement is relaxed there -- any row that *is* present is still judged, and the counter
+    windows (if any) are still asserted.  The package frame keeps the full requirement.
+    """
+    problems = []
+    tokens = ("rate_limit", "rate-limit", "ratelimit", "quota_exceeded", "quota-exceeded")
+    for name in runs:
+        path = os.path.join(legs_dir or "", name)
+        if not os.path.isdir(path):
+            continue
+        before = os.path.join(path, "window-before.json")
+        after = os.path.join(path, "window-after.json")
+        if os.path.isfile(before) and os.path.isfile(after):
+            try:
+                before_doc, after_doc = read_json(before), read_json(after)
+            except CheckerError as exc:
+                problems.append("%s: metrics window unreadable (%s)" % (name, exc))
+                before_doc = after_doc = None
+            if isinstance(before_doc, dict) and isinstance(after_doc, dict):
+                delta = int(after_doc.get("rejected_requests_total") or 0) \
+                    - int(before_doc.get("rejected_requests_total") or 0)
+                if delta != 0:
+                    problems.append("%s: rejected_requests_total delta = %d (frozen gate0_b1 "
+                                    "requires 0)" % (name, delta))
+                reasons = after_doc.get("rejection_reasons_total") or {}
+                if isinstance(reasons, dict) and any(
+                        str(key).lower() == "rate_limit" and int(value or 0) != 0
+                        for key, value in reasons.items()):
+                    problems.append("%s: rejection_reasons_total carries rate_limit=%r"
+                                    % (name, reasons.get("rate_limit")))
+        driver = os.path.join(path, "driver-summary.json")
+        if os.path.isfile(driver):
+            try:
+                doc = read_json(driver)
+            except CheckerError as exc:
+                problems.append("%s: driver-summary.json unreadable (%s)" % (name, exc))
+                doc = None
+            if isinstance(doc, dict):
+                if int(doc.get("rejected_requests_total") or 0) != 0:
+                    problems.append("%s: driver-summary rejected_requests_total = %r"
+                                    % (name, doc.get("rejected_requests_total")))
+                reasons = doc.get("rejection_reasons_total") or {}
+                if isinstance(reasons, dict) and any(
+                        str(key).lower() == "rate_limit" and int(value or 0) != 0
+                        for key, value in reasons.items()):
+                    problems.append("%s: driver-summary rate_limit present" % name)
+        raw_path = os.path.join(path, "raw.jsonl")
+        rehearsal = frame == "dryrun"
+        if not os.path.isfile(raw_path):
+            if not rehearsal:
+                problems.append("%s: raw.jsonl absent (the rejection count cannot be proven)"
+                                % name)
+            continue
+        try:
+            rows = read_jsonl(raw_path)
+        except CheckerError as exc:
+            problems.append("%s: raw.jsonl unreadable (%s)" % (name, exc))
+            continue
+        if not rows:
+            if not rehearsal:
+                problems.append("%s: raw.jsonl is empty (zero requests is not a proof)" % name)
+            continue
+        rejected = []
+        for index, row in enumerate(rows, start=1):
+            status = row.get("status")
+            outcome = str(row.get("outcome") or "")
+            blob = " ".join(str(row.get(key) or "") for key in
+                            ("error_code", "detail", "mask_error", "entry_count_error",
+                             "operation", "outcome")).lower()
+            hit = next((token for token in tokens if token in blob), None)
+            if status != 200 or outcome != "ok" or hit or int(row.get("response_error_entries")
+                                                               or 0) != 0:
+                rejected.append("%s#%d status=%r outcome=%r error_code=%r%s"
+                                % (name, index, status, outcome, row.get("error_code"),
+                                   "" if not hit else " token=%s" % hit))
+        if rejected:
+            problems.append("%d rejected request(s) in Gate 0-B1: %s"
+                            % (len(rejected), rejected[:3]))
+        summary_path = os.path.join(path, "summary.json")
+        if os.path.isfile(summary_path):
+            try:
+                summary = read_json(summary_path)
+            except CheckerError as exc:
+                problems.append("%s: summary.json unreadable (%s)" % (name, exc))
+                summary = None
+            if isinstance(summary, dict):
+                failures = sum(int(block.get("failures") or 0)
+                               for block in summary.get("blocks") or [])
+                if failures:
+                    problems.append("%s: %d block failure(s) recorded in summary.json"
+                                    % (name, failures))
+    return problems
+
+
 def gate0_frame_check(src, ev_dir, legs_dir, scenario):
     """rev12 G1.13 / G1.14: the Gate 0-X1 / Gate 0-B1 frames, **frame-aware, never SKIP**.
 
@@ -1238,6 +1350,10 @@ def gate0_frame_check(src, ev_dir, legs_dir, scenario):
                         problems.append("%s: pause %d is not the frozen schedule" % (name, index))
                 if float(pacing.get("timed_seconds") or 0.0) < (want_blocks - 1) * want_pause:
                     problems.append("%s: timed_seconds below the pause lower bound (R3)" % name)
+    if scenario == "b1":
+        # frozen ``performance.b1_pacing.gate0_b1``: three consecutive B1 legs with zero
+        # rejections.  Until rev12 this text was never asserted -- G1.14 only proved the pause.
+        problems.extend(gate0_b1_rejections(legs_dir, runs, frame))
     if problems:
         return bad(gate_id, "%d Gate 0-%s problem(s) [frame=%s]: %s"
                    % (len(problems), scenario.upper(), frame, problems[:4]))
@@ -8335,6 +8451,63 @@ def self_test_rev12(src, check):
           "MERGE_ALLOWED/EXIT_SEMANTICS; the three terminal prints appear %d time(s) "
           "(sources, CheckerError guard, generic guard)%s"
           % (occurrences, "" if not terminal_bad else " | " + "; ".join(terminal_bad[:3])))
+
+    # ---- T49 (frozen b1_pacing.gate0_b1): one rate-limited run must FAIL ----------------
+    #
+    # The criteria text "连续 3 条 B1 腿 rejected_requests_total 增量 = 0 ... 无 quota_exceeded"
+    # was never asserted by rev12; G1.14 only proved the pause.  The positive case is the
+    # package's own evidence; this control injects exactly one rejected row and requires the
+    # gate to turn red, so the assertion cannot be satisfied by a coincidence.
+    tmp49 = tempfile.mkdtemp(prefix="r84-t49-", dir="/private/tmp")
+    try:
+        ev = os.path.join(tmp49, "ev")
+        legs_dir = os.path.join(ev, "legs")
+        os.makedirs(os.path.join(ev, "gate0", "b1"))
+        runs = []
+        for index in (1, 2, 3):
+            name = "_gate0-b1-run%d" % index
+            path = os.path.join(legs_dir, name)
+            os.makedirs(path)
+            rows = [{"status": 200, "outcome": "ok", "error_code": "",
+                     "response_error_entries": 0, "duration_ms": 2.0} for _ in range(20)]
+            with open(os.path.join(path, "raw.jsonl"), "w") as handle:
+                for row in rows:
+                    handle.write(json.dumps(row) + "\n")
+            write_json_file(os.path.join(path, "summary.json"), {
+                "blocks": [{"requests": 20, "wall_ms": 40.0, "warmup": False, "failures": 0}],
+                "warmup_blocks": 0, "block_gap_seconds": 2.0, "initial_refill_seconds": 0.0,
+                "calibration": {"requests": 20, "failures": 0}, "concurrency": 1})
+            write_json_file(os.path.join(path, "run.json"), {
+                "scenario": "b1", "synthetic": False, "port": 25112 + index - 1,
+                "pacing": {"blocks": 3, "block_samples": 20, "block_pause_seconds": 2.0,
+                           "timed_seconds": 4.2,
+                           "pause_observed": [{"after_sample": 20, "seconds": 2.0},
+                                              {"after_sample": 40, "seconds": 2.0}]}})
+            runs.append((name, path))
+
+        def _manifest():
+            return {"scenario": "b1", "synthetic": False, "runs": [
+                {"run": name, "files": {rel: file_identity(os.path.join(path, rel))
+                                        for rel in GATE0_FILE_KEYS}}
+                for name, path in runs]}
+
+        write_json_file(os.path.join(ev, "gate0", "b1", "manifest.json"), _manifest())
+        clean = gate0_frame_check(src, ev, legs_dir, "b1")
+        rejected_path = os.path.join(runs[1][1], "raw.jsonl")
+        with open(rejected_path, "a") as handle:
+            handle.write(json.dumps({"status": 429, "outcome": "http_error",
+                                     "error_code": "rate_limit",
+                                     "response_error_entries": 0, "duration_ms": 1.0}) + "\n")
+        write_json_file(os.path.join(ev, "gate0", "b1", "manifest.json"), _manifest())
+        dirty = gate0_frame_check(src, ev, legs_dir, "b1")
+        direct = gate0_b1_rejections(legs_dir)
+    finally:
+        _rmtree(tmp49)
+    check("T49", clean.status == "PASS" and dirty.status == "FAIL"
+          and "rate_limit" in dirty.evidence and any("rate_limit" in item for item in direct),
+          "frozen b1_pacing.gate0_b1: three clean 200/ok runs => G1.14 %s; one injected "
+          "rate_limit row => G1.14 %s (the rejection count is really read)"
+          % (clean.status, dirty.status))
 
 
 # --------------------------------------------------------------------------------------

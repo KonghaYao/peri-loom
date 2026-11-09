@@ -32,3 +32,15 @@ rev9 报告的 A（读错结构）、A′（自洽绕过）、C（戳位置）�
 G（自推 step）各有一到多条控制，凡 rev9 能静默通过的路径，这里都必须翻红。
 
 复现：`python3 -B checks/fixtures/inject_rev10.py /private/tmp/r84-rev10-dryrun`
+
+## rev12 状态（2026-11-06）
+
+本表是 **revision 10 的原始记录**，字节保留。rev12 用同一批 17 条控制重跑（布局适配器
+`checks/fixtures/inherited_controls_rev12.py`：只把 legs 路径改到 `<root>/<ROUND_DIR>/legs`、
+补 `--frame dryrun`，控制定义本身逐字未改；其中 N13 的行选择器随 `Measurement` 记录 schema
+从 `record_type == "cursor_timed"` 改为 `kind == "read-cursor" and phase == "timed"`，变异与
+期望检查不变，见 `deviations.md` D-44），结果 **17/17**（基线 `PASS`）；另有 11 条 rev12 新增
+控制（N18–N26c）**11/11**。合并记录见 `dry-run/negative-controls.{json,md}`。
+
+复现：`python3 -B checks/fixtures/inherited_controls_rev12.py <dryrun-root> --out … --report …`
+与 `python3 -B checks/fixtures/inject_rev12.py --run --dry-run-root <dryrun-root> --report …`。

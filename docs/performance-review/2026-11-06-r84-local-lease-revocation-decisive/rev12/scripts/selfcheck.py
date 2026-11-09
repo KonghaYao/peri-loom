@@ -16,9 +16,15 @@ Checks (all read-only):
   S10 the appended revision_10 block is the last key and carries no threshold literal;
   S11 the identity roundtrip: freeze.txt (parsed like check.py) == freeze.json == pins ==
       live criteria/protocol/MANIFEST, every parsed name=value line single-token;
-  S12 MANIFEST.sha256 row set == the on-disk set the package promises to cover.
+  S12 MANIFEST.sha256 row set == the on-disk set the package promises to cover;
+  S13-S19 the rev12 additions (gate inventory, pins re-derivation, the two three-path diffs,
+      Gate 0-REAL inheritance, the 30 preregistered replay rows, the new deliverables, and
+      the design document's table cells);
+  S20 the V18 **25**-input crash-immunity matrix (`checks/fixtures/v18/check_matrix.py`):
+      six gates x three axes + three package-level inputs + four v6 shapes, each judged on
+      its own mutation of the §5.3.2 rehearsal tree.
 
-Usage: python3 -B rev12/scripts/selfcheck.py [--root DIR] [--source DIR]
+Usage: python3 -B rev12/scripts/selfcheck.py [--root DIR] [--source DIR] [--skip-v18]
 """
 
 from __future__ import annotations
@@ -111,6 +117,10 @@ def main(argv=None):
     parser.add_argument("--source", default=str(DEFAULT_SOURCE))
     parser.add_argument("--skip-manifest", action="store_true",
                         help="pre-freeze: MANIFEST.sha256 is a package file and may be absent")
+    parser.add_argument("--skip-v18", action="store_true",
+                        help="skip the ~2-minute V18 25-input matrix (debugging only)")
+    parser.add_argument("--r83-root", default="/private/tmp/r83-construction/wt",
+                        help="worktree carrying the R83 evidence (the V18 base needs it)")
     args = parser.parse_args(argv)
     root = pathlib.Path(args.root)
     source = pathlib.Path(args.source)
@@ -486,7 +496,9 @@ def main(argv=None):
                 "gate0/x1/manifest.json",
                 "gate0/b1/manifest.json",
                 "replay-expectations.json",
-                "checks/dryrun-expectations.json"]
+                "checks/dryrun-expectations.json",
+                "checks/fixtures/v18/check_matrix.py",
+                "checks/fixtures/inherited_controls_rev12.py"]
     missing = [rel for rel in required if not (root / rel).exists()]
     add("S18", not missing, "%d/%d new deliverable(s) present%s"
         % (len(required) - len(missing), len(required),
@@ -522,6 +534,26 @@ def main(argv=None):
                 problems.append("%d: %d cells != header %d" % (number, cells, header_cells))
         add("S19", not problems, "design doc tables: %d cell-count mismatch(es)%s"
             % (len(problems), "" if not problems else " (" + "; ".join(problems[:3]) + ")"))
+
+    # S20: the V18 25-input crash-immunity matrix (design §5.3 / §6.3 item 9).  Every input
+    # is one mutation of the §5.3.2 rehearsal tree; the base is judged first, then the 25 rows.
+    if args.skip_v18:
+        add("S20", True, "V18 matrix skipped on request (--skip-v18)")
+    else:
+        matrix = root / "checks" / "fixtures" / "v18" / "check_matrix.py"
+        if not matrix.is_file():
+            add("S20", False, "checks/fixtures/v18/check_matrix.py absent")
+        else:
+            env = dict(os.environ)
+            env["PYTHONDONTWRITEBYTECODE"] = "1"
+            proc = subprocess.run([sys.executable, "-B", str(matrix), "--build",
+                                   "--r83-root", str(args.r83_root)],
+                                  capture_output=True, text=True, env=env)
+            tail = [line for line in proc.stdout.splitlines() if line.startswith("V18-MATRIX")]
+            add("S20", proc.returncode == 0 and tail and "25/25 PASS" in tail[-1],
+                "V18 matrix: %s (rc=%d)"
+                % (tail[-1] if tail else (proc.stderr or proc.stdout)[-160:].replace("\n", " "),
+                   proc.returncode))
 
     width = max(len(code) for code, _status, _note in rows)
     failed = 0

@@ -26,6 +26,7 @@ import tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent                                   # .../rev12
 ROUND_DIR = "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev12"
+R83_ROOT = "/private/tmp/r83-construction/wt"
 sys.path.insert(0, str(HERE))
 import inject_rev10                                           # noqa: E402
 
@@ -56,17 +57,25 @@ NEW_CASES = [
 
 
 def checker_cmd(tree: pathlib.Path, json_out: pathlib.Path) -> list[str]:
-    """The production invocation for a rehearsal tree (criteria copied into the tree)."""
+    """The production invocation for a rehearsal tree.
+
+    The tree carries its own re-pinned ``checks/check-pins.json``, its own criteria copy and
+    its synthetic Gate 0 frames, so the *tree's* checker is the only one whose defaults resolve
+    to the tree's bytes (``--frame dryrun`` is what the rehearsal identity declares).  Passing
+    the package's pins/criteria instead compares the tree's files against the package's pins and
+    makes the clean baseline NOT_PROVEN -- a control whose baseline is already red proves
+    nothing (D-44c).
+    """
     round_path = tree / ROUND_DIR
-    return [sys.executable, "-B", str(ROOT / "checks" / "check.py"),
-            "--legs", str(round_path / "legs"),
-            "--criteria", str(round_path / "criteria.json"),
-            "--pins", str(ROOT / "checks" / "check-pins.json"),
-            "--thresholds", str(ROOT / "thresholds.json"),
-            "--delta", str(ROOT / "r84-criteria-rev10.md"),
-            "--freeze", str(tree / "identity" / "freeze.json"),
-            "--freeze-txt", str(tree / "identity" / "freeze.txt"),
-            "--json-out", str(json_out), "--quiet"]
+    command = [sys.executable, "-B", str(round_path / "checks" / "check.py"),
+               "--legs", str(round_path / "legs"),
+               "--frame", "dryrun",
+               "--freeze", str(tree / "identity" / "freeze.json"),
+               "--freeze-txt", str(tree / "identity" / "freeze.txt"),
+               "--json-out", str(json_out), "--quiet"]
+    if pathlib.Path(R83_ROOT).is_dir():
+        command += ["--r83-root", R83_ROOT]
+    return command
 
 
 def run_checker(tree: pathlib.Path, json_out: pathlib.Path):
@@ -250,6 +259,8 @@ def main(argv=None):
     parser.add_argument("--run", action="store_true")
     parser.add_argument("--dry-run-root", default=None)
     parser.add_argument("--only", default=None)
+    parser.add_argument("--report", default=None,
+                        help="write the per-control results as JSON (for dry-run/ evidence)")
     args = parser.parse_args(argv)
     if args.list:
         for case in NEW_CASES:
@@ -321,6 +332,14 @@ def main(argv=None):
         results.append((name, action, ok, detail))
         if not ok:
             failures.append(name)
+    if args.report:
+        payload = {"baseline_verdict": verdict(clean_payload),
+                   "controls": [{"control": name, "action": action, "satisfied": ok,
+                                 "detail": detail} for name, action, ok, detail in results],
+                   "satisfied": len(results) - len(failures), "total": len(results)}
+        path = pathlib.Path(args.report)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
     for name, action, ok, detail in results:
         print("%-6s %-6s %-8s %s" % ("PASS" if ok else "FAIL", name, action, detail))
     print("NEGATIVE-CONTROLS-REV12 %d/%d" % (len(results) - len(failures), len(results)))

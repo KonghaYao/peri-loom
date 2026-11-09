@@ -174,11 +174,21 @@
     },
     {
       "evidence": "84 legs: leg.txt and meta.json agree on scenario/protocol/arm/round",
-      "id": "G2.13",
+      "id": "G2.13b",
       "status": "PASS"
     },
     {
-      "evidence": "all 84 slots are accepted (no pending/third slot state)",
+      "evidence": "16 paced leg(s): schedule == {'blocks': 3, 'block_samples': 20, 'block_pause_seconds': 2.0, 'warmup_samples': 1, 'payload_probe': '置于最后一块之后，且与上一块间隔 2.0 s'}, 2 measured pause(s) each >= 2.0s, timed_seconds >= the pause lower bound (R3) and >= the measured time",
+      "id": "G2.15",
+      "status": "PASS"
+    },
+    {
+      "evidence": "84 leg.txt file(s): none deeper than legs/<leg>/void/attempt-<k>/leg.txt (depth <= 3)",
+      "id": "G2.16",
+      "status": "PASS"
+    },
+    {
+      "evidence": "84 slot(s): 84 accepted, 0 void_exhausted (legal layout, gate NP-VOID); no pending/third slot state",
       "id": "G2.17",
       "status": "PASS"
     },
@@ -228,7 +238,7 @@
       "status": "PASS"
     },
     {
-      "evidence": "6080 timed samples / 7 scenario keys: one masked sha256 per key (mask_spec_id=r84-v9-mask-1, span accounting agrees with the closed set); response_bytes is reported only: {'B1.batch-20|json-pipeline': [4347], 'F1.select-1|json-pipeline': [312]}",
+      "evidence": "6080 timed samples / 7 scenario keys: one masked sha256 per key (mask_spec_id=r84-v9-mask-1, span accounting agrees with the closed set); response_bytes is reported only: {'B1.batch-20|json-pipeline': [300], 'F1.select-1|json-pipeline': [300]}",
       "id": "G5.7",
       "status": "PASS"
     },
@@ -243,7 +253,7 @@
       "status": "PASS"
     },
     {
-      "evidence": "freeze (2026-11-09T15:10:02Z) precedes the first leg start (f1-json-a-r1-1, +3600s)",
+      "evidence": "freeze (2026-11-09T16:51:34Z) precedes the first leg start (f1-json-a-r1-1, +3600s)",
       "id": "G6.4",
       "status": "PASS"
     },
@@ -263,6 +273,16 @@
       "status": "PASS"
     },
     {
+      "evidence": "84 LEDGER line(s) carry the 12 frozen fields (leg_id, scenario, arm, round, index, rerun_index, raw_sha256, soak_raw_sha256, start_utc, end_utc, void_attempts, commit), void_attempts[*] carry the six frozen keys with k = 0..rerun_index-1, and every row's commit is null (H-23)",
+      "id": "G6.20",
+      "status": "PASS"
+    },
+    {
+      "evidence": "84 leg(s) [frame=dryrun]: preflight == freeze.json binaries (platform / worker / fixture), one launcher line, plan port, three false flags, worker_environ ok, four equal sha stamps, no duplicated leg.txt key",
+      "id": "G6.19",
+      "status": "PASS"
+    },
+    {
       "evidence": "LEDGER.jsonl: 84 lines / 84 legs, every raw_sha256 (and soak_raw_sha256 where declared) equals the measured file hash",
       "id": "G6.8",
       "status": "PASS"
@@ -273,7 +293,7 @@
       "status": "PASS"
     },
     {
-      "evidence": "84 legs: every declared void/attempt-k/raw.jsonl matches its recorded sha256 and no undeclared attempt directory exists (0 void attempts)",
+      "evidence": "84 legs: every declared void/attempt-k/raw.jsonl matches its recorded sha256 and no undeclared attempt directory exists (0 void attempts); 0 r84-void commit(s) == sum(rerun_index)",
       "id": "G6.14",
       "status": "PASS"
     },
@@ -293,7 +313,7 @@
       "status": "PASS"
     },
     {
-      "evidence": "git merge-base --is-ancestor b1efece71790 b3fecf43f87e holds",
+      "evidence": "git merge-base --is-ancestor a42d2dc19523 a1dc04a74b99 holds",
       "id": "G6.12",
       "status": "PASS"
     },
@@ -303,7 +323,7 @@
       "status": "PASS"
     },
     {
-      "evidence": "84 legs: criteria_sha256 / protocol_sha256 / criteria_commit / freeze_tree / freeze_tag_object all equal the frozen identity (freeze_commit=b1efece71790, tag=absent)",
+      "evidence": "84 legs: criteria_sha256 / protocol_sha256 / criteria_commit / freeze_tree / freeze_tag_object all equal the frozen identity (freeze_commit=a42d2dc19523, tag=absent)",
       "id": "G6.16",
       "status": "PASS"
     },
@@ -318,6 +338,10 @@
       "status": "PASS"
     }
   ],
+  "evaluator": {
+    "check_py_sha256": "ed2c1aeb1cb3b0f21ec038a6ac121839f4c9d9cc3cd46aec8ba626e7c609c8fa",
+    "path": "/private/tmp/r84-exec-rev13/dryrun-final/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev12/checks/check.py"
+  },
   "exit_semantics": "PASS",
   "gates": {
     "concurrency_x1": {
@@ -351,6 +375,7 @@
       "reasons": []
     }
   },
+  "identity_frame": "dryrun",
   "instrument_errors": {},
   "legs": 84,
   "merge_allowed": true,
@@ -422,12 +447,12 @@
       "status": "PASS"
     },
     {
-      "evidence": "39 frozen files match check-pins.json frozen_files byte for byte (EPOCH-TERMINATION-rev10.md, H-decisions.md, README.md, adversarial.md, checks/README.md, checks/check.py, checks/second_impl.py, checks/thresholds.json, criteria.json, design/r84-rev10-criteria-design.md, design/r84-rev11-identity-fix-design.md, design/r84-rev12-instrument-fix-design.md, gate0.md, gate0/real-bodies/INHERITANCE.json, gate0/real-bodies/manifest.json, legs/_prior-epoch-r84-rev8/MANIFEST.sha256, legs/_prior-epoch-r84-rev9/MANIFEST.sha256, legs/drivers.sha256, legs/plan.txt, legs/scripts/aggregate.py, legs/scripts/check_invariants.py, legs/scripts/harness/issue28/__init__.py, legs/scripts/harness/issue28/contract.py, legs/scripts/harness/issue28/fixture.py, legs/scripts/harness/issue28/hrana.py, legs/scripts/harness/issue28/report.py, legs/scripts/harness/issue28/run.py, legs/scripts/harness/issue28/runner.py, legs/scripts/leglib.py, legs/scripts/legrun.py, legs/scripts/plan.py, legs/scripts/r84_campaign.py, legs/scripts/resource_check.py, legs/scripts/run_campaign.sh, protocol.md, r84-criteria-rev10.md, scripts/make_rev12_freeze.py, scripts/selfcheck.py, thresholds.json)",
+      "evidence": "50 frozen files match check-pins.json frozen_files byte for byte (EPOCH-TERMINATION-rev10.md, H-decisions.md, README.md, adversarial.md, checks/README.md, checks/check.py, checks/dryrun-expectations.json, checks/fixtures/inject_rev12.py, checks/fixtures/make_campaign_rev12.py, checks/second_impl.py, checks/thresholds.json, criteria.json, design/r84-rev10-criteria-design.md, design/r84-rev11-identity-fix-design.md, design/r84-rev12-instrument-fix-design.md, gate0.md, gate0/b1/manifest.json, gate0/real-bodies/INHERITANCE.json, gate0/real-bodies/manifest.json, gate0/x1/manifest.json, legs/_prior-epoch-r84-rev8/MANIFEST.sha256, legs/_prior-epoch-r84-rev9/MANIFEST.sha256, legs/drivers.sha256, legs/plan.txt, legs/scripts/aggregate.py, legs/scripts/aggregate_selfcheck.py, legs/scripts/check_invariants.py, legs/scripts/gate0_b1.py, legs/scripts/gate0_x1.py, legs/scripts/harness/issue28/__init__.py, legs/scripts/harness/issue28/contract.py, legs/scripts/harness/issue28/fixture.py, legs/scripts/harness/issue28/hrana.py, legs/scripts/harness/issue28/report.py, legs/scripts/harness/issue28/run.py, legs/scripts/harness/issue28/runner.py, legs/scripts/leglib.py, legs/scripts/legrun.py, legs/scripts/plan.py, legs/scripts/r84_campaign.py, legs/scripts/resource_check.py, legs/scripts/run_campaign.sh, legs/scripts/tests/fixtures/real-leg-schema.json, legs/scripts/tests/test_producer.py, protocol.md, r84-criteria-rev10.md, replay-expectations.json, scripts/make_rev12_freeze.py, scripts/selfcheck.py, thresholds.json)",
       "id": "G1.9",
       "status": "PASS"
     },
     {
-      "evidence": "append-only files: frozen prefix unchanged and every line parses (legs/LEDGER.jsonl lines=0 bytes=0)",
+      "evidence": "append-only files: frozen prefix unchanged and every line parses (legs/LEDGER.jsonl lines=84 bytes=28652)",
       "id": "G1.12",
       "status": "PASS"
     },
@@ -439,6 +464,21 @@
     {
       "evidence": "freeze.json pin block: file sha256, frozen_at_utc, frozen_before_any_r84_leg and merged_criteria identity all match [canonical_sha256 of the merged tree is 5c029427041142fe (reported, not pinned: the revision-9 file is not a canonical round-trip)]",
       "id": "G1.11",
+      "status": "PASS"
+    },
+    {
+      "evidence": "2 Gate 0-X1 run(s) [frame=dryrun]: directories, summary keys, 400 raw row(s) and every manifest sha256/lines/bytes agree, synthetic=true",
+      "id": "G1.13",
+      "status": "PASS"
+    },
+    {
+      "evidence": "3 Gate 0-B1 run(s) [frame=dryrun]: directories, summary keys, 0 raw row(s) and every manifest sha256/lines/bytes agree, synthetic=true",
+      "id": "G1.14",
+      "status": "PASS"
+    },
+    {
+      "evidence": "8 inherited Gate 0-REAL file(s): every MANIFEST sha256/lines/bytes matches, the file set equals the MANIFEST row set, INHERITANCE declares r84-rev10 / ed9695f4 and the parser fingerprint holds",
+      "id": "G1.15",
       "status": "PASS"
     },
     {
@@ -547,7 +587,7 @@
       "status": "PASS"
     },
     {
-      "evidence": "freeze.json frozen_at_utc parses as UTC: 2026-11-09T15:10:02Z",
+      "evidence": "freeze.json frozen_at_utc parses as UTC: 2026-11-09T16:51:34Z",
       "id": "G6.1",
       "status": "PASS"
     },
@@ -702,6 +742,11 @@
       "status": "PASS"
     }
   ],
+  "subject_package": {
+    "check_pins_sha256": "a68fc6266270e334f89df4a7cb7392bcf70145778237571d6b948472d923a07b",
+    "dir": "/private/tmp/r84-exec-rev13/dryrun-final/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev12",
+    "freeze_sha256": "7c9a91a1bc553d3a5f749182a30137f41970f2865264504cfb4032de4451d1b8"
+  },
   "unimplemented": [
     {
       "id": "U-1",

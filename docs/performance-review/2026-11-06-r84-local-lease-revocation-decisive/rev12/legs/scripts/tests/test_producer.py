@@ -20,8 +20,10 @@ from __future__ import annotations
 
 import importlib
 import json
+import os
 import pathlib
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -157,6 +159,86 @@ class RerunAccountingTest(unittest.TestCase):
         self.assertIsNone(record["commit"], "H-23: the row's own commit must be null")
         self.assertEqual(record["rerun_index"], 2)
         self.assertEqual(len(record["void_attempts"]), 2)
+
+
+class AggregateTotalityTest(unittest.TestCase):
+    """verify2 B-1: a W1 arm with zero timed samples must *declare* NOT_PROVEN, not crash.
+
+    The pre-fix ``gates_block`` evaluated ``trimmed_mean([])`` before ``_ratio(None, ...)``,
+    so ``write_documents`` raised ``NotComputable`` and wrote **no** document at all.  The
+    subprocess is used on purpose: "no traceback" is a property of the process, not of the
+    return value.
+    """
+
+    SHAPE = {
+        # the two shapes the verify report reproduced by hand
+        "w1_missing_raw": "delete the W1 roots' raw.jsonl",
+        "w1_no_duration": "keep the timed rows, drop duration_ms",
+    }
+
+    def setUp(self):
+        self.root = pathlib.Path(tempfile.mkdtemp(prefix="r84-test-aggregate-", dir="/private/tmp"))
+        self.legs = self.root / "legs"
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def _w1_leg(self, name, arm, rnd, rows):
+        path = self.legs / name
+        path.mkdir(parents=True, exist_ok=True)
+        (path / "leg.txt").write_text(
+            "leg_id: %s\nscenario: W1.insert\nprotocol: json-pipeline\narm: %s\n"
+            "round: %d\nrerun_index: 0\nstatus: OK\n" % (name, arm, rnd))
+        (path / "meta.json").write_text(json.dumps(
+            {"leg_id": name, "scenario": "W1.insert", "protocol": "json-pipeline",
+             "arm": arm, "round": rnd, "leg_index": 1, "rerun_index": 0, "status": "OK"}))
+        with (path / "raw.jsonl").open("w") as handle:
+            for row in rows:
+                handle.write(json.dumps(row) + "\n")
+
+    def _build(self, shape):
+        for arm in ("C", "F"):
+            for rnd in (1, 2):
+                for index in (1, 2):
+                    rows = []
+                    if shape == "w1_no_duration":
+                        rows = [{"scenario": "W1.insert", "protocol": "json-pipeline",
+                                 "kind": "insert", "phase": "timed", "round_index": rnd,
+                                 "sample_index": sample, "status": 200, "query_ms": 1.0,
+                                 "outcome": "ok"}
+                                for sample in range(1, 21)]
+                    self._w1_leg("w1-json-pipeline-%s-r%d-%d" % (arm.lower(), rnd, index),
+                                 arm, rnd, rows)
+
+    def _run(self):
+        script = (
+            "import sys; sys.path.insert(0, %r); import aggregate; "
+            "r = aggregate.write_documents(legs_dir=%r, d_root=%r); "
+            "print('GATES', sorted(r['gates'].items()))"
+            % (str(SCRIPTS), str(self.legs), str(PACKAGE)))
+        env = dict(os.environ)
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        return subprocess.run([sys.executable, "-B", "-c", script],
+                              capture_output=True, text=True, env=env)
+
+    def test_w1_zero_timed_sample_declares_not_proven(self):
+        for shape in self.SHAPE:
+            self._build(shape)
+            done = self._run()
+            self.assertNotIn("Traceback", done.stderr,
+                             "%s: %s" % (shape, done.stderr[-800:]))
+            self.assertEqual(done.returncode, 0,
+                             "%s: rc=%d stderr=%s" % (shape, done.returncode, done.stderr[-800:]))
+            for name in ("perf-results.json", "retention.json", "summary.md"):
+                self.assertTrue((self.legs / name).is_file(),
+                                "%s: %s was not written" % (shape, name))
+            document = json.loads((self.legs / "perf-results.json").read_text())
+            self.assertEqual(document["kind"], "performance-results")
+            write_w1 = document["gates"]["write_w1"]
+            self.assertEqual(write_w1["status"], "NOT_PROVEN",
+                             "%s: write_w1 must be NOT_PROVEN, got %r"
+                             % (shape, write_w1["status"]))
+            self.assertIn("GATES", done.stdout)
 
 
 if __name__ == "__main__":

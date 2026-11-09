@@ -12,10 +12,17 @@
     "soak": "PASS",
     "write_w1": "PASS"
   },
+  "check_rows": 108,
   "np_instrument": 0,
-  "negative_controls": "17/17",
-  "checker_sha256": "249d832b1e90248d870d6783ac5727f2c0ff5077890ac563fe2ed81720f50af5",
+  "negative_controls": "28/28",
+  "negative_controls_suites": {
+    "rev10_inherited": "17/17",
+    "rev12_new": "11/11"
+  },
+  "checker_sha256": "ed2c1aeb1cb3b0f21ec038a6ac121839f4c9d9cc3cd46aec8ba626e7c609c8fa",
+  "checker_lines": 9021,
   "dataset_manifest": "dry-run/dataset-manifest.txt",
+  "dataset_files": 495,
   "identity_frame": "dryrun",
-  "note": "pre-freeze draft identity; the post-freeze replay is V9's job.  Durations are synthetic constants -- this is an instrument rehearsal, not performance evidence."
+  "note": "pre-freeze rehearsal identity; the post-freeze replay is V9's job.  Durations are synthetic constants -- this is an instrument rehearsal, not performance evidence."
 }

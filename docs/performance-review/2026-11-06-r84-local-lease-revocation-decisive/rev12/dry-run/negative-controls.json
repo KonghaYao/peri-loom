@@ -78,7 +78,7 @@
       "check_status": "FAIL",
       "verdict": "NOT_PROVEN(NP-VOID)",
       "satisfied": true,
-      "evidence": "ledger start_utc is not strictly monotonic: ['f1-json-f-r1-1 (2026-11-09T16:10:22+00:00) <= f1-json-f-r1-2 (2026-11-09T16:10:32+00:00)']",
+      "evidence": "ledger start_utc is not strictly monotonic: ['f1-json-f-r1-1 (2026-11-09T17:51:54+00:00) <= f1-json-f-r1-2 (2026-11-09T17:52:04+00:00)']",
       "baseline_status": "PASS"
     },
     {
@@ -158,7 +158,7 @@
       "check_status": "FAIL",
       "verdict": "NOT_PROVEN(NP-VOID)",
       "satisfied": true,
-      "evidence": "1 frozen file(s) drifted from check-pins.json frozen_files: ['legs/drivers.sha256: a6d0bdc702c282b8/24/2312 != pin 7e6ebc77470a1e85/24/2311']",
+      "evidence": "1 frozen file(s) drifted from check-pins.json frozen_files: ['legs/drivers.sha256: 5d353cacc9fda065/29/2899 != pin 8c99e7d8df4de6f7/29/2898']",
       "baseline_status": "PASS"
     },
     {
@@ -168,10 +168,124 @@
       "check_status": "FAIL",
       "verdict": "NOT_PROVEN(NP-VOID)",
       "satisfied": true,
-      "evidence": "per-leg ledger commit window violated: ['f1-json-a-r1-1: committer time 2026-11-09T16:24:07+00:00 not in [2026-11-09T16:10:04+00:00, 2026-11-09T16:10:12+00:00)']",
+      "evidence": "per-leg ledger commit window violated: ['f1-json-a-r1-1: committer time 2026-11-09T18:05:39+00:00 not in [2026-11-09T17:51:36+00:00, 2026-11-09T17:51:44+00:00)']",
       "baseline_status": "PASS"
+    },
+    {
+      "control": "N18",
+      "title": "delete",
+      "expected_check": "G6.8=FAIL",
+      "check_status": "-",
+      "verdict": "-",
+      "satisfied": true,
+      "evidence": "G6.8=FAIL",
+      "baseline_status": "clean"
+    },
+    {
+      "control": "N19",
+      "title": "delete",
+      "expected_check": "G6.8=FAIL",
+      "check_status": "-",
+      "verdict": "-",
+      "satisfied": true,
+      "evidence": "G6.8=FAIL",
+      "baseline_status": "clean"
+    },
+    {
+      "control": "N20",
+      "title": "delete",
+      "expected_check": "G3.7=NOT_PROVEN G3.8=FAIL G3.9=NOT_PROVEN",
+      "check_status": "-",
+      "verdict": "-",
+      "satisfied": true,
+      "evidence": "G3.7=NOT_PROVEN G3.8=FAIL G3.9=NOT_PROVEN",
+      "baseline_status": "clean"
+    },
+    {
+      "control": "N21",
+      "title": "delete",
+      "expected_check": "G1.13=FAIL",
+      "check_status": "-",
+      "verdict": "-",
+      "satisfied": true,
+      "evidence": "G1.13=FAIL",
+      "baseline_status": "clean"
+    },
+    {
+      "control": "N22",
+      "title": "rewrite",
+      "expected_check": "G6.16=FAIL",
+      "check_status": "-",
+      "verdict": "-",
+      "satisfied": true,
+      "evidence": "G6.16=FAIL",
+      "baseline_status": "clean"
+    },
+    {
+      "control": "N23",
+      "title": "create",
+      "expected_check": "G2.13=FAIL",
+      "check_status": "-",
+      "verdict": "-",
+      "satisfied": true,
+      "evidence": "G2.13=FAIL",
+      "baseline_status": "clean"
+    },
+    {
+      "control": "N24",
+      "title": "rewrite",
+      "expected_check": "G5.7=FAIL",
+      "check_status": "-",
+      "verdict": "-",
+      "satisfied": true,
+      "evidence": "G5.7=FAIL",
+      "baseline_status": "clean"
+    },
+    {
+      "control": "N25",
+      "title": "rewrite",
+      "expected_check": "G6.19=FAIL (clean PASS)",
+      "check_status": "-",
+      "verdict": "-",
+      "satisfied": true,
+      "evidence": "G6.19=FAIL (clean PASS)",
+      "baseline_status": "clean"
+    },
+    {
+      "control": "N26a",
+      "title": "rewrite",
+      "expected_check": "G2.17=FAIL verdict=NOT_PROVEN(NP-VOID)",
+      "check_status": "-",
+      "verdict": "-",
+      "satisfied": true,
+      "evidence": "G2.17=FAIL verdict=NOT_PROVEN(NP-VOID)",
+      "baseline_status": "clean"
+    },
+    {
+      "control": "N26b",
+      "title": "create",
+      "expected_check": "G2.17=FAIL G6.14=FAIL verdict=NOT_PROVEN(NP-VOID)",
+      "check_status": "-",
+      "verdict": "-",
+      "satisfied": true,
+      "evidence": "G2.17=FAIL G6.14=FAIL verdict=NOT_PROVEN(NP-VOID)",
+      "baseline_status": "clean"
+    },
+    {
+      "control": "N26c",
+      "title": "delete",
+      "expected_check": "G2.17=FAIL G6.8=FAIL verdict=NOT_PROVEN(NP-VOID)",
+      "check_status": "-",
+      "verdict": "-",
+      "satisfied": true,
+      "evidence": "G2.17=FAIL G6.8=FAIL verdict=NOT_PROVEN(NP-VOID)",
+      "baseline_status": "clean"
     }
   ],
-  "satisfied": 17,
-  "total": 17
+  "satisfied": 28,
+  "total": 28,
+  "suites": {
+    "rev10_inherited": "17/17",
+    "rev12_new": "11/11"
+  }
 }

@@ -18,6 +18,10 @@ Six degenerate shapes are exercised, each in its own temporary tree under ``/pri
   5. ``single_leg``   -- one leg for one scenario
   6. ``eighty_four_empty`` -- 84 leg directories with leg.txt/meta.json and an empty raw.jsonl
                               (exactly the shape the rev11 H1 crash left behind)
+  7. ``w1_zero_timed``  -- the W1 legs exist with an empty ``raw.jsonl`` (verify2 B-1: the
+                           ``gates_block`` W1 branch used to raise from ``trimmed_mean([])``)
+  8. ``w1_no_duration`` -- the W1 legs exist with timed rows but no ``duration_ms`` (the second
+                           B-1 shape: the arm pool is empty after the field filter)
 
 For every shape the assertions are the same (and any single failure exits non-zero):
 
@@ -122,6 +126,25 @@ def build_shape(root, shape):
         _leg(root, "f1-json-pipeline-c-r1-1", "F1.select-1", "json-pipeline", "C", 1,
              _rows(5))
         return root
+    if shape == "w1_zero_timed":
+        # verify2 B-1 shape 1: the W1 legs are on disk, the root raw carries no timed row.
+        for arm in ("C", "F"):
+            for rnd in (1, 2):
+                for index in (1, 2):
+                    _leg(root, "w1-json-pipeline-%s-r%d-%d" % (arm.lower(), rnd, index),
+                         "W1.insert", "json-pipeline", arm, rnd, [])
+        return root
+    if shape == "w1_no_duration":
+        # verify2 B-1 shape 2: timed rows exist but the statistic's field is absent.
+        for arm in ("C", "F"):
+            for rnd in (1, 2):
+                for index in (1, 2):
+                    rows = _rows(20, duration=False)
+                    for row in rows:
+                        row["query_ms"] = 1.0
+                    _leg(root, "w1-json-pipeline-%s-r%d-%d" % (arm.lower(), rnd, index),
+                         "W1.insert", "json-pipeline", arm, rnd, rows)
+        return root
     if shape == "eighty_four_empty":
         names = aggregate.discover_legs  # keep the import used even if the shape changes
         del names
@@ -176,12 +199,23 @@ def check_shape(d_root, shape, keep):
     if document.get("leg_count") != len(document.get("legs") or []):
         problems.append("%s: leg_count %r != len(legs) %r"
                         % (shape, document.get("leg_count"), len(document.get("legs") or [])))
+    if shape.startswith("w1_"):
+        # verify2 B-1: the W1 gate must be *declared* NOT_PROVEN, not raised and not PASS.
+        # (The checker recomputes it independently; the producer only declares.)
+        gate = (document.get("gates") or {}).get("write_w1") or {}
+        if gate.get("status") != "NOT_PROVEN":
+            problems.append("%s: gates.write_w1=%r (a zero timed sample must declare "
+                            "NOT_PROVEN, never PASS)" % (shape, gate.get("status")))
+        if gate.get("round1") != "NOT_PROVEN" or gate.get("round2") != "NOT_PROVEN":
+            problems.append("%s: gates.write_w1 rounds %r/%r (both must be NOT_PROVEN)"
+                            % (shape, gate.get("round1"), gate.get("round2")))
     if not keep:
         shutil.rmtree(base, ignore_errors=True)
     return problems, base
 
 
-SHAPES = ("empty", "c_only", "warmup_only", "no_duration", "single_leg", "eighty_four_empty")
+SHAPES = ("empty", "c_only", "warmup_only", "no_duration", "single_leg", "eighty_four_empty",
+          "w1_zero_timed", "w1_no_duration")
 
 
 def main(argv=None):

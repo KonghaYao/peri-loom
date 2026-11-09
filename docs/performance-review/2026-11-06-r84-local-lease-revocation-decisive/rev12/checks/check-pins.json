@@ -85,9 +85,9 @@
       "bytes": 26162
     },
     "checks/check.py": {
-      "sha256": "8d2e528cec0246a951145de92025f12c252c8cf7cf56ee377ede8095cc26344a",
-      "lines": 8848,
-      "bytes": 460027
+      "sha256": "ed2c1aeb1cb3b0f21ec038a6ac121839f4c9d9cc3cd46aec8ba626e7c609c8fa",
+      "lines": 9021,
+      "bytes": 470060
     },
     "checks/second_impl.py": {
       "sha256": "591ff6443cf2fb839ba377efd410f3f6fd03da8d418558840410ec7c5d74e76f",
@@ -105,9 +105,9 @@
       "bytes": 123412
     },
     "protocol.md": {
-      "sha256": "00659adeb62350395805314f5f199c24c9528ffcfa542aa32d46dfb506698057",
-      "lines": 223,
-      "bytes": 17637
+      "sha256": "6f60e4376a24db2fc9d5afbd9ea431075c8fb699002e226bd13f48482697d679",
+      "lines": 229,
+      "bytes": 18942
     },
     "gate0.md": {
       "sha256": "ca81f794fd7e3eb157a9a586ad1c04d74e5c19c939ca0ac1d0159efb7aed5fcc",
@@ -115,14 +115,14 @@
       "bytes": 2780
     },
     "adversarial.md": {
-      "sha256": "340ba03755070f1197e73b7ff98e35ea5f0ef39516ed1b1debc34aa161d3533c",
-      "lines": 34,
-      "bytes": 4641
+      "sha256": "cc63a3e6da0540d38c0c67665871cd13c95f525805410bd647a4886f5e7b8902",
+      "lines": 46,
+      "bytes": 5517
     },
     "README.md": {
-      "sha256": "4b78aab71a0b7c25522b66753591c768b3f1abeb652d33e9f8674429f2b32426",
-      "lines": 92,
-      "bytes": 6034
+      "sha256": "a9baa40aa5ee9493116aede15339c00412e66c3c59c4e690584538400dfae8df",
+      "lines": 99,
+      "bytes": 6808
     },
     "H-decisions.md": {
       "sha256": "e09879f9ccdf490203678399ad5fa96b5523a4d664da4d3ae836654091dd8cd0",
@@ -135,9 +135,9 @@
       "bytes": 3663
     },
     "legs/drivers.sha256": {
-      "sha256": "c6d8f21697d86b16290eb915241e23d5de188f30f0506266a9af22cd8acdc666",
+      "sha256": "8c99e7d8df4de6f7fe7867e2773f44adb1fef54174f4868993e29b79236f1cc6",
       "lines": 29,
-      "bytes": 2896
+      "bytes": 2898
     },
     "legs/_prior-epoch-r84-rev8/MANIFEST.sha256": {
       "sha256": "f3d35c58af0ca962898bf0edcce98460c1e452cb406abdf236a2e72aec06ecdb",
@@ -185,14 +185,14 @@
       "bytes": 38319
     },
     "scripts/selfcheck.py": {
-      "sha256": "d5ad94c963c62fc44f26b598253456ac6d2ece305f9039aacdb86e03359c802f",
-      "lines": 537,
-      "bytes": 25223
+      "sha256": "a9dc221566c0f937a5f8c2bf33fd09a10d6752c30043a1f74da0d37531de3515",
+      "lines": 569,
+      "bytes": 27291
     },
     "legs/scripts/aggregate.py": {
-      "sha256": "4da407bbf924ccbd30f7b33f8b6a4f2e24491c46485035991de93b725cd625a2",
-      "lines": 1770,
-      "bytes": 86197
+      "sha256": "4b80f37b10f2bf89f6c635743a53c1b01e9b330851cf722f606ae7b161195c5b",
+      "lines": 1846,
+      "bytes": 89968
     },
     "legs/scripts/check_invariants.py": {
       "sha256": "c5e9a4bba3c7aa2d1051286838fd0d13d9d8e043bae0794b33bec8bc53566036",
@@ -265,9 +265,9 @@
       "bytes": 41741
     },
     "checks/fixtures/inject_rev12.py": {
-      "sha256": "c96fbe4b0a90d5306619ce6b271d1ab6783ee7f4e74c22f141fddd5e419cc44a",
-      "lines": 335,
-      "bytes": 13931
+      "sha256": "b821016929dd72947ec9036f6af929023dbd2ff8771102c2d5fe248ed1b55b5a",
+      "lines": 354,
+      "bytes": 15027
     },
     "checks/fixtures/make_campaign_rev12.py": {
       "sha256": "ac781446ad83fe77dcdf12f1406ca898fcd89d7f6256773ced52842227ded935",
@@ -280,9 +280,9 @@
       "bytes": 1453
     },
     "legs/scripts/aggregate_selfcheck.py": {
-      "sha256": "b723c687f113383ef9e91ba6daadd125916e0bea0077627ed93248cf9791044c",
-      "lines": 216,
-      "bytes": 9517
+      "sha256": "892d148f31f2830721cf407363bb8aa7c64b6536bbd4c9d916e3a6f52c5136e0",
+      "lines": 250,
+      "bytes": 11604
     },
     "legs/scripts/gate0_x1.py": {
       "sha256": "9c1200f9fca0404aea58f8e008c6e63d456ba5d24a1e131c2ff370b72e9d5481",
@@ -295,9 +295,9 @@
       "bytes": 6484
     },
     "legs/scripts/tests/test_producer.py": {
-      "sha256": "3be075f5986a551f1ea4c5e4927727590d56bdcb047d66c8d4b3c98e337bffcb",
-      "lines": 163,
-      "bytes": 7516
+      "sha256": "d728cab5bb40861da24197660d635a1810ca39ceab03d5aea137802d92165f2f",
+      "lines": 245,
+      "bytes": 11446
     },
     "legs/scripts/tests/fixtures/real-leg-schema.json": {
       "sha256": "6dab0ed207cd944578761889a32759c0dab91f5e05071d4f5af6724156d29b41",
