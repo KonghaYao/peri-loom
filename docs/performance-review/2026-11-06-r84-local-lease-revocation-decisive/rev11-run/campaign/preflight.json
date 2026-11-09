@@ -1,0 +1,113 @@
+{
+ "epoch": "r84-rev11",
+ "campaign_started_utc": "2026-11-09T10:12:29Z",
+ "campaign_started_local": "2026-11-09 18:12:29 CST",
+ "worktree": "/private/tmp/r84-construction/wt",
+ "branch": "round/r84-construction",
+ "head_at_preflight": "eaa138db3adf4a62135f3332ef0c8f2d8cd50922",
+ "main": "ea63e9f69ba07458cdf150b1dc1c967faf1c61de",
+ "candidate_commit": "e5607b143ec2101628c7972a680a6362c9869965",
+ "candidate_parent_merge_base": "5f811433645010a352444c1101f255721a873c5e",
+ "candidate_diff_files": 12,
+ "frozen_package": {
+  "criteria_sha256": "f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff",
+  "protocol_sha256": "4d7f524a043a771c8719d22504893e26e0dcb87128c7de448a0c0a09d2d0ba2c",
+  "thresholds_sha256": "bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e",
+  "checks_thresholds_sha256": "bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e",
+  "check_py_sha256": "05c1393634d060937a61a14e90a157a1bdec8db4fb75b4ad9518872db476d5f3",
+  "second_impl_sha256": "591ff6443cf2fb839ba377efd410f3f6fd03da8d418558840410ec7c5d74e76f",
+  "check_pins_sha256": "c10cbaa84be867624c1e726b43d50b1d0fc616e9f34e6b566e3d8ca8a46ca944",
+  "plan_sha256": "d8f35529361e361b63d503768c1e832042b35a1645d93d856987a9c90acd82b1",
+  "drivers_sha256_file": "5a2b80741ec055c8b64ed8a6a9fcfd13d4c7002c274e02a4328332100f33e9d4",
+  "manifest_sha256_file": "614b127383b245e2f1c539e91e2004426c03a85030dab34484aa4ab62963b9e7",
+  "freeze_json_sha256": "f86c740df9fde2352612d1005b180c449a93c1d4f9231732bf371cc73338008d",
+  "freeze_txt_sha256": "2bdbda18c3e4a83fee3ffbc7e91af06db24478053164a35f223c917adf9966ef",
+  "frozen_at_utc": "2026-11-09T09:41:46Z",
+  "freeze_commit": "7f27eb95943efdfb8ec84ac9c1cb8b28a84a63d1",
+  "package_commit": "8da441ff68ef8ff67c11781dadcb93302d3e05a2",
+  "freeze_tree": "bdf5ed1a5905cf1bb91f1f017a88bcf2b1a1023e",
+  "ledger_bytes_at_start": 0,
+  "legs_dirs_at_start": [
+   "_prior-epoch-r84-rev8",
+   "_prior-epoch-r84-rev9",
+   "scripts"
+  ]
+ },
+ "binaries": {
+  "platform": {
+   "path": "/private/tmp/r84-stageA-exec/bin/peri-platform-cand",
+   "sha256": "a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560",
+   "frozen": "a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560"
+  },
+  "worker_cand": {
+   "path": "/private/tmp/r84-stageA-exec/bin/peri-loom-cand",
+   "sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+   "frozen": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61"
+  },
+  "worker_base_unused_by_legs": {
+   "path": "/private/tmp/r84-stageA-exec/bin/peri-loom-base",
+   "sha256": "1330e3990042eb5d311fc481e841ba42f78c7777758af76bc8a9883edf467987",
+   "frozen": "1330e3990042eb5d311fc481e841ba42f78c7777758af76bc8a9883edf467987"
+  },
+  "launcher_dev_py": {
+   "path": "/private/tmp/r84-stageA-exec/src/cand/prototypes/v1/platform/dev.py",
+   "sha256": "10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793",
+   "sha256_at_candidate_commit": "10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793"
+  },
+  "platform_buildinfo": [
+   "/private/tmp/r84-stageA-exec/bin/peri-platform-cand: go1.27.3",
+   "\tpath\tperi-loom/platform/cmd/peri-platform",
+   "\tmod\tperi-loom/platform\t(devel)"
+  ]
+ },
+ "fixture": {
+  "script": "docs/performance-review/2026-11-04-r56-cursor-page-pipeline/fixture/seed_fixture.py",
+  "sha256": "092c2ad78024084cc9364de6b7710276e2fd04a03a552cc61dd1699f86626210",
+  "frozen": "092c2ad78024084cc9364de6b7710276e2fd04a03a552cc61dd1699f86626210"
+ },
+ "arms": {
+  "A": {
+   "PERI_SESSION_VALIDATION_LOCAL": "0",
+   "PERI_LEASE_REVALIDATE_INTERVAL_MS": "0"
+  },
+  "C": {
+   "PERI_LEASE_REVALIDATE_INTERVAL_MS": "0"
+  },
+  "F": {
+   "PERI_LEASE_REVALIDATE_INTERVAL_MS": "1000"
+  }
+ },
+ "resource_gate": {
+  "free_gib_strict": 0.06,
+  "reclaimable_gib_with_inactive": 9.27,
+  "disk_free_gb": 143.11,
+  "min_memory_gib": 3.0,
+  "min_disk_gib": 8.0,
+  "ok": true
+ },
+ "ports": {
+  "measurement_range": "25000-25083",
+  "listening_25000_25083": "0",
+  "listening_25100_25109": "0",
+  "forbidden_range_24600_24671": "untouched (never bound)"
+ },
+ "toolchain": {
+  "python": "Python 3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "git": "git version 2.50.1 (Apple Git-155)",
+  "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "go": "go version go1.27.3 darwin/arm64",
+  "uname": "Darwin 25.5.0 arm64",
+  "macos": "26.5.1"
+ },
+ "durability_source_expected": "audit_file_v1 (v1; local native stack, no container image => image_digest 'native-local')",
+ "legs_planned": 84,
+ "observers_during_legs": "all disabled (legrun aborts a leg with void=observer_enabled if any is set)",
+ "environment_deviation_D1": {
+  "what": "13 prior-epoch (r84-rev9) run directories were renamed aside before the campaign",
+  "why": "leglib.py pins RUNS=/private/tmp/r84-stageA-exec/runs; legrun.py aborts preflight when run_dir exists; those 13 slugs collide with the rev11 plan",
+  "where_to": "/private/tmp/r84-stageA-exec/runs-prior-epoch-r84-rev9/",
+  "bytes_preserved": "verified: per-file sha256 rows identical for all 13 directories (64507 files / 1515111874 bytes)",
+  "precedent": "/private/tmp/r84-stageA-exec/runs-prior-epoch-r84-rev8 (same measure by the rev9 operator)",
+  "frozen_bytes_touched": "none"
+ }
+}

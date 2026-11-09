@@ -1,0 +1,85 @@
+{
+ "protected": {
+  "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev10": {
+   "worktree_diff_exit": 0,
+   "index_diff_exit": 0
+  },
+  "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev10-run": {
+   "worktree_diff_exit": 0,
+   "index_diff_exit": 0
+  },
+  "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9": {
+   "worktree_diff_exit": 0,
+   "index_diff_exit": 0
+  },
+  "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9-run": {
+   "worktree_diff_exit": 0,
+   "index_diff_exit": 0
+  },
+  "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/deviations.md": {
+   "worktree_diff_exit": 0,
+   "index_diff_exit": 0
+  },
+  "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/round-r84-verdict.md": {
+   "worktree_diff_exit": 0,
+   "index_diff_exit": 0
+  },
+  "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/round-r84-rev9-verdict.md": {
+   "worktree_diff_exit": 0,
+   "index_diff_exit": 0
+  }
+ },
+ "status_lines": 49,
+ "untracked_lines": [
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/b1-json-pipeline-c-r1-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/b1-json-pipeline-f-r1-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/b1-json-pipeline-f-r1-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-json-pipeline-a-r1-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-json-pipeline-a-r1-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-json-pipeline-a-r2-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-json-pipeline-a-r2-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-json-pipeline-c-r1-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-json-pipeline-c-r1-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-json-pipeline-c-r2-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-json-pipeline-c-r2-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-json-pipeline-f-r1-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-json-pipeline-f-r1-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-json-pipeline-f-r2-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-json-pipeline-f-r2-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-protobuf-pipeline-a-r1-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-protobuf-pipeline-a-r1-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-protobuf-pipeline-a-r2-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-protobuf-pipeline-a-r2-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-protobuf-pipeline-c-r1-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-protobuf-pipeline-c-r1-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-protobuf-pipeline-c-r2-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-protobuf-pipeline-c-r2-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-protobuf-pipeline-f-r1-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-protobuf-pipeline-f-r1-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-protobuf-pipeline-f-r2-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/f1-protobuf-pipeline-f-r2-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/l1-json-pipeline-c-r1-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/l1-json-pipeline-c-r1-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/l1-json-pipeline-c-r2-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/l1-json-pipeline-c-r2-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/l1-json-pipeline-f-r1-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/l1-json-pipeline-f-r1-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/l1-json-pipeline-f-r2-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/legs/l1-json-pipeline-f-r2-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev11-run/campaign/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9/legs/f1-json-pipeline-a-r1-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9/legs/f1-json-pipeline-a-r1-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9/legs/f1-json-pipeline-a-r2-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9/legs/f1-json-pipeline-a-r2-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9/legs/f1-json-pipeline-c-r1-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9/legs/f1-json-pipeline-c-r1-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9/legs/f1-json-pipeline-c-r2-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9/legs/f1-json-pipeline-c-r2-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9/legs/f1-json-pipeline-f-r1-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9/legs/f1-json-pipeline-f-r1-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9/legs/f1-json-pipeline-f-r2-1/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9/legs/f1-json-pipeline-f-r2-2/",
+  "?? docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9/legs/f1-protobuf-pipeline-a-r1-1/"
+ ],
+ "modified_lines": []
+}
