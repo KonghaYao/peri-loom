@@ -1,0 +1,79 @@
+{
+  "leg_id": "w1-json-c-r1-2",
+  "scenario": "W1.insert",
+  "protocol": "json-pipeline",
+  "arm": "C",
+  "round": 1,
+  "leg_index": 2,
+  "rerun_index": 0,
+  "epoch": "r84-rev10",
+  "kind": "dryrun",
+  "start_utc": "2026-11-09T09:48:28Z",
+  "end_utc": "2026-11-09T09:48:30Z",
+  "stamp": {
+    "criteria_sha256": "f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff",
+    "criteria_commit": "5898cbbe4d64c0c905c04a705132e427d37031bf",
+    "freeze_tree": "b7731c47ccaa17cb95d868a0952f4ca7b2bca993",
+    "protocol_sha256": "5280750e59e9e275add6302b2559da2d1415ddd605b2fa4a793b6d39b6d216a1",
+    "freeze_tag_object": "absent"
+  },
+  "audit_chain": {
+    "head_equals_tail": true,
+    "sequence_gap_count": 0,
+    "previous_mismatch_count": 0,
+    "records": 1000
+  },
+  "launcher_stop": {
+    "outcome": "clean",
+    "reason": "terminal_proof_written",
+    "unresolved_operations": false,
+    "hmac_verified": true
+  },
+  "observer_check": {
+    "enabled": [],
+    "clean": true,
+    "observed_switches": {
+      "platform": {
+        "PERI_DIAG_DIR": "0",
+        "PERI_NATIVE_GATE_TRACE": "0",
+        "PERI_DURABILITY_OBSERVER": "0"
+      },
+      "worker": {
+        "PERI_DIAG_DIR": "0",
+        "PERI_NATIVE_GATE_TRACE": "0",
+        "PERI_DURABILITY_OBSERVER": "0"
+      }
+    },
+    "launcher_sql_open_observer": false
+  },
+  "metrics": {
+    "before": {
+      "platform": {
+        "session_seats": 0,
+        "active_permits": 0,
+        "unknown_held_permits": 0
+      }
+    },
+    "after": {
+      "platform": {
+        "session_seats": 0,
+        "active_permits": 0,
+        "unknown_held_permits": 0
+      }
+    }
+  },
+  "payload_probe": {
+    "byte_identity": {
+      "W1.insert|json-pipeline": {
+        "consistent": true,
+        "comparisons": 5
+      }
+    }
+  },
+  "status": "ok",
+  "fail_reasons": [],
+  "void_reasons": [],
+  "raw_sha256": "49a172db93770ad8695bfb839509aefab0ffb26e7ac7f7220dfa32548fa9c85f",
+  "samples_timed": 20,
+  "port": 25063
+}

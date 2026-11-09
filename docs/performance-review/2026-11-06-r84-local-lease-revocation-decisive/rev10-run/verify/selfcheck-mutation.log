@@ -1,0 +1,16 @@
+== r84 performance-only checker (check.py) ==
+criteria   /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev10/criteria.json  f0fa8cf8f7cf3fa1 / 7357 lines
+thresholds /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev10/checks/thresholds.json  bf17e9a532b780fc / 726 lines (static pin)
+pins       /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev10/checks/check-pins.json
+-- self-check-mutation (9 threshold mutations + A03 root mutation) --
+PASS       M1       x1_p95_ceiling 1.1 -> 1.12 flips FAIL -> PASS
+PASS       M2       x1_throughput_floor 0.9 -> 0.85 flips FAIL -> PASS
+PASS       M3       b1_tm10_ceiling 1.1 -> 1.15 flips FAIL -> PASS
+PASS       M4       b1_ci_upper 1.2 -> 1.35 flips NOT_PROVEN -> PASS
+PASS       M5       x1_slow_rate_ratio 1.2 -> 1.1 flips PASS -> NP-TAIL
+PASS       M6       x1_slow_rate_fail 1.5 -> 1.4 flips NP-TAIL -> FAIL
+PASS       M7       soak_decay_floor 0.9 -> 0.8 flips FAIL -> PASS
+PASS       M8       retention_floor 0.9 -> 0.8 flips FAIL -> PASS
+PASS       M10      b1_tail_absolute_ms 4.0 -> 10.0 flips FAIL -> PASS
+PASS       M9       A03: truthful tree True; root-mutated tree False; even with THRESHOLDS_JSON bound to root it stays False (no x == x)
+VERDICT: PASS

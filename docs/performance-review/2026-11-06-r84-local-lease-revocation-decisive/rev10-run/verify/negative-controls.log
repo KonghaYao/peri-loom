@@ -1,0 +1,18 @@
+N01  delete one execute entry (JSON)                      G5.8   FAIL      125 timed sample(s) break the entry invariant: ["f1-json-a-r1-1: ['execute 0 != request_en
+N02  replace the execute entry with an error entry (B1)   G5.8   NOT_PROVEN 60 sample(s) carry the platform error-entry signature (execute entries replaced by type=er
+N03  duplicate one execute entry                          G5.8   FAIL      125 timed sample(s) break the entry invariant: ["f1-json-a-r1-2: ['execute 2 != request_en
+N04  request_entries self-satisfying bypass (rev9 write)  G5.8   FAIL      125 timed sample(s) break the entry invariant: ["f1-json-c-r1-1: ['request_entries 1 != 2'
+N05  meta.stamp removed                                   G6.6   FAIL      1 leg(s) carry a missing/mismatched stamp: ['l1-json-c-r1-1: meta.json.stamp missing crite
+N06  meta.stamp differs from leg.txt                      G6.6   FAIL      1 leg(s) carry a missing/mismatched stamp: ["l1-json-c-r1-2: criteria_sha256: leg.txt 'f0f
+N07  leg.txt stamp key misplaced                          G6.6   FAIL      1 leg(s) carry a missing/mismatched stamp: ['l1-json-f-r1-1: leg.txt missing freeze_tree']
+N08  LEDGER rows out of order                             G6.9   FAIL      ledger start_utc is not strictly monotonic: ['f1-json-f-r1-1 (2026-11-09T09:38:18+00:00) <
+N09  LEDGER misses the last row                           G6.8   FAIL      LEDGER content anchors disagree: ["1 legs have no ledger line: ['x1s-json-f-r2-4']"]
+N10  LEDGER carries an unknown leg                        G6.8   FAIL      LEDGER content anchors disagree: ["1 ledger lines name unknown legs: ['l1-json-c-r1-99']"]
+N11  protobuf mask flattened to the top level (defect F)  G5.7   FAIL      125 span/accounting problems: ['f1-protobuf-a-r1-1: duration spans 0 != expected execute e
+N12  protobuf span outside the closed field set           G5.7   FAIL      250 span/accounting problems: ["f1-protobuf-c-r1-1: span keys outside the closed set: ['fi
+N13  cursor structural step count wrong (defect G)        G5.7   FAIL      20 span/accounting problems: ['h1-json-cursor-c-r1-1: structural step count 2 != request b
+N14  one of the 40 thresholds edited                      G1.7   FAIL      1 line mismatches / 1 value mismatches: ['x1_throughput_floor: line 2422 moved/changed (\'
+N15  plan.txt port edited                                 G1.9   FAIL      1 frozen file(s) drifted from check-pins.json frozen_files: ['legs/plan.txt: 04a6c5a94ea10
+N16  drivers.sha256 edited                                G1.9   FAIL      1 frozen file(s) drifted from check-pins.json frozen_files: ['legs/drivers.sha256: f644586
+N17  a LEDGER row pinned to the wrong commit              G6.10  FAIL      per-leg ledger commit window violated: ['f1-json-a-r1-1: committer time 2026-11-09T09:52:0
+NEGATIVE-CONTROLS 17/17

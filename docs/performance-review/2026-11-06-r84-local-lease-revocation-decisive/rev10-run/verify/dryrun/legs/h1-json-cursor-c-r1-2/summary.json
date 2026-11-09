@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "dryrun": true
+  },
+  "rows": [
+    {
+      "scenario": "H1.content-20mb",
+      "protocol": "json-cursor",
+      "arm": "C",
+      "round": 1,
+      "tm10": 10.0,
+      "n_timed": 20
+    }
+  ]
+}

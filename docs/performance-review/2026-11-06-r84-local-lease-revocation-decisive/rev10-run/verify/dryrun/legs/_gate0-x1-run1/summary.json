@@ -1,0 +1,47 @@
+{
+  "blocks": [
+    {
+      "block": 0,
+      "warmup": true,
+      "requests": 40,
+      "wall_ms": 96.0002,
+      "throughput_qps": 416.665799
+    },
+    {
+      "block": 1,
+      "warmup": false,
+      "requests": 40,
+      "wall_ms": 96.0002,
+      "throughput_qps": 416.665799
+    },
+    {
+      "block": 2,
+      "warmup": false,
+      "requests": 40,
+      "wall_ms": 96.0002,
+      "throughput_qps": 416.665799
+    },
+    {
+      "block": 3,
+      "warmup": false,
+      "requests": 40,
+      "wall_ms": 96.0002,
+      "throughput_qps": 416.665799
+    },
+    {
+      "block": 4,
+      "warmup": false,
+      "requests": 40,
+      "wall_ms": 96.0002,
+      "throughput_qps": 416.665799
+    }
+  ],
+  "warmup_blocks": 1,
+  "block_gap_seconds": 2.0,
+  "initial_refill_seconds": 0.5,
+  "calibration": {
+    "requests": 8,
+    "failures": 0
+  },
+  "concurrency": 8
+}

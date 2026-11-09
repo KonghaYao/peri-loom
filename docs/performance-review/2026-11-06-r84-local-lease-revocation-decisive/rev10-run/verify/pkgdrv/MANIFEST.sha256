@@ -1,0 +1,46 @@
+# r84 revision 10 package manifest
+# covers every frozen file except MANIFEST.sha256 itself and freeze.json
+# (freeze.json records this file's sha256, so it cannot be one of its own rows;
+#  the identity pair is covered by the commit and by selfcheck S2/S3),
+# the append-only legs/LEDGER.jsonl and the legs/<leg_id>/** evidence dirs
+# format: sha256  lines  bytes  path
+7b9a2ea579c187023b4d8e0da566464faec540deb238adbe098caf7038af9148  146  10184  H-decisions.md
+20cd59dfe4cdb34cecb2946731ee037b449b9c491a416e376361441bc2621f02  80  5261  README.md
+340ba03755070f1197e73b7ff98e35ea5f0ef39516ed1b1debc34aa161d3533c  34  4641  adversarial.md
+8a9b3daba93408514966ff3bcda54eae246842bff584f9c693705872ad00b239  60  3870  checks/README.md
+297bfa95dbeec6b450728e7b221942cd0bce51b7d5377285ce8884af9381a12a  399  13011  checks/check-pins.json
+05c1393634d060937a61a14e90a157a1bdec8db4fb75b4ad9518872db476d5f3  6763  340168  checks/check.py
+4de18fac147a975fb49d8fcb258e2deca0938a5e583ad48f478e22ac6d75eecd  345  14953  checks/fixtures/inject_rev10.py
+6427eace3c43283bf4ae1a373acaf25876b489e34a4dfd27942f1a687cb379ed  646  33365  checks/fixtures/make_campaign_rev10.py
+591ff6443cf2fb839ba377efd410f3f6fd03da8d418558840410ec7c5d74e76f  482  17846  checks/second_impl.py
+bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e  726  26162  checks/thresholds.json
+f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff  7357  432839  criteria.json
+179d69441b588076207c2539ed037e4c11d3d4acdc8b26d2f6d299867ad3c05e  963  67679  design/r84-rev10-criteria-design.md
+5de706257e2e8d491987e3160a1abac8b561a4f35176a25e3778bdc9786d9d65  21  722  dry-run/acceptance.json
+0a5775202224757b3c432fa0019342ec5694f12abd4fa35c6f4f0c1f397c8ef0  738  28140  dry-run/checker.json
+20ccba12b08f0b5fc4b502e346318e6b6db057295bda5f49584a06436fe294e1  458  47901  dry-run/dataset-manifest.txt
+be53e9ee627d5321df14bf203f44cadbdb54ce0bda4603342e450b956196f946  177  7366  dry-run/negative-controls.json
+4d731546852d05606ccb4db89abd41c423fc7d160270f263b301650c6431dfe0  23  3861  dry-run/negative-controls.md
+e97d5df6a843772116c497c518ca448b76c2f830383c77b80a90d6f2520edfa3  130  9722  freeze.txt
+ca81f794fd7e3eb157a9a586ad1c04d74e5c19c939ca0ac1d0159efb7aed5fcc  43  2780  gate0.md
+7830c33e3cf6bcbafb8861eba97587d79d7a9bfb87dab6990d1e18adb54e5370  795  54621  gate0/real-bodies/manifest.json
+1415abb729c566d263aaf2d127efcc9cbf2ca4e55b8815d19ef8955812608d9c  75  2307  gate0/real-bodies/records/G0-R1.json
+80dbee1287066192877774202943c74a4d50fa0eba475097be7a6579ed54aac0  75  2026  gate0/real-bodies/records/G0-R2.json
+704fa281089cfda2570d59c6971f9286fff34f66defb78a065d5ea76c2a0240e  189  9316  gate0/real-bodies/records/G0-R3.json
+8b08cb2a850f3ee162bdd86b68c4ea3df3f5d9f80d5910560fc2e5d22ada7e7a  75  22728  gate0/real-bodies/records/G0-R4.json
+f04b5dacbda0aaf68bf8b4adac77e2ea85f51bd86b559598fe5c310e00d098f9  81  2309  gate0/real-bodies/records/G0-R5.json
+45f03c613914c77dc9da7652422dc428d7dd6f54a2f23a70a8b07cda4fad751a  67  7334  gate0/real-bodies/records/G0-R6.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  0  0  legs/LEDGER.jsonl
+f3d35c58af0ca962898bf0edcce98460c1e452cb406abdf236a2e72aec06ecdb  39  3657  legs/_prior-epoch-r84-rev8/MANIFEST.sha256
+a94e580f556f154e0f90c4bb50545099c6e64cbde7839544495de4679d7e6475  18  1656  legs/_prior-epoch-r84-rev9/MANIFEST.sha256
+354fbee0b9b2847ee1286824ca306a370dbcd463185ed142c4c9f1daae3854f6  23  2294  legs/drivers.sha256
+d8f35529361e361b63d503768c1e832042b35a1645d93d856987a9c90acd82b1  86  3663  legs/plan.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  0  0  legs/scripts/harness/issue28/__init__.py
+5280750e59e9e275add6302b2559da2d1415ddd605b2fa4a793b6d39b6d216a1  122  8326  protocol.md
+f7fdf3effba0a96df20da95d7922a6bb886c166cab32f609f344dd5dca0668ce  1718  123412  r84-criteria-rev10.md
+e37b4a677acc9256b3ca0175bc8952c12d266f35f97a4f58cb807bf4763b9b0b  77  3424  scripts/dryrun_accept.py
+6eea0c039e229e3a19aed45b2c5cf6feab1f44d4cad0b9bc85bb251e61db6fb7  469  25259  scripts/gate0_real_bodies.py
+e6f3c3fdea4d56bfc1211bac38bae109dcbc3664ea996772408abd99476ea3e1  184  11844  scripts/make_rev10_criteria.py
+badaa19c940255aa89754d79f5e8f745e664e584d9ed0f39c3b2d189e4b560ed  591  30297  scripts/make_rev10_freeze.py
+c7013db15f01c017319103d7a6fa9f7feb9c110af02b58af69791b5aea7d926d  219  9164  scripts/selfcheck.py
+bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e  726  26162  thresholds.json

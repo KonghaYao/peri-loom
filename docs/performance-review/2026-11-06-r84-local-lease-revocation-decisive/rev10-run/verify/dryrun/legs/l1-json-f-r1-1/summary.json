@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "dryrun": true
+  },
+  "rows": [
+    {
+      "scenario": "L1.list-20",
+      "protocol": "json-pipeline",
+      "arm": "F",
+      "round": 1,
+      "tm10": 10.0,
+      "n_timed": 125
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+VERDICT: PASS
+READY_TO_MEASURE: yes
+blockers: 0
+items: 14
+RELAXATIONS_FOUND: none
+
+说明（不作为 verdict 字段的一部分）：
+- V1–V14 全部按 rev10/protocol.md §9 的通过判据逐项复核通过；A–E 五项阻断在门禁层闭合；
+  F/G 经源码级重新推导属实并已修复；未发现任何阈值/样本量/统计口径/腿序/绝对目标/NP 词汇的放宽。
+- 非阻断发现 10 项（F-1…F-10），其中两项建议在 campaign 开跑前处理：
+  F-1（inject_rev10.py 默认 --report 会覆盖冻结件）、F-2（README 合并命令短路，只跑变异矩阵）。
+- 未起栈；全部结论来自冻结件、真实 body 与模块级调用。

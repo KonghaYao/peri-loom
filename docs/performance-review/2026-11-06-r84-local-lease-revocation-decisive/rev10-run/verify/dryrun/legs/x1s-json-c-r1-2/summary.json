@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "dryrun": true
+  },
+  "rows": [
+    {
+      "scenario": "X1S.c8-sustained",
+      "protocol": "json-pipeline",
+      "arm": "C",
+      "round": 1,
+      "tm10": 10.0,
+      "n_timed": 4000
+    }
+  ]
+}
