@@ -283,7 +283,8 @@ def main(argv=None):
     rc, _out, err = git(clone, "checkout", "-q", commit)
     if rc != 0:
         raise SystemExit("git checkout %s failed: %s" % (commit, err.strip()[:400]))
-    clone_root = clone / "rev11"
+    clone_root = clone / "docs" / "performance-review" / \
+        "2026-11-06-r84-local-lease-revocation-decisive" / "rev11"
     clone_legs = clone_root / "legs"
     now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     leg_dir = synthetic_leg(clone_legs, stamp, now)
@@ -296,7 +297,8 @@ def main(argv=None):
     # (5) negative control: reproduce revision 10's defect verbatim
     bad = scratch / "repo-bad"
     shutil.copytree(clone, bad, symlinks=True)
-    bad_root = bad / "rev11"
+    bad_root = bad / "docs" / "performance-review" / \
+        "2026-11-06-r84-local-lease-revocation-decisive" / "rev11"
     bad_txt = bad_root / "freeze.txt"
     payload = bad_txt.read_text(encoding="utf-8")
     marker = "freeze_tag_object=absent\n"
