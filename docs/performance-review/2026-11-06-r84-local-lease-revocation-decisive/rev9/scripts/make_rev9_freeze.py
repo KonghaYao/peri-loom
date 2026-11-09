@@ -444,10 +444,12 @@ def main():
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = sorted(d for d in dirnames if d != "__pycache__")
         for fn in sorted(filenames):
-            if fn in ("MANIFEST.sha256",):
-                continue
             p = os.path.join(dirpath, fn)
             rel = os.path.relpath(p, ROOT)
+            # skip only the package manifest itself; the nested prior-epoch manifest IS part
+            # of the package and must be listed
+            if rel == "MANIFEST.sha256":
+                continue
             entries.append((sha_file(p), rel))
     entries.sort(key=lambda t: t[1])
     open(os.path.join(ROOT, "MANIFEST.sha256"), "w", encoding="utf-8").write(
