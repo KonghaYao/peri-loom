@@ -1,0 +1,191 @@
+{
+  "gate": "Gate 0-ENTRY",
+  "status": "PASS",
+  "is_a_measurement_leg": false,
+  "consumes_rerun_budget": false,
+  "does_not_remeasure_the_platform": true,
+  "attribution_quoted_from": [
+    "rev8 stageB-fail-analysis/corrigendum-1.md COR-1 / COR-2 / NEW-1",
+    "rev8 stageB-fail-analysis/drop-entry-verification.md P1-P8",
+    "rev8 deviations.md D-19"
+  ],
+  "what_it_proves": [
+    "driver 的 batch 分类不再覆盖 step 级 error_code（quota_exceeded 归 void）",
+    "entry 计数能区分「替换为 error entry」与「删除」",
+    "两个独立实现（check.py / second_impl.py）逐项相等",
+    "未解释的记账不符（error=0）一律 fail，不因 Branch B 免责"
+  ],
+  "what_it_does_not_prove": [
+    "不重新测量平台；不证明真实栈上不会再出现新的丢 entry 机制",
+    "模板来自 revision 8 的字节反解与 wire 语法，不是新抓的 body（NEW-3）"
+  ],
+  "cases": 14,
+  "mismatches": [],
+  "detail": [
+    {
+      "case": "clean_20_execute_1_close",
+      "expected": {
+        "execute": 20,
+        "close": 1,
+        "error": 0
+      },
+      "check_py": {
+        "execute": 20,
+        "close": 1,
+        "error": 0,
+        "total": 21
+      },
+      "second_impl": {
+        "execute": 20,
+        "close": 1,
+        "error": 0,
+        "total": 21
+      },
+      "agree": true,
+      "ok": true
+    },
+    {
+      "case": "one_replacement_error_entry",
+      "expected": {
+        "execute": 19,
+        "close": 1,
+        "error": 1
+      },
+      "check_py": {
+        "execute": 19,
+        "close": 1,
+        "error": 1,
+        "total": 21
+      },
+      "second_impl": {
+        "execute": 19,
+        "close": 1,
+        "error": 1,
+        "total": 21
+      },
+      "agree": true,
+      "ok": true
+    },
+    {
+      "case": "two_replacements_error_entries",
+      "expected": {
+        "execute": 18,
+        "close": 1,
+        "error": 2
+      },
+      "check_py": {
+        "execute": 18,
+        "close": 1,
+        "error": 2,
+        "total": 21
+      },
+      "second_impl": {
+        "execute": 18,
+        "close": 1,
+        "error": 2,
+        "total": 21
+      },
+      "agree": true,
+      "ok": true
+    },
+    {
+      "case": "one_entry_deleted",
+      "expected": {
+        "execute": 19,
+        "close": 1,
+        "error": 0
+      },
+      "check_py": {
+        "execute": 19,
+        "close": 1,
+        "error": 0,
+        "total": 20
+      },
+      "second_impl": {
+        "execute": 19,
+        "close": 1,
+        "error": 0,
+        "total": 20
+      },
+      "agree": true,
+      "ok": true
+    },
+    {
+      "case": "healthy_sample",
+      "expected": "ok",
+      "actual": "ok",
+      "problems": [],
+      "ok": true
+    },
+    {
+      "case": "quota_step_error_classified_void",
+      "expected": "skip",
+      "actual": "skip",
+      "problems": [],
+      "ok": true
+    },
+    {
+      "case": "replaced_by_error_entry_signature",
+      "expected": "platform",
+      "actual": "platform",
+      "problems": [
+        "error 1 != 0",
+        "execute 19 != request_entries 21 - close 1"
+      ],
+      "ok": true
+    },
+    {
+      "case": "deleted_entry_without_signature",
+      "expected": "fail",
+      "actual": "fail",
+      "problems": [
+        "execute 19 != request_entries 21 - close 1"
+      ],
+      "ok": true
+    },
+    {
+      "case": "extra_entry",
+      "expected": "fail",
+      "actual": "fail",
+      "problems": [
+        "execute 21 != request_entries 21 - close 1"
+      ],
+      "ok": true
+    },
+    {
+      "case": "missing_close",
+      "expected": "fail",
+      "actual": "fail",
+      "problems": [
+        "close 0 != 1",
+        "execute 20 != request_entries 21 - close 0"
+      ],
+      "ok": true
+    },
+    {
+      "case": "legacy_ok",
+      "expected": "good",
+      "actual": "good",
+      "ok": true
+    },
+    {
+      "case": "legacy_quota_visible",
+      "expected": "void",
+      "actual": "void",
+      "ok": true
+    },
+    {
+      "case": "legacy_row_count_mismatch",
+      "expected": "fail",
+      "actual": "fail",
+      "ok": true
+    },
+    {
+      "case": "legacy_429",
+      "expected": "void",
+      "actual": "void",
+      "ok": true
+    }
+  ],
+  "records_dir": "records/"
+}

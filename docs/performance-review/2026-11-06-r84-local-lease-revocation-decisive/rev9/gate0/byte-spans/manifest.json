@@ -1,0 +1,125 @@
+{
+  "gate": "Gate 0-BYTE",
+  "status": "PASS",
+  "is_a_measurement_leg": false,
+  "mask_spec_id": "r84-v9-mask-1",
+  "closed_set": {
+    "json": [
+      "query_duration_ms",
+      "last_insert_rowid",
+      "baton"
+    ],
+    "protobuf": [
+      4,
+      8
+    ]
+  },
+  "what_it_proves": [
+    "掩码键集合是闭集，且发现式检查（5 次重复的差异）与声明集合一致",
+    "掩码器的 span 与独立结构扫描逐项相等（键、顺序、计数）",
+    "负向控制：非掩码字节变化必须改变掩码后 sha",
+    "正向控制：只有 query_duration_ms 变化时掩码后 sha 不变",
+    "字符串感知：字符串值里的同名文本不被掩码",
+    "protobuf：只重写 field 8 / field 4 的值字节，未知字段不受影响"
+  ],
+  "what_it_does_not_prove": [
+    "合成夹具不等于真实 body（NEW-3：revision 8 未保存响应体）",
+    "真实栈的 span 计数由 G5.7 在 campaign 期间逐样本核验"
+  ],
+  "cases": 8,
+  "mismatches": [],
+  "detail": [
+    {
+      "case": "5 repeats differ only in masked keys",
+      "expected": "one masked sha; identical key multiset {baton, query_duration_ms}",
+      "actual": {
+        "masked_shas": [
+          "620b612478f23178b0781bb9387b2665de7fd405c193a8623d781123324c3cb3"
+        ],
+        "distinct": 1,
+        "key_counts": [
+          "baton",
+          "query_duration_ms",
+          "query_duration_ms"
+        ]
+      },
+      "ok": true,
+      "spans_first": [
+        [
+          "baton",
+          9,
+          21
+        ],
+        [
+          "query_duration_ms",
+          247,
+          3
+        ]
+      ]
+    },
+    {
+      "case": "masker spans == independent structural scan (5 bodies)",
+      "expected": "0 mismatches",
+      "actual": {
+        "mismatches": []
+      },
+      "ok": true
+    },
+    {
+      "case": "negative control: row value 1 -> 2",
+      "expected": "masked sha changes",
+      "actual": {
+        "same": false
+      },
+      "ok": true
+    },
+    {
+      "case": "negative control: column name c -> d",
+      "expected": "masked sha changes",
+      "actual": {
+        "same": false
+      },
+      "ok": true
+    },
+    {
+      "case": "positive control: only query_duration_ms changes",
+      "expected": "masked sha identical",
+      "actual": {
+        "same": true
+      },
+      "ok": true
+    },
+    {
+      "case": "string awareness: key name inside a string value",
+      "expected": "1 span (query_duration_ms) + 1 span (baton) = 2",
+      "actual": {
+        "span_count": 2,
+        "keys": [
+          "query_duration_ms",
+          "baton"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "case": "protobuf: field 8 + field 4 masked; tag and length preserved",
+      "expected": "same masked sha, 2 spans, both impls agree",
+      "actual": {
+        "same": true,
+        "spans": 2,
+        "second": 2,
+        "sha_equal": true
+      },
+      "ok": true
+    },
+    {
+      "case": "protobuf: an unknown field is NOT masked (must change the sha)",
+      "expected": "masked sha differs",
+      "actual": {
+        "same": false
+      },
+      "ok": true
+    }
+  ],
+  "records_dir": "records/"
+}

@@ -1,0 +1,9 @@
+-- crosscheck vs second_impl.py --
+PASS       X1       linear percentile identical on 8 fixtures x 7 quantiles
+PASS       X2       10% trimmed mean identical on 8 fixtures (incl. the 240-sample B1 shape) and on every n in 1..2000 (trim cut floor(0.10*n) == n*10//100)
+PASS       X3       leg-cluster bootstrap CI identical on a 4x60 synthetic fixture ([0.930693, 1.163464], 2000 iters, seed 20261108)
+PASS       X5       JSON closed-set mask, span order and entry counts identical on 10 bodies (41 masked spans total)
+PASS       X6       pipeline entry counts (execute/close/error) identical on 10 bodies
+PASS       X7       protobuf field-8 fixed64 / field-4 varint mask identical on 3 wire cases (tag and length bytes preserved)
+PASS       X4       both implementations reproduce the legacy R83 p95 and B1 tm10 CI values on the real R83 legs
+VERDICT: PASS

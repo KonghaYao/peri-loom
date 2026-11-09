@@ -1,0 +1,15 @@
+PASS M01 non-masked byte changed -> detection                   expected=CHANGED            actual=CHANGED              [row value 1 -> 2]
+PASS M02 only query_duration_ms changed -> masked sha identical expected=SAME               actual=SAME                 [1.234 -> 9.876, span 2]
+PASS M03 one execute entry dropped                              expected=fail               actual=fail               
+PASS M04 one execute entry added                                expected=fail               actual=fail               
+PASS M05 error-entry signature on the B1 slot -> platform       expected=platform           actual=platform           
+PASS M06 unexplained mismatch (no error entry) stays fail       expected=fail               actual=fail               
+PASS M07 B1 legs_order back to 4 elements -> G2.3/G2.4 fail     expected=FAIL               actual=FAIL               
+PASS M08 top-level -rerun1 directory present                    expected=FAIL               actual=FAIL               
+PASS M09 void/attempt-0 + accepted root -> G6.14 PASS           expected=PASS               actual=PASS               
+PASS M10 void/attempt-0 sha mismatch -> G6.14 FAIL              expected=FAIL               actual=FAIL               
+PASS M11 duplicate LEDGER leg_id -> G6.8 FAIL                   expected=FAIL               actual=FAIL               
+PASS M12 r84-leg: matches rule_8, r84-void: does not            expected=PASS               actual=PASS               
+PASS M13 NP-PLATFORM -> NOT_PROVEN and merge_allowed false      expected=NOT_PROVEN/False   actual=NOT_PROVEN/False     [reasons=['NP-PLATFORM']]
+MUTATION-MATRIX-V9: 13 case(s), 0 mismatch(es)
+VERDICT: PASS
