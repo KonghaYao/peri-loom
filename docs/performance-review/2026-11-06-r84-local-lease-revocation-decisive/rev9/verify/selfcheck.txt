@@ -29,6 +29,6 @@ PASS  S5.2 design document archived byte-identically
 == S6  the 35 revision-8 leg directories ==
 PASS  S6.1 census: 35 declared, 35 on disk, identical name sets
 PASS  S6.2 every raw.jsonl sha256 still matches the freeze-time census (35/35)
-PASS  S6.3 git status --porcelain: 36 untracked entries at self-check time
+PASS  S6.3 git status --porcelain: 35 untracked entries at self-check time
 
 OVERALL: PASS

@@ -64,7 +64,7 @@ PASS       A26      entry 不变量的期望值必须与 B1 的 20 连发 + 1 cl
 PASS       A27      byte_invariant 的掩码键集合是闭集，且每个 gated 场景都有条目
 PASS       A28      reason_priority 必须是全序且含全部 8 个 NP 标签；gate_reason_closure 必须落在其中
 -- data-dependent checks --
-SKIP      G2..G6  no leg directories under rev9/legs
+SKIP      G2..G6  no leg directories under legs
 STATUS: NO_LEGS
 GATES: (skipped: no legs)
 VERDICT: NOT_PROVEN(NP-NOT-RUN)
