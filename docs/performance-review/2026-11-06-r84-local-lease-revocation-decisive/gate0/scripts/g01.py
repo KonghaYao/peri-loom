@@ -18,8 +18,8 @@ sys.path.insert(0, '/private/tmp/r84-construction/wt/docs/performance-review/202
 import g0lib as L  # noqa: E402
 
 LABEL = "s1-f8b"
-RUN = pathlib.Path("/private/tmp/r84-stageA-exec/runs/g0-s1-f8b")
-DIAG = pathlib.Path("/private/tmp/r84-stageA-exec/g0/diag-s1h-b")
+RUN = L.RUNS / "g0-s1-f8b"
+DIAG = L.WORK / "diag-s1h-b"
 PORT = 25084
 INTERVAL_MS = 1000
 WINDOW_SECONDS = 30.5

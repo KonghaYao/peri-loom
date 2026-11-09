@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import sys
 
@@ -11,6 +12,24 @@ import g0lib as L  # noqa: E402
 
 D = L.D
 RAW = L.RAW
+RERUN_DIR = D / "gate0" / "rerun1"
+
+
+def rerun_metadata() -> dict | None:
+    """rerun1 的 epoch 元数据（由 gate0/rerun1/manifest.json 提供）。
+
+    只做聚合，不产生任何测量值：本文件仍是 gate0-results.json 的唯一生成器。
+    """
+    path = RERUN_DIR / "manifest.json"
+    if not path.exists():
+        return None
+    manifest = json.loads(path.read_text())
+    return {"epoch": manifest.get("epoch", "rerun1"),
+            "supersedes": manifest.get("supersedes"),
+            "order": manifest.get("order"),
+            "precommit_commit": manifest.get("precommit_commit"),
+            "construction_commit": manifest.get("construction_commit"),
+            "x1_history": manifest.get("x1_history")}
 s1 = json.loads((RAW / "g0-1-g0-2-g0-6f-g0-8-s1-eval.json").read_text())
 g1, g2, g6f, g8 = s1["G0-1"], s1["G0-2"], s1["G0-6_F"], s1["G0-8"]
 g6 = json.loads((RAW / "g0-6-eval.json").read_text())
@@ -281,7 +300,7 @@ results.append(result("G0-6", [
                   for name in ("owned-proof", "audit", "state", "cache-a", "cache-b"))),
 ], ["gate0/raw/g0-6-s6-arm-c.json", "gate0/raw/g0-1-s1-arm-f.json", "gate0/raw/g0-6-eval.json",
     "gate0/raw/g0-6-dir-inventory.json"],
-   deviation="backend 对象数 F=%d / C=%d（Δ%d，Δbytes=%d B）。两者是独立 seed 的"
+   deviation="[D-10] backend 对象数 F=%d / C=%d（Δ%d，Δbytes=%d B）。两者是独立 seed 的"
              "内容寻址本地对象库，名字与数量不能跨 run 比较；F/C 的逻辑写入量（audit %d 条、"
              "journal appends %d）完全相同，且 F 只多 1 次 renew（%.1f s vs %.1f s 窗口）。"
              "该差异不作为复核写入的证据，也不能据此证明无写入；冻结断言针对 worker 侧 state/audit "
@@ -359,19 +378,25 @@ x1_assertions = [
                  x1v["idle_gap"]["calibration"], x1v["idle_gap"]["concurrency"]),
               x1v["idle_gap"]["pass"]),
 ]
-superseded = json.loads((D / "legs" / "_gate0-x1-attempt2-repeat-fail" / "eval-g0-x1.json").read_text())
-sup = superseded["verdict"]["repeat"]
+history_path = RERUN_DIR / "x1_history.json"
+history = json.loads(history_path.read_text()) if history_path.exists() else {}
+attempt2 = (history.get("attempt2_repeat_fail") or {})
+phase_a_adopted = (history.get("phase_a_adopted") or {})
+history_code = history.get("deviation_code", "D-02")
 results.append(result("Gate 0-X1", x1_assertions, x1_evidence,
-    deviation=("第一次合格装载（attempt 2）的两次运行未通过 repeat：tp1=%.1f / tp2=%.1f qps、"
-               "abs(ln)=%.4f>%.4f；按冻结文本保留数据（`legs/_gate0-x1-attempt2-repeat-fail/`）"
-               "并使用 1 次允许的重跑（上限 2 次；`on_failure` 允许重跑、禁止重跑到通过），"
-               "重跑对通过 repeat（abs(ln)=%.4f）。更早的 attempt 1 因平台未设 "
+    deviation=("[%s] 第一次合格装载（attempt 2）的两次运行未通过 repeat：tp1=%.1f / tp2=%.1f qps、"
+               "abs(ln)=%.4f（判据本体见 criteria.json 的 gate0_x1_instrument）；按冻结文本保留数据"
+               "（`legs/_gate0-x1-attempt2-repeat-fail/`）并使用一次允许的重跑。更早的 attempt 1 因平台未设 "
                "PERI_HRANA_EXPERIMENTAL=1 全部 404，未构成测量，原始产物保留在 "
-               "`legs/_gate0-x1-attempt1-404/`。"
-               % (sup["tp1"], sup["tp2"], sup["abs_ln_ratio"], sup["ceiling"],
-                  x1v["repeat"]["abs_ln_ratio"]))))
+               "`legs/_gate0-x1-attempt1-404/`。rerun1 的采纳对 abs(ln)=%.4f；phase A 的采纳对"
+               "（abs(ln)=%.4f）完整保存在 `gate0/superseded-phaseA/raw/g0-x1-eval.json`。"
+               "X1 预算按最严口径 2/2 用尽，不再有第三次。"
+               % (history_code, attempt2.get("tp1", float("nan")), attempt2.get("tp2", float("nan")),
+                  attempt2.get("abs_ln_ratio", float("nan")), x1v["repeat"]["abs_ln_ratio"],
+                  phase_a_adopted.get("abs_ln_ratio", float("nan"))))))
 
 document = {"round": "r84", "kind": "gate0", "generated_utc": L.now_utc(),
+            "rerun": rerun_metadata(),
             "frozen_at": None,
             "freeze_note": "freeze_commit 记录在同目录 freeze.txt 的『判据冻结』段",
             "candidate": "e5607b143ec2101628c7972a680a6362c9869965",
@@ -444,8 +469,10 @@ lines += ["", "## 环境与端口", "",
           "- 端口：%s。" % "、".join(
               ["25084（G0-1/G0-2/G0-6-F/G0-8）", "25085（G0-2 A 臂）", "25087（G0-3）",
                "25088（G0-4）", "25090（G0-5 C0）", "25092（G0-5 B0）", "25093（G0-6 C 臂）",
-               "25086/25089/25091/25094–25098（G0-7 单独 worker）", "25099+25084（Gate 0-X1 两次运行）"]),
-          "- run 目录：`/private/tmp/r84-stageA-exec/runs/g0-*`，每个栈一个全新目录，全部保留。",
+               "25086/25089/25091/25094–25098（G0-7 单独 worker）",
+               "%s（Gate 0-X1 两次运行）" % "+".join(
+                   str(part) for part in os.environ.get("R84_G0_X1_PORTS", "25099,25084").split(","))]),
+          "- run 目录：`%s/g0-*`，每个栈一个全新目录，全部保留。" % L.RUNS,
           "- 观测开关只在 Gate 0 开启；所有 Gate 0 栈以 SIGTERM 干净停止。",
           "",
           "状态词只有 PASS/FAIL；本文件由 `gate0/scripts/build_results.py` 从原始记录生成。"]

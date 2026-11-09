@@ -1,0 +1,35 @@
+{
+  "probe": "Gate 0-X1",
+  "epoch": "rerun1",
+  "deviation_code": "D-02",
+  "note": "本条只登记 X1 的历史与预算，不复述判据本体（见 criteria.json 的 performance.gate0_x1_instrument）；数值来自历史产物文件本身。",
+  "attempt1_404": {
+    "reason": "platform 未设 PERI_HRANA_EXPERIMENTAL=1，全部请求 404，未构成测量",
+    "evidence": "legs/_gate0-x1-attempt1-404/"
+  },
+  "attempt2_repeat_fail": {
+    "tp1": 1319.3999416398894,
+    "tp2": 1111.9190693430307,
+    "ratio": 1.1865970986714414,
+    "abs_ln_ratio": 0.1710896297622561,
+    "pass": false,
+    "evidence": "legs/_gate0-x1-attempt2-repeat-fail/eval-g0-x1.json"
+  },
+  "phase_a_adopted": {
+    "tp1": 1292.1405442372413,
+    "tp2": 1218.8632795582052,
+    "ratio": 1.0601193471884693,
+    "abs_ln_ratio": 0.058381493473242715,
+    "pass": true,
+    "evidence": "gate0/superseded-phaseA/raw/g0-x1-eval.json",
+    "legs": [
+      "legs/_gate0-x1-superseded-phaseA-run1/",
+      "legs/_gate0-x1-superseded-phaseA-run2/"
+    ]
+  },
+  "rerun1": {
+    "note": "rerun1 的采纳对写 canonical 路径 legs/_gate0-x1-run{1,2}/；数值见 gate0/raw/g0-x1-eval.json",
+    "retry_budget": "2/2 used (attempt2-repeat-fail=1, rerun1=2); 不再有第三次",
+    "ports": [25099, 25084]
+  }
+}

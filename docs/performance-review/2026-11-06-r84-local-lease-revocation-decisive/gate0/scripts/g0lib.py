@@ -21,16 +21,21 @@ import urllib.error
 import urllib.request
 import uuid
 
-D = pathlib.Path("/private/tmp/r84-construction/wt/docs/performance-review/"
-                 "2026-11-06-r84-local-lease-revocation-decisive")
-RAW = D / "gate0" / "raw"
-BIN = pathlib.Path("/private/tmp/r84-stageA-exec/bin")
-DEV_PY = pathlib.Path("/private/tmp/r84-stageA-exec/src/cand/prototypes/v1/platform/dev.py")
+D = pathlib.Path(os.environ.get(
+    "R84_G0_D", "/private/tmp/r84-construction/wt/docs/performance-review/"
+                "2026-11-06-r84-local-lease-revocation-decisive"))
+RAW = pathlib.Path(os.environ.get("R84_G0_RAW", str(D / "gate0" / "raw")))
+BIN = pathlib.Path(os.environ.get("R84_G0_BIN", "/private/tmp/r84-stageA-exec/bin"))
+DEV_PY = pathlib.Path(os.environ.get(
+    "R84_G0_DEV_PY", "/private/tmp/r84-stageA-exec/src/cand/prototypes/v1/platform/dev.py"))
 SEED = pathlib.Path("/private/tmp/r84-construction/wt/scripts/perf-reliability/issue28/"
                     "fixture.py").parent / "run.py"
 SEED_FIXTURE = pathlib.Path("/private/tmp/r84-construction/wt/docs/performance-review/"
                             "2026-11-04-r56-cursor-page-pipeline/fixture/seed_fixture.py")
-WORK = pathlib.Path("/private/tmp/r84-stageA-exec/g0")
+WORK = pathlib.Path(os.environ.get("R84_G0_WORK", "/private/tmp/r84-stageA-exec/g0"))
+# rerun1 用新的 run 根目录（launcher 的 dirty-marker 语义拒绝复用旧目录）；
+# 不设环境变量时仍落在阶段 A 的 runs 目录，行为与阶段 A 完全一致。
+RUNS = pathlib.Path(os.environ.get("R84_G0_RUNS", "/private/tmp/r84-stageA-exec/runs"))
 
 SUMMARY_RE = re.compile(
     r"NATIVE_LEASE_REVALIDATE pass=(\d+) interval_ms=(\d+) polled=(\d+) skipped=(\d+) "

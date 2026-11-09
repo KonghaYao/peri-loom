@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import pathlib
 import statistics
 import subprocess
@@ -31,7 +32,7 @@ import g0lib as L  # noqa: E402
 DRIVER = (L.WORK.parents[1] / "r84-construction/wt/docs/performance-review/"
           "2026-11-05-r72-deferred-close-default-ab/sustained_c8_driver.py")
 LEGS = L.D / "legs"
-PORTS = (25099, 25084)          # run1 / run2, both inside the Gate 0 block 25084-25099
+PORTS = tuple(int(part) for part in os.environ.get("R84_G0_X1_PORTS", "25099,25084").split(","))
 STALL_MAX = 0.35
 REPEAT_MAX = 0.10
 IDLE_GAP_MAX = 5.0
@@ -40,7 +41,7 @@ SLOW_FACTOR = 4.0
 
 def run_once(index: int) -> dict:
     label = "g0-x1-run%d" % index
-    run_dir = L.WORK.parent / "runs" / label
+    run_dir = L.RUNS / label
     diag = L.WORK / ("diag-%s" % label)
     out_dir = LEGS / ("_gate0-x1-run%d" % index)
     diag.mkdir(parents=True, exist_ok=True)

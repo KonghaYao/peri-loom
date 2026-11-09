@@ -18,7 +18,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import g0lib as L  # noqa: E402
 
 LABEL = "g07-post"
-RUN = L.WORK.parent / "runs" / "g0-s7-post"
+RUN = L.RUNS / "g0-s7-post"
 PORT = 25084
 F1 = [{"type": "execute", "sql": "SELECT 1", "want_rows": True}, {"type": "close"}]
 

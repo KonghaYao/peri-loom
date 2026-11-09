@@ -23,8 +23,8 @@ DATABASE = {"namespace": {"tenant": "local_default", "database": "demo"}, "branc
 
 
 def run_arm(label, port, run_name, worker, env_extra, use_diag, with_revoke):
-    run = pathlib.Path("/private/tmp/r84-stageA-exec/runs/%s" % run_name)
-    diag = pathlib.Path("/private/tmp/r84-stageA-exec/g0/diag-%s" % run_name)
+    run = L.RUNS / run_name
+    diag = L.WORK / ("diag-%s" % run_name)
     diag.mkdir(parents=True, exist_ok=True)
     diag.chmod(0o700)
     record = {"label": label, "run_dir": str(run), "port": port,
@@ -126,14 +126,14 @@ if _only in ("all", "A"):
                      "PERI_LEASE_REVALIDATE_INTERVAL_MS": "0",
                      "PERI_HRANA_EXPERIMENTAL": "1",
                      "PERI_NATIVE_GATE_TRACE": "1", "PERI_DIAG_SLOW": "1",
-                     "PERI_DIAG_DIR": "/private/tmp/r84-stageA-exec/g0/diag-g0-s2-a",
+                     "PERI_DIAG_DIR": str(L.WORK / "diag-g0-s2-a"),
                      "PERI_DIAG_RPC_LINK": "1"}, True, False)
 if _only in ("all", "C0"):
     arms["C0"] = run_arm("g05-c0d", 25090, "g0-s5-c0d", L.BIN / "peri-loom-cand",
                      {"PERI_LEASE_REVALIDATE_INTERVAL_MS": "0",
                       "PERI_HRANA_EXPERIMENTAL": "1",
                       "PERI_NATIVE_GATE_TRACE": "1", "PERI_DIAG_SLOW": "1",
-                      "PERI_DIAG_DIR": "/private/tmp/r84-stageA-exec/g0/diag-g0-s5-c0d",
+                      "PERI_DIAG_DIR": str(L.WORK / "diag-g0-s5-c0d"),
                       "PERI_DIAG_RPC_LINK": "1"}, True, True)
 if _only in ("all", "B0"):
     arms["B0"] = run_arm("g05-b0b", 25092, "g0-s5-b0b", L.BIN / "peri-loom-base",

@@ -17,7 +17,7 @@ import time
 sys.path.insert(0, '/private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/gate0/scripts')
 import g0lib as L  # noqa: E402
 
-WORK = pathlib.Path("/private/tmp/r84-stageA-exec/g0/g7")
+WORK = L.WORK / "g7"
 WORK.mkdir(parents=True, exist_ok=True)
 
 BASE_ENV = {

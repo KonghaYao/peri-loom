@@ -23,7 +23,7 @@ sys.path.insert(0, '/private/tmp/r84-construction/wt/docs/performance-review/202
 import g0lib as L  # noqa: E402
 
 LABEL = "g03d"
-RUN = pathlib.Path("/private/tmp/r84-stageA-exec/runs/g0-s3d")
+RUN = L.RUNS / "g0-s3d"
 PORT = 25087
 DB1 = {"namespace": {"tenant": "local_default", "database": "demo"}, "branch": "main"}
 DB2 = {"namespace": {"tenant": "local_default", "database": "second"}, "branch": "main"}
@@ -31,11 +31,11 @@ DB2 = {"namespace": {"tenant": "local_default", "database": "second"}, "branch":
 result = {"id": "G0-3", "started_utc": L.now_utc(), "run_dir": str(RUN), "port": PORT,
           "interval_ms": 50, "database_primary": DB1, "database_secondary": DB2}
 
-stack = L.Stack(LABEL, RUN, PORT, pathlib.Path("/private/tmp/r84-stageA-exec/g0/diag-g03d"),
+stack = L.Stack(LABEL, RUN, PORT, L.WORK / "diag-g03d",
                 L.BIN / "peri-loom-cand",
                 {"PERI_LEASE_REVALIDATE_INTERVAL_MS": "50",
                  "PERI_NATIVE_GATE_TRACE": "1", "PERI_HRANA_EXPERIMENTAL": "1"})
-pathlib.Path("/private/tmp/r84-stageA-exec/g0/diag-g03d").mkdir(parents=True, exist_ok=True)
+(L.WORK / "diag-g03d").mkdir(parents=True, exist_ok=True)
 if not stack.launch():
     L.write_json(L.RAW / "g0-3-failure.json", {"launch": stack.document.get("launch")})
     print("STACK_FAILED")
