@@ -183,7 +183,8 @@ def main() -> int:
         raise SystemExit("unsupported scenario/protocol: %s %s" % (scenario, protocol))
     samples = SAMPLES[(scenario, protocol)]
     harness_scenario = HARNESS_ALIAS.get(scenario, scenario)
-    slug = "%s-%s-%s-r%d-%d" % (scenario.split(".")[0].lower(), protocol, arm,
+    # rule_8 pins leg_id to [a-z0-9-]; the arm lives in meta.json, not in the case of the id.
+    slug = "%s-%s-%s-r%d-%d" % (scenario.split(".")[0].lower(), protocol.lower(), arm.lower(),
                                 arguments.round, arguments.leg_index)
     if arguments.rerun_index:
         slug += "-rerun%d" % arguments.rerun_index

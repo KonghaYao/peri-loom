@@ -58,8 +58,8 @@ def read_plan() -> list[dict]:
 
 
 def slug(row: dict) -> str:
-    base = "%s-%s-%s-r%d-%d" % (row["scenario"].split(".")[0].lower(), row["protocol"],
-                                row["arm"], row["round"], row["index"])
+    base = "%s-%s-%s-r%d-%d" % (row["scenario"].split(".")[0].lower(), row["protocol"].lower(),
+                                row["arm"].lower(), row["round"], row["index"])
     return base + ("-rerun%d" % row["rerun_index"] if row["rerun_index"] else "")
 
 
