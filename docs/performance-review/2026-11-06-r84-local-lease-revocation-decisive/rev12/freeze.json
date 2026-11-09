@@ -7,9 +7,9 @@
   "epoch": "r84-rev12",
   "identity_frame": "package",
   "directory": "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev12",
-  "frozen_at_utc": "2026-11-09T15:56:28Z",
-  "freeze_commit": "a39dfab5a6d2aa43f85c1b288a994eaf07054151",
-  "package_commit": "85eeddd71c584c22b86167b3671c5c98168b9a7d",
+  "frozen_at_utc": "2026-11-09T15:57:24Z",
+  "freeze_commit": "84d0ae4b4063c6fdc2caa4116552904f25f9c883",
+  "package_commit": null,
   "freeze_tag_object": "absent",
   "frozen_before_any_leg_of_epoch": true,
   "frozen_before_any_r84_leg": false,
@@ -19,9 +19,9 @@
   "r84_rev12_measurement_legs_in_repo": 0,
   "identity_model": {
     "model": "content_commit + package_commit (no git tag)",
-    "content_commit": "a39dfab5a6d2aa43f85c1b288a994eaf07054151",
-    "package_commit": "85eeddd71c584c22b86167b3671c5c98168b9a7d",
-    "freeze_tree": "fe96bf1662ea1a2a6ff40c321c2b24e03ead2f66",
+    "content_commit": "84d0ae4b4063c6fdc2caa4116552904f25f9c883",
+    "package_commit": null,
+    "freeze_tree": "1bfdb29a2c36c830bad568032245f741a58c2b00",
     "rule": "content_commit holds every frozen file except freeze.json, freeze.txt and MANIFEST.sha256; package_commit adds exactly those three",
     "self_check": "git diff --name-only content_commit..package_commit == the three paths",
     "freeze_tag_object": "absent"
@@ -29,13 +29,13 @@
   "identity": {
     "pins": {
       "path": "checks/check-pins.json",
-      "sha256": "0bc615c95495a0b1a20a7b879f6ca8e8e81c11334632ae59df69b8305060ad00",
+      "sha256": "37baa1ebe7bf979f597a3805a4e285cdebf31caffff628cecb994e83dc5be40a",
       "lines": 555,
       "bytes": 18385
     },
     "manifest": {
       "path": "MANIFEST.sha256",
-      "sha256": "20031dd757b44ef340ffd80e401e6e6c66490916e92c1ee53ba9f911dcf66cfb"
+      "sha256": "e3766f3ab3216834f76f400bac883912973a943f9d1a6c3e4bba91428c967ac2"
     },
     "package_commit_note": "package_commit 是**加入这三个身份文件**的提交；由于提交无法包含自身的 sha，freeze.json 随后在 finalize 提交里把该值写回并把 freeze.txt/MANIFEST 一并重算——finalize 提交的 sha 只记录在它的提交信息里。git diff --name-only content_commit..package_commit 仍然恰好是这三个路径。",
     "manifest_excludes": [
