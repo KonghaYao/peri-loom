@@ -262,6 +262,15 @@ def stage_package(args):
         "identity": {
             "pins": {"path": "checks/check-pins.json", **pins_ident},
             "manifest": {"path": "MANIFEST.sha256", "sha256": args.manifest_sha256},
+            "package_commit_note": (
+                "package_commit 是**加入这三个身份文件**的提交；由于提交无法包含自身的 "
+                "sha，freeze.json 随后在 finalize 提交里把该值写回并把 freeze.txt/MANIFEST "
+                "一并重算——finalize 提交的 sha 只记录在它的提交信息里。"
+                "git diff --name-only content_commit..package_commit 仍然恰好是这三个路径。"
+            ),
+            "manifest_excludes": ["MANIFEST.sha256", "freeze.json"],
+            "manifest_excludes_reason": "freeze.json records the manifest's sha256, so the "
+                                        "manifest cannot list freeze.json without a fixed point",
         },
         "supersedes": {
             "revision": 9,
@@ -283,6 +292,16 @@ def stage_package(args):
              "manifest_sha256": args.prior_rev9_manifest_sha256,
              "verdict": "none (round-r84-rev9-verdict.md: NO_VERDICT, blockers A-E)"},
         ],
+        "inputs": {
+            "r83_criteria": {
+                "path": "/private/tmp/r83-construction/wt/docs/performance-review/"
+                        "2026-11-08-r83-local-lease-revocation-decisive/criteria.json",
+                "sha256": "9e88918e137409861d82f34b76c44ce69abea7cec37741b813ff080fb5806af3",
+                "lines": 6319,
+                "bytes": 356075,
+                "role": "base tree every appendix-C op resolves against (G1.4/G1.6)",
+            }
+        },
         "merged_criteria": {
             "sha256": criteria_ident["sha256"],
             "lines": criteria_ident["lines"],
@@ -453,8 +472,9 @@ def render_freeze_txt(freeze, pins, freeze_ident):
     lines += [
         "%-44s sha256=%s lines=%d bytes=%d   append_only=true baseline_bytes=0"
         % ("legs/LEDGER.jsonl", APPEND_ONLY["legs/LEDGER.jsonl"]["baseline_sha256"], 0, 0),
-        "%-44s sha256=%s lines=%d bytes=%d"
-        % ("freeze.json", freeze_ident["sha256"], freeze_ident["lines"], freeze_ident["bytes"]),
+        "# freeze.json 不在此列：本文件被 MANIFEST 收录，而 freeze.json 记录 MANIFEST 的 sha，",
+        "# 三者若互相钉住就没有不动点。freeze.json 的身份由 package commit 本身与 MANIFEST 覆盖。",
+        "# freeze.json 的身份见 package commit 与 MANIFEST（本文件不复述它的 sha，否则三者成环）",
         "",
         "--- 40 个阈值（逐值与 revision 9 相同）---",
     ]
@@ -498,7 +518,9 @@ def render_freeze_txt(freeze, pins, freeze_ident):
 def stage_manifest(args):
     paths = []
     for rel in walk("."):
-        if rel in ("MANIFEST.sha256",):
+        # freeze.json records this manifest's sha256, so it cannot be one of its own rows:
+        # the two identity files are covered by the commit itself and by selfcheck's S2/S3.
+        if rel in ("MANIFEST.sha256", "freeze.json"):
             continue
         if rel.startswith("legs/") and os.path.basename(rel) not in (
                 "plan.txt", "drivers.sha256", "LEDGER.jsonl") and "/_" not in rel:
@@ -507,8 +529,10 @@ def stage_manifest(args):
             continue
         paths.append(rel)
     lines = ["# r84 revision 10 package manifest",
-             "# covers every frozen file except MANIFEST.sha256 itself, the append-only",
-             "# legs/LEDGER.jsonl and the legs/<leg_id>/** evidence directories",
+             "# covers every frozen file except MANIFEST.sha256 itself and freeze.json",
+             "# (freeze.json records this file's sha256, so it cannot be one of its own rows;",
+             "#  the identity pair is covered by the commit and by selfcheck S2/S3),",
+             "# the append-only legs/LEDGER.jsonl and the legs/<leg_id>/** evidence dirs",
              "# format: sha256  lines  bytes  path"]
     for rel in sorted(paths):
         ident = identity(os.path.join(ROOT, rel))
