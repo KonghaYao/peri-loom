@@ -19,13 +19,13 @@ supersedes_finalize_commit=9adaf113
 supersedes_measurement_legs=0
 # revision_reason: rev11 的 84 腿 campaign 未产出可合入判决；rev12 只修仪器（checker 的 判决可得性与槽位类型判据），判据逐字节不变；Gate 0-REAL 按 R1 继承 rev10。
 frozen_at_utc=2026-11-09T15:11:00Z
-freeze_commit=2dbb5026558b51ab5703fc4850cd7e6d472029c9
+freeze_commit=2ae6180b7abb75eba3d661a309be6bc8c72324fc
 package_commit=PENDING
 identity_model=content_commit+package_commit
 freeze_tag_object=absent
 criteria_sha256=f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff
-criteria_commit=2dbb5026558b51ab5703fc4850cd7e6d472029c9
-freeze_tree=be8a4e86fb8674af49ecfd935c4f3d589e849f6c
+criteria_commit=2ae6180b7abb75eba3d661a309be6bc8c72324fc
+freeze_tree=65e714ba14ef11c9cfc08ce8887cb30804703d65
 protocol_sha256=eac7832e05c0a8866dd103d3f4ff907a68aefccbcc1b9e56f47d8df5fddb6f2d
 frozen_before_any_leg_of_epoch=true
 frozen_before_any_r84_leg=false
@@ -69,9 +69,7 @@ gate0_is_measurement_leg=false
 revision_11_unchanged=true
 revision_11_measurement_legs=0
 checks_pins=checks/check-pins.json
-checks_pins_sha256=fbc0d360cd5cb87ee743d80f8bf5b730ccece9d383d8ea0ec04a39513ccf101b
 manifest=MANIFEST.sha256
-manifest_sha256=ec93d27d5b998475b71c26a3926a46924f51530edd07b16749e933510200a4cb
 checker_sha256=249d832b1e90248d870d6783ac5727f2c0ff5077890ac563fe2ed81720f50af5
 second_impl_sha256=591ff6443cf2fb839ba377efd410f3f6fd03da8d418558840410ec7c5d74e76f
 drivers_rows=16
@@ -99,7 +97,7 @@ design/r84-rev10-criteria-design.md          sha256=179d69441b588076207c2539ed03
 design/r84-rev11-identity-fix-design.md      sha256=88af761953cb57c74454bc35349c8fe7014981def877e1d2163f5e0bff8ad503 lines=1384 bytes=103299
 design/r84-rev12-instrument-fix-design.md    sha256=b41056e07076a81a1bca58caa7e058a0a723cddd60c0dc437e0c1510f114b978 lines=3495 bytes=347151
 EPOCH-TERMINATION-rev10.md                   sha256=f9a00fbb6652d7e579c311f23182a20ce9c7a1508982a59d78e171543de626e4 lines=108 bytes=6097
-scripts/make_rev12_freeze.py                 sha256=2d91beb6d6563d9f54a8e2b4955b1a6edf4c3b5e8ab3ccdb4a939546f3836560 lines=764 bytes=37167
+scripts/make_rev12_freeze.py                 sha256=8b95cf60304cd2d259502ede9ba7bb261f9037bcda57a8be9bb9dc82db619b44 lines=764 bytes=37238
 scripts/selfcheck.py                         sha256=3f14904e64af3405ee50268b81f362ab07d198ca14249790ebff9447da15be0b lines=361 bytes=15952
 legs/scripts/aggregate.py                    sha256=f4ff2195c483fa33f23a8b0db146d44d37cc88aae9e72e85e1a0182363e907a1 lines=1695 bytes=81715
 legs/scripts/check_invariants.py             sha256=c5e9a4bba3c7aa2d1051286838fd0d13d9d8e043bae0794b33bec8bc53566036 lines=106 bytes=5450
