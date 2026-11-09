@@ -674,8 +674,10 @@ def main(argv=None):
         # the rehearsal's own freeze.json must pin *that* file, otherwise G1.11 reports the
         # rehearsal identity as broken (it compares the live pins with the freeze's ``identity``
         # block, not with the package's).
-        copied_freeze_path = out / ROUND_DIR / "freeze.json"
-        if copied_freeze_path.is_file():
+        for copied_freeze_path in (out / "identity" / "freeze.json",
+                                   out / ROUND_DIR / "freeze.json"):
+            if not copied_freeze_path.is_file():
+                continue
             copied_freeze = json.loads(copied_freeze_path.read_text())
             pins_bytes = copied_pins_path.read_bytes()
             copied_freeze.setdefault("identity", {})["pins"] = {

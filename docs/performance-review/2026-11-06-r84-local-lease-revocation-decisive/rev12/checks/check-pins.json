@@ -270,9 +270,9 @@
       "bytes": 13931
     },
     "checks/fixtures/make_campaign_rev12.py": {
-      "sha256": "1ae409bc447ed2d1a07afd1b08cbb3519e60accd4c4fbc0c5d908b5cc550d96a",
-      "lines": 811,
-      "bytes": 43572
+      "sha256": "ac781446ad83fe77dcdf12f1406ca898fcd89d7f6256773ced52842227ded935",
+      "lines": 813,
+      "bytes": 43682
     },
     "checks/dryrun-expectations.json": {
       "sha256": "1ba5cd9f32e6a19e870d54828bd9ff5cc2c026764ad041281b1d85a02fab9769",
