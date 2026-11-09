@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "verdict": "PASS",
+  "merge_allowed": true,
+  "legs": 84,
+  "gates": "6/6 PASS",
+  "gate_labels": {
+    "concurrency_x1": "PASS",
+    "non_inferiority_h1": "PASS",
+    "non_inferiority_latency": "PASS",
+    "retention": "PASS",
+    "soak": "PASS",
+    "write_w1": "PASS"
+  },
+  "np_instrument": 0,
+  "negative_controls": "17/17",
+  "checker_sha256": "249d832b1e90248d870d6783ac5727f2c0ff5077890ac563fe2ed81720f50af5",
+  "dataset_manifest": "dry-run/dataset-manifest.txt",
+  "identity_frame": "dryrun",
+  "note": "pre-freeze draft identity; the post-freeze replay is V9's job.  Durations are synthetic constants -- this is an instrument rehearsal, not performance evidence."
+}
