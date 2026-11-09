@@ -1,0 +1,16 @@
+OK   f1-json-pipeline-a-r1-1 raw.jsonl 134693
+OK   f1-json-pipeline-a-r1-2 raw.jsonl 134625
+OK   f1-json-pipeline-a-r2-1 raw.jsonl 134782
+OK   f1-json-pipeline-a-r2-2 raw.jsonl 134759
+OK   f1-json-pipeline-c-r1-1 raw.jsonl 134637
+OK   f1-json-pipeline-c-r1-2 raw.jsonl 134702
+OK   f1-json-pipeline-c-r2-1 raw.jsonl 134539
+OK   f1-json-pipeline-c-r2-2 raw.jsonl 134712
+OK   f1-json-pipeline-f-r1-1 raw.jsonl 134667
+OK   f1-json-pipeline-f-r1-2 raw.jsonl 134738
+OK   f1-json-pipeline-f-r2-1 raw.jsonl 134810
+OK   f1-json-pipeline-f-r2-2 raw.jsonl 134676
+BAD  f1-protobuf-pipeline-a-r1-1 meta.json 70873 (manifest 61217228fe93/137657) incomplete(no raw.jsonl)
+rev11/legs dirs: ['_prior-epoch-r84-rev8', '_prior-epoch-r84-rev9', 'scripts']; measurement legs: 0
+rev9 census rows=13 ok=12 bad=1 (13th incomplete row is the known F-6 gap)
+V12 PASS

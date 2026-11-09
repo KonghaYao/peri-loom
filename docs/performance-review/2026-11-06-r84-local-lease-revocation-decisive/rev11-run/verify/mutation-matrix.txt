@@ -1,0 +1,30 @@
+PASS M01 change a non-masked byte -> masked sha changes         expected=CHANGED            actual=CHANGED              [row value 1 -> 2]
+PASS M02 change only query_duration_ms -> masked sha identical  expected=SAME               actual=SAME                 [span 1]
+PASS M02b real 312 B body masks exactly one duration span       expected=1                  actual=1                  
+PASS M03 intact reply -> ok                                     expected=ok                 actual=ok                 
+PASS M04 one execute entry dropped (request still 2) -> fail    expected=fail               actual=fail                 [counts=(0, 1, 0, 1)]
+PASS M05 execute replaced by an error entry on B1 -> platform   expected=platform           actual=platform             [counts=(0, 1, 1, 2)]
+PASS M05b same error entry on F1 (no exemption) -> fail         expected=fail               actual=fail               
+PASS M06 execute entry duplicated -> total 3 -> fail            expected=fail               actual=fail                 [total=3]
+PASS M07 response_total_entries missing -> fail                 expected=fail               actual=fail               
+PASS M08 legacy pipeline.entries shape -> PipelineShapeError    expected=raised             actual=raised               [legacy/websocket shape {'pipeline': {...}} is no]
+PASS M09 real 40 B protobuf body -> (2,1,1,0,2)                 expected=(2,1,1,0,2)        actual=(2,1,1,0,2)        
+PASS M10 real body -> exactly one field-8 span                  expected=['field-8-fixed64'] actual=['field-8-fixed64'] 
+PASS M11 truncated protobuf -> ProtoShapeError                  expected=raised             actual=raised               [truncated length-delimited field 3 at 35]
+PASS M12 out-of-scope StreamResponse(3) -> ProtoShapeError      expected=raised             actual=raised             
+PASS M13 top-level field 8 (the rev9 assumption) -> zero spans -> FAIL expected=fail               actual=fail                 [spans=0 problems=1]
+PASS M14 well-formed stamps -> no problem                       expected=0                  actual=0                  
+PASS M15 meta.stamp removed (leg.txt only) -> G6.6 FAIL         expected=FAIL               actual=FAIL               
+PASS M16 meta.stamp != leg.txt -> G6.6 FAIL                     expected=FAIL               actual=FAIL               
+PASS M17 leg.txt stamp key misplaced -> G6.6 FAIL               expected=FAIL               actual=FAIL               
+PASS M18 criteria_commit absent from the repo -> G6.16 FAIL     expected=FAIL               actual=FAIL                 [real commit a8d4cfcf]
+PASS M19 LEDGER rewritten after a later commit -> G6.17 FAIL    expected=FAIL               actual=FAIL                 [LEDGER history is not append-only: ['f79021e0 (f1-json-pipel]
+PASS M20 intact cursor record -> no problem                     expected=0                  actual=0                  
+PASS M21 step_begin frame dropped -> FAIL                       expected=fail               actual=fail               
+PASS M22 duplicated step -> FAIL                                expected=fail               actual=fail               
+PASS M23 invented cursor duration span -> FAIL                  expected=fail               actual=fail               
+PASS M25 append-only LEDGER: legal line PASS / half line FAIL   expected=PASS/FAIL          actual=PASS/FAIL          
+PASS M26 X1 extension invariant: intact PASS / error entry FAIL expected=PASS/FAIL          actual=PASS/FAIL          
+PASS M24 W1 must carry one last_insert_rowid span               expected=fail               actual=fail               
+MUTATION-MATRIX-REV10: 28 case(s), 0 mismatch(es)
+VERDICT: PASS

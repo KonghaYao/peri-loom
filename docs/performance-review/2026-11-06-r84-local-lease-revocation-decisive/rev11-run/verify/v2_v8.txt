@@ -1,0 +1,8 @@
+PASS  V2   real 312 B body: rev9=(0, 0, 0, 0) rev11=(1, 1, 0, 2) expected_counts=[2, 1, 1, 0, 2]
+PASS  V3   intact=ok deleted=fail(2 problems) bypass=fail
+PASS  V4   10,000 random cases: 0 differences, 0 exceptions; old dict predicate on Measurement raises AttributeError ('Measurement' object has no attribute 'get')
+PASS  V5   rule_3a names both locations and the five stamps; producer writes both; N05/N06/N07 all G6.6 FAIL
+PASS  V6   baseline G1.12/G6.17 PASS; +1 legal line G1.12 PASS; broken line G1.12 FAIL; rewritten line G6.17 FAIL; package copy + LEDGER append: S3/S12 PASS
+PASS  V7   40 B body counts=(1, 1, 0, 2); driver/checker/oracle spans=['field-8-fixed64']/['field-8-fixed64']/['field-8-fixed64']; rev9=(); truncated body raises in all three
+PASS  V8   G0-R6 head: steps={'steps': 1, 'rows': 0, 'errors': 0, 'frames': 2} rows=8625; intact=0 problems, deleted/duplicated/invented/zero-rows each >=1
+V2-V8 PASS (7/7)

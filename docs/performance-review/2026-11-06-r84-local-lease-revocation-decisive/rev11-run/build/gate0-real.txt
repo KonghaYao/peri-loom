@@ -1,0 +1,7 @@
+G0-R1   F1.select-1            json-pipeline      counts=(1, 1, 0, 2) spans=1 steps=None rows=None old={'counts': [0, 0, 0, 0], 'span_count': None, 'error': None}
+G0-R2   F1.select-1            protobuf-pipeline  counts=(1, 1, 0, 2) spans=1 steps=None rows=None old={'counts': None, 'span_count': 0, 'error': "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8d in position 32: invalid start byte"}
+G0-R3   B1.batch-20            json-pipeline      counts=(20, 1, 0, 21) spans=20 steps=None rows=None old={'counts': [0, 0, 0, 0], 'span_count': None, 'error': None}
+G0-R4   L1.list-20             json-pipeline      counts=(1, 1, 0, 2) spans=1 steps=None rows=None old={'counts': [0, 0, 0, 0], 'span_count': None, 'error': None}
+G0-R5   W1.insert              json-pipeline      counts=(1, 1, 0, 2) spans=2 steps=None rows=None old={'counts': [0, 0, 0, 0], 'span_count': None, 'error': None}
+G0-R6   H1.content-20mb        json-cursor        counts=None spans=1 steps=1 rows=8625 old={'note': 'cursor step count was derived from the mask keys in revision 9 (defect G)'}
+GATE0-REAL PASS cases=6 mismatches=0

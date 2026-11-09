@@ -1,0 +1,83 @@
+== MANIFEST rows ==
+   1 OK   adversarial.md
+   1 OK   checks/check-pins.json
+   1 OK   checks/check.py
+   1 OK   checks/fixtures/inject_rev10.py
+   1 OK   checks/fixtures/make_campaign_rev11.py
+   1 OK   checks/README.md
+   1 OK   checks/second_impl.py
+   1 OK   checks/thresholds.json
+   1 OK   criteria.json
+   1 OK   design/r84-rev10-criteria-design.md
+   1 OK   design/r84-rev11-identity-fix-design.md
+   1 OK   dry-run/acceptance.json
+   1 OK   dry-run/checker.json
+   1 OK   dry-run/dataset-manifest.txt
+   1 OK   dry-run/negative-controls.json
+   1 OK   dry-run/negative-controls.md
+   1 OK   EPOCH-TERMINATION-rev10.md
+   1 OK   freeze.txt
+   1 OK   gate0.md
+   1 OK   gate0/real-bodies/manifest.json
+   1 OK   gate0/real-bodies/records/G0-R1.json
+   1 OK   gate0/real-bodies/records/G0-R2.json
+   1 OK   gate0/real-bodies/records/G0-R3.json
+   1 OK   gate0/real-bodies/records/G0-R4.json
+   1 OK   gate0/real-bodies/records/G0-R5.json
+   1 OK   gate0/real-bodies/records/G0-R6.json
+   1 OK   H-decisions.md
+   1 OK   legs/_prior-epoch-r84-rev8/MANIFEST.sha256
+   1 OK   legs/_prior-epoch-r84-rev9/MANIFEST.sha256
+   1 OK   legs/drivers.sha256
+   1 OK   legs/plan.txt
+   1 OK   legs/scripts/aggregate.py
+   1 OK   legs/scripts/arm_selfcheck.py
+   1 OK   legs/scripts/check_invariants.py
+   1 OK   legs/scripts/harness/issue28/__init__.py
+   1 OK   legs/scripts/harness/issue28/contract.py
+   1 OK   legs/scripts/harness/issue28/fixture.py
+   1 OK   legs/scripts/harness/issue28/hrana.py
+   1 OK   legs/scripts/harness/issue28/report.py
+   1 OK   legs/scripts/harness/issue28/run.py
+   1 OK   legs/scripts/harness/issue28/runner.py
+   1 OK   legs/scripts/leglib.py
+   1 OK   legs/scripts/legrun.py
+   1 OK   legs/scripts/plan.py
+   1 OK   legs/scripts/r84_campaign.py
+   1 OK   legs/scripts/resource_check.py
+   1 OK   legs/scripts/run_campaign.sh
+   1 OK   protocol.md
+   1 OK   r84-criteria-rev10.md
+   1 OK   README.md
+   1 OK   scripts/dryrun_accept.py
+   1 OK   scripts/gate0_real_bodies.py
+   1 OK   scripts/make_rev10_criteria.py
+   1 OK   scripts/make_rev11_freeze.py
+   1 OK   scripts/selfcheck.py
+   1 OK   scripts/verify_identity_roundtrip.py
+   1 OK   thresholds.json
+== criteria prefix ==
+cf1eb46ad4cffa8b0e50589450bc79e62e7d8269a0542c53684adf304218d81e  -
+  424455 /dev/fd/63
+7263a7264
+> }
+== thresholds lines 2420-2463 ==
+3a14982a61bbc46036c1a52d7515fad5c3cbb315ede9aece68af1b6c3d0813f4  -
+3a14982a61bbc46036c1a52d7515fad5c3cbb315ede9aece68af1b6c3d0813f4  -
+== plan ==
+d8f35529361e361b63d503768c1e832042b35a1645d93d856987a9c90acd82b1  legs/plan.txt
+d8f35529361e361b63d503768c1e832042b35a1645d93d856987a9c90acd82b1  ../rev9/legs/plan.txt
+== selfcheck ==
+PASS   S1  17 driver(s) verified
+PASS   S2  37 frozen file(s)
+PASS   S3  57 manifest row(s)
+PASS   S4  prefix 424455 bytes sha256 cf1eb46ad4cffa8b (frozen revision-9 bytes)
+PASS   S5  legs/plan.txt sha256 d8f35529361e361b == revision-9
+PASS   S6  thresholds.json == checks/thresholds.json (bf17e9a532b780fc), 40 entries, all literals agree
+PASS   S7  prior-epoch censuses present and their leg counts match the pin
+PASS   S8  7/7 harness module(s) byte-identical to /private/tmp/r84-construction/wt/scripts/perf-reliability/issue28
+PASS   S9  legs/LEDGER.jsonl present (0 bytes at freeze)
+PASS   S10 revision_10 is the last top-level key (revision_10); threshold literals inside: none
+PASS   S11 identity roundtrip: 66 parsed field(s), all equal and single-token
+PASS   S12 MANIFEST covers exactly the on-disk set (57 rows)
+SELFCHECK PASS (12/12)

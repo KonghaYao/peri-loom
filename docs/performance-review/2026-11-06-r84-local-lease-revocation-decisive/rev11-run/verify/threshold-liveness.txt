@@ -1,0 +1,82 @@
+-- threshold-liveness (each gate threshold must flip its own decision) --
+PASS       L01      x1_throughput_floor 0.9 -> 0.85 flips FAIL -> PASS (concurrency_x1/X1-F1)
+PASS       L02      x1_ci_lower 0.8 -> 0.9 flips PASS -> NOT_PROVEN (concurrency_x1/X1-P2)
+PASS       L03      x1_p95_ceiling 1.1 -> 1.12 flips FAIL -> PASS (concurrency_x1/X1-F2)
+PASS       L04      x1_p95_ci_upper 1.35 -> 1.25 flips PASS -> NOT_PROVEN (concurrency_x1/X1-P4)
+PASS       L05      x1_p50_ceiling 1.1 -> 1.12 flips FAIL -> PASS (concurrency_x1/X1-F4)
+PASS       L06      x1_p50_ci_upper 1.2 -> 1.1 flips PASS -> NOT_PROVEN (concurrency_x1/X1-P6)
+PASS       L07      x1_slow_rate_ratio 1.2 -> 1.3 flips NOT_PROVEN -> PASS (concurrency_x1/X1-P7)
+PASS       L08      x1_slow_rate_fail 1.5 -> 1.4 flips NOT_PROVEN -> FAIL (concurrency_x1/X1-F5)
+PASS       L09      x1_slow_rate_alpha 0.01 -> 0.05 flips NOT_PROVEN -> FAIL (concurrency_x1/X1-F5)
+PASS       L10      soak_decay_floor 0.9 -> 0.8 flips FAIL -> PASS (soak/E1-E3)
+PASS       L11      soak_fc_floor 0.9 -> 0.8 flips FAIL -> PASS (soak/R_round)
+PASS       L12      b1_tm10_ceiling 1.1 -> 1.15 flips FAIL -> PASS (non_inferiority_latency/B1-F1)
+PASS       L13      b1_ci_upper 1.2 -> 1.3 flips NOT_PROVEN -> PASS (non_inferiority_latency/B1-NP-EFFICACY)
+PASS       L14      b1_p50_ceiling 1.1 -> 1.15 flips FAIL -> PASS (non_inferiority_latency/B1-F2)
+PASS       L15      b1_p50_ci_upper 1.2 -> 1.3 flips NOT_PROVEN -> PASS (non_inferiority_latency/B1-P6)
+PASS       L16      b1_p75_ceiling 1.1 -> 1.15 flips FAIL -> PASS (non_inferiority_latency/B1-F3)
+PASS       L17      b1_tail_delta_pp 5.0 -> 7.0 flips NOT_PROVEN -> PASS (non_inferiority_latency/B1-NP-TAIL)
+PASS       L18      b1_tail_alpha 0.05 -> 0.01 flips FAIL -> NOT_PROVEN (non_inferiority_latency/B1-F4)
+PASS       L19      b1_tail_absolute_ms 4.0 -> 10.0 flips FAIL -> PASS (non_inferiority_latency/B1-tail-rate)
+PASS       L20      f1_l1_tm_ratio 1.1 -> 1.15 flips FAIL -> PASS (non_inferiority_latency/F1-L1-tm10)
+PASS       L21      f1_l1_ci_upper 1.2 -> 1.3 flips NOT_PROVEN -> PASS (non_inferiority_latency/F1-L1-ciUp)
+PASS       L22      h1_tm_ratio 1.1 -> 1.15 flips FAIL -> PASS (non_inferiority_h1/tm10)
+PASS       L23      h1_ci_upper 1.25 -> 1.35 flips NOT_PROVEN -> PASS (non_inferiority_h1/ciUp)
+PASS       L24      w1_platform_ratio 1.1 -> 1.15 flips FAIL -> PASS (write_w1/platform)
+PASS       L25      w1_platform_ci_upper 1.3 -> 1.4 flips NOT_PROVEN -> PASS (write_w1/platform-ci)
+PASS       L26      w1_total_ratio 1.15 -> 1.2 flips FAIL -> PASS (write_w1/total)
+PASS       L27      retention_floor 0.9 -> 0.95 flips PASS -> FAIL (retention/floor)
+PASS       L28      retention_band 0.1 -> 0.05 flips PASS -> FAIL (retention/band)
+PASS       L29      gate0_repeat 0.1 -> 0.3 flips FAIL -> PASS (concurrency_x1+soak/NP-INSTRUMENT)
+PASS       L30      gate0_stall 0.35 -> 0.4 flips FAIL -> PASS (concurrency_x1+soak/NP-INSTRUMENT)
+PASS       L31      gate0_idle_gap_max_seconds 5.0 -> 7.0 flips FAIL -> PASS (concurrency_x1+soak/NP-INSTRUMENT)
+PASS       L32      b1_legs_per_arm_per_round 4 -> 3 flips PASS -> FAIL (G2.3)
+PASS       L33      b1_samples_per_leg 60 -> 61 flips PASS -> FAIL (G2.3)
+PASS       L34      x1s_legs_per_arm_per_round 4 -> 3 flips PASS -> FAIL (G2.14)
+PASS       L35      x1s_records_per_leg 4000 -> 3999 flips PASS -> FAIL (G2.6)
+PASS       L36      x1s_timed_requests_per_leg 3200 -> 3199 flips PASS -> FAIL (G2.6)
+PASS       L37      x1s_timed_blocks_per_leg 16 -> 15 flips PASS -> FAIL (G2.6)
+PASS       L38      x1s_clients 8 -> 7 flips PASS -> FAIL (G2.6)
+PASS       L99      every one of the 40 thresholds either flips a fixed decision or is declared redundant by the frozen text (2 exempt)
+-- threshold -> check -> before -> after --
+    x1_throughput_floor            concurrency_x1/X1-F1                   FAIL         -> PASS
+    x1_ci_lower                    concurrency_x1/X1-P2                   PASS         -> NOT_PROVEN
+    x1_p95_ceiling                 concurrency_x1/X1-F2                   FAIL         -> PASS
+    x1_p95_ci_upper                concurrency_x1/X1-P4                   PASS         -> NOT_PROVEN
+    x1_p50_ceiling                 concurrency_x1/X1-F4                   FAIL         -> PASS
+    x1_p50_ci_upper                concurrency_x1/X1-P6                   PASS         -> NOT_PROVEN
+    x1_slow_rate_ratio             concurrency_x1/X1-P7                   NOT_PROVEN   -> PASS
+    x1_slow_rate_fail              concurrency_x1/X1-F5                   NOT_PROVEN   -> FAIL
+    x1_slow_rate_alpha             concurrency_x1/X1-F5                   NOT_PROVEN   -> FAIL
+    soak_decay_floor               soak/E1-E3                             FAIL         -> PASS
+    soak_fc_floor                  soak/R_round                           FAIL         -> PASS
+    b1_tm10_ceiling                non_inferiority_latency/B1-F1          FAIL         -> PASS
+    b1_ci_upper                    non_inferiority_latency/B1-NP-EFFICACY NOT_PROVEN   -> PASS
+    b1_p50_ceiling                 non_inferiority_latency/B1-F2          FAIL         -> PASS
+    b1_p50_ci_upper                non_inferiority_latency/B1-P6          NOT_PROVEN   -> PASS
+    b1_p75_ceiling                 non_inferiority_latency/B1-F3          FAIL         -> PASS
+    b1_tail_delta_pp               non_inferiority_latency/B1-NP-TAIL     NOT_PROVEN   -> PASS
+    b1_tail_alpha                  non_inferiority_latency/B1-F4          FAIL         -> NOT_PROVEN
+    b1_tail_absolute_ms            non_inferiority_latency/B1-tail-rate   FAIL         -> PASS
+    f1_l1_tm_ratio                 non_inferiority_latency/F1-L1-tm10     FAIL         -> PASS
+    f1_l1_ci_upper                 non_inferiority_latency/F1-L1-ciUp     NOT_PROVEN   -> PASS
+    h1_tm_ratio                    non_inferiority_h1/tm10                FAIL         -> PASS
+    h1_ci_upper                    non_inferiority_h1/ciUp                NOT_PROVEN   -> PASS
+    w1_platform_ratio              write_w1/platform                      FAIL         -> PASS
+    w1_platform_ci_upper           write_w1/platform-ci                   NOT_PROVEN   -> PASS
+    w1_total_ratio                 write_w1/total                         FAIL         -> PASS
+    retention_floor                retention/floor                        PASS         -> FAIL
+    retention_band                 retention/band                         PASS         -> FAIL
+    gate0_repeat                   concurrency_x1+soak/NP-INSTRUMENT      FAIL         -> PASS
+    gate0_stall                    concurrency_x1+soak/NP-INSTRUMENT      FAIL         -> PASS
+    gate0_idle_gap_max_seconds     concurrency_x1+soak/NP-INSTRUMENT      FAIL         -> PASS
+    b1_legs_per_arm_per_round      G2.3                                   PASS         -> FAIL
+    b1_samples_per_leg             G2.3                                   PASS         -> FAIL
+    x1s_legs_per_arm_per_round     G2.14                                  PASS         -> FAIL
+    x1s_records_per_leg            G2.6                                   PASS         -> FAIL
+    x1s_timed_requests_per_leg     G2.6                                   PASS         -> FAIL
+    x1s_timed_blocks_per_leg       G2.6                                   PASS         -> FAIL
+    x1s_clients                    G2.6                                   PASS         -> FAIL
+    b1_p50_hard_fail               -                                      EXEMPT: criteria rule_b1.FAIL_cond.B1-F5: 'explicitly redundant, implied by B1-F2'
+    x1_p95_hard_fail               -                                      EXEMPT: criteria concurrency_x1.p95_clause.hard_fail_redundant: '>1.30 also FAIL, implied by 1.10' -- no separate clause reads it
+VERDICT: PASS

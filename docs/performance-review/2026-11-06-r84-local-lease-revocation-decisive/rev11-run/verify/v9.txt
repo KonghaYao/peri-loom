@@ -1,0 +1,14 @@
+== make_campaign_rev11 ==
+dry-run built at /private/tmp/r84-rev11-v9 (84 legs, 458 files, freeze 52b8ad91c83e)
+== checker ==
+checker rc=0
+GATES: concurrency_x1=PASS non_inferiority_h1=PASS non_inferiority_latency=PASS retention=PASS soak=PASS write_w1=PASS
+VERDICT: PASS
+MERGE_ALLOWED: true
+== accept ==
+DRYRUN-ACCEPT PASS legs=84 gates=6 verdict='PASS' merge=True
+== negative controls ==
+NEGATIVE-CONTROLS 17/17
+CHECKER verdict=PASS merge_allowed=True legs=84 gates={'concurrency_x1': 'PASS', 'non_inferiority_h1': 'PASS', 'non_inferiority_latency': 'PASS', 'retention': 'PASS', 'soak': 'PASS', 'write_w1': 'PASS'} np_instrument=0 checks=99
+STRUCTURAL-REPLAY paths frozen=458 replay=458 missing=0 extra=0
+STRUCTURAL-REPLAY PASS

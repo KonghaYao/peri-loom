@@ -1,0 +1,11 @@
+== git diff --quiet frozen paths ==
+exit=0
+== git status --porcelain -- rev10 rev10-run ==
+       0
+== git status --porcelain (all) ==
+      49
+== HEAD ==
+9adaf113feff1def890c27dcc43a1c9d2abd9c10
+== tags ==
+      41
+       0
