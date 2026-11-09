@@ -35,7 +35,8 @@
     }
   },
   "frozen_all_match": true,
-  "head": "b4c4de70f41ee1596c191628d00e9eb02022c1e8",
+  "head": "1bd549d82f7984a3dad7e1a79b01961574ca086e",
+  "head_note": "HEAD at the moment of this snapshot.  A later commit that only adds rev12-run/** evidence leaves the checker inputs untouched; compare rev12_tree_sha below, not the HEAD line.",
   "ledger_bytes": 31436,
   "ledger_lines": 84,
   "ledger_sha256": "d283172f017815647b4948e55d46bcd79deeb300322b5a9fc576d9da0f43e0b2",
@@ -386,8 +387,20 @@
     "missing": [],
     "rows": 73
   },
-  "other_commit_count": 3,
+  "other_commit_count": 6,
   "other_commits": [
+    {
+      "sha": "1bd549d82f7984a3dad7e1a79b01961574ca086e",
+      "subject": "docs(r84-rev12)：最终腿表渲染脚本（含端口与 qps）"
+    },
+    {
+      "sha": "e6e9fac19b9667bc239c7dc12b630b07b0657b5f",
+      "subject": "docs(r84-rev12)：腿表渲染脚本（回传用，读 leg-verify.csv）"
+    },
+    {
+      "sha": "9d6f5e886da366bd6032fbeaebb990e9e65a5144",
+      "subject": "docs(r84-rev12)：终局身份核对与 checker 复核（判决不变）"
+    },
     {
       "sha": "b4c4de70f41ee1596c191628d00e9eb02022c1e8",
       "subject": "docs(r84-rev12)：campaign 执行证据——预检、84 腿自检、leg53 中断归档与判决报告"
@@ -414,6 +427,7 @@
   "rev12_pyc_files": 0,
   "rev12_pycache_dirs": 0,
   "rev12_tracked": 689,
+  "rev12_tree_sha": "f553c4a975f8a5fa82e2a62ed81910f61b82c56f",
   "upstream": "",
   "void_commit_count": 0,
   "void_commits": []

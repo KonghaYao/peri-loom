@@ -93,6 +93,10 @@ def main() -> int:
     upstream = git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
     document = {
         "head": git("rev-parse", "HEAD"),
+        "head_note": ("HEAD at the moment of this snapshot.  A later commit that only adds "
+                      "rev12-run/** evidence leaves the checker inputs untouched; compare "
+                      "rev12_tree_sha below, not the HEAD line."),
+        "rev12_tree_sha": git("rev-parse", "HEAD:" + str(REV12.relative_to(WT))),
         "branch": git("rev-parse", "--abbrev-ref", "HEAD"),
         "main_sha": git("rev-parse", "main"),
         "main_is_ancestor": subprocess.run(
