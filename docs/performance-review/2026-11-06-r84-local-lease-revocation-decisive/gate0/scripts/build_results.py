@@ -12,10 +12,16 @@ import g0lib as L  # noqa: E402
 
 D = L.D
 RAW = L.RAW
-RERUN_DIR = D / "gate0" / "rerun1"
+RERUN_DIR = pathlib.Path(os.environ.get(
+    "R84_G0_RERUN_DIR", str(D / "gate0" / "rerun1")))
 SKIP_X1 = os.environ.get("R84_G0_SKIP_X1") == "1"
 RESULTS_OUT = pathlib.Path(os.environ.get(
     "R84_G0_RESULTS_OUT", str(D / "gate0" / "gate0-results.json")))
+SUMMARY_OUT = pathlib.Path(os.environ.get(
+    "R84_G0_SUMMARY_OUT", str(D / "gate0" / "summary.md")))
+# 证据指针的前缀。默认 `gate0/raw` 与 phase A / rerun1 的输出逐字节一致；rerun2 用它把
+# evidence[] 指向本 epoch 自己的 raw 目录，避免指向另一个 epoch 的同名文件。
+EVIDENCE_PREFIX = os.environ.get("R84_G0_EVIDENCE_PREFIX", "gate0/raw")
 
 
 def rerun_metadata() -> dict | None:
@@ -60,10 +66,16 @@ def assertion(text, observed, passed):
     return {"text": text, "observed": str(observed), "pass": bool(passed)}
 
 
+def _evidence_paths(paths):
+    """把 `gate0/raw/…` 前缀改写到 EVIDENCE_PREFIX；不设 env 时原样返回。"""
+    return [EVIDENCE_PREFIX + path[len("gate0/raw"):]
+            if path.startswith("gate0/raw/") else path for path in paths]
+
+
 def result(ident, assertions, evidence, deviation=None):
     status = "PASS" if all(item["pass"] for item in assertions) else "FAIL"
     return {"id": ident, "status": status, "assertions": assertions,
-            "evidence": evidence, "deviation": deviation}
+            "evidence": _evidence_paths(evidence), "deviation": deviation}
 
 
 diff_text = (RAW / "g0-2-diff.txt").read_text().splitlines()
@@ -485,7 +497,7 @@ lines += ["", "## 环境与端口", "",
           "",
           "状态词只有 PASS/FAIL；本文件由 `gate0/scripts/build_results.py` 从原始记录生成。"]
 if not SKIP_X1:
-    (D / "gate0" / "summary.md").write_text("\n".join(lines) + "\n")
+    SUMMARY_OUT.write_text("\n".join(lines) + "\n")
 else:
     print("PARTIAL: G0-1..G0-8 only; canonical gate0-results.json/summary.md untouched")
 print(document["status"])

@@ -27,3 +27,7 @@ absent  -  -  legs/scripts/preflight.py
 # history sha256=2bf1e0b7f70cb34e4a9e52845eea48cc18afe5e385c2855426ca72fdbedba5f2  lines=207  bytes=9674  path=legs/scripts/r84_campaign.py  at=0de49d9a
 # history sha256=d5308c38318ccaf16f5b72b4c7a545e8a089b5d58bfea9ecb0a2fe538667db22  lines=610  bytes=30484  path=legs/scripts/legrun.py  at=0de49d9a
 # history sha256=a75cbedfc4fac42a06ad70ca722c3c5d9de226fff6d3627b6d9981d56ba1e0db  lines=86  bytes=3663  path=legs/plan.txt  at=0de49d9a
+
+# ---- Gate 0 证据脚本（非阶段 B 驱动；rerun2 新增运行器）----
+# 说明：run-rerun2.sh 只是 Gate 0 的调度器（不含任何判据/阈值/测量逻辑），登记在此以便逐字节复核。
+173f83ff7f8fbda0405bf9622bd7fa73de6bc056dc5d5a1cc50715fb5db1a8ff  212  10746  gate0/scripts/run-rerun2.sh
