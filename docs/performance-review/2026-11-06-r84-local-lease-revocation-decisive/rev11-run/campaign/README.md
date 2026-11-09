@@ -145,3 +145,28 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B checks/check.py --legs legs --criteria crit
 PYTHONDONTWRITEBYTECODE=1 python3 -B legs/scripts/check_invariants.py         # §3 数字
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/selfcheck.py                     # 12/12 PASS
 ```
+
+## 8. 崩溃前四阶段的 gate 提取（`gates-precrash.*`，**不是判决**）
+
+冻结 `run_r84()` 的语句顺序是：`g1_frozen_pins + g2_static + g3_static + g4_static + g6_static +
+evaluate_assertions` → `g2_data + g3_data + g5_safety + g6_data` → `evaluate_campaign`（崩溃点）。
+为了拿到崩溃前两段的真实结果，用**未改动的冻结函数**按同样顺序调用一次（只读、不写判据、不改任何代码）：
+
+```text
+histogram: {"FAIL": 6, "NOT_PROVEN": 1, "PASS": 90}   legs_discovered: 84
+PASS  G1.9 / G1.11 / G1.12 / G5.1 / G5.2 / G5.4 / G5.5 / G5.6 / G5.8 / G5.9
+PASS  G6.9 / G6.10 / G6.11 / G6.13 / G6.15 / G6.16 / A01–A28
+FAIL  G2.10 8 腿样本数 0 != 20（H1，F3）
+FAIL  G5.3  H1 腿 metrics.after 缺失（F3）
+FAIL  G5.7  B1 掩码字节差异 56 + 8 条 response_masked_sha256 absent（F-B1-PACING）
+FAIL  G6.8  8 条 H1 腿 raw_sha256 missing（F6）
+FAIL  G6.17 前置纪元提交 + 仓库根相对路径（F-G6.17）
+FAIL  G6.7  「missing gates」——**本提取只跑了崩溃前两段**，campaign 门未计算，故是本提取的伪影，
+            不是独立缺陷；真实运行在跑到 G6.7 之前就已崩溃
+N-P   G3.7   perf-results.json 缺失（F4）
+```
+
+**最终身份门（84 腿真实证据）**：`G6.13 = PASS`、`G6.16 = PASS`、`G6.15 = PASS`、`G6.10 = PASS`、
+`G6.11 = PASS`（含 `r84-campaign:` 提交）；`NP-INSTRUMENT` 计数 = **1**（只有 G3.7，来自 F4），
+其余 NP 均为 0。`G6.8`/`G6.17` 是两条与身份无关、但会各自把判决压到 `NOT_PROVEN(NP-VOID)` 的
+确定性 FAIL。
