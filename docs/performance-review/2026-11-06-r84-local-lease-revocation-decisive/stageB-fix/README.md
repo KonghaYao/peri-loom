@@ -279,7 +279,7 @@ second closing exit=1                               ← 显式失败，不静默
 | **A4** | `test_payload_probe.py` + 真实腿 meta | `consistent=true, comparisons=3`；漂移样本 → `consistent=false` 且保留两侧字节/前缀；pre-fix 版 `NameError` | 通过 |
 | **A5** | `r84_campaign.py --dry-run` | 84 行 `r84-leg:`，84/84 匹配 rule_8 正则、84 个唯一；`# legs=84 ports=25000-25083`；`--closing` 见 §7 | 通过 |
 | **A6** | `drivers.sha256` 逐行复核 | 当前值行 **11/11 OK、0 BAD**（含 `absent` 行跳过） | 通过 |
-| **A7** | 冻结文件 HEAD blob vs 工作区 sha256 | 25 个受保护文件/证据文件 **0 differing**（见 §9） | 通过 |
+| **A7** | 冻结文件 HEAD blob vs 工作区 sha256 | 24 个受保护文件/证据文件 **0 differing**（见 §9） | 通过 |
 | **A8** | 5 个 checker 入口 | `--legs`: `STATUS: NO_LEGS` / `VERDICT: NOT_PROVEN(NP-NOT-RUN)` / `MERGE_ALLOWED: false` / rc=3；`--self-test` 31 PASS rc=0；`--crosscheck` 4 PASS rc=0；`--legacy-r83` 13 PASS、10 个数字全中、`VERDICT: FAIL` rc=0；`--self-check-mutation` 10 PASS rc=0。与改动前**逐字节相同**（唯一差异是我在基线文件里额外追加的 `rc=` 行） | 通过 |
 | **A9** | `git status --porcelain` / `git log` | 收尾为空；新增提交的消息不以 `r84-leg:` / `r84-campaign:` 开头（见 §11） | 通过 |
 
@@ -290,7 +290,7 @@ second closing exit=1                               ← 显式失败，不静默
 
 ## 9. 未修改冻结文件（sha256 前后对照）
 
-「修改前」取 `git show HEAD:<path>` 的 blob 实测，「修改后」取工作区实测。下表 25 项 **0 differing**：
+「修改前」取 `git show HEAD:<path>` 的 blob 实测，「修改后」取工作区实测。下表 24 项 **0 differing**：
 
 | 文件 | 修改前 | 修改后 |
 |---|---|---|
