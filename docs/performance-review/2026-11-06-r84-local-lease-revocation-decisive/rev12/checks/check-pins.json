@@ -14,9 +14,9 @@
     "lines": 7357,
     "bytes": 432839,
     "prefix": {
-      "lines": 7356,
-      "bytes": 432837,
-      "sha256": "82780604f4dcf8b4f2d63687ad24c7fb6d099a33071f8b12cd83936c02cb48e3",
+      "lines": 7263,
+      "bytes": 424455,
+      "sha256": "cf1eb46ad4cffa8b0e50589450bc79e62e7d8269a0542c53684adf304218d81e",
       "rule": "everything above the root's closing brace is the frozen revision-9 file; only the final brace line changed"
     }
   },
@@ -180,9 +180,9 @@
       "bytes": 6097
     },
     "scripts/make_rev12_freeze.py": {
-      "sha256": "8b95cf60304cd2d259502ede9ba7bb261f9037bcda57a8be9bb9dc82db619b44",
-      "lines": 764,
-      "bytes": 37238
+      "sha256": "d88a4d60726db6a99330a04ba878826ef27c75199fde84fc1b65c2c06ef92d8b",
+      "lines": 775,
+      "bytes": 37851
     },
     "scripts/selfcheck.py": {
       "sha256": "3f14904e64af3405ee50268b81f362ab07d198ca14249790ebff9447da15be0b",

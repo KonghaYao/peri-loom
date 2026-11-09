@@ -217,7 +217,18 @@ def stage_pins(args):
     lines = raw.splitlines(keepends=True)
     if not lines[-1].strip() == b"}":
         raise SystemExit("criteria.json does not end with the root closing brace")
-    prefix_bytes = b"".join(lines[:-1])
+    # The revision-9 file is everything *above* the comma that introduces the appended
+    # ``"revision_10"`` key: that is the frozen prefix (7,263 lines / 424,455 B / cf1eb46a).
+    rev10_at = next((i for i, line in enumerate(lines)
+                     if line.lstrip().startswith(b'"revision_10":')), None)
+    if rev10_at is None or rev10_at < 2:
+        raise SystemExit("criteria.json has no top-level revision_10 key")
+    cut = rev10_at - 1
+    while cut > 0 and lines[cut].strip() not in (b",",):
+        cut -= 1
+    if cut <= 0:
+        raise SystemExit("cannot locate the comma before revision_10")
+    prefix_bytes = b"".join(lines[:cut])
     prefix = {"lines": len(prefix_bytes.decode("utf-8").splitlines()),
               "bytes": len(prefix_bytes),
               "sha256": sha_bytes(prefix_bytes),
