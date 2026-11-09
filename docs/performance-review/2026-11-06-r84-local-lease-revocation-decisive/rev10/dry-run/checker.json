@@ -238,7 +238,7 @@
       "status": "PASS"
     },
     {
-      "evidence": "freeze (2026-11-09T08:26:15Z) precedes the first leg start (f1-json-a-r1-1, +3600s)",
+      "evidence": "freeze (2026-11-09T08:30:45Z) precedes the first leg start (f1-json-a-r1-1, +3600s)",
       "id": "G6.4",
       "status": "PASS"
     },
@@ -288,7 +288,7 @@
       "status": "PASS"
     },
     {
-      "evidence": "git merge-base --is-ancestor 4edbd0c08c1d 2dee35b8f1d3 holds",
+      "evidence": "git merge-base --is-ancestor 14f3a149e6ce a3dbc5cc4a33 holds",
       "id": "G6.12",
       "status": "PASS"
     },
@@ -298,7 +298,7 @@
       "status": "PASS"
     },
     {
-      "evidence": "84 legs: criteria_sha256 / protocol_sha256 / criteria_commit / freeze_tree / freeze_tag_object all equal the frozen identity (freeze_commit=4edbd0c08c1d, tag=absent)",
+      "evidence": "84 legs: criteria_sha256 / protocol_sha256 / criteria_commit / freeze_tree / freeze_tag_object all equal the frozen identity (freeze_commit=14f3a149e6ce, tag=absent)",
       "id": "G6.16",
       "status": "PASS"
     },
@@ -535,7 +535,7 @@
       "status": "PASS"
     },
     {
-      "evidence": "freeze.json frozen_at_utc parses as UTC: 2026-11-09T08:26:15Z",
+      "evidence": "freeze.json frozen_at_utc parses as UTC: 2026-11-09T08:30:45Z",
       "id": "G6.1",
       "status": "PASS"
     },

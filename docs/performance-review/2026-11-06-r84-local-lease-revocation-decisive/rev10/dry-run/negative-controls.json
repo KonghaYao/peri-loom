@@ -78,7 +78,7 @@
       "check_status": "FAIL",
       "verdict": "NOT_PROVEN(NP-VOID)",
       "satisfied": true,
-      "evidence": "ledger start_utc is not strictly monotonic: ['f1-json-f-r1-1 (2026-11-09T09:26:35+00:00) <= f1-json-f-r1-2 (2026-11-09T09:26:45+00:00)']",
+      "evidence": "ledger start_utc is not strictly monotonic: ['f1-json-f-r1-1 (2026-11-09T09:31:05+00:00) <= f1-json-f-r1-2 (2026-11-09T09:31:15+00:00)']",
       "baseline_status": "PASS"
     },
     {
@@ -168,7 +168,7 @@
       "check_status": "FAIL",
       "verdict": "NOT_PROVEN(NP-VOID)",
       "satisfied": true,
-      "evidence": "per-leg ledger commit window violated: ['f1-json-a-r1-1: committer time 2026-11-09T09:40:20+00:00 not in [2026-11-09T09:26:17+00:00, 2026-11-09T09:26:25+00:00)']",
+      "evidence": "per-leg ledger commit window violated: ['f1-json-a-r1-1: committer time 2026-11-09T09:44:50+00:00 not in [2026-11-09T09:30:47+00:00, 2026-11-09T09:30:55+00:00)']",
       "baseline_status": "PASS"
     }
   ],

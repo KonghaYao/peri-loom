@@ -12,7 +12,7 @@
 
 Gate 0-REAL 6/6 PASS（真实响应体、旧实现同字节失败）、84 腿全链路干跑 `VERDICT: PASS` /
 `MERGE_ALLOWED: true` / 6 门全 PASS / 零 `NP-INSTRUMENT`、17/17 负向控制翻红、`--self-test` 35 项、
-变异矩阵 26/26、`--crosscheck` X1–X7b 全 PASS。**没有任何测量腿**——measurement_legs_at_freeze = 0。
+变异矩阵 28/28、`--crosscheck` X1–X7b 全 PASS。**没有任何测量腿**——measurement_legs_at_freeze = 0。
 
 ## 文件清单
 

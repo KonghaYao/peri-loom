@@ -13,7 +13,7 @@
 | `--crosscheck --r83-root DIR` | 与 `second_impl.py` 对拍：统计 + JSON/protobuf 掩码 + entry 计数 + **真实 body** + 400 个非法域样本 |
 | `--self-check-mutation` | 9 个阈值变异 + A03 根变异，每一个都必须翻转一个固定判决 |
 | `--threshold-liveness` | 每个门阈值都必须能翻转它自己的判决 |
-| `--mutation-matrix-rev10`（旧名 `--mutation-matrix-v9` 仍可用） | 26 条具名变异，全部走生产代码路径 |
+| `--mutation-matrix-rev10`（旧名 `--mutation-matrix-v9` 仍可用） | 28 条具名变异，全部走生产代码路径（含 G1.12 与 G5.9） |
 | `--legacy-r83 --r83-root DIR` | R83 只读重放（G7） |
 
 ## revision 10 新增/收紧的门

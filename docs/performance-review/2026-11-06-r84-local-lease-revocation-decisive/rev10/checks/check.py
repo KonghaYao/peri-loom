@@ -5589,6 +5589,35 @@ def mutation_matrix_rev10(src):
         "fail" if _mask_occurrence_problems(
             dict(cursor_ok, response_mask_span_keys=["baton", "query_duration_ms"],
                  response_mask_span_count=2), None) else "pass")
+    # ---- G1.12 / G5.9 (the two remaining revision-10 gates) --------------------------
+    tmp_ao = tempfile.mkdtemp(prefix="r84v10-ao-", dir="/private/tmp")
+    try:
+        ledger = os.path.join(tmp_ao, "LEDGER.jsonl")
+        with open(ledger, "w", encoding="utf-8") as handle:
+            handle.write(json.dumps({"leg_id": "a"}) + "\n")
+        ao_shim = _Shim(src)
+        ao_shim.criteria_path = os.path.join(tmp_ao, "criteria.json")
+        ao_shim.pins = dict(src.pins, append_only_files={"LEDGER.jsonl": {
+            "baseline_sha256": sha256_bytes(b""), "baseline_lines": 0, "baseline_bytes": 0}})
+        g112_good = [r for r in g1_frozen_pins(ao_shim, None) if r.id == "G1.12"][0]
+        with open(ledger, "ab") as handle:
+            handle.write(b'{"leg_id": "b"')                 # half a line
+        g112_bad = [r for r in g1_frozen_pins(ao_shim, None) if r.id == "G1.12"][0]
+    finally:
+        _rmtree(tmp_ao)
+    add("M25 append-only LEDGER: legal line PASS / half line FAIL", "PASS/FAIL",
+        "%s/%s" % (g112_good.status, g112_bad.status))
+    x1_leg = _FakeLeg([{"phase": "timed", "outcome": "ok", "request_entries": 2,
+                        "response_execute_entries": 1, "response_close_entries": 1,
+                        "response_error_entries": 0, "response_total_entries": 2}],
+                      path=os.path.dirname(os.path.abspath(src.criteria_path)),
+                      leg_id="x1-ok", meta=None)
+    x1_leg.key = "X1L.ladder|json-pipeline"
+    g59_good = [r for r in g5_safety(src, [x1_leg]) if r.id == "G5.9"][0]
+    x1_leg.raw = [dict(x1_leg.raw[0], response_execute_entries=0, response_error_entries=1)]
+    g59_bad = [r for r in g5_safety(src, [x1_leg]) if r.id == "G5.9"][0]
+    add("M26 X1 extension invariant: intact PASS / error entry FAIL", "PASS/FAIL",
+        "%s/%s" % (g59_good.status, g59_bad.status))
     add("M24 W1 must carry one last_insert_rowid span", "fail",
         "fail" if _mask_occurrence_problems(
             {"response_mask_span_keys": ["query_duration_ms"], "response_mask_span_count": 1,
