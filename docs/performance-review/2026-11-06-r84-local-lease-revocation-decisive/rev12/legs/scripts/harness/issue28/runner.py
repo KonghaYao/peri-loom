@@ -72,6 +72,12 @@ class Measurement:
     response_mask_span_keys: list | None = None
     response_step_count: int | None = None
     request_steps: int | None = None
+    # rev12 D1: the structural row count of a cursor stream (hrana.count_cursor_steps).  The
+    # criteria already require ``G5.8: H1 also requires response_rows == 8625`` (revision_10
+    # cursor_span_premise_correction.compensating_checks[3]); the driver wrote it into the
+    # **cextra dict only, so constructing the measurement raised TypeError and the eight H1
+    # legs produced no sample at all.  Declaring the field is the whole fix on this side.
+    response_cursor_rows: int | None = None
     entry_count_error: str = ""
     mask_error: str = ""
 
@@ -105,6 +111,10 @@ class RunResult:
     # status=FAIL / fail_reasons=["instrument_shape_error"].
     instrument_fatal: bool = False
     instrument_error: str = ""
+    # rev12 D10: the frozen b1_pacing pause is measured, not asserted from the configured
+    # value: legrun writes these entries into meta.json.pacing.pause_observed and G2.15
+    # requires exactly ``blocks - 1`` of them, each at least the scheduled pause.
+    pauses: list = field(default_factory=list)
 
     @property
     def timed(self) -> list[Measurement]:
@@ -303,7 +313,15 @@ class Runner:
         if phase != "timed" or self.sample_pause_every <= 0:
             return
         if sample_index > 1 and (sample_index - 1) % self.sample_pause_every == 0:
+            started = time.monotonic()
             time.sleep(self.sample_pause_seconds)
+            # rev12 D10: record what actually happened (scheduler latency included), so
+            # meta.json can prove the pause ran instead of restating the configured value.
+            self.result.pauses.append({
+                "after_sample": sample_index - 1,
+                "seconds": round(time.monotonic() - started, 3),
+                "requested_seconds": self.sample_pause_seconds,
+            })
 
     def _progress(self, spec: ScenarioSpec, protocol) -> None:
         timed = [item for item in self.result.measurements
@@ -542,16 +560,21 @@ class Runner:
                 concurrency=concurrency, baton_reused=baton_reused)
 
     def _prior_masked_sha_differs(self, spec, protocol, masked_sha) -> bool:
-        """True when an earlier sample of the same (scenario, protocol) has another masked sha.
+        """True when an earlier *comparable* sample of the same (scenario, protocol) differs.
 
-        The predicate is the revision-9 one verbatim -- ``not in (None, masked_sha)`` -- only the
-        access is by attribute: ``Measurement`` is a dataclass and has no ``.get``.  A sample with
-        no masked sha (``None``) never triggers; ``outcome`` is the only field this can change and
-        no estimator reads ``outcome`` (see r84-criteria-rev10.md section 3.2).
+        rev12 D8.2: the reference pool is restricted to samples whose bytes are comparable with
+        a successful reply -- ``outcome == "ok"`` and no error entry.  Before that restriction
+        a quota rejection (a 4.4-4.9 kB error envelope) could enter the pool first and make
+        every later success look like ``masked_bytes_mismatch``: 254 of the 960 rev11 B1 timed
+        samples carried the *same* masked sha as the successes, i.e. the bytes never changed,
+        the reference did.  ``outcome`` is still the only field this predicate can set, and no
+        estimator reads ``outcome`` (r84-criteria-rev10.md section 3.2).
         """
         return any(m.response_masked_sha256 not in (None, masked_sha)
                    for m in self.result.measurements
-                   if m.scenario == spec.key and m.protocol == protocol.name)
+                   if m.scenario == spec.key and m.protocol == protocol.name
+                   and m.outcome == "ok"
+                   and m.response_error_entries in (0, None))
 
 
 

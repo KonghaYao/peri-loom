@@ -1,0 +1,188 @@
+{
+  "schema": "r84-rev12-replay-expectations/v1",
+  "subject": "rev11 84-leg evidence replayed through rev12/checks/check.py (--frame replay)",
+  "source": "design §4.1 (rev12 instrument-fix design, v7): rows 1-30, each derived from rev11-run/campaign-verify/full_rows.out, diag_gates.out or the criteria text",
+  "rows": [
+    {
+      "n": 1,
+      "id": "G1.0",
+      "expected": "PASS",
+      "source": "design §4.1 row 1"
+    },
+    {
+      "n": 2,
+      "id": "G1.1-G1.12",
+      "expected": "PASS",
+      "source": "design §4.1 row 2"
+    },
+    {
+      "n": 3,
+      "id": "G2.8,G2.9,G2.11,G2.12,G2.13,G2.13b",
+      "expected": "PASS",
+      "source": "design §4.1 row 3"
+    },
+    {
+      "n": 4,
+      "id": "G2.10",
+      "expected": "FAIL",
+      "source": "design §4.1 row 4"
+    },
+    {
+      "n": 5,
+      "id": "G2.15",
+      "expected": "FAIL",
+      "source": "design §4.1 row 5"
+    },
+    {
+      "n": 6,
+      "id": "G2.16",
+      "expected": "PASS",
+      "source": "design §4.1 row 6"
+    },
+    {
+      "n": 7,
+      "id": "G2.17",
+      "expected": "FAIL",
+      "source": "design §4.1 row 7"
+    },
+    {
+      "n": 8,
+      "id": "G3.7",
+      "expected": "NOT_PROVEN(NP-INSTRUMENT)",
+      "source": "design §4.1 row 8"
+    },
+    {
+      "n": 9,
+      "id": "G3.8/G3.9",
+      "expected": "G3.8 FAIL / G3.9 NOT_PROVEN(NP-INSTRUMENT)",
+      "source": "design §4.1 row 9"
+    },
+    {
+      "n": 10,
+      "id": "G5.1,G5.2,G5.4,G5.5,G5.6,G5.9",
+      "expected": "PASS",
+      "source": "design §4.1 row 10"
+    },
+    {
+      "n": 11,
+      "id": "G5.3",
+      "expected": "FAIL",
+      "source": "design §4.1 row 11"
+    },
+    {
+      "n": 12,
+      "id": "G5.7",
+      "expected": "FAIL",
+      "source": "design §4.1 row 12"
+    },
+    {
+      "n": 13,
+      "id": "G5.8",
+      "expected": "PASS",
+      "source": "design §4.1 row 13"
+    },
+    {
+      "n": 14,
+      "id": "G6.7",
+      "expected": "FAIL",
+      "source": "design §4.1 row 14"
+    },
+    {
+      "n": 15,
+      "id": "G6.8",
+      "expected": "FAIL",
+      "source": "design §4.1 row 15"
+    },
+    {
+      "n": 16,
+      "id": "G6.10-G6.16",
+      "expected": "PASS",
+      "source": "design §4.1 row 16"
+    },
+    {
+      "n": 17,
+      "id": "G6.17",
+      "expected": "PASS",
+      "source": "design §4.1 row 17"
+    },
+    {
+      "n": 18,
+      "id": "G6.18",
+      "expected": "PASS",
+      "source": "design §4.1 row 18"
+    },
+    {
+      "n": 19,
+      "id": "G6.19",
+      "expected": "PASS",
+      "source": "design §4.1 row 19"
+    },
+    {
+      "n": 20,
+      "id": "G6.20",
+      "expected": "FAIL",
+      "source": "design §4.1 row 20"
+    },
+    {
+      "n": 21,
+      "id": "G1.13",
+      "expected": "FAIL",
+      "source": "design §4.1 row 21"
+    },
+    {
+      "n": 22,
+      "id": "G1.14",
+      "expected": "FAIL",
+      "source": "design §4.1 row 22"
+    },
+    {
+      "n": 23,
+      "id": "G1.15",
+      "expected": "PASS",
+      "source": "design §4.1 row 23"
+    },
+    {
+      "n": 24,
+      "id": "gate:concurrency_x1",
+      "expected": "NOT_PROVEN(NP-INSTRUMENT)",
+      "source": "design §4.1 row 24"
+    },
+    {
+      "n": 25,
+      "id": "gate:soak",
+      "expected": "FAIL",
+      "source": "design §4.1 row 25"
+    },
+    {
+      "n": 26,
+      "id": "gate:non_inferiority_latency",
+      "expected": "FAIL",
+      "source": "design §4.1 row 26"
+    },
+    {
+      "n": 27,
+      "id": "gate:non_inferiority_h1",
+      "expected": "NOT_PROVEN(NP-INSTRUMENT)",
+      "source": "design §4.1 row 27"
+    },
+    {
+      "n": 28,
+      "id": "gate:write_w1",
+      "expected": "PASS",
+      "source": "design §4.1 row 28"
+    },
+    {
+      "n": 29,
+      "id": "gate:retention",
+      "expected": "FAIL",
+      "source": "design §4.1 row 29"
+    },
+    {
+      "n": 30,
+      "id": "final_label",
+      "expected": "FAIL",
+      "source": "design §4.1 row 30"
+    }
+  ],
+  "note": "Frozen before the first replay.  A row that comes out stricter than declared (FAIL instead of NOT_PROVEN) must be registered in deviations.md; a row that comes out weaker (PASS where FAIL/NOT_PROVEN was declared) is a defect and stops the round."
+}

@@ -1,0 +1,34 @@
+{
+  "scenario": "x1",
+  "synthetic": false,
+  "port": 25110,
+  "start_utc": "2026-11-09T15:45:39Z",
+  "end_utc": "2026-11-09T15:46:24Z",
+  "launcher_stop": {
+    "outcome": "clean",
+    "reason": "terminal_proof_written",
+    "unresolved_operations": false,
+    "terminal_proof_written": null,
+    "hmac_verified": true,
+    "exit_code": 0
+  },
+  "audit_chain": {
+    "files": [
+      "events.json"
+    ],
+    "records": 12922,
+    "first_sequence": 1,
+    "last_sequence": 12922,
+    "sequence_gaps": [],
+    "sequence_gap_count": 0,
+    "previous_mismatches": [],
+    "previous_mismatch_count": 0,
+    "tail_hash": "e2371b505a6a607dc5ce43b8227d0b413d8cfffdfc7ba2cd64f825e05f7f5739",
+    "head_equals_tail": true,
+    "next_expected_sequence": 12923
+  },
+  "platform_sha256": "a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560",
+  "worker_sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+  "quota": "f1-select-1-json-pipeline-implicit-open-close-c8",
+  "volume": "/private/tmp/r84-stageA-exec/runs/gate0-x1-_gate0-x1-run1"
+}

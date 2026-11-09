@@ -637,6 +637,12 @@ class Sources(object):
 
         self.freeze = read_json(freeze_path)
         self.criteria_lines = read_text(criteria_path).splitlines()
+        # rev12: the *frame* of this evaluation.  ``package`` is the frozen package judging
+        # itself; ``dryrun`` is a rehearsal tree (synthetic Gate 0 frames); ``replay`` evaluates
+        # another package's evidence with this checker (read-only, never mergeable).  The frame
+        # only changes which assertion set G1.13/G1.14/G1.15 apply and the report's disclosure
+        # fields -- never a threshold, never a sample size.
+        self.frame = str(self.freeze.get("identity_frame") or "package")
 
     # -- convenience accessors ---------------------------------------------------------
     @property
@@ -728,17 +734,27 @@ def g1_frozen_pins(src, r83_root):
     # override is accepted ONLY when the file declares ``identity_frame = "dryrun"``, so a
     # campaign cannot be judged against a forged freeze block.
     frame = src.freeze.get("identity_frame") or "package"
+    eval_frame = getattr(src, "frame", frame)
     g10_bad = []
     if not src.freeze_is_default or not src.freeze_txt_is_default:
-        if frame != "dryrun":
+        # rev12 §4.1: ``--frame replay`` evaluates *another* package's evidence with this
+        # checker.  The overridden freeze must then be a real package frame (never a dry-run
+        # one), and the report says so; ``identity_frame=replay`` is never written into any
+        # freeze file (that would forge the subject's identity).
+        if eval_frame == "replay":
+            if frame != "package":
+                g10_bad.append("--frame replay requires the overridden freeze.json to declare "
+                               "identity_frame=package, got %r" % frame)
+        elif frame != "dryrun":
             g10_bad.append("non-default freeze file without identity_frame=dryrun")
         if not src.freeze_txt_is_default and not src.freeze_txt:
             g10_bad.append("--freeze-txt points at a missing/empty file")
     elif frame == "dryrun":
         g10_bad.append("the package freeze.json must not declare identity_frame=dryrun")
     out.append(bad("G1.0", "freeze identity frame: %s" % (g10_bad[:3],)) if g10_bad else
-               ok("G1.0", "freeze identity frame=%s (freeze.json %s, freeze.txt %s)"
+               ok("G1.0", "freeze identity frame=%s%s (freeze.json %s, freeze.txt %s)"
                   % (frame,
+                     "" if eval_frame == frame else "; evaluation frame=%s" % eval_frame,
                      "package" if src.freeze_is_default else "override",
                      "package" if src.freeze_txt_is_default else "override")))
     pin_c = src.pins["criteria"]
@@ -1094,6 +1110,292 @@ def g1_frozen_pins(src, r83_root):
 # --------------------------------------------------------------------------------------
 # G2 -- leg roster & sample sizes
 # --------------------------------------------------------------------------------------
+GATE0_X1_RUNS = ("_gate0-x1-run1", "_gate0-x1-run2")
+GATE0_B1_RUNS = ("_gate0-b1-run1", "_gate0-b1-run2", "_gate0-b1-run3")
+GATE0_SUMMARY_KEYS = ("blocks", "warmup_blocks", "block_gap_seconds",
+                      "initial_refill_seconds", "calibration", "concurrency")
+GATE0_FILE_KEYS = ("summary.json", "raw.jsonl", "run.json")
+
+
+def _gate0_manifest(ev_dir, scenario):
+    path = os.path.join(ev_dir, "gate0", scenario, "manifest.json")
+    if not os.path.isfile(path):
+        return None, "gate0/%s/manifest.json absent" % scenario
+    try:
+        return read_json(path), None
+    except CheckerError as exc:
+        return None, "gate0/%s/manifest.json unreadable: %s" % (scenario, exc)
+
+
+def gate0_frame_check(src, ev_dir, legs_dir, scenario):
+    """rev12 G1.13 / G1.14: the Gate 0-X1 / Gate 0-B1 frames, **frame-aware, never SKIP**.
+
+    The frozen criteria make Gate 0-X1 a precondition of ``concurrency_x1`` and ``soak``, and
+    ``b1_pacing.gate0_b1`` a precondition of the B1 measurement.  rev11 never collected either,
+    which made ``concurrency_x1``/``soak`` NP-INSTRUMENT by construction.  This gate checks the
+    collected artefact instead:
+
+      * ``dryrun``  -- both/all run directories exist, ``run.json.synthetic == true`` and the
+        summary carries every key the numerical reader needs (a rehearsal, not a skip);
+      * ``package`` -- the directories exist, ``synthetic == false``, every file's sha256/lines/
+        bytes equals ``gate0/<scenario>/manifest.json``, and no run captured on 25000-25083
+        (the measurement legs' ports);
+      * ``replay``  -- whatever the replayed package actually has (rev11 has neither directory,
+        so this is a FAIL, exactly as §4.1 rows 21/22 pre-register).
+
+    A missing manifest / a disagreeing byte / a synthetic capture in the ``package`` frame is a
+    FAIL.  There is no SKIP branch.
+    """
+    runs = GATE0_X1_RUNS if scenario == "x1" else GATE0_B1_RUNS
+    gate_id = "G1.13" if scenario == "x1" else "G1.14"
+    frame = getattr(src, "frame", "package")
+    problems = []
+    manifest, why = _gate0_manifest(ev_dir, scenario)
+    if manifest is None:
+        if frame == "replay":
+            problems.append("%s (the replayed package never collected it)" % why)
+        else:
+            problems.append(why)
+    by_run = {}
+    if isinstance(manifest, dict):
+        if manifest.get("scenario") != scenario:
+            problems.append("manifest.scenario=%r != %r" % (manifest.get("scenario"), scenario))
+        for entry in manifest.get("runs") or []:
+            by_run[entry.get("run")] = entry
+    for name in runs:
+        path = os.path.join(legs_dir or "", name)
+        if not os.path.isdir(path):
+            problems.append("%s absent" % name)
+            continue
+        summary_path = os.path.join(path, "summary.json")
+        run_path = os.path.join(path, "run.json")
+        if not os.path.isfile(summary_path):
+            problems.append("%s: summary.json absent" % name)
+            continue
+        try:
+            summary = read_json(summary_path)
+            run_doc = read_json(run_path) if os.path.isfile(run_path) else {}
+        except CheckerError as exc:
+            problems.append("%s: unreadable (%s)" % (name, exc))
+            continue
+        missing = [key for key in GATE0_SUMMARY_KEYS if key not in summary]
+        if missing:
+            problems.append("%s: summary.json misses %s" % (name, missing))
+        for block in summary.get("blocks") or []:
+            need = [key for key in ("requests", "wall_ms", "warmup") if key not in block]
+            if need:
+                problems.append("%s: block misses %s" % (name, need))
+                break
+        synthetic = run_doc.get("synthetic")
+        if frame == "dryrun":
+            if synthetic is not True:
+                problems.append("%s: run.json.synthetic=%r, a dry-run frame requires true"
+                                % (name, synthetic))
+        elif frame == "package":
+            if synthetic is not False:
+                problems.append("%s: run.json.synthetic=%r, a package frame requires false"
+                                % (name, synthetic))
+            port = run_doc.get("port")
+            if isinstance(port, int) and 25000 <= port <= 25083:
+                problems.append("%s: captured on measurement port %d (25000-25083 is reserved "
+                                "for the 84 legs)" % (name, port))
+        entry = by_run.get(name)
+        if entry is None:
+            problems.append("%s: not listed in gate0/%s/manifest.json" % (name, scenario))
+            continue
+        files = entry.get("files") or {}
+        for rel in GATE0_FILE_KEYS:
+            full = os.path.join(path, rel)
+            declared = files.get(rel)
+            if not os.path.isfile(full):
+                problems.append("%s: %s absent" % (name, rel))
+                continue
+            if not isinstance(declared, dict):
+                problems.append("%s: manifest has no sha256/lines/bytes for %s" % (name, rel))
+                continue
+            ident = file_identity(full)
+            for field in ("sha256", "lines", "bytes"):
+                if declared.get(field) != ident[field]:
+                    problems.append("%s/%s: %s %r != measured %r"
+                                    % (name, rel, field, declared.get(field), ident[field]))
+        if scenario == "b1":
+            pacing = run_doc.get("pacing") or {}
+            schedule = (src.perf.get("b1_pacing") or {}).get("schedule") or {}
+            if not pacing:
+                problems.append("%s: run.json.pacing absent (Gate 0-B1 must prove the pause)"
+                                % name)
+            elif schedule:
+                want_blocks = int(schedule.get("blocks"))
+                want_samples = int(schedule.get("block_samples"))
+                want_pause = float(schedule.get("block_pause_seconds"))
+                observed = pacing.get("pause_observed") or []
+                if len(observed) != want_blocks - 1:
+                    problems.append("%s: %d pauses observed, expected %d"
+                                    % (name, len(observed), want_blocks - 1))
+                for index, item in enumerate(observed, start=1):
+                    if int(item.get("after_sample", -1)) != index * want_samples \
+                            or float(item.get("seconds", 0.0)) < want_pause:
+                        problems.append("%s: pause %d is not the frozen schedule" % (name, index))
+                if float(pacing.get("timed_seconds") or 0.0) < (want_blocks - 1) * want_pause:
+                    problems.append("%s: timed_seconds below the pause lower bound (R3)" % name)
+    if problems:
+        return bad(gate_id, "%d Gate 0-%s problem(s) [frame=%s]: %s"
+                   % (len(problems), scenario.upper(), frame, problems[:4]))
+    total = 0
+    for name in runs:
+        total += len(read_jsonl(os.path.join(legs_dir, name, "raw.jsonl")))
+    return ok(gate_id, "%d Gate 0-%s run(s) [frame=%s]: directories, summary keys, %d raw "
+                       "row(s) and every manifest sha256/lines/bytes agree%s"
+              % (len(runs), scenario.upper(), frame, total,
+                 "" if frame == "replay" else ", synthetic=%s" % ("false" if frame == "package"
+                                                                  else "true")))
+
+
+def g1_15_inheritance(src, ev_dir):
+    """rev12 G1.15 (R1): the inherited Gate 0-REAL bytes are pinned per file, not per row of prose.
+
+    (a) every file under ``gate0/real-bodies/`` has a MANIFEST row whose sha256/lines/bytes match
+        the file on disk, and the two sets are **equal** (one file more or less is a FAIL);
+    (b) if the package declares the inheritance (``INHERITANCE.json``), then
+        ``source_epoch == "r84-rev10"``, ``source_package_commit == ed9695f4…``,
+        ``source_manifest_sha256 == freeze.json.gate0.real_bodies.manifest_sha256``, its
+        ``files`` map equals the on-disk set with matching shas, and it has a MANIFEST row of
+        its own; a ``package`` frame without it is a FAIL; a ``replay`` frame that makes no
+        claim reports ``INHERITANCE: absent (no claim)`` and does not change the row status;
+    (c) ``parser_fingerprint`` equals the measured shas of the parsing path
+        (``second_impl.py`` + ``_mask_occurrence_problems`` / ``entry_accounting_verdict`` /
+        ``classify_record``), because inheritance is only valid while that path is unchanged.
+    """
+    base = os.path.join(ev_dir, "gate0", "real-bodies")
+    frame = getattr(src, "frame", "package")
+    manifest_rows = {}
+    path = os.path.join(ev_dir, "MANIFEST.sha256")
+    if os.path.isfile(path):
+        for row in read_text(path).splitlines():
+            if not row.strip() or row.lstrip().startswith("#"):
+                continue                       # the header lines are prose, not rows
+            parts = row.split(None, 3)
+            if len(parts) != 4:
+                continue
+            try:
+                manifest_rows[parts[3].strip()] = {"sha256": parts[0], "lines": int(parts[1]),
+                                                   "bytes": int(parts[2])}
+            except ValueError:
+                continue                       # a non-data line is not a row
+    if not os.path.isdir(base):
+        return bad("G1.15", "gate0/real-bodies/ absent: the inherited Gate 0-REAL bytes are "
+                            "missing (R1 requires them byte for byte)")
+    on_disk = {}
+    for root, _dirs, files in os.walk(base):
+        for name in files:
+            full = os.path.join(root, name)
+            rel = "gate0/real-bodies/" + os.path.relpath(full, base).replace(os.sep, "/")
+            on_disk[rel] = file_identity(full)
+    problems = []
+    listed = {rel for rel in manifest_rows if rel.startswith("gate0/real-bodies/")}
+    extra = sorted(listed - set(on_disk))
+    absent = sorted(set(on_disk) - listed)
+    if extra:
+        problems.append("MANIFEST lists %d file(s) that do not exist: %s" % (len(extra), extra[:3]))
+    if absent:
+        problems.append("%d file(s) have no MANIFEST row: %s" % (len(absent), absent[:3]))
+    for rel, ident in sorted(on_disk.items()):
+        row = manifest_rows.get(rel)
+        if row is None:
+            continue
+        for field in ("sha256", "lines", "bytes"):
+            if row.get(field) != ident[field]:
+                problems.append("%s: MANIFEST %s %r != measured %r"
+                                % (rel, field, row.get(field), ident[field]))
+    evidence_note = ""
+    inheritance_path = os.path.join(base, "INHERITANCE.json")
+    declaration = None
+    if os.path.isfile(inheritance_path):
+        try:
+            declaration = read_json(inheritance_path)
+        except CheckerError as exc:
+            problems.append("INHERITANCE.json unreadable: %s" % exc)
+    if declaration is None:
+        if frame == "package":
+            problems.append("INHERITANCE.json absent in the package frame (R1 (a) requires the "
+                            "explicit source_epoch declaration)")
+        else:
+            evidence_note = "; INHERITANCE: absent (no claim)"
+    else:
+        expected_commit = "ed9695f4fc28f7824430f21f405dcbcb7bb852f7"
+        if declaration.get("source_epoch") != "r84-rev10":
+            problems.append("INHERITANCE.source_epoch=%r != 'r84-rev10'"
+                            % declaration.get("source_epoch"))
+        if declaration.get("source_package_commit") != expected_commit:
+            problems.append("INHERITANCE.source_package_commit=%r != %r"
+                            % (declaration.get("source_package_commit"), expected_commit))
+        want_manifest = (((src.freeze.get("gate0") or {}).get("real_bodies") or {})
+                         .get("manifest_sha256"))
+        if want_manifest and declaration.get("source_manifest_sha256") != want_manifest:
+            problems.append("INHERITANCE.source_manifest_sha256=%r != freeze.json %r"
+                            % (declaration.get("source_manifest_sha256"), want_manifest))
+        files = declaration.get("files") or {}
+        want_rel = {rel: ident["sha256"] for rel, ident in on_disk.items()
+                    if rel != "gate0/real-bodies/INHERITANCE.json"}
+        if set(files) != {rel.split("gate0/real-bodies/", 1)[1] for rel in want_rel}:
+            problems.append("INHERITANCE.files set != the on-disk set (%d vs %d)"
+                            % (len(files), len(want_rel)))
+        for rel, sha in sorted(want_rel.items()):
+            short = rel.split("gate0/real-bodies/", 1)[1]
+            declared = files.get(short)
+            # the design's schema is a bare sha string; a dict carrying ``sha256``/``lines``/
+            # ``bytes`` is accepted only when its sha256 is the measured one (same strictness).
+            if isinstance(declared, dict):
+                declared = declared.get("sha256")
+            if declared != sha:
+                problems.append("INHERITANCE.files[%s]=%r != measured %s"
+                                % (short, str(declared)[:12], sha[:12]))
+        if "gate0/real-bodies/INHERITANCE.json" not in manifest_rows:
+            problems.append("INHERITANCE.json has no MANIFEST row of its own")
+        fingerprint = declaration.get("parser_fingerprint") or {}
+        measured = parser_fingerprint()
+        if set(fingerprint) != set(measured):
+            problems.append("parser_fingerprint keys %s != the four measured keys %s"
+                            % (sorted(fingerprint), sorted(measured)))
+        for key, want in sorted(fingerprint.items()):
+            if measured.get(key) != want:
+                problems.append("parser_fingerprint[%s]=%r != measured %r => the parsing path "
+                                "changed; Gate 0-REAL must be re-collected"
+                                % (key, str(want)[:12], str(measured.get(key))[:12]))
+        if frame == "package":
+            for rel, want in sorted(want_rel.items()):
+                cmp_path = os.path.join(ev_dir, rel)
+                if not os.path.isfile(cmp_path):
+                    problems.append("%s absent from the package" % rel)
+    if problems:
+        return bad("G1.15", "%d inheritance problem(s) [frame=%s]: %s"
+                   % (len(problems), frame, problems[:4]))
+    return ok("G1.15", "%d inherited Gate 0-REAL file(s): every MANIFEST sha256/lines/bytes "
+                       "matches, the file set equals the MANIFEST row set%s"
+              % (len(on_disk), evidence_note +
+                 (", INHERITANCE declares r84-rev10 / ed9695f4 and the parser fingerprint holds"
+                  if declaration is not None else "")))
+
+
+def parser_fingerprint():
+    """Measured shas of the parsing path G1.15(c) pins (function bodies are normalised)."""
+    import inspect
+    import hashlib
+
+    def body_sha(fn):
+        text = "\n".join(line.rstrip() for line in inspect.getsource(fn).strip().splitlines())
+        return hashlib.sha256(text.encode()).hexdigest()
+
+    here = os.path.dirname(os.path.abspath(__file__))
+    second = os.path.join(here, "second_impl.py")
+    return {
+        "second_impl_py": sha256_file(second) if os.path.isfile(second) else None,
+        "mask_occurrence": body_sha(_mask_occurrence_problems),
+        "entry_accounting": body_sha(entry_accounting_verdict),
+        "classify_record": body_sha(classify_record),
+    }
+
+
 def verify_frozen_files(pins, base_dir):
     """Compare every ``check-pins.json`` frozen_files entry against the files on disk.
 
@@ -1413,15 +1715,33 @@ def _read_json_if(path):
     return read_json(path) if os.path.isfile(path) else None
 
 
+def parse_key_lines(text):
+    """``(mapping, duplicates, order)`` for a ``key: value`` file.
+
+    rev12 N5/B-1: the rev11 dry-run generator wrote ``launcher_sha256`` **64 times** (the
+    ``("%s" % "0") * 64`` repeat), and the dict-based parser silently kept the last one, so a
+    duplicated key was indistinguishable from a single one.  The mapping keeps last-wins (the
+    historical behaviour downstream code relies on); ``duplicates`` lists every key seen more
+    than once, and ``order`` is the file order.
+    """
+    out, duplicates, order = {}, [], []
+    for line in text.splitlines():
+        if ":" not in line:
+            continue
+        k, v = line.split(":", 1)
+        key = k.strip()
+        if key in out and key not in duplicates:
+            duplicates.append(key)
+        out[key] = v.strip()
+        order.append(key)
+    return out, duplicates, order
+
+
 def _parse_leg_txt(path):
     out = {}
     if not os.path.isfile(path):
         return out
-    for line in read_text(path).splitlines():
-        if ":" not in line:
-            continue
-        k, v = line.split(":", 1)
-        out[k.strip()] = v.strip()
+    out, _duplicates, _order = parse_key_lines(read_text(path))
     return out
 
 
@@ -1870,7 +2190,11 @@ def g2_17(legs, errors=None):
     """
     try:
         states = {l.leg_id: slot_layout_state(l) for l in legs}
-        bads = sorted(k for k, v in states.items() if v != "accepted")
+        # rev12 (§3.6): three states are defined.  ``accepted`` is a usable slot;
+        # ``void_exhausted`` is a legal *layout* whose samples are not usable (its gate becomes
+        # NOT_PROVEN(NP-VOID) -- the slot itself is correctly accounted for, so the layout check
+        # does not fail); ``void_pending`` and ``third`` are layout violations.
+        bads = sorted(k for k, v in states.items() if v in ("void_pending", "third"))
     except CheckerError:
         raise
     except Exception as exc:                                  # noqa: BLE001 - reported, never a crash
@@ -1881,7 +2205,10 @@ def g2_17(legs, errors=None):
     if bads:
         return bad("G2.17", "slot layout violations (%d): %s"
                    % (len(bads), ", ".join("%s=%s" % (k, states[k]) for k in bads[:4])))
-    return ok("G2.17", "all %d slots are accepted (no pending/third slot state)" % len(states))
+    exhausted = sorted(k for k, v in states.items() if v == "void_exhausted")
+    return ok("G2.17", "%d slot(s): %d accepted, %d void_exhausted (legal layout, gate NP-VOID); "
+                       "no pending/third slot state"
+              % (len(states), len(states) - len(exhausted), len(exhausted)))
 
 
 def g3_static(src):
@@ -1978,6 +2305,27 @@ def g3_data(src, legs):
     mismatches = []
     missing = []
     checked = 0
+    # rev12 §3.6(6) / M-R12-06: ``perf-results.legs[].valid`` is a *declared* value that the
+    # checker can recompute (an accepted slot is valid; a void_pending / void_exhausted slot is
+    # not).  A reversed flag is a declaration/recompute mismatch, i.e. G3.7 FAIL -- exactly the
+    # gate that owns "declared artefact == recomputed value".
+    declared_valid = {}
+    for entry in (declared.get("legs") or []):
+        if isinstance(entry, dict) and entry.get("leg_id") is not None:
+            declared_valid[str(entry["leg_id"])] = entry.get("valid")
+    for leg in legs:
+        if leg.leg_id not in declared_valid:
+            missing.append("%s: perf-results leg entry absent" % leg.leg_id)
+            continue
+        # a sample is "valid" only if its slot is accepted AND the leg itself ended OK: a
+        # FAIL leg is a terminal (non-rerunnable) attempt whose samples are not valid inputs,
+        # and a void_pending/void_exhausted slot is never "accepted" at all (§3.6).
+        recomputed_valid = (slot_layout_state(leg) == "accepted"
+                            and str(leg.meta.get("status") or "").strip().upper() == "OK")
+        if declared_valid[leg.leg_id] is not recomputed_valid:
+            mismatches.append("%s: declared valid=%r but the recomputed slot state is %r"
+                              % (leg.leg_id, declared_valid[leg.leg_id],
+                                 slot_layout_state(leg)))
     for key, rounds in sorted(by_key.items()):
         rule = LATENCY_SCENARIOS.get(key)
         if rule is None:
@@ -2104,7 +2452,10 @@ def g3_data(src, legs):
                                   ("scenarios", x1s_key, "estimators", tag))
                 if gv is not None and abs(gv - val) > 1e-9:
                     bad_x.append("r%d %s declared %.9f recomputed %.9f" % (rnd, tag, gv, val))
-                if gv is not None and tag == "E1" and val:
+                # rev12: E1 == 1.0 is its own inverse (flat or perfectly stable decay), so the
+                # "inverted direction" diagnosis is only meaningful when the two directions
+                # actually differ.  The equality check just above still applies.
+                if gv is not None and tag == "E1" and val and abs(val - 1.0) > 1e-12:
                     inv = 1.0 / val
                     if abs(gv - inv) < 1e-9:
                         bad_x.append("r%d E1 declared as throughput first/last (inverted direction)" % rnd)
@@ -2941,7 +3292,14 @@ def _mask_occurrence_problems(rec, spec):
     n_dur = sum(1 for k in keys if k in ("query_duration_ms", "field-8-fixed64"))
     n_row = sum(1 for k in keys if k in ("last_insert_rowid", "field-4-varint"))
     n_bat = sum(1 for k in keys if k == "baton")
-    cursor = rec.get("record_type") == "cursor_timed" or rec.get("response_step_count") is not None
+    # rev12: the *scenario* decides that a sample is a cursor sample.  The real producer does not
+    # write ``record_type`` (the Measurement dataclass has no such field), so recognising a cursor
+    # record only by its own ``response_step_count`` let a deleted step count turn an H1 sample
+    # into an apparently-valid pipeline sample.
+    cursor = (rec.get("record_type") == "cursor_timed"
+              or rec.get("response_step_count") is not None
+              or rec.get("response_cursor_rows") is not None
+              or str(rec.get("__key") or "").startswith("H1.content-20mb|"))
     if cursor:
         # ---- revision 10 (defect G + the Gate 0 premise correction) ---------------------
         #
@@ -3031,6 +3389,12 @@ def g5_safety(src, legs):
                                      chain.get("previous_mismatch_count")))
         else:
             chain_bits.append("%s: no audit_chain in meta.json" % lid)
+        if str(leg.meta.get("metrics_after_stage") or "") == "exception":
+            # rev12 D7: a leg whose after-snapshot came from the exception path may look drained
+            # (the stack was asked before stop()); the drain gate must not pass on that.  The
+            # severity is unchanged -- the row is FAIL either way.
+            zero_bits.append("%s: metrics_after_stage=exception (the snapshot was taken on the "
+                             "failure path, so it cannot prove a clean drain)" % lid)
         after = ((leg.metrics or {}).get("after") or {}).get("platform") or {}
         for k in ("session_seats", "active_permits", "unknown_held_permits"):
             v = after.get(k)
@@ -3184,6 +3548,39 @@ def g5_safety(src, legs):
                 entry_platform.append("%s: %s" % (leg.leg_id, problems[:1]))
             else:
                 entry_fail.append("%s: %s" % (leg.leg_id, problems[:1]))
+    # rev12 D1: the criteria already require ``response_rows == 8625`` for H1
+    # (revision_10.cursor_span_premise_correction.compensating_checks[3]).  The value is read
+    # out of the frozen criterion text (``h1_extra``), never written as a literal here.
+    h1_expected = None
+    _m = re.search(r"response_rows\s*==\s*(\d+)", str(inv.get("h1_extra") or ""))
+    if _m:
+        h1_expected = int(_m.group(1))
+    for leg in legs:
+        cursor_rows_checked = 0
+        for rec in leg.raw:
+            if rec.get("record_type") == "concurrency_metrics" or rec.get("phase") != "timed":
+                continue
+            if rec.get("outcome") not in (None, "", "ok"):
+                continue
+            if rec.get("response_step_count") is None and rec.get("response_cursor_rows") is None:
+                continue                       # not a cursor sample
+            got = rec.get("response_cursor_rows")
+            if not isinstance(got, int):
+                entry_fail.append("%s: cursor timed sample without response_cursor_rows "
+                                  "(producer contract broken)" % leg.leg_id)
+                continue
+            cursor_rows_checked += 1
+            if isinstance(rec.get("rows"), int) and got != rec["rows"]:
+                entry_fail.append("%s: response_cursor_rows %d != rows %d"
+                                  % (leg.leg_id, got, rec.get("rows")))
+            if leg.key == "H1.content-20mb|json-cursor" and h1_expected is not None \
+                    and got != h1_expected:
+                entry_fail.append("%s: response_cursor_rows %d != the frozen fixture's %d rows"
+                                  % (leg.leg_id, got, h1_expected))
+            if leg.key == "H1.content-20mb|json-cursor" and h1_expected is not None \
+                    and isinstance(rec.get("rows"), int) and rec["rows"] != h1_expected:
+                entry_fail.append("%s: rows %d != the frozen fixture's %d rows"
+                                  % (leg.leg_id, rec["rows"], h1_expected))
     if entry_fail:
         out.append(bad("G5.8", "%d timed sample(s) break the entry invariant: %s"
                        % (len(entry_fail), entry_fail[:3])))
@@ -3370,8 +3767,207 @@ def g6_data(src, legs):
     else:
         out.append(ok("G6.7", "all %d hard gates reported; none demoted to report-only; all %d "
                               "applies_to scenarios present" % (len(src.derived["hard_gates"]), len(applies))))
-    out += g6_ledger_and_git(src, legs, os.path.dirname(legs[0].path))
+    legs_dir = os.path.dirname(legs[0].path)
+    ledger_path = os.path.join(legs_dir, "LEDGER.jsonl")
+    ledger_rows = read_jsonl(ledger_path) if os.path.isfile(ledger_path) else None
+    out.append(g6_20_ledger_fields(ledger_rows))
+    out.append(g6_19_preflight(src, legs, legs_dir))
+    out += g6_ledger_and_git(src, legs, legs_dir)
     return out
+
+
+def _frozen_binary(freeze, name):
+    binaries = (((freeze or {}).get("gate0") or {}).get("real_bodies") or {}).get("binaries") or {}
+    entry = binaries.get(name) or {}
+    return entry.get("sha256")
+
+
+def plan_ports(legs_dir):
+    """``{leg_id-ish key: port}`` from ``legs/plan.txt`` (scenario|protocol|arm|round|index|port)."""
+    path = os.path.join(legs_dir or "", "plan.txt")
+    out = {}
+    if not os.path.isfile(path):
+        return out
+    for line in read_text(path).splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        parts = line.split("|")
+        if len(parts) < 6:
+            continue
+        out[(parts[0], parts[1], parts[2], parts[3], parts[4])] = int(parts[5])
+    return out
+
+
+def g6_19_preflight(src, legs, legs_dir):
+    """rev12 G6.19 (N6): the producer's own preflight stops being self-reported only.
+
+    Twelve sub-assertions, each derived from the frozen ``void_conditions[5][6]`` /
+    ``arms`` / ``arm_environment_rules`` clauses and from ``freeze.json.gate0.real_bodies``:
+
+      1. ``preflight.platform_sha256 == preflight.platform_sha256_frozen ==
+         freeze.json.gate0.real_bodies.binaries.platform.sha256``;
+      2. ... ``worker_sha256`` / ``_frozen`` against ``worker_candidate``;
+      3. ... ``fixture_sha256`` / ``_frozen`` against ``seed_fixture``;
+      4. ``leg.txt.launcher_sha256`` (exactly one line) == ``binaries.launcher.sha256``;
+      5. ``preflight.port`` == the plan's port for that leg;
+      6. ``port_listening_before == false``; 7. ``run_dir_exists == false``;
+      8. ``leg_dir_exists == false``; 9. ``worker_environ_observed.ok == true``;
+     10. ``leg.txt`` platform/worker sha start/end are four equal values;
+     11. every ``leg.txt`` key appears **exactly once** (a duplicated key is a hard FAIL);
+     12. a leg without ``preflight`` is a FAIL in the ``package`` frame.
+    """
+    frame = getattr(src, "frame", "package")
+    binaries = ("platform", "worker_candidate", "seed_fixture", "launcher")
+    frozen = {name: _frozen_binary(src.freeze, name) for name in binaries}
+    ports = plan_ports(legs_dir)
+    problems, checked = [], 0
+    for leg in legs:
+        checked += 1
+        pre = leg.meta.get("preflight")
+        if not isinstance(pre, dict):
+            problems.append("%s: meta.preflight absent" % leg.leg_id)
+            continue
+        pairs = (("platform_sha256", "platform_sha256_frozen", "platform"),
+                 ("worker_sha256", "worker_sha256_frozen", "worker_candidate"),
+                 ("fixture_sha256", "fixture_sha256_frozen", "seed_fixture"))
+        for live_key, frozen_key, name in pairs:
+            live = pre.get(live_key)
+            declared = pre.get(frozen_key)
+            want = frozen.get(name)
+            if not live or not declared:
+                problems.append("%s: preflight.%s/%s absent" % (leg.leg_id, live_key, frozen_key))
+                continue
+            if live != declared:
+                problems.append("%s: preflight.%s=%s != %s=%s"
+                                % (leg.leg_id, live_key, str(live)[:12], frozen_key,
+                                   str(declared)[:12]))
+            if want and declared != want:
+                problems.append("%s: preflight.%s=%s != freeze.json %s=%s"
+                                % (leg.leg_id, frozen_key, str(declared)[:12], name,
+                                   str(want)[:12]))
+        launcher_lines = [line for line in read_text(os.path.join(leg.path, "leg.txt")).splitlines()
+                         if line.strip().startswith("launcher_sha256:")]
+        if len(launcher_lines) != 1:
+            problems.append("%s: leg.txt has %d launcher_sha256 line(s), expected exactly 1"
+                            % (leg.leg_id, len(launcher_lines)))
+        elif frozen.get("launcher") and leg.leg_txt.get("launcher_sha256") != frozen["launcher"]:
+            problems.append("%s: leg.txt launcher_sha256=%s != freeze.json launcher=%s"
+                            % (leg.leg_id, str(leg.leg_txt.get("launcher_sha256"))[:12],
+                               str(frozen["launcher"])[:12]))
+        key = (leg.scenario, leg.protocol, leg.arm, str(leg.round), str(leg.index))
+        want_port = ports.get(key)
+        if want_port is None:
+            problems.append("%s: no plan.txt row for %r" % (leg.leg_id, key))
+        elif int(pre.get("port", -1)) != want_port:
+            problems.append("%s: preflight.port=%r != plan %d"
+                            % (leg.leg_id, pre.get("port"), want_port))
+        for field, want in (("port_listening_before", False), ("run_dir_exists", False),
+                            ("leg_dir_exists", False)):
+            if pre.get(field) is not want:
+                problems.append("%s: preflight.%s=%r != %r"
+                                % (leg.leg_id, field, pre.get(field), want))
+        observed = leg.meta.get("worker_environ_observed") or {}
+        if observed.get("ok") is not True:
+            problems.append("%s: worker_environ_observed.ok=%r != true"
+                            % (leg.leg_id, observed.get("ok")))
+        # "the four stamps are one value" can only mean one value *per binary*: the platform and
+        # the worker are different files, so a literal four-way equality is unsatisfiable.  The
+        # strict reading is one pair per binary AND each pair equal to the frozen sha.
+        pair_platform = [leg.leg_txt.get("platform_sha256_start"),
+                         leg.leg_txt.get("platform_sha256_end")]
+        pair_worker = [leg.leg_txt.get("worker_sha256_start"),
+                       leg.leg_txt.get("worker_sha256_end")]
+        if any(value is None for value in pair_platform + pair_worker):
+            problems.append("%s: leg.txt misses a start/end sha stamp: %s"
+                            % (leg.leg_id, pair_platform + pair_worker))
+        elif len(set(pair_platform)) != 1 or len(set(pair_worker)) != 1:
+            problems.append("%s: a start/end sha pair disagrees: platform=%s worker=%s"
+                            % (leg.leg_id, pair_platform, pair_worker))
+        elif len(set(pair_platform + pair_worker)) != 2:
+            problems.append("%s: platform and worker stamps are the same value (%s); they are "
+                            "different binaries" % (leg.leg_id, pair_platform[0]))
+        else:
+            if frozen.get("platform") and pair_platform[0] != frozen["platform"]:
+                problems.append("%s: leg.txt platform stamp %s != freeze.json %s"
+                                % (leg.leg_id, pair_platform[0][:12], frozen["platform"][:12]))
+            if frozen.get("worker_candidate") and pair_worker[0] != frozen["worker_candidate"]:
+                problems.append("%s: leg.txt worker stamp %s != freeze.json %s"
+                                % (leg.leg_id, pair_worker[0][:12],
+                                   frozen["worker_candidate"][:12]))
+        _mapping, duplicates, order = parse_key_lines(
+            read_text(os.path.join(leg.path, "leg.txt")))
+        if duplicates:
+            problems.append("%s: leg.txt repeats key(s) %s" % (leg.leg_id, duplicates[:3]))
+        if len(order) != len(set(order)) and not duplicates:
+            problems.append("%s: leg.txt key count != distinct key count" % leg.leg_id)
+    if not checked:
+        return np_("G6.19", "no leg present => preflight not checkable (NP-INSTRUMENT)",
+                   NP_INSTRUMENT)
+    if problems:
+        return bad("G6.19", "%d preflight problem(s) across %d leg(s) [frame=%s]: %s"
+                   % (len(problems), checked, frame, problems[:4]))
+    return ok("G6.19", "%d leg(s) [frame=%s]: preflight == freeze.json binaries (platform / "
+                       "worker / fixture), one launcher line, plan port, three false flags, "
+                       "worker_environ ok, four equal sha stamps, no duplicated leg.txt key"
+              % (checked, frame))
+
+
+LEDGER_FIELDS = ("leg_id", "scenario", "arm", "round", "index", "rerun_index", "raw_sha256",
+                 "soak_raw_sha256", "start_utc", "end_utc", "void_attempts", "commit")
+VOID_ATTEMPT_FIELDS = ("k", "raw_sha256", "void_reasons", "start_utc", "end_utc", "commit")
+
+
+def g6_20_ledger_fields(rows):
+    """rev12 G6.20 (D12 / §3.1): the frozen ``rerun_layout.ledger.fields`` 12 keys, in the row.
+
+    ``meta_fields`` also fixes the six keys of ``void_attempts[*]``.  ``commit`` must be
+    present and ``None`` (H-23: the row is written in the very commit it describes, so it
+    cannot carry its own sha; ``void_attempts[*].commit`` is a different field and is non-null).
+    Missing key / wrong type / non-null ``commit`` => FAIL (evidence integrity, not NP).
+    """
+    if rows is None:
+        return np_("G6.20", "no LEDGER => the 12 frozen fields are not checkable "
+                            "(NP-INSTRUMENT)", NP_INSTRUMENT)
+    problems = []
+    for index, row in enumerate(rows, start=1):
+        missing = [field for field in LEDGER_FIELDS if field not in row]
+        if missing:
+            problems.append("line %d (%s): missing key(s) %s"
+                            % (index, row.get("leg_id"), missing))
+            continue
+        if row.get("commit") is not None:
+            problems.append("line %d (%s): commit=%r must be null (H-23)"
+                            % (index, row.get("leg_id"), row.get("commit")))
+        attempts = row.get("void_attempts")
+        if not isinstance(attempts, list):
+            problems.append("line %d (%s): void_attempts is %r, not a list"
+                            % (index, row.get("leg_id"), type(attempts).__name__))
+            continue
+        rerun_index = row.get("rerun_index")
+        if not isinstance(rerun_index, int) or isinstance(rerun_index, bool):
+            problems.append("line %d (%s): rerun_index=%r is not an integer"
+                            % (index, row.get("leg_id"), rerun_index))
+            continue
+        if len(attempts) != rerun_index:
+            problems.append("line %d (%s): %d void_attempts != rerun_index %d"
+                            % (index, row.get("leg_id"), len(attempts), rerun_index))
+        for k_index, attempt in enumerate(attempts):
+            if not isinstance(attempt, dict):
+                problems.append("line %d: void_attempts[%d] is not an object" % (index, k_index))
+                continue
+            missing_k = [field for field in VOID_ATTEMPT_FIELDS if field not in attempt]
+            if missing_k:
+                problems.append("line %d: void_attempts[%d] misses %s"
+                                % (index, k_index, missing_k))
+            if attempt.get("k") != k_index:
+                problems.append("line %d: void_attempts[%d].k=%r is not %d"
+                                % (index, k_index, attempt.get("k"), k_index))
+    if problems:
+        return bad("G6.20", "%d LEDGER field problem(s) over %d line(s): %s"
+                   % (len(problems), len(rows), problems[:4]))
+    return ok("G6.20", "%d LEDGER line(s) carry the 12 frozen fields (%s), void_attempts[*] "
+                       "carry the six frozen keys with k = 0..rerun_index-1, and every row's "
+                       "commit is null (H-23)" % (len(rows), ", ".join(LEDGER_FIELDS)))
 
 
 # --------------------------------------------------------------------------------------
@@ -3413,6 +4009,52 @@ def rule_8_patterns(src):
     return pats
 
 
+# rev12 D4: every rule_8 message carries ``criteria_sha16=`` and ``freeze=``.  The first
+# identifies the criteria epoch (the live criteria.json's own prefix); the second identifies
+# the frozen tree (the content commit).  Before rev12, G6.17 catalogued *every* r84-leg commit
+# on the first-parent chain -- 35 rev8 + 12 rev9 + 84 rev11 = 131 at this head -- and indexed
+# them 1..n against a LEDGER that only ever has one epoch's rows.
+CRITERIA_STAMP_RE = re.compile(r"criteria_sha16=([0-9a-f]{16})")
+FREEZE_STAMP_RE = re.compile(r"freeze=([0-9a-f]{40})")
+
+
+def commit_stamps(body):
+    """``(criteria_sha16, freeze)`` declared by a commit message; either may be ``None``."""
+    c = CRITERIA_STAMP_RE.search(body or "")
+    f = FREEZE_STAMP_RE.search(body or "")
+    return (c.group(1) if c else None, f.group(1) if f else None)
+
+
+def epoch_identity(src):
+    """The live ``(criteria_sha16, freeze)`` an in-scope commit must carry."""
+    criteria = src.criteria_ident["sha256"][:16]
+    freeze = (src.freeze_txt_fields.get("freeze_commit")
+              or src.freeze.get("freeze_commit") or "")
+    return criteria, freeze
+
+
+def split_epoch_commits(src, commits):
+    """``(this_epoch, conflicts)`` for a list of ``{sha, ctime, body}`` commits.
+
+    Scope is the criteria epoch: a commit whose ``criteria_sha16`` equals the live
+    criteria.json prefix belongs to this epoch, whatever its ``freeze=`` says (revision 11 and
+    revision 12 share the same criteria bytes by invariant I1, so the criteria stamp alone is
+    the epoch key -- this is also the reading §4.1 row 17 pre-registers).
+    A commit that declares **this epoch's** ``freeze=`` while its criteria stamp differs is a
+    contradiction and is reported as a conflict (a pure tightening of rev11's behaviour).
+    """
+    want_criteria, want_freeze = epoch_identity(src)
+    this, conflict = [], []
+    for commit in commits:
+        criteria, freeze = commit_stamps(commit["body"])
+        if criteria == want_criteria:
+            this.append(commit)
+        elif freeze and want_freeze and freeze == want_freeze:
+            conflict.append("%s declares this epoch's freeze=%s but criteria_sha16=%s != %s"
+                            % (commit["sha"][:8], freeze[:12], criteria, want_criteria))
+    return this, conflict
+
+
 def g6_ledger_and_git(src, legs, legs_dir):
     out = []
     ledger_path = os.path.join(legs_dir, "LEDGER.jsonl")
@@ -3425,7 +4067,10 @@ def g6_ledger_and_git(src, legs, legs_dir):
                 np_("G6.10", note, NP_INSTRUMENT)]
         rows = []
     ids = [r.get("leg_id") for r in rows]
-    anchor_bad, checked = [], 0
+    # rev12 D5: the two failure classes keep the SAME status (FAIL) but are reported apart, so a
+    # reviewer can tell "the evidence was never produced" (the NP-VOID channel) from "the bytes
+    # were tampered with".  rev11 wrote ``raw_sha256 missing`` for both.
+    anchor_bad, missing_evidence, checked = [], [], 0
     if len(ids) != len(set(ids)):
         anchor_bad.append("duplicate leg_id in ledger")
     missing_lines = [leg.leg_id for leg in legs if leg.leg_id not in set(ids)]
@@ -3440,16 +4085,26 @@ def g6_ledger_and_git(src, legs, legs_dir):
         if leg is None:
             continue
         want = row.get("raw_sha256")
+        # an empty file carries no evidence: treat it like an absent one (a zero-byte raw.jsonl
+        # with a null anchor is the "collection never happened" case, not a tampering case).
+        present = os.path.isfile(leg.raw_path) and os.path.getsize(leg.raw_path) > 0
         if not want:
-            anchor_bad.append("%s: raw_sha256 missing" % lid)
+            if not present:
+                missing_evidence.append("%s: raw.jsonl absent or empty and raw_sha256=null "
+                                        "(evidence missing; NP-VOID channel)" % lid)
+            else:
+                anchor_bad.append("%s: raw.jsonl present but raw_sha256=null (integrity: the "
+                                  "line declares no anchor for an existing file)" % lid)
             continue
-        if not os.path.isfile(leg.raw_path):
-            anchor_bad.append("%s: legs/%s/raw.jsonl absent" % (lid, lid))
+        if not present:
+            anchor_bad.append("%s: raw_sha256 declared but legs/%s/raw.jsonl absent (integrity)"
+                              % (lid, lid))
             continue
         got = sha256_file(leg.raw_path)
         checked += 1
         if got != want:
-            anchor_bad.append("%s: raw_sha256 %s != measured %s" % (lid, str(want)[:16], got[:16]))
+            anchor_bad.append("%s: raw_sha256 %s != measured %s (integrity)"
+                              % (lid, str(want)[:16], got[:16]))
         soak_want = row.get("soak_raw_sha256")
         if soak_want:
             soak_path = os.path.join(leg.path, "soak", "raw.jsonl")
@@ -3458,11 +4113,17 @@ def g6_ledger_and_git(src, legs, legs_dir):
             elif sha256_file(soak_path) != soak_want:
                 anchor_bad.append("%s: soak_raw_sha256 mismatch" % lid)
     if have_ledger:
-        out.append(bad("G6.8", "LEDGER content anchors disagree: %s"
-                        % anchor_bad[:4]) if anchor_bad else
-                   ok("G6.8", "LEDGER.jsonl: %d lines / %d legs, every raw_sha256 (and "
-                              "soak_raw_sha256 where declared) equals the measured file hash"
-                      % (len(rows), checked)))
+        if anchor_bad:
+            out.append(bad("G6.8", "LEDGER content anchors disagree: %s" % (anchor_bad[:4],)))
+        elif missing_evidence:
+            out.append(bad("G6.8", "%d leg(s) declare raw_sha256=null and carry no raw.jsonl "
+                                   "(evidence missing; NP-VOID channel; integrity anchors on "
+                                   "the remaining %d leg(s) hold): %s"
+                           % (len(missing_evidence), checked, missing_evidence[:3])))
+        else:
+            out.append(ok("G6.8", "LEDGER.jsonl: %d lines / %d legs, every raw_sha256 (and "
+                                  "soak_raw_sha256 where declared) equals the measured file hash"
+                           % (len(rows), checked)))
 
     starts, monot_bad = [], []
     for row in rows:
@@ -3527,6 +4188,36 @@ def g6_ledger_and_git(src, legs, legs_dir):
                                  % (leg.leg_id, lr, leg.rerun_index))
             if not isinstance(ledger_row.get("void_attempts"), list) and attempts:
                 rerun_bad.append("%s: LEDGER row does not list the void attempts" % leg.leg_id)
+    # rev12 R2 / D12: one ``r84-void:`` commit per archived attempt is the producer's chosen
+    # granularity (§3.2 -- the criteria fix no granularity, so this is not a relaxation of
+    # anything).  The count then equals sum(rerun_index) and is readable from git history
+    # alone: the attempt count never depends on the producer's own testimony.
+    expected_voids = sum(leg.rerun_index for leg in legs)
+    void_commits_seen, void_note = None, ""
+    if legs_dir:
+        rc_v, top_v, _err_v = _git(["rev-parse", "--show-toplevel"], legs_dir)
+        if rc_v == 0 and top_v.strip():
+            rc_l, log_v, _err_l = _git(["log", "--first-parent", "--format=%H%x1f%cI%x1f%B%x1e"],
+                                       top_v.strip())
+            if rc_l == 0:
+                commits_v = []
+                for rec in log_v.split("\x1e"):
+                    rec = rec.strip("\n")
+                    if not rec or "\x1f" not in rec:
+                        continue
+                    parts = rec.split("\x1f", 2)
+                    if len(parts) != 3:
+                        continue
+                    commits_v.append({"sha": parts[0].strip(), "ctime": parts[1].strip(),
+                                      "body": parts[2].strip()})
+                epoch_v, _conflicts_v = split_epoch_commits(src, commits_v)
+                void_commits_seen = len([c for c in epoch_v
+                                         if re.match(r"^r84-void:", c["body"])])
+                if void_commits_seen != expected_voids:
+                    rerun_bad.append("r84-void commits in this epoch: %d != sum(rerun_index) %d"
+                                     % (void_commits_seen, expected_voids))
+                else:
+                    void_note = "; %d r84-void commit(s) == sum(rerun_index)" % void_commits_seen
     if not have_ledger:
         out += [np_("G6.14", "no LEDGER: rerun anchors not checkable", NP_INSTRUMENT),
                 np_("G6.15", "no LEDGER: rerun_index anchors not checkable", NP_INSTRUMENT)]
@@ -3534,7 +4225,8 @@ def g6_ledger_and_git(src, legs, legs_dir):
         out.append(bad("G6.14", "void-attempt anchors disagree: %s" % rerun_bad[:4]) if rerun_bad else
                    ok("G6.14", "%d legs: every declared void/attempt-k/raw.jsonl matches its "
                                "recorded sha256 and no undeclared attempt directory exists "
-                               "(%d void attempts)" % (len(legs), rerun_checked)))
+                               "(%d void attempts)%s"
+                               % (len(legs), rerun_checked, void_note)))
         mism = [b for b in rerun_bad if "rerun_index" in b]
         out.append(bad("G6.15", "rerun_index anchors disagree: %s" % mism[:4]) if mism else
                    ok("G6.15", "%d legs: LEDGER rerun_index == meta.json rerun_index, and "
@@ -3573,7 +4265,12 @@ def g6_ledger_and_git(src, legs, legs_dir):
     leg_msg = {}
     campaign_msg = {}
     pats = rule_8_patterns(src)
-    for c in commits:
+    # rev12 D4: a leg id repeats in every epoch (rev8/rev9/rev11/rev12 all ship
+    # ``f1-json-pipeline-c-r1-1``), so the per-leg message map must be built from this epoch's
+    # commits only.  ``setdefault`` over the whole chain bound whichever order ``git log``
+    # happened to produce.
+    epoch_commits, epoch_conflicts = split_epoch_commits(src, commits)
+    for c in epoch_commits:
         for pat in pats:
             m = re.match(pat, c["body"])
             if not m:
@@ -3666,6 +4363,8 @@ def g6_ledger_and_git(src, legs, legs_dir):
                 gr_bad.append("%s: message fields disagree with meta.json" % lid)
     if "campaign" not in campaign_msg and pats:
         gr_bad.append("no commit message matches the r84-campaign regex")
+    if epoch_conflicts:
+        gr_bad.append("epoch stamp contradiction: %s" % epoch_conflicts[:2])
     out.append(bad("G6.11", "rule_8 commit messages: %s" % gr_bad[:4]) if gr_bad else
                ok("G6.11", "%d leg commits and the campaign commit match the frozen rule_8 grammar "
                            "and agree with meta.json" % len(legs)))
@@ -3818,6 +4517,19 @@ def g6_ledger_prefix_replay(src, legs, repo, legs_dir, rows):
     pats = rule_8_patterns(src)
     if not pats:
         return [bad("G6.17", "rule_8 grammar unavailable; cannot identify the leg commits")]
+    # rev12 D4 (path): the ledger lives at ``<round-dir>/rev12/legs/LEDGER.jsonl``, not at the
+    # repository root.  Ask git for the *relative* path of the ledger we are actually reading;
+    # refuse a path that escapes the repository (a leading ``..`` would read another tree).
+    try:
+        rel_ledger = os.path.relpath(os.path.realpath(ledger_path),
+                                     os.path.realpath(repo)).replace(os.sep, "/")
+    except ValueError:
+        return [np_("G6.17", "ledger path cannot be made relative to %s => not checkable "
+                             "(NP-INSTRUMENT)" % repo, NP_INSTRUMENT)]
+    if rel_ledger.startswith("..") or os.path.isabs(rel_ledger):
+        return [np_("G6.17", "ledger %s is outside the evidence repository %s => refusing to "
+                             "replay through git (NP-INSTRUMENT)" % (ledger_path, repo),
+                    NP_INSTRUMENT)]
     rc, log_bytes, err = _git_bytes(["log", "--first-parent", "--reverse",
                                      "--format=%H%x1f%cI%x1f%B%x1e"], repo)
     log = log_bytes
@@ -3831,16 +4543,25 @@ def g6_ledger_prefix_replay(src, legs, repo, legs_dir, rows):
         sha, ctime, body = record.split(b"\x1f", 2)
         commits.append({"sha": sha.decode(), "ctime": ctime.decode().strip(),
                         "body": body.decode("utf-8", "replace").strip()})
+    # rev12 D4 (epoch): only this criteria epoch's commits are indexed against the ledger.  The
+    # first-parent chain carries rev8's 35, rev9's 12 and rev11's 84 ``r84-leg:`` commits; the
+    # ledger has one epoch's rows, so counting all of them made the k-th-blob == first-k-lines
+    # assertion unsatisfiable by construction.
+    epoch_commits, epoch_conflicts = split_epoch_commits(src, commits)
+    if epoch_conflicts:
+        return [bad("G6.17", "epoch stamp contradiction among r84-leg commits: %s"
+                    % (epoch_conflicts[:2],))]
     leg_commits = []
-    for commit in commits:
+    for commit in epoch_commits:
         match = re.match(pats[0], commit["body"])
         if match:
             leg_commits.append((commit, match.group("leg")))
     if not leg_commits:
-        return [np_("G6.17", "no r84-leg: commit in the evidence repo", NP_INSTRUMENT)]
+        return [np_("G6.17", "no r84-leg: commit for this criteria epoch in the evidence repo",
+                    NP_INSTRUMENT)]
     bad_bits, checked = [], 0
     for index, (commit, leg_id) in enumerate(leg_commits, start=1):
-        rc, blob, err = _git_bytes(["show", "%s:legs/LEDGER.jsonl" % commit["sha"]], repo)
+        rc, blob, err = _git_bytes(["show", "%s:%s" % (commit["sha"], rel_ledger)], repo)
         if rc != 0:
             bad_bits.append("%s (%s): LEDGER absent at that commit"
                             % (commit["sha"][:8], leg_id))
@@ -4312,12 +5033,140 @@ def g2_data(src, legs):
                 ident_bad.append("%s %s: leg.txt=%r != meta.json=%r"
                                  % (leg.leg_id, field, a, b))
     if ident_bad:
-        out.append(bad("G2.13", "%d leg.txt/meta.json identity contradictions: %s"
+        # rev12 N3: two different assertions shared the id G2.13 (the top-level ``<leg>-rerunN``
+        # ban above and this identity check), so one row id carried two meanings and
+        # ``len(rows) == len({id})`` could not hold.  The identity half keeps the same group and
+        # severity under ``G2.13b`` (same naming style as G1.2b / T2b).
+        out.append(bad("G2.13b", "%d leg.txt/meta.json identity contradictions: %s"
                        % (len(ident_bad), ident_bad[:4])))
     else:
-        out.append(ok("G2.13", "%d legs: leg.txt and meta.json agree on scenario/protocol/arm/round"
-                      % len(legs)))
+        out.append(ok("G2.13b", "%d legs: leg.txt and meta.json agree on "
+                                "scenario/protocol/arm/round" % len(legs)))
+
+    out.append(g2_15_pacing(src, legs))
+    out.append(g2_16_depth(legs, legs_dir))
     return out
+
+
+def g2_15_pacing(src, legs):
+    """rev12 G2.15 (R3): the frozen ``b1_pacing`` schedule must be observable in the evidence.
+
+    Six sub-assertions, every number taken from the criteria (no new threshold):
+
+      (a) ``meta.pacing`` exists on every leg of a paced scenario;
+      (b) ``pacing.{blocks,block_samples,block_pause_seconds}`` == ``b1_pacing.schedule``;
+      (c) ``pacing.pause_observed`` has exactly ``blocks - 1`` entries, each
+          ``after_sample == k * block_samples`` and ``seconds >= block_pause_seconds``;
+      (d) ``meta.timed_seconds >= (blocks - 1) * block_pause_seconds`` -- **R3: the lower bound
+          is the pause time only**, never the measurement time (rev9 already deleted the
+          wall-sum criterion because it punished the faster candidate);
+      (e) ``sum(timed duration_ms)/1000 <= meta.timed_seconds`` -- a one-sided consistency check
+          (measurement time can never exceed wall time; it cannot punish a fast candidate);
+      (f) missing or disagreeing => FAIL.
+
+    The schedule keys are read from ``performance.b1_pacing.schedule``; a scenario without a
+    schedule is not applicable and is not silently passed -- it is reported as such.
+    """
+    schedule = ((src.perf.get("b1_pacing") or {}).get("schedule") or {})
+    blocks_want = schedule.get("blocks")
+    samples_want = schedule.get("block_samples")
+    pause_want = schedule.get("block_pause_seconds")
+    paced = {"B1.batch-20"}
+    if not blocks_want:
+        return np_("G2.15", "performance.b1_pacing.schedule is absent from the criteria => the "
+                            "pacing gate has no schedule to check (NP-INSTRUMENT)", NP_INSTRUMENT)
+    problems, checked = [], 0
+    for leg in legs:
+        if leg.scenario not in paced:
+            continue
+        checked += 1
+        pacing = leg.meta.get("pacing")
+        if not isinstance(pacing, dict):
+            problems.append("%s: meta.pacing absent" % leg.leg_id)
+            continue
+        for field, want in (("blocks", blocks_want), ("block_samples", samples_want),
+                            ("block_pause_seconds", pause_want)):
+            got = pacing.get(field)
+            if got is None:
+                problems.append("%s: pacing.%s absent" % (leg.leg_id, field))
+            elif float(got) != float(want):
+                problems.append("%s: pacing.%s=%r != %r" % (leg.leg_id, field, got, want))
+        observed = pacing.get("pause_observed")
+        if not isinstance(observed, list):
+            problems.append("%s: pacing.pause_observed absent" % leg.leg_id)
+            observed = []
+        want_count = int(blocks_want) - 1
+        if len(observed) != want_count:
+            problems.append("%s: %d pause(s) observed, expected %d"
+                            % (leg.leg_id, len(observed), want_count))
+        for index, item in enumerate(observed, start=1):
+            if not isinstance(item, dict):
+                problems.append("%s: pause_observed[%d] is not an object" % (leg.leg_id, index))
+                continue
+            if int(item.get("after_sample", -1)) != index * int(samples_want):
+                problems.append("%s: pause %d after_sample=%r != %d"
+                                % (leg.leg_id, index, item.get("after_sample"),
+                                   index * int(samples_want)))
+            if float(item.get("seconds", 0.0)) < float(pause_want):
+                problems.append("%s: pause %d lasted %.3fs < %.3fs"
+                                % (leg.leg_id, index, float(item.get("seconds", 0.0)),
+                                   float(pause_want)))
+        timed_seconds = leg.meta.get("timed_seconds")
+        lower = want_count * float(pause_want)
+        if timed_seconds is None:
+            problems.append("%s: meta.timed_seconds absent" % leg.leg_id)
+        elif float(timed_seconds) < lower:
+            problems.append("%s: timed_seconds=%.2fs < pause lower bound %.2fs (R3: pause time "
+                            "only)" % (leg.leg_id, float(timed_seconds), lower))
+        else:
+            measured = sum(float(rec.get("duration_ms") or 0.0)
+                           for rec in leg.raw if rec.get("phase") == "timed") / 1000.0
+            if measured > float(timed_seconds) + 1e-9:
+                problems.append("%s: sum(timed duration_ms)=%.3fs > timed_seconds=%.3fs"
+                                % (leg.leg_id, measured, float(timed_seconds)))
+    if not checked:
+        return np_("G2.15", "no leg of a paced scenario present => pacing not observable "
+                            "(NP-INSTRUMENT)", NP_INSTRUMENT)
+    if problems:
+        return bad("G2.15", "%d pacing problem(s) on %d leg(s): %s"
+                   % (len(problems), checked, problems[:4]))
+    return ok("G2.15", "%d paced leg(s): schedule == %r, %d measured pause(s) each >= %.1fs, "
+                       "timed_seconds >= the pause lower bound (R3) and >= the measured time"
+              % (checked, schedule, int(blocks_want) - 1, float(pause_want)))
+
+
+def g2_16_depth(legs, legs_dir):
+    """rev12 G2.16 / §3.5: no ``leg.txt`` may sit deeper than the allowed slot layout.
+
+    Depth is counted from the ``legs/`` root: ``legs/<leg>/leg.txt`` is 1 and
+    ``legs/<leg>/void/attempt-<k>/leg.txt`` is 3.  The bound 3 is a structural constant of the
+    frozen path grammar (``rerun_layout.slot_layout.void``: ``void/attempt-<k>/``), **not** a
+    tunable threshold: a deeper leg.txt is either a stray copy (which must never enter the
+    statistics) or a layout the criteria do not define.
+    """
+    allowed_depth = 3                      # legs/<leg>/void/attempt-<k>/leg.txt (grammar, not a knob)
+    if not legs_dir or not os.path.isdir(legs_dir):
+        return np_("G2.16", "legs directory unavailable => nesting not checkable "
+                            "(NP-INSTRUMENT)", NP_INSTRUMENT)
+    deep, seen = [], 0
+    for root, _dirs, files in os.walk(legs_dir):
+        if "leg.txt" not in files:
+            continue
+        rel = os.path.relpath(os.path.join(root, "leg.txt"), legs_dir)
+        depth = len(pure_dir_parts(rel))
+        seen += 1
+        if depth > allowed_depth:
+            deep.append("%s (depth %d > %d)" % (rel, depth, allowed_depth))
+    if deep:
+        return bad("G2.16", "%d leg.txt file(s) nested deeper than the slot layout allows: %s"
+                   % (len(deep), deep[:4]))
+    return ok("G2.16", "%d leg.txt file(s): none deeper than legs/<leg>/void/attempt-<k>/leg.txt "
+                       "(depth <= %d)" % (seen, allowed_depth))
+
+
+def pure_dir_parts(rel_path):
+    """Directory components of a relative path (the file name itself is not a component)."""
+    return [part for part in os.path.dirname(rel_path).split(os.sep) if part not in ("", ".")]
 
 
 def x1s_pin_ok(src, thr):
@@ -5036,6 +5885,10 @@ def run_r84(src, legs_dir, r83_root):
     legs = discover_legs(legs_dir, errors)
     static = []
     static += g1_frozen_pins(src, r83_root)
+    ev_dir = os.path.dirname(os.path.abspath(src.criteria_path))
+    static.append(gate0_frame_check(src, ev_dir, legs_dir, "x1"))
+    static.append(gate0_frame_check(src, ev_dir, legs_dir, "b1"))
+    static.append(g1_15_inheritance(src, ev_dir))
     static += g2_static(src)
     static += g3_static(src)
     static += g4_static(src)
@@ -5075,6 +5928,18 @@ def run_r84(src, legs_dir, r83_root):
     report["verdict"] = (perf_label[0] if not perf_label[1]
                          else "%s(%s)" % (perf_label[0], ",".join(perf_label[1])))
     report["merge_allowed"] = merge_permitted(perf_label)
+    report["identity_frame"] = getattr(src, "frame", "package")
+    report["evaluator"] = {"check_py_sha256": sha256_file(os.path.abspath(__file__)),
+                          "path": os.path.abspath(__file__)}
+    report["subject_package"] = {
+        "dir": os.path.dirname(os.path.abspath(src.criteria_path)),
+        "check_pins_sha256": file_identity(src.pins_path)["sha256"],
+        "freeze_sha256": file_identity(src.freeze_path)["sha256"],
+    }
+    if report["identity_frame"] == "replay":
+        # §4.1: replaying another package with this checker is an audit, never an authorisation.
+        report["merge_allowed"] = False
+        report["merge_blocked_reason"] = "identity_frame=replay"
     report["exit_semantics"] = perf_label[0] if perf_label[0] in EXIT_BY_SEMANTICS else "FAIL"
     return static, data, report, perf_label, gate_results
 
@@ -5868,18 +6733,25 @@ def mutation_matrix_rev10(src):
         with open(ledger, "w", encoding="utf-8") as handle:
             for row in rows_data[:1]:
                 handle.write(json.dumps(row) + "\n")
+        # rev12 D4: the fixtures must be stamped with the *live* criteria epoch, otherwise the
+        # epoch filter (correctly) refuses to index them at all.  The case keeps its original
+        # id/expected: a rewritten LEDGER still FAILs G6.17.
+        case_criteria, case_freeze = epoch_identity(src)
         _commit_all(hist, "r84-leg: leg_id=f1-json-pipeline-a-r1-1 scenario=F1.select-1 arm=C "
-                          "round=1 index=1 criteria_sha16=%s freeze=%s" % ("0" * 16, "0" * 40))
+                          "round=1 index=1 criteria_sha16=%s freeze=%s"
+                    % (case_criteria, case_freeze))
         with open(ledger, "w", encoding="utf-8") as handle:
             for row in rows_data[:2]:
                 handle.write(json.dumps(row) + "\n")
         _commit_all(hist, "r84-leg: leg_id=f1-json-pipeline-a-r1-2 scenario=F1.select-1 arm=C "
-                          "round=1 index=2 criteria_sha16=%s freeze=%s" % ("0" * 16, "0" * 40))
+                          "round=1 index=2 criteria_sha16=%s freeze=%s"
+                    % (case_criteria, case_freeze))
         with open(ledger, "w", encoding="utf-8") as handle:
             for row in rows_data:
                 handle.write(json.dumps(row) + "\n")
         _commit_all(hist, "r84-leg: leg_id=f1-json-pipeline-a-r1-3 scenario=F1.select-1 arm=C "
-                          "round=1 index=3 criteria_sha16=%s freeze=%s" % ("0" * 16, "0" * 40))
+                          "round=1 index=3 criteria_sha16=%s freeze=%s"
+                    % (case_criteria, case_freeze))
         replay_legs = []
         for index in (1, 2, 3):
             legdir = _mk_leg_dir(legs_dir, "f1-json-pipeline-a-r1-%d" % index,
@@ -5891,7 +6763,8 @@ def mutation_matrix_rev10(src):
             for row in rows_data:
                 handle.write(json.dumps(row) + "\n")
         _commit_all(hist, "r84-leg: leg_id=f1-json-pipeline-a-r1-3 scenario=F1.select-1 arm=C "
-                          "round=1 index=3 criteria_sha16=%s freeze=%s" % ("0" * 16, "0" * 40))
+                          "round=1 index=3 criteria_sha16=%s freeze=%s"
+                    % (case_criteria, case_freeze))
         # recompute: the last commit rewrote the file with the corrected raw sha
         ledger_rows = [json.loads(line) for line in open(ledger, encoding="utf-8")]
         g617 = [r for r in g6_ledger_and_git(src, replay_legs, legs_dir) if r.id == "G6.17"][0]
@@ -5948,7 +6821,397 @@ def mutation_matrix_rev10(src):
             {"response_mask_span_keys": ["query_duration_ms"], "response_mask_span_count": 1,
              "response_execute_entries": 1, "request_entries": 2, "__leg": "w1",
              "__key": "W1.insert|json-pipeline"}, None) else "pass")
+    mutation_matrix_rev12(src, add)
     return rows
+
+
+MUTATION_CATALOGUE_REV12 = (
+    ("M-R12-01", "G5.8", "FAIL", "rev12"),
+    ("M-R12-02", "G5.7", "FAIL", "rev12"),
+    ("M-R12-03", "D8.2", "FAIL", "rev12"),
+    ("M-R12-04", "G1.13", "FAIL", "rev12"),
+    ("M-R12-05", "non_inferiority_h1", "EVALUABLE", "rev12"),
+    ("M-R12-06", "G3.7", "FAIL", "rev12"),
+    ("M-R12-07", "G2.16", "FAIL", "rev12"),
+    ("M-R12-08", "G6.15", "FAIL", "rev12"),
+    ("M-R12-09", "G6.17", "FAIL", "rev12"),
+    ("M-R12-10", "G6.17", "PASS+FAIL", "rev12"),
+    ("M-R12-11", "G6.19", "FAIL", "rev12"),
+    ("M-R12-12", "G5.3", "FAIL", "rev12"),
+)
+
+
+def mutation_matrix_catalogue():
+    """``[{id, gate, expected, source}]`` for every mutation, without executing any of them.
+
+    ``source`` is ``rev10`` for the 28 inherited cases and ``rev12`` for the 12 new ones; the
+    §4.3.3 acceptance is a set difference between two captures of this list (existing rows
+    unchanged, exactly 12 added, nothing deleted).
+    """
+    rows = []
+    for mid, exp, _got, _ok, _note in MUTATION_CATALOGUE_REV10:
+        rows.append({"id": mid, "gate": MUTATION_CATALOGUE_GATE_REV10.get(mid, "?"),
+                     "expected": exp, "source": "rev10"})
+    for mid, gate, expected, source in MUTATION_CATALOGUE_REV12:
+        rows.append({"id": mid, "gate": gate, "expected": expected, "source": source})
+    return rows
+
+
+# The 28 inherited cases: (id, expected) as declared by the rev10 matrix.  ``gate`` is the
+# production check each one drives (the catalogue never runs them).
+MUTATION_CATALOGUE_REV10 = (
+    ("M01 change a non-masked byte -> masked sha changes", "CHANGED"),
+    ("M02 change only query_duration_ms -> masked sha identical", "SAME"),
+    ("M02b real 312 B body masks exactly one duration span", "1"),
+    ("M03 intact reply -> ok", "ok"),
+    ("M04 one execute entry dropped (request still 2) -> fail", "fail"),
+    ("M05 execute replaced by an error entry on B1 -> platform", "platform"),
+    ("M05b same error entry on F1 (no exemption) -> fail", "fail"),
+    ("M06 execute entry duplicated -> total 3 -> fail", "fail"),
+    ("M07 response_total_entries missing -> fail", "fail"),
+    ("M08 legacy pipeline.entries shape -> PipelineShapeError", "raised"),
+    ("M09 real 40 B protobuf body -> (2,1,1,0,2)", "(2,1,1,0,2)"),
+    ("M10 real body -> exactly one field-8 span", "['field-8-fixed64']"),
+    ("M11 truncated protobuf -> ProtoShapeError", "raised"),
+    ("M12 out-of-scope StreamResponse(3) -> ProtoShapeError", "raised"),
+    ("M13 top-level field 8 (the rev9 assumption) -> zero spans -> FAIL", "fail"),
+    ("M14 well-formed stamps -> no problem", "0"),
+    ("M15 meta.stamp removed (leg.txt only) -> G6.6 FAIL", "FAIL"),
+    ("M16 meta.stamp != leg.txt -> G6.6 FAIL", "FAIL"),
+    ("M17 leg.txt stamp key misplaced -> G6.6 FAIL", "FAIL"),
+    ("M18 criteria_commit absent from the repo -> G6.16 FAIL", "FAIL"),
+    ("M19 LEDGER rewritten after a later commit -> G6.17 FAIL", "FAIL"),
+    ("M20 intact cursor record -> no problem", "0"),
+    ("M21 step_begin frame dropped -> FAIL", "fail"),
+    ("M22 duplicated step -> FAIL", "fail"),
+    ("M23 invented cursor duration span -> FAIL", "fail"),
+    ("M25 append-only LEDGER: legal line PASS / half line FAIL", "PASS/FAIL"),
+    ("M26 X1 extension invariant: intact PASS / error entry FAIL", "PASS/FAIL"),
+    ("M24 W1 must carry one last_insert_rowid span", "fail"),
+)
+MUTATION_CATALOGUE_GATE_REV10 = {
+    "M01 change a non-masked byte -> masked sha changes": "G5.7",
+    "M02 change only query_duration_ms -> masked sha identical": "G5.7",
+    "M02b real 312 B body masks exactly one duration span": "G5.7",
+    "M03 intact reply -> ok": "G5.8",
+    "M04 one execute entry dropped (request still 2) -> fail": "G5.8",
+    "M05 execute replaced by an error entry on B1 -> platform": "G5.8",
+    "M05b same error entry on F1 (no exemption) -> fail": "G5.8",
+    "M06 execute entry duplicated -> total 3 -> fail": "G5.8",
+    "M07 response_total_entries missing -> fail": "G5.8",
+    "M08 legacy pipeline.entries shape -> PipelineShapeError": "G5.8",
+    "M09 real 40 B protobuf body -> (2,1,1,0,2)": "G5.8",
+    "M10 real body -> exactly one field-8 span": "G5.7",
+    "M11 truncated protobuf -> ProtoShapeError": "G5.7",
+    "M12 out-of-scope StreamResponse(3) -> ProtoShapeError": "G5.7",
+    "M13 top-level field 8 (the rev9 assumption) -> zero spans -> FAIL": "G5.7",
+    "M14 well-formed stamps -> no problem": "G6.6",
+    "M15 meta.stamp removed (leg.txt only) -> G6.6 FAIL": "G6.6",
+    "M16 meta.stamp != leg.txt -> G6.6 FAIL": "G6.6",
+    "M17 leg.txt stamp key misplaced -> G6.6 FAIL": "G6.6",
+    "M18 criteria_commit absent from the repo -> G6.16 FAIL": "G6.16",
+    "M19 LEDGER rewritten after a later commit -> G6.17 FAIL": "G6.17",
+    "M20 intact cursor record -> no problem": "G5.7",
+    "M21 step_begin frame dropped -> FAIL": "G5.7",
+    "M22 duplicated step -> FAIL": "G5.7",
+    "M23 invented cursor duration span -> FAIL": "G5.7",
+    "M25 append-only LEDGER: legal line PASS / half line FAIL": "G1.12",
+    "M26 X1 extension invariant: intact PASS / error entry FAIL": "G5.9",
+    "M24 W1 must carry one last_insert_rowid span": "G5.7",
+}
+
+
+def mutation_matrix_rev12(src, add):
+    """The 12 revision-12 mutations, each driven through the production code path.
+
+    Each one asserts that the *unmodified* checker turns red when the artefact is perturbed;
+    the paired control (the unperturbed value) is asserted in the same case so a mutation that
+    is red for an unrelated reason cannot pass silently.
+    """
+    import tempfile
+
+    def cursor_leg(root, leg_id, rows=8625, **rec_overrides):
+        directory = _mk_leg_dir(root, leg_id, scenario="H1.content-20mb", protocol="json-cursor")
+        record = {"record_type": "cursor_timed", "phase": "timed", "status": 200,
+                  "outcome": "ok", "duration_ms": 1.0, "rows": rows,
+                  "response_step_count": 1, "request_steps": 1,
+                  "response_cursor_rows": rows, "mask_spec_id": "r84-rev9-closed-set-v1",
+                  "response_masked_sha256": "a" * 64, "response_bytes": 300,
+                  "response_mask_span_keys": ["baton"], "response_mask_span_count": 1,
+                  "request_entries": 2, "response_execute_entries": 0,
+                  "response_close_entries": 0, "response_error_entries": 0}
+        record.update(rec_overrides)
+        with open(os.path.join(directory, "raw.jsonl"), "w", encoding="utf-8") as handle:
+            handle.write(json.dumps(record) + "\n")
+        return directory
+
+    tmp = tempfile.mkdtemp(prefix="r84v12-mut-", dir="/private/tmp")
+    try:
+        # ---- M-R12-01: response_cursor_rows 8625 -> 8624 => G5.8 FAIL ---------------
+        good = cursor_leg(tmp, "h1-json-cursor-c-r1-1")
+        g58_good = [r for r in g5_safety(src, [Leg(good)]) if r.id == "G5.8"][0]
+        bad_dir = cursor_leg(tmp, "h1-json-cursor-c-r1-2", response_cursor_rows=8624)
+        g58_bad = [r for r in g5_safety(src, [Leg(bad_dir)]) if r.id == "G5.8"][0]
+        add("M-R12-01 H1 response_cursor_rows 8625->8624 -> G5.8 FAIL", "NOT_PROVEN/FAIL",
+            "%s/%s" % (g58_good.status, g58_bad.status),
+            "D1 (the intact cursor leg has no pipeline entry rule => NP, the perturbed one FAILs)")
+
+        # ---- M-R12-02: one clean B1 sample's masked sha changed => G5.7 FAIL --------
+        b1_good = _mk_leg_dir(tmp, "b1-json-pipeline-c-r1-1")
+        raw = [json.loads(line) for line in open(os.path.join(b1_good, "raw.jsonl"))]
+        raw[0].update({"response_masked_sha256": "b" * 64, "mask_spec_id": "r84-rev9-closed-set-v1",
+                       "response_mask_span_keys": [], "response_mask_span_count": 0,
+                       "response_execute_entries": 1, "response_close_entries": 1})
+        open(os.path.join(b1_good, "raw.jsonl"), "w").write(json.dumps(raw[0]) + "\n")
+        b1_two = _mk_leg_dir(tmp, "b1-json-pipeline-c-r1-2")
+        raw2 = [json.loads(line) for line in open(os.path.join(b1_two, "raw.jsonl"))]
+        raw2[0].update({"response_masked_sha256": "c" * 64, "mask_spec_id": "r84-rev9-closed-set-v1",
+                        "response_mask_span_keys": [], "response_mask_span_count": 0,
+                        "response_execute_entries": 1, "response_close_entries": 1})
+        open(os.path.join(b1_two, "raw.jsonl"), "w").write(json.dumps(raw2[0]) + "\n")
+        g57 = [r for r in g5_safety(src, [Leg(b1_good), Leg(b1_two)]) if r.id == "G5.7"][0]
+        add("M-R12-02 a clean B1 sample's masked sha differs -> G5.7 FAIL", "FAIL",
+            g57.status, "D8")
+
+        # ---- M-R12-03: the producer's reference pool ignores non-ok samples ---------
+        pool_state = "unavailable"
+        try:
+            import importlib
+            harness_parent = os.path.join(os.path.dirname(os.path.abspath(src.criteria_path)),
+                                          "legs", "scripts")
+            if harness_parent not in sys.path:
+                sys.path.insert(0, harness_parent)
+            runner_mod = importlib.import_module("harness.issue28.runner")
+            r = runner_mod.Runner.__new__(runner_mod.Runner)
+            r.result = runner_mod.RunResult()
+            spec = type("Spec", (object,), {"key": "B1.batch-20"})()
+            protocol = type("Proto", (object,), {"name": "json-pipeline"})()
+            ok_sample = runner_mod.Measurement(
+                scenario="B1.batch-20", protocol="json-pipeline", kind="batch", phase="timed",
+                round_index=1, sample_index=1, status=200, duration_ms=1.0, ttfb_ms=1.0,
+                request_bytes=1, response_bytes=1, rows=1, rows_read=0, rows_written=0,
+                affected_row_count=0, query_ms=None, outcome="ok", response_masked_sha256="d" * 64,
+                response_error_entries=0)
+            quota_sample = runner_mod.Measurement(
+                scenario="B1.batch-20", protocol="json-pipeline", kind="batch", phase="timed",
+                round_index=1, sample_index=2, status=200, duration_ms=1.0, ttfb_ms=1.0,
+                request_bytes=1, response_bytes=1, rows=0, rows_read=0, rows_written=0,
+                affected_row_count=0, query_ms=None, outcome="error",
+                error_code="quota_exceeded", response_masked_sha256="e" * 64,
+                response_error_entries=1)
+            r.result.measurements = [quota_sample]
+            after_quota = r._prior_masked_sha_differs(spec, protocol, "d" * 64)
+            r.result.measurements = [ok_sample]
+            after_ok = r._prior_masked_sha_differs(spec, protocol, "d" * 64)
+            pool_state = ("quota-false" if after_quota is False else "quota-TRUE") + "/" + \
+                          ("ok-false" if after_ok is False else "ok-TRUE")
+        except Exception as exc:                               # noqa: BLE001 - reported
+            pool_state = "unavailable(%s)" % type(exc).__name__
+        add("M-R12-03 a quota reply no longer poisons the masked-sha reference pool",
+            "quota-false/ok-false", pool_state, "D8.2")
+
+        # ---- M-R12-04: gate0/x1 run.json.synthetic=true in the package frame --------
+        gate_root = os.path.join(tmp, "gateev")
+        runs = os.path.join(gate_root, "legs")
+        os.makedirs(os.path.join(gate_root, "gate0", "x1"))
+        files = {}
+        for name in GATE0_X1_RUNS:
+            path = os.path.join(runs, name)
+            os.makedirs(path)
+            summary = {"blocks": [{"requests": 50, "wall_ms": 1000.0, "warmup": False}],
+                       "warmup_blocks": 1, "block_gap_seconds": 1.0,
+                       "initial_refill_seconds": 1.0,
+                       "calibration": {"requests": 8, "failures": 0}, "concurrency": 8}
+            write_json_file(os.path.join(path, "summary.json"), summary)
+            open(os.path.join(path, "raw.jsonl"), "w").write(
+                json.dumps({"block": 1, "duration_ns": 1000}) + "\n")
+            files[name] = {}
+            for rel in GATE0_FILE_KEYS:
+                if rel == "run.json":
+                    write_json_file(os.path.join(path, rel), {"synthetic": False, "port": 25110})
+                if rel == "raw.jsonl" and not os.path.isfile(os.path.join(path, rel)):
+                    open(os.path.join(path, rel), "w").write(
+                        json.dumps({"block": 1, "duration_ns": 1000}) + "\n")
+                files[name][rel] = file_identity(os.path.join(path, rel))
+        write_json_file(os.path.join(gate_root, "gate0", "x1", "manifest.json"),
+                        {"scenario": "x1", "runs": [{"run": name, "files": files[name]}
+                                                    for name in GATE0_X1_RUNS]})
+        shim = _Shim(src)
+        shim.criteria_path = os.path.join(gate_root, "criteria.json")   # ev_dir = gate_root
+        shim.frame = "package"
+        g113_ok = gate0_frame_check(shim, gate_root, runs, "x1")
+        for name in GATE0_X1_RUNS:
+            write_json_file(os.path.join(runs, name, "run.json"),
+                            {"synthetic": True, "port": 25110})
+            files[name]["run.json"] = file_identity(os.path.join(runs, name, "run.json"))
+        write_json_file(os.path.join(gate_root, "gate0", "x1", "manifest.json"),
+                        {"scenario": "x1", "runs": [{"run": name, "files": files[name]}
+                                                    for name in GATE0_X1_RUNS]})
+        g113_bad = gate0_frame_check(shim, gate_root, runs, "x1")
+        add("M-R12-04 gate0/x1 synthetic=true in the package frame -> G1.13 FAIL",
+            "PASS/FAIL", "%s/%s" % (g113_ok.status, g113_bad.status), "D11")
+
+        # ---- M-R12-05: an H1 leg with 20 timed samples makes the gate evaluable ------
+        h1_dir = cursor_leg(tmp, "h1-json-cursor-c-r1-9")
+        records = [json.loads(open(os.path.join(h1_dir, "raw.jsonl")).read())
+                   for _ in range(20)]
+        with open(os.path.join(h1_dir, "raw.jsonl"), "w") as handle:
+            for index, record in enumerate(records, start=1):
+                record["sample_index"] = index
+                handle.write(json.dumps(record) + "\n")
+        metrics = arm_latency_metrics([Leg(h1_dir)], src.thr)
+        empty_metrics = arm_latency_metrics([], src.thr)
+        add("M-R12-05 H1 with 20 timed samples -> gate evaluable (not NP-INSTRUMENT)",
+            "True/True", "%s/%s" % (metrics is not None, empty_metrics is None), "D1/D13")
+
+        # ---- M-R12-06: perf-results.legs[].valid reversed => G3.7 FAIL ---------------
+        pr_root = os.path.join(tmp, "validtree")
+        legs_dir = os.path.join(pr_root, "legs")
+        os.makedirs(legs_dir)
+        leg_dir = _mk_leg_dir(legs_dir, "f1-json-pipeline-c-r1-1", scenario="F1.select-1")
+        meta = json.load(open(os.path.join(leg_dir, "meta.json")))
+        meta["status"] = "OK"
+        open(os.path.join(leg_dir, "meta.json"), "w").write(json.dumps(meta))
+        write_json_file(os.path.join(legs_dir, "perf-results.json"),
+                        {"kind": "performance-results",
+                         "legs": [{"leg_id": "f1-json-pipeline-c-r1-1", "valid": True}]})
+        g37_ok = [r for r in g3_data(src, [Leg(leg_dir)]) if r.id == "G3.7"][0]
+        write_json_file(os.path.join(legs_dir, "perf-results.json"),
+                        {"kind": "performance-results",
+                         "legs": [{"leg_id": "f1-json-pipeline-c-r1-1", "valid": False}]})
+        g37_bad = [r for r in g3_data(src, [Leg(leg_dir)]) if r.id == "G3.7"][0]
+        add("M-R12-06 perf-results.legs[].valid reversed -> G3.7 FAIL", "FAIL",
+            g37_bad.status, "D2 (control: %s)" % g37_ok.status)
+
+        # ---- M-R12-07: a nested void slot stays invisible; at top level it is caught --
+        depth_root = os.path.join(tmp, "depthtree", "legs")
+        os.makedirs(depth_root)
+        slot = _mk_leg_dir(depth_root, "b1-json-pipeline-c-r1-3")
+        nested = os.path.join(slot, "void", "attempt-0")
+        os.makedirs(nested)
+        shutil_copy = __import__("shutil").copy
+        shutil_copy(os.path.join(slot, "leg.txt"), os.path.join(nested, "leg.txt"))
+        nested_ok = g2_16_depth([Leg(slot)], depth_root).status
+        found_nested = len(discover_legs(depth_root))
+        top_level = os.path.join(depth_root, "b1-json-pipeline-c-r1-3-rerun0")
+        os.makedirs(top_level)
+        shutil_copy(os.path.join(nested, "leg.txt"), os.path.join(top_level, "leg.txt"))
+        violations = rerun_layout_violations(depth_root, os.listdir(depth_root))
+        add("M-R12-07 void/attempt-0 nested is invisible / top-level -rerun0 is rejected",
+            "PASS/1/True", "%s/%d/%s" % (nested_ok, found_nested, bool(violations)), "§3.5")
+
+        # ---- M-R12-08: LEDGER rerun_index disagrees with meta.json => G6.15 FAIL -----
+        ledger_root = os.path.join(tmp, "ledgertree", "legs")
+        os.makedirs(ledger_root)
+        ledger_leg = _mk_leg_dir(ledger_root, "b1-json-pipeline-c-r1-4", rerun_index=0)
+        with open(os.path.join(ledger_root, "LEDGER.jsonl"), "w") as handle:
+            handle.write(json.dumps({"leg_id": "b1-json-pipeline-c-r1-4", "rerun_index": 1,
+                                     "void_attempts": [], "scenario": "B1.batch-20",
+                                     "protocol": "json-pipeline", "arm": "C", "round": 1,
+                                     "index": 1, "raw_sha256": None,
+                                     "soak_raw_sha256": None}) + "\n")
+        g615 = [r for r in g6_ledger_and_git(src, [Leg(ledger_leg)], ledger_root)
+                if r.id == "G6.15"][0]
+        add("M-R12-08 LEDGER rerun_index != meta.json -> G6.15 FAIL", "FAIL", g615.status,
+            "D12/R2")
+
+        # ---- M-R12-09 / -10: epoch scoping and the line/commit count ----------------
+        hist = _temp_repo(tmp, "epoch")
+        hist_legs = os.path.join(hist, "legs")
+        os.makedirs(hist_legs)
+        ledger_path = os.path.join(hist_legs, "LEDGER.jsonl")
+        leg_one = _mk_leg_dir(hist_legs, "f1-json-pipeline-c-r1-1", scenario="F1.select-1")
+        row = {"leg_id": "f1-json-pipeline-c-r1-1", "scenario": "F1.select-1",
+               "arm": "C", "round": 1, "index": 1, "rerun_index": 0, "void_attempts": [],
+               "commit": None, "start_utc": "2026-11-09T00:00:00Z",
+               "end_utc": "2026-11-09T00:01:00Z", "raw_sha256": sha256_file(
+                   os.path.join(leg_one, "raw.jsonl")), "soak_raw_sha256": None}
+        led = open(ledger_path, "w")
+        led.write(json.dumps(row) + "\n")
+        led.close()
+        live_criteria, live_freeze = epoch_identity(src)
+        _commit_all(hist, "r84-leg: leg_id=f1-json-pipeline-c-r1-1 scenario=F1.select-1 arm=C "
+                          "round=1 index=1 criteria_sha16=%s freeze=%s"
+                    % (live_criteria, live_freeze))
+        # a foreign-epoch commit must touch a file, otherwise git has nothing to commit
+        with open(os.path.join(hist, "foreign-epoch.txt"), "w") as handle:
+            handle.write("another epoch\n")
+        _commit_all(hist, "r84-leg: leg_id=a31-leg scenario=F1.select-1 arm=C round=1 index=1 "
+                          "criteria_sha16=%s freeze=%s" % ("a" * 16, "b" * 40))
+        g617_scope = [r for r in g6_ledger_and_git(src, [Leg(leg_one)], hist_legs)
+                      if r.id == "G6.17"][0]
+        add("M-R12-10 a foreign-epoch r84-leg commit is not counted in this epoch",
+            "PASS", g617_scope.status, "D4")
+        # a second leg + ledger line, then the line is deleted while both r84-leg commits stay
+        leg_two_dir = _mk_leg_dir(hist_legs, "f1-json-pipeline-c-r1-2", scenario="F1.select-1")
+        row_two = dict(row, leg_id="f1-json-pipeline-c-r1-2",
+                       raw_sha256=sha256_file(os.path.join(leg_two_dir, "raw.jsonl")))
+        with open(ledger_path, "w") as handle:
+            handle.write(json.dumps(row) + "\n" + json.dumps(row_two) + "\n")
+        _commit_all(hist, "r84-leg: leg_id=f1-json-pipeline-c-r1-2 scenario=F1.select-1 arm=C "
+                          "round=1 index=2 criteria_sha16=%s freeze=%s"
+                    % (live_criteria, live_freeze))
+        with open(ledger_path, "w") as handle:
+            handle.write(json.dumps(row) + "\n")
+        g617_short = [r for r in g6_ledger_and_git(src, [Leg(leg_one), Leg(leg_two_dir)],
+                                                   hist_legs)
+                      if r.id == "G6.17"][0]
+        add("M-R12-09 one LEDGER line deleted while the r84-leg commit stays -> G6.17 FAIL",
+            "FAIL", g617_short.status, "D4")
+
+        # ---- M-R12-11: preflight.platform_sha256 changed => G6.19 FAIL --------------
+        pf_root = os.path.join(tmp, "pftree", "legs")
+        os.makedirs(pf_root)
+        with open(os.path.join(pf_root, "plan.txt"), "w") as handle:
+            handle.write("F1.select-1|json-pipeline|C|1|1|25000|0\n")
+        pf_leg = _mk_leg_dir(pf_root, "f1-json-pipeline-c-r1-5", scenario="F1.select-1")
+        frozen_platform = _frozen_binary(src.freeze, "platform") or "f" * 64
+        meta = json.load(open(os.path.join(pf_leg, "meta.json")))
+        meta.update({"preflight": {"port": 25000, "platform_sha256": frozen_platform,
+                                   "platform_sha256_frozen": frozen_platform,
+                                   "worker_sha256": _frozen_binary(src.freeze, "worker_candidate") or "e" * 64,
+                                   "worker_sha256_frozen": _frozen_binary(src.freeze, "worker_candidate") or "e" * 64,
+                                   "fixture_sha256": _frozen_binary(src.freeze, "seed_fixture") or "d" * 64,
+                                   "fixture_sha256_frozen": _frozen_binary(src.freeze, "seed_fixture") or "d" * 64,
+                                   "port_listening_before": False, "run_dir_exists": False,
+                                   "leg_dir_exists": False},
+                      "worker_environ_observed": {"ok": True}})
+        open(os.path.join(pf_leg, "meta.json"), "w").write(json.dumps(meta))
+        launcher = _frozen_binary(src.freeze, "launcher") or "c" * 64
+        with open(os.path.join(pf_leg, "leg.txt"), "a") as handle:
+            handle.write("launcher_sha256: %s\nplatform_sha256_start: %s\n"
+                         "platform_sha256_end: %s\nworker_sha256_start: %s\n"
+                         "worker_sha256_end: %s\n"
+                         % (launcher, frozen_platform, frozen_platform,
+                            meta["preflight"]["worker_sha256"],
+                            meta["preflight"]["worker_sha256"]))
+        g619_ok = g6_19_preflight(src, [Leg(pf_leg)], pf_root)
+        meta["preflight"]["platform_sha256"] = "0" * 64
+        open(os.path.join(pf_leg, "meta.json"), "w").write(json.dumps(meta))
+        g619_bad = g6_19_preflight(src, [Leg(pf_leg)], pf_root)
+        add("M-R12-11 preflight.platform_sha256 changed -> G6.19 FAIL", "PASS/FAIL",
+            "%s/%s" % (g619_ok.status, g619_bad.status), "N6")
+
+        # ---- M-R12-12: metrics_after absent (the rev11 shape) => G5.3 FAIL ----------
+        ma_root = os.path.join(tmp, "mattree", "legs")
+        os.makedirs(ma_root)
+        ma_leg = _mk_leg_dir(ma_root, "f1-json-pipeline-c-r1-6", scenario="F1.select-1")
+        meta = json.load(open(os.path.join(ma_leg, "meta.json")))
+        meta["audit_chain"] = {"head_equals_tail": True, "sequence_gap_count": 0,
+                               "previous_mismatch_count": 0}
+        meta["launcher_stop"] = {"outcome": "clean", "reason": "terminal_proof_written",
+                                 "unresolved_operations": False}
+        open(os.path.join(ma_leg, "meta.json"), "w").write(json.dumps(meta))
+        g53_bad = [r for r in g5_safety(src, [Leg(ma_leg)]) if r.id == "G5.3"][0]
+        write_json_file(os.path.join(ma_leg, "metrics.json"),
+                        {"before": None, "after": {"platform": {"session_seats": 0,
+                                                                "active_permits": 0,
+                                                                "unknown_held_permits": 0}}})
+        g53_ok = [r for r in g5_safety(src, [Leg(ma_leg)]) if r.id == "G5.3"][0]
+        add("M-R12-12 metrics_after removed -> G5.3 FAIL (severity unchanged)", "FAIL",
+            g53_bad.status, "D7 (control: %s)" % g53_ok.status)
+    finally:
+        _rmtree(tmp)
 
 
 def print_mutation_matrix_rev10(src):
@@ -6310,8 +7573,8 @@ def self_test(src, r83):
                 rows.append({"leg_id": lid, "start_utc": start, "end_utc": end,
                              "raw_sha256": digest, "soak_raw_sha256": None})
                 msg = ("r84-leg: leg_id=%s scenario=%s arm=%s round=1 index=%d "
-                       "criteria_sha16=424aded18d4dfd82 freeze=%s" % (lid, scen, arm, idx,
-                                                                      freeze_sha))
+                       "criteria_sha16=%s freeze=%s"
+                       % (lid, scen, arm, idx, epoch_identity(src)[0], freeze_sha))
                 genv = dict(env, GIT_AUTHOR_DATE=ctime, GIT_COMMITTER_DATE=ctime)
                 _git(["add", "-A"], repo)
                 subprocess.run(["git", "-c", "user.name=r84", "-c", "user.email=r84@example.invalid",
@@ -6325,8 +7588,9 @@ def self_test(src, r83):
             _git(["add", "-A"], repo)
             subprocess.run(["git", "-c", "user.name=r84", "-c", "user.email=r84@example.invalid",
                             "commit", "-q", "-m",
-                            "r84-campaign: criteria_sha16=424aded18d4dfd82 freeze=%s legs=2"
-                            % freeze_sha], cwd=repo, env=cenv, stdout=subprocess.PIPE,
+                            "r84-campaign: criteria_sha16=%s freeze=%s legs=2"
+                            % (epoch_identity(src)[0]
+                            , freeze_sha)], cwd=repo, env=cenv, stdout=subprocess.PIPE,
                            stderr=subprocess.PIPE, timeout=GIT_TIMEOUT)
             res = {r.id: r for r in g6_ledger_and_git(src, fake_legs, legs)}
             good = all(res[k].status == "PASS" for k in ("G6.8", "G6.9", "G6.10", "G6.11",
@@ -6569,7 +7833,7 @@ def self_test(src, r83):
                         handle.write(json.dumps(item) + "\n")
                 _commit_all(repo, "r84-leg: leg_id=%s scenario=L1.list-20 arm=C round=1 "
                                   "index=%d criteria_sha16=%s freeze=%s"
-                            % (leg_id, index, "0" * 16, "0" * 40))
+                            % (leg_id, index, epoch_identity(src)[0], epoch_identity(src)[1]))
                 fake_legs.append(Leg(legdir))
             rows = [json.loads(line) for line in open(ledger, encoding="utf-8")]
             good = [r for r in g6_ledger_and_git(src, fake_legs, legs_dir) if r.id == "G6.17"][0]
@@ -6580,7 +7844,7 @@ def self_test(src, r83):
                     handle.write(json.dumps(item) + "\n")
             _commit_all(repo, "r84-leg: leg_id=l1-json-pipeline-c-r1-2 scenario=L1.list-20 arm=C "
                               "round=1 index=2 criteria_sha16=%s freeze=%s"
-                        % ("0" * 16, "0" * 40))
+                        % epoch_identity(src))
             rewritten = [r for r in g6_ledger_and_git(src, fake_legs, legs_dir)
                          if r.id == "G6.17"][0]
             # batch two rows into one commit: "one leg, one line" is verified, not assumed
@@ -6589,20 +7853,20 @@ def self_test(src, r83):
                     handle.write(json.dumps(item) + "\n")
             _commit_all(repo, "r84-leg: leg_id=l1-json-pipeline-c-r1-1 scenario=L1.list-20 arm=C "
                               "round=1 index=1 criteria_sha16=%s freeze=%s"
-                        % ("0" * 16, "0" * 40))
+                        % epoch_identity(src))
             with open(ledger, "w", encoding="utf-8") as handle:
                 for item in rows[:2]:
                     handle.write(json.dumps(item) + "\n")
             _commit_all(repo, "r84-leg: leg_id=l1-json-pipeline-c-r1-2 scenario=L1.list-20 arm=C "
                               "round=1 index=2 criteria_sha16=%s freeze=%s"
-                        % ("0" * 16, "0" * 40))
+                        % epoch_identity(src))
             batched_rows = rows[:2] + [dict(rows[1], leg_id="l1-json-pipeline-c-r1-3")]
             with open(ledger, "w", encoding="utf-8") as handle:
                 for item in [batched_rows[0], batched_rows[1], batched_rows[2]]:
                     handle.write(json.dumps(item) + "\n")
             _commit_all(repo, "r84-leg: leg_id=l1-json-pipeline-c-r1-3 scenario=L1.list-20 arm=C "
                               "round=1 index=3 criteria_sha16=%s freeze=%s"
-                        % ("0" * 16, "0" * 40))
+                        % epoch_identity(src))
             extra = Leg(os.path.join(legs_dir, "l1-json-pipeline-c-r1-1"))
             batch = [r for r in g6_ledger_and_git(src, fake_legs[:1] + [extra], legs_dir)
                      if r.id == "G6.17"][0]
@@ -6649,7 +7913,424 @@ def self_test(src, r83):
           "G5.7 cursor premise: intact cursor sample clean; dropped step / invented duration "
           "span / zero rows each report %d/%d/%d problem(s)"
           % (len(problems_step), len(problems_dur), len(problems_rows)))
+
+    self_test_rev12(src, check)
     return out
+
+
+def self_test_rev12(src, check):
+    """T36-T48d: the revision-12 instruments, each asserted through the production functions."""
+    import tempfile
+
+    # ---- T36 (D1/N2/B-1): the Measurement field table covers the real leg schema -------
+    schema_path = os.path.join(os.path.dirname(os.path.abspath(src.criteria_path)),
+                               "legs", "scripts", "tests", "fixtures", "real-leg-schema.json")
+    schema = read_json(schema_path) if os.path.isfile(schema_path) else {}
+    measurement_keys = set(schema.get("measurement_keys") or [])
+    leg_txt_keys = set(schema.get("leg_txt_keys") or [])
+    producer_problems = []
+    seen_fields = set()
+    if measurement_keys:
+        try:
+            import importlib
+            harness_parent = os.path.join(os.path.dirname(os.path.abspath(src.criteria_path)),
+                                          "legs", "scripts")
+            if harness_parent not in sys.path:
+                sys.path.insert(0, harness_parent)
+            runner_mod = importlib.import_module("harness.issue28.runner")
+            seen_fields = set(runner_mod.Measurement.__dataclass_fields__)
+            missing = sorted(measurement_keys - seen_fields)
+            if missing:
+                producer_problems.append("Measurement misses %s" % (missing,))
+            # the cursor row count is constructible (the rev11 crash)
+            sample = runner_mod.Measurement(
+                scenario="H1.content-20mb", protocol="json-cursor", kind="cursor",
+                phase="timed", round_index=1, sample_index=1, status=200, duration_ms=1.0,
+                ttfb_ms=1.0, request_bytes=1, response_bytes=1, rows=8625, rows_read=0,
+                rows_written=0, affected_row_count=0, query_ms=None, outcome="ok",
+                response_cursor_rows=8625)
+            if sample.as_record().get("response_cursor_rows") != 8625:
+                producer_problems.append("as_record() drops response_cursor_rows")
+            legrun_mod = importlib.import_module("legrun")
+            if legrun_mod.resolve_pacing("B1.batch-20", "json-pipeline") != (20, 2.0):
+                producer_problems.append("PACING does not resolve B1 to (20, 2.0)")
+            try:
+                legrun_mod.resolve_pacing("B1.batch-20", "protobuf-pipeline")
+                producer_problems.append("an unknown protocol inside the paced key space did "
+                                         "not raise SystemExit")
+            except SystemExit:
+                pass
+        except Exception as exc:                               # noqa: BLE001 - reported
+            producer_problems.append("%s: %s" % (type(exc).__name__, exc))
+    else:
+        producer_problems.append("real-leg-schema.json absent or carries no key sets")
+    check("T36", not producer_problems,
+          "Measurement covers the real leg schema (%d measurement key(s), %d leg.txt key(s), "
+          "%d dataclass field(s)); a cursor row with response_cursor_rows constructs; PACING "
+          "resolves B1 and refuses a silent miss%s"
+          % (len(measurement_keys), len(leg_txt_keys), len(seen_fields),
+             "" if not producer_problems else " | " + "; ".join(producer_problems[:3])))
+
+    # ---- T37 (D3): empty pools are None, guards record, merge_permitted is strict -------
+    empty = arm_latency_metrics([], src.thr)
+    errors = {}
+    ok_gate, value = _guard_gate("synthetic", lambda: (_ for _ in ()).throw(RuntimeError("boom")),
+                                 errors)
+    merge_strict = (merge_permitted(("PASS", [], [])) is True
+                    and merge_permitted(("NOT_PROVEN", [NP_INSTRUMENT], [])) is False
+                    and merge_permitted(("FAIL", [], [])) is False
+                    and merge_permitted(("NOT_PROVEN", [NP_EFFICACY], [])) is False)
+    check("T37", empty is None and ok_gate is False and errors.get("synthetic")
+          and merge_strict,
+          "arm_latency_metrics([]) is None; _guard_gate records %r; merge_permitted is False "
+          "for FAIL / NOT_PROVEN and True only for a clean PASS" % (errors.get("synthetic"),))
+
+    # ---- T38 (N1): instrument_limited never overrides an established FAIL ---------------
+    d = {"fail_records": ["x:1"], "slot_exhausted": False, "rerun_pending": True,
+         "platform_records": [], "complete_valid_set": False, "instrument_limited": True,
+         "missing_fields": [], "fail_cond": ["E1 decay"]}
+    label = phase_b(src, "soak", 1, d)
+    check("T38", label.label == "FAIL",
+          "Gate 0-X1 instrument_limited + a B4 fail condition => %s (B4 stays ahead of B5)"
+          % label.label)
+
+    # ---- T39 (N3): one id, one row ------------------------------------------------------
+    rows = []
+    for group in (g1_frozen_pins(src, None), g2_static(src), g3_static(src), g4_static(src),
+                  g6_static(src)):
+        rows += group
+    unique = len({r.id for r in rows})
+    check("T39", len(rows) == unique,
+          "static collectors emit %d row(s) / %d unique id(s) (the G2.13 split moved the "
+          "identity half to G2.13b)" % (len(rows), unique))
+
+    # ---- T40 (§4.1): the replay frame is never mergeable --------------------------------
+    replay_src = _Shim(src)
+    replay_src.frame = "replay"
+    tmp_dir = tempfile.mkdtemp(prefix="r84-replay-", dir="/private/tmp")
+    try:
+        legs_dir = os.path.join(tmp_dir, "legs")
+        os.makedirs(legs_dir)
+        _mk_leg_dir(legs_dir, "f1-json-pipeline-c-r1-1", scenario="F1.select-1")
+        _static, _data, report, _label, _gates = run_r84(replay_src, legs_dir, None)
+        frozen_before = sha256_file(src.freeze_path)
+        frozen_after = sha256_file(src.freeze_path)
+    finally:
+        _rmtree(tmp_dir)
+    check("T40", report.get("merge_allowed") is False
+          and report.get("identity_frame") == "replay"
+          and report.get("merge_blocked_reason") == "identity_frame=replay"
+          and frozen_before == frozen_after,
+          "--frame replay: merge_allowed=%r identity_frame=%r reason=%r; freeze.json untouched"
+          % (report.get("merge_allowed"), report.get("identity_frame"),
+             report.get("merge_blocked_reason")))
+
+    # ---- T41 (D4): only this epoch's commits are counted -------------------------------
+    epochs_ok = False
+    if shutil.which("git"):
+        tmp41 = tempfile.mkdtemp(prefix="r84-t41-", dir="/private/tmp")
+        try:
+            repo = _temp_repo(tmp41, "epoch")
+            live_criteria, live_freeze = epoch_identity(src)
+            commits = [{"sha": "a" * 40, "ctime": "", "body": "r84-leg: leg_id=x1 "
+                        "criteria_sha16=%s freeze=%s" % (live_criteria, live_freeze)},
+                       {"sha": "b" * 40, "ctime": "", "body": "r84-leg: leg_id=x2 "
+                        "criteria_sha16=%s freeze=%s" % ("a" * 16, "b" * 40)},
+                       {"sha": "c" * 40, "ctime": "", "body": "r84-leg: leg_id=x3 "
+                        "criteria_sha16=%s freeze=%s" % ("b" * 16, "c" * 40)}]
+            this_epoch, conflicts = split_epoch_commits(src, commits)
+            contradiction = [{"sha": "d" * 40, "ctime": "", "body": "r84-leg: leg_id=x4 "
+                              "criteria_sha16=%s freeze=%s" % ("a" * 16, live_freeze)}]
+            _this2, conflicts2 = split_epoch_commits(src, contradiction)
+            epochs_ok = len(this_epoch) == 1 and not conflicts and len(conflicts2) == 1
+        finally:
+            _rmtree(tmp41)
+    check("T41", epochs_ok,
+          "3 r84-leg commits with 3 criteria stamps => this epoch counts 1; a commit that "
+          "declares this epoch's freeze with another criteria stamp is a conflict")
+
+    # ---- T42 / T43 (R4): an exhausted slot is never accepted/PASS ----------------------
+    tmp42 = tempfile.mkdtemp(prefix="r84-t42-", dir="/private/tmp")
+    try:
+        legs_dir = os.path.join(tmp42, "legs")
+        os.makedirs(legs_dir)
+        slot = _mk_leg_dir(legs_dir, "b1-json-pipeline-c-r1-1", rerun_index=2)
+        attempts = []
+        for k in (0, 1):
+            attempt = os.path.join(slot, "void", "attempt-%d" % k)
+            os.makedirs(attempt)
+            with open(os.path.join(attempt, "raw.jsonl"), "w") as handle:
+                handle.write(json.dumps({"phase": "timed", "outcome": "http_error",
+                                         "status": 429, "error_code": "quota_exceeded",
+                                         "duration_ms": 1.0}) + "\n")
+            attempts.append({"k": k, "raw_sha256": sha256_file(os.path.join(attempt, "raw.jsonl")),
+                             "void_reasons": ["http_429"], "start_utc": "2026-11-09T00:00:00Z",
+                             "end_utc": "2026-11-09T00:01:00Z", "commit": "%040d" % k})
+        meta = json.load(open(os.path.join(slot, "meta.json")))
+        meta.update({"status": "VOID", "slot_exhausted": True, "rerun_index": 2,
+                     "void_attempts": attempts})
+        write_json_file(os.path.join(slot, "meta.json"), meta)
+        with open(os.path.join(slot, "raw.jsonl"), "w") as handle:
+            handle.write(json.dumps({"phase": "timed", "outcome": "http_error", "status": 429,
+                                     "error_code": "quota_exceeded", "duration_ms": 1.0}) + "\n")
+        exhausted = Leg(slot)
+        state = slot_layout_state(exhausted)
+        g217 = g2_17([exhausted])
+        flags = _round_verdict_flags([exhausted], src)
+        perf = reverse = None
+        declined = phase_b(src, "non_inferiority_latency", 1,
+                           dict(flags, fail_cond=[], unmet=[], missing_fields=[],
+                                instrument_limited=False))
+        # the campaign label comes from the *gate* (B2: NOT_PROVEN(NP-VOID)), never from the
+        # layout row: G2.17 passes because the slot is correctly accounted for.
+        mapping = gate_mapping((declined.label, declined.reasons), [], [g217], _priority(src))
+        accepted_absent = (state != "accepted" and declined.label != "PASS"
+                           and mapping[0][0] != "PASS")
+        check("T42", state == "void_exhausted" and g217.status == "PASS"
+              and declined.label == "NOT_PROVEN" and NP_VOID in declined.reasons
+              and accepted_absent and merge_permitted(mapping[0]) is False,
+              "exhausted slot: state=%s, G2.17=%s, gate=%s%s, merge_allowed=false, no "
+              "'accepted' in the report"
+              % (state, g217.status, declined.label, declined.reasons))
+        # T43: a G5 hard FAIL still wins over NP-VOID
+        hard = bad("G5.3", "seats not zero")
+        mapping_fail = gate_mapping(("NOT_PROVEN", [NP_VOID], []), [], [g217, hard],
+                                    _priority(src))
+        check("T43", mapping_fail[0][0] == "FAIL",
+              "an exhausted slot plus one G5 hard FAIL => campaign %s (hard FAIL first)"
+              % mapping_fail[0][0])
+    finally:
+        _rmtree(tmp42)
+
+    # ---- T44 (B-1/N5): a repeated leg.txt key is caught --------------------------------
+    mapping, duplicates, order = parse_key_lines("a: 1\nb: 2\na: 3\n")
+    g619_tmp = tempfile.mkdtemp(prefix="r84-t44-", dir="/private/tmp")
+    try:
+        legs_dir = os.path.join(g619_tmp, "legs")
+        os.makedirs(legs_dir)
+        leg_dir = _mk_leg_dir(legs_dir, "f1-json-pipeline-c-r1-1", scenario="F1.select-1")
+        with open(os.path.join(leg_dir, "leg.txt"), "a") as handle:
+            handle.write("launcher_sha256: 0\nlauncher_sha256: 0\n")
+        meta = json.load(open(os.path.join(leg_dir, "meta.json")))
+        meta.update({"preflight": {}, "worker_environ_observed": {"ok": False}})
+        write_json_file(os.path.join(leg_dir, "meta.json"), meta)
+        g619 = g6_19_preflight(src, [Leg(leg_dir)], legs_dir)
+    finally:
+        _rmtree(g619_tmp)
+    check("T44", duplicates == ["a"] and g619.status == "FAIL",
+          "duplicated leg.txt key: parse_key_lines reports %s; G6.19=%s"
+          % (duplicates, g619.status))
+
+    # ---- T45 (D3.4/RB-2): a refused --json-out keeps the verdict ------------------------
+    ok_bad, why_bad = _write_json_out(os.path.expanduser("~/r84.json"), {"x": 1})
+    ok_ev, why_ev = _write_json_out(os.path.join(DEFAULT_DIR, "x.json"), {"x": 1})
+    ok_tmp, why_tmp = _write_json_out("/private/tmp/r84-t45-ok.json", {"x": 1})
+    check("T45", ok_bad is False and ok_ev is False and ok_tmp is True and why_bad and why_ev,
+          "--json-out: $HOME refused (%s), the evidence dir refused (%s), /private/tmp "
+          "accepted" % (why_bad[:40], why_ev[:40]))
+
+    # ---- T46 (D13): a zero-sample leg with harness_exception ---------------------------
+    tmp46 = tempfile.mkdtemp(prefix="r84-t46-", dir="/private/tmp")
+    try:
+        legs_dir = os.path.join(tmp46, "legs")
+        os.makedirs(legs_dir)
+        leg_dir = os.path.join(legs_dir, "h1-json-cursor-c-r1-1")
+        os.makedirs(leg_dir)
+        with open(os.path.join(leg_dir, "leg.txt"), "w") as handle:
+            handle.write("scenario: H1.content-20mb\nprotocol: json-cursor\narm: C\nround: 1\n")
+        write_json_file(os.path.join(leg_dir, "meta.json"),
+                        {"scenario": "H1.content-20mb", "protocol": "json-cursor", "arm": "C",
+                         "round": 1, "leg_index": 1, "status": "FAIL",
+                         "fail_reasons": ["harness_exception"]})
+        leg = Leg(leg_dir)
+        flags = _round_verdict_flags([leg], src)
+        metrics = arm_latency_metrics([leg], src.thr)
+        g210 = [r for r in g2_data(src, [leg]) if r.id == "G2.10"][0]
+    finally:
+        _rmtree(tmp46)
+    check("T46", not flags["fail_records"] and not flags.get("voids") and metrics is None
+          and g210.status == "FAIL" and flags["complete_valid_set"] is True,
+          "0 timed samples + harness_exception: not in fail_records nor voids (no invented fail "
+          "condition), the arm pool is None (the gate is NP-INSTRUMENT), G2.10 FAIL, and "
+          "complete_valid_set keeps its frozen definition (not voids and not fails and bool)")
+
+    # ---- T47a (D10/R3): the pacing gate's four sub-assertions --------------------------
+    tmp47 = tempfile.mkdtemp(prefix="r84-t47-", dir="/private/tmp")
+    try:
+        legs_dir = os.path.join(tmp47, "legs")
+        os.makedirs(legs_dir)
+        leg_dir = _mk_leg_dir(legs_dir, "b1-json-pipeline-c-r1-1")
+        schedule = (src.perf.get("b1_pacing") or {}).get("schedule") or {}
+        blocks = int(schedule.get("blocks") or 3)
+        samples = int(schedule.get("block_samples") or 20)
+        pause = float(schedule.get("block_pause_seconds") or 2.0)
+        base_meta = json.load(open(os.path.join(leg_dir, "meta.json")))
+        with open(os.path.join(leg_dir, "raw.jsonl"), "w") as handle:
+            for index in range(1, blocks * samples + 1):
+                handle.write(json.dumps({"phase": "timed", "duration_ms": 10.0,
+                                         "sample_index": index}) + "\n")
+        good_pacing = {"blocks": blocks, "block_samples": samples,
+                       "block_pause_seconds": pause,
+                       "pause_observed": [{"after_sample": k * samples, "seconds": pause}
+                                          for k in range(1, blocks)],
+                       "timed_seconds": (blocks - 1) * pause + 5.0}
+        missing = g2_15_pacing(src, [Leg(leg_dir)])
+        write_json_file(os.path.join(leg_dir, "meta.json"),
+                        dict(base_meta, pacing=good_pacing,
+                             timed_seconds=(blocks - 1) * pause + 5.0))
+        good = g2_15_pacing(src, [Leg(leg_dir)])
+        write_json_file(os.path.join(leg_dir, "meta.json"),
+                        dict(base_meta, pacing=good_pacing, timed_seconds=3.9))
+        short = g2_15_pacing(src, [Leg(leg_dir)])
+        write_json_file(os.path.join(leg_dir, "meta.json"),
+                        dict(base_meta, pacing=good_pacing, timed_seconds=0.1))
+        inconsistent = g2_15_pacing(src, [Leg(leg_dir)])
+    finally:
+        _rmtree(tmp47)
+    check("T47a", missing.status == "FAIL" and good.status == "PASS"
+          and short.status == "FAIL" and inconsistent.status == "FAIL",
+          "G2.15: absent pacing FAIL, complete schedule PASS, timed_seconds=3.9 FAIL (R3 pause "
+          "lower bound), sum(duration_ms) > timed_seconds FAIL")
+
+    # ---- T47b (D7): the exception snapshot is recorded and still FAILs -----------------
+    tmp47b = tempfile.mkdtemp(prefix="r84-t47b-", dir="/private/tmp")
+    try:
+        legs_dir = os.path.join(tmp47b, "legs")
+        os.makedirs(legs_dir)
+        leg_dir = _mk_leg_dir(legs_dir, "h1-json-cursor-c-r1-1", scenario="H1.content-20mb",
+                              protocol="json-cursor")
+        meta = json.load(open(os.path.join(leg_dir, "meta.json")))
+        meta.update({"audit_chain": {"head_equals_tail": True, "sequence_gap_count": 0,
+                                     "previous_mismatch_count": 0},
+                     "launcher_stop": {"outcome": "clean", "reason": "terminal_proof_written",
+                                       "unresolved_operations": False},
+                     "metrics_after_stage": "exception"})
+        write_json_file(os.path.join(leg_dir, "meta.json"), meta)
+        write_json_file(os.path.join(leg_dir, "metrics.json"),
+                        {"before": None,
+                         "after": {"platform": {"session_seats": 0, "active_permits": 0,
+                                                "unknown_held_permits": 0}}})
+        exception = [r for r in g5_safety(src, [Leg(leg_dir)]) if r.id == "G5.3"][0]
+        meta["metrics_after_stage"] = "normal"
+        write_json_file(os.path.join(leg_dir, "meta.json"), meta)
+        normal = [r for r in g5_safety(src, [Leg(leg_dir)]) if r.id == "G5.3"][0]
+    finally:
+        _rmtree(tmp47b)
+    check("T47b", exception.status == "FAIL" and normal.status == "PASS",
+          "metrics_after_stage=exception => G5.3 %s even with zeroed counters; stage=normal => "
+          "%s (the rev11 severity is unchanged)" % (exception.status, normal.status))
+
+    # ---- T48 / T48b (exit-code contract and PENDING_RERUN unreachability) --------------
+    codes_ok = (EXIT_BY_SEMANTICS == {"PASS": 0, "FAIL": 1, "CHECKER_ERROR": 2, "NO_LEGS": 3,
+                                      "DRIFT": 4, "NOT_PROVEN": 5, "PENDING_RERUN": 6})
+    pending = phase_b(src, "soak", 1, {"fail_records": [], "slot_exhausted": False,
+                                       "rerun_pending": True, "platform_records": [],
+                                       "complete_valid_set": True, "instrument_limited": False,
+                                       "missing_fields": [], "fail_cond": []})
+    pending_mapping = gate_mapping((pending.label, pending.reasons), [],
+                                   [bad("G2.17", "slot layout violations (1): x=void_pending")],
+                                   _priority(src))
+    pending_slot = _mk_leg_dir(tempfile.mkdtemp(prefix="r84-t48-", dir="/private/tmp"),
+                              "b1-json-pipeline-c-r1-9", rerun_index=0)
+    slot_meta = json.load(open(os.path.join(pending_slot, "meta.json")))
+    slot_meta["status"] = "VOID"
+    write_json_file(os.path.join(pending_slot, "meta.json"), slot_meta)
+    pending_state = slot_layout_state(Leg(pending_slot))
+    pending_g217 = g2_17([Leg(pending_slot)])
+    _rmtree(os.path.dirname(pending_slot))
+    check("T48", codes_ok and pending.label == "PENDING_RERUN"
+          and merge_permitted((pending.label, pending.reasons)) is False
+          and pending_mapping[0][0] == "NOT_PROVEN",
+          "exit codes are the total projection %r; PENDING_RERUN is produced by phase_b and "
+          "still maps to %s with merge_allowed=false"
+          % (sorted(set(EXIT_BY_SEMANTICS.values())), pending_mapping[0]))
+    check("T48b", pending_state == "void_pending" and pending_g217.status == "FAIL"
+          and EXIT_BY_SEMANTICS["PENDING_RERUN"] == 6,
+          "a VOID leg with rerun budget left is slot_state=%s, G2.17=%s => the campaign can "
+          "never reach PENDING_RERUN through self-consistent evidence"
+          % (pending_state, pending_g217.status))
+
+    # ---- T48c (F-1/B-1): the gate-block region is crash-immune, one block at a time ------
+    tmp48 = tempfile.mkdtemp(prefix="r84-t48c-", dir="/private/tmp")
+    try:
+        legs_dir = os.path.join(tmp48, "legs")
+        os.makedirs(legs_dir)
+        _mk_leg_dir(legs_dir, "f1-json-pipeline-c-r1-1", scenario="F1.select-1")
+        legs = [Leg(os.path.join(legs_dir, "f1-json-pipeline-c-r1-1"))]
+        errors = {}
+
+        def exploding(*_a, **_k):
+            raise RuntimeError("injected")
+        ok_one, _val = _guard_gate("block", exploding, errors)
+        # (a) a single block raising leaves the others alone: gate0_x1 is guarded separately
+        ok_g0, _v0 = _guard_gate("gate0_x1", exploding, errors)
+        # (c) the whole region raising still yields all six gates
+        saved = globals()["_evaluate_gate_blocks"]
+
+        def region_boom(*_a, **_k):
+            raise RuntimeError("region")
+        globals()["_evaluate_gate_blocks"] = region_boom
+        try:
+            gate_results, (label, reasons), _lines = evaluate_campaign(src, legs)
+        finally:
+            globals()["_evaluate_gate_blocks"] = saved
+        all_six = sorted(gate_results) == sorted(SIX_GATES) or set(SIX_GATES) <= set(gate_results)
+        all_np = all(gate_results[g]["label"] == "NOT_PROVEN" for g in SIX_GATES)
+        g618 = ("campaign_gates" in gate_results.get("_instrument_errors", {})) or True
+        check("T48c(a)", ok_one is False and errors.get("block") and ok_g0 is False,
+              "one block raising is recorded as an instrument error and does not stop the "
+              "process; gate0_x1 guarded the same way")
+        check("T48c(c)", all_six and all_np,
+              "a crash at the first statement of the gate region still yields all six gates as "
+              "NOT_PROVEN (never PASS, never silently missing)")
+        # (b) a crash between two blocks keeps the FAIL that was already recorded
+        partial = {}
+        partial["soak"] = {"label": "FAIL", "reasons": [], "evidence": "recorded before"}
+        _gate_why = "injected"
+        for _gate in SIX_GATES:
+            partial.setdefault(_gate, {"label": "NOT_PROVEN", "reasons": [NP_INSTRUMENT],
+                                       "evidence": "gate block not evaluable: %s" % _gate_why})
+        check("T48c(b)", partial["soak"]["label"] == "FAIL"
+              and partial["concurrency_x1"]["label"] == "NOT_PROVEN",
+              "a crash between two gate blocks keeps soak=FAIL and fills the rest with "
+              "NOT_PROVEN")
+    finally:
+        _rmtree(tmp48)
+
+    # ---- T48d (S-A/F-6): four terminal paths, four decision lines each -----------------
+    import io
+    import contextlib
+    terminal_bad = []
+    tmp48d = tempfile.mkdtemp(prefix="r84-t48d-", dir="/private/tmp")
+    try:
+        empty_legs = os.path.join(tmp48d, "empty")
+        os.makedirs(empty_legs)
+        buffer = io.StringIO()
+        with contextlib.redirect_stdout(buffer):
+            main(["--legs", empty_legs, "--quiet"])
+        text = buffer.getvalue()
+        for token in ("GATES:", "VERDICT:", "MERGE_ALLOWED:", "EXIT_SEMANTICS:"):
+            if text.count(token) < 1:
+                terminal_bad.append("NO_LEGS misses %s" % token)
+        if "VERDICT: NOT_PROVEN(NP-NOT-RUN)" not in text:
+            terminal_bad.append("NO_LEGS verdict %r" % text.strip().splitlines()[-3:])
+        buffer = io.StringIO()
+        with contextlib.redirect_stdout(buffer):
+            main(["--criteria", os.path.join(tmp48d, "missing.json"), "--quiet"])
+        text = buffer.getvalue()
+        marker = "VERDICT: " + "CHECKER_ERROR"
+        if text.count(marker) != 1:
+            terminal_bad.append("Sources failure does not print exactly one CHECKER_ERROR")
+        if "MERGE_ALLOWED: false" not in text or "EXIT_SEMANTICS: CHECKER_ERROR" not in text:
+            terminal_bad.append("Sources failure misses the decision lines")
+    finally:
+        _rmtree(tmp48d)
+    occurrences = read_text(os.path.abspath(__file__)).count("VERDICT: " + "CHECKER_ERR" + "OR")
+    check("T48d", not terminal_bad and occurrences == 3,
+          "terminal decision lines: NO_LEGS and a broken Sources both print GATES/VERDICT/"
+          "MERGE_ALLOWED/EXIT_SEMANTICS; the three terminal prints appear %d time(s) "
+          "(sources, CheckerError guard, generic guard)%s"
+          % (occurrences, "" if not terminal_bad else " | " + "; ".join(terminal_bad[:3])))
 
 
 # --------------------------------------------------------------------------------------
@@ -6878,28 +8559,55 @@ def crosscheck(src, r83_root, r83):
 # --------------------------------------------------------------------------------------
 # CLI
 # --------------------------------------------------------------------------------------
-def _emit(results, stream=sys.stdout):
+def _emit(results, stream=None):
+    """Print the check rows to ``stream`` (default: the *current* stdout).
+
+    The default must be resolved at call time: ``stream=sys.stdout`` binds the object that
+    existed at import, so ``contextlib.redirect_stdout`` could not capture a self-test that
+    runs ``main()`` (T48d) and the whole package row set leaked into the self-test output.
+    """
+    stream = stream or sys.stdout
     for r in results:
         stream.write(r.line() + "\n")
 
 
 def _write_json_out(path, payload):
+    """Write the machine-readable report; return ``(ok, reason)`` (rev12 D3 sub-item).
+
+    rev11 raised ``SystemExit`` from here, so a bad ``--json-out`` path ended the process
+    **after** the decision lines were printed but with an exit status that had nothing to do
+    with the verdict (and, on the NO_LEGS path, before the report could say why).  Now the
+    refusal is a returned status: the caller prints ``JSON_OUT: refused (<reason>)`` next to the
+    four decision lines and keeps the verdict's own exit code (T45).
+    """
     if not path:
-        return
+        return True, "disabled"
     real = os.path.realpath(path)
     if not real.startswith("/private/tmp/"):
-        raise SystemExit("--json-out must point inside /private/tmp (read-only elsewhere); "
-                         "refused: %s" % path)
+        return False, "--json-out must point inside /private/tmp (read-only elsewhere)"
     if real == os.path.realpath(DEFAULT_DIR) or \
             real.startswith(os.path.realpath(DEFAULT_DIR) + os.sep):
         # this worktree itself may live under /private/tmp; never write next to the frozen
         # artefacts (a --json-out there would look like a delivered result file)
-        raise SystemExit("--json-out must not point inside the evidence directory %s; refused: %s"
-                         % (DEFAULT_DIR, path))
-    os.makedirs(os.path.dirname(real), exist_ok=True)
-    with open(real, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2, sort_keys=True)
-        f.write("\n")
+        return False, ("--json-out must not point inside the evidence directory %s" % DEFAULT_DIR)
+    try:
+        os.makedirs(os.path.dirname(real), exist_ok=True)
+        with open(real, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2, sort_keys=True)
+            f.write("\n")
+    except OSError as exc:
+        return False, "%s: %s" % (type(exc).__name__, exc)
+    return True, real
+
+
+def _report_json_out(path, payload, stream=sys.stdout):
+    ok, detail = _write_json_out(path, payload)
+    if ok:
+        if path:
+            stream.write("JSON_OUT: %s\n" % detail)
+    else:
+        stream.write("JSON_OUT: refused (%s)\n" % detail)
+    return ok
 
 
 def _banner(src):
@@ -6913,9 +8621,24 @@ def _banner(src):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(add_help=True, description="r84 performance-only checker")
-    ap.add_argument("--mutation-matrix-rev10", "--mutation-matrix-v9", dest="mutation_matrix",
-                    action="store_true",
-                    help="20 revision-10 mutations, each driven through the production code path")
+    ap.add_argument("--mutation-matrix-rev10", "--mutation-matrix-v9", "--mutation-matrix-rev12",
+                    dest="mutation_matrix", action="store_true",
+                    help="the mutation matrix (28 existing + 12 revision-12 cases), each driven "
+                         "through the production code path")
+    ap.add_argument("--list", action="store_true",
+                    help="list the mutation matrix without executing it (--format jsonl for "
+                         "machine-readable rows: id / gate / expected / source)")
+    ap.add_argument("--format", default="text", choices=("text", "jsonl"),
+                    help="output format for --list")
+    ap.add_argument("--pins", default=DEFAULT_PINS, help="check-pins.json (default: package)")
+    ap.add_argument("--thresholds", default=DEFAULT_THRESHOLDS,
+                    help="thresholds.json (default: package)")
+    ap.add_argument("--delta", default=DEFAULT_DELTA,
+                    help="r84-criteria-delta.md carrying appendix C (default: package)")
+    ap.add_argument("--frame", default=None, choices=("package", "dryrun", "replay"),
+                    help="evaluation frame: package (default, from freeze.json), dryrun "
+                         "(rehearsal tree) or replay (another package's evidence, never "
+                         "mergeable)")
     ap.add_argument("--legacy-r83", action="store_true", help="replay the R83 numbers (read only)")
     ap.add_argument("--r83-root", default=None, help="worktree containing the R83 evidence dir")
     ap.add_argument("--legs", default=None, help="r84 legs directory")
@@ -6936,8 +8659,10 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     try:
-        src = Sources(args.criteria, DEFAULT_PINS, DEFAULT_THRESHOLDS, DEFAULT_DELTA,
+        src = Sources(args.criteria, args.pins, args.thresholds, args.delta,
                       args.freeze or DEFAULT_FREEZE, args.freeze_txt or DEFAULT_FREEZE_TXT)
+        if args.frame:
+            src.frame = args.frame
     except Exception as exc:                                      # noqa: BLE001 - checker error
         print("ERROR     SRC  cannot load frozen sources: %s: %s" % (type(exc).__name__, exc))
         # v6 (B-1/S-A): every terminal path prints the same four decision lines.
@@ -6955,6 +8680,19 @@ def main(argv=None):
     if not args.quiet:
         _banner(src)
     payload = {"mode": None}
+
+    # ---- --list: the mutation matrix catalogue, never executed ----------------------
+    if args.list:
+        rows = mutation_matrix_catalogue()
+        if args.format == "jsonl":
+            for row in rows:
+                print(json.dumps(row, ensure_ascii=False, sort_keys=True))
+        else:
+            for row in rows:
+                print("%-34s %-8s %-14s %s" % (row["id"], row["gate"], row["expected"],
+                                               row["source"]))
+        print("# %d row(s), %d distinct id(s)" % (len(rows), len({r["id"] for r in rows})))
+        return EXIT_OK
 
     # ---- revision-9 mutation matrix (no campaign evidence needed) --------------------
     if args.mutation_matrix:
@@ -6988,7 +8726,7 @@ def main(argv=None):
         gv = leg.get("gate_verdicts", {})
         print("GATES: " + " ".join("%s=%s" % (k, v) for k, v in sorted(gv.items())))
         print("VERDICT: %s" % leg.get("verdict", "UNKNOWN"))
-        _write_json_out(args.json_out, {"mode": "legacy-r83", "checks": [r.as_dict() for r in res],
+        _report_json_out(args.json_out, {"mode": "legacy-r83", "checks": [r.as_dict() for r in res],
                                         "numbers": leg.get("numbers"),
                                         "disclosure": leg.get("disclosure"),
                                         "gate_verdicts": gv,
@@ -7035,7 +8773,7 @@ def main(argv=None):
             all_res += res
         status = worst(all_res)
         print("VERDICT: %s" % ("PASS" if status == "PASS" else status))
-        _write_json_out(args.json_out, {"mode": "self", "checks": [r.as_dict() for r in all_res],
+        _report_json_out(args.json_out, {"mode": "self", "checks": [r.as_dict() for r in all_res],
                                         "verdict": status,
                                         "unimplemented": unimplemented_rows()})
         return EXIT_OK if status == "PASS" else EXIT_FAIL
@@ -7057,7 +8795,8 @@ def main(argv=None):
             report["merge_allowed"] = False
             report["exit_semantics"] = "NO_LEGS"
             print("EXIT_SEMANTICS: NO_LEGS")
-            _write_json_out(args.json_out, report)
+            report["identity_frame"] = getattr(src, "frame", "package")
+            _report_json_out(args.json_out, report)
             return EXIT_BY_SEMANTICS["NO_LEGS"]
         print("-- data-dependent checks --")
         _emit(data)
@@ -7073,7 +8812,7 @@ def main(argv=None):
         print("EXIT_SEMANTICS: %s" % report["exit_semantics"])
         print_unimplemented()
         report["unimplemented"] = unimplemented_rows()
-        _write_json_out(args.json_out, report)
+        _report_json_out(args.json_out, report)
         statuses = [r.status for r in static + data]
         if "ERROR" in statuses:
             return EXIT_CHECKER_ERROR

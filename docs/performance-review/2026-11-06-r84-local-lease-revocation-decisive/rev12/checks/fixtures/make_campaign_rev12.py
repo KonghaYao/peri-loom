@@ -36,8 +36,29 @@ import time
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent                                   # .../rev12
 CHECKS = ROOT / "checks"
+SCRIPTS = ROOT / "legs" / "scripts"
 sys.path.insert(0, str(CHECKS))
+sys.path.insert(0, str(SCRIPTS))
+sys.path.insert(0, str(SCRIPTS / "harness"))
 import check as checker                                      # noqa: E402
+import aggregate as producer                                 # noqa: E402
+import leglib                                                # noqa: E402
+from issue28 import runner as harness_runner                 # noqa: E402
+
+#: the dry run is laid out exactly like the package: the LEDGER must be reachable through the
+#: real *relative* path from the repository root, otherwise ``G6.17`` is never exercised (the
+#: revision-11 dry run put ``legs/`` at the repository root and hid both defects behind it).
+ROUND_DIR = "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev12"
+
+
+def measurement_record(**fields):
+    """One ``raw.jsonl`` record built from the **real** ``Measurement`` dataclass.
+
+    ``fields`` may only name real dataclass fields; anything else raises ``TypeError`` -- which
+    is precisely how the revision-11 dry run would have caught the missing
+    ``response_cursor_rows`` field instead of hand-writing it into the fixture.
+    """
+    return harness_runner.Measurement(**fields).as_record()
 
 PLAN = ROOT / "legs" / "plan.txt"
 GATE0 = ROOT / "gate0" / "real-bodies" / "records"
@@ -155,60 +176,55 @@ def build_raw_leg(records, plan_row):
         return _x1l_rows(record, counts, request_entries, plan_row)
     samples = {"F1": 125, "L1": 125, "B1": 60, "H1": 20, "W1": 20}[scenario.split(".")[0]]
     base = {"A": 20.0, "C": 10.0, "F": 10.0}[plan_row["arm"]]
+    expected_rows = {"F1": 1, "L1": 40, "B1": 20, "H1": 8625, "W1": 0}[scenario.split(".")[0]]
     for sample_index in range(1, samples + 1):
         duration = base + JITTER[(sample_index - 1) % len(JITTER)]
-        sample = {
+        fields = {
             "scenario": scenario, "protocol": protocol, "kind": kind, "phase": "timed",
             "round_index": plan_row["round"], "sample_index": sample_index,
             "status": 200, "duration_ms": round(duration, 6),
             "ttfb_ms": round(duration * 0.4, 6),
             "request_bytes": 1413 if scenario.startswith("B1") else 102,
-            "rows": {"F1": 1, "L1": 40, "B1": 20, "H1": 8625, "W1": 0}[scenario.split(".")[0]],
-            "rows_read": {"F1": 1, "L1": 40, "B1": 20, "H1": 8625, "W1": 0}[scenario.split(".")[0]],
+            "response_bytes": 300,
+            "rows": expected_rows, "rows_read": expected_rows,
             "rows_written": 1 if scenario.startswith("W1") else 0,
             "affected_row_count": 1 if scenario.startswith("W1") else 0,
             "query_ms": round(duration * 0.05, 6),
             "outcome": "ok", "error_code": "", "detail": "",
             "operation": "", "concurrency": 0, "baton_reused": False,
-            "connection_reused": True, "request_id": "dryrun-%s-%d" % (plan_row["leg_id"],
-                                                                      sample_index),
+            "connection_reused": True,
+            "request_id": "dryrun-%s-%d" % (plan_row["leg_id"], sample_index),
             "baton_out": "" if scenario.startswith("X1") else "b-%d" % sample_index,
             "cleanup_ms": 0.0, "cleanup_error": "",
         }
         if kind == "read-cursor":
-            steps = record["cursor_frames"]["steps"]
-            sample.update({
-                "record_type": "cursor_timed",
+            fields.update({
                 "request_entries": 2,
-                "response_execute_entries": None,
-                "response_close_entries": None,
-                "response_error_entries": None,
-                "response_total_entries": None,
-                "response_step_count": steps,
+                "response_step_count": record["cursor_frames"]["steps"],
                 "request_steps": 1,
-                "response_cursor_rows": 8625,
+                "response_cursor_rows": expected_rows,
             })
         else:
-            sample.update({
+            fields.update({
                 "request_entries": request_entries,
                 "response_execute_entries": counts["execute"],
                 "response_close_entries": counts["close"],
                 "response_error_entries": counts["error"],
                 "response_total_entries": counts["total"],
-                "response_step_count": None,
-                "request_steps": None,
             })
-        sample.update(mask_fields(record, counts["execute"]))
+        mask = mask_fields(record, counts["execute"])
+        fields["mask_spec_id"] = mask["mask_spec_id"]
+        fields["response_masked_sha256"] = mask["response_masked_sha256"]
+        fields["response_masked_bytes"] = mask["response_masked_bytes"]
+        fields["response_mask_span_count"] = mask["response_mask_span_count"]
+        fields["response_mask_span_keys"] = mask["response_mask_span_keys"]
         if kind == "read-cursor":
-            sample["response_mask_span_keys"] = ["baton"]
-            sample["response_mask_span_count"] = 1
-            sample["response_mask_span_keys"] = record["mask_span_keys"]
-            sample["response_mask_span_count"] = len(record["mask_span_keys"])
-            sample["response_masked_sha256"] = record["masked_sha256"]
-        if scenario.startswith("W1") and "last_insert_rowid" not in sample["response_mask_span_keys"]:
-            sample["response_mask_span_keys"] = ["last_insert_rowid", "query_duration_ms"]
-            sample["response_mask_span_count"] = 2
-        rows.append(sample)
+            fields["response_mask_span_count"] = len(record["mask_span_keys"])
+            fields["response_mask_span_keys"] = record["mask_span_keys"]
+        if scenario.startswith("W1") and "last_insert_rowid" not in fields["response_mask_span_keys"]:
+            fields["response_mask_span_keys"] = ["last_insert_rowid", "query_duration_ms"]
+            fields["response_mask_span_count"] = 2
+        rows.append(measurement_record(**fields))
     return rows
 
 
@@ -284,64 +300,39 @@ def build_soak(plan_row, records):
     return rows
 
 
-def perf_results(legs_dir, plan_rows, freeze_path, freeze_txt_path):
-    """Declare every number the checker will recompute (G3.7 / G3.8)."""
-    legs = checker.discover_legs(str(legs_dir))
-    by_key = {}
-    for leg in legs:
-        by_key.setdefault(leg.key, {}).setdefault(leg.round, {}).setdefault(leg.arm, []).append(leg)
-    # the package freeze.json is written with the package commit; the rehearsal judges
-    # itself against its own throw-away identity (identity_frame=dryrun)
-    src = checker.Sources(checker.DEFAULT_CRITERIA, checker.DEFAULT_PINS,
-                          checker.DEFAULT_THRESHOLDS, checker.DEFAULT_DELTA,
-                          str(freeze_path), str(freeze_txt_path))
-    declared = {"schema": "r84-perf-results-v1", "declared_by": "dryrun-generator",
-                "byte_identity": {key: {"consistent": True, "comparisons": 5}
-                                  for key in by_key},
-                "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                "scenarios": {}, "gates": {}, "estimators": {},
-                "note": "synthetic constants (A=20.0, C=F=10.0 ms); rehearsal, not evidence"}
-    for key, rounds in sorted(by_key.items()):
-        block = {"rounds": {}}
-        for rnd, arms in sorted(rounds.items()):
-            if "C" not in arms or "F" not in arms:
-                continue
-            if key not in checker.LATENCY_SCENARIOS:
-                block["rounds"][str(rnd)] = {}
-                continue
-            mc = checker.arm_latency_metrics(arms["C"], src.thr)
-            mf = checker.arm_latency_metrics(arms["F"], src.thr)
-            entry = {"F_over_C_tm10": mf["tm10"] / mc["tm10"],
-                     "F_over_C_p50": mf["p50"] / mc["p50"],
-                     "F_over_C_p75": mf["p75"] / mc["p75"],
-                     "F_over_C_p95": mf["p95"] / mc["p95"],
-                     "C": {"tm10": mc["tm10"], "p50": mc["p50"], "p75": mc["p75"],
-                           "p95": mc["p95"], "n": mc["n"]},
-                     "F": {"tm10": mf["tm10"], "p50": mf["p50"], "p75": mf["p75"],
-                           "p95": mf["p95"], "n": mf["n"]}}
-            if key.startswith("X1S"):
-                entry = {}
-                block["rounds"][str(rnd)] = entry
-                tpc, _, _ = checker.x1s_tp_arm(arms["C"], src.derived["x1s"]["warmup_blocks"])
-                tpf, _, _ = checker.x1s_tp_arm(arms["F"], src.derived["x1s"]["warmup_blocks"])
-                first_c, last_c, _ = checker.x1s_windows(arms["C"], src.derived["x1s"]["warmup_blocks"])
-                first_f, last_f, _ = checker.x1s_windows(arms["F"], src.derived["x1s"]["warmup_blocks"])
-                sc, nc = checker.x1s_slow_counts(arms["C"], src.derived["x1s"]["warmup_blocks"])
-                sf, nf = checker.x1s_slow_counts(arms["F"], src.derived["x1s"]["warmup_blocks"])
-                slow_ratio, _note = checker.slow_rate_ratio(sc, nc, sf, nf)
-                entry.update({"R_round": tpf / tpc, "slow_rate_ratio": slow_ratio,
-                              "E1": first_f / float(last_f),
-                              "E3": checker.x1s_e3(arms["F"], src.derived["x1s"]["warmup_blocks"])})
-            block["rounds"][str(rnd)] = entry
-        block["gate_sample_set"] = "phase=timed samples of every leg in this scenario/arm/round"
-        block["ci_sample_set"] = block["gate_sample_set"]
-        block["estimators"] = {"tm10_ratio": 1.0, "p50_ratio": 1.0, "p95_ratio": 1.0,
-                               "R_round": 1.0, "slow_rate_ratio": 1.0}
-        declared["scenarios"][key] = block
-    # the six hard gates: declared PASS with the numbers the phases will recompute
-    for gate in src.derived["hard_gates"]:
-        declared["gates"][gate] = {"status": "PASS"}
-    return declared
+FROZEN = {name: entry.get("sha256")
+          for name, entry in ((((json.loads((ROOT / "freeze.json").read_text()).get("gate0") or {})
+                                .get("real_bodies") or {}).get("binaries") or {})).items()}
+SCHEDULE = ((json.loads((ROOT / "criteria.json").read_text()).get("performance") or {})
+            .get("b1_pacing") or {}).get("schedule") or {}
+
+
+def dry_pacing(plan_row):
+    """The pacing block the real producer writes, derived from the frozen schedule."""
+    import legrun as producer_legrun
+    pause_every, pause_seconds = producer_legrun.resolve_pacing(plan_row["scenario"],
+                                                                plan_row["protocol"])
+    if not pause_every:
+        samples = {"F1": 125, "L1": 125, "B1": 60, "H1": 20, "W1": 20,
+                   "X1L": 50, "X1S": 500}[plan_row["scenario"].split(".")[0]]
+        return {"blocks": 1, "block_samples": samples, "block_pause_seconds": 0.0,
+                "resolved": [0, 0.0], "pause_observed": []}
+    blocks = int(SCHEDULE.get("blocks") or 3)
+    return {"blocks": blocks,
+            "block_samples": int(pause_every),
+            "block_pause_seconds": float(pause_seconds),
+            "resolved": [int(pause_every), float(pause_seconds)],
+            "pause_observed": [{"after_sample": k * int(pause_every),
+                                "seconds": float(pause_seconds)}
+                               for k in range(1, blocks)]}
+
+
+def dry_timed_seconds(plan_row, rows):
+    """Wall clock = measured time + the scheduled pauses (so (d) and (e) of G2.15 both hold)."""
+    pacing = dry_pacing(plan_row)
+    measured = sum(float(row.get("duration_ms") or 0.0) for row in rows) / 1000.0
+    pauses = sum(item["seconds"] for item in pacing["pause_observed"])
+    return round(measured + pauses, 3)
 
 
 def main(argv=None):
@@ -357,12 +348,37 @@ def main(argv=None):
             raise SystemExit("%s exists; pass --force to rebuild" % out)
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    legs_dir = out / "legs"
-    legs_dir.mkdir()
+    legs_dir = out / ROUND_DIR / "legs"
+    legs_dir.mkdir(parents=True)
+    relative_legs = pathlib.Path(ROUND_DIR) / "legs"
 
     plan_rows = read_plan()
     if len(plan_rows) != 84:
         raise SystemExit("plan.txt has %d legs" % len(plan_rows))
+    # G6.19 compares each leg's preflight port with the frozen plan row; the dry run carries
+    # the plan file next to its legs exactly like the package does.
+    shutil.copyfile(PLAN, legs_dir / "plan.txt")
+
+    # ---- the dry run judges itself: copy the criteria next to the manifests ------------
+    #
+    # ``check.py`` resolves every package-relative artefact (``gate0/x1/manifest.json``,
+    # ``MANIFEST.sha256``, ``gate0/real-bodies/``) from ``dirname(--criteria)``.  A rehearsal
+    # that keeps pointing at the package cannot check its own Gate 0 frame; copying the frozen
+    # bytes into the rehearsal tree and passing ``--pins/--thresholds/--delta`` keeps the
+    # *evaluation inputs* identical while the *subject* becomes the rehearsal.
+    for relative in ("criteria.json", "thresholds.json", "protocol.md", "r84-criteria-rev10.md",
+                     "MANIFEST.sha256", "H-decisions.md", "README.md", "adversarial.md",
+                     "gate0.md", "EPOCH-TERMINATION-rev10.md", "freeze.json", "freeze.txt"):
+        source = ROOT / relative
+        if source.is_file():
+            shutil.copyfile(source, out / ROUND_DIR / relative)
+    for relative in ("checks", "gate0", "scripts", "design", "legs/_prior-epoch-r84-rev8",
+                     "legs/_prior-epoch-r84-rev9", "legs/scripts"):
+        source = ROOT / relative
+        if source.is_dir():
+            shutil.copytree(source, out / ROUND_DIR / relative, dirs_exist_ok=True)
+    shutil.copyfile(ROOT / "legs" / "plan.txt", out / ROUND_DIR / "legs" / "plan.txt")
+    shutil.copyfile(ROOT / "legs" / "drivers.sha256", out / ROUND_DIR / "legs" / "drivers.sha256")
 
     # ---- git repo + freeze content commit (F1) ---------------------------------------
     repo = out
@@ -518,13 +534,29 @@ def main(argv=None):
             handle.write("worker_sha256_start: %s\nworker_sha256_end: %s\n"
                          % ("b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
                             "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61"))
-            handle.write("launcher_sha256: %s\n" % "0" * 64)
-            handle.write("fixture_sha256: %s\n" % "0" * 64)
-            handle.write("port: %d\nsamples_timed: %d\nstatus: ok\nrerun_index: %d\n"
+            handle.write("launcher_sha256: %s\n" % FROZEN["launcher"])
+            handle.write("fixture_sha256: %s\n" % FROZEN["seed_fixture"])
+            handle.write("port: %d\nsamples_timed: %d\nstatus: OK\nrerun_index: %d\n"
                          % (plan_row["port"], len(rows), plan_row["rerun_index"]))
+            handle.write("pacing: %s\n" % json.dumps(dry_pacing(plan_row), sort_keys=True))
             for field in STAMP_FIELDS:
                 handle.write("%s: %s\n" % (field, stamp[field]))
         meta = {
+            "pacing": dry_pacing(plan_row),
+            "timed_seconds": dry_timed_seconds(plan_row, rows),
+            "preflight": {
+                "port": plan_row["port"],
+                "port_listening_before": False, "run_dir_exists": False,
+                "leg_dir_exists": False,
+                "platform_sha256": FROZEN["platform"],
+                "platform_sha256_frozen": FROZEN["platform"],
+                "worker_sha256": FROZEN["worker_candidate"],
+                "worker_sha256_frozen": FROZEN["worker_candidate"],
+                "fixture_sha256": FROZEN["seed_fixture"],
+                "fixture_sha256_frozen": FROZEN["seed_fixture"],
+                "launcher_sha256": FROZEN["launcher"],
+            },
+            "worker_environ_observed": {"ok": True},
             "leg_id": leg_id, "scenario": plan_row["scenario"],
             "protocol": plan_row["protocol"], "arm": plan_row["arm"],
             "round": plan_row["round"], "leg_index": plan_row["index"],
@@ -545,10 +577,12 @@ def main(argv=None):
                                                 "unknown_held_permits": 0}},
                         "after": {"platform": {"session_seats": 0, "active_permits": 0,
                                                "unknown_held_permits": 0}}},
-            "payload_probe": {"byte_identity": {plan_row["scenario"] + "|" +
-                                                plan_row["protocol"]:
-                                                {"consistent": True, "comparisons": 5}}},
-            "status": "ok", "fail_reasons": [], "void_reasons": [],
+            "payload_probe": {"samples": [
+                {"masked_sha256": mask_fields(
+                    gate0.get(plan_row["scenario"] + "|" + plan_row["protocol"])
+                    or gate0["F1.select-1|json-pipeline"], 1)["response_masked_sha256"],
+                 "status": 200, "bytes": 312, "sample": index} for index in range(3)]},
+            "status": "OK", "fail_reasons": [], "void_reasons": [],
             "raw_sha256": raw_sha,
             "samples_timed": len(rows),
             "port": plan_row["port"],
@@ -566,43 +600,67 @@ def main(argv=None):
         for path in sorted(leg_dir.rglob("*")):
             os.utime(path, (now, now))
         ledger.append({"leg_id": leg_id, "scenario": plan_row["scenario"],
-                       "protocol": plan_row["protocol"], "arm": plan_row["arm"],
+                       "arm": plan_row["arm"],
                        "round": plan_row["round"], "index": plan_row["index"],
                        "start_utc": start_utc, "end_utc": end_utc,
                        "raw_sha256": raw_sha,
                        "soak_raw_sha256": meta.get("soak_raw_sha256"),
-                       "rerun_index": plan_row["rerun_index"]})
+                       "rerun_index": plan_row["rerun_index"],
+                       "void_attempts": [],
+                       "commit": None,
+                       "raw_equals_soak": (raw_sha is not None
+                                           and raw_sha == meta.get("soak_raw_sha256"))})
 
-    # Gate 0-X1 instrument: two C-arm c8 runs (instrument gate, not measurement legs).  The
-    # frozen clause only pushes towards NOT_PROVEN, so a missing run would make the whole
-    # concurrency gate unverdicted; the dry run therefore carries both.
+    # Gate 0-X1 / Gate 0-B1 frames, written by the **same** function the real collectors use
+    # (``leglib.write_gate0_frame``), only with ``synthetic=True``.  A dry run without them
+    # would hide the fact that the package has no Gate 0 at all.
     for run in ("_gate0-x1-run1", "_gate0-x1-run2"):
-        run_dir = legs_dir / run
-        run_dir.mkdir()
-        rows = []
-        blocks = []
-        for block in range(5):
-            requests = 0
-            wall_ms = 0.0
-            for offset in range(1, 41):
-                duration_ns = 2400000 + JITTER[(offset - 1) % len(JITTER)] * 1000
-                requests += 1
-                wall_ms += duration_ns / 1_000_000.0
-                rows.append({"block": block, "offset": offset, "worker": 0,
-                             "duration_ns": int(duration_ns), "bytes": 312, "ok": True})
-            blocks.append({"block": block, "warmup": block == 0, "requests": requests,
-                           "wall_ms": round(wall_ms, 6),
-                           "throughput_qps": round(requests / (wall_ms / 1000.0), 6)})
-        write_jsonl(run_dir / "raw.jsonl", rows)
-        write_json(run_dir / "summary.json", {
-            "blocks": blocks, "warmup_blocks": 1, "block_gap_seconds": 2.0,
-            "initial_refill_seconds": 0.5, "calibration": {"requests": 8, "failures": 0},
-            "concurrency": 8})
+        blocks = [{"requests": 200, "wall_ms": 200.0, "warmup": index < 1,
+                   "failures": 0} for index in range(5)]
+        raw = [{"block": index, "offset": offset, "worker": 0, "duration_ns": 2400000,
+                "bytes": 312, "ok": True}
+               for index in range(5) for offset in range(1, 41)]
+        leglib.write_gate0_frame(legs_dir / run, "x1", True, blocks, port=25110,
+                                 run_meta={"warmup_blocks": 1, "block_gap_seconds": 2.0,
+                                           "initial_refill_seconds": 0.5,
+                                           "calibration": {"requests": 8, "failures": 0},
+                                           "concurrency": 8, "raw": raw,
+                                           "start_utc": start_utc, "end_utc": end_utc,
+                                           "launcher_stop": {"outcome": "clean",
+                                                             "reason": "dryrun"},
+                                           "audit_chain": {"head_equals_tail": True,
+                                                           "sequence_gap_count": 0,
+                                                           "previous_mismatch_count": 0},
+                                           "quota": "dryrun", "volume": "dryrun"})
+    b1_pacing = dry_pacing({"scenario": "B1.batch-20", "protocol": "json-pipeline"})
+    b1_pacing["timed_seconds"] = (b1_pacing["blocks"] - 1) * b1_pacing["block_pause_seconds"] + 1.0
+    for run in ("_gate0-b1-run1", "_gate0-b1-run2", "_gate0-b1-run3"):
+        blocks = [{"requests": 20, "wall_ms": 200.0, "warmup": False, "failures": 0}
+                  for _ in range(3)]
+        leglib.write_gate0_frame(legs_dir / run, "b1", True, blocks, port=25112,
+                                 run_meta={"warmup_blocks": 0, "block_gap_seconds": 2.0,
+                                           "initial_refill_seconds": 0.0,
+                                           "calibration": {"requests": 60, "failures": 0},
+                                           "concurrency": 1, "raw": [],
+                                           "start_utc": start_utc, "end_utc": end_utc,
+                                           "launcher_stop": {"outcome": "clean",
+                                                             "reason": "dryrun"},
+                                           "audit_chain": {"head_equals_tail": True,
+                                                           "sequence_gap_count": 0,
+                                                           "previous_mismatch_count": 0},
+                                           "quota": "dryrun", "volume": "dryrun"},
+                                 pacing=b1_pacing)
+    for scenario, runs in (("x1", ("_gate0-x1-run1", "_gate0-x1-run2")),
+                           ("b1", ("_gate0-b1-run1", "_gate0-b1-run2", "_gate0-b1-run3"))):
+        manifest = leglib.gate0_manifest([legs_dir / run for run in runs], scenario, True)
+        write_json(out / ROUND_DIR / "gate0" / scenario / "manifest.json", manifest)
 
     write_jsonl(legs_dir / "LEDGER.jsonl", ledger)
-    write_json(legs_dir / "perf-results.json",
-               perf_results(legs_dir, plan_rows, identity / "freeze.json",
-                            identity / "freeze.txt"))
+    # ``perf-results.json`` is produced by the **real** producer (``aggregate.write_documents``),
+    # never written by this generator: a hand-written declaration would hide exactly the D2 defect
+    # (an arm with no timed sample aborting the document).
+    receipt = producer.write_documents(legs_dir=legs_dir, d_root=ROOT)
+    write_json(out / ROUND_DIR / "aggregate-receipt.json", receipt)
 
     # ---- identity commit (F2) then the 84 leg commits and the campaign commit ---------
     git(["add", "-A"], repo)
@@ -614,7 +672,7 @@ def main(argv=None):
     # per-leg commits grow it one line at a time.
     ledger_path = legs_dir / "LEDGER.jsonl"
     ledger_path.write_text("")
-    git(["add", "legs/LEDGER.jsonl"], repo)
+    git(["add", str(relative_legs / "LEDGER.jsonl")], repo)
     rc, _out, err = git(GIT_IDENTITY + ["commit", "-q", "-m", "freeze: empty LEDGER"], repo)
     if rc != 0:
         raise SystemExit("empty-ledger commit failed: %s" % err)
@@ -631,7 +689,7 @@ def main(argv=None):
                                                  time.gmtime(commit_time)),
                    GIT_COMMITTER_DATE=time.strftime("%Y-%m-%dT%H:%M:%SZ",
                                                     time.gmtime(commit_time)))
-        git(["add", "legs/LEDGER.jsonl"], repo)
+        git(["add", str(relative_legs / "LEDGER.jsonl")], repo)
         rc, _out, err = git(GIT_IDENTITY + ["commit", "-q", "-m", message], repo, env=env)
         if rc != 0:
             raise SystemExit("leg commit %d failed: %s" % (index, err))
@@ -662,6 +720,58 @@ def main(argv=None):
         "files": len(manifest), "stamp": stamp,
         "note": "synthetic durations (A=20.0, C=F=10.0 ms); instrument rehearsal only",
     })
+    # ---- self-check (N2.5(i)-(v)): the generator validates its own output ---------------
+    #
+    # A rehearsal that cannot fail is a rehearsal that hides defects: the revision-11 generator
+    # hand-wrote a key the producer did not have and put ``legs/`` at the repository root, so
+    # both real blockers were structurally invisible.  Every assertion below is a hard exit.
+    expectations = json.loads((CHECKS / "dryrun-expectations.json").read_text())
+    problems = []
+    if len(ledger) != expectations["legs"]:
+        problems.append("legs %d != %d" % (len(ledger), expectations["legs"]))
+    if len(manifest) < expectations["min_files"]:
+        problems.append("files %d < %d" % (len(manifest), expectations["min_files"]))
+    per_scenario = {}
+    for path in legs_dir.iterdir():
+        if not path.is_dir() or path.name.startswith("_") or not (path / "leg.txt").is_file():
+            continue                       # scripts/ and the _gate0-* frames are not legs
+        scenario = json.loads((path / "meta.json").read_text()).get("scenario")
+        per_scenario[scenario] = per_scenario.get(scenario, 0) + 1
+    for scenario, want in expectations["legs_per_scenario"].items():
+        if want == 0 and scenario not in per_scenario:
+            continue
+        if per_scenario.get(scenario, 0) != want:
+            problems.append("%s: %d legs != %d"
+                            % (scenario, per_scenario.get(scenario, 0), want))
+    h1 = [path for path in legs_dir.iterdir()
+          if path.is_dir() and path.name.startswith("h1-")]
+    for path in h1:
+        timed = [json.loads(line) for line in (path / "raw.jsonl").read_text().splitlines()
+                 if line.strip()]
+        if len(timed) != expectations["h1_timed_samples_per_leg"]:
+            problems.append("%s: %d timed samples != %d"
+                            % (path.name, len(timed),
+                               expectations["h1_timed_samples_per_leg"]))
+    perf_results = legs_dir / "perf-results.json"
+    if not perf_results.is_file():
+        problems.append("the producer did not write legs/perf-results.json")
+    else:
+        document = json.loads(perf_results.read_text())
+        if document.get("kind") != "performance-results":
+            problems.append("perf-results.kind=%r" % document.get("kind"))
+        if document.get("leg_count") != expectations["legs"]:
+            problems.append("perf-results.leg_count=%r" % document.get("leg_count"))
+    for rel in ("retention.json", "summary.md"):
+        if not (legs_dir / rel).is_file():
+            problems.append("the producer did not write legs/%s" % rel)
+    for path in legs_dir.glob("*/leg.txt"):
+        keys = [line.split(":", 1)[0].strip() for line in path.read_text().splitlines()
+                if ":" in line]
+        if len(keys) != len(set(keys)):
+            problems.append("%s: repeated leg.txt key" % path.parent.name)
+            break
+    if problems:
+        raise SystemExit("dry-run self-check failed: %s" % problems[:6])
     print("dry-run built at %s (%d legs, %d files, freeze %s)"
           % (out, len(ledger), len(manifest), freeze_commit[:12]))
     return 0

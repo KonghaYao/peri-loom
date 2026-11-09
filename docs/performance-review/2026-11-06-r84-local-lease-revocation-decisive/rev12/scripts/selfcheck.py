@@ -347,6 +347,175 @@ def main(argv=None):
             % (len(listed), "" if listed == expected else
                "; extra=%s missing=%s" % (missing[:3], absent_rows[:3])))
 
+    # ---- S13-S19 (rev12) -------------------------------------------------------------
+    # S13: the Gate 0 manifests cover exactly the frames on disk, byte for byte
+    gate_problems = []
+    for scenario in ("x1", "b1"):
+        manifest_path = root / "gate0" / scenario / "manifest.json"
+        if not manifest_path.is_file():
+            gate_problems.append("gate0/%s/manifest.json absent" % scenario)
+            continue
+        manifest = json.loads(manifest_path.read_text())
+        declared = {entry["run"]: entry.get("files") or {}
+                    for entry in manifest.get("runs") or []}
+        legs_root = root / "legs"
+        on_disk = {path.name for path in legs_root.iterdir()
+                   if path.is_dir() and path.name.startswith("_gate0-%s-run" % scenario)}
+        if set(declared) != on_disk:
+            gate_problems.append("%s: manifest runs %s != on-disk %s"
+                                 % (scenario, sorted(declared), sorted(on_disk)))
+            continue
+        for name, files in declared.items():
+            for rel, want_ident in files.items():
+                path = legs_root / name / rel
+                if not path.is_file():
+                    gate_problems.append("%s/%s absent" % (name, rel))
+                    continue
+                payload = path.read_bytes()
+                got = {"sha256": sha_bytes(payload),
+                       "lines": len(payload.decode("utf-8", "replace").splitlines()),
+                       "bytes": len(payload)}
+                if got != want_ident:
+                    gate_problems.append("%s/%s identity drift" % (name, rel))
+    add("S13", not gate_problems,
+        "Gate 0 manifests cover every frame (%s)"
+        % ("; ".join(gate_problems[:3]) if gate_problems else "x1 + b1, sha/lines/bytes re-derived"))
+
+    # S14: check-pins.json's frozen_files entries equal the files on disk; the count is derived
+    pins_path = root / "checks" / "check-pins.json"
+    if not pins_path.is_file():
+        add("S14", False, "checks/check-pins.json absent")
+    else:
+        pins = json.loads(pins_path.read_text())
+        bad = []
+        for rel, want in sorted((pins.get("frozen_files") or {}).items()):
+            path = root / rel
+            if not path.is_file():
+                bad.append("%s absent" % rel)
+                continue
+            payload = path.read_bytes()
+            got = {"sha256": sha_bytes(payload),
+                   "lines": len(payload.decode("utf-8", "replace").splitlines()),
+                   "bytes": len(payload)}
+            if any(got[k] != want.get(k) for k in ("sha256", "lines", "bytes")):
+                bad.append("%s drift" % rel)
+        add("S14", not bad, "%d frozen file(s) re-derived from disk%s"
+            % (len(pins.get("frozen_files") or {}), "" if not bad else "; " + "; ".join(bad[:3])))
+
+    # S15: the two identity diffs are exactly {MANIFEST.sha256, freeze.json, freeze.txt}
+    freeze_path = root / "freeze.json"
+    if not freeze_path.is_file():
+        add("S15", False, "freeze.json absent")
+    else:
+        freeze = json.loads(freeze_path.read_text())
+        model = freeze.get("identity_model") or {}
+        content, package = model.get("content_commit"), model.get("package_commit")
+        problems = []
+        for left, right, label in ((content, package, "content..package"),
+                                   (package, freeze.get("finalize_commit"), "package..finalize")):
+            if not left or not right or str(right).upper().startswith("PENDING"):
+                problems.append("%s: commit not recorded yet" % label)
+                continue
+            proc = subprocess.run(["git", "-C", str(root.parent.parent), "--no-pager", "diff",
+                                   "--name-only", left, right], capture_output=True, text=True)
+            if proc.returncode != 0:
+                problems.append("%s: git diff failed" % label)
+                continue
+            names = {line.strip().split("rev12/", 1)[-1] for line in proc.stdout.splitlines()
+                     if line.strip()}
+            if names != {"MANIFEST.sha256", "freeze.json", "freeze.txt"}:
+                problems.append("%s: %s" % (label, sorted(names)))
+        add("S15", not problems, "both identity diffs are the three identity files"
+            if not problems else "; ".join(problems[:3]))
+
+    # S16: INHERITANCE.json's file set equals the inherited bytes on disk
+    inheritance = root / "gate0" / "real-bodies" / "INHERITANCE.json"
+    if not inheritance.is_file():
+        add("S16", False, "gate0/real-bodies/INHERITANCE.json absent")
+    else:
+        doc = json.loads(inheritance.read_text())
+        base = inheritance.parent
+        on_disk = {str(path.relative_to(base)) for path in base.rglob("*")
+                   if path.is_file() and path.name != "INHERITANCE.json"}
+        declared = set(doc.get("files") or {})
+        problems = []
+        if on_disk != declared:
+            problems.append("set mismatch (disk %d, declared %d)"
+                            % (len(on_disk), len(declared)))
+        for rel in sorted(on_disk & declared):
+            want = doc["files"][rel]
+            if isinstance(want, dict):
+                want = want.get("sha256")
+            if want != sha_bytes((base / rel).read_bytes()):
+                problems.append("%s sha" % rel)
+        if doc.get("source_epoch") != "r84-rev10":
+            problems.append("source_epoch=%r" % doc.get("source_epoch"))
+        add("S16", not problems, "%d inherited file(s) match INHERITANCE.json%s"
+            % (len(on_disk), "" if not problems else "; " + "; ".join(problems[:3])))
+
+    # S17: replay-expectations.json carries the 30 pre-registered rows
+    replay = root / "replay-expectations.json"
+    if not replay.is_file():
+        add("S17", False, "replay-expectations.json absent")
+    else:
+        doc = json.loads(replay.read_text())
+        rows_ = doc.get("rows") or []
+        nums = [row.get("n") for row in rows_]
+        add("S17", len(rows_) == 30 and nums == list(range(1, 31)),
+            "replay-expectations.json: %d row(s), numbering %s"
+            % (len(rows_), "1..30" if nums == list(range(1, 31)) else nums[:5]))
+
+    # S18: every new deliverable of design section 2.0 exists
+    required = ["legs/scripts/tests/test_producer.py",
+                "legs/scripts/tests/fixtures/real-leg-schema.json",
+                "checks/fixtures/inject_rev12.py",
+                "checks/fixtures/make_campaign_rev12.py",
+                "legs/scripts/aggregate_selfcheck.py",
+                "legs/scripts/gate0_x1.py",
+                "legs/scripts/gate0_b1.py",
+                "scripts/make_rev12_freeze.py",
+                "scripts/selfcheck.py",
+                "gate0/real-bodies/INHERITANCE.json",
+                "gate0/x1/manifest.json",
+                "gate0/b1/manifest.json",
+                "replay-expectations.json",
+                "checks/dryrun-expectations.json"]
+    missing = [rel for rel in required if not (root / rel).exists()]
+    add("S18", not missing, "%d/%d new deliverable(s) present%s"
+        % (len(required) - len(missing), len(required),
+           "" if not missing else "; missing " + ", ".join(missing[:4])))
+
+    # S19: the design document's tables are cell-consistent (the v6 B-1 regression broke the
+    # cell count with an unescaped pipe; the check is a cell-count comparison per table).
+    design = root / "design" / "r84-rev12-instrument-fix-design.md"
+    if not design.is_file():
+        add("S19", False, "design/r84-rev12-instrument-fix-design.md absent")
+    else:
+        problems = []
+        in_fence = False
+        header_cells = None
+        for number, line in enumerate(design.read_text().splitlines(), start=1):
+            stripped = line.strip()
+            if stripped.startswith("```"):
+                in_fence = not in_fence
+                header_cells = None
+                continue
+            if in_fence or not stripped.startswith("|"):
+                header_cells = None
+                continue
+            # count only *unescaped* pipes: a literal pipe inside a cell is written as
+            # backslash-pipe, and that is exactly the v6 B-1 fix.
+            cells = len(re.findall(r"(?<!\\)\|", stripped))
+            if header_cells is None:
+                header_cells = cells
+                continue
+            if not stripped.replace("|", "").replace("-", "").replace(":", "").strip():
+                continue
+            if cells != header_cells:
+                problems.append("%d: %d cells != header %d" % (number, cells, header_cells))
+        add("S19", not problems, "design doc tables: %d cell-count mismatch(es)%s"
+            % (len(problems), "" if not problems else " (" + "; ".join(problems[:3]) + ")"))
+
     width = max(len(code) for code, _status, _note in rows)
     failed = 0
     for code, status, note in rows:

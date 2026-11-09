@@ -7,53 +7,19 @@
   "inherited_into": "../rev12/gate0/real-bodies",
   "file_count": 7,
   "files": {
-    "manifest.json": {
-      "sha256": "7830c33e3cf6bcbafb8861eba97587d79d7a9bfb87dab6990d1e18adb54e5370",
-      "lines": 795,
-      "bytes": 54621
-    },
-    "records/G0-R1.json": {
-      "sha256": "1415abb729c566d263aaf2d127efcc9cbf2ca4e55b8815d19ef8955812608d9c",
-      "lines": 75,
-      "bytes": 2307
-    },
-    "records/G0-R2.json": {
-      "sha256": "80dbee1287066192877774202943c74a4d50fa0eba475097be7a6579ed54aac0",
-      "lines": 75,
-      "bytes": 2026
-    },
-    "records/G0-R3.json": {
-      "sha256": "704fa281089cfda2570d59c6971f9286fff34f66defb78a065d5ea76c2a0240e",
-      "lines": 189,
-      "bytes": 9316
-    },
-    "records/G0-R4.json": {
-      "sha256": "8b08cb2a850f3ee162bdd86b68c4ea3df3f5d9f80d5910560fc2e5d22ada7e7a",
-      "lines": 75,
-      "bytes": 22728
-    },
-    "records/G0-R5.json": {
-      "sha256": "f04b5dacbda0aaf68bf8b4adac77e2ea85f51bd86b559598fe5c310e00d098f9",
-      "lines": 81,
-      "bytes": 2309
-    },
-    "records/G0-R6.json": {
-      "sha256": "45f03c613914c77dc9da7652422dc428d7dd6f54a2f23a70a8b07cda4fad751a",
-      "lines": 67,
-      "bytes": 7334
-    }
+    "manifest.json": "7830c33e3cf6bcbafb8861eba97587d79d7a9bfb87dab6990d1e18adb54e5370",
+    "records/G0-R1.json": "1415abb729c566d263aaf2d127efcc9cbf2ca4e55b8815d19ef8955812608d9c",
+    "records/G0-R2.json": "80dbee1287066192877774202943c74a4d50fa0eba475097be7a6579ed54aac0",
+    "records/G0-R3.json": "704fa281089cfda2570d59c6971f9286fff34f66defb78a065d5ea76c2a0240e",
+    "records/G0-R4.json": "8b08cb2a850f3ee162bdd86b68c4ea3df3f5d9f80d5910560fc2e5d22ada7e7a",
+    "records/G0-R5.json": "f04b5dacbda0aaf68bf8b4adac77e2ea85f51bd86b559598fe5c310e00d098f9",
+    "records/G0-R6.json": "45f03c613914c77dc9da7652422dc428d7dd6f54a2f23a70a8b07cda4fad751a"
   },
-  "total_lines": 1357,
-  "total_bytes": 100641,
-  "byte_identity_proof": "cmp -s rev12/gate0/real-bodies/<rel> rev10/gate0/real-bodies/<rel> for all 7 paths (V11)",
   "parser_fingerprint": {
-    "method": "sha256 of checks/second_impl.py; sha256 of each named function body in checks/check.py after right-stripping every line (AST lineno..end_lineno)",
     "second_impl_py": "591ff6443cf2fb839ba377efd410f3f6fd03da8d418558840410ec7c5d74e76f",
-    "classify_record": "7470bdf47bbecaabe4de6082bba33f05dc426d85a20f8430d0ee5e68364fc527",
-    "entry_accounting_verdict": "0a8a84a372865c313768a5bb8b0ef3900ba8ded9c6ac475c7daab6d07937e602",
-    "_mask_occurrence_problems": "7ece12798b986bb62f66ea070aa14f2135eea1e5738ec87a4640a112af06d2fb"
+    "mask_occurrence": "14458817f07b8e63dc24f4c482a9006d8c464d515ecedb9852307885a9dd49db",
+    "entry_accounting": "0a8a84a372865c313768a5bb8b0ef3900ba8ded9c6ac475c7daab6d07937e602",
+    "classify_record": "7470bdf47bbecaabe4de6082bba33f05dc426d85a20f8430d0ee5e68364fc527"
   },
-  "rationale": "inherited as parser-consistency input; rev12 does not change the parsing path",
-  "why_inheritance_is_valid": "the rev12 change set is gates and evidence pinning (verdict availability, slot-layout typing, the three prototype corrections); the mask, entry-accounting and cursor-span parsers are untouched, so the golden wire vectors still apply and re-capturing them would only add new bytes and break cross-epoch comparability",
-  "re_capture_trigger": "if parser_fingerprint drifts, G1.15(c) in the design would FAIL and Gate 0-REAL must be re-captured with a new source_epoch"
+  "rationale": "inherited as parser-consistency input; rev12 does not change the parsing path (mask / entry accounting / cursor span are untouched -- see parser_fingerprint)."
 }

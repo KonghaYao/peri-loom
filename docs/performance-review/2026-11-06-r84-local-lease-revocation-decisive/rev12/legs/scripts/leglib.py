@@ -397,6 +397,95 @@ class Stack:
         return record
 
 
+GATE0_SUMMARY_KEYS = ("blocks", "warmup_blocks", "block_gap_seconds",
+                      "initial_refill_seconds", "calibration", "concurrency")
+
+
+def write_gate0_frame(run_dir, scenario, synthetic, blocks, port=None, run_meta=None,
+                      pacing=None):
+    """The **only** writer of a Gate 0 frame (summary.json / raw.jsonl / run.json).
+
+    Two callers: the dry-run generator (``make_campaign_rev12.py``, ``synthetic=True``) and the
+    real collectors (``gate0_x1.py`` / ``gate0_b1.py``, ``synthetic=False``).  They share this
+    function on purpose -- a frame written twice by two different code paths is exactly how the
+    rev11 dry run ended up unable to see that Gate 0 was missing.
+
+    ``blocks`` entries carry ``requests`` / ``wall_ms`` / ``warmup`` (the numerical reader
+    ``check.py:_gate0_run`` needs those three); ``summary.json`` also carries the five scenario
+    fields and ``calibration.{requests,failures}`` / ``concurrency``.
+    """
+    import json
+    import pathlib
+
+    run_dir = pathlib.Path(run_dir)
+    run_dir.mkdir(parents=True, exist_ok=True)
+    block_records = []
+    for index, block in enumerate(blocks):
+        block_records.append({"block": index,
+                              "requests": int(block.get("requests") or 0),
+                              "wall_ms": float(block.get("wall_ms") or 0.0),
+                              "warmup": bool(block.get("warmup")),
+                              "failures": int(block.get("failures") or 0)})
+    summary = {
+        "scenario": scenario,
+        "synthetic": bool(synthetic),
+        "blocks": block_records,
+        "warmup_blocks": int((run_meta or {}).get("warmup_blocks") or 0),
+        "block_gap_seconds": float((run_meta or {}).get("block_gap_seconds") or 0.0),
+        "initial_refill_seconds": float((run_meta or {}).get("initial_refill_seconds") or 0.0),
+        "calibration": (run_meta or {}).get("calibration") or {"requests": 0, "failures": 0},
+        "concurrency": int((run_meta or {}).get("concurrency") or 0),
+    }
+    write_json(run_dir / "summary.json", summary)
+    raw_path = run_dir / "raw.jsonl"
+    with raw_path.open("w", encoding="utf-8") as handle:
+        for record in (run_meta or {}).get("raw") or []:
+            handle.write(json.dumps(record, sort_keys=True) + "\n")
+    if not raw_path.is_file():                                    # always create the file
+        raw_path.write_text("")
+    run_document = {
+        "scenario": scenario,
+        "synthetic": bool(synthetic),
+        "port": port,
+        "start_utc": (run_meta or {}).get("start_utc"),
+        "end_utc": (run_meta or {}).get("end_utc"),
+        "launcher_stop": (run_meta or {}).get("launcher_stop"),
+        "audit_chain": (run_meta or {}).get("audit_chain"),
+        "platform_sha256": sha256_file(PLATFORM),
+        "worker_sha256": sha256_file(WORKER_CAND),
+        "quota": (run_meta or {}).get("quota"),
+        "volume": (run_meta or {}).get("volume"),
+    }
+    if pacing is not None:
+        run_document["pacing"] = pacing
+    write_json(run_dir / "run.json", run_document)
+    return {"dir": str(run_dir), "summary": summary, "run": run_document}
+
+
+def gate0_manifest(run_dirs, scenario, synthetic):
+    """``gate0/<scenario>/manifest.json``: per-file sha256 / lines / bytes for every run."""
+    import pathlib
+
+    runs = []
+    for run_dir in run_dirs:
+        path = pathlib.Path(run_dir)
+        files = {}
+        for name in ("summary.json", "raw.jsonl", "run.json"):
+            candidate = path / name
+            if candidate.is_file():
+                files[name] = sha256_identity(candidate)
+        runs.append({"run": path.name, "files": files})
+    return {"scenario": scenario, "synthetic": bool(synthetic), "runs": runs}
+
+
+def sha256_identity(path):
+    """``{sha256, lines, bytes}`` -- the MANIFEST column shape (recomputable by any reader)."""
+    payload = pathlib.Path(path).read_bytes()
+    return {"sha256": hashlib.sha256(payload).hexdigest(),
+            "lines": len(payload.decode("utf-8", "replace").splitlines()),
+            "bytes": len(payload)}
+
+
 def audit_chain(run_dir: pathlib.Path) -> dict:
     """Parse the durable audit log into count + chain continuity (no client involved)."""
     directory = pathlib.Path(run_dir) / "audit"

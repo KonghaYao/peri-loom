@@ -58,12 +58,36 @@ SAMPLES = {
 }
 # revision 9, performance.b1_pacing: 3 blocks x 20 timed samples with a 2.0 s pause between
 # blocks.  Every other scenario keeps the revision-8 behaviour (back-to-back, no pause).
+#
+# rev12 D10: the table is keyed by ``(scenario, protocol)`` and must be *looked up* with the
+# same tuple.  rev11 looked it up with the bare scenario string, so ``PACING.get`` always
+# missed and the 2.0 s pause never ran (16/16 B1 legs recorded 1.42-1.54 s of timed work
+# where the frozen schedule needs >= 4.0 s of pauses alone).  ``PACING_KEYS`` makes a silent
+# miss impossible: a key inside the table's own key space that does not resolve is a hard
+# error, not a default.
 B1_PACING_BLOCKS = 3
 B1_PACING_BLOCK_SAMPLES = 20
 B1_PACING_PAUSE_SECONDS = 2.0
 PACING = {
     ("B1.batch-20", "json-pipeline"): (B1_PACING_BLOCK_SAMPLES, B1_PACING_PAUSE_SECONDS),
 }
+PACING_KEYS = set(PACING)
+
+
+def resolve_pacing(scenario, protocol):
+    """``(pause_every, pause_seconds)`` for this leg, or ``(0, 0.0)`` outside the table.
+
+    A ``(scenario, protocol)`` pair that is in ``PACING_KEYS`` (by scenario, any protocol)
+    but has no explicit entry is a producer bug: raise instead of quietly measuring without
+    the frozen pause.
+    """
+    key = (scenario, protocol)
+    if key in PACING:
+        return PACING[key]
+    if any(scenario == known[0] for known in PACING_KEYS):
+        raise SystemExit("pacing table has an entry for scenario %r but not for protocol %r; "
+                         "refusing to run without the frozen pause" % (scenario, protocol))
+    return (0, 0.0)
 # frozen r84 id -> harness (scripts/perf-reliability/issue28) scenario key
 HARNESS_ALIAS = {"X1L.ladder": "X1.concurrency", "X1S.c8-sustained": "SOAK.c8"}
 SCENARIO_ORDER = ["F1.select-1", "L1.list-20", "B1.batch-20", "H1.content-20mb",
@@ -266,8 +290,14 @@ def main() -> int:
         if int(previous.get("rerun_index") or 0) != int(arguments.rerun_index) - 1:
             raise SystemExit("slot %s rerun_index=%r does not follow %d"
                              % (slug, previous.get("rerun_index"), arguments.rerun_index))
-        archive.parent.mkdir(parents=True, exist_ok=True)
-        shutil.move(str(leg_dir), str(archive))
+        archive.mkdir(parents=True, exist_ok=True)
+        # rev12: the slot directory cannot be moved into its own subtree (``void/`` lives inside
+        # it).  Move the attempt's children instead; they are renamed, never copied, so the
+        # bytes are unchanged and ``G6.14`` can still re-hash them.
+        for child in sorted(leg_dir.iterdir()):
+            if child.name == "void":
+                continue
+            shutil.move(str(child), str(archive / child.name))
         raw_path = archive / "raw.jsonl"
         declared.append({
             "k": k,
@@ -411,6 +441,7 @@ def main() -> int:
 
         # --- timed pass ------------------------------------------------------
         timed_started = time.perf_counter()
+        pause_every, pause_seconds = 0, 0.0
         if harness_scenario == "SOAK.c8":
             soak_out = leg_dir / "soak"
             command = [sys.executable,
@@ -504,7 +535,7 @@ def main() -> int:
             result = merged
             document["x1_levels"] = per_level
         else:
-            pause_every, pause_seconds = PACING.get(scenario, (0, 0.0))
+            pause_every, pause_seconds = resolve_pacing(scenario, protocol)
             runner = Runner(target=target, fixture=fixture, scenarios=[selected()],
                             rounds=1, warmup=0, samples=samples, metrics=metrics_api,
                             concurrency_requests=50,
@@ -512,6 +543,23 @@ def main() -> int:
                             sample_pause_seconds=pause_seconds)
             result = runner.run()
         document["timed_seconds"] = round(time.perf_counter() - timed_started, 2)
+        # rev12 D10: the frozen b1_pacing schedule becomes observable evidence.  ``blocks`` is
+        # derived from the resolved pause cadence (one block per ``pause_every`` samples), so a
+        # table miss can never be papered over by a hand-written constant.
+        pause_observed = []
+        if result is not None:
+            pause_observed = [{"after_sample": int(item["after_sample"]),
+                               "seconds": float(item["seconds"])}
+                              for item in getattr(result, "pauses", [])]
+        blocks = (samples // pause_every) if pause_every else 1
+        document["pacing"] = {
+            "blocks": blocks,
+            "block_samples": pause_every if pause_every else samples,
+            "block_pause_seconds": pause_seconds,
+            "resolved": [pause_every, pause_seconds],
+            "timed_seconds": document["timed_seconds"],
+            "pause_observed": pause_observed,
+        }
 
         if result is not None:
             harness_run._write_raw(result, leg_dir / "raw.jsonl")
@@ -558,6 +606,7 @@ def main() -> int:
                 drained += 1
                 time.sleep(0.25)
         document["metrics_after"] = snapshot(stack)
+        document["metrics_after_stage"] = "normal"
 
         # --- invariants from the harness records -----------------------------
         if result is not None:
@@ -625,6 +674,24 @@ def main() -> int:
         if "seed_failed" not in void and "launch_failed" not in void:
             fail.append("harness_exception")
     finally:
+        # rev12 D7: the after-snapshot belongs to the leg's lifecycle, not to the happy path.
+        # rev11 took it at the end of ``try``; the eight H1 legs crashed before that point, so
+        # ``metrics.json`` was written as ``{"after": null}`` with no ``metrics_after`` key at
+        # all.  Take it here, before ``stack.stop()``, and mark the stage: the value is
+        # diagnostic only, but G5.3 FAILs on ``stage == "exception"`` regardless of the numbers
+        # (a crashed leg never passes the drain gate by "looking drained").
+        if "metrics_after" not in document:
+            running = stack.process is not None and stack.process.poll() is None
+            if running:
+                try:
+                    document["metrics_after"] = snapshot(stack)
+                    document["metrics_after_stage"] = "exception"
+                except Exception as error:                     # noqa: BLE001 - reported, never a crash
+                    document["metrics_after_stage"] = "exception"
+                    document["metrics_after_error"] = "%s: %s" % (type(error).__name__, error)
+            else:
+                document["metrics_after_stage"] = "exception"
+                document["metrics_after_error"] = "stack not running at the exception snapshot"
         document["stop"] = stack.stop()
         document["launcher_stop"] = stack.launcher_stop_record()
         try:
@@ -712,6 +779,9 @@ def main() -> int:
             % (((document.get("metrics_after") or {}).get("platform") or {}).get("audit")
                or {}).get("durability_source"),
             "samples_timed: %s" % document.get("samples_timed"),
+            # rev12 D10: the resolved pacing cadence and the measured pauses live in leg.txt as
+            # well as meta.json; G2.15 reads meta.json and G6.19 requires each key exactly once.
+            "pacing: %s" % json.dumps(document.get("pacing") or {}, sort_keys=True),
             "port: %d" % arguments.port,
             "run_dir: %s" % run_dir,
             "void: %s" % document["void"],

@@ -85,9 +85,9 @@
       "bytes": 26162
     },
     "checks/check.py": {
-      "sha256": "249d832b1e90248d870d6783ac5727f2c0ff5077890ac563fe2ed81720f50af5",
-      "lines": 7105,
-      "bytes": 357190
+      "sha256": "0a2f91d7c2f3e6b6f9238f3be008fa1d7ae8e2eb3149252c526a4ddb310babc1",
+      "lines": 8844,
+      "bytes": 459696
     },
     "checks/second_impl.py": {
       "sha256": "591ff6443cf2fb839ba377efd410f3f6fd03da8d418558840410ec7c5d74e76f",
@@ -105,9 +105,9 @@
       "bytes": 123412
     },
     "protocol.md": {
-      "sha256": "eac7832e05c0a8866dd103d3f4ff907a68aefccbcc1b9e56f47d8df5fddb6f2d",
-      "lines": 195,
-      "bytes": 15447
+      "sha256": "00659adeb62350395805314f5f199c24c9528ffcfa542aa32d46dfb506698057",
+      "lines": 223,
+      "bytes": 17637
     },
     "gate0.md": {
       "sha256": "ca81f794fd7e3eb157a9a586ad1c04d74e5c19c939ca0ac1d0159efb7aed5fcc",
@@ -135,9 +135,9 @@
       "bytes": 3663
     },
     "legs/drivers.sha256": {
-      "sha256": "7e6ebc77470a1e8581cb73a0d9876fcc2116b7e78f0eaab93ff9914a5b998979",
-      "lines": 24,
-      "bytes": 2311
+      "sha256": "c6d8f21697d86b16290eb915241e23d5de188f30f0506266a9af22cd8acdc666",
+      "lines": 29,
+      "bytes": 2896
     },
     "legs/_prior-epoch-r84-rev8/MANIFEST.sha256": {
       "sha256": "f3d35c58af0ca962898bf0edcce98460c1e452cb406abdf236a2e72aec06ecdb",
@@ -155,9 +155,9 @@
       "bytes": 54621
     },
     "gate0/real-bodies/INHERITANCE.json": {
-      "sha256": "16103d5df4fb7e830e73e1a05aae3f4ee645195cf018a95c0aa0065966150903",
-      "lines": 59,
-      "bytes": 2820
+      "sha256": "d581c3526ff29cc435de5cc8cfb367b0c7415326a08c35d85f497902efc21dc6",
+      "lines": 25,
+      "bytes": 1604
     },
     "design/r84-rev10-criteria-design.md": {
       "sha256": "179d69441b588076207c2539ed037e4c11d3d4acdc8b26d2f6d299867ad3c05e",
@@ -180,19 +180,19 @@
       "bytes": 6097
     },
     "scripts/make_rev12_freeze.py": {
-      "sha256": "d88a4d60726db6a99330a04ba878826ef27c75199fde84fc1b65c2c06ef92d8b",
-      "lines": 775,
-      "bytes": 37851
+      "sha256": "a8a5babf6bcaee396a78a3e3931fcf00d4f30bbfa9ebf834b6f077b2d3195fa7",
+      "lines": 787,
+      "bytes": 38319
     },
     "scripts/selfcheck.py": {
-      "sha256": "3f14904e64af3405ee50268b81f362ab07d198ca14249790ebff9447da15be0b",
-      "lines": 361,
-      "bytes": 15952
+      "sha256": "3a9d889ac903156250c0191c3b3d6bc57a48c5963edbbfe7da1d60e0338d3964",
+      "lines": 530,
+      "bytes": 24745
     },
     "legs/scripts/aggregate.py": {
-      "sha256": "f4ff2195c483fa33f23a8b0db146d44d37cc88aae9e72e85e1a0182363e907a1",
-      "lines": 1695,
-      "bytes": 81715
+      "sha256": "4da407bbf924ccbd30f7b33f8b6a4f2e24491c46485035991de93b725cd625a2",
+      "lines": 1770,
+      "bytes": 86197
     },
     "legs/scripts/check_invariants.py": {
       "sha256": "c5e9a4bba3c7aa2d1051286838fd0d13d9d8e043bae0794b33bec8bc53566036",
@@ -200,14 +200,14 @@
       "bytes": 5450
     },
     "legs/scripts/leglib.py": {
-      "sha256": "da4d8378780268bba105e2d73048bfc92c689e563985fba1162e50a1e693402f",
-      "lines": 476,
-      "bytes": 20345
+      "sha256": "36a8d679004ec1192c2439b07c88813a44e3025e7245ca511405dc155619532f",
+      "lines": 565,
+      "bytes": 24455
     },
     "legs/scripts/legrun.py": {
-      "sha256": "ed258279993954c14a4f29741fb64dd10c83fb68fef123eeffa7be395ab59907",
-      "lines": 737,
-      "bytes": 37969
+      "sha256": "71e843910f0c86a5c51b7b7247a8603b89b6b1b097724f9341c9e90e3f555015",
+      "lines": 807,
+      "bytes": 42153
     },
     "legs/scripts/plan.py": {
       "sha256": "d02bd65580d0bc76e804ae53272ba2383a9aec72d82b1224a660ec8a3f51708f",
@@ -215,9 +215,9 @@
       "bytes": 4824
     },
     "legs/scripts/r84_campaign.py": {
-      "sha256": "4ddfd14910dbb3e61b37361d8bc3137865e75952bb87433de3c0a63d9d4c6a31",
-      "lines": 328,
-      "bytes": 16871
+      "sha256": "889871a7b7cd6bc0d062762affe42eac5dacd664c6f0ada00afaa2e63673edde",
+      "lines": 489,
+      "bytes": 25919
     },
     "legs/scripts/resource_check.py": {
       "sha256": "af2f9f16487dffaff407e2f0aca25d17ddb6ef99a357cee8f1ca6e2919df6e67",
@@ -260,9 +260,64 @@
       "bytes": 12337
     },
     "legs/scripts/harness/issue28/runner.py": {
-      "sha256": "67a2a366027a6cc5d839d34b331ebac53600684df8d5218109e96a80f7a3296f",
-      "lines": 868,
-      "bytes": 40115
+      "sha256": "20ae53c53e3c2ec599ae0e7e4fb22438c7284e6996b40091c08cd97ad080c5dc",
+      "lines": 891,
+      "bytes": 41741
+    },
+    "checks/fixtures/inject_rev12.py": {
+      "sha256": "c96fbe4b0a90d5306619ce6b271d1ab6783ee7f4e74c22f141fddd5e419cc44a",
+      "lines": 335,
+      "bytes": 13931
+    },
+    "checks/fixtures/make_campaign_rev12.py": {
+      "sha256": "c592250ff11b23b51162a36336ebbca0dfa40504d106fdb0aef4683c84be58d6",
+      "lines": 781,
+      "bytes": 41764
+    },
+    "checks/dryrun-expectations.json": {
+      "sha256": "1ba5cd9f32e6a19e870d54828bd9ff5cc2c026764ad041281b1d85a02fab9769",
+      "lines": 43,
+      "bytes": 1453
+    },
+    "legs/scripts/aggregate_selfcheck.py": {
+      "sha256": "b723c687f113383ef9e91ba6daadd125916e0bea0077627ed93248cf9791044c",
+      "lines": 216,
+      "bytes": 9517
+    },
+    "legs/scripts/gate0_x1.py": {
+      "sha256": "9c1200f9fca0404aea58f8e008c6e63d456ba5d24a1e131c2ff370b72e9d5481",
+      "lines": 140,
+      "bytes": 7098
+    },
+    "legs/scripts/gate0_b1.py": {
+      "sha256": "5cc1d3c7d230a48bf1bf5c7be7bd6aedb9452cbc6ac591cdb7cb1dc824980c1b",
+      "lines": 130,
+      "bytes": 6484
+    },
+    "legs/scripts/tests/test_producer.py": {
+      "sha256": "3be075f5986a551f1ea4c5e4927727590d56bdcb047d66c8d4b3c98e337bffcb",
+      "lines": 163,
+      "bytes": 7516
+    },
+    "legs/scripts/tests/fixtures/real-leg-schema.json": {
+      "sha256": "6dab0ed207cd944578761889a32759c0dab91f5e05071d4f5af6724156d29b41",
+      "lines": 88,
+      "bytes": 2172
+    },
+    "gate0/x1/manifest.json": {
+      "sha256": "b0597c1ead4144d129a8a46953c6651ee15ce1e4ffa940924007e31355be6e52",
+      "lines": 46,
+      "bytes": 1225
+    },
+    "gate0/b1/manifest.json": {
+      "sha256": "8d6fdc955d753bdc8b7e115d7f60acb89e40d6e27462e553092deff01406302a",
+      "lines": 66,
+      "bytes": 1792
+    },
+    "replay-expectations.json": {
+      "sha256": "51eb8059a16b69fa1abbc1160403c3b58a53cf50878e4603f88626a29ff3caf8",
+      "lines": 188,
+      "bytes": 4205
     }
   },
   "append_only_files": {

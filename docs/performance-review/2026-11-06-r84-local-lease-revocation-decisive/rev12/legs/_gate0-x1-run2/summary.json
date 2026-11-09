@@ -1,0 +1,155 @@
+{
+  "scenario": "x1",
+  "synthetic": false,
+  "blocks": [
+    {
+      "block": 0,
+      "requests": 200,
+      "wall_ms": 200.130166,
+      "warmup": true,
+      "failures": 0
+    },
+    {
+      "block": 1,
+      "requests": 200,
+      "wall_ms": 151.010125,
+      "warmup": true,
+      "failures": 0
+    },
+    {
+      "block": 2,
+      "requests": 200,
+      "wall_ms": 173.313042,
+      "warmup": true,
+      "failures": 0
+    },
+    {
+      "block": 3,
+      "requests": 200,
+      "wall_ms": 182.166875,
+      "warmup": true,
+      "failures": 0
+    },
+    {
+      "block": 4,
+      "requests": 200,
+      "wall_ms": 123.935583,
+      "warmup": false,
+      "failures": 0
+    },
+    {
+      "block": 5,
+      "requests": 200,
+      "wall_ms": 121.477625,
+      "warmup": false,
+      "failures": 0
+    },
+    {
+      "block": 6,
+      "requests": 200,
+      "wall_ms": 89.790209,
+      "warmup": false,
+      "failures": 0
+    },
+    {
+      "block": 7,
+      "requests": 200,
+      "wall_ms": 118.184875,
+      "warmup": false,
+      "failures": 0
+    },
+    {
+      "block": 8,
+      "requests": 200,
+      "wall_ms": 125.633625,
+      "warmup": false,
+      "failures": 0
+    },
+    {
+      "block": 9,
+      "requests": 200,
+      "wall_ms": 186.2835,
+      "warmup": false,
+      "failures": 0
+    },
+    {
+      "block": 10,
+      "requests": 200,
+      "wall_ms": 194.238834,
+      "warmup": false,
+      "failures": 0
+    },
+    {
+      "block": 11,
+      "requests": 200,
+      "wall_ms": 206.099083,
+      "warmup": false,
+      "failures": 0
+    },
+    {
+      "block": 12,
+      "requests": 200,
+      "wall_ms": 188.957459,
+      "warmup": false,
+      "failures": 0
+    },
+    {
+      "block": 13,
+      "requests": 200,
+      "wall_ms": 150.817583,
+      "warmup": false,
+      "failures": 0
+    },
+    {
+      "block": 14,
+      "requests": 200,
+      "wall_ms": 209.652791,
+      "warmup": false,
+      "failures": 0
+    },
+    {
+      "block": 15,
+      "requests": 200,
+      "wall_ms": 169.256375,
+      "warmup": false,
+      "failures": 0
+    },
+    {
+      "block": 16,
+      "requests": 200,
+      "wall_ms": 175.675667,
+      "warmup": false,
+      "failures": 0
+    },
+    {
+      "block": 17,
+      "requests": 200,
+      "wall_ms": 178.160625,
+      "warmup": false,
+      "failures": 0
+    },
+    {
+      "block": 18,
+      "requests": 200,
+      "wall_ms": 247.6695,
+      "warmup": false,
+      "failures": 0
+    },
+    {
+      "block": 19,
+      "requests": 200,
+      "wall_ms": 183.383958,
+      "warmup": false,
+      "failures": 0
+    }
+  ],
+  "warmup_blocks": 4,
+  "block_gap_seconds": 1.2,
+  "initial_refill_seconds": 1.5,
+  "calibration": {
+    "failures": 0,
+    "first_failure": null,
+    "requests": 8
+  },
+  "concurrency": 8
+}

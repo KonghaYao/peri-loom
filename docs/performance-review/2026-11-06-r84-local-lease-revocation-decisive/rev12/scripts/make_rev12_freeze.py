@@ -88,6 +88,18 @@ FROZEN_FILES = [
     "legs/scripts/harness/issue28/report.py",
     "legs/scripts/harness/issue28/run.py",
     "legs/scripts/harness/issue28/runner.py",
+    # rev12 additions (design section 11.3.B)
+    "checks/fixtures/inject_rev12.py",
+    "checks/fixtures/make_campaign_rev12.py",
+    "checks/dryrun-expectations.json",
+    "legs/scripts/aggregate_selfcheck.py",
+    "legs/scripts/gate0_x1.py",
+    "legs/scripts/gate0_b1.py",
+    "legs/scripts/tests/test_producer.py",
+    "legs/scripts/tests/fixtures/real-leg-schema.json",
+    "gate0/x1/manifest.json",
+    "gate0/b1/manifest.json",
+    "replay-expectations.json",
 ]
 
 APPEND_ONLY = {

@@ -549,10 +549,21 @@ def phase_c(first, second, priority):
 # latency scenarios (F1 / L1 / B1 / H1 / W1)
 # ======================================================================================
 def arm_latency_stats(clusters, thr):
-    """tm10 / p50 / p75 / p95 / p99 / mean / tail_rate of one arm of one round."""
+    """tm10 / p50 / p75 / p95 / p99 / mean / tail_rate of one arm of one round.
+
+    rev12 D2: **total**.  An arm with no timed sample returns a fully shaped record whose
+    statistics are ``None`` and whose ``not_computable`` field says why, instead of raising
+    ``NotComputable``.  rev11 raised, so one zero-sample arm (the eight H1 legs after the D1
+    instrument crash) aborted ``build_document`` and the campaign could not write
+    ``perf-results.json`` at all.  Declaring ``null`` is not a pass: the checker recomputes
+    every statistic and G3.7 reports a value it cannot match as NOT_PROVEN, never PASS.
+    """
     pool = sorted(value for cluster in clusters for value in cluster)
     if not pool:
-        raise NotComputable("no timed samples")
+        return {"n": 0, "clusters": clusters, "tm10": None, "p50": None, "p75": None,
+                "p95": None, "p99": None, "mean": None, "tail_rate": None,
+                "tail_abs_ms": thr["b1_tail_absolute_ms"],
+                "not_computable": "no timed samples"}
     tail_abs = thr["b1_tail_absolute_ms"]
     return {
         "n": len(pool),
@@ -569,9 +580,21 @@ def arm_latency_stats(clusters, thr):
 
 
 def _ratio(numerator, denominator):
-    if denominator == 0:
-        raise NotComputable("ratio with a zero denominator")
-    return numerator / denominator
+    """F/C ratio, or ``None`` when it does not exist (rev12 D2: total, never raises).
+
+    A zero/absent denominator is an *absence of a measurement*, not an error condition the
+    producer may use to abort the whole document.  ``None`` is serialised as JSON null and the
+    checker's own recomputation (G3.7) reports the missing declaration as NOT_PROVEN.
+    """
+    try:
+        if numerator is None or denominator in (None, 0, 0.0):
+            return None
+        value = float(numerator) / float(denominator)
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None
+    if math.isnan(value) or math.isinf(value):
+        return None
+    return value
 
 
 def _declared_arm(stats):
@@ -643,17 +666,35 @@ def latency_block(key, rounds_arms, thr, boot, notes):
                 "F": [leg.leg_id for leg in arms["F"]],
             },
             "per_leg": {"C": _arm_leg_detail(arms["C"]), "F": _arm_leg_detail(arms["F"])},
-            "tail": {
-                "tail_abs_ms": tail_abs,
-                "tail_rate_C": stats_c["tail_rate"],
-                "tail_rate_F": stats_f["tail_rate"],
-                "tail_delta_pp": (stats_f["tail_rate"] - stats_c["tail_rate"]) * 100.0,
-                "fisher_p_F_slower": fisher_exact_upper(
-                    int(round(stats_f["tail_rate"] * stats_f["n"])),
-                    stats_f["n"] - int(round(stats_f["tail_rate"] * stats_f["n"])),
-                    int(round(stats_c["tail_rate"] * stats_c["n"])),
-                    stats_c["n"] - int(round(stats_c["tail_rate"] * stats_c["n"]))),
-            },
+        }
+        if stats_c["n"] == 0 or stats_f["n"] == 0:
+            # rev12 D2: one arm carries no timed sample.  Declare the absence (the checker
+            # turns a missing declaration into NOT_PROVEN via G3.7), keep every other key
+            # shaped, and keep going -- the remaining scenarios must still be produced.
+            empty = [name for name, stats in (("C", stats_c), ("F", stats_f))
+                     if stats["n"] == 0]
+            record["not_computable"] = ("arm(s) %s carry no timed sample" % ",".join(empty))
+            record["tail"] = {"tail_abs_ms": tail_abs,
+                              "tail_rate_C": stats_c["tail_rate"],
+                              "tail_rate_F": stats_f["tail_rate"],
+                              "tail_delta_pp": None, "fisher_p_F_slower": None}
+            record["ci"] = {}
+            notes.append("%s r%d: arm(s) %s carry no timed sample; statistics declared null"
+                         % (key, rnd, ",".join(empty)))
+            block["rounds"][str(rnd)] = record
+            continue
+        tail_rate_c = stats_c["tail_rate"]
+        tail_rate_f = stats_f["tail_rate"]
+        record["tail"] = {
+            "tail_abs_ms": tail_abs,
+            "tail_rate_C": tail_rate_c,
+            "tail_rate_F": tail_rate_f,
+            "tail_delta_pp": (tail_rate_f - tail_rate_c) * 100.0,
+            "fisher_p_F_slower": fisher_exact_upper(
+                int(round(tail_rate_f * stats_f["n"])),
+                stats_f["n"] - int(round(tail_rate_f * stats_f["n"])),
+                int(round(tail_rate_c * stats_c["n"])),
+                stats_c["n"] - int(round(tail_rate_c * stats_c["n"]))),
         }
         try:
             record["ci"] = {
@@ -1164,6 +1205,11 @@ def gates_block(legs, grouped, blocks, thr, derived, priority, instrument_limite
             if record is None:
                 missing.append("%s r%d: no declared latency block" % (key, rnd))
                 continue
+            if record.get("not_computable"):
+                # rev12 D2: the block exists but an arm had no timed sample.  That is an
+                # absent declaration, so the gate is NOT_PROVEN (missing input), never PASS.
+                missing.append("%s r%d: %s" % (key, rnd, record["not_computable"]))
+                continue
             if scenario == "B1.batch-20":
                 ratios = record["ratios"]
                 tail = record["tail"]
@@ -1230,6 +1276,12 @@ def gates_block(legs, grouped, blocks, thr, derived, priority, instrument_limite
         ratio = record["ratios"]["tm10"]
         ci_up = (record.get("ci") or {}).get("tm10", {}).get("high")
         fails, unmet = [], set()
+        if ratio is None:
+            # rev12 D2: no declared ratio (a zero-sample arm) is NOT a pass.  The gate is
+            # declared NOT_PROVEN here; the checker independently recomputes and reaches the
+            # same branch through its own "no timed samples" path.
+            per_round[rnd] = ("NOT_PROVEN", ["NP-INSTRUMENT"], "H1 r%d: tm10 ratio not computable" % rnd)
+            continue
         if ratio > rules["h1_tm_ratio"]:
             fails.append("H1 tm10 %.4f > %.2f" % (ratio, rules["h1_tm_ratio"]))
         if ci_up is not None and ci_up > rules["h1_ci_upper"]:
@@ -1268,6 +1320,10 @@ def gates_block(legs, grouped, blocks, thr, derived, priority, instrument_limite
             platform_c, platform_f,
             lambda pool: trimmed_mean(pool, thr["_tm10_trim_fraction"]), boot)
         fails, unmet = [], set()
+        if platform_ratio is None or total_ratio is None:
+            per_round[rnd] = ("NOT_PROVEN", ["NP-INSTRUMENT"],
+                              "W1 r%d: platform/total ratio not computable" % rnd)
+            continue
         if platform_ratio > rules["w1_platform_ratio"]:
             fails.append("W1 platform %.4f > %.2f" % (platform_ratio,
                                                      rules["w1_platform_ratio"]))
@@ -1460,7 +1516,9 @@ def _leg_declaration(leg):
         "round": leg.round,
         "index": leg.index,
         "rerun_index": leg.rerun_index,
-        "valid": leg.status == "OK",
+        # producers write OK/FAIL/VOID in any case; the declared flag must agree with the
+        # checker's own recomputation (slot accepted AND the leg ended OK).
+        "valid": str(leg.status or "").strip().upper() == "OK",
         "status": leg.status,
         "void_reasons": list((leg.meta or {}).get("void_reasons") or []),
         "fail_reasons": list((leg.meta or {}).get("fail_reasons") or []),
@@ -1489,18 +1547,35 @@ def build_document(legs_dir=None, d_root=None, generated_utc=None):
     grouped = group_legs(legs)
     blocks = {}
 
+    def _guarded(label, fn):
+        """rev12 D2: one degenerate scenario never aborts the whole document.
+
+        The block keeps the shape the checker expects (``kind`` + ``not_computable``) and the
+        reason is recorded in ``warnings``.  A missing/None declaration is *not* a pass: the
+        checker recomputes every statistic and G3.7 maps an unmatched declared value to
+        NOT_PROVEN, while the gate-level labels come from the checker's own arithmetic.
+        """
+        try:
+            return fn()
+        except NotComputable as error:
+            notes.append("%s: not computable (%s); block declared without statistics"
+                         % (label, error))
+            return {"kind": "latency" if label != "X1S.c8-sustained|json-pipeline" else "x1s",
+                    "not_computable": str(error)}
+
     for scenario, protocol in LATENCY_KEYS:
         key = "%s|%s" % (scenario, protocol)
         if key in grouped:
-            blocks[key] = latency_block(key, grouped[key], thr, boot, notes)
+            blocks[key] = _guarded(key, lambda k=key: latency_block(k, grouped[k], thr, boot, notes))
 
     x1s_key = "%s|%s" % X1S_KEY
     if x1s_key in grouped:
-        blocks[x1s_key] = x1s_block(x1s_key, grouped[x1s_key], derived, thr, boot, notes)
+        blocks[x1s_key] = _guarded(x1s_key, lambda: x1s_block(x1s_key, grouped[x1s_key],
+                                                              derived, thr, boot, notes))
 
     x1l_key = "%s|%s" % X1L_KEY
     if x1l_key in grouped:
-        blocks[x1l_key] = x1l_block(grouped[x1l_key], notes)
+        blocks[x1l_key] = _guarded(x1l_key, lambda: x1l_block(grouped[x1l_key], notes))
 
     instrument_limited = False
     gate0 = gate0_instrument(d_root, derived, thr, notes)

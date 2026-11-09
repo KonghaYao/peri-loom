@@ -36,6 +36,7 @@ import argparse
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -132,16 +133,28 @@ def check_scenario_stamp(row: dict, leg_dir: pathlib.Path) -> list[str]:
     return problems
 
 
-def append_ledger(row: dict, leg_dir: pathlib.Path) -> None:
+# The frozen ``rerun_layout.ledger.fields`` (12 keys) + the producer's existing extra field.
+# ``commit`` is the row's OWN commit and must be null (H-23): the row is written in the very
+# commit that carries it, so it cannot know its own sha.  ``void_attempts[*].commit`` is a
+# different field and is non-null (the ``r84-void:`` commit already exists by then).
+LEDGER_FIELDS = ("leg_id", "scenario", "arm", "round", "index", "rerun_index", "raw_sha256",
+                 "soak_raw_sha256", "start_utc", "end_utc", "void_attempts", "commit")
+VOID_ATTEMPT_FIELDS = ("k", "raw_sha256", "void_reasons", "start_utc", "end_utc", "commit")
+
+
+def ledger_record(row: dict, leg_dir: pathlib.Path, rerun_index: int,
+                  void_attempts: list) -> dict:
+    """The frozen 12-key row (+ ``raw_equals_soak``) for the **terminal** attempt only."""
     raw = leg_dir / "raw.jsonl"
+    meta = json.loads((leg_dir / "meta.json").read_text())
     record = {"leg_id": slug(row), "scenario": row["scenario"], "arm": row["arm"],
               "round": row["round"], "index": row["index"],
-              "start_utc": None, "end_utc": None, "raw_sha256": None,
+              "rerun_index": int(rerun_index),
+              "void_attempts": [dict(attempt) for attempt in void_attempts],
+              "commit": None,
+              "start_utc": meta.get("start_utc"), "end_utc": meta.get("end_utc"),
+              "raw_sha256": leglib.sha256_file(raw) if raw.exists() else None,
               "soak_raw_sha256": None}
-    meta = json.loads((leg_dir / "meta.json").read_text())
-    record["start_utc"] = meta.get("start_utc")
-    record["end_utc"] = meta.get("end_utc")
-    record["raw_sha256"] = leglib.sha256_file(raw) if raw.exists() else None
     soak_raw = leg_dir / "soak" / "raw.jsonl"
     record["soak_raw_sha256"] = leglib.sha256_file(soak_raw) if soak_raw.exists() else None
     # G6.8 anchors both hashes; meta.json records the same two values, so a disagreement means
@@ -153,8 +166,15 @@ def append_ledger(row: dict, leg_dir: pathlib.Path) -> None:
                              "line" % (record["leg_id"], field, declared, record[field]))
     record["raw_equals_soak"] = (record["raw_sha256"] is not None
                                  and record["raw_sha256"] == record["soak_raw_sha256"])
+    return record
+
+
+def append_ledger(row: dict, leg_dir: pathlib.Path, rerun_index: int = 0,
+                  void_attempts: list | None = None) -> dict:
+    record = ledger_record(row, leg_dir, rerun_index, void_attempts or [])
     with LEDGER.open("a") as handle:
         handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+    return record
 
 
 def commit_ledger(text: str) -> dict:
@@ -171,6 +191,124 @@ def commit_ledger(text: str) -> dict:
             "commit_stderr": commit.stderr.strip()[-400:], "head": head,
             "files": files, "ok": commit.returncode == 0 and files == [
                 str(LEDGER.relative_to(leglib.WT))]}
+
+
+MAX_RERUNS_PER_SLOT = 2          # rerun_layout.budget.max_reruns_per_slot
+MAX_ATTEMPTS_PER_SLOT = 3        # rerun_layout.budget.max_attempts_per_slot
+
+
+def void_commit_message(leg_id: str, attempt: int, reasons, raw_sha256) -> str:
+    """``r84-void:`` — deliberately NOT matching the rule_8 ``r84-leg:`` grammar.
+
+    ``rerun_layout.commit_prefix.rule`` only says a VOID attempt's commit must not take part in
+    the per-leg window; the *granularity* (one commit per attempt) is this producer's choice and
+    not something the criteria force (§3.2).  It is chosen because the attempt count then equals
+    ``git log --grep='^r84-void:'``, i.e. it never rests on the producer's own testimony.
+    """
+    return ("r84-void: leg_id=%s attempt=%d reasons=%s raw_sha256=%s"
+            % (leg_id, attempt, ",".join(reasons or []) or "unknown", raw_sha256 or "null"))
+
+
+def commit_void(leg_dir: pathlib.Path, attempt: int) -> dict:
+    """Commit exactly ``legs/<leg>/void/attempt-<k>/**`` (byte for byte, nothing else)."""
+    slot = leg_dir / "void" / ("attempt-%d" % attempt)
+    if not slot.is_dir():
+        raise SystemExit("void attempt directory absent: %s" % slot)
+    staged, failed = [], []
+    for path in sorted(slot.rglob("*")):
+        if not path.is_file():
+            continue
+        ignored = subprocess.run(["git", "-C", str(leglib.WT), "check-ignore", "-q", str(path)],
+                                 capture_output=True, text=True, check=False).returncode == 0
+        command = (["git", "-C", str(leglib.WT), "add"] + (["-f"] if ignored else [])
+                   + [str(path)])
+        result = subprocess.run(command, capture_output=True, text=True, check=False)
+        if result.returncode != 0:
+            failed.append({"path": str(path), "stderr": result.stderr.strip()[-200:]})
+        else:
+            staged.append(str(path.relative_to(leglib.WT)))
+    if failed:
+        raise SystemExit("void evidence staging failed: %s" % failed[:3])
+    meta = json.loads((leg_dir / "void" / ("attempt-%d" % attempt) / "meta.json").read_text()) \
+        if (slot / "meta.json").is_file() else {}
+    raw = slot / "raw.jsonl"
+    text = void_commit_message(leg_dir.name, attempt,
+                               meta.get("void_reasons") or meta.get("void_reasons") or [],
+                               leglib.sha256_file(raw) if raw.is_file() else None)
+    listed = subprocess.run(["git", "-C", str(leglib.WT), "diff", "--cached", "--name-only", "-z"],
+                            capture_output=True, text=True, check=False).stdout
+    names = [name for name in listed.split("\0") if name]
+    foreign = sorted(set(names) - set(staged))
+    if foreign:
+        raise SystemExit("the index contains paths this void commit did not stage: %s"
+                         % foreign[:5])
+    if not names:
+        raise SystemExit("nothing to commit for void attempt %d of %s" % (attempt, leg_dir.name))
+    commit = subprocess.run(["git", "-C", str(leglib.WT), "commit", "-m", text, "--"] + names,
+                            capture_output=True, text=True, check=False)
+    if commit.returncode != 0:
+        raise SystemExit("void commit failed: %s" % commit.stderr.strip()[-400:])
+    head = subprocess.run(["git", "-C", str(leglib.WT), "rev-parse", "HEAD"],
+                          capture_output=True, text=True, check=False).stdout.strip()
+    return {"ok": True, "commit": head, "message": text, "files": len(names)}
+
+
+def archive_attempt(leg_dir: pathlib.Path, attempt: int, previous: dict) -> dict:
+    """Move the whole slot (byte for byte) into ``void/attempt-<attempt>/`` and declare it."""
+    target = leg_dir / "void" / ("attempt-%d" % attempt)
+    if target.exists():
+        raise SystemExit("void attempt %d already archived for %s" % (attempt, leg_dir.name))
+    target.mkdir(parents=True, exist_ok=True)
+    # Move every child of the slot into the archive; the slot directory itself stays (it is
+    # about to hold the next attempt).  ``void/`` is skipped so the archive cannot swallow
+    # itself.  Byte for byte: shutil.move on the same filesystem is a rename.
+    for child in sorted(leg_dir.iterdir()):
+        if child.name == "void":
+            continue
+        shutil.move(str(child), str(target / child.name))
+    raw = target / "raw.jsonl"
+    return {"k": attempt,
+            "raw_sha256": leglib.sha256_file(raw) if raw.is_file() else None,
+            "void_reasons": list(previous.get("void_reasons") or []),
+            "start_utc": previous.get("start_utc"),
+            "end_utc": previous.get("end_utc"),
+            "commit": None}
+
+
+def finalize_slot_meta(leg_dir: pathlib.Path, rerun_index: int, void_attempts: list,
+                       slot_exhausted: bool) -> None:
+    """Write the canonical ``rerun_index`` / ``void_attempts`` / ``slot_exhausted``."""
+    meta = json.loads((leg_dir / "meta.json").read_text())
+    meta["rerun_index"] = int(rerun_index)
+    meta["void_attempts"] = [dict(attempt) for attempt in void_attempts]
+    meta["slot_exhausted"] = bool(slot_exhausted)
+    leglib.write_json(leg_dir / "meta.json", meta)
+
+
+def run_attempt(row: dict, rerun_index: int) -> dict:
+    """One attempt of one slot: the resource gate, then ``legrun.py`` with the same parameters."""
+    gate = subprocess.run([sys.executable, str(leglib.D / "legs" / "scripts" /
+                                               "resource_check.py")],
+                          capture_output=True, text=True, check=False)
+    if gate.returncode != 0:
+        raise SystemExit("resource gate failed for %s attempt %d: %s"
+                         % (slug(row), rerun_index, gate.stdout[-400:]))
+    run = subprocess.run([sys.executable, str(leglib.D / "legs" / "scripts" / "legrun.py"),
+                          "--scenario", row["scenario"], "--protocol", row["protocol"],
+                          "--arm", row["arm"], "--round", str(row["round"]),
+                          "--leg-index", str(row["index"]), "--port", str(row["port"]),
+                          "--rerun-index", str(rerun_index)],
+                         capture_output=True, text=True, check=False)
+    sys.stdout.write(run.stdout)
+    sys.stderr.write(run.stderr[-2000:])
+    return {"exit": run.returncode, "stdout_tail": run.stdout.strip().splitlines()[-1:]}
+
+
+def read_json_if(path: pathlib.Path):
+    """Read a JSON file if it exists (``None`` otherwise); never raises on absence."""
+    if not path.is_file():
+        return None
+    return json.loads(path.read_text())
 
 
 def aggregate_results() -> dict:
@@ -281,34 +419,57 @@ def main() -> int:
     if arguments.closing:
         return closing(plan)
 
+    reruns_path = leglib.LEGS / "reruns.json"
+    reruns = read_json_if(reruns_path) or {"round": "r84", "kind": "reruns", "slots": []}
     for number, row in enumerate(plan, 1):
         if number < arguments.first:
             continue
         if arguments.last and number > arguments.last:
             break
-        gate = subprocess.run([sys.executable, str(leglib.D / "legs" / "scripts" /
-                                                   "resource_check.py")],
-                              capture_output=True, text=True, check=False)
-        if gate.returncode != 0:
-            raise SystemExit("resource gate failed at leg %d: %s" % (number, gate.stdout))
-        run = subprocess.run([sys.executable, str(leglib.D / "legs" / "scripts" / "legrun.py"),
-                              "--scenario", row["scenario"], "--protocol", row["protocol"],
-                              "--arm", row["arm"], "--round", str(row["round"]),
-                              "--leg-index", str(row["index"]), "--port", str(row["port"]),
-                              "--rerun-index", str(row["rerun_index"])],
-                             capture_output=True, text=True, check=False)
-        sys.stdout.write(run.stdout)
-        sys.stderr.write(run.stderr[-2000:])
         leg_dir = leglib.LEGS / slug(row)
-        problems = check_scenario_stamp(row, leg_dir)
-        if problems:
-            raise SystemExit("leg %d stamp/scenario problems: %s" % (number, problems))
-        append_ledger(row, leg_dir)
+        void_attempts = []
+        attempt = 0
+        slot_exhausted = False
+        while True:
+            run = run_attempt(row, attempt)
+            problems = check_scenario_stamp(row, leg_dir)
+            if problems:
+                raise SystemExit("leg %d stamp/scenario problems: %s" % (number, problems))
+            meta = json.loads((leg_dir / "meta.json").read_text())
+            status = str(meta.get("status") or "").upper()
+            if status != "VOID" or attempt >= MAX_RERUNS_PER_SLOT:
+                # terminal attempt: OK / FAIL are not rerunnable (rerun_layout.scope), and a
+                # third VOID exhausts the slot.  It stays at the top level (§3.6).
+                slot_exhausted = status == "VOID"
+                break
+            # A VOID attempt is archived byte for byte and committed on its own; it never writes
+            # a LEDGER row (H-22: one slot, one row, written by the terminal attempt only).
+            declared = archive_attempt(leg_dir, attempt, meta)
+            committed = commit_void(leglib.LEGS / slug(row), attempt)
+            declared["commit"] = committed["commit"]
+            void_attempts.append(declared)
+            reruns["slots"].append({"leg_id": slug(row), "attempt": attempt,
+                                    "status": "VOID", "void_reasons": declared["void_reasons"],
+                                    "start_utc": declared["start_utc"],
+                                    "end_utc": declared["end_utc"],
+                                    "port": row["port"], "run_dir": str(leg_dir),
+                                    "commit": committed["commit"], "ledger_row": False})
+            leglib.write_json(reruns_path, reruns)
+            attempt += 1
+        finalize_slot_meta(leg_dir, attempt, void_attempts, slot_exhausted)
+        record = append_ledger(row, leg_dir, attempt, void_attempts)
         result = commit_ledger(message(row))
         if not result["ok"]:
             raise SystemExit("LEDGER commit failed at leg %d: %s" % (number, result))
-        print(json.dumps({"leg": number, "commit": result["head"],
-                          "status": json.loads((leg_dir / "meta.json").read_text()).get("status")},
+        reruns["slots"].append({"leg_id": slug(row), "attempt": attempt, "status": status,
+                                "void_reasons": [], "start_utc": record.get("start_utc"),
+                                "end_utc": record.get("end_utc"), "port": row["port"],
+                                "run_dir": str(leg_dir), "commit": result["head"],
+                                "ledger_row": True,
+                                "rerun_index": attempt, "slot_exhausted": slot_exhausted})
+        leglib.write_json(reruns_path, reruns)
+        print(json.dumps({"leg": number, "commit": result["head"], "status": status,
+                          "rerun_index": attempt, "slot_exhausted": slot_exhausted},
                          ensure_ascii=False))
         time.sleep(GAP_SECONDS)
     last_covered = arguments.last or len(plan)

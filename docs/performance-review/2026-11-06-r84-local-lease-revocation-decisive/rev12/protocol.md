@@ -193,3 +193,31 @@ G2.15/G2.16/G6.19/G6.20 的完整实现、`--frame replay`、`--pins/--threshold
 ## 14. 偏差登记
 
 见包内 `deviations.md`（若不存在则以本节的 M-1 条目与 §12/§13 的边界为准）。
+
+## 12. Gate 0 采集记录（rev12，2026-11-06）
+
+| 件 | 端口 | 运行 | 产物 | 机制证据 |
+|---|---|---|---|---|
+| Gate 0-X1 | 25110 / 25111 | 2 | `legs/_gate0-x1-run{1,2}/{summary.json,raw.jsonl,run.json}` + `gate0/x1/manifest.json` | 各 4,000 raw 行 / 16 blocks / `synthetic=false` / `launcher_stop` clean |
+| Gate 0-B1 | 25112 / 25113 / 25114 | 3 | `legs/_gate0-b1-run{1,2,3}/…` + `gate0/b1/manifest.json` | 各 60 timed 样本 / 3 blocks / **每 run 两条实测停顿 2.001–2.010 s** / `timed_seconds` 4.191–4.293 |
+
+- 二进制：`platform a51b5725…`、`worker_candidate b6952052…`、`launcher 10c44c8a…`、
+  `seed_fixture 092c2ad7…`（= `freeze.json.gate0.real_bodies.binaries`，逐条相同）。
+- 配额：默认（`max_sessions=16`、`max_concurrent=100`、`rps=500`、`max_result_bytes=4 MiB`）。
+- 每次采集一条一次性隔离栈（`/private/tmp/r84-stageA-exec/runs/gate0-*`），采集后容器停止；
+  原始 body 与 manifest 保留在包内。
+- **端口偏差（D-36）**：设计把 Gate 0-B1 放在 25120–25129；本轮任务书只允许 25110–25119，
+  三次 B1 采集因此落在 25112–25114。`G1.13`/`G1.14` 只拒绝 25000–25083。
+- **为什么这能让两个门可求值**：`concurrency_x1`/`soak` 的前置条件是
+  `performance.gate0_x1_instrument`；`G1.13` 在 `package` 帧要求两个 run 目录存在、
+  `synthetic=false`、每个文件 sha 与 `gate0/x1/manifest.json` 逐条一致、端口不落在测量腿区间。
+  缺失或不符 ⇒ FAIL，不是 SKIP。
+
+## 13. `--frame replay` 的语义（V17 的执行前提）
+
+- `--frame replay` **只**改变三件事：允许 `--freeze` 指向另一个 `identity_frame=package` 的包；
+  报告的 `identity_frame`/`evaluator`/`subject_package` 披露正在用哪个评估器评哪个包；
+  强制 `MERGE_ALLOWED: false`（`merge_blocked_reason = "identity_frame=replay"`）。
+- 它**不**改变任何检查的求值逻辑，也**绝不**写进 `freeze.json`/`freeze.txt`。
+- `--pins/--thresholds/--delta` 三个纯附加路径参数让同一份 checker 评另一个包的证据；
+  默认值仍是包内文件，campaign 路径行为不变。
