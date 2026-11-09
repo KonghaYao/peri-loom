@@ -44,6 +44,7 @@ import math
 import os
 import random
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -165,6 +166,35 @@ def read_jsonl(path):
 def r4(x):
     """4-decimal rendering used by every numeric evidence line (never for comparisons)."""
     return "%.4f" % x
+
+
+def write_lines(path, rows):
+    """Write a temporary JSONL fixture (self-tests only)."""
+    with open(path, "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+def write_json_file(path, obj):
+    """Write a temporary fixture document (self-tests only; never next to the frozen files
+    unless the caller asked for it)."""
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False)
+
+
+def _rmtree(path):
+    shutil.rmtree(path, ignore_errors=True)
+
+
+def canonical_sha256(obj):
+    """The canonical serialization recorded in check-pins.json ``appendix_c`` pins.
+
+    ``json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":"))``, no trailing
+    newline.  Reproduces ``appendix_c.assertions_sha256`` and
+    ``appendix_c.inline_thresholds_sha256`` byte for byte (checked in G1.10).
+    """
+    return sha256_bytes(json.dumps(obj, sort_keys=True, ensure_ascii=False,
+                                   separators=(",", ":")).encode("utf-8"))
 
 
 # --------------------------------------------------------------------------------------
@@ -363,6 +393,31 @@ def trimmed_mean(values, trim_fraction=0.10):
     if not mid:
         raise ValueError("trimmed mean trimmed everything (n=%d, k=%d)" % (n, k))
     return mean(mid)
+
+
+def p50_stat(vals):
+    """Bootstrap statistic for the B1 p50 clause: linear-interpolation median of the pool."""
+    return percentile_linear(sorted(vals), 0.50)
+
+
+def slow_rate_ratio(slow_c, n_c, slow_f, n_f):
+    """slow_rate(F)/slow_rate(C) with 0/0 defined as 1.0 (N-7).
+
+    ``0/0`` means neither arm produced a single slow request -- the best possible tail result --
+    so it must not raise and must not read as a regression: the ratio is reported as 1.0
+    ("no tail worsening").  ``C == 0`` while ``F > 0`` is a real, unbounded worsening and is
+    returned as ``inf`` so the frozen three-band ladder (``> 1.20`` / ``> 1.50`` & p < 0.01)
+    still decides it.  Returns ``(ratio, note)``.
+    """
+    if n_c <= 0 or n_f <= 0:
+        raise ValueError("slow-rate ratio needs a non-empty sample on both arms")
+    rc = slow_c / float(n_c)
+    rf = slow_f / float(n_f)
+    if rc == 0.0:
+        if rf == 0.0:
+            return 1.0, "0/0 slow requests on both arms => ratio defined as 1.0 (no tail worsening)"
+        return float("inf"), "C arm has 0 slow requests while F has %d/%d => ratio = +inf" % (slow_f, n_f)
+    return rf / rc, ""
 
 
 def cluster_bootstrap_ratio(legs_c, legs_f, stat_fn, iterations=2000, seed=20261108,
@@ -681,12 +736,120 @@ def g1_frozen_pins(src, r83_root):
         diff = sorted(set(src.inline_thresholds) ^ set(src.thr)) or [
             k for k in src.inline_thresholds if src.inline_thresholds[k] != src.thr.get(k)]
         out.append(bad("G1.8", "appendix-C literal thresholds differ from pin: %s" % diff[:6]))
+
+    # ---------------------------------------------------------------------------------
+    # N-1: the three pin blocks that used to be recorded but never read.  They are the
+    # only thing standing between "the delta/FREEZE/changelog were pinned" and "the pinned
+    # bytes are actually what the checker read".  Read-only; nothing is written back.
+    # ---------------------------------------------------------------------------------
+    ev_dir = os.path.dirname(os.path.abspath(src.criteria_path))
+    ff_bad, ff_ok = verify_frozen_files(src.pins, ev_dir)
+    out.append(bad("G1.9", "%d frozen file(s) drifted from check-pins.json frozen_files: %s"
+                   % (len(ff_bad), ff_bad[:4])) if ff_bad else
+               ok("G1.9", "%d frozen files match check-pins.json frozen_files byte for byte (%s)"
+                  % (len(ff_ok), ", ".join(ff_ok))))
+
+    ap_bad, block_sha = verify_appendix_c(src)
+    out.append(bad("G1.10", "appendix-C pins do not hold: %s" % ap_bad[:4]) if ap_bad else
+               ok("G1.10", "appendix C: fenced block sha256 %s == pin, %d ops / %d assertions, "
+                           "assertion list + canonical assertion/threshold hashes match"
+                  % (block_sha[:16], len(src.ops), len(src.assertions))))
+
+    fp = src.pins.get("freeze_json") or {}
+    fp_bad, fp_notes = [], []
+    fz_ident = file_identity(src.freeze_path)
+    if fz_ident["sha256"] != fp.get("sha256"):
+        fp_bad.append("freeze.json sha256 %s != pin %s"
+                      % (fz_ident["sha256"][:16], str(fp.get("sha256"))[:16]))
+    if src.freeze.get("frozen_at_utc") != fp.get("frozen_at_utc"):
+        fp_bad.append("frozen_at_utc %r != pin %r"
+                      % (src.freeze.get("frozen_at_utc"), fp.get("frozen_at_utc")))
+    if src.freeze.get("frozen_before_any_r84_leg") is not fp.get("frozen_before_any_r84_leg"):
+        fp_bad.append("frozen_before_any_r84_leg %r != pin %r"
+                      % (src.freeze.get("frozen_before_any_r84_leg"),
+                         fp.get("frozen_before_any_r84_leg")))
+    fmc = fp.get("merged_criteria") or {}
+    if [fmc.get("sha256"), fmc.get("lines"), fmc.get("bytes")] != \
+            [got["sha256"], got["lines"], got["bytes"]]:
+        fp_bad.append("merged_criteria pin %s/%s/%s != actual %s/%d/%d"
+                      % (str(fmc.get("sha256"))[:16], fmc.get("lines"), fmc.get("bytes"),
+                         got["sha256"][:16], got["lines"], got["bytes"]))
+    canon = sha256_bytes((json.dumps(src.criteria, indent=2, ensure_ascii=False) + "\n")
+                         .encode("utf-8"))
+    if fmc.get("canonical_sha256") and fmc.get("canonical_sha256") != canon:
+        # recorded pin cannot be reproduced from the frozen bytes: disclosed, never enforced
+        # (enforcing it would fail every legitimate campaign; see FIX-REPORT U-2)
+        fp_notes.append("canonical_sha256 pin %s is NOT reproducible from criteria.json "
+                        "(round-trip gives %s) => not enforced, registered as U-2"
+                        % (str(fmc.get("canonical_sha256"))[:16], canon[:16]))
+    r83i = fp.get("r83_input") or {}
+    if r83i.get("path") and os.path.isfile(r83i["path"]):
+        rid = file_identity(r83i["path"])
+        if [rid["sha256"], rid["lines"], rid["bytes"]] != \
+                [r83i.get("sha256"), r83i.get("lines"), r83i.get("bytes")]:
+            fp_bad.append("freeze.r83_input identity drift")
+    elif r83i:
+        fp_notes.append("freeze.r83_input path %s not present here => not compared"
+                        % str(r83i.get("path"))[:48])
+    out.append(bad("G1.11", "freeze.json pin block does not hold: %s" % fp_bad[:4]) if fp_bad else
+               ok("G1.11", "freeze.json pin block: file sha256, frozen_at_utc, "
+                           "frozen_before_any_r84_leg and merged_criteria identity all match%s"
+                  % ((" [" + "; ".join(fp_notes) + "]") if fp_notes else "")))
     return out
 
 
 # --------------------------------------------------------------------------------------
 # G2 -- leg roster & sample sizes
 # --------------------------------------------------------------------------------------
+def verify_frozen_files(pins, base_dir):
+    """Compare every ``check-pins.json`` frozen_files entry against the files on disk.
+
+    Returns ``(mismatches, matched_names)``.  Read-only; a missing file is a mismatch.
+    """
+    bad, good = [], []
+    for name, want in sorted((pins.get("frozen_files") or {}).items()):
+        path = os.path.join(base_dir, name)
+        if not os.path.isfile(path):
+            bad.append("%s: file absent" % name)
+            continue
+        got = file_identity(path)
+        if [got["sha256"], got["lines"], got["bytes"]] != \
+                [want["sha256"], want["lines"], want["bytes"]]:
+            bad.append("%s: %s/%d/%d != pin %s/%d/%d"
+                       % (name, got["sha256"][:16], got["lines"], got["bytes"],
+                          str(want["sha256"])[:16], want["lines"], want["bytes"]))
+        else:
+            good.append(name)
+    return bad, good
+
+
+def verify_appendix_c(src):
+    """Every recorded ``appendix_c`` pin, recomputed from the frozen delta text."""
+    ap = src.pins.get("appendix_c") or {}
+    bad = []
+    block_sha = sha256_bytes(src.appendix_block.encode("utf-8"))
+    if block_sha != ap.get("block_sha256"):
+        bad.append("block sha256 %s != pin %s" % (block_sha[:16], str(ap.get("block_sha256"))[:16]))
+    if len(src.ops) != ap.get("operations"):
+        bad.append("operations %d != pin %r" % (len(src.ops), ap.get("operations")))
+    if len(src.assertions) != ap.get("post_merge_assertions"):
+        bad.append("post_merge_assertions %d != pin %r"
+                   % (len(src.assertions), ap.get("post_merge_assertions")))
+    ids = [a.get("id") for a in src.assertions]
+    if ids != ap.get("assertion_ids"):
+        bad.append("assertion ids %s != pin" % (ids[:4],))
+    if canonical_sha256(src.assertions) != ap.get("assertions_sha256"):
+        bad.append("assertions canonical sha256 != pin")
+    if canonical_sha256(src.inline_thresholds) != ap.get("inline_thresholds_sha256"):
+        bad.append("inline-thresholds canonical sha256 != pin")
+    if bool(ap.get("inline_thresholds_equals_pin")) != (src.inline_thresholds == src.thr):
+        bad.append("inline_thresholds_equals_pin pin=%r but comparison=%r"
+                   % (ap.get("inline_thresholds_equals_pin"), src.inline_thresholds == src.thr))
+    if sha256_file(src.delta_path) != ap.get("sha256"):
+        bad.append("delta sha256 != pin")
+    return bad, block_sha
+
+
 def scenario_key(scenario):
     return "%s|%s" % (scenario.get("id"), scenario.get("protocol"))
 
@@ -815,6 +978,12 @@ def g2_static(src):
     else:
         out.append(bad("G2.7", "SOAK.c8 pinned to %r legs, F-O2 requires 0"
                        % pin_plan.get("SOAK.c8|json-pipeline")))
+
+    # G2.14 -- the X1S legs/arm/round pin must equal the frozen scenario value (that pin was
+    # recorded in thresholds.json but read nowhere before, i.e. a dead pin).
+    x1s_pin_good, x1s_pin_note = x1s_pin_ok(src, src.thr)
+    out.append(ok("G2.14", "X1S leg pins consistent: %s" % x1s_pin_note) if x1s_pin_good else
+               bad("G2.14", "X1S leg pins disagree: %s" % x1s_pin_note))
     return out
 
 
@@ -920,12 +1089,12 @@ def _leg_latency(leg, field="duration_ms"):
             if r.get("phase") == "timed" and field in r]
 
 
-def arm_latency_metrics(legs):
+def arm_latency_metrics(legs, thr):
     clusters = [_leg_latency(l) for l in legs]
     pool = sorted(v for c in clusters for v in c)
     if not pool:
         raise ValueError("no timed samples")
-    tail_abs = 4.0
+    tail_abs = thr["b1_tail_absolute_ms"]          # pinned, never a literal (N-5)
     return {
         "n": len(pool),
         "clusters": clusters,
@@ -1096,6 +1265,7 @@ def x1_round_stats(src, arms):
         (0.50, 0.95))
     sc, nc = x1s_slow_counts(arms["C"], wb)
     sf, nf = x1s_slow_counts(arms["F"], wb)
+    slow_ratio, slow_note = slow_rate_ratio(sc, nc, sf, nf)
     return {
         "R": tpf / tpc,
         "R_ci_lo": ci_tp["low"], "R_ci_up": ci_tp["high"],
@@ -1103,7 +1273,8 @@ def x1_round_stats(src, arms):
         "p95_ci_up": qci[0.95]["high"],
         "p50_ratio": percentile_linear(fvals, 0.50) / percentile_linear(cvals, 0.50),
         "p50_ci_up": qci[0.50]["high"],
-        "slow_ratio": (sf / float(nf)) / (sc / float(nc)),
+        "slow_ratio": slow_ratio,
+        "slow_note": slow_note,
         "fisher_p": fisher_exact_upper(sf, nf - sf, sc, nc - sc),
         "slow_counts": {"C": [sc, nc], "F": [sf, nf]},
         "tp": {"C": tpc, "F": tpf},
@@ -1293,8 +1464,8 @@ def g3_data(src, legs):
             if "C" not in arms or "F" not in arms:
                 missing.append("%s r%d: arm C/F incomplete" % (key, rnd))
                 continue
-            mc = arm_latency_metrics(arms["C"])
-            mf = arm_latency_metrics(arms["F"])
+            mc = arm_latency_metrics(arms["C"], src.thr)
+            mf = arm_latency_metrics(arms["F"], src.thr)
             base = ("scenarios", key, "rounds", str(rnd))   # JSON object keys are strings
             pairs = [
                 ("tm10", mf["tm10"] / mc["tm10"]),
@@ -1344,6 +1515,7 @@ def g3_data(src, legs):
     x1s_key = "X1S.c8-sustained|json-pipeline"
     if x1s_key in by_key:
         bad_x = []
+        notes = []
         for rnd, arms in sorted(by_key[x1s_key].items()):
             if "C" not in arms or "F" not in arms:
                 continue
@@ -1358,10 +1530,17 @@ def g3_data(src, legs):
                 bad_x.append("r%d R_round declared %.9f recomputed %.9f" % (rnd, gat, ratio))
             sc, nc = x1s_slow_counts(arms["C"], wb)
             sf, nf = x1s_slow_counts(arms["F"], wb)
-            slow_ratio = (sf / float(nf)) / (sc / float(nc))
+            try:
+                slow_ratio, slow_note = slow_rate_ratio(sc, nc, sf, nf)
+            except ValueError as exc:                              # no timed rows on an arm
+                bad_x.append("r%d slow_rate_ratio not computable: %s" % (rnd, exc))
+                slow_ratio, slow_note = None, str(exc)
+            if slow_note:
+                notes.append("r%d %s" % (rnd, slow_note))
             gal, _ = _declared(declared, ("scenarios", x1s_key, "rounds", str(rnd), "slow_rate_ratio"),
                                ("scenarios", x1s_key, "estimators", "slow_rate_ratio"))
-            if gal is not None and abs(gal - slow_ratio) > 1e-9:
+            if slow_ratio is not None and gal is not None and slow_ratio != float("inf") \
+                    and abs(gal - slow_ratio) > 1e-9:
                 bad_x.append("r%d slow_rate_ratio declared %.9f recomputed %.9f"
                              % (rnd, gal, slow_ratio))
             first_c, last_c, _ = x1s_windows(arms["C"], wb)
@@ -1386,7 +1565,8 @@ def g3_data(src, legs):
             out.append(bad("G3.8", "X1S recomputation disagrees: %s" % bad_x[:4]))
         else:
             out.append(ok("G3.8", "X1S R_round / slow_rate_ratio / E1 recomputed from soak/summary.json "
-                                  "and raw.jsonl agree with the declared artefact"))
+                                  "and raw.jsonl agree with the declared artefact%s"
+                          % ((" [" + "; ".join(notes) + "]") if notes else "")))
     else:
         out.append(np_("G3.8", "no X1S legs present => X1S recomputation not executed"))
 
@@ -1482,7 +1662,12 @@ def phase_b(src, gate, rnd, d):
 
 
 def collect_unmet_pass_reasons(src, gate, d):
-    """The single reduction function of delta 4.0.1 (no if/elif label dispatch anywhere else)."""
+    """The single reduction function of delta 4.0.1 (no if/elif label dispatch anywhere else).
+
+    For ``non_inferiority_latency`` the caller supplies the union of the per-scenario halves
+    (``latency_unmet``: F1 json / F1 pb / L1 CI uppers, B1 CI uppers, B1 tail band) so that a
+    single reduction covers every ``applies_to`` scenario instead of one of them.
+    """
     thr = src.thr
     rs = set()
     if gate == "concurrency_x1":
@@ -1495,12 +1680,15 @@ def collect_unmet_pass_reasons(src, gate, d):
         if d["slow_ratio"] > thr["x1_slow_rate_ratio"]:
             rs.add(NP_TAIL)
     elif gate == "non_inferiority_latency":
-        if d["tm10_ci_up"] > thr["b1_ci_upper"]:
-            rs.add(NP_EFFICACY)
-        if d["p50_ci_up"] > thr["b1_p50_ci_upper"]:
-            rs.add(NP_EFFICACY)
-        if d["tail_pp"] >= thr["b1_tail_delta_pp"]:
-            rs.add(NP_TAIL)
+        if "latency_unmet" in d:
+            rs |= set(d["latency_unmet"])
+        else:                                                     # legacy single-block callers
+            if d["tm10_ci_up"] > thr["b1_ci_upper"]:
+                rs.add(NP_EFFICACY)
+            if d["p50_ci_up"] > thr["b1_p50_ci_upper"]:
+                rs.add(NP_EFFICACY)
+            if d["tail_pp"] >= thr["b1_tail_delta_pp"]:
+                rs.add(NP_TAIL)
     elif gate == "soak":
         pass
     else:
@@ -1732,16 +1920,20 @@ def g5_safety(src, legs):
 # G6 -- pre-registration (time order, stamps, no post-hoc downgrade)
 # --------------------------------------------------------------------------------------
 def parse_utc(text):
-    t = text.strip()
+    """Parse an ISO-8601 instant into an aware UTC datetime (``Z``, ``+00:00`` and fractional
+    seconds all accepted -- git ``%cI`` prints an offset, the frozen stamps print ``Z``)."""
+    t = str(text).strip()
     if t.endswith("Z"):
-        t = t[:-1]
-    if "." in t:
-        head, frac = t.split(".", 1)
-        t = head + "." + (frac + "000000")[:6]
-        fmt = "%Y-%m-%dT%H:%M:%S.%f"
-    else:
-        fmt = "%Y-%m-%dT%H:%M:%S"
-    return datetime.datetime.strptime(t, fmt).replace(tzinfo=datetime.timezone.utc)
+        t = t[:-1] + "+00:00"
+    try:
+        dt = datetime.datetime.fromisoformat(t)
+    except ValueError:
+        head, _, frac = t.partition(".")
+        t = head + "." + (frac + "000000")[:6] if frac else head
+        dt = datetime.datetime.fromisoformat(t)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+    return dt.astimezone(datetime.timezone.utc)
 
 
 def g6_static(src):
@@ -1841,6 +2033,269 @@ def g6_data(src, legs):
     else:
         out.append(ok("G6.7", "all %d hard gates reported; none demoted to report-only; all %d "
                               "applies_to scenarios present" % (len(src.derived["hard_gates"]), len(applies))))
+    out += g6_ledger_and_git(src, legs, os.path.dirname(legs[0].path))
+    return out
+
+
+# --------------------------------------------------------------------------------------
+# G6 (delta 10-G6) -- LEDGER.jsonl content anchors, monotonicity, commit windows,
+# rule_8 message grammar, ancestry and the tag object.  Everything here is read-only; the
+# git-dependent half reports NOT_PROVEN (NP-INSTRUMENT) when the evidence is not a repo.
+# --------------------------------------------------------------------------------------
+GIT_TIMEOUT = 30
+
+
+def _git(args, cwd):
+    """Run one git command; returns (returncode, stdout, stderr)."""
+    try:
+        p = subprocess.run(["git"] + args, cwd=cwd, stdout=subprocess.PIPE,
+                           stderr=subprocess.PIPE, timeout=GIT_TIMEOUT)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return 127, "", str(exc)
+    return p.returncode, p.stdout.decode("utf-8", "replace"), p.stderr.decode("utf-8", "replace")
+
+
+def rule_8_patterns(src):
+    """The two anchored commit-message regexes, extracted verbatim from the frozen text."""
+    text = src.perf["preregistration_v84"]["rule_8_commit_message"]
+    pats = []
+    for chunk in re.split("[；;]", text):
+        i = chunk.find("^")
+        if i >= 0:
+            pats.append(chunk[i:].strip())
+    return pats
+
+
+def g6_ledger_and_git(src, legs, legs_dir):
+    out = []
+    ledger_path = os.path.join(legs_dir, "LEDGER.jsonl")
+    rows = read_jsonl(ledger_path) if os.path.isfile(ledger_path) else None
+    by_id = {leg.leg_id: leg for leg in legs}
+    have_ledger = rows is not None
+    if not have_ledger:
+        note = "legs/LEDGER.jsonl absent => rule_3b content anchors not checkable (NP-INSTRUMENT)"
+        out += [np_("G6.8", note), np_("G6.9", note), np_("G6.10", note)]
+        rows = []
+    ids = [r.get("leg_id") for r in rows]
+    anchor_bad, checked = [], 0
+    if len(ids) != len(set(ids)):
+        anchor_bad.append("duplicate leg_id in ledger")
+    missing_lines = [leg.leg_id for leg in legs if leg.leg_id not in set(ids)]
+    unknown = [i for i in ids if i not in by_id]
+    if missing_lines:
+        anchor_bad.append("%d legs have no ledger line: %s" % (len(missing_lines), missing_lines[:3]))
+    if unknown:
+        anchor_bad.append("%d ledger lines name unknown legs: %s" % (len(unknown), unknown[:3]))
+    for row in rows:
+        lid = row.get("leg_id")
+        leg = by_id.get(lid)
+        if leg is None:
+            continue
+        want = row.get("raw_sha256")
+        if not want:
+            anchor_bad.append("%s: raw_sha256 missing" % lid)
+            continue
+        if not os.path.isfile(leg.raw_path):
+            anchor_bad.append("%s: legs/%s/raw.jsonl absent" % (lid, lid))
+            continue
+        got = sha256_file(leg.raw_path)
+        checked += 1
+        if got != want:
+            anchor_bad.append("%s: raw_sha256 %s != measured %s" % (lid, str(want)[:16], got[:16]))
+        soak_want = row.get("soak_raw_sha256")
+        if soak_want:
+            soak_path = os.path.join(leg.path, "soak", "raw.jsonl")
+            if not os.path.isfile(soak_path):
+                anchor_bad.append("%s: soak_raw_sha256 declared but soak/raw.jsonl absent" % lid)
+            elif sha256_file(soak_path) != soak_want:
+                anchor_bad.append("%s: soak_raw_sha256 mismatch" % lid)
+    if have_ledger:
+        out.append(bad("G6.8", "LEDGER content anchors disagree: %s"
+                        % anchor_bad[:4]) if anchor_bad else
+                   ok("G6.8", "LEDGER.jsonl: %d lines / %d legs, every raw_sha256 (and "
+                              "soak_raw_sha256 where declared) equals the measured file hash"
+                      % (len(rows), checked)))
+
+    starts, monot_bad = [], []
+    for row in rows:
+        s = row.get("start_utc")
+        if not s:
+            monot_bad.append("%s: start_utc missing" % row.get("leg_id"))
+            continue
+        try:
+            starts.append((parse_utc(s), row.get("leg_id")))
+        except Exception as exc:                                  # noqa: BLE001 - reported
+            monot_bad.append("%s: start_utc unparsable (%s)" % (row.get("leg_id"), exc))
+    for (a, an), (b, bn) in zip(starts, starts[1:]):
+        if b <= a:
+            monot_bad.append("%s (%s) <= %s (%s)" % (bn, b.isoformat(), an, a.isoformat()))
+    if have_ledger:
+        out.append(bad("G6.9", "ledger start_utc is not strictly monotonic: %s" % monot_bad[:4])
+                   if monot_bad else
+                   ok("G6.9", "LEDGER start_utc strictly monotonic across %d lines" % len(starts)))
+
+    # ---- git half -------------------------------------------------------------------
+    notes = []
+    rc, top, err = _git(["rev-parse", "--show-toplevel"], legs_dir)
+    if rc != 0 or not top.strip():
+        note = ("evidence is not inside a git worktree (%s) => rule_8 / ancestry / tag not "
+                "checkable (NP-INSTRUMENT)" % (err.strip()[:60] or "no rev-parse"))
+        if have_ledger:
+            out.append(np_("G6.10", note))
+        return out + [np_("G6.11", note), np_("G6.12", note), np_("G6.13", note)]
+    repo = top.strip()
+    rc, head, _ = _git(["rev-parse", "HEAD"], repo)
+    head = head.strip() if rc == 0 else ""
+
+    # commit messages + committer times for every object reachable from HEAD
+    rc, log, err = _git(["log", "--all", "--format=%H%x1f%cI%x1f%B%x1e"], repo)
+    commits = []
+    if rc == 0:
+        for rec in log.split("\x1e"):
+            rec = rec.strip("\n")
+            if not rec or "\x1f" not in rec:
+                continue
+            parts = rec.split("\x1f", 2)
+            if len(parts) != 3:
+                continue
+            sha, ctime, body = parts
+            commits.append({"sha": sha.strip(), "ctime": ctime.strip(), "body": body.strip()})
+    else:
+        notes.append("git log failed: %s" % err.strip()[:60])
+    msg_by_sha = {c["sha"]: c for c in commits}
+    leg_msg = {}
+    campaign_msg = {}
+    pats = rule_8_patterns(src)
+    for c in commits:
+        for pat in pats:
+            m = re.match(pat, c["body"])
+            if not m:
+                continue
+            if pat.startswith("^r84-leg:"):
+                leg_msg.setdefault(m.group("leg"), c)
+            else:
+                campaign_msg.setdefault("campaign", c)
+    # window
+    win_bad, win_ok = [], 0
+    end_by_id = {}
+    for row in rows:
+        lid = row.get("leg_id")
+        e = row.get("end_utc")
+        if not e:
+            win_bad.append("%s: end_utc missing" % lid)
+            continue
+        try:
+            end_by_id[lid] = parse_utc(e)
+        except Exception:                                         # noqa: BLE001 - reported
+            win_bad.append("%s: end_utc unparsable" % lid)
+    order = [r.get("leg_id") for r in rows if r.get("start_utc")]
+    start_by_id = {}
+    for row in rows:
+        if row.get("start_utc"):
+            try:
+                start_by_id[row["leg_id"]] = parse_utc(row["start_utc"])
+            except Exception:                                     # noqa: BLE001 - reported
+                pass
+    camp_time = None
+    if campaign_msg.get("campaign"):
+        camp_time = parse_utc(campaign_msg["campaign"]["ctime"])
+    for i, lid in enumerate(order):
+        row = [r for r in rows if r.get("leg_id") == lid][0]
+        commit_sha = row.get("commit") or row.get("commit_sha")
+        rec = msg_by_sha.get(commit_sha) if commit_sha else leg_msg.get(lid)
+        if rec is None and commit_sha:
+            rc2, ctime, _ = _git(["show", "-s", "--format=%cI", commit_sha], repo)
+            if rc2 == 0:
+                rec = {"sha": commit_sha, "ctime": ctime.strip(), "body": ""}
+        if rec is None:
+            win_bad.append("%s: no commit found (ledger commit nor rule_8 message)" % lid)
+            continue
+        try:
+            ct = parse_utc(rec["ctime"])
+        except Exception:                                         # noqa: BLE001 - reported
+            win_bad.append("%s: committer time unparsable (%r)" % (lid, rec.get("ctime")))
+            continue
+        lo = end_by_id.get(lid)
+        if lo is None:
+            continue
+        if i + 1 < len(order):
+            hi = start_by_id.get(order[i + 1])
+            hi_txt = order[i + 1]
+        else:
+            hi = camp_time
+            hi_txt = "campaign close commit"
+        if hi is None:
+            win_bad.append("%s: right edge unavailable (%s)" % (lid, hi_txt))
+            continue
+        win_ok += 1
+        if not (lo <= ct < hi):
+            win_bad.append("%s: committer time %s not in [%s, %s)"
+                           % (lid, ct.isoformat(), lo.isoformat(), hi.isoformat()))
+    if have_ledger:
+        out.append(bad("G6.10", "per-leg ledger commit window violated: %s" % win_bad[:4])
+                   if win_bad else
+                   ok("G6.10", "%d legs: ledger commit committer time inside "
+                               "[end_utc, next start_utc)" % win_ok))
+
+    # rule_8 grammar
+    gr_bad = []
+    if len(pats) != 2:
+        gr_bad.append("expected 2 anchored rule_8 regexes, extracted %d" % len(pats))
+    for lid in [l.leg_id for l in legs]:
+        rec = leg_msg.get(lid)
+        if rec is None:
+            gr_bad.append("%s: no commit message matches the r84-leg regex" % lid)
+            continue
+        m = re.match(pats[0], rec["body"]) if pats else None
+        if m is None:
+            gr_bad.append("%s: message %r does not match" % (lid, rec["body"][:48]))
+            continue
+        leg = by_id.get(lid)
+        if leg is not None:
+            if m.group("sc") != str(leg.meta.get("scenario")) or \
+                    m.group("arm") != str(leg.meta.get("arm")) or \
+                    m.group("r") != str(leg.meta.get("round")) or \
+                    m.group("i") != str(leg.meta.get("leg_index")):
+                gr_bad.append("%s: message fields disagree with meta.json" % lid)
+    if "campaign" not in campaign_msg and pats:
+        gr_bad.append("no commit message matches the r84-campaign regex")
+    out.append(bad("G6.11", "rule_8 commit messages: %s" % gr_bad[:4]) if gr_bad else
+               ok("G6.11", "%d leg commits and the campaign commit match the frozen rule_8 grammar "
+                           "and agree with meta.json" % len(legs)))
+
+    # ancestry
+    freezes = sorted({str(l.meta.get("criteria_commit")) for l in legs if l.meta.get("criteria_commit")})
+    if not head:
+        out.append(np_("G6.12", "git HEAD unresolvable => ancestry not checkable (NP-INSTRUMENT)"))
+    elif len(freezes) != 1:
+        out.append(np_("G6.12", "per-leg criteria_commit not a single value (%s) => ancestry not "
+                                "checkable (NP-INSTRUMENT)" % freezes[:3]))
+    else:
+        rc, _o, _e = _git(["cat-file", "-e", freezes[0] + "^{commit}"], repo)
+        if rc != 0:
+            out.append(np_("G6.12", "freeze commit %s is not an object in this repo => ancestry not "
+                                    "checkable (NP-INSTRUMENT)" % freezes[0][:12]))
+        else:
+            rc, _o, err = _git(["merge-base", "--is-ancestor", freezes[0], head], repo)
+            out.append(ok("G6.12", "git merge-base --is-ancestor %s %s holds"
+                          % (freezes[0][:12], head[:12])) if rc == 0 else
+                       bad("G6.12", "freeze commit %s is NOT an ancestor of evidence head %s (%s)"
+                           % (freezes[0][:12], head[:12], err.strip()[:60])))
+
+    # tag object sha (rule_3c: 'absent' is a legal, disclosed value)
+    tags = sorted({str(l.meta.get("freeze_tag_object")) for l in legs
+                   if l.meta.get("freeze_tag_object") is not None})
+    if tags == ["absent"]:
+        out.append(ok("G6.13", "freeze_tag_object = 'absent' on every leg (rule_3c allows it; "
+                               "disclosed, not a failure)"))
+    elif len(tags) != 1:
+        out.append(bad("G6.13", "freeze_tag_object is not a single value: %s" % tags[:3]))
+    else:
+        rc, typ, _e = _git(["cat-file", "-t", tags[0]], repo)
+        out.append(ok("G6.13", "freeze_tag_object %s resolves to a %s object"
+                      % (tags[0][:12], typ.strip())) if rc == 0 else
+                   np_("G6.13", "freeze_tag_object %s is not an object in this repo => tag sha not "
+                                "checkable (NP-INSTRUMENT)" % tags[0][:12]))
     return out
 
 
@@ -1926,7 +2381,7 @@ def legacy_r83(r83_root, pins):
         try:
             value, nb_first, nb_last = _soak_first_last(legs_dir, item["legs"])
         except Exception as exc:                                  # noqa: BLE001 - reported
-            res.append(np_(item["id"], "cannot replay: %s" % exc))
+            res.append(np_("G7.%d" % n_soak, "%s cannot replay: %s" % (item["id"], exc)))
             continue
         res.append(_cmp("G7.%d" % n_soak, value, item["expected"],
                         "(%s: block-equal, %d first / %d last blocks, %s)"
@@ -1938,7 +2393,7 @@ def legacy_r83(r83_root, pins):
             cms = _x1_level_ms(legs_dir, item["legs_C"])
             fms = _x1_level_ms(legs_dir, item["legs_F"])
         except Exception as exc:                                  # noqa: BLE001 - reported
-            res.append(np_(item["id"], "cannot replay: %s" % exc))
+            res.append(np_("G7.%d" % n_q, "%s cannot replay: %s" % (item["id"], exc)))
             continue
         cq = 100 / (cms / 1000.0)
         fq = 100 / (fms / 1000.0)
@@ -1961,7 +2416,7 @@ def legacy_r83(r83_root, pins):
             c = sorted(_x1_c8_durations(legs_dir, item["legs_C"]))
             f = sorted(_x1_c8_durations(legs_dir, item["legs_F"]))
         except Exception as exc:                                  # noqa: BLE001 - reported
-            res.append(np_(item["id"], "cannot replay: %s" % exc))
+            res.append(np_("G7.%d" % n_p, "%s cannot replay: %s" % (item["id"], exc)))
             continue
         cp = percentile_linear(c, 0.95)
         fp = percentile_linear(f, 0.95)
@@ -2147,6 +2602,33 @@ def evaluate_assertions(src, r83):
 # --------------------------------------------------------------------------------------
 # G2 data -- roster vs the pinned plan
 # --------------------------------------------------------------------------------------
+def g2_cell_violations(plan, legs):
+    """Per (scenario, round, arm) leg-count violations against ``expected_legs_per_scenario``.
+
+    Separate from ``g2_data`` so the arm-reassignment injection can be unit-tested without
+    building 84 leg directories.
+    """
+    per_cell = {}
+    for leg in legs:
+        per_cell.setdefault(leg.key, {}).setdefault(leg.round, {}).setdefault(leg.arm, {})
+        per_cell[leg.key][leg.round][leg.arm][leg.leg_id] = True
+    bad = []
+    for key, info in plan.items():
+        want_arms = list(info["arms"])
+        want_n = info["per_arm_per_round"]
+        for rnd in range(1, info["rounds"] + 1):
+            got = per_cell.get(key, {}).get(rnd, {})
+            for arm in want_arms:
+                n = len(got.get(arm, {}))
+                if n != want_n:
+                    bad.append("%s r%d arm %s: %d legs != %d" % (key, rnd, arm, n, want_n))
+            for arm, members in got.items():
+                if arm not in want_arms:
+                    bad.append("%s r%d illegal arm %r (%d legs; frozen arms %s)"
+                               % (key, rnd, arm, len(members), want_arms))
+    return bad
+
+
 def g2_data(src, legs):
     out = []
     plan = expected_legs_per_scenario(src)
@@ -2212,7 +2694,54 @@ def g2_data(src, legs):
                     order_bad.append("%s r%d %s: indices %s" % (key, rnd, arm, idx))
     out.append(bad("G2.11", "leg index sequence broken: %s" % order_bad[:4]) if order_bad else
                ok("G2.11", "every (scenario, arm, round) cell has leg_index 1..n contiguous"))
+
+    # G2.12 -- per (scenario, round, arm) leg count, not just the scenario total (N-3).
+    # Moving one L1 C leg to arm A keeps the scenario total at 8 and the per-cell indices
+    # contiguous, so only this check catches it.  B1 uses rule_b1's 4 legs/arm/round (F-O1);
+    # X1S uses its own 4 and legs_total 16; SOAK.c8 is 0 by F-O2.
+    cell_bad = g2_cell_violations(plan, legs)
+    if cell_bad:
+        out.append(bad("G2.12", "%d (scenario, round, arm) cells disagree with the frozen plan "
+                                "(arms x legs_per_arm_per_round): %s"
+                       % (len(cell_bad), cell_bad[:4])))
+    else:
+        out.append(ok("G2.12", "every (scenario, round, arm) cell carries exactly the frozen leg "
+                              "count (B1 = 4/arm/round from rule_b1; X1S = 4; total %d)"
+                      % sum(v["legs"] for v in plan.values())))
+
+    # G2.13 -- leg.txt and meta.json must agree on scenario / protocol / arm / round
+    # (delta :1284: the identity is read from BOTH files and the two must match).
+    ident_bad = []
+    for leg in legs:
+        for field in ("scenario", "protocol", "arm", "round"):
+            a = leg.leg_txt.get(field)
+            b = leg.meta.get(field)
+            if a is None or b is None or str(a).strip() == "" or str(b).strip() == "":
+                ident_bad.append("%s %s: leg.txt=%r meta.json=%r (one side missing/empty)"
+                                 % (leg.leg_id, field, a, b))
+            elif str(a).strip() != str(b).strip():
+                ident_bad.append("%s %s: leg.txt=%r != meta.json=%r"
+                                 % (leg.leg_id, field, a, b))
+    if ident_bad:
+        out.append(bad("G2.13", "%d leg.txt/meta.json identity contradictions: %s"
+                       % (len(ident_bad), ident_bad[:4])))
+    else:
+        out.append(ok("G2.13", "%d legs: leg.txt and meta.json agree on scenario/protocol/arm/round"
+                      % len(legs)))
     return out
+
+
+def x1s_pin_ok(src, thr):
+    """X1S legs/arm/round pin == frozen scenario value, and legs_total == 2 x arms x lpr."""
+    x1s_sc = [s for s in src.perf["scenarios"]
+              if scenario_key(s) == "X1S.c8-sustained|json-pipeline"][0]
+    lpr = thr["x1s_legs_per_arm_per_round"]
+    want_total = x1s_sc.get("legs_total")
+    got_total = src.derived["scenario_legs"]["X1S.c8-sustained|json-pipeline"]["value"]
+    good = (lpr == x1s_sc.get("legs_per_arm_per_round") and want_total == got_total
+            and want_total == 2 * len(x1s_sc["arms"]) * lpr)
+    return good, "X1S lpr pin=%r scenario=%r legs_total pin=%r derived=%r" % (
+        lpr, x1s_sc.get("legs_per_arm_per_round"), want_total, got_total)
 
 
 def _group_by_key_round(legs):
@@ -2225,16 +2754,191 @@ def _group_by_key_round(legs):
 # --------------------------------------------------------------------------------------
 # campaign gate evaluation (phases A-D) -- only runs when legs exist
 # --------------------------------------------------------------------------------------
-def _instrument_limited(legs_dir):
-    """Gate 0-X1: two C-arm runs, repeat |ln(tp1/tp2)| <= 0.10 and both slow_rate <= 0.35."""
-    runs = []
-    for name in ("_gate0-x1-run1", "_gate0-x1-run2"):
-        p = os.path.join(legs_dir, name)
-        if os.path.isdir(p):
-            runs.append(p)
-    if len(runs) != 2:
-        return True, "Gate 0-X1 runs missing (%d found) => NP-INSTRUMENT" % len(runs)
-    return False, "Gate 0-X1 present"
+# Every decision below is a *single authority*: evaluate_campaign and --threshold-liveness
+# call the same function, so "the threshold is read" is proven by flipping the pin, not by a
+# second copy of the rule (that duplication is exactly how B-1/B-2 stayed invisible).
+FROZEN_RULE_KINDS = {"rule_f1_l1": "f1_l1", "rule_b1": "b1"}
+
+
+def resolve_latency_scenarios(src):
+    """rule_dispatch -> concrete (scenario_key, rule kind), with the frozen coverage assertion.
+
+    ``gates.non_inferiority_latency.coverage_assertion``: the key set of ``rule_dispatch`` must
+    equal ``applies_to`` item by item and each string maps to exactly one rule; an unmapped or
+    duplicated mapping is a *checker error*, not a verdict.  The dispatch key is a human name
+    ("F1 json-pipeline"), so it is resolved against ``performance.scenarios`` (id + protocol);
+    nothing here is a hand-written key table.
+    """
+    gate = src.perf["gates"]["non_inferiority_latency"]
+    applies = list(gate["applies_to"])
+    dispatch = gate["rule_dispatch"]
+    if set(dispatch) != set(applies) or len(dispatch) != len(applies):
+        raise CheckerError("rule_dispatch keys %s != applies_to %s"
+                           % (sorted(dispatch), sorted(applies)))
+    scenarios = src.perf["scenarios"]
+    out = []
+    for name in applies:
+        rule = dispatch[name]
+        if rule not in FROZEN_RULE_KINDS:
+            raise CheckerError("rule_dispatch[%r] = %r is not a defined rule" % (name, rule))
+        parts = name.split()
+        sid, label = parts[0], " ".join(parts[1:])
+        # dispatch names are short ids ("F1", "L1", "B1"); scenario ids are "F1.select-1" etc.
+        cands = [s for s in scenarios
+                 if s.get("id") == sid or str(s.get("id", "")).startswith(sid + ".")]
+        if label:
+            cands = [s for s in cands if str(s.get("protocol", "")).startswith(label)]
+        if len(cands) != 1:
+            raise CheckerError("rule_dispatch key %r resolves to %d scenarios (need exactly 1)"
+                               % (name, len(cands)))
+        key = scenario_key(cands[0])
+        kind = FROZEN_RULE_KINDS[rule]
+        if LATENCY_SCENARIOS.get(key) != kind:
+            raise CheckerError("scenario %r is dispatched to %r but the statistic table says %r"
+                               % (key, kind, LATENCY_SCENARIOS.get(key)))
+        out.append((name, key, kind))
+    if len({k for _, k, _ in out}) != len(out):
+        raise CheckerError("rule_dispatch maps two names to the same scenario: %s" % (out,))
+    return out
+
+
+def b1_round_verdict(rec, thr):
+    """rule_b1: every clause of the frozen rule, FAIL items first, then the NP halves.
+
+    ``rec`` carries tm10/p50/p75 ratios, the tm10 and p50 bootstrap CI uppers and the tail
+    delta + one-sided Fisher p.  Returns ``(fail_items, unmet_reasons)``.
+    """
+    fails, unmet = [], set()
+    if rec["tm10_ratio"] > thr["b1_tm10_ceiling"]:
+        fails.append("B1-F1 tm10 %.4f > %.2f" % (rec["tm10_ratio"], thr["b1_tm10_ceiling"]))
+    if rec["p50_ratio"] > thr["b1_p50_ceiling"]:
+        fails.append("B1-F2 p50 %.4f > %.2f" % (rec["p50_ratio"], thr["b1_p50_ceiling"]))
+    if rec["p75_ratio"] > thr["b1_p75_ceiling"]:
+        fails.append("B1-F3 p75 %.4f > %.2f" % (rec["p75_ratio"], thr["b1_p75_ceiling"]))
+    if rec["tail_pp"] >= thr["b1_tail_delta_pp"] and rec["tail_fisher_p"] < thr["b1_tail_alpha"]:
+        fails.append("B1-F4 tail +%.2fpp p=%.4f" % (rec["tail_pp"], rec["tail_fisher_p"]))
+    if rec["tm10_ci_up"] > thr["b1_ci_upper"]:
+        unmet.add(NP_EFFICACY)
+    if rec["p50_ci_up"] > thr["b1_p50_ci_upper"]:
+        unmet.add(NP_EFFICACY)
+    if rec["tail_pp"] >= thr["b1_tail_delta_pp"] and rec["tail_fisher_p"] >= thr["b1_tail_alpha"]:
+        unmet.add(NP_TAIL)
+    return fails, unmet
+
+
+def f1_l1_round_verdict(rec, thr):
+    """rule_f1_l1: tm10 ratio <= 1.10 **and** cluster-bootstrap 95% CI upper <= 1.20.
+
+    Both halves are returned separately so the evidence line shows each one: the point
+    estimate decides FAIL, the CI upper can only withhold PASS (NP-EFFICACY).
+    """
+    fails, unmet = [], set()
+    if rec["tm10_ratio"] > thr["f1_l1_tm_ratio"]:
+        fails.append("F1/L1 tm10 %.4f > %.2f" % (rec["tm10_ratio"], thr["f1_l1_tm_ratio"]))
+    if rec["tm10_ci_up"] > thr["f1_l1_ci_upper"]:
+        unmet.add(NP_EFFICACY)
+    return fails, unmet
+
+
+def w1_round_verdict(platform_ratio, platform_ci_up, total_ratio, thr):
+    """write_w1: platform-side trimmed mean <= 1.10 with CI <= 1.30, plus total <= 1.15."""
+    fails, unmet = [], set()
+    if platform_ratio > thr["w1_platform_ratio"]:
+        fails.append("W1 platform %.4f > %.2f" % (platform_ratio, thr["w1_platform_ratio"]))
+    if total_ratio > thr["w1_total_ratio"]:
+        fails.append("W1 total %.4f > %.2f" % (total_ratio, thr["w1_total_ratio"]))
+    if platform_ci_up > thr["w1_platform_ci_upper"]:
+        unmet.add(NP_EFFICACY)
+    return fails, unmet
+
+
+def x1_round_verdict(st, thr):
+    """concurrency_x1: FAIL items (X1-F*) and the NP halves (X1-P*) of the frozen ladder."""
+    fails, unmet = [], set()
+    if st["R"] < thr["x1_throughput_floor"]:
+        fails.append("X1-F1 R %.4f < %.2f" % (st["R"], thr["x1_throughput_floor"]))
+    if st["p95_ratio"] > thr["x1_p95_ceiling"]:
+        fails.append("X1-F2 p95 %.4f > %.2f" % (st["p95_ratio"], thr["x1_p95_ceiling"]))
+    if st["p50_ratio"] > thr["x1_p50_ceiling"]:
+        fails.append("X1-F4 p50 %.4f > %.2f" % (st["p50_ratio"], thr["x1_p50_ceiling"]))
+    if st["slow_ratio"] > thr["x1_slow_rate_fail"] and st["fisher_p"] < thr["x1_slow_rate_alpha"]:
+        fails.append("X1-F5 slow %.4f > %.2f and p=%.4f < %.2f"
+                     % (st["slow_ratio"], thr["x1_slow_rate_fail"], st["fisher_p"],
+                        thr["x1_slow_rate_alpha"]))
+    if st["R_ci_lo"] < thr["x1_ci_lower"]:
+        unmet.add(NP_EFFICACY)
+    if st["p95_ci_up"] > thr["x1_p95_ci_upper"]:
+        unmet.add(NP_EFFICACY)
+    if st["p50_ci_up"] > thr["x1_p50_ci_upper"]:
+        unmet.add(NP_EFFICACY)
+    if st["slow_ratio"] > thr["x1_slow_rate_ratio"]:
+        unmet.add(NP_TAIL)
+    return fails, unmet
+
+
+def soak_round_verdict(decays, round_ratio, thr):
+    """soak: every E1/E2/E3 (both arms) >= floor and F/C throughput >= floor."""
+    fails = []
+    for arm in ("C", "F"):
+        for name in ("E1", "E2", "E3"):
+            if decays[arm][name] < thr["soak_decay_floor"]:
+                fails.append("%s %s %.4f < %.2f" % (arm, name, decays[arm][name],
+                                                     thr["soak_decay_floor"]))
+    if round_ratio < thr["soak_fc_floor"]:
+        fails.append("R_round %.4f < %.2f" % (round_ratio, thr["soak_fc_floor"]))
+    return fails
+
+
+def h1_round_verdict(ratio, ci_up, thr):
+    """non_inferiority_h1: tm10 ratio <= h1_tm_ratio and CI upper <= h1_ci_upper."""
+    fails, unmet = [], set()
+    if ratio > thr["h1_tm_ratio"]:
+        fails.append("H1 tm10 %.4f > %.2f" % (ratio, thr["h1_tm_ratio"]))
+    if ci_up > thr["h1_ci_upper"]:
+        unmet.add(NP_EFFICACY)
+    return fails, unmet
+
+
+def gate0_bounds(repeat, slows, gap, refill, cal_requests, cal_failures, concurrency, thr):
+    """The three frozen numeric Gate 0-X1 checks, on already-extracted values.
+
+    ``None`` means "input missing" and is ignored here (``_gate0_run`` already reported it as
+    NP-INSTRUMENT); every present value is compared against its pinned bound.
+    """
+    problems = []
+    if repeat is not None and repeat > thr["gate0_repeat"]:
+        problems.append("repeat |ln(tp1/tp2)| = %.4f > %.2f" % (repeat, thr["gate0_repeat"]))
+    for i, sr in enumerate(slows or []):
+        if sr is not None and sr > thr["gate0_stall"]:
+            problems.append("run%d slow_rate %.4f > %.2f" % (i + 1, sr, thr["gate0_stall"]))
+    if gap is not None and float(gap) > thr["gate0_idle_gap_max_seconds"]:
+        problems.append("block_gap_seconds %.3f > %.1f"
+                        % (float(gap), thr["gate0_idle_gap_max_seconds"]))
+    if refill is not None and float(refill) > thr["gate0_idle_gap_max_seconds"]:
+        problems.append("initial_refill_seconds %.3f > %.1f"
+                        % (float(refill), thr["gate0_idle_gap_max_seconds"]))
+    if cal_requests is not None and concurrency is not None and \
+            int(cal_requests) != int(concurrency):
+        problems.append("calibration.requests %s != concurrency %s"
+                        % (cal_requests, concurrency))
+    if cal_failures is not None and int(cal_failures) != 0:
+        problems.append("calibration.failures %s != 0" % (cal_failures,))
+    return problems
+
+
+def retention_ok(tm, thr):
+    """retention: retained >= floor **and** F <= C + band*(A-C).  Returns (label, note)."""
+    a_c = tm["A"] - tm["C"]
+    if a_c < 0:
+        return "NOT_PROVEN", "A-C < 0 => retention undefined"
+    if a_c < 0.05:
+        return ("PASS" if tm["F"] <= tm["C"] + 0.01 else "FAIL",
+                "A-C = %.4fms < 0.05 => absolute rule F <= C+0.01" % a_c)
+    retained = (tm["A"] - tm["F"]) / a_c
+    good = retained >= thr["retention_floor"] and tm["F"] <= tm["C"] + thr["retention_band"] * a_c
+    return ("PASS" if good else "FAIL",
+            "retained %.4f (>= %.2f) and F <= C + %.2f*(A-C)"
+            % (retained, thr["retention_floor"], thr["retention_band"]))
 
 
 def _retention(src, legs):
@@ -2244,21 +2948,115 @@ def _retention(src, legs):
     for rnd, arms in per_round.items():
         if not all(a in arms for a in ("A", "C", "F")):
             continue
-        tm = {a: arm_latency_metrics(arms[a])["tm10"] for a in ("A", "C", "F")}
-        a_c = tm["A"] - tm["C"]
-        if a_c < 0:
-            out[rnd] = ("NOT_PROVEN", NP_EFFICACY, "A-C < 0 => retention undefined")
-            continue
-        if a_c < 0.05:
-            verdict = "PASS" if tm["F"] <= tm["C"] + 0.01 else "FAIL"
-            out[rnd] = (verdict, None, "A-C = %.4fms < 0.05 => absolute rule F <= C+0.01" % a_c)
-            continue
-        retained = (tm["A"] - tm["F"]) / a_c
-        good = retained >= src.thr["retention_floor"] and tm["F"] <= tm["C"] + src.thr["retention_band"] * a_c
-        out[rnd] = ("PASS" if good else "FAIL", None,
-                    "retained %.4f (>= %.2f) and F <= C + %.2f*(A-C)" % (retained, src.thr["retention_floor"],
-                                                                         src.thr["retention_band"]))
+        tm = {a: arm_latency_metrics(arms[a], src.thr)["tm10"] for a in ("A", "C", "F")}
+        label, note = retention_ok(tm, src.thr)
+        out[rnd] = (label, NP_EFFICACY if label == "NOT_PROVEN" else None, note)
     return out
+
+
+# --------------------------------------------------------------------------------------
+# Gate 0-X1 (frozen criteria performance.gate0_x1_instrument): three numeric checks
+# --------------------------------------------------------------------------------------
+def _gate0_run(run_dir, thr):
+    """Load one Gate 0-X1 C-arm run and evaluate the three frozen numeric checks.
+
+    Returns ``(problems, detail)``: ``problems`` is a list of strings; empty means the run
+    passed.  Missing inputs are problems too, whose text names the missing field, because the
+    frozen clause says ``on_missing_field = NP-INSTRUMENT`` (never a silent PASS).
+    """
+    problems = []
+    summary = _read_json_if(os.path.join(run_dir, "summary.json"))
+    raw = read_jsonl(os.path.join(run_dir, "raw.jsonl")) if \
+        os.path.isfile(os.path.join(run_dir, "raw.jsonl")) else []
+    if summary is None:
+        return ["%s: summary.json missing" % os.path.basename(run_dir)], {}
+    # repeat: sum(requests)/sum(wall_ms) over every block with warmup == false
+    req = wall = 0.0
+    blocks = [b for b in summary.get("blocks", []) if not b.get("warmup")]
+    for b in blocks:
+        if b.get("requests") is None or b.get("wall_ms") is None:
+            problems.append("%s: blocks[].requests/wall_ms missing" % os.path.basename(run_dir))
+            break
+        req += float(b["requests"])
+        wall += float(b["wall_ms"])
+    tp = (req / (wall / 1000.0)) if wall > 0 else None
+    if tp is None and not any("blocks[].requests" in p for p in problems):
+        problems.append("%s: no timed block with wall_ms > 0" % os.path.basename(run_dir))
+    # stall: slow_rate over the timed rows, per the frozen formula #{d > 4*p50}/n
+    warmup = summary.get("warmup_blocks")
+    if warmup is None:
+        problems.append("%s: warmup_blocks missing" % os.path.basename(run_dir))
+        timed = []
+    else:
+        timed = [r for r in raw if int(r.get("block", -1)) >= int(warmup)
+                 and r.get("duration_ns") is not None]
+    slow_rate = None
+    if timed:
+        d = sorted(float(r["duration_ns"]) for r in timed)
+        p50 = percentile_linear(d, 0.50)
+        slow_rate = sum(1 for v in d if v > 4.0 * p50) / float(len(d))
+    elif warmup is not None:
+        problems.append("%s: raw.jsonl carries no timed duration_ns" % os.path.basename(run_dir))
+    # idle_gap: four scalars, straight comparison
+    gap = summary.get("block_gap_seconds")
+    refill = summary.get("initial_refill_seconds")
+    cal = summary.get("calibration") or {}
+    conc = summary.get("concurrency")
+    for fname, val in (("block_gap_seconds", gap), ("initial_refill_seconds", refill),
+                       ("calibration.requests", cal.get("requests")),
+                       ("calibration.failures", cal.get("failures")), ("concurrency", conc)):
+        if val is None:
+            problems.append("%s: %s missing" % (os.path.basename(run_dir), fname))
+    if None not in (gap, refill, cal.get("requests"), cal.get("failures"), conc):
+        # the comparisons themselves live in gate0_bounds (single authority, also used by
+        # --threshold-liveness); here only the presence of each input is checked.
+        problems += gate0_bounds(None, [None], gap, refill, cal.get("requests"),
+                                 cal.get("failures"), conc, thr)
+    return problems, {"tp": tp, "slow_rate": slow_rate, "n_timed": len(timed),
+                      "gap": gap, "refill": refill, "cal": cal, "concurrency": conc}
+
+
+def gate0_x1(src, legs_dir):
+    """Evaluate Gate 0-X1 numerically.  Returns ``(instrument_limited, why, detail)``.
+
+    The frozen clause only ever pushes towards NOT_PROVEN (``asymmetry_note``): a missing run,
+    a missing field or a failed check all mean NP-INSTRUMENT, never a FAIL and never a PASS.
+    """
+    names = ("_gate0-x1-run1", "_gate0-x1-run2")
+    runs = [os.path.join(legs_dir, n) for n in names]
+    missing = [n for n, p in zip(names, runs) if not os.path.isdir(p)]
+    if missing:
+        return True, "Gate 0-X1 runs missing (%s) => NP-INSTRUMENT" % ", ".join(missing), {}
+    thr = src.thr
+    problems, detail = [], {}
+    for name, path in zip(names, runs):
+        p, d = _gate0_run(path, thr)
+        problems += p
+        detail[name] = d
+    tps = [detail[n].get("tp") for n in names]
+    slows = [detail[n].get("slow_rate") for n in names]
+    repeat = None
+    if None not in tuple(tps):
+        repeat = abs(math.log(tps[0] / tps[1])) if min(tps) > 0 else float("inf")
+        detail["repeat"] = repeat
+    if None not in tuple(slows):
+        detail["stall"] = slows
+    d0 = detail[names[0]]
+    problems += gate0_bounds(repeat, slows, d0.get("gap"), d0.get("refill"),
+                             (d0.get("cal") or {}).get("requests"),
+                             (d0.get("cal") or {}).get("failures"),
+                             d0.get("concurrency"), thr)
+    d1 = detail[names[1]]
+    problems += gate0_bounds(None, [None], d1.get("gap"), d1.get("refill"),
+                             (d1.get("cal") or {}).get("requests"),
+                             (d1.get("cal") or {}).get("failures"),
+                             d1.get("concurrency"), thr)
+    if problems:
+        return True, "Gate 0-X1 NP-INSTRUMENT: " + "; ".join(problems[:4]), detail
+    return False, ("Gate 0-X1 pass: repeat=%.4f (<=%.2f), slow_rate %.4f/%.4f (<=%.2f), "
+                   "gap/refill/calibration inside the frozen bounds"
+                   % (repeat, thr["gate0_repeat"], slows[0], slows[1],
+                      thr["gate0_stall"])), detail
 
 
 def evaluate_campaign(src, legs):
@@ -2266,7 +3064,7 @@ def evaluate_campaign(src, legs):
     lines = []
     thr = src.thr
     legs_dir = os.path.dirname(legs[0].path)
-    instr_limited, instr_why = _instrument_limited(legs_dir)
+    instr_limited, instr_why, _instr_detail = gate0_x1(src, legs_dir)
     grouped = _group_by_key_round(legs)
     perf_path = os.path.join(legs_dir, "perf-results.json")
     declared = read_json(perf_path) if os.path.isfile(perf_path) else {}
@@ -2283,26 +3081,17 @@ def evaluate_campaign(src, legs):
         if "C" not in arms or "F" not in arms:
             continue
         d = dict(_round_verdict_flags(arms["C"] + arms["F"]))
-        d["fail_cond"] = []
         st = x1_round_stats(src, arms)
-        ratio = st["R"]
-        p95_ratio = st["p95_ratio"]
-        p50_ratio = st["p50_ratio"]
-        slow_ratio = st["slow_ratio"]
-        fisher_p = st["fisher_p"]
         rounds[rnd] = st
+        x1_fails, x1_unmet = x1_round_verdict(st, thr)
         d.update({
-            "R": ratio, "R_ci_lo": st["R_ci_lo"], "p95_ratio": p95_ratio, "p50_ratio": p50_ratio,
-            "p95_ci_up": st["p95_ci_up"], "p50_ci_up": st["p50_ci_up"],
-            "slow_ratio": slow_ratio, "slow_fisher_p": fisher_p,
+            "R": st["R"], "R_ci_lo": st["R_ci_lo"], "p95_ratio": st["p95_ratio"],
+            "p50_ratio": st["p50_ratio"], "p95_ci_up": st["p95_ci_up"],
+            "p50_ci_up": st["p50_ci_up"], "slow_ratio": st["slow_ratio"],
+            "slow_fisher_p": st["fisher_p"], "x1_unmet": sorted(x1_unmet),
             "instrument_limited": instr_limited,
             "missing_fields": [],
-            "fail_cond": [c for c, hit in (
-                ("X1-F1", ratio < thr["x1_throughput_floor"]),
-                ("X1-F2", p95_ratio > thr["x1_p95_ceiling"]),
-                ("X1-F4", p50_ratio > thr["x1_p50_ceiling"]),
-                ("X1-F5", slow_ratio > thr["x1_slow_rate_fail"] and fisher_p < thr["x1_slow_rate_alpha"]),
-            ) if hit],
+            "fail_cond": x1_fails,
         })
         rounds[rnd]["eval"] = phase_b(src, "concurrency_x1", rnd, d)
     if len(rounds) == 2:
@@ -2312,6 +3101,7 @@ def evaluate_campaign(src, legs):
     gate_results["concurrency_x1"] = {"label": label, "reasons": reasons,
                                       "evidence": "; ".join("%s r%s" % (rounds[r]["eval"].label, r)
                                                             for r in sorted(rounds))}
+    lines.append("Gate 0-X1: %s" % instr_why)
     for r in sorted(rounds):
         lines.append("%s r%s: R=%.4f p95=%.4f p50=%.4f slow=%.4f fisher_p=%.4f -> %s"
                      % ("X1S", r, rounds[r]["R"], rounds[r]["p95_ratio"], rounds[r]["p50_ratio"],
@@ -2323,23 +3113,14 @@ def evaluate_campaign(src, legs):
         if "C" not in arms or "F" not in arms:
             continue
         e = {}
-        fail = []
         for arm in ("C", "F"):
             first, last, per_leg = x1s_windows(arms[arm], x1s["warmup_blocks"])
             e[arm] = {"E1": first / float(last),
                       "E2": mean(f / float(l) for f, l in per_leg if l),
                       "E3": x1s_e3(arms[arm], x1s["warmup_blocks"])}
-            fl = src.thr["soak_decay_floor"]
-            if e[arm]["E1"] < fl:
-                fail.append("%s E1 %.4f < %.2f" % (arm, e[arm]["E1"], fl))
-            if e[arm]["E2"] < fl:
-                fail.append("%s E2 %.4f < %.2f" % (arm, e[arm]["E2"], fl))
-            if e[arm]["E3"] < fl:
-                fail.append("%s E3 %.4f < %.2f" % (arm, e[arm]["E3"], fl))
         tpc, _, _ = x1s_tp_arm(arms["C"], x1s["warmup_blocks"])
         tpf, _, _ = x1s_tp_arm(arms["F"], x1s["warmup_blocks"])
-        if tpf / tpc < src.thr["soak_fc_floor"]:
-            fail.append("R_round %.4f < %.2f" % (tpf / tpc, src.thr["soak_fc_floor"]))
+        fail = soak_round_verdict(e, tpf / tpc, thr)
         d = dict(_round_verdict_flags(arms["C"] + arms["F"]))
         d.update({"fail_cond": fail, "instrument_limited": instr_limited, "missing_fields": []})
         soak_rounds[rnd] = phase_b(src, "soak", rnd, d)
@@ -2352,62 +3133,72 @@ def evaluate_campaign(src, legs):
         label, reasons = "NOT_PROVEN", [NP_INSTRUMENT]
     gate_results["soak"] = {"label": label, "reasons": reasons, "evidence": "E1/E2/E3 + F/C per round"}
 
-    # ---- non_inferiority_latency (F1 json/pb, L1 -> tm10 CI; B1 -> full rule).
+    # ---- non_inferiority_latency (F1 json / F1 pb / L1 -> rule_f1_l1; B1 -> rule_b1).
+    # Per frozen `rule`/`per_round`: EVERY round and EVERY applies_to scenario must satisfy its
+    # dispatched rule, so a scenario with no leg set is NOT_PROVEN (NP-INSTRUMENT), never skipped.
+    latency_dispatch = resolve_latency_scenarios(src)
     lat_rounds = {}
     per_round = {}
     lat_legs = {}
-    for key, rule in LATENCY_SCENARIOS.items():
+    missing_by_round = {}          # rnd -> {scenario_key: reason} (deduplicated)
+    for name, key, rule in latency_dispatch:
         for rnd, arms in grouped.get(key, {}).items():
             for arm_legs in arms.values():
                 lat_legs.setdefault(rnd, []).extend(arm_legs)
-            if rule != "b1" and rule != "f1_l1":
-                continue
             if "C" not in arms or "F" not in arms:
+                missing_by_round.setdefault(rnd, {})[key] = "%s (%s) arm C/F" % (key, name)
                 continue
-            mc = arm_latency_metrics(arms["C"])
-            mf = arm_latency_metrics(arms["F"])
+            mc = arm_latency_metrics(arms["C"], src.thr)
+            mf = arm_latency_metrics(arms["F"], src.thr)
             ci = cluster_bootstrap_ratio(mc["clusters"], mf["clusters"], trimmed_mean)
+            p50_ci = cluster_bootstrap_ratio(mc["clusters"], mf["clusters"], p50_stat)
             rec = {"tm10_ratio": mf["tm10"] / mc["tm10"], "tm10_ci_up": ci["high"],
                    "p50_ratio": mf["p50"] / mc["p50"],
                    "p75_ratio": mf["p75"] / mc["p75"],
                    "tail_pp": (mf["tail_rate"] - mc["tail_rate"]) * 100.0,
+                   "p50_ci_up": p50_ci["high"],
                    "tail_fisher_p": fisher_exact_upper(
                        int(round(mf["tail_rate"] * mf["n"])), mf["n"] - int(round(mf["tail_rate"] * mf["n"])),
                        int(round(mc["tail_rate"] * mc["n"])), mc["n"] - int(round(mc["tail_rate"] * mc["n"])))}
-            rec["p50_ci_up"] = ci["high"]
-            per_round.setdefault(rnd, []).append((key, rule, rec))
-    for rnd in sorted(per_round):
+            per_round.setdefault(rnd, []).append((name, key, rule, rec))
+    # a scenario that never appeared in a round also has to be reported, not ignored
+    for rnd in (1, 2):
+        for name, key, _rule in latency_dispatch:
+            if rnd not in grouped.get(key, {}):
+                missing_by_round.setdefault(rnd, {})[key] = "%s (%s) leg set absent" % (key, name)
+    for rnd in sorted(set(list(per_round) + list(missing_by_round))):
         parts = []
         fail_cond = []
-        for key, rule, rec in per_round[rnd]:
+        unmet = set()
+        for name, key, rule, rec in per_round.get(rnd, []):
+            short = "%s %s" % (key.split("|")[0], "pb" if "protobuf" in key else "")
             if rule == "b1":
-                if rec["tm10_ratio"] > thr["b1_tm10_ceiling"]:
-                    fail_cond.append("B1-F1 %s tm10 %.4f" % (key, rec["tm10_ratio"]))
-                if rec["p50_ratio"] > thr["b1_p50_ceiling"]:
-                    fail_cond.append("B1-F2 %s p50 %.4f" % (key, rec["p50_ratio"]))
-                if rec["p75_ratio"] > thr["b1_p75_ceiling"]:
-                    fail_cond.append("B1-F3 %s p75 %.4f" % (key, rec["p75_ratio"]))
-                if rec["tail_pp"] >= thr["b1_tail_delta_pp"] and rec["tail_fisher_p"] < thr["b1_tail_alpha"]:
-                    fail_cond.append("B1-F4 %s tail +%.2fpp p=%.4f" % (key, rec["tail_pp"], rec["tail_fisher_p"]))
-                parts.append("B1 tm10=%.4f ciUp=%.4f p50=%.4f p75=%.4f tail+=%.2fpp"
-                             % (rec["tm10_ratio"], rec["tm10_ci_up"], rec["p50_ratio"],
-                                rec["p75_ratio"], rec["tail_pp"]))
+                fails, u = b1_round_verdict(rec, thr)
+                fail_cond += ["%s %s" % (short, f) for f in fails]
+                unmet |= u
+                parts.append("%s tm10=%.4f(tm<=%.2f) ciUp(tm)=%.4f(<=%.2f) p50=%.4f "
+                             "ciUp(p50)=%.4f(<=%.2f) p75=%.4f tail+=%.2fpp p=%.4f"
+                             % (short.strip(), rec["tm10_ratio"], thr["b1_tm10_ceiling"],
+                                rec["tm10_ci_up"], thr["b1_ci_upper"], rec["p50_ratio"],
+                                rec["p50_ci_up"], thr["b1_p50_ci_upper"], rec["p75_ratio"],
+                                rec["tail_pp"], rec["tail_fisher_p"]))
             else:
-                if rec["tm10_ratio"] > thr["f1_l1_tm_ratio"]:
-                    fail_cond.append("%s tm10 %.4f" % (key, rec["tm10_ratio"]))
-                parts.append("%s tm10=%.4f ciUp=%.4f" % (key.split("|")[0], rec["tm10_ratio"],
-                                                         rec["tm10_ci_up"]))
-        b1 = [r for (_, rule, r) in per_round[rnd] if rule == "b1"]
+                fails, u = f1_l1_round_verdict(rec, thr)
+                fail_cond += ["%s %s" % (short, f) for f in fails]
+                unmet |= u
+                parts.append("%s tm10=%.4f(tm<=%.2f) ciUp=%.4f(ci<=%.2f)"
+                             % (short.strip(), rec["tm10_ratio"], thr["f1_l1_tm_ratio"],
+                                rec["tm10_ci_up"], thr["f1_l1_ci_upper"]))
         d = dict(_round_verdict_flags(lat_legs.get(rnd, [])))
-        d.update({"fail_cond": fail_cond, "instrument_limited": False, "missing_fields": []})
-        if b1:
-            d.update({"tm10_ci_up": b1[0]["tm10_ci_up"], "p50_ci_up": b1[0]["p50_ci_up"],
-                      "tail_pp": b1[0]["tail_pp"]})
-        else:
-            d["missing_fields"] = ["rule_b1 block"]
+        d.update({"fail_cond": fail_cond, "instrument_limited": False,
+                  "missing_fields": sorted(missing_by_round.get(rnd, {}).values()),
+                  "latency_unmet": sorted(unmet)})
         lat_rounds[rnd] = phase_b(src, "non_inferiority_latency", rnd, d)
-        lines.append("non_inferiority_latency r%s: %s -> %s"
-                     % (rnd, "; ".join(parts), lat_rounds[rnd].label))
+        lines.append("non_inferiority_latency r%s: %s%s -> %s"
+                     % (rnd, "; ".join(parts),
+                        (" MISSING=%s" % sorted(missing_by_round[rnd].values()))
+                        if missing_by_round.get(rnd) else "",
+                        lat_rounds[rnd].label))
     if len(lat_rounds) == 2:
         label, reasons = phase_c(src, "non_inferiority_latency", lat_rounds[1], lat_rounds[2])
     else:
@@ -2417,60 +3208,92 @@ def evaluate_campaign(src, legs):
 
     # ---- the three gates with their own pass_function (phase B is defined only for the 3 above).
     def _simple(name, verdicts):
-        labels = [v for v, _ in verdicts]
+        """Gates with their own pass_function: FAIL dominates, 2/2 PASS passes, else NOT_PROVEN.
+
+        ``verdicts`` items are ``(label, reasons, evidence)``; ``reasons`` may be None.
+        """
+        labels = [v[0] for v in verdicts]
         if "FAIL" in labels:
-            return {"label": "FAIL", "reasons": [], "evidence": "; ".join(e for _, e in verdicts)}
+            return {"label": "FAIL", "reasons": [],
+                    "evidence": "; ".join(v[2] for v in verdicts)}
         if all(l == "PASS" for l in labels) and len(labels) == 2:
-            return {"label": "PASS", "reasons": [], "evidence": "; ".join(e for _, e in verdicts)}
-        reasons = [r for v, e in verdicts for r in ([e] if e in NP_IDS else [])]
+            return {"label": "PASS", "reasons": [],
+                    "evidence": "; ".join(v[2] for v in verdicts)}
+        reasons = [r for v in verdicts for r in (v[1] or [])]
         return {"label": "NOT_PROVEN", "reasons": reasons or [NP_EFFICACY],
-                "evidence": "; ".join(e for _, e in verdicts)}
+                "evidence": "; ".join(v[2] for v in verdicts)}
 
     h1 = []
     for rnd, arms in sorted(grouped.get("H1.content-20mb|json-cursor", {}).items()):
         if "C" in arms and "F" in arms:
-            mc = arm_latency_metrics(arms["C"])
-            mf = arm_latency_metrics(arms["F"])
+            mc = arm_latency_metrics(arms["C"], src.thr)
+            mf = arm_latency_metrics(arms["F"], src.thr)
             ci = cluster_bootstrap_ratio(mc["clusters"], mf["clusters"], trimmed_mean)
             ratio = mf["tm10"] / mc["tm10"]
-            if ratio > thr["h1_tm_ratio"]:
-                h1.append(("FAIL", "H1 r%d tm10 %.4f > %.2f" % (rnd, ratio, thr["h1_tm_ratio"])))
-            elif ci["high"] > thr["h1_ci_upper"]:
-                h1.append(("NOT_PROVEN", "NP-EFFICACY"))
+            fails, unmet = h1_round_verdict(ratio, ci["high"], thr)
+            if fails:
+                h1.append(("FAIL", None, "H1 r%d %s" % (rnd, "; ".join(fails))))
+            elif unmet:
+                h1.append(("NOT_PROVEN", sorted(unmet),
+                           "H1 r%d tm10 %.4f ciUp %.4f > %.2f"
+                           % (rnd, ratio, ci["high"], thr["h1_ci_upper"])))
             else:
-                h1.append(("PASS", "H1 r%d tm10 %.4f ciUp %.4f" % (rnd, ratio, ci["high"])))
+                h1.append(("PASS", None,
+                           "H1 r%d tm10 %.4f ciUp %.4f (<=%.2f)"
+                           % (rnd, ratio, ci["high"], thr["h1_ci_upper"])))
     gate_results["non_inferiority_h1"] = _simple("non_inferiority_h1", h1) if len(h1) == 2 else \
         {"label": "NOT_PROVEN", "reasons": [NP_INSTRUMENT], "evidence": "H1 legs incomplete"}
 
     w1 = []
     for rnd, arms in sorted(grouped.get("W1.insert|json-pipeline", {}).items()):
         if "C" in arms and "F" in arms:
-            def _plat(legs_):
+            def _timed(legs_, field):
                 vals = []
                 for l in legs_:
                     for r in l.raw:
                         if r.get("phase") == "timed" and "duration_ms" in r:
-                            if "query_ms" not in r:
+                            if field == "platform" and "query_ms" not in r:
                                 raise ValueError("query_ms missing")
-                            vals.append(float(r["duration_ms"]) - float(r["query_ms"]))
+                            vals.append(float(r["duration_ms"]) - float(r["query_ms"])
+                                        if field == "platform" else float(r["duration_ms"]))
                 return vals
+
+            def _per_leg(legs_, field):
+                out = []
+                for l in legs_:
+                    out.append([float(r["duration_ms"]) - float(r["query_ms"])
+                                if field == "platform" else float(r["duration_ms"])
+                                for r in l.raw if r.get("phase") == "timed"
+                                and "duration_ms" in r])
+                return out
             try:
-                pc, pf = _plat(arms["C"]), _plat(arms["F"])
+                pc, pf = _timed(arms["C"], "platform"), _timed(arms["F"], "platform")
             except ValueError:
-                w1.append(("NOT_PROVEN", NP_INSTRUMENT))
+                w1.append(("NOT_PROVEN", [NP_INSTRUMENT], "W1 r%d query_ms missing" % rnd))
                 continue
-            cl = [[float(r["duration_ms"]) - float(r["query_ms"]) for r in l.raw
-                   if r.get("phase") == "timed"] for l in arms["C"]]
-            fl = [[float(r["duration_ms"]) - float(r["query_ms"]) for r in l.raw
-                   if r.get("phase") == "timed"] for l in arms["F"]]
-            ci = cluster_bootstrap_ratio(cl, fl, trimmed_mean)
+            total_c, total_f = _timed(arms["C"], "total"), _timed(arms["F"], "total")
+            if not total_c or not total_f:
+                w1.append(("NOT_PROVEN", [NP_INSTRUMENT], "W1 r%d duration_ms missing" % rnd))
+                continue
+            ci = cluster_bootstrap_ratio(_per_leg(arms["C"], "platform"),
+                                         _per_leg(arms["F"], "platform"), trimmed_mean)
             ratio = trimmed_mean(pf) / trimmed_mean(pc)
-            if ratio > thr["w1_platform_ratio"]:
-                w1.append(("FAIL", "W1 r%d platform ratio %.4f" % (rnd, ratio)))
-            elif ci["high"] > thr["w1_platform_ci_upper"]:
-                w1.append(("NOT_PROVEN", "NP-EFFICACY"))
+            total_ratio = trimmed_mean(total_f) / trimmed_mean(total_c)
+            sum_ratio = sum(total_f) / sum(total_c)
+            fails, unmet = w1_round_verdict(ratio, ci["high"], total_ratio, thr)
+            if fails:
+                w1.append(("FAIL", None, "W1 r%d %s" % (rnd, "; ".join(fails))))
+            elif unmet:
+                w1.append(("NOT_PROVEN", sorted(unmet),
+                           "W1 r%d platform=%.4f ciUp=%.4f (<=%.2f) total=%.4f (<=%.2f)"
+                           % (rnd, ratio, ci["high"], thr["w1_platform_ci_upper"], total_ratio,
+                              thr["w1_total_ratio"])))
             else:
-                w1.append(("PASS", "W1 r%d platform ratio %.4f ciUp %.4f" % (rnd, ratio, ci["high"])))
+                w1.append(("PASS", None,
+                           "W1 r%d platform=%.4f ciUp=%.4f (<=%.2f) total=%.4f (<=%.2f) "
+                           "[sum ratio %.4f]"
+                           % (rnd, ratio, ci["high"], thr["w1_platform_ci_upper"], total_ratio,
+                              thr["w1_total_ratio"], sum_ratio)))
     gate_results["write_w1"] = _simple("write_w1", w1) if len(w1) == 2 else \
         {"label": "NOT_PROVEN", "reasons": [NP_INSTRUMENT], "evidence": "W1 legs incomplete"}
 
@@ -2533,6 +3356,19 @@ def run_r84(src, legs_dir, r83_root):
     data += g5_safety(src, legs)
     data += g6_data(src, legs)
     gate_results, perf_label, lines = evaluate_campaign(src, legs)
+    # delta 10-G1/G2/G6 mapping: a FAILED pre-registration / roster / time-order check means the
+    # evidence chain is untrustworthy => that leg is void => NP-VOID.  NOT_PROVEN G-items stay
+    # NOT_PROVEN (an unevaluable check is not a failure) and never silently upgrade a PASS.
+    blocking = [r.id for r in static + data
+                if r.status == "FAIL" and r.id.split(".")[0] in ("G1", "G2", "G6")]
+    if blocking:
+        if perf_label[0] == "PASS":
+            perf_label = ("NOT_PROVEN", [NP_VOID],
+                          list(perf_label[1]) + ["G-series blocking FAIL: %s" % ",".join(blocking)])
+        elif perf_label[0] == "NOT_PROVEN":
+            perf_label = ("NOT_PROVEN",
+                          [reduce_reasons(set(perf_label[1]) | {NP_VOID}, _priority(src))],
+                          list(perf_label[1]) + ["G-series blocking FAIL: %s" % ",".join(blocking)])
     report["gates"] = gate_results
     report["performance"] = {"label": perf_label[0], "reasons": perf_label[1], "evidence": lines}
     report["merge_allowed"] = (perf_label[0] == "PASS")
@@ -2571,6 +3407,24 @@ def d_retention(retained, thr):
     return "FAIL" if retained < thr["retention_floor"] else "PASS"
 
 
+class _FakeLeg(object):
+    """Minimal Leg stand-in so probes can go through the real statistic/ledger paths."""
+
+    def __init__(self, raw, path=None, leg_id=None, meta=None, raw_path=None):
+        self.raw = raw
+        self.path = path
+        self.leg_id = leg_id
+        self.meta = meta or {}
+        self.raw_path = raw_path
+
+
+def d_tail_rate(thr):
+    """Tail rate of a fixed sample set, computed by arm_latency_metrics itself (N-5)."""
+    legs = [_FakeLeg([{"phase": "timed", "duration_ms": v}
+                      for v in (1.0, 2.0, 3.0, 5.0, 7.0, 9.0)])]
+    return "FAIL" if arm_latency_metrics(legs, thr)["tail_rate"] >= 0.5 else "PASS"
+
+
 MUTATIONS = [
     ("M1", "x1_p95_ceiling", 1.12, lambda t: d_p95(1.11, t), "FAIL", "PASS"),
     ("M2", "x1_throughput_floor", 0.85, lambda t: d_throughput(0.87, t), "FAIL", "PASS"),
@@ -2580,6 +3434,7 @@ MUTATIONS = [
     ("M6", "x1_slow_rate_fail", 1.40, lambda t: d_slow(1.45, 0.001, t), NP_TAIL, "FAIL"),
     ("M7", "soak_decay_floor", 0.80, lambda t: d_soak(0.85, t), "FAIL", "PASS"),
     ("M8", "retention_floor", 0.80, lambda t: d_retention(0.85, t), "FAIL", "PASS"),
+    ("M10", "b1_tail_absolute_ms", 10.0, d_tail_rate, "FAIL", "PASS"),
 ]
 
 
@@ -2622,6 +3477,261 @@ def self_check_mutation(src, r83):
         out.append(bad("M9", "A03 anti-self-证 failed: clean=%r mutated=%r vacuous=%r"
                        % (clean, mutated, vacuous)))
     return out
+
+
+# --------------------------------------------------------------------------------------
+# --threshold-liveness: every threshold a gate actually reads must flip that gate when the
+# pin changes.  This is the structural antidote to B-1/B-2 ("the value was pinned but never
+# read"): a threshold that no probe can flip is either dead or not wired, and both are FAIL.
+# --------------------------------------------------------------------------------------
+def _x1_st(**kw):
+    base = {"R": 1.0, "R_ci_lo": 0.9, "p95_ratio": 1.0, "p95_ci_up": 1.0,
+            "p50_ratio": 1.0, "p50_ci_up": 1.0, "slow_ratio": 1.0, "fisher_p": 0.5}
+    base.update(kw)
+    return base
+
+
+def _b1_rec(**kw):
+    base = {"tm10_ratio": 1.0, "tm10_ci_up": 1.0, "p50_ratio": 1.0, "p50_ci_up": 1.0,
+            "p75_ratio": 1.0, "tail_pp": 0.0, "tail_fisher_p": 0.99}
+    base.update(kw)
+    return base
+
+
+def _f1_rec(**kw):
+    base = {"tm10_ratio": 1.0, "tm10_ci_up": 1.0}
+    base.update(kw)
+    return base
+
+
+def _label(fails, unmet):
+    if fails:
+        return "FAIL"
+    if unmet:
+        return "NOT_PROVEN"
+    return "PASS"
+
+
+def _soak_decays(**kw):
+    d = {"C": {"E1": 1.0, "E2": 1.0, "E3": 1.0}, "F": {"E1": 1.0, "E2": 1.0, "E3": 1.0}}
+    for arm, vals in kw.items():
+        d[arm].update(vals)
+    return d
+
+
+def _b1_plan_ok(src, thr):
+    """G2.3: the two B1 pins must equal the frozen rule_b1 values."""
+    rb = src.perf["gates"]["non_inferiority_latency"]["rule_b1"]
+    good = (thr["b1_legs_per_arm_per_round"] == rb["legs_per_arm_per_round"]
+            and thr["b1_samples_per_leg"] == rb["timed_samples_per_leg"])
+    return "PASS" if good else "FAIL"
+
+
+def _x1s_samples_ok(src, thr):
+    """G2.6: the four X1S sample pins must equal the frozen scenario values."""
+    d = src.derived["x1s"]
+    good = (thr["x1s_records_per_leg"] == d["records_per_leg"]
+            and thr["x1s_timed_requests_per_leg"] == d["timed_requests_per_leg"]
+            and thr["x1s_timed_blocks_per_leg"] == d["timed_blocks_per_leg"]
+            and thr["x1s_clients"] == d["clients"])
+    return "PASS" if good else "FAIL"
+
+
+def _x1s_pin_check(src, thr):
+    return "PASS" if x1s_pin_ok(src, thr)[0] else "FAIL"
+
+
+def _liveness_specs(src):
+    """(threshold, check id it drives, probe(thr) -> label, mutated value, want_before, want_after)."""
+    return [
+        # --- concurrency_x1 (X1-P*/X1-F*) -------------------------------------------
+        ("x1_throughput_floor", "concurrency_x1/X1-F1",
+         lambda t: _label(*x1_round_verdict(_x1_st(R=0.87), t)), 0.85, "FAIL", "PASS"),
+        ("x1_ci_lower", "concurrency_x1/X1-P2",
+         lambda t: _label(*x1_round_verdict(_x1_st(R_ci_lo=0.85), t)), 0.90, "PASS", "NOT_PROVEN"),
+        ("x1_p95_ceiling", "concurrency_x1/X1-F2",
+         lambda t: _label(*x1_round_verdict(_x1_st(p95_ratio=1.11), t)), 1.12, "FAIL", "PASS"),
+        ("x1_p95_ci_upper", "concurrency_x1/X1-P4",
+         lambda t: _label(*x1_round_verdict(_x1_st(p95_ci_up=1.30), t)), 1.25, "PASS", "NOT_PROVEN"),
+        ("x1_p50_ceiling", "concurrency_x1/X1-F4",
+         lambda t: _label(*x1_round_verdict(_x1_st(p50_ratio=1.11), t)), 1.12, "FAIL", "PASS"),
+        ("x1_p50_ci_upper", "concurrency_x1/X1-P6",
+         lambda t: _label(*x1_round_verdict(_x1_st(p50_ci_up=1.15), t)), 1.10, "PASS", "NOT_PROVEN"),
+        ("x1_slow_rate_ratio", "concurrency_x1/X1-P7",
+         lambda t: _label(*x1_round_verdict(_x1_st(slow_ratio=1.25), t)), 1.30, "NOT_PROVEN", "PASS"),
+        ("x1_slow_rate_fail", "concurrency_x1/X1-F5",
+         lambda t: _label(*x1_round_verdict(_x1_st(slow_ratio=1.45, fisher_p=0.005), t)),
+         1.40, "NOT_PROVEN", "FAIL"),
+        ("x1_slow_rate_alpha", "concurrency_x1/X1-F5",
+         lambda t: _label(*x1_round_verdict(_x1_st(slow_ratio=1.60, fisher_p=0.02), t)),
+         0.05, "NOT_PROVEN", "FAIL"),
+        # --- soak ------------------------------------------------------------------
+        ("soak_decay_floor", "soak/E1-E3",
+         lambda t: _label(soak_round_verdict(_soak_decays(F={"E1": 0.85}), 1.0, t), ()),
+         0.80, "FAIL", "PASS"),
+        ("soak_fc_floor", "soak/R_round",
+         lambda t: _label(soak_round_verdict(_soak_decays(), 0.85, t), ()),
+         0.80, "FAIL", "PASS"),
+        # --- B1 (rule_b1) ----------------------------------------------------------
+        ("b1_tm10_ceiling", "non_inferiority_latency/B1-F1",
+         lambda t: _label(*b1_round_verdict(_b1_rec(tm10_ratio=1.12), t)), 1.15, "FAIL", "PASS"),
+        ("b1_ci_upper", "non_inferiority_latency/B1-NP-EFFICACY",
+         lambda t: _label(*b1_round_verdict(_b1_rec(tm10_ci_up=1.25), t)), 1.30, "NOT_PROVEN", "PASS"),
+        ("b1_p50_ceiling", "non_inferiority_latency/B1-F2",
+         lambda t: _label(*b1_round_verdict(_b1_rec(p50_ratio=1.12), t)), 1.15, "FAIL", "PASS"),
+        ("b1_p50_ci_upper", "non_inferiority_latency/B1-P6",
+         lambda t: _label(*b1_round_verdict(_b1_rec(p50_ci_up=1.25), t)), 1.30, "NOT_PROVEN", "PASS"),
+        ("b1_p75_ceiling", "non_inferiority_latency/B1-F3",
+         lambda t: _label(*b1_round_verdict(_b1_rec(p75_ratio=1.12), t)), 1.15, "FAIL", "PASS"),
+        ("b1_tail_delta_pp", "non_inferiority_latency/B1-NP-TAIL",
+         lambda t: _label(*b1_round_verdict(_b1_rec(tail_pp=6.0, tail_fisher_p=0.5), t)),
+         7.0, "NOT_PROVEN", "PASS"),
+        ("b1_tail_alpha", "non_inferiority_latency/B1-F4",
+         lambda t: _label(*b1_round_verdict(_b1_rec(tail_pp=6.0, tail_fisher_p=0.02), t)),
+         0.01, "FAIL", "NOT_PROVEN"),
+        ("b1_tail_absolute_ms", "non_inferiority_latency/B1-tail-rate", d_tail_rate,
+         10.0, "FAIL", "PASS"),
+        # --- F1 / L1 (rule_f1_l1) --------------------------------------------------
+        ("f1_l1_tm_ratio", "non_inferiority_latency/F1-L1-tm10",
+         lambda t: _label(*f1_l1_round_verdict(_f1_rec(tm10_ratio=1.12), t)), 1.15, "FAIL", "PASS"),
+        ("f1_l1_ci_upper", "non_inferiority_latency/F1-L1-ciUp",
+         lambda t: _label(*f1_l1_round_verdict(_f1_rec(tm10_ci_up=1.25), t)),
+         1.30, "NOT_PROVEN", "PASS"),
+        # --- H1 --------------------------------------------------------------------
+        ("h1_tm_ratio", "non_inferiority_h1/tm10",
+         lambda t: _label(*h1_round_verdict(1.12, 1.0, t)), 1.15, "FAIL", "PASS"),
+        ("h1_ci_upper", "non_inferiority_h1/ciUp",
+         lambda t: _label(*h1_round_verdict(1.0, 1.30, t)), 1.35, "NOT_PROVEN", "PASS"),
+        # --- W1 --------------------------------------------------------------------
+        ("w1_platform_ratio", "write_w1/platform",
+         lambda t: _label(*w1_round_verdict(1.12, 1.0, 1.0, t)), 1.15, "FAIL", "PASS"),
+        ("w1_platform_ci_upper", "write_w1/platform-ci",
+         lambda t: _label(*w1_round_verdict(1.0, 1.35, 1.0, t)), 1.40, "NOT_PROVEN", "PASS"),
+        ("w1_total_ratio", "write_w1/total",
+         lambda t: _label(*w1_round_verdict(1.0, 1.0, 1.18, t)), 1.20, "FAIL", "PASS"),
+        # --- retention -------------------------------------------------------------
+        ("retention_floor", "retention/floor",
+         lambda t: "PASS" if retention_ok({"A": 10.0, "C": 8.0, "F": 8.15}, t)[0] == "PASS"
+         else "FAIL", 0.95, "PASS", "FAIL"),
+        ("retention_band", "retention/band",
+         lambda t: "PASS" if retention_ok({"A": 10.0, "C": 8.0, "F": 8.15}, t)[0] == "PASS"
+         else "FAIL", 0.05, "PASS", "FAIL"),
+        # --- Gate 0-X1 -------------------------------------------------------------
+        ("gate0_repeat", "concurrency_x1+soak/NP-INSTRUMENT",
+         lambda t: "PASS" if not gate0_bounds(0.20, [0.1, 0.1], 1.2, 1.5, 8, 0, 8, t) else "FAIL",
+         0.30, "FAIL", "PASS"),
+        ("gate0_stall", "concurrency_x1+soak/NP-INSTRUMENT",
+         lambda t: "PASS" if not gate0_bounds(None, [0.36, 0.10], 1.2, 1.5, 8, 0, 8, t) else "FAIL",
+         0.40, "FAIL", "PASS"),
+        ("gate0_idle_gap_max_seconds", "concurrency_x1+soak/NP-INSTRUMENT",
+         lambda t: "PASS" if not gate0_bounds(None, [0.1, 0.1], 6.0, 1.5, 8, 0, 8, t) else "FAIL",
+         7.0, "FAIL", "PASS"),
+        # --- sample-size pins (static gates) ---------------------------------------
+        ("b1_legs_per_arm_per_round", "G2.3",
+         lambda t: _b1_plan_ok(src, t), 3, "PASS", "FAIL"),
+        ("b1_samples_per_leg", "G2.3",
+         lambda t: _b1_plan_ok(src, t), 61, "PASS", "FAIL"),
+        ("x1s_legs_per_arm_per_round", "G2.14",
+         lambda t: _x1s_pin_check(src, t), 3, "PASS", "FAIL"),
+        ("x1s_records_per_leg", "G2.6",
+         lambda t: _x1s_samples_ok(src, t), 3999, "PASS", "FAIL"),
+        ("x1s_timed_requests_per_leg", "G2.6",
+         lambda t: _x1s_samples_ok(src, t), 3199, "PASS", "FAIL"),
+        ("x1s_timed_blocks_per_leg", "G2.6",
+         lambda t: _x1s_samples_ok(src, t), 15, "PASS", "FAIL"),
+        ("x1s_clients", "G2.6",
+         lambda t: _x1s_samples_ok(src, t), 7, "PASS", "FAIL"),
+    ]
+
+
+# thresholds that the frozen text declares explicitly redundant or that are superseded.
+LIVENESS_EXEMPT = {
+    "x1_p95_hard_fail": "criteria concurrency_x1.p95_clause.hard_fail_redundant: '>1.30 also FAIL, "
+                        "implied by 1.10' -- no separate clause reads it",
+    "b1_p50_hard_fail": "criteria rule_b1.FAIL_cond.B1-F5: 'explicitly redundant, implied by B1-F2'",
+}
+
+
+def threshold_liveness(src):
+    """Mutate each gate threshold and require the driven decision to flip. Returns (rows, matrix)."""
+    rows, matrix = [], []
+    used = set()
+    for i, (name, check_id, probe, new_value, want_before, want_after) in enumerate(
+            _liveness_specs(src), 1):
+        used.add(name)
+        if name not in src.thr:
+            rows.append(Res("L%02d" % i, "FAIL", "%s: pin absent from thresholds.json" % name))
+            matrix.append((name, check_id, "ABSENT", "-"))
+            continue
+        before = probe(src.thr)
+        mutated = dict(src.thr)
+        mutated[name] = new_value
+        after = probe(mutated)
+        good = before == want_before and after == want_after and before != after
+        rows.append(Res("L%02d" % i, "PASS" if good else "FAIL",
+                        "%s %s -> %s flips %s -> %s (%s)"
+                        % (name, src.thr[name], new_value, before, after, check_id)))
+        matrix.append((name, check_id, before, after))
+    missing = [n for n in src.thr if n not in used and n not in LIVENESS_EXEMPT]
+    if missing:
+        rows.append(bad("L99", "%d threshold(s) not exercised by any liveness probe: %s"
+                        % (len(missing), missing)))
+    else:
+        rows.append(ok("L99", "every one of the %d thresholds either flips a fixed decision or is "
+                              "declared redundant by the frozen text (%d exempt)"
+                       % (len(src.thr), len(LIVENESS_EXEMPT))))
+    return rows, matrix
+
+
+# --------------------------------------------------------------------------------------
+# What this checker deliberately does NOT evaluate.  Printed with every campaign run and
+# carried in the JSON report so a missing check can never be mistaken for a passing one.
+# --------------------------------------------------------------------------------------
+UNIMPLEMENTED = [
+    {"id": "U-1", "item": "rule_7 anchor immutability: git cat-file -p <freeze_commit>:<path> "
+                          "of the 5 content files (criteria.json / thresholds.json / protocol.md / "
+                          "gate0.md / adversarial.md) vs freeze.txt",
+     "reason": "this evidence dir ships criteria.json + freeze.json, not protocol.md / gate0.md / "
+               "adversarial.md, and carries no freeze.txt; G1.1/G1.9 hash the files that do exist",
+     "needs": "freeze.txt plus the three missing normative files at the freeze commit"},
+    {"id": "U-2", "item": "freeze.json merged_criteria.canonical_sha256 (946d5e31...)",
+     "reason": "the recorded canonical sha256 is NOT the sha256 of criteria.json nor of its declared "
+               "json.dumps(indent=2, ensure_ascii=False)+LF round-trip (that is 424aded1...); an "
+               "unverifiable pin must not be enforced silently, so it is disclosed instead",
+     "needs": "the canonical bytes that produced the recorded value, or a corrected freeze.json"},
+    {"id": "U-3", "item": "G8 report front page: round-r84-verdict.md ceiling block + per-gate "
+                          "ceiling_refs",
+     "reason": "the campaign report does not exist during construction; parsing it would need the "
+               "frozen BEGIN/END markers and the CC-1..CC-6 normalization",
+     "needs": "round-r84-verdict.md"},
+    {"id": "U-4", "item": "concurrency_x1 merged consistency assertions X1-M1/M2/M3 (phase C C4)",
+     "reason": "phase_c accepts merged_ok but no merged 8-leg statistic is computed; the frozen "
+               "note says it does not change the verdict set, only exposes aggregation errors",
+     "needs": "8-leg pooled throughput/CI (implementable from the same legs; not wired yet)"},
+    {"id": "U-5", "item": "owner_rulings identity (FO-rulings.md / frozen-facts docs)",
+     "reason": "both documents live outside the repository; only their sha256/lines are pinned",
+     "needs": "the two ruling documents"},
+    {"id": "U-6", "item": "X1-F7 per-leg summary cross-check inside the gate",
+     "reason": "audit-chain continuity is checked globally by G5.2 and per-leg sample counts by "
+               "G2.10, but the gate itself does not re-derive X1-F7",
+     "needs": "a per-leg summary/raw cross-check specification"},
+    {"id": "U-7", "item": "legacy G7 data-source disclosure ('copy legs into the run dir first, "
+                          "record legacy_data_source = <commit>:<path>')",
+     "reason": "legacy mode reads the R83 worktree legs in place; the pinned numbers are reproduced "
+               "but the copy-then-record step of delta 10-G7 is not performed",
+     "needs": "a run-directory copy step and the R83 legs commit"},
+]
+
+
+def unimplemented_rows():
+    return [dict(u) for u in UNIMPLEMENTED]
+
+
+def print_unimplemented(stream=sys.stdout):
+    print("-- unimplemented (registered, never silently missing) --")
+    for u in UNIMPLEMENTED:
+        print("UNIMPL    %-4s %s || reason: %s || needs: %s"
+              % (u["id"], u["item"], u["reason"], u["needs"]))
 
 
 # --------------------------------------------------------------------------------------
@@ -2772,6 +3882,208 @@ def self_test(src, r83):
                         plan["B1.batch-20|json-pipeline"]["order_len"],
                         plan["SOAK.c8|json-pipeline"]["legs"],
                         sum(v["legs"] for v in plan.values())))
+
+    # T13: 0/0 slow rate -- the best possible tail result must not raise (N-7)
+    zero_ratio, zero_note = slow_rate_ratio(0, 3200, 0, 3200)
+    inf_ratio, inf_note = slow_rate_ratio(0, 3200, 5, 3200)
+    st_zero = _x1_st(slow_ratio=zero_ratio)
+    st_zero_eval = _label(*x1_round_verdict(st_zero, thr))
+    raised = False
+    try:
+        slow_rate_ratio(0, 0, 0, 0)
+    except ValueError:
+        raised = True
+    check("T13", zero_ratio == 1.0 and "0/0" in zero_note and inf_ratio == float("inf")
+          and "inf" in inf_note and st_zero_eval == "PASS" and raised,
+          "slow rate 0/0 => %.1f (%s); C=0 & F>0 => %s; zero-slow round verdict %s; empty arm "
+          "raises instead of guessing" % (zero_ratio, zero_note, inf_ratio, st_zero_eval))
+
+    # T14: F1/L1 rule has TWO halves -- point estimate and CI upper (B-1)
+    f_ok = _label(*f1_l1_round_verdict(_f1_rec(tm10_ratio=1.05, tm10_ci_up=1.05), thr))
+    f_ci = _label(*f1_l1_round_verdict(_f1_rec(tm10_ratio=1.05, tm10_ci_up=5.25), thr))
+    f_pt = _label(*f1_l1_round_verdict(_f1_rec(tm10_ratio=1.12, tm10_ci_up=1.05), thr))
+    check("T14", (f_ok, f_ci, f_pt) == ("PASS", "NOT_PROVEN", "FAIL"),
+          "rule_f1_l1: tm10=1.05 & ciUp=1.05 => %s; ciUp=5.25 => %s(NP-EFFICACY); tm10=1.12 => %s"
+          % (f_ok, f_ci, f_pt))
+
+    # T14b: B1 keeps its own tm10 CI, p50 CI and tail band separate
+    b_ok = _label(*b1_round_verdict(_b1_rec(), thr))
+    b_p50ci = _label(*b1_round_verdict(_b1_rec(p50_ci_up=1.25), thr))
+    b_tm10ci = _label(*b1_round_verdict(_b1_rec(tm10_ci_up=1.25), thr))
+    b_tail = _label(*b1_round_verdict(_b1_rec(tail_pp=5.0, tail_fisher_p=0.5), thr))
+    check("T14b", (b_ok, b_p50ci, b_tm10ci, b_tail) == ("PASS", "NOT_PROVEN", "NOT_PROVEN",
+                                                       "NOT_PROVEN")
+          and b1_round_verdict(_b1_rec(p50_ci_up=1.25), thr)[1] == {NP_EFFICACY},
+          "rule_b1 halves: clean=%s, p50 ciUp 1.25=%s, tm10 ciUp 1.25=%s, tail +5pp p=.5=%s"
+          % (b_ok, b_p50ci, b_tm10ci, b_tail))
+
+    # T15: write_w1 total-duration clause (B-2): the platform half alone is not enough
+    w_ok = _label(*w1_round_verdict(1.00, 1.05, 1.00, thr))
+    w_total = _label(*w1_round_verdict(1.00, 1.05, 2.00, thr))
+    w_ci = _label(*w1_round_verdict(1.00, 1.35, 1.00, thr))
+    check("T15", (w_ok, w_total, w_ci) == ("PASS", "FAIL", "NOT_PROVEN")
+          and any("total" in f for f in w1_round_verdict(1.0, 1.05, 2.0, thr)[0]),
+          "write_w1: platform 1.00/total 1.00 => %s; platform 1.00/total 2.00 => %s; platform "
+          "ciUp 1.35 => %s" % (w_ok, w_total, w_ci))
+
+    # T16: Gate 0-X1 is decided by the three numbers, not by the directory's existence (N-6)
+    tmp = tempfile.mkdtemp(prefix="r84-gate0-", dir="/private/tmp")
+    try:
+        good_blocks = [{"block": b, "requests": 200, "wall_ms": 1000.0, "warmup": b < 4}
+                       for b in range(20)]
+        good_summary = {"blocks": good_blocks, "warmup_blocks": 4, "concurrency": 8,
+                        "block_gap_seconds": 1.2, "initial_refill_seconds": 1.5,
+                        "calibration": {"requests": 8, "failures": 0}}
+        good_raw = [{"block": b, "offset": i, "worker": i % 8, "duration_ns": 1000, "status": 200}
+                    for b in range(20) for i in range(200)]
+        for name in ("run1", "run2"):
+            d = os.path.join(tmp, "_gate0-x1-" + name)
+            os.makedirs(d)
+            write_json_file(os.path.join(d, "summary.json"), good_summary)
+            with open(os.path.join(d, "raw.jsonl"), "w", encoding="utf-8") as f:
+                for r in good_raw:
+                    f.write(json.dumps(r) + "\n")
+        ok_limited, ok_why, ok_detail = gate0_x1(src, tmp)
+        slow_summary = dict(good_summary)
+        slow_summary["blocks"] = [dict(b) for b in good_blocks]
+        slow_raw = [dict(r) for r in good_raw]
+        for i, r in enumerate(slow_raw):                 # 40% of timed rows become slow
+            if i % 5 < 2:
+                r["duration_ns"] = 1_000_000
+        d2 = os.path.join(tmp, "_gate0-x1-run2")
+        write_json_file(os.path.join(d2, "summary.json"), slow_summary)
+        with open(os.path.join(d2, "raw.jsonl"), "w", encoding="utf-8") as f:
+            for r in slow_raw:
+                f.write(json.dumps(r) + "\n")
+        bad_limited, bad_why, _ = gate0_x1(src, tmp)
+        gap_summary = dict(good_summary)
+        gap_summary["block_gap_seconds"] = 6.0
+        write_json_file(os.path.join(d2, "summary.json"), gap_summary)
+        gap_limited, gap_why, _ = gate0_x1(src, tmp)
+    finally:
+        _rmtree(tmp)
+    check("T16", ok_limited is False and bad_limited is True and "slow_rate" in bad_why
+          and gap_limited is True and "block_gap_seconds" in gap_why,
+          "Gate 0-X1 numeric: good runs => not limited; slow_rate 0.40 => limited (%s); "
+          "block_gap 6.0s => limited (%s)" % (bad_why[:60], gap_why[:60]))
+
+    # T17: every gate threshold is live (the structural antidote to B-1/B-2)
+    live_rows, live_matrix = threshold_liveness(src)
+    check("T17", all(r.status == "PASS" for r in live_rows) and len(live_matrix) >= 30,
+          "threshold liveness: %d thresholds each flip a fixed decision (0 no-flip), %d exempt"
+          % (len(live_matrix), len(LIVENESS_EXEMPT)))
+
+    # T18: the unimplemented registry is complete and non-silent
+    reg = unimplemented_rows()
+    check("T18", len(reg) >= 6 and all(u.get("id") and u.get("item") and u.get("reason")
+                                       and u.get("needs") for u in reg)
+          and len({u["id"] for u in reg}) == len(reg)
+          and any(u["id"] == "U-3" for u in reg),
+          "unimplemented registry: %d entries, each with item/reason/needs and a unique id"
+          % len(reg))
+
+    # T19: per-arm leg counts catch the arm-reassignment injection (N-3)
+    class _L(object):
+        def __init__(self, key, rnd, arm, lid):
+            self.key, self.round, self.arm, self.leg_id = key, rnd, arm, lid
+
+    base = [_L("L1.list-20|json-pipeline", r, a, "%s-%s-%d" % (a, r, i))
+            for r in (1, 2) for a in ("C", "F") for i in range(2)]
+    l1_plan = {"L1.list-20|json-pipeline": plan["L1.list-20|json-pipeline"]}
+    clean_bad = g2_cell_violations(l1_plan, base)
+    moved = [_L("L1.list-20|json-pipeline", r, ("A" if (r == 1 and a == "C" and i == 0) else a),
+                "%s-%s-%d" % (a, r, i)) for r in (1, 2) for a in ("C", "F") for i in range(2)]
+    moved_bad = g2_cell_violations(l1_plan, moved)
+    check("T19", clean_bad == [] and any("arm A" in b or "illegal arm" in b for b in moved_bad),
+          "G2.12 per-(scenario,round,arm) counts: clean fixture has 0 violations; moving one L1 "
+          "C leg to arm A produces %d (%s)" % (len(moved_bad), moved_bad[:1]))
+
+    # T20: frozen-file pins are enforced (N-1) -- tamper a copy, never the real artefact
+    tmp2 = tempfile.mkdtemp(prefix="r84-pins-", dir="/private/tmp")
+    try:
+        for name in (src.pins.get("frozen_files") or {}):
+            srcp = os.path.join(os.path.dirname(os.path.abspath(src.criteria_path)), name)
+            if os.path.isfile(srcp):
+                with open(srcp, "rb") as fr, open(os.path.join(tmp2, name), "wb") as fw:
+                    fw.write(fr.read())
+        clean_bad, clean_ok = verify_frozen_files(src.pins, tmp2)
+        victim = "v6-changelog-corrigendum.md"
+        with open(os.path.join(tmp2, victim), "ab") as f:
+            f.write(b"\n")
+        tampered_bad, _ = verify_frozen_files(src.pins, tmp2)
+    finally:
+        _rmtree(tmp2)
+    check("T20", clean_bad == [] and len(clean_ok) == len(src.pins["frozen_files"])
+          and len(tampered_bad) == 1 and victim in tampered_bad[0],
+          "frozen_files pin: %d copies match; appending one byte to %s is caught (%s)"
+          % (len(clean_ok), victim, tampered_bad[0][:48]))
+
+    # T21: the git half of G6 (LEDGER commit window / rule_8 / ancestry / tag) on a real repo
+    if not shutil.which("git"):
+        check("T21", True, "git not installed => the G6 git half cannot be self-tested here "
+                           "(it stays NP-INSTRUMENT in campaign mode)")
+    else:
+        tmp3 = tempfile.mkdtemp(prefix="r84-git-", dir="/private/tmp")
+        try:
+            repo = os.path.join(tmp3, "repo")
+            legs = os.path.join(repo, "legs")
+            os.makedirs(legs)
+            env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+            _git(["init", "-q"], repo)
+            _git(["-c", "user.name=r84", "-c", "user.email=r84@example.invalid",
+                  "commit", "-q", "--allow-empty", "-m", "freeze"], repo)
+            rc, freeze_sha, _ = _git(["rev-parse", "HEAD"], repo)
+            freeze_sha = freeze_sha.strip()
+            rows, fake_legs = [], []
+            # leg ids in the rule_8 message must match the frozen grammar ([a-z0-9-]+)
+            spec = [("l1-json-r1-1-c", "L1.list-20", "C", 1, "2026-11-09T16:00:00Z",
+                     "2026-11-09T16:00:01Z", "2026-11-09T16:00:02Z"),
+                    ("l1-json-r1-2-c", "L1.list-20", "C", 2, "2026-11-09T16:00:10Z",
+                     "2026-11-09T16:00:11Z", "2026-11-09T16:00:12Z")]
+            for lid, scen, arm, idx, start, end, ctime in spec:
+                p = os.path.join(legs, lid)
+                os.makedirs(p)
+                with open(os.path.join(p, "raw.jsonl"), "w", encoding="utf-8") as f:
+                    f.write(json.dumps({"phase": "timed", "duration_ms": 1.0}) + "\n")
+                meta = {"scenario": scen, "arm": arm, "round": 1, "leg_index": idx,
+                        "criteria_commit": freeze_sha, "freeze_tag_object": "absent"}
+                write_json_file(os.path.join(p, "meta.json"), meta)
+                digest = sha256_file(os.path.join(p, "raw.jsonl"))
+                rows.append({"leg_id": lid, "start_utc": start, "end_utc": end,
+                             "raw_sha256": digest, "soak_raw_sha256": None})
+                msg = ("r84-leg: leg_id=%s scenario=%s arm=%s round=1 index=%d "
+                       "criteria_sha16=424aded18d4dfd82 freeze=%s" % (lid, scen, arm, idx,
+                                                                      freeze_sha))
+                genv = dict(env, GIT_AUTHOR_DATE=ctime, GIT_COMMITTER_DATE=ctime)
+                _git(["add", "-A"], repo)
+                subprocess.run(["git", "-c", "user.name=r84", "-c", "user.email=r84@example.invalid",
+                                "commit", "-q", "-m", msg], cwd=repo, env=genv,
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=GIT_TIMEOUT)
+                fake_legs.append(_FakeLeg([], path=p, leg_id=lid, meta=meta,
+                                          raw_path=os.path.join(p, "raw.jsonl")))
+            write_lines(os.path.join(legs, "LEDGER.jsonl"), rows)
+            cenv = dict(env, GIT_AUTHOR_DATE="2026-11-09T16:00:20Z",
+                        GIT_COMMITTER_DATE="2026-11-09T16:00:20Z")
+            _git(["add", "-A"], repo)
+            subprocess.run(["git", "-c", "user.name=r84", "-c", "user.email=r84@example.invalid",
+                            "commit", "-q", "-m",
+                            "r84-campaign: criteria_sha16=424aded18d4dfd82 freeze=%s legs=2"
+                            % freeze_sha], cwd=repo, env=cenv, stdout=subprocess.PIPE,
+                           stderr=subprocess.PIPE, timeout=GIT_TIMEOUT)
+            res = {r.id: r for r in g6_ledger_and_git(src, fake_legs, legs)}
+            good = all(res[k].status == "PASS" for k in ("G6.8", "G6.9", "G6.10", "G6.11",
+                                                         "G6.12", "G6.13"))
+            # negative: move leg 1's commit outside its window and re-check the window only
+            rows[0]["end_utc"] = "2026-11-09T16:30:00Z"   # after its own commit => empty window
+            write_lines(os.path.join(legs, "LEDGER.jsonl"), rows)
+            res2 = {r.id: r for r in g6_ledger_and_git(src, fake_legs, legs)}
+            check("T21", good and res2["G6.10"].status == "FAIL",
+                  "G6 git half on a real repo: %s | window injection => G6.10 %s"
+                  % (", ".join("%s=%s" % (k, res[k].status)
+                               for k in ("G6.8", "G6.9", "G6.10", "G6.11", "G6.12", "G6.13")),
+                     res2["G6.10"].status))
+        finally:
+            _rmtree(tmp3)
     return out
 
 
@@ -2887,6 +4199,12 @@ def _write_json_out(path, payload):
     if not real.startswith("/private/tmp/"):
         raise SystemExit("--json-out must point inside /private/tmp (read-only elsewhere); "
                          "refused: %s" % path)
+    if real == os.path.realpath(DEFAULT_DIR) or \
+            real.startswith(os.path.realpath(DEFAULT_DIR) + os.sep):
+        # this worktree itself may live under /private/tmp; never write next to the frozen
+        # artefacts (a --json-out there would look like a delivered result file)
+        raise SystemExit("--json-out must not point inside the evidence directory %s; refused: %s"
+                         % (DEFAULT_DIR, path))
     os.makedirs(os.path.dirname(real), exist_ok=True)
     with open(real, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2, sort_keys=True)
@@ -2911,7 +4229,9 @@ def main(argv=None):
     ap.add_argument("--self-test", action="store_true", help="run synthetic-fixture self tests")
     ap.add_argument("--crosscheck", action="store_true", help="compare with second_impl.py")
     ap.add_argument("--self-check-mutation", action="store_true",
-                    help="8 threshold mutations + the A03 root mutation must each flip a verdict")
+                    help="9 threshold mutations + the A03 root mutation must each flip a verdict")
+    ap.add_argument("--threshold-liveness", action="store_true",
+                    help="mutate every gate threshold and require the driven decision to flip")
     ap.add_argument("--json-out", default=None, help="machine-readable output (only inside /private/tmp)")
     ap.add_argument("--quiet", action="store_true", help="suppress the banner")
     args = ap.parse_args(argv)
@@ -2965,10 +4285,16 @@ def main(argv=None):
                                         "verdict": leg.get("verdict")})
         if drift:
             return EXIT_DRIFT
+        not_proven = [r.id for r in res if r.status == "NOT_PROVEN"]
+        if not_proven:
+            # a leg/source that cannot be replayed is NOT a pass: same contract as NO_LEGS
+            print("STATUS: NOT_PROVEN(NP-NOT-RUN) -- %d unpinnable item(s): %s"
+                  % (len(not_proven), ", ".join(not_proven)))
+            return EXIT_FAIL
         return EXIT_OK if leg.get("verdict") == "FAIL" else EXIT_FAIL
 
-    # ---- self-test / mutation / crosscheck ------------------------------------------
-    if args.self_test or args.self_check_mutation or args.crosscheck:
+    # ---- self-test / mutation / crosscheck / liveness --------------------------------
+    if args.self_test or args.self_check_mutation or args.crosscheck or args.threshold_liveness:
         code = EXIT_OK
         all_res = []
         if args.self_test:
@@ -2977,9 +4303,20 @@ def main(argv=None):
             _emit(res)
             all_res += res
         if args.self_check_mutation:
-            print("-- self-check-mutation (8 threshold mutations + A03 root mutation) --")
+            print("-- self-check-mutation (9 threshold mutations + A03 root mutation) --")
             res = self_check_mutation(src, r83)
             _emit(res)
+            all_res += res
+        if args.threshold_liveness:
+            print("-- threshold-liveness (each gate threshold must flip its own decision) --")
+            res, matrix = threshold_liveness(src)
+            _emit(res)
+            print("-- threshold -> check -> before -> after --")
+            for name, check_id, before, after in matrix:
+                print("    %-30s %-38s %-12s -> %s%s"
+                      % (name, check_id, before, after, "" if before != after else "  (NO FLIP)"))
+            for name, why in sorted(LIVENESS_EXEMPT.items()):
+                print("    %-30s %-38s EXEMPT: %s" % (name, "-", why))
             all_res += res
         if args.crosscheck:
             print("-- crosscheck vs second_impl.py --")
@@ -2989,7 +4326,8 @@ def main(argv=None):
         status = worst(all_res)
         print("VERDICT: %s" % ("PASS" if status == "PASS" else status))
         _write_json_out(args.json_out, {"mode": "self", "checks": [r.as_dict() for r in all_res],
-                                        "verdict": status})
+                                        "verdict": status,
+                                        "unimplemented": unimplemented_rows()})
         return EXIT_OK if status == "PASS" else EXIT_FAIL
 
     # ---- r84 legs mode --------------------------------------------------------------
@@ -3018,6 +4356,8 @@ def main(argv=None):
         verdict = label if not reasons else "%s(%s)" % (label, ",".join(reasons))
         print("VERDICT: %s" % verdict)
         print("MERGE_ALLOWED: %s" % ("true" if report["merge_allowed"] else "false"))
+        print_unimplemented()
+        report["unimplemented"] = unimplemented_rows()
         _write_json_out(args.json_out, report)
         statuses = [r.status for r in static + data]
         if "ERROR" in statuses:
