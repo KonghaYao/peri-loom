@@ -180,9 +180,9 @@
       "bytes": 6097
     },
     "scripts/make_rev12_freeze.py": {
-      "sha256": "f5ecd5091308f3449813c3139e922789a142741264c17404a39fdf5340707038",
-      "lines": 687,
-      "bytes": 33287
+      "sha256": "3ac92a3258c54c1d799b9c3e8c4d7dc6527dd5eddffe8a1dfeaab87f8ec784bd",
+      "lines": 719,
+      "bytes": 34913
     },
     "scripts/selfcheck.py": {
       "sha256": "3f14904e64af3405ee50268b81f362ab07d198ca14249790ebff9447da15be0b",

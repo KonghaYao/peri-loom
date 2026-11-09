@@ -573,6 +573,34 @@ def build_freeze(args, pins):
     return doc
 
 
+def stage_package(args):
+    """Write the three identity files before the package commit exists.
+
+    ``package_commit`` is the literal ``PENDING`` here; ``--stage finalize`` rewrites it with
+    the real package commit and recomputes the manifest.  The package commit therefore already
+    carries the three paths, and the finalize commit changes exactly the same three.
+    """
+    if not re.fullmatch(r"[0-9a-f]{40}", args.content_commit or ""):
+        raise SystemExit("--content-commit must be the 40-hex content commit")
+    rc, _out, err = git("cat-file", "-e", args.content_commit + "^{commit}")
+    if rc != 0:
+        raise SystemExit("content commit does not exist: %s" % err)
+    pins = json.load(open(os.path.join(ROOT, "checks/check-pins.json"), encoding="utf-8"))
+    if pins.get("epoch") != EPOCH or pins.get("revision") != REVISION:
+        raise SystemExit("check-pins.json is not staged for %s/%d" % (EPOCH, REVISION))
+    doc = build_freeze(args, pins)
+    text = render_freeze_txt(doc, pins)
+    open(os.path.join(ROOT, "freeze.txt"), "w", encoding="utf-8").write(text)
+    stage_manifest(args)
+    doc["identity"]["manifest"]["sha256"] = identity(
+        os.path.join(ROOT, "MANIFEST.sha256"))["sha256"]
+    write_json(os.path.join(ROOT, "freeze.json"), doc)
+    stage_manifest(args)
+    print("package staged with package_commit=PENDING; freeze.json %s"
+          % identity(os.path.join(ROOT, "freeze.json"))["sha256"])
+    return 0
+
+
 def stage_finalize(args):
     for name in ("content_commit", "package_commit"):
         value = getattr(args, name)
@@ -667,7 +695,7 @@ def stage_check(args):
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--stage", required=True,
-                        choices=("pins", "manifest", "finalize", "check"))
+                        choices=("pins", "manifest", "package", "finalize", "check"))
     parser.add_argument("--content-commit", default=None)
     parser.add_argument("--package-commit", default=None)
     parser.add_argument("--frozen-at", default=None)
@@ -676,6 +704,10 @@ def main(argv=None):
         return stage_pins(args)
     if args.stage == "manifest":
         return stage_manifest(args)
+    if args.stage == "package":
+        if not args.frozen_at:
+            raise SystemExit("--frozen-at is required")
+        return stage_package(args)
     if args.stage == "finalize":
         if not args.frozen_at:
             raise SystemExit("--frozen-at is required")
