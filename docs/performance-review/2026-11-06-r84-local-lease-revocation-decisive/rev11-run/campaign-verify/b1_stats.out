@@ -1,0 +1,7 @@
+=== B1 stats ===
+timed_seconds 1.42 1.54 1.51
+error_codes {'quota_exceeded': 308, 'masked_bytes_mismatch': 254}
+=== PACING lookup ===
+PACING keys: [('B1.batch-20', 'json-pipeline')]
+get(str): (0, 0.0)
+get(tuple): (20, 2.0)

@@ -1,0 +1,9 @@
+rows 97 Counter({'PASS': 90, 'FAIL': 6, 'NOT_PROVEN': 1})
+NONPASS G2.10 FAIL reason= None | 8 legs with wrong sample counts: ['h1-json-cursor-c-r1-1: 0 timed != 20', 'h1-json-cursor-c-r1-2: 0 
+NONPASS G3.7 NOT_PROVEN reason= None | legs/perf-results.json absent => declared values unavailable (NP-INSTRUMENT: collection missing)
+NONPASS G5.3 FAIL reason= None | seats/permits not zero: ['h1-json-cursor-c-r1-1: metrics.after.platform.session_seats absent', 'h1-j
+NONPASS G5.7 FAIL reason= None | masked sha256 differs inside ['B1.batch-20|json-pipeline']: [56]; 8 span/accounting problems: ['b1-j
+NONPASS G6.7 FAIL reason= None | post-hoc downgrade detected: missing gates ['non_inferiority_latency', 'non_inferiority_h1', 'concur
+NONPASS G6.8 FAIL reason= None | LEDGER content anchors disagree: ['h1-json-cursor-c-r1-1: raw_sha256 missing', 'h1-json-cursor-f-r1-
+NONPASS G6.17 FAIL reason= None | LEDGER history is not append-only: ['8ea57180 (f1-json-pipeline-a-r1-1): LEDGER absent at that commi
+NP-INSTRUMENT rows: ['G4.3', 'G3.7']

@@ -1,0 +1,4 @@
+rows with NP-INSTRUMENT (reason or evidence): 1
+  G3.7 NOT_PROVEN reason= None | legs/perf-results.json absent => declared values unavailable (NP-INSTRUMENT: collection missing)
+
+H1 legs: 8 timed samples: 0

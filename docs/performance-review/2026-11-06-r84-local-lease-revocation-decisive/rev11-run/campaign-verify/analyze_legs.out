@@ -1,0 +1,104 @@
+plan rows: 84
+ports: 25000 25083 unique 84
+leg dirs: 84 plan: 84
+expected ids: 84 match dirs: True
+ledger rows: 84 unique ids: 84
+ledger id set == dirs: True
+RAW b1-json-pipeline-c-r1-1      lines=  60 phases={'timed': 60} status={200: 59, 429: 1} timed=60 frozen=60
+RAW b1-json-pipeline-c-r1-2      lines=  60 phases={'timed': 60} status={200: 60} timed=60 frozen=60
+RAW b1-json-pipeline-c-r1-3      lines=  60 phases={'timed': 60} status={200: 58, 429: 2} timed=60 frozen=60
+RAW b1-json-pipeline-c-r1-4      lines=  60 phases={'timed': 60} status={200: 60} timed=60 frozen=60
+RAW b1-json-pipeline-c-r2-1      lines=  60 phases={'timed': 60} status={200: 60} timed=60 frozen=60
+RAW b1-json-pipeline-c-r2-2      lines=  60 phases={'timed': 60} status={200: 60} timed=60 frozen=60
+RAW b1-json-pipeline-c-r2-3      lines=  60 phases={'timed': 60} status={200: 60} timed=60 frozen=60
+RAW b1-json-pipeline-c-r2-4      lines=  60 phases={'timed': 60} status={200: 59, 429: 1} timed=60 frozen=60
+RAW b1-json-pipeline-f-r1-1      lines=  60 phases={'timed': 60} status={200: 60} timed=60 frozen=60
+RAW b1-json-pipeline-f-r1-2      lines=  60 phases={'timed': 60} status={200: 58, 429: 2} timed=60 frozen=60
+RAW b1-json-pipeline-f-r1-3      lines=  60 phases={'timed': 60} status={200: 59, 429: 1} timed=60 frozen=60
+RAW b1-json-pipeline-f-r1-4      lines=  60 phases={'timed': 60} status={200: 60} timed=60 frozen=60
+RAW b1-json-pipeline-f-r2-1      lines=  60 phases={'timed': 60} status={200: 60} timed=60 frozen=60
+RAW b1-json-pipeline-f-r2-2      lines=  60 phases={'timed': 60} status={200: 59, 429: 1} timed=60 frozen=60
+RAW b1-json-pipeline-f-r2-3      lines=  60 phases={'timed': 60} status={200: 60} timed=60 frozen=60
+RAW b1-json-pipeline-f-r2-4      lines=  60 phases={'timed': 60} status={200: 60} timed=60 frozen=60
+RAW f1-json-pipeline-a-r1-1      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-json-pipeline-a-r1-2      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-json-pipeline-a-r2-1      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-json-pipeline-a-r2-2      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-json-pipeline-c-r1-1      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-json-pipeline-c-r1-2      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-json-pipeline-c-r2-1      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-json-pipeline-c-r2-2      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-json-pipeline-f-r1-1      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-json-pipeline-f-r1-2      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-json-pipeline-f-r2-1      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-json-pipeline-f-r2-2      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-protobuf-pipeline-a-r1-1  lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-protobuf-pipeline-a-r1-2  lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-protobuf-pipeline-a-r2-1  lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-protobuf-pipeline-a-r2-2  lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-protobuf-pipeline-c-r1-1  lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-protobuf-pipeline-c-r1-2  lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-protobuf-pipeline-c-r2-1  lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-protobuf-pipeline-c-r2-2  lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-protobuf-pipeline-f-r1-1  lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-protobuf-pipeline-f-r1-2  lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-protobuf-pipeline-f-r2-1  lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW f1-protobuf-pipeline-f-r2-2  lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW h1-json-cursor-c-r1-1        MISSING (status=FAIL exception=TypeError: Measurement.__init__() got an unexpected keyword )
+RAW h1-json-cursor-c-r1-2        MISSING (status=FAIL exception=TypeError: Measurement.__init__() got an unexpected keyword )
+RAW h1-json-cursor-c-r2-1        MISSING (status=FAIL exception=TypeError: Measurement.__init__() got an unexpected keyword )
+RAW h1-json-cursor-c-r2-2        MISSING (status=FAIL exception=TypeError: Measurement.__init__() got an unexpected keyword )
+RAW h1-json-cursor-f-r1-1        MISSING (status=FAIL exception=TypeError: Measurement.__init__() got an unexpected keyword )
+RAW h1-json-cursor-f-r1-2        MISSING (status=FAIL exception=TypeError: Measurement.__init__() got an unexpected keyword )
+RAW h1-json-cursor-f-r2-1        MISSING (status=FAIL exception=TypeError: Measurement.__init__() got an unexpected keyword )
+RAW h1-json-cursor-f-r2-2        MISSING (status=FAIL exception=TypeError: Measurement.__init__() got an unexpected keyword )
+RAW l1-json-pipeline-c-r1-1      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW l1-json-pipeline-c-r1-2      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW l1-json-pipeline-c-r2-1      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW l1-json-pipeline-c-r2-2      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW l1-json-pipeline-f-r1-1      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW l1-json-pipeline-f-r1-2      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW l1-json-pipeline-f-r2-1      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW l1-json-pipeline-f-r2-2      lines= 125 phases={'timed': 125} status={200: 125} timed=125 frozen=125
+RAW w1-json-pipeline-c-r1-1      lines=  20 phases={'timed': 20} status={200: 20} timed=20 frozen=20
+RAW w1-json-pipeline-c-r1-2      lines=  20 phases={'timed': 20} status={200: 20} timed=20 frozen=20
+RAW w1-json-pipeline-c-r2-1      lines=  20 phases={'timed': 20} status={200: 20} timed=20 frozen=20
+RAW w1-json-pipeline-c-r2-2      lines=  20 phases={'timed': 20} status={200: 20} timed=20 frozen=20
+RAW w1-json-pipeline-f-r1-1      lines=  20 phases={'timed': 20} status={200: 20} timed=20 frozen=20
+RAW w1-json-pipeline-f-r1-2      lines=  20 phases={'timed': 20} status={200: 20} timed=20 frozen=20
+RAW w1-json-pipeline-f-r2-1      lines=  20 phases={'timed': 20} status={200: 20} timed=20 frozen=20
+RAW w1-json-pipeline-f-r2-2      lines=  20 phases={'timed': 20} status={200: 20} timed=20 frozen=20
+RAW x1l-json-pipeline-c-r1-1     lines= 204 phases={'timed': 200, None: 4} status={200: 200, None: 4} timed=200 frozen=50
+RAW x1l-json-pipeline-c-r2-1     lines= 204 phases={'timed': 200, None: 4} status={200: 200, None: 4} timed=200 frozen=50
+RAW x1l-json-pipeline-f-r1-1     lines= 204 phases={'timed': 200, None: 4} status={200: 200, None: 4} timed=200 frozen=50
+RAW x1l-json-pipeline-f-r2-1     lines= 204 phases={'timed': 200, None: 4} status={200: 200, None: 4} timed=200 frozen=50
+RAW x1s-json-pipeline-c-r1-1     lines=4000 phases={None: 4000} status={200: 4000} timed=3200 frozen=500
+RAW x1s-json-pipeline-c-r1-2     lines=4000 phases={None: 4000} status={200: 4000} timed=3200 frozen=500
+RAW x1s-json-pipeline-c-r1-3     lines=4000 phases={None: 4000} status={200: 4000} timed=3200 frozen=500
+RAW x1s-json-pipeline-c-r1-4     lines=4000 phases={None: 4000} status={200: 4000} timed=3200 frozen=500
+RAW x1s-json-pipeline-c-r2-1     lines=4000 phases={None: 4000} status={200: 4000} timed=3200 frozen=500
+RAW x1s-json-pipeline-c-r2-2     lines=4000 phases={None: 4000} status={200: 4000} timed=3200 frozen=500
+RAW x1s-json-pipeline-c-r2-3     lines=4000 phases={None: 4000} status={200: 4000} timed=3200 frozen=500
+RAW x1s-json-pipeline-c-r2-4     lines=4000 phases={None: 4000} status={200: 4000} timed=3200 frozen=500
+RAW x1s-json-pipeline-f-r1-1     lines=4000 phases={None: 4000} status={200: 4000} timed=3200 frozen=500
+RAW x1s-json-pipeline-f-r1-2     lines=4000 phases={None: 4000} status={200: 4000} timed=3200 frozen=500
+RAW x1s-json-pipeline-f-r1-3     lines=4000 phases={None: 4000} status={200: 4000} timed=3200 frozen=500
+RAW x1s-json-pipeline-f-r1-4     lines=4000 phases={None: 4000} status={200: 4000} timed=3200 frozen=500
+RAW x1s-json-pipeline-f-r2-1     lines=4000 phases={None: 4000} status={200: 4000} timed=3200 frozen=500
+RAW x1s-json-pipeline-f-r2-2     lines=4000 phases={None: 4000} status={200: 4000} timed=3200 frozen=500
+RAW x1s-json-pipeline-f-r2-3     lines=4000 phases={None: 4000} status={200: 4000} timed=3200 frozen=500
+RAW x1s-json-pipeline-f-r2-4     lines=4000 phases={None: 4000} status={200: 4000} timed=3200 frozen=500
+
+status counts: {'VOID': 16, 'OK': 60, 'FAIL': 8}
+scenario/status: [(('B1.batch-20', 'VOID'), 16), (('F1.select-1', 'OK'), 24), (('H1.content-20mb', 'FAIL'), 8), (('L1.list-20', 'OK'), 8), (('W1.insert', 'OK'), 8), (('X1L.ladder', 'OK'), 4), (('X1S.c8-sustained', 'OK'), 16)]
+fixtures: Counter({(201, 8625, None, True): 84})
+audit_bad: []
+seats_bad (first 12): [('h1-json-cursor-c-r1-1', 'session_seats', None), ('h1-json-cursor-c-r1-1', 'active_permits', None), ('h1-json-cursor-c-r1-1', 'unknown_held_permits', None), ('h1-json-cursor-c-r1-2', 'session_seats', None), ('h1-json-cursor-c-r1-2', 'active_permits', None), ('h1-json-cursor-c-r1-2', 'unknown_held_permits', None), ('h1-json-cursor-c-r2-1', 'session_seats', None), ('h1-json-cursor-c-r2-1', 'active_permits', None), ('h1-json-cursor-c-r2-1', 'unknown_held_permits', None), ('h1-json-cursor-c-r2-2', 'session_seats', None), ('h1-json-cursor-c-r2-2', 'active_permits', None), ('h1-json-cursor-c-r2-2', 'unknown_held_permits', None)] total 24
+ledger anchor bad: [] total 0
+
+r84-leg commits (first-parent): 131
+parsed: 131 badmsg: []
+current-epoch leg commits: 131 unique leg ids: 84
+missing from commits: [] extra: []
+duplicate leg ids in commits: ['f1-json-pipeline-a-r1-1', 'f1-json-pipeline-c-r1-1', 'f1-json-pipeline-f-r1-1', 'f1-json-pipeline-f-r1-2', 'f1-json-pipeline-c-r1-2', 'f1-json-pipeline-a-r1-2', 'f1-json-pipeline-f-r2-1', 'f1-json-pipeline-c-r2-1', 'f1-json-pipeline-a-r2-1', 'f1-json-pipeline-a-r2-2', 'f1-json-pipeline-c-r2-2', 'f1-json-pipeline-f-r2-2', 'f1-protobuf-pipeline-a-r1-1', 'f1-protobuf-pipeline-c-r1-1', 'f1-protobuf-pipeline-f-r1-1', 'f1-protobuf-pipeline-f-r1-2', 'f1-protobuf-pipeline-c-r1-2', 'f1-protobuf-pipeline-a-r1-2', 'f1-protobuf-pipeline-f-r2-1', 'f1-protobuf-pipeline-c-r2-1', 'f1-protobuf-pipeline-a-r2-1', 'f1-protobuf-pipeline-a-r2-2', 'f1-protobuf-pipeline-c-r2-2', 'f1-protobuf-pipeline-f-r2-2', 'l1-json-pipeline-c-r1-1', 'l1-json-pipeline-f-r1-1', 'l1-json-pipeline-f-r1-2', 'l1-json-pipeline-c-r1-2', 'l1-json-pipeline-f-r2-1', 'l1-json-pipeline-c-r2-1', 'l1-json-pipeline-c-r2-2', 'l1-json-pipeline-f-r2-2', 'b1-json-pipeline-c-r1-1', 'b1-json-pipeline-f-r1-1', 'b1-json-pipeline-f-r1-2']
+r84-campaign commits: [('c2f0b5845fa53b52921707befca60f8eb5487ddf', 'r84-campaign: criteria_sha16=f0fa8cf8f7cf3fa1 freeze=7f27eb95943efdfb8ec84ac9c1cb8b28a84a63d1 legs=84')]

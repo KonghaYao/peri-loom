@@ -1,0 +1,49 @@
+legs discovered: 84
+scenarios: {'B1.batch-20|json-pipeline': 16, 'F1.select-1|json-pipeline': 12, 'F1.select-1|protobuf-pipeline': 12, 'H1.content-20mb|json-cursor': 8, 'L1.list-20|json-pipeline': 8, 'W1.insert|json-pipeline': 8, 'X1L.ladder|json-pipeline': 4, 'X1S.c8-sustained|json-pipeline': 16}
+
+== static non-PASS ==
+
+== data non-PASS ==
+G2.10 FAIL | 8 legs with wrong sample counts: ['h1-json-cursor-c-r1-1: 0 timed != 20', 'h1-json-cursor-c-r1-2: 0 timed != 20', 'h1-json-cursor-c-r2-1: 0 timed != 20', 'h1-json-cursor-c-r2-2: 0 timed != 20']
+G3.7 NOT_PROVEN | legs/perf-results.json absent => declared values unavailable (NP-INSTRUMENT: collection missing)
+G5.3 FAIL | seats/permits not zero: ['h1-json-cursor-c-r1-1: metrics.after.platform.session_seats absent', 'h1-json-cursor-c-r1-1: metrics.after.platform.active_permits absent', 'h1-json-cursor-c-r1-1: metrics.after.platform.unknown_held_permits absent', 'h1-json-cursor-c-r1-2: metrics.after.platform.session_seats absent']
+G5.7 FAIL | masked sha256 differs inside ['B1.batch-20|json-pipeline']: [56]; 8 span/accounting problems: ['b1-json-pipeline-c-r1-1: response_masked_sha256 absent', 'b1-json-pipeline-c-r1-3: response_masked_sha256 absent']; payload_probe.byte_identity: ['absent']
+G6.7 FAIL | post-hoc downgrade detected: missing gates ['non_inferiority_latency', 'non_inferiority_h1', 'concurrency_x1', 'soak', 'write_w1', 'retention'], demoted [], missing applies_to ['F1 json-pipeline', 'F1 protobuf-pipeline', 'L1.list-20', 'B1.batch-20 json']
+G6.8 FAIL | LEDGER content anchors disagree: ['h1-json-cursor-c-r1-1: raw_sha256 missing', 'h1-json-cursor-f-r1-1: raw_sha256 missing', 'h1-json-cursor-f-r1-2: raw_sha256 missing', 'h1-json-cursor-c-r1-2: raw_sha256 missing']
+G6.17 FAIL | LEDGER history is not append-only: ['8ea57180 (f1-json-pipeline-a-r1-1): LEDGER absent at that commit', '52f4da3b (f1-json-pipeline-c-r1-1): LEDGER absent at that commit', '2072e194 (f1-json-pipeline-f-r1-1): LEDGER absent at that commit']
+
+== G6 rows (all) ==
+G6.4 PASS | freeze (2026-11-09T09:41:46Z) precedes the first leg start (f1-json-pipeline-a-r1-1, +1845s)
+G6.5 PASS | no file inside any leg directory predates the freeze timestamp
+G6.6 PASS | per-leg stamps constant across 84 legs and leg.txt == meta.stamp for all five fields
+G6.7 FAIL | post-hoc downgrade detected: missing gates ['non_inferiority_latency', 'non_inferiority_h1', 'concurrency_x1', 'soak', 'write_w1', 'retention'], demoted [], missing applies_to ['F1 json-pipeline', 'F1 protobuf-pipeline', 'L1.list-20', 'B1.batch-20 json']
+G6.8 FAIL | LEDGER content anchors disagree: ['h1-json-cursor-c-r1-1: raw_sha256 missing', 'h1-json-cursor-f-r1-1: raw_sha256 missing', 'h1-json-cursor-f-r1-2: raw_sha256 missing', 'h1-json-cursor-c-r1-2: raw_sha256 missing']
+G6.9 PASS | LEDGER start_utc strictly monotonic across 84 lines
+G6.14 PASS | 84 legs: every declared void/attempt-k/raw.jsonl matches its recorded sha256 and no undeclared attempt directory exists (0 void attempts)
+G6.15 PASS | 84 legs: LEDGER rerun_index == meta.json rerun_index, and len(void_attempts) == rerun_index
+G6.10 PASS | 84 legs: ledger commit committer time inside [end_utc, next start_utc)
+G6.11 PASS | 84 leg commits and the campaign commit match the frozen rule_8 grammar and agree with meta.json
+G6.12 PASS | git merge-base --is-ancestor 7f27eb95943e 200d9b2f516c holds
+G6.13 PASS | freeze_tag_object = 'absent' on every leg (rule_3c allows it; disclosed, not a failure)
+G6.16 PASS | 84 legs: criteria_sha256 / protocol_sha256 / criteria_commit / freeze_tree / freeze_tag_object all equal the frozen identity (freeze_commit=7f27eb95943e, tag=absent)
+G6.17 FAIL | LEDGER history is not append-only: ['8ea57180 (f1-json-pipeline-a-r1-1): LEDGER absent at that commit', '52f4da3b (f1-json-pipeline-c-r1-1): LEDGER absent at that commit', '2072e194 (f1-json-pipeline-f-r1-1): LEDGER absent at that commit']
+
+== DIAGNOSTIC (H1 excluded from perf evaluation; NOT A VERDICT) ==
+gate concurrency_x1 = NOT_PROVEN ['NP-INSTRUMENT'] | NOT_PROVEN r1; NOT_PROVEN r2
+gate non_inferiority_h1 = NOT_PROVEN ['NP-INSTRUMENT'] | H1 legs incomplete
+gate non_inferiority_latency = FAIL [] | F1/L1 tm10 + B1 full rule per round
+gate retention = FAIL [] | retained 0.8538 (>= 0.90) and F <= C + 0.10*(A-C); retained 0.9881 (>= 0.90) and F <= C + 0.10*(A-C)
+gate soak = FAIL [] | E1/E2/E3 + F/C per round
+gate write_w1 = PASS [] | W1 r1 platform=1.0013 ciUp=1.0482 (<=1.30) total=0.9771 (<=1.15) [sum ratio 0.9952]; W1 r2 platform=1.0174 ciUp=1.0340 (<=1.30) total=1.0292 (<=1.15) [sum ratio 1.0378]
+campaign label: ('NOT_PROVEN', ['NP-NOT-RUN'])
+final label after gate_mapping: ('FAIL', [], ['G5 safety invariant broken (-> FAIL): G5.3,G5.7'])
+merge_allowed: False
+
+== evidence lines ==
+  Gate 0-X1: Gate 0-X1 runs missing (_gate0-x1-run1, _gate0-x1-run2) => NP-INSTRUMENT
+  X1S r1: R=0.9519 p95=0.9555 p50=1.0575 slow=1.0499 fisher_p=0.0469 -> NOT_PROVEN
+  X1S r2: R=0.9618 p95=1.0275 p50=0.9071 slow=1.0019 fisher_p=0.4798 -> NOT_PROVEN
+  soak r1: F E1=1.0115 E2=1.0381 E3=1.0323 R=0.9519 -> NOT_PROVEN
+  soak r2: F E1=1.0993 E2=1.1098 E3=1.1147 R=0.9618 -> FAIL
+  non_inferiority_latency r1: F1.select-1 tm10=1.0660(tm<=1.10) ciUp=1.1674(ci<=1.20); F1.select-1 pb tm10=0.9709(tm<=1.10) ciUp=0.9964(ci<=1.20); L1.list-20 tm10=1.0099(tm<=1.10) ciUp=1.0619(ci<=1.20); B1.batch-20 tm10=0.9799(tm<=1.10) ciUp(tm)=1.0462(<=1.20) p50=1.0099 ciUp(p50)=1.4157(<=1.20) p75=1.0205 tail+=-0.42pp p=0.5729 -> FAIL
+  non_inferiority_latency r2: F1.select-1 tm10=1.0057(tm<=1.10) ciUp=1.0098(ci<=1.20); F1.select-1 pb tm10=0.9888(tm<=1.10) ciUp=1.0058(ci<=1.20); L1.list-20 tm10=1.0262(tm<=1.10) ciUp=1.0639(ci<=1.20); B1.batch-20 tm10=0.9721(tm<=1.10) ciUp(tm)=1.0077(<=1.20) p50=0.8943 ciUp(p50)=1.1723(<=1.20) p75=0.9823 tail+=-1.67pp p=0.6776 -> FAIL
