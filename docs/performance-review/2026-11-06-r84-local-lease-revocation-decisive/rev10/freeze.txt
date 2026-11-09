@@ -21,7 +21,7 @@ revision_reason=rev9 的仪器在 12 条腿上暴露出 5 项阻断（A-E）与 
 
 frozen_at_utc=2026-11-09T08:29:07Z
 freeze_commit=e634bccf94949e0f65b79f0e2639ee07bb92c03c
-package_commit=PENDING
+package_commit=ed9695f4fc28f7824430f21f405dcbcb7bb852f7
 identity_model=content_commit + package_commit（无 git tag）
 frozen_before_any_leg_of_epoch=true
 frozen_before_any_r84_leg=false（rev8 的 35 条与 rev9 的 12 条腿已存在；本 epoch 一条腿都没有）
