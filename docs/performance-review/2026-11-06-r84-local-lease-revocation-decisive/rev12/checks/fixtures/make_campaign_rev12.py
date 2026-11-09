@@ -671,6 +671,19 @@ def main(argv=None):
                     "lines": len(payload.decode("utf-8").splitlines()),
                     "bytes": len(payload)}
         write_json(copied_pins_path, copied_pins)
+        # the rehearsal's own freeze.json must pin *that* file, otherwise G1.11 reports the
+        # rehearsal identity as broken (it compares the live pins with the freeze's ``identity``
+        # block, not with the package's).
+        copied_freeze_path = out / ROUND_DIR / "freeze.json"
+        if copied_freeze_path.is_file():
+            copied_freeze = json.loads(copied_freeze_path.read_text())
+            pins_bytes = copied_pins_path.read_bytes()
+            copied_freeze.setdefault("identity", {})["pins"] = {
+                "path": "checks/check-pins.json",
+                "sha256": sha256_bytes(pins_bytes),
+                "lines": len(pins_bytes.decode("utf-8").splitlines()),
+                "bytes": len(pins_bytes)}
+            write_json(copied_freeze_path, copied_freeze)
 
     write_jsonl(legs_dir / "LEDGER.jsonl", ledger)
     # ``perf-results.json`` is produced by the **real** producer (``aggregate.write_documents``),
