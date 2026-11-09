@@ -39,7 +39,7 @@
 | D-02 | 披露（合规） | Gate 0-X1 第一次合格装载（attempt 2）的 `repeat` 判据未过，使用允许的一次重跑后通过；两组数据与两次未采用尝试全部保留 | `criteria.json` 的 `gate0_x1_instrument`；`gate0.md:211-216`；`gate0-results.json` 的 `Gate 0-X1.deviation` | 无（合规披露）；消耗 1 次允许的重跑 | 保留产物，不重跑到通过；`rerun1` 再计入 1 次（见 D-05） | **accepted**（alias `deviation_d_02`） |
 | D-03 | 披露（缺口） | Gate 0 的每个栈没有逐栈落盘资源门两项，只有窗口前后的两次采样 | `gate0/README.md:66-73`；`freeze.txt:89` | 资源门在 Gate 0 侧只有窗口级证据 | 不回填（回填即伪造）；阶段 B 的性能腿由 `leglib` 逐腿记录 | **accepted**（alias `deviation_d_03`） |
 | D-04 | 流程违规（已处置） | 阶段 A 执行者曾把两个 R83 门原始文件写入 `$R83` 目录（内容零差异，`cmp` IDENTICAL，R83 `status --porcelain` 空，无新 `__pycache__`） | 独立验证 #2 的 C2；`$R83/gate0/raw/…` 的 mtime 记录 | 无内容污染；仅 mtime 变化 | 不再追责；本轮及阶段 B 对 `$R83` 只做 `git show` 只读读取 | **closed** |
-| D-05 | 执行事件（修复） | 同一 round 的 Gate 0 执行两次：phase A 与 `rerun1`；`rerun1` 的目的仅修复 D-01 | `criteria.json:2581`（任一 FAIL 停轮）；`gate0_x1_instrument.on_failure` | 两代证据并存；operative 只有 `rerun1` | `PRECOMMIT.md` 在首栈启动前提交并冻结停止规则；X1 按最严口径计为第 2/2 次，失败即 NP-INSTRUMENT，不再有第 3 次 | **open → closed（rerun1 完成后）** |
+| D-05 | 执行事件（修复） | 同一 round 的 Gate 0 执行三次：phase A、`rerun1`、`rerun2`；`rerun1` 与 `rerun2` 的目的仅修复 D-01 / D-13 | `criteria.json:2581`（任一 FAIL 停轮）；`gate0_x1_instrument.on_failure` | 三代证据并存；operative 只有 `rerun2` | `PRECOMMIT.md` 在各自首栈启动前提交并冻结停止规则；X1 在 `rerun2` 中运行 1 次并 PASS，预算按最严口径仍为 2/2，不再有第 3 次 | **closed** |
 | D-06 | 记录（冻结后修订） | 冻结后修改了 `legs/plan.txt`、`legs/scripts/legrun.py`、`legs/scripts/r84_campaign.py` | `criteria.json:2374`（`rule_8` 的 index 与 leg_id 形状）；`git diff 0de49d9a -- <三文件>` | 阶段 B 将运行「冻结之后才写的驱动代码」 | 不回滚（回滚会让腿发现与 `rule_8` 失败）；sha/lines/bytes 登记在 `legs/drivers.sha256` 与本文件 | **closed** |
 | D-07 | 记录（可复现性） | 5 个二进制只在易失 scratch；cargo 不 remap 源码路径，跨目录不可逐字节重建 | `freeze.txt:53-57/63`；独立验证 #2 的 C5 | 无法从源码逐字节重放 worker 二进制 | 归档到 `/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/`（`bin/` + `src/` + `MANIFEST.sha256` + `README.md`）；不入 git；sha 写入本文件与 `freeze.txt` 第二段 | **closed（有条件：归档可用）** |
 | D-08 | 披露（时间戳不一致） | `freeze.json.frozen_at_utc=2026-11-09T01:23:26Z` 与 `freeze.txt` 的 `2026-11-09T02:53:43Z` 不同 | 本文件实测；`criteria.json:2371`；`checks/check.py:2012-2028` | `rule_5` 取 `freeze.txt` 的更严值；checker 的 G6.4 取 `freeze.json` 的值；两者都早于任何未来腿 | 不修正（改 `freeze.json` 会级联 `check-pins.json` 与 `freeze.txt` 第一段） | **accepted** |
@@ -47,7 +47,8 @@
 | D-10 | 披露（补编号） | G0-6 的 backend 对象数两臂不同，此前只在 `gate0-results.json` 与 `gate0.md:157` 以散文出现 | `gate0.md:157`；`gate0-results.json` 的 `G0-6.deviation` | 断言强度上限（内容寻址库跨 run 不可比） | 补编号；不改变断言 | **accepted** |
 | D-11 | 记录（入库口径） | `gate0/raw/*.log` 与 `gate0/raw/` 被 `.gitignore:7/8` 忽略，靠 `git add -f` 入库；`legs/_gate0-x1-*/driver.log` 未入库 | `.gitignore:7-8`；独立验证 #2 的 C3 附加观察 3 | 同类文件两种待遇 | `rerun1` 沿用 `-f` 并逐文件登记；`driver.log` 在 `manifest.json` 里逐条列出「未入库 + 理由」 | **accepted** |
 | D-12 | 记录（冻结属性） | `criteria.json:29` 的 `construction_probe_started=false`、`:26` 的 `gate0_started=false` 是 revision-8 的冻结时刻属性（继承 R83 时间线），不是本证据目录的运行期状态 | `criteria.json:26/29`；`protocol.md:366-375`；`freeze.txt:31` | 若按字面读会与 `rerun1` 的实际状态冲突 | 不改冻结字节；实际状态写在 `crash-recovery/CONSTRUCTION/ORDER.json` 与 `freeze.txt` 第二段 | **closed** |
-| D-13 | 判据实现缺陷 + 执行事件 | `rerun1` 的 G0-7 判 FAIL，唯一不成立的是断言里「两个整秒时间戳严格递增」的子句；冻结文本只要求「故障注入后主栈仍可正常建立」，其实质条件（seed exit 0、20/20、launcher-stop clean）全部成立 | `criteria.json` `correctness.gate0.gates[6].assert[5]` / `pass_function`；`gate0.md:167-179`、`:229-231`；`gate0/scripts/build_results.py:333-340` | `rerun1` 未产出 operative Gate 0；Gate 0-X1 未开跑 | 停止并留证；**不修改断言、不就地放宽**；可选处置见 `gate0/rerun1/DIAGNOSIS.md`，待协调者裁定 | **open** |
+| D-13 | 判据实现缺陷 + 执行事件 | `rerun1` 的 G0-7 判 FAIL，唯一不成立的是断言里「两个整秒时间戳严格递增」的子句；冻结文本只要求「故障注入后主栈仍可正常建立」，其实质条件（seed exit 0、20/20、launcher-stop clean）全部成立 | `criteria.json` `correctness.gate0.gates[6].assert[5]` / `pass_function`；`gate0.md:167-179`、`:229-231`；`gate0/scripts/build_results.py:333-340` | `rerun1` 未产出 operative Gate 0；Gate 0-X1 未开跑 | 停止并留证；**不修改断言、不就地放宽**。裁定 1：定性为驱动时序执行缺陷，只在**运行器层**插入 >=2 s 真实间隔并断言两次事件不落同一整秒；`rerun2` 重跑后 G0-7 PASS | **closed（时序缺陷已修正，`rerun2` 9/9 PASS）** |
+| D-14 | 记录（跨阶段组合） | `rerun2` 的 CP 证据取自 attempt-1（本轮不重跑 CP），Gate 0 证据取自 `rerun2` 本身 | `criteria.json:53/62/215/2500`；`protocol.md:18/341`；`adversarial.md:5/398`；裁定 3 | 两组证据来自不同时间窗 | `ORDER.json` 显式表达两段来源，并机械证明 `max(CP.finished_utc) < min(rerun2.gates.started_utc)`（跨阶段排序证明，不是子集拼接） | **accepted（合规组合）** |
 
 ---
 
@@ -144,33 +145,42 @@ Gate 0 各栈起于 `2026-11-09T02:2xZ`，`gate0/gate0-results.json.generated_ut
 
 ### D-05（执行事件，修复；`rerun1`）
 
-**事实**：同一 round 的 Gate 0 被执行两次——phase A（先于构造探针，违反 D-01）与 `rerun1`
-（在三项构造探针 `CONSTRUCTED` 之后）。`rerun1` 只修复顺序，不改变任何数值判决、不新增豁免、不降低断言。
+**事实**：同一 round 的 Gate 0 被执行三次——phase A（先于构造探针，违反 D-01）、`rerun1`
+（在三项构造探针 `CONSTRUCTED` 之后，因 G0-7 驱动时序缺陷中止，D-13）与 `rerun2`
+（同一套判据的完整重跑）。`rerun1` 与 `rerun2` 只修复执行缺陷，不改变任何数值判决、不新增豁免、不降低断言。
 
 **依据原文**：`criteria.json:2581`（任一 FAIL 即停轮）、`criteria.json:2255`（重跑上限与「不得重跑到通过」）、
 `criteria.json` 的 `gate0_x1_instrument.on_failure`。
 
-**影响**：两代 Gate 0 证据并存；operative 只有 `rerun1`。X1 的预算按最严口径计为第 2/2 次
-（attempt2-repeat-fail 记 1 次、`rerun1` 记 1 次），**不再有第 3 次**；`rerun1` 的 X1 若不为 PASS，
-`concurrency_x1` 与 `soak` 同时判 `NP-INSTRUMENT`，round 不得 PASS。
+**影响**：三代 Gate 0 证据并存；operative 只有 `rerun2`。X1 的预算按最严口径仍为**第 2/2 次**
+（attempt2-repeat-fail 记 1 次、`rerun1`/`rerun2` 共用第 2 次；`rerun1` 占用该槽位但从未开跑，
+`rerun2` 复用该槽位），**不再有第 3 次**；`rerun2` 的 X1 若不为 PASS，`concurrency_x1` 与 `soak`
+同时判 `NP-INSTRUMENT`，round 不得 PASS。
 
-**处置**：在 `rerun1` 首栈启动之前提交 `gate0/rerun1/PRECOMMIT.md`，冻结停止规则与预算承诺；
-`rerun1` 任一门 FAIL 时写 `gate0/rerun1/FAILED.md` 并停止（不进入 performance、不做第 3 次 Gate 0）。
+**处置**：在各自的第一个栈启动之前提交 `gate0/rerun1/PRECOMMIT.md` 与 `gate0/rerun2/PRECOMMIT.md`，
+冻结停止规则与预算承诺；任一门 FAIL 时写对应的 `FAILED.md` 并停止（不进入 performance、不做第 3 次 Gate 0）。
 
 **证据**：`gate0/rerun1/PRECOMMIT.md`（committer time 早于首栈 `started_utc`）、`gate0/rerun1/manifest.json`、
-`gate0/rerun1/run.log`、`gate0/rerun1/SUPERSEDES.md`；`legs/_gate0-x1-run{1,2}/`（`rerun1` 的采纳对）。
+`gate0/rerun1/run.log`、`gate0/rerun1/SUPERSEDES.md`；`legs/_gate0-x1-run{1,2}/`（`rerun2` 的采纳对）；
+`gate0/rerun2/PRECOMMIT.md`（committer time `2026-11-09T04:00:12Z` 早于首栈 `2026-11-09T04:00:32Z`，余量 20 s）、
+`gate0/rerun2/{run.log,manifest.json,x1_history.json,SUPERSEDES.md}`。
 
-**执行结果（2026-11-09T03:47Z，如实记录）**：`rerun1` 在 Gate 0-X1 **之前**停止——开跑前筛查
-（`R84_G0_SKIP_X1=1`，只求值 G0-1…G0-8）得到 8 门中 7 门 PASS、**G0-7 FAIL**，唯一不成立的是
-`build_results.py` 对「注入后主栈」的断言里那条**整秒时间戳严格递增**的子句（两次事件落在同一秒），
-而冻结文本只要求「注入完成后主栈仍可正常建立」，其余实质条件（seed exit 0、20/20 请求、
-launcher-stop clean）全部成立。按 `gate0.md` 的「判据缺陷不得就地放宽」与本文件的停止规则，
-本轮**未修改任何断言、未开跑 X1**（`rerun1` 占用的第 2/2 个槽位未被使用；重执行只能复用该槽位，
-不得新增第 3 次），失败证据完整保留在
-`gate0/rerun1/FAILED.md`、`gate0/rerun1/DIAGNOSIS.md`、`gate0/rerun1/attempt-1/`。
-本条状态仍为 **`open`**：`rerun1` 未完成，operative Gate 0 尚未建立。
+**执行结果（如实记录）**：
 
-**状态**：`open` → **`closed`（`rerun1` 完成后）**。
+1. `rerun1`（2026-11-09T03:47Z）在 Gate 0-X1 **之前**停止——开跑前筛查（`R84_G0_SKIP_X1=1`，
+   只求值 G0-1…G0-8）得到 8 门中 7 门 PASS、**G0-7 FAIL**，唯一不成立的是
+   `build_results.py` 对「注入后主栈」的断言里那条**整秒时间戳严格递增**的子句（两次事件落在同一秒）。
+   按 `gate0.md` 的「判据缺陷不得就地放宽」与停止规则，**未修改任何断言、未开跑 X1**。
+   失败证据完整保留在 `gate0/rerun1/FAILED.md`、`DIAGNOSIS.md`、`attempt-1/`、`gate0/raw/`。
+2. `rerun2`（2026-11-09T04:00:32Z 起，`generated_utc=2026-11-09T04:09:51Z`）在同一套判据下
+   **9/9 PASS**（G0-1…G0-8 + Gate 0-X1）；G0-7 的时序间隔由运行器插入（`04:06:22Z → 04:06:24Z`），
+   断言表达式一字未改。
+3. **X1 在 `rerun2` 中运行了 1 次**（N=1；`g0_x1.py` 单次调用，内部产出 canonical
+   `legs/_gate0-x1-run1` 与 `run2`），结果 **PASS**；未使用第 3 次，也未在 `rerun1` 中运行（N=0）。
+   预算口径原文（`criteria.json:2255`）：
+   `"on_failure": "记 NP-INSTRUMENT，保留两次运行数据，报告写实测值；不得重跑到通过；重跑上限 2 次",`
+
+**状态**：`closed`。
 
 ### D-06（记录，冻结后修订）
 
@@ -306,17 +316,63 @@ cargo 不 remap 源码路径，导出树的绝对路径进入 worker 二进制�
 Gate 0-X1 **未开跑**（`rerun1` 占用的第 2/2 个槽位未被使用，重执行只能复用该槽位，不得新增第 3 次）。
 本轮因此**没有**可用的 operative Gate 0。
 
-**处置**：按 `gate0/rerun1/PRECOMMIT.md` 的停止规则中止；完整留证
-（`gate0/rerun1/FAILED.md`、`DIAGNOSIS.md`、`attempt-1/`、`run.log`）；
-**未修改任何断言、未改冻结文件、未复跑**。可选处置（重跑注入后主栈并留出可判读间隔 / 改写断言并重新冻结 /
-接受终止）见 `DIAGNOSIS.md` §5，需协调者裁定。
+**处置**：`rerun1` 按 `gate0/rerun1/PRECOMMIT.md` 的停止规则中止并完整留证
+（`gate0/rerun1/{FAILED.md,DIAGNOSIS.md,attempt-1/,run.log}`）；当时**未修改任何断言、未改冻结文件、未复跑**。
 
-**证据**：`gate0/raw/g0-7-injection.json`、`gate0/raw/g0-7-post-injection.json`、
-`gate0/rerun1/attempt-1/gate0-results.partial.json`（8 门逐项 status）、`gate0/rerun1/manifest.json`。
+**裁定 1（协调者）与修正**：定性为**驱动时序执行缺陷**，不是判据变更。
 
-**状态**：`open`。
+- 唯一改动在**运行器层**：新增 `gate0/scripts/run-rerun2.sh`，在 `g07.py` 之后执行
+  `g07_timestamp_gap`——读取 `g07` 记录的时间戳、`sleep 2`、断言 `now − g07.started_utc ≥ 2 s`；
+  在 `g0_7_post.py` 之后执行 `g07_post_gap_check`——断言 `post.started_utc > g07.started_utc`。
+- **不改** `g07.py`、`g0_7_post.py` 或 `build_results.py:333-340` 的断言表达式；不改 `criteria.json`
+  （含内联的 `gate0.md`）的任何字节；不重新冻结。该修正只**增加**约束，**不删除**任何约束。
+- 另一种读法（**本裁定不采用，供独立验证者复核**）：「这是判据缺陷，应回协调者改写断言编码后重新冻结」。
+  不采用的理由：重新冻结会改动冻结字节，使 5 个内容文件的 sha256 与 freeze commit ancestry 全部失效，
+  并需重验 `rule_7` 的全部锚点；完整性风险远大于插入一个只会**加强**顺序谓词的 2 s 等待。
+  该读法在技术上同样成立——若独立验证者判定必须重新冻结，则应推翻本裁定，`rerun2` 的结果随之失效。
 
-**不得表述为**：候选缺陷、候选回归、Gate 0 已按顺序完成、`rerun1` 已通过。
+**结果**：`rerun2` 的 G0-7 **PASS**——`g07.started_utc = 2026-11-09T04:06:22Z`、
+`post.started_utc = 2026-11-09T04:06:24Z`（差 2 s），其余实质条件不变（seed exit 0、20/20、
+launcher-stop clean）。
+
+**证据**：`gate0/raw/g0-7-injection.json`、`gate0/raw/g0-7-post-injection.json`（`rerun1`，失败）；
+`gate0/rerun2/raw/{g0-7-injection.json,g0-7-post-injection.json}`（`rerun2`，PASS）；
+`gate0/rerun2/SUPERSEDES.md`（逐字引用的断言代码与冻结文本）；`gate0/rerun2/run.log` 的
+`g07_gap` / `g07_post_gap` 行；`gate0/rerun2/raw/gate0-results.partial.json` 不在证据树（写在 scratch）。
+
+**状态**：`closed`（时序缺陷已修正；`rerun2` 9/9 PASS）。
+
+**不得表述为**：候选缺陷、候选回归、判据被放宽、`rerun1` 已通过。
+
+### D-14（记录，跨阶段组合；裁定 3）
+
+**事实**：`rerun2` 的**构造探针**证据取自 attempt-1（`crash-recovery/CONSTRUCTION/`，三项
+`CONSTRUCTED`，`max_finished_utc = 2026-11-09T03:37:08Z`），本轮**不重跑** CP；而 **Gate 0** 证据
+取自 `rerun2` 本身（`gate0/rerun2/`，`min started_utc = 2026-11-09T04:00:32Z`）。两组证据来自不同时间窗。
+
+**依据原文**：`criteria.json:53`（「在 Gate 0 之前」）、`:62`（阻止进入 Gate 0）、
+`:215`（不得跳过）、`:2500`（position）；`protocol.md:18`（执行顺序固定）、`protocol.md:341`；
+`adversarial.md:5`、`adversarial.md:398`。裁定 3：CP 是 construction 探针，与 G0-7 的时序缺陷无关。
+
+**影响**：若只按「同一进程连续执行」的口径读，两段不在同一次运行内；但冻结文本约束的是**顺序**，
+不是同一会话。
+
+**处置**：`crash-recovery/CONSTRUCTION/ORDER.json` 显式表达两段来源（`construction` 段 + `gate0_epochs.rerun2`），
+并给出机械断言 `max(CP.finished_utc) < min(rerun2.gates.started_utc)`（`03:37:08Z < 04:00:32Z`），
+以及 `max(rerun2.gates.finished_utc) < min(rerun2.x1.started_utc)`（`04:06:38Z < 04:06:39Z`）与
+`PRECOMMIT committer time < first stack started_utc`（`04:00:12Z < 04:00:32Z`，余量 20 s）。
+这是**跨阶段排序证明**，不是子集拼接：任一门都不是从别的 epoch 复制的。
+
+**证据**：`crash-recovery/CONSTRUCTION/ORDER.json` 的 `cross_epoch_ordering` 段；
+`gate0/rerun2/manifest.json` 的 `order` 段。
+
+**状态**：`accepted（合规组合）`。
+
+**读 D-01 时的注意**：D-01 末尾的「当前补充（2026-11-09T03:47Z）」写于 `rerun1` 中止当时，
+其中「operative 的替代证据尚未建立」一句描述的是那一刻的状态；D-01 条目本身按「既有条目原样保留」的
+要求未改写，其终态以本条与 D-05、D-13 为准（`rerun2` 是 operative）。
+
+**不得表述为**：CP 在 `rerun2` 内重跑过；Gate 0 用了 attempt-1 的数字。
 
 ---
 
@@ -338,4 +394,4 @@ Gate 0-X1 **未开跑**（`rerun1` 占用的第 2/2 个槽位未被使用，重�
 |---|---|---|
 | v1 | 2026-11-09T03:3x | 首次建立：D-01…D-12 + N-01…N-05；D-01 标 `superseded`、D-05 标 `open` |
 | v1.1 | 2026-11-09T03:47Z | 新增 D-13（`rerun1` 在 G0-7 中止，断言编码缺陷）；D-05 追加执行结果，状态保持 `open`；D-01 追加「superseded 不等于 operative 已建立」的限定 |
-| v2（终态，未发生） | `rerun1` 完成后 | D-05 → `closed`；补记 CP / `rerun1` 的 commit sha、时间、X1 结果与预算消耗 |
+| v2（终态） | 2026-11-09T04:09:51Z | `rerun2` 9/9 PASS 后：D-05 → `closed`；D-13 补记裁定 1、运行器层修正与 `rerun2` 的 G0-7 PASS，状态 → `closed`；新增 D-14（CP 取自 attempt-1、Gate 0 取自 `rerun2` 的跨阶段组合，裁定 3）；D-01/D-02/D-03/D-06…D-12 与 N-01…N-05 原样保留 |

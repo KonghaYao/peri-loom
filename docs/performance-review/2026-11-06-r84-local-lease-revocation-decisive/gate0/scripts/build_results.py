@@ -14,6 +14,7 @@ D = L.D
 RAW = L.RAW
 RERUN_DIR = pathlib.Path(os.environ.get(
     "R84_G0_RERUN_DIR", str(D / "gate0" / "rerun1")))
+EPOCH_NAME = RERUN_DIR.name
 SKIP_X1 = os.environ.get("R84_G0_SKIP_X1") == "1"
 RESULTS_OUT = pathlib.Path(os.environ.get(
     "R84_G0_RESULTS_OUT", str(D / "gate0" / "gate0-results.json")))
@@ -406,11 +407,12 @@ if not SKIP_X1:
                    "abs(ln)=%.4f（判据本体见 criteria.json 的 gate0_x1_instrument）；按冻结文本保留数据"
                    "（`legs/_gate0-x1-attempt2-repeat-fail/`）并使用一次允许的重跑。更早的 attempt 1 因平台未设 "
                    "PERI_HRANA_EXPERIMENTAL=1 全部 404，未构成测量，原始产物保留在 "
-                   "`legs/_gate0-x1-attempt1-404/`。rerun1 的采纳对 abs(ln)=%.4f；phase A 的采纳对"
+                   "`legs/_gate0-x1-attempt1-404/`。%s 的采纳对 abs(ln)=%.4f；phase A 的采纳对"
                    "（abs(ln)=%.4f）完整保存在 `gate0/superseded-phaseA/raw/g0-x1-eval.json`。"
                    "X1 预算按最严口径 2/2 用尽，不再有第三次。"
                    % (history_code, attempt2.get("tp1", float("nan")), attempt2.get("tp2", float("nan")),
-                      attempt2.get("abs_ln_ratio", float("nan")), x1v["repeat"]["abs_ln_ratio"],
+                      attempt2.get("abs_ln_ratio", float("nan")), EPOCH_NAME,
+                      x1v["repeat"]["abs_ln_ratio"],
                       phase_a_adopted.get("abs_ln_ratio", float("nan"))))))
 
 document = {"round": "r84", "kind": "gate0", "generated_utc": L.now_utc(),

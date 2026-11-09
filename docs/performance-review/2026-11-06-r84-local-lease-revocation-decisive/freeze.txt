@@ -115,3 +115,17 @@ drivers_sha256=legs/drivers.sha256 sha256=784507eff04fc08e09468fa038df2ef37638d7
 x1_retry_budget=2/2 used（attempt2-repeat-fail=1，rerun1=2）；rerun1 的 X1 未开跑，重执行只能复用该槽位，不得有第 3 次
 stage_a_fix_head=2b87b19f66e6924643cc8ec87b9feadb8d8711fe 之上的证据提交链；见 git log --oneline
 construction_probe_sha256_rev2=73cf81da8b1bca251a1e979a0e397c09c947a0ad4e785ff515327c3e386bfcc3（ORDER.json 在 rerun1 中止后补记 commits 与 X1 预算口径；以本行为准，覆盖上面的 construction_probe 行的 sha）
+
+--- rerun2 收尾追加（2026-11-09T04:11:17Z；仍在「阶段 A 修复轮」这一节内，不新增段头）---
+gate0_epochs_chain=phaseA（superseded，D-01）→ rerun1（failed_before_x1，D-13）→ rerun2（operative）
+gate0_operative=gate0/rerun2/gate0-results.json（epoch=rerun2；9/9 status=PASS；generated_utc=2026-11-09T04:09:51Z）——本行覆盖第 106 行的 pending
+gate0_operative_sha256=f9c7631899ce7186f84886283cb4057f53cbf4c942261419bd131b1ba1d70651（gate0/rerun2/gate0-results.json；16836 bytes）——本行覆盖第 107 行的 n/a
+gate0_operative_summary=gate0/rerun2/summary.md sha256=4dc64a601505a46b650c8eaee985d66743b78e6b3f2b56dcdd09f52a433cb5f8 lines=59 bytes=4783
+gate0_rerun2_raw=gate0/rerun2/raw/（27 个文件；rerun2 的 R84_G0_RAW 指向此目录，因此 gate0/raw/ 的 rerun1 字节从未被写入）
+gate0_rerun1_status=failed_before_x1（G0-1…G0-8 = 7 PASS / G0-7 FAIL；Gate 0-X1 not_run）——第 108 行保持为历史事实
+gate0_x1_runs_operative=legs/_gate0-x1-run1、legs/_gate0-x1-run2（rerun2 的采纳对；tp1=1130.777 / tp2=1098.642 qps）
+gate0_first_stack_started_utc_rerun2=2026-11-09T04:00:32Z（PRECOMMIT committer time 2026-11-09T04:00:12Z，余量 20 s）
+x1_retry_budget_rerun2=2/2（attempt2-repeat-fail=1，rerun1/rerun2 共用第 2 槽位）；rerun2 只运行 1 次 g0_x1.py 且 PASS；不得有第 3 次——本行覆盖第 115 行的措辞
+deviations=deviations.md sha256=75f123080eca7ac0dbc03a62106fd6bf470b78883cd5895bd7832a16a0731218 lines=397 bytes=31130——本行覆盖第 113 行
+drivers_sha256=legs/drivers.sha256 sha256=9bf70f8bb4a7ba95a3f7401f12d7df61bfac0b751a8ef419439583bd655ac8d5 lines=33 bytes=2864——本行覆盖第 114 行
+freeze_txt_append_scope=本次只追加本段（第 117 行之后），第一段（1–101 行）与第 103 行的分隔线逐字节未改

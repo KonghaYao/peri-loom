@@ -1,0 +1,219 @@
+{
+  "id": "G0-7",
+  "started_utc": "2026-11-09T04:06:22Z",
+  "worker": "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-cand",
+  "worker_sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+  "cases": [
+    {
+      "case": "low-49",
+      "value": "49",
+      "expect": "fail_range",
+      "command": [
+        "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-cand",
+        "owned-worker",
+        "<authority>",
+        "/private/tmp/r84-stageA-exec/g0-rerun2/g7/cache-low-49",
+        "worker-a",
+        "127.0.0.1:25086"
+      ],
+      "port": 25086,
+      "env": {
+        "PERI_LEASE_REVALIDATE_INTERVAL_MS": "49"
+      },
+      "sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+      "exit_code": 1,
+      "stderr_text": "PERI_LEASE_REVALIDATE_INTERVAL_MS must be 0 (disabled) or within [50, 30000], got 49",
+      "elapsed_ms": 12.0,
+      "contains_wanted": true,
+      "wanted": "PERI_LEASE_REVALIDATE_INTERVAL_MS must be 0 (disabled) or within [50, 30000]",
+      "pass": true
+    },
+    {
+      "case": "high-30001",
+      "value": "30001",
+      "expect": "fail_range",
+      "command": [
+        "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-cand",
+        "owned-worker",
+        "<authority>",
+        "/private/tmp/r84-stageA-exec/g0-rerun2/g7/cache-high-30001",
+        "worker-a",
+        "127.0.0.1:25089"
+      ],
+      "port": 25089,
+      "env": {
+        "PERI_LEASE_REVALIDATE_INTERVAL_MS": "30001"
+      },
+      "sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+      "exit_code": 1,
+      "stderr_text": "PERI_LEASE_REVALIDATE_INTERVAL_MS must be 0 (disabled) or within [50, 30000], got 30001",
+      "elapsed_ms": 11.9,
+      "contains_wanted": true,
+      "wanted": "PERI_LEASE_REVALIDATE_INTERVAL_MS must be 0 (disabled) or within [50, 30000]",
+      "pass": true
+    },
+    {
+      "case": "zero",
+      "value": "0",
+      "expect": "start",
+      "command": [
+        "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-cand",
+        "owned-worker",
+        "<authority>",
+        "/private/tmp/r84-stageA-exec/g0-rerun2/g7/cache-zero",
+        "worker-a",
+        "127.0.0.1:25091"
+      ],
+      "port": 25091,
+      "env": {
+        "PERI_LEASE_REVALIDATE_INTERVAL_MS": "0"
+      },
+      "sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+      "exit_code": -15,
+      "alive_before_stop": true,
+      "listening": {
+        "listening": true,
+        "seconds": 0.002
+      },
+      "trace_lines": 0,
+      "trace_sample": [],
+      "stdout_tail": "{\"address\":\"127.0.0.1:25091\",\"ready\":true,\"service\":\"owned-worker\"}\n",
+      "stderr_tail": "",
+      "pass": true,
+      "started_seconds": 0.002
+    },
+    {
+      "case": "min-50",
+      "value": "50",
+      "expect": "start",
+      "command": [
+        "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-cand",
+        "owned-worker",
+        "<authority>",
+        "/private/tmp/r84-stageA-exec/g0-rerun2/g7/cache-min-50",
+        "worker-a",
+        "127.0.0.1:25094"
+      ],
+      "port": 25094,
+      "env": {
+        "PERI_LEASE_REVALIDATE_INTERVAL_MS": "50"
+      },
+      "sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+      "exit_code": -15,
+      "alive_before_stop": true,
+      "listening": {
+        "listening": true,
+        "seconds": 0.0
+      },
+      "trace_lines": 0,
+      "trace_sample": [],
+      "stdout_tail": "{\"address\":\"127.0.0.1:25094\",\"ready\":true,\"service\":\"owned-worker\"}\n",
+      "stderr_tail": "",
+      "pass": true,
+      "started_seconds": 0.0
+    },
+    {
+      "case": "max-30000",
+      "value": "30000",
+      "expect": "start",
+      "command": [
+        "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-cand",
+        "owned-worker",
+        "<authority>",
+        "/private/tmp/r84-stageA-exec/g0-rerun2/g7/cache-max-30000",
+        "worker-a",
+        "127.0.0.1:25095"
+      ],
+      "port": 25095,
+      "env": {
+        "PERI_LEASE_REVALIDATE_INTERVAL_MS": "30000"
+      },
+      "sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+      "exit_code": -15,
+      "alive_before_stop": true,
+      "listening": {
+        "listening": true,
+        "seconds": 0.0
+      },
+      "trace_lines": 0,
+      "trace_sample": [],
+      "stdout_tail": "{\"address\":\"127.0.0.1:25095\",\"ready\":true,\"service\":\"owned-worker\"}\n",
+      "stderr_tail": "",
+      "pass": true,
+      "started_seconds": 0.0
+    },
+    {
+      "case": "alpha",
+      "value": "abc",
+      "expect": "fail_integer",
+      "command": [
+        "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-cand",
+        "owned-worker",
+        "<authority>",
+        "/private/tmp/r84-stageA-exec/g0-rerun2/g7/cache-alpha",
+        "worker-a",
+        "127.0.0.1:25096"
+      ],
+      "port": 25096,
+      "env": {
+        "PERI_LEASE_REVALIDATE_INTERVAL_MS": "abc"
+      },
+      "sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+      "exit_code": 1,
+      "stderr_text": "PERI_LEASE_REVALIDATE_INTERVAL_MS must be an integer number of milliseconds, got \"abc\": invalid digit found in string",
+      "elapsed_ms": 35.4,
+      "contains_wanted": true,
+      "wanted": "must be an integer number of milliseconds",
+      "pass": true
+    },
+    {
+      "case": "negative",
+      "value": "-1",
+      "expect": "fail_integer",
+      "command": [
+        "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-cand",
+        "owned-worker",
+        "<authority>",
+        "/private/tmp/r84-stageA-exec/g0-rerun2/g7/cache-negative",
+        "worker-a",
+        "127.0.0.1:25097"
+      ],
+      "port": 25097,
+      "env": {
+        "PERI_LEASE_REVALIDATE_INTERVAL_MS": "-1"
+      },
+      "sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+      "exit_code": 1,
+      "stderr_text": "PERI_LEASE_REVALIDATE_INTERVAL_MS must be an integer number of milliseconds, got \"-1\": invalid digit found in string",
+      "elapsed_ms": 23.9,
+      "contains_wanted": true,
+      "wanted": "must be an integer number of milliseconds",
+      "pass": true
+    },
+    {
+      "case": "empty",
+      "value": "",
+      "expect": "fail_integer",
+      "command": [
+        "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-cand",
+        "owned-worker",
+        "<authority>",
+        "/private/tmp/r84-stageA-exec/g0-rerun2/g7/cache-empty",
+        "worker-a",
+        "127.0.0.1:25098"
+      ],
+      "port": 25098,
+      "env": {
+        "PERI_LEASE_REVALIDATE_INTERVAL_MS": ""
+      },
+      "sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+      "exit_code": 1,
+      "stderr_text": "PERI_LEASE_REVALIDATE_INTERVAL_MS must be an integer number of milliseconds, got \"\": cannot parse integer from empty string",
+      "elapsed_ms": 16.9,
+      "contains_wanted": true,
+      "wanted": "must be an integer number of milliseconds",
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}
