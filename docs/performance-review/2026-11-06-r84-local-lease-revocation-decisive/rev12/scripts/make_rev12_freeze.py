@@ -311,7 +311,10 @@ def parse_freeze_txt(text):
         if "=" not in line or ":" in line.split("=", 1)[0]:
             continue
         name, value = line.split("=", 1)
-        fields[name.strip()] = value.strip()
+        name = name.strip()
+        if " " in name:          # human-readable rows, same rule as check._freeze_txt_fields
+            continue
+        fields[name] = value.strip()
     return fields
 
 
@@ -388,7 +391,7 @@ def render_freeze_txt(freeze, pins):
         "gate0_dryrun_verdict=%s" % dryrun.get("verdict"),
         "gate0_dryrun_merge_allowed=%s" % str(bool(dryrun.get("merge_allowed"))).lower(),
         "gate0_dryrun_legs=%d" % int(dryrun.get("legs") or 0),
-        "gate0_dryrun_gates=%s" % dryrun.get("gates"),
+        "gate0_dryrun_gates=%s" % (dryrun.get("gates") or "").split()[0],
         "gate0_dryrun_np_instrument=%d" % int(dryrun.get("np_instrument") or 0),
         "gate0_is_measurement_leg=false",
         "revision_11_unchanged=true",
