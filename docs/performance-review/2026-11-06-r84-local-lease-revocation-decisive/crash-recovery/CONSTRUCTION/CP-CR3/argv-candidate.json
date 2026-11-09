@@ -1,0 +1,23 @@
+{
+  "probe": "CP-CR3",
+  "role": "candidate",
+  "attempt": 1,
+  "started_utc": "2026-11-09T03:35:16Z",
+  "wrapper": "run-cp-cr3.sh",
+  "script": "/private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/crash-recovery/CONSTRUCTION/CP-CR3/scripts/cp_cr3.py",
+  "run_dir": "/private/tmp/r84-stageA-exec/cp/CP-CR3-candidate/run",
+  "out": "/private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/crash-recovery/CONSTRUCTION/CP-CR3",
+  "port": 24210,
+  "dev_py": "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/src/cand/prototypes/v1/platform/dev.py",
+  "platform": "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-platform-cand",
+  "worker": "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-cand",
+  "peri": "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri",
+  "seed": "/private/tmp/r84-construction/wt/docs/performance-review/2026-11-04-r56-cursor-page-pipeline/fixture/seed_fixture.py",
+  "launcher_log": "/private/tmp/r84-stageA-exec/cp/CP-CR3-candidate/launcher.log",
+  "credential_file": "<scratch>/credential.txt (0600, not committed)",
+  "env": {
+    "PERI_LEASE_REVALIDATE_INTERVAL_MS": "50"
+  },
+  "exit_code": 0,
+  "finished_utc": "2026-11-09T03:35:33Z"
+}
