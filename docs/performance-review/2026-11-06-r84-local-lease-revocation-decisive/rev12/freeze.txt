@@ -18,14 +18,14 @@ supersedes_package_commit=8da441ff68ef8ff67c11781dadcb93302d3e05a2
 supersedes_finalize_commit=9adaf113
 supersedes_measurement_legs=0
 # revision_reason: rev11 的 84 腿 campaign 未产出可合入判决；rev12 只修仪器（checker 的 判决可得性与槽位类型判据），判据逐字节不变；Gate 0-REAL 按 R1 继承 rev10。
-frozen_at_utc=2026-11-09T15:57:24Z
-freeze_commit=84d0ae4b4063c6fdc2caa4116552904f25f9c883
-package_commit=3ca6104be3a81436cd82110e0eb07f2820463405
+frozen_at_utc=2026-11-09T15:57:46Z
+freeze_commit=e5b953085fed3edee0fd3461474fce06d9e05808
+package_commit=None
 identity_model=content_commit+package_commit
 freeze_tag_object=absent
 criteria_sha256=f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff
-criteria_commit=84d0ae4b4063c6fdc2caa4116552904f25f9c883
-freeze_tree=1bfdb29a2c36c830bad568032245f741a58c2b00
+criteria_commit=e5b953085fed3edee0fd3461474fce06d9e05808
+freeze_tree=2ba6430157341d1bbb865792419033fd3b6444fb
 protocol_sha256=00659adeb62350395805314f5f199c24c9528ffcfa542aa32d46dfb506698057
 frozen_before_any_leg_of_epoch=true
 frozen_before_any_r84_leg=false
@@ -115,7 +115,7 @@ legs/scripts/harness/issue28/report.py       sha256=773d06d1c56a153a4724970f499e
 legs/scripts/harness/issue28/run.py          sha256=499ad87f0d6264f8c387209fcc832204274058119604cd6fea0febacaec36676 lines=312 bytes=12337
 legs/scripts/harness/issue28/runner.py       sha256=20ae53c53e3c2ec599ae0e7e4fb22438c7284e6996b40091c08cd97ad080c5dc lines=891 bytes=41741
 checks/fixtures/inject_rev12.py              sha256=c96fbe4b0a90d5306619ce6b271d1ab6783ee7f4e74c22f141fddd5e419cc44a lines=335 bytes=13931
-checks/fixtures/make_campaign_rev12.py       sha256=f8c9705143df836943f7bd63ceba1d95794ebf30ebf21250a0ffbe4b458e4c40 lines=798 bytes=42775
+checks/fixtures/make_campaign_rev12.py       sha256=1ae409bc447ed2d1a07afd1b08cbb3519e60accd4c4fbc0c5d908b5cc550d96a lines=811 bytes=43572
 checks/dryrun-expectations.json              sha256=1ba5cd9f32e6a19e870d54828bd9ff5cc2c026764ad041281b1d85a02fab9769 lines=43 bytes=1453
 legs/scripts/aggregate_selfcheck.py          sha256=b723c687f113383ef9e91ba6daadd125916e0bea0077627ed93248cf9791044c lines=216 bytes=9517
 legs/scripts/gate0_x1.py                     sha256=9c1200f9fca0404aea58f8e008c6e63d456ba5d24a1e131c2ff370b72e9d5481 lines=140 bytes=7098
