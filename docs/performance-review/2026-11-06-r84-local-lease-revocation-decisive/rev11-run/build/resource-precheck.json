@@ -1,0 +1,10 @@
+{
+  "free_gib_strict": 0.14,
+  "reclaimable_gib_with_inactive": 9.52,
+  "disk_free_gb": 147.9,
+  "min_memory_gib": 3.0,
+  "min_disk_gib": 8.0,
+  "ok": true,
+  "ts": "2026-11-09T09:33:09Z",
+  "rc": 0
+}

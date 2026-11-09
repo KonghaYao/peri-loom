@@ -1,0 +1,80 @@
+{
+  "tool": "V15 identity roundtrip",
+  "package": "/private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev11",
+  "stamps": {
+    "criteria_sha256": {
+      "freeze_txt": "f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff",
+      "leglib": "f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff",
+      "live": "f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff"
+    },
+    "criteria_commit": {
+      "freeze_txt": "7f27eb95943efdfb8ec84ac9c1cb8b28a84a63d1",
+      "leglib": "7f27eb95943efdfb8ec84ac9c1cb8b28a84a63d1",
+      "live": "7f27eb95943efdfb8ec84ac9c1cb8b28a84a63d1"
+    },
+    "freeze_tree": {
+      "freeze_txt": "bdf5ed1a5905cf1bb91f1f017a88bcf2b1a1023e",
+      "leglib": "bdf5ed1a5905cf1bb91f1f017a88bcf2b1a1023e",
+      "live": "bdf5ed1a5905cf1bb91f1f017a88bcf2b1a1023e"
+    },
+    "protocol_sha256": {
+      "freeze_txt": "4d7f524a043a771c8719d22504893e26e0dcb87128c7de448a0c0a09d2d0ba2c",
+      "leglib": "4d7f524a043a771c8719d22504893e26e0dcb87128c7de448a0c0a09d2d0ba2c",
+      "live": "4d7f524a043a771c8719d22504893e26e0dcb87128c7de448a0c0a09d2d0ba2c"
+    },
+    "freeze_tag_object": {
+      "freeze_txt": "absent",
+      "leglib": "absent",
+      "live": "absent"
+    }
+  },
+  "git_types": {
+    "criteria_sha256": {
+      "value": "f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff",
+      "recomputed": "f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff",
+      "kind": "sha256"
+    },
+    "protocol_sha256": {
+      "value": "4d7f524a043a771c8719d22504893e26e0dcb87128c7de448a0c0a09d2d0ba2c",
+      "recomputed": "4d7f524a043a771c8719d22504893e26e0dcb87128c7de448a0c0a09d2d0ba2c",
+      "kind": "sha256"
+    },
+    "criteria_commit": {
+      "value": "7f27eb95943efdfb8ec84ac9c1cb8b28a84a63d1",
+      "type": "commit",
+      "rc": 0,
+      "kind": "git"
+    },
+    "freeze_tree": {
+      "value": "bdf5ed1a5905cf1bb91f1f017a88bcf2b1a1023e",
+      "type": "tree",
+      "rc": 0,
+      "kind": "git"
+    }
+  },
+  "json_text": {
+    "freeze_commit": true,
+    "merged_criteria": true,
+    "pins": true,
+    "manifest": true
+  },
+  "positive": {
+    "G6.6": "PASS",
+    "G6.12": "PASS",
+    "G6.13": "PASS",
+    "G6.16": "PASS"
+  },
+  "positive_report": "/private/tmp/r84-rev11-v15/v15-checker.json",
+  "negative_control": {
+    "applied": true,
+    "gates": {
+      "G6.6": "PASS",
+      "G6.12": "PASS",
+      "G6.13": "NOT_PROVEN",
+      "G6.16": "FAIL"
+    },
+    "report": "/private/tmp/r84-rev11-v15/v15-checker-bad.json"
+  },
+  "problems": [],
+  "status": "PASS"
+}

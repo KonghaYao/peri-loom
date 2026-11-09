@@ -1,0 +1,35 @@
+{
+  "frozen_manifest": "gate0/real-bodies/manifest.json",
+  "fresh_manifest": "/private/tmp/r84-rev11-gate0/real-bodies/manifest.json",
+  "frozen_epoch": "r84-rev10",
+  "fresh_epoch": "r84-rev10",
+  "frozen_captured_at": "2026-11-09T08:11:23Z",
+  "fresh_captured_at": "2026-11-09T09:39:42Z",
+  "ignored": [
+    "epoch",
+    "captured_at_utc",
+    "elapsed_seconds",
+    "run_dir",
+    "resource_preflight",
+    "response_sha256 (query_duration_ms differs by design)"
+  ],
+  "cases": [
+    "G0-R1",
+    "G0-R2",
+    "G0-R3",
+    "G0-R4",
+    "G0-R5",
+    "G0-R6"
+  ],
+  "case_count": 6,
+  "binaries": {
+    "platform": "a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560",
+    "worker_candidate": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+    "worker_baseline": "1330e3990042eb5d311fc481e841ba42f78c7777758af76bc8a9883edf467987",
+    "peri_cli": "22f32d099e0499be177a16ee2ddcc3717039e91862b97339a887a9ea18cd3e26",
+    "launcher": "10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793",
+    "seed_fixture": "092c2ad78024084cc9364de6b7710276e2fd04a03a552cc61dd1699f86626210"
+  },
+  "status": "PASS",
+  "problems": []
+}
