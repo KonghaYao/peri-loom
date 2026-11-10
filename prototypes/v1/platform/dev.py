@@ -1007,13 +1007,16 @@ def experimental_environment(environment, maintenance=False):
     prepare_slow_diagnostic_directory, while the group-phase switch writes to stderr only.
     All-call RPC links use the same existing slow sink and private directory. Forwarding
     that literal name does not enable the sink without PERI_DIAG_SLOW=1.
+    The session-validation kill switch is also worker-only. Preserve explicit values;
+    an unset caller keeps the worker's own default.
     """
     for name, value in os.environ.items():
         # Temporary diagnostic forwarding: remove these names and their guard once slow
         # diagnostics become a supported flag or are no longer needed.
         if (name in ("PERI_WORK_METRICS", "PERI_WORKER_DB_IDLE_UNLOAD_MS", "PERI_ADMISSION_TRACE",
                      "PERI_DIAG_SLOW", "PERI_DIAG_DIR", "PERI_DIAG_GROUP_PHASE", "PERI_DIAG_RPC_LINK", "PERI_REQUEST_READ_TRACE")
-                or (maintenance and name.startswith("PERI_MAINTENANCE_"))):
+                or (maintenance and (name.startswith("PERI_MAINTENANCE_")
+                                     or name == "PERI_SESSION_VALIDATION_LOCAL"))):
             environment[name] = value
     return environment
 
