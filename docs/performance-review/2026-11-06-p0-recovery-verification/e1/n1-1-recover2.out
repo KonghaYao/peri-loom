@@ -1,0 +1,1 @@
+{"ready": true, "service": "recovery", "recovery": true, "sql": "disabled", "hrana": "disabled", "address": "http://127.0.0.1:23000", "connection_file": "/private/tmp/peri-w1e1-n1-1/connection.json"}

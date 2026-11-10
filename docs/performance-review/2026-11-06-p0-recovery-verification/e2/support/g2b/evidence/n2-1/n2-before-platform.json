@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "kind": "platform_recovery_inspection",
+  "failure": {
+    "step": "state",
+    "message": "lstat /private/tmp/peri-g2b-runs/n2-1/platform/state.json: no such file or directory"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "killed_pid": 88939,
+  "launcher_exit": 1,
+  "marker_after_crash": {
+    "bytes": "dirty\n",
+    "present": true,
+    "sha256": "abe9c2071f1d073a4d40678af6637e240a01cc64637e0862ea1c441e0032910e"
+  },
+  "ready": {
+    "address": "http://127.0.0.1:23302",
+    "connection_file": "/private/tmp/peri-g2b-runs/n5-2/connection.json",
+    "ready": true,
+    "service": "local-project",
+    "topology_file": "/private/tmp/peri-g2b-runs/n5-2/topology.json"
+  },
+  "rows_before": [
+    [
+      1,
+      "ack-before-crash"
+    ],
+    [
+      2,
+      "second-row"
+    ]
+  ],
+  "seal_after_crash": {
+    "clean": false,
+    "etag": "a42dd9f70975048c3511a8ec79feca4903c164299fd2b1cd3dc3d807c5b5b10e",
+    "matches": 1,
+    "name": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+    "owner": "4fb4a1cbf72bd4212916523d824424e5762f169eb56cd72c432bff81475d7e80",
+    "path": "/private/tmp/peri-g2b-runs/n5-2/backend/c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+    "payload_sha256": "ebd356770a840b5e800d35af18bdeb2a33f3fc48ff621494144a949eb917b6b3",
+    "record": {
+      "clean": false,
+      "owner": "4fb4a1cbf72bd4212916523d824424e5762f169eb56cd72c432bff81475d7e80",
+      "version": 1
+    },
+    "sha256": "97b593d7081cab7ac8c68769bef9a32d9da274f32c4855bb6c67d3dbe3eea63a"
+  },
+  "terminal": {
+    "pending": 0,
+    "terminal": 5,
+    "total": 5
+  }
+}

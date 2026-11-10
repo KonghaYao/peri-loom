@@ -1,0 +1,2 @@
+FAIL: test_cli_default_false_persists_and_reopens (__main__.WriterProfileTests.test_cli_default_false_persists_and_reopens)
+FAIL: test_cli_explicit_true_persists_and_reopens (__main__.WriterProfileTests.test_cli_explicit_true_persists_and_reopens)

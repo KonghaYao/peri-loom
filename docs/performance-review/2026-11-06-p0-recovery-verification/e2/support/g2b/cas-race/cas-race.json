@@ -1,0 +1,510 @@
+{
+  "attempts": 20,
+  "cas_rejected_attempts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "dirty_seal_refusal_attempts": [
+    9
+  ],
+  "both_ready_attempts": [],
+  "results": [
+    {
+      "attempt": 1,
+      "seconds": 1.226,
+      "outcomes": [
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        },
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        }
+      ],
+      "seal": {
+        "etag": "1a689e4ab05ab008d90ebaafbf3baab569fa0fd89d5da6208cf50489467a9ae4",
+        "record": {
+          "version": 1,
+          "owner": "498c058d57102d0e4dfd072d8a6e10df4854d2247cd6711719a9a4684d9a693a",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "seconds": 1.227,
+      "outcomes": [
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        },
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        }
+      ],
+      "seal": {
+        "etag": "c71d5e29da7a116ba7043f18b242f054b5e44fbc660ec3d9f134c001cdb8b39a",
+        "record": {
+          "version": 1,
+          "owner": "fd72bac06e6e954dabe698b05786796363d4be3ecbf485e7dc2ffe5de3d1fdc7",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 3,
+      "seconds": 1.218,
+      "outcomes": [
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        },
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        }
+      ],
+      "seal": {
+        "etag": "120e1aae3ffdc1d7278d77678de45ffd9f6b4254e7543405bb5369c93c732605",
+        "record": {
+          "version": 1,
+          "owner": "1c798757397126d959208cd9acaa8f0acc905eee9a04753e6358e0528b2ef1b4",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 4,
+      "seconds": 1.222,
+      "outcomes": [
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        },
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        }
+      ],
+      "seal": {
+        "etag": "2d3d67ab0c553dd4f9914a8c073b08376a047a9a0609f0bfc6c9b38833f633b1",
+        "record": {
+          "version": 1,
+          "owner": "bc0c6b55be5a966bea5383abf1f6aa3c343f994a04075d9f1335e05531ea00f5",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 5,
+      "seconds": 1.223,
+      "outcomes": [
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        },
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        }
+      ],
+      "seal": {
+        "etag": "4875a3de9a824a61992d05bb56f48f10913a32b00b9191ec45449099d741840b",
+        "record": {
+          "version": 1,
+          "owner": "346ca9d3daf2bc48b84b7483d2a587f18bedc7ff762b30c6d4868eccb9620604",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 6,
+      "seconds": 1.228,
+      "outcomes": [
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        },
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        }
+      ],
+      "seal": {
+        "etag": "3df943889762a9ffae6f83fbf3723023b2a560d8df4d821d845bfacb303285e9",
+        "record": {
+          "version": 1,
+          "owner": "fb4936d066ab29dd08265b19894c4ff62549ad1fe02f22de49e4e5993a9212e9",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 7,
+      "seconds": 1.221,
+      "outcomes": [
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        },
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        }
+      ],
+      "seal": {
+        "etag": "a8e73707fce507a82574ca89b6896913bd0f666bf4a412cb0b649657997f97f8",
+        "record": {
+          "version": 1,
+          "owner": "cbceaf24d823ee812fca2104da74370738ea04c088c979195b2d4f0e114617aa",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 8,
+      "seconds": 1.223,
+      "outcomes": [
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        },
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        }
+      ],
+      "seal": {
+        "etag": "074b905f1cd1504d3ec66f34687301735af803d76844a5a0f161ccfce83c6ffc",
+        "record": {
+          "version": 1,
+          "owner": "054c40e2e04dae0af37ef822ee694716729de5802cf8e48ce95929012d80130a",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 9,
+      "seconds": 1.227,
+      "outcomes": [
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        },
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "dirty backend authority seal; authority recovery start_normal: path=Clean"
+        }
+      ],
+      "seal": {
+        "etag": "59d23c9e907d56ee1b0abf140046e6766b22c680bca9529becb52f2e604156bd",
+        "record": {
+          "version": 1,
+          "owner": "d93bf0f1a771e0eda756f45fc773bfc81d6f94a5c01e07e992d0d6381b2ffeac",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 10,
+      "seconds": 1.227,
+      "outcomes": [
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        },
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        }
+      ],
+      "seal": {
+        "etag": "3ec1afd7cb15251e3511eb14969c306f058e524daa400ccb435a8478d1d6ddbc",
+        "record": {
+          "version": 1,
+          "owner": "9a8fcdd8d9da9c7d74adde5a35765adcbc0d8e10a528d542c5b948805b194224",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 11,
+      "seconds": 1.222,
+      "outcomes": [
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        },
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        }
+      ],
+      "seal": {
+        "etag": "6597edd8ea402b3abf2e46b3da477ee35d32dc96202c669fa87f9b83999d7068",
+        "record": {
+          "version": 1,
+          "owner": "3352ae393a2ae6d36e13125d853c4b0ddb636c53dce4bb62048c1c1420685840",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 12,
+      "seconds": 1.221,
+      "outcomes": [
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        },
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        }
+      ],
+      "seal": {
+        "etag": "08d89b7bc2e09f655c8d0401442d237da4e5842426ceeb6568f6652e584c2a8c",
+        "record": {
+          "version": 1,
+          "owner": "10fcd4207de7bf45c5727e78f657e4649ff87a9d67dcbeb6119b30cc422e8d8a",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 13,
+      "seconds": 1.225,
+      "outcomes": [
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        },
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        }
+      ],
+      "seal": {
+        "etag": "d8e4e4377d1f7a9e59b5909f35b12e74fca91dedacd33742e04f5c4f4fba8708",
+        "record": {
+          "version": 1,
+          "owner": "f849ab511fab3ac67a9f65472468b08cffd2439465b452fc770159262ae9bfb4",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 14,
+      "seconds": 1.22,
+      "outcomes": [
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        },
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        }
+      ],
+      "seal": {
+        "etag": "8f66961d46aca49efba9c89eeec44589a604237a18f2791d263f9f08a19029a0",
+        "record": {
+          "version": 1,
+          "owner": "827d6ae2cdeb1b45afa830316b10b9c9e4ba7c0b67a025e7576fa7cc35f6bb0c",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 15,
+      "seconds": 1.222,
+      "outcomes": [
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        },
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        }
+      ],
+      "seal": {
+        "etag": "5a2053afdb6aa5d608d786b5a6a792b971fea4b2aebcbe36f9a0f28379de3baf",
+        "record": {
+          "version": 1,
+          "owner": "6c698669d0f6ff868dd45b464b8868d2f5c4795703d99d0205207104dac8a398",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 16,
+      "seconds": 1.217,
+      "outcomes": [
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        },
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        }
+      ],
+      "seal": {
+        "etag": "841f45752d03accbeb40d430709267f4140d1e2040c019575a866bf41cbf4f38",
+        "record": {
+          "version": 1,
+          "owner": "845fbbc0a3163405db4a1cdbe6bacb9a311b9b2d6af68f5d234aac18ce43bb3b",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 17,
+      "seconds": 1.221,
+      "outcomes": [
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        },
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        }
+      ],
+      "seal": {
+        "etag": "e4a31f4600d6cf4277554bba6b1a69367e69623ba807bf8d3089c3bdc154840f",
+        "record": {
+          "version": 1,
+          "owner": "abff57336d7d1d9387bf256e43afea1ad5e07a1d5eb5ba7ea34e5c41208e7967",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 18,
+      "seconds": 1.223,
+      "outcomes": [
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        },
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        }
+      ],
+      "seal": {
+        "etag": "cb91aeff0a0de14324ba5feb4dd8a2880568672656fa33a6f23534fe4eb6c909",
+        "record": {
+          "version": 1,
+          "owner": "c0dcc98cd49cafd2512d427c4a6139e884cd42a35fc0894209bb0d0afe73e8fd",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 19,
+      "seconds": 1.221,
+      "outcomes": [
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        },
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        }
+      ],
+      "seal": {
+        "etag": "2745452e59e12d4c4409886798d39b1711cfa3db20155dc37c2842a42a840508",
+        "record": {
+          "version": 1,
+          "owner": "ee5bb86afeaf32b78f714380273513254977a2640abf1c20d98c33d7e25f7771",
+          "clean": false
+        }
+      }
+    },
+    {
+      "attempt": 20,
+      "seconds": 1.216,
+      "outcomes": [
+        {
+          "alive_at_1_2s": true,
+          "exit": -9,
+          "stderr": ""
+        },
+        {
+          "alive_at_1_2s": false,
+          "exit": 1,
+          "stderr": "object store precondition failed"
+        }
+      ],
+      "seal": {
+        "etag": "abebc625c82fc3c740335ef2091f8cdab39de27ecf9a1ad16df9ce99d2257bff",
+        "record": {
+          "version": 1,
+          "owner": "5d4cc4dfd03c1600e92680ad042c9511af804fa96aafe3d6d34fc9c888d2ae11",
+          "clean": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "attempts": [],
+  "authority_lock": {
+    "bytes": "dirty\n",
+    "present": true,
+    "sha256": "abe9c2071f1d073a4d40678af6637e240a01cc64637e0862ea1c441e0032910e"
+  },
+  "records": {
+    "launcher-startup-attempt.json": {
+      "present": true,
+      "sha256": "e05a3c84809c38cc13ce0394c78a16095ae0e62306208f80fde33268fd2142c8"
+    },
+    "launcher-startup-attempt.pre-recovery.json": {
+      "present": false,
+      "sha256": null
+    },
+    "launcher-stop.json": {
+      "present": false,
+      "sha256": null
+    },
+    "launcher-stop.pre-recovery.json": {
+      "present": false,
+      "sha256": null
+    },
+    "launcher-terminal.json": {
+      "present": false,
+      "sha256": null
+    }
+  },
+  "run_dir": "/private/tmp/peri-w1e1-n1-1",
+  "seal_objects": [
+    {
+      "checksum": "0270238a814405630855c9a2a42fe15afe0bb517ee3639c6d5a1e5de174c5e4f",
+      "etag": "2abef7da21d7e6102f367909ece6d93630814bf4eac78b6885b1fedb33ecd7da",
+      "file": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+      "file_sha256": "710f6d1aece3d41f022d79c5c286dc44ed925ceae6dadaf15cf8efc4a1bce55f"
+    }
+  ]
+}

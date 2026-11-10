@@ -1,0 +1,29 @@
+{
+  "pre_seal_etags": [
+    "7487176a0ccc28b6cc9aa8b1113d71d4bd68c4b377e9527f151fe1ffdabffa3d"
+  ],
+  "launcher_pid": 80238,
+  "authority_pid": null,
+  "kill": null,
+  "launcher_returncode": 1,
+  "seal_after": [
+    "91dbef9578e6f2e934b22355c79da348e314c09110197bfb0ce2919f56afa087"
+  ],
+  "attempt_after": {
+    "directory": "attempt-0001",
+    "phase": "failed",
+    "post": null,
+    "result": {
+      "outcome": "failed",
+      "error": "authority seal is unavailable after takeover"
+    },
+    "files": [
+      "attempt.json",
+      "evidence.json",
+      "plan.json",
+      "platform.json",
+      "storage.json"
+    ]
+  },
+  "terminal_present": false
+}

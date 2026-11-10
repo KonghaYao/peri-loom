@@ -1,0 +1,124 @@
+{
+  "evidence_previous_authority": {
+    "etag": "505c309373239118f2bf7a8cfdcc1043a33e93b0c20b213eb78f8c1c9870942e",
+    "owner": "c60b1d0a999d9a6dde2d6dd2f2327e1feb174a11efa98b8b12333eb9a28815c9"
+  },
+  "evidence_storage_digest_matches": true,
+  "live_seal_etag": "de3e559117d4ec0dd6994fe450ccfb7bf730500f6a666bf4562ad7dbe811fdd8",
+  "live_seal_owner": "2aefbcbaabe438e28edfed2d6f32b389d76e97335c5f4132f2ed2a36b3118831",
+  "marker_bytes": "dirty\n",
+  "marker_sha256_unchanged": true,
+  "plan": {
+    "backend": "local",
+    "decision": "start_restricted",
+    "decision_detail": {
+      "decision": "start_restricted",
+      "pending_unknown": []
+    },
+    "operator_actions": [],
+    "path": "post_ready_crash",
+    "replay_policy": "never",
+    "seal_expectation": {
+      "etag": "505c309373239118f2bf7a8cfdcc1043a33e93b0c20b213eb78f8c1c9870942e",
+      "owner": "c60b1d0a999d9a6dde2d6dd2f2327e1feb174a11efa98b8b12333eb9a28815c9"
+    },
+    "seal_verified": null,
+    "steps": [
+      {
+        "detail": "marker=dirty; the previous authority did not complete its shutdown path",
+        "evidence": "authority.lock bytes",
+        "id": "startup_marker",
+        "operator_action": null,
+        "outcome": "passed"
+      },
+      {
+        "detail": "the old state-directory owner is gone; this does not by itself prove a remote terminal",
+        "evidence": "exclusive authority.lock",
+        "id": "state_dir_exclusive",
+        "operator_action": null,
+        "outcome": "passed"
+      },
+      {
+        "detail": "readiness was announced; SQL may have been admitted, so a startup rollback is forbidden",
+        "evidence": "launcher readiness record",
+        "id": "readiness",
+        "operator_action": null,
+        "outcome": "passed"
+      },
+      {
+        "detail": "the recovery journal and the terminal account are present and bound by digests",
+        "evidence": "operation journal and terminal digests",
+        "id": "recovery_journal",
+        "operator_action": null,
+        "outcome": "passed"
+      },
+      {
+        "detail": "the local storage digest is present; the authority compared it with its own derivation before evaluating this plan",
+        "evidence": "launcher storage facts re-derived by the authority",
+        "id": "storage_evidence",
+        "operator_action": null,
+        "outcome": "passed"
+      },
+      {
+        "detail": "the committed WAL prefix is structurally replayable; row read-back remains a post-recovery acceptance step",
+        "evidence": "WAL committed prefix",
+        "id": "durable_prefix_replayed",
+        "operator_action": null,
+        "outcome": "passed"
+      },
+      {
+        "detail": "the launcher verified the audit chain at the recorded head",
+        "evidence": "audit head and launcher verification result",
+        "id": "audit_reconciled",
+        "operator_action": null,
+        "outcome": "passed"
+      },
+      {
+        "detail": "local evidence proves the WAL committed prefix is replayable; row read-back is a mandatory post-recovery acceptance step, not a recovery-evidence boolean",
+        "evidence": "local backend evidence",
+        "id": "confirmed_writes_readable",
+        "operator_action": null,
+        "outcome": "not_applicable"
+      },
+      {
+        "detail": "7 known operations; no unknown operations remain",
+        "evidence": "known/unknown operation lists",
+        "id": "operations_reconciled",
+        "operator_action": null,
+        "outcome": "passed"
+      },
+      {
+        "detail": "floor_revision=11 root_revision=19 operations_checkpoint=11",
+        "evidence": "platform state floor and authority root revisions",
+        "id": "floor_and_root",
+        "operator_action": null,
+        "outcome": "passed"
+      },
+      {
+        "detail": "old owner is bound to the evidence; a takeover CAS must match etag 505c309373239118f2bf7a8cfdcc1043a33e93b0c20b213eb78f8c1c9870942e",
+        "evidence": "seal owner and etag recorded before the crash",
+        "id": "old_authority_term",
+        "operator_action": null,
+        "outcome": "passed"
+      },
+      {
+        "detail": "pid 89396 joined the launcher stop; exact argv is bound by its digest",
+        "evidence": "launcher-observed joined process, exact recorded argv digest, exclusive state-directory lock",
+        "id": "old_process_stopped",
+        "operator_action": null,
+        "outcome": "passed"
+      },
+      {
+        "detail": "no old local process can still write this volume; local process proof is not reused for a remote backend",
+        "evidence": "local backend: exclusive state-directory lock and joined old process",
+        "id": "backend_terminal",
+        "operator_action": null,
+        "outcome": "passed"
+      }
+    ],
+    "version": 2
+  },
+  "returncode": 1,
+  "seal_unchanged": true,
+  "stderr": "authority seal owner/etag changed after the recovery evidence was produced"
+}

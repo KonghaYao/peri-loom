@@ -1,0 +1,51 @@
+{
+  "attempt1_immutable": {
+    "attempt.json": {
+      "after": "08876a51ce34d08e12566eaca9e1b7db45510797d0121c0a5860a2c9e1bf3403",
+      "before": "08876a51ce34d08e12566eaca9e1b7db45510797d0121c0a5860a2c9e1bf3403",
+      "unchanged": true
+    },
+    "evidence.json": {
+      "after": "49f0155aafbf6e1b00f6a68f37ca0dadc85906bf855b6474ddf1bf2d7d123ccb",
+      "before": "49f0155aafbf6e1b00f6a68f37ca0dadc85906bf855b6474ddf1bf2d7d123ccb",
+      "unchanged": true
+    },
+    "plan.json": {
+      "after": "48e71ed5e0ff26e7f6f7e457100b88a174c14c82b50ca2ba0e8522cce4a6e30d",
+      "before": "48e71ed5e0ff26e7f6f7e457100b88a174c14c82b50ca2ba0e8522cce4a6e30d",
+      "unchanged": true
+    },
+    "platform.json": {
+      "after": "e7e9227dbc783c8177247282712aa8247e31eddc6a382d8c4964ce9f91d2fcd5",
+      "before": "e7e9227dbc783c8177247282712aa8247e31eddc6a382d8c4964ce9f91d2fcd5",
+      "unchanged": true
+    },
+    "storage.json": {
+      "after": "5cf756e4d4a7bb2697a211fcab4917b0fd527770e572687f15c11b4a35e9f2b1",
+      "before": "5cf756e4d4a7bb2697a211fcab4917b0fd527770e572687f15c11b4a35e9f2b1",
+      "unchanged": true
+    }
+  },
+  "attempt1_seal_matches_live_at_kill": true,
+  "comparisons": {
+    "etag": {
+      "attempt1_post": "50c076898ba867818006ab23a111d50c6f9b9c773fe99c9556b093964d2ff6d5",
+      "attempt2_pre": "50c076898ba867818006ab23a111d50c6f9b9c773fe99c9556b093964d2ff6d5",
+      "equal": true
+    },
+    "owner": {
+      "attempt1_post": "97c7d5b343b11ee641da1a83f1f954801174528350cc6669415115ea469f745f",
+      "attempt2_pre": "97c7d5b343b11ee641da1a83f1f954801174528350cc6669415115ea469f745f",
+      "equal": true
+    },
+    "sha256": {
+      "attempt1_post": "3206c1555ae31ee560db2da4b50b6a06ebe4ec4edd5a5349ddc2ce264100738d",
+      "attempt2_pre": "3206c1555ae31ee560db2da4b50b6a06ebe4ec4edd5a5349ddc2ce264100738d",
+      "equal": true
+    }
+  },
+  "evidence1_sha256": "49f0155aafbf6e1b00f6a68f37ca0dadc85906bf855b6474ddf1bf2d7d123ccb",
+  "evidence2_sha256": "f72cc514b6c1b2cd45f20b16f3e81113d80dbd76b92b9612f3113dd11349a103",
+  "evidence_reused": false,
+  "launcher_terminal_present_after_attempt1": false
+}

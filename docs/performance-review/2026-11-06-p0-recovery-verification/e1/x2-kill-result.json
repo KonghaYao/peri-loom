@@ -1,0 +1,40 @@
+{
+  "pre_seal_etags": [
+    "a8049ef8b9c54400a95174da79b9ded3877f0a31784fc492cc84829fba738ab6"
+  ],
+  "launcher_pid": 80513,
+  "authority_pid": 80524,
+  "kill": {
+    "pid": 80524,
+    "steps": 3,
+    "taken": true,
+    "seal_at_stop": [
+      "9bdbac035744f2508acb3ab18cb874401140c5e872890869c772d2608c86361b"
+    ],
+    "ready_printed_at_stop": false,
+    "attempt_phase": "authority_starting",
+    "attempt_post": null,
+    "elapsed_s": 0.167
+  },
+  "launcher_returncode": 1,
+  "seal_after": [
+    "9bdbac035744f2508acb3ab18cb874401140c5e872890869c772d2608c86361b"
+  ],
+  "attempt_after": {
+    "directory": "attempt-0001",
+    "phase": "failed",
+    "post": null,
+    "result": {
+      "outcome": "failed",
+      "error": "authority did not become ready; inspect private logs; launcher cleanup failed: authority exited without a clean proof"
+    },
+    "files": [
+      "attempt.json",
+      "evidence.json",
+      "plan.json",
+      "platform.json",
+      "storage.json"
+    ]
+  },
+  "terminal_present": false
+}

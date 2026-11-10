@@ -1,0 +1,162 @@
+{
+  "attempts": [
+    {
+      "directory": "attempt-0001",
+      "files": {
+        "attempt.json": {
+          "present": true,
+          "sha256": "51125e9291f58c88019d911f29b378c0b6a41b743535af66776e1d90a97b738a"
+        },
+        "evidence.json": {
+          "present": true,
+          "sha256": "3b162ebac46b7b524bbf67e567a76380b0dc146164bcc57cf201a3f20bae75e9"
+        },
+        "evidence_sha256": "3b162ebac46b7b524bbf67e567a76380b0dc146164bcc57cf201a3f20bae75e9",
+        "number": 1,
+        "phase": "failed",
+        "plan.json": {
+          "present": true,
+          "sha256": "25d2247521ff2f7d4c5a1067a37a74eff4a02d2f64da11ee287bc572b6a62fcc"
+        },
+        "plan_sha256": null,
+        "platform.json": {
+          "present": true,
+          "sha256": "3733bb884e879575004565b6be4ccd4186318c787ba6ec5458e42123327b9c31"
+        },
+        "post": null,
+        "pre_seal": {
+          "clean": false,
+          "etag": "2abef7da21d7e6102f367909ece6d93630814bf4eac78b6885b1fedb33ecd7da",
+          "owner": "41d3feceea2a0bb570ece1001fa4c9150da826ebaa9a4591594aebef585b4abc",
+          "sha256": "8f39959efd2a79ebfbeadd601177374eb5831aa5b3714a8f7fedc7d1cbfa73ec"
+        },
+        "readiness": {
+          "source": "launcher_attempt",
+          "value": "announced"
+        },
+        "result": {
+          "error": "authority seal is unavailable after takeover",
+          "outcome": "failed"
+        },
+        "result.json": {
+          "present": false,
+          "sha256": null
+        },
+        "storage.json": {
+          "present": true,
+          "sha256": "5e416f2d30de0fc6992ede7268d70dda3ca5d81cbf4489cada1171d7bb0ea55d"
+        }
+      }
+    }
+  ],
+  "authority_lock": {
+    "bytes": "clean\n",
+    "present": true,
+    "sha256": "2e22da2ab13713309ac75219e525b8e06ed02f3f1963b8feef203fa25827f93d"
+  },
+  "records": {
+    "launcher-startup-attempt.json": {
+      "present": true,
+      "sha256": "aeb0a5dde044a7fcc56e6c62c1f338fae24284c58c29bfc035258ab0874f69d1"
+    },
+    "launcher-startup-attempt.pre-recovery.json": {
+      "present": true,
+      "sha256": "e05a3c84809c38cc13ce0394c78a16095ae0e62306208f80fde33268fd2142c8"
+    },
+    "launcher-stop.json": {
+      "present": true,
+      "sha256": "e11a26fd44c514989b9fd56c2d25ecd03db4eb4c5c1a7bf09f2b37c7506f28ba"
+    },
+    "launcher-stop.pre-recovery.json": {
+      "present": true,
+      "sha256": "f831dea233d42d49c6c3d7a9e3442124f1647b689bb50bd6eb73b9341f857619"
+    },
+    "launcher-terminal.json": {
+      "present": true,
+      "sha256": "359e3e2d9c1611c0536ca5b71f4a02c0132ea375d87058072e8125c7c1cbc311"
+    }
+  },
+  "run_dir": "/private/tmp/peri-w1e1-n1-1",
+  "seal_objects": [
+    {
+      "checksum": "4ddf0e0665d62d8c4f954ac894364f9839acefda678e3dff761e90fbcae0d414",
+      "etag": "5c9104ad555c3155362c62e7508e96cc2b1a19ebdcfe5e1fed9f349e998893d4",
+      "file": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+      "file_sha256": "fbe4e1f1a02ae86016d3b455b6f62105445cee2c47027ff317d99dd7d25f7875"
+    }
+  ],
+  "startup_attempt": {
+    "created_at": "2026-11-06T10:55:48.579750+00:00",
+    "generation": "19068e9e76195151a0a60b5b3a2a6d86c843eb60a97f368fc793cce19ee02c7e",
+    "kind": "launcher_startup_attempt",
+    "pids": {
+      "authority": 78460,
+      "platform": 78461,
+      "worker-a": 78462,
+      "worker-b": 78463
+    },
+    "ready": true,
+    "recovery_attempt": null,
+    "services_started": [
+      "authority",
+      "platform",
+      "worker-a",
+      "worker-b"
+    ],
+    "starting": null,
+    "version": 1
+  },
+  "stop_record": {
+    "outcome": "clean",
+    "reason": "terminal_proof_written",
+    "stages": [
+      {
+        "ack": true,
+        "argv_sha256": "4060fcd47895198713af802783f20715de058b9eab80ff1637341eab0cd77542",
+        "exit_code": 0,
+        "joined": true,
+        "name": "platform",
+        "pid": 78461
+      },
+      {
+        "ack": true,
+        "argv_sha256": "75d65a3142ba723917146a49a1423abd07ebd3c0fb84891161d415c735d79b20",
+        "exit_code": 0,
+        "joined": true,
+        "name": "worker-a",
+        "pid": 78462
+      },
+      {
+        "ack": true,
+        "argv_sha256": "7989db4213a3e0eed3db1844f71413d6fbefaefe10d369211ce74959a19a3293",
+        "exit_code": 0,
+        "joined": true,
+        "name": "worker-b",
+        "pid": 78463
+      },
+      {
+        "ack": true,
+        "argv_sha256": "be0d8a5bae107d77f65984ad9d344a10c1fa7d04252c0ed9989d8755aeb78feb",
+        "exit_code": 0,
+        "joined": true,
+        "name": "authority",
+        "pid": 78460
+      }
+    ],
+    "unresolved_operations": false
+  },
+  "terminal_record": {
+    "generation": "19068e9e76195151a0a60b5b3a2a6d86c843eb60a97f368fc793cce19ee02c7e",
+    "launch_sha256": "8393a4c74dc03e4003b3b693cc0e8ea9f6149c2b7e3cf08905549bcbc624a082",
+    "platform_sha256": "f55cb556a65c1fee27f330b68a6cfd94cf0859b62f394cd6ff9f6e90042a1b87",
+    "proof_sha256": {
+      "worker-a.identity.json": "70bedb6f76fbdf1027fb30938f70c68de62c5b96115a6f52fe071acc084cf3b8",
+      "worker-a.stop.json": "1026b9e89b6422b0a23ad62c81fa648141b07bb0432ff02d9c53e3ccc1340891",
+      "worker-b.identity.json": "69e1a0b1bb084a194e9b605176ad116486e6bde927d8bd402d4832774590a79e",
+      "worker-b.stop.json": "9ae0b4cae422bbd0f1bd145d1d94673a0dae745a049dee2c54193174b6333b57"
+    },
+    "state_floor_sha256": "03c080d3d29dad97c2de5fc8b39baa1b1e9056223cebf1c46ac59053d4ac6ee9",
+    "state_sha256": "e25a8af885b4343a648ce4608f3b46e77e3d4e3331c1041acd9392f980318fb9",
+    "version": 1
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "attempt_directory": "attempt-0001",
+  "launcher_exit": 1,
+  "phase": "failed",
+  "plan_present": true,
+  "plan_seal_verified_at_kill": null,
+  "post": {
+    "authority_pid": 88982,
+    "ready": false,
+    "root": {
+      "checksum": "41110b0c1c91b1164b508aac15f7d3f01a5500f2495eb06616e23facc4dea901",
+      "revision": 19
+    },
+    "seal": {
+      "etag": "50c076898ba867818006ab23a111d50c6f9b9c773fe99c9556b093964d2ff6d5",
+      "owner": "97c7d5b343b11ee641da1a83f1f954801174528350cc6669415115ea469f745f",
+      "sha256": "3206c1555ae31ee560db2da4b50b6a06ebe4ec4edd5a5349ddc2ce264100738d"
+    }
+  },
+  "ready": {
+    "source": "launcher_attempt",
+    "value": "announced"
+  },
+  "result": {
+    "error": "authority did not become ready; inspect private logs; launcher cleanup failed: authority exited without a clean proof",
+    "outcome": "failed"
+  },
+  "seal_at_kill": {
+    "clean": false,
+    "etag": "50c076898ba867818006ab23a111d50c6f9b9c773fe99c9556b093964d2ff6d5",
+    "matches": 1,
+    "name": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+    "owner": "97c7d5b343b11ee641da1a83f1f954801174528350cc6669415115ea469f745f",
+    "path": "/private/tmp/peri-g2b-runs/n5-2/backend/c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+    "payload_sha256": "3206c1555ae31ee560db2da4b50b6a06ebe4ec4edd5a5349ddc2ce264100738d",
+    "record": {
+      "clean": false,
+      "owner": "97c7d5b343b11ee641da1a83f1f954801174528350cc6669415115ea469f745f",
+      "version": 1
+    },
+    "sha256": "0e503b42114a4adfe07d4bd993fc308d7cf5bc5e4877c3675684118df47484fa"
+  },
+  "seal_before": {
+    "clean": false,
+    "etag": "a42dd9f70975048c3511a8ec79feca4903c164299fd2b1cd3dc3d807c5b5b10e",
+    "matches": 1,
+    "name": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+    "owner": "4fb4a1cbf72bd4212916523d824424e5762f169eb56cd72c432bff81475d7e80",
+    "path": "/private/tmp/peri-g2b-runs/n5-2/backend/c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+    "payload_sha256": "ebd356770a840b5e800d35af18bdeb2a33f3fc48ff621494144a949eb917b6b3",
+    "record": {
+      "clean": false,
+      "owner": "4fb4a1cbf72bd4212916523d824424e5762f169eb56cd72c432bff81475d7e80",
+      "version": 1
+    },
+    "sha256": "97b593d7081cab7ac8c68769bef9a32d9da274f32c4855bb6c67d3dbe3eea63a"
+  },
+  "stderr_tail": "project stopped: authority did not become ready; inspect private logs; launcher cleanup failed: authority exited without a clean proof\n"
+}

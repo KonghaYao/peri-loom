@@ -1,0 +1,110 @@
+{
+  "backend": "local",
+  "decision": "start_restricted",
+  "decision_detail": {
+    "decision": "start_restricted",
+    "pending_unknown": []
+  },
+  "operator_actions": [],
+  "path": "post_ready_crash",
+  "replay_policy": "never",
+  "seal_expectation": {
+    "etag": "8afd7187ca37240568e5503c178a25b866401c54ca90a2cf1c11461e3d34f92f",
+    "owner": "ce14a4d6f4b17c0b42f826f5344f133ae3da6725601553ac7be01afc3406a721"
+  },
+  "seal_verified": true,
+  "steps": [
+    {
+      "detail": "marker=dirty; the previous authority did not complete its shutdown path",
+      "evidence": "authority.lock bytes",
+      "id": "startup_marker",
+      "operator_action": null,
+      "outcome": "passed"
+    },
+    {
+      "detail": "the old state-directory owner is gone; this does not by itself prove a remote terminal",
+      "evidence": "exclusive authority.lock",
+      "id": "state_dir_exclusive",
+      "operator_action": null,
+      "outcome": "passed"
+    },
+    {
+      "detail": "readiness was announced; SQL may have been admitted, so a startup rollback is forbidden",
+      "evidence": "launcher readiness record",
+      "id": "readiness",
+      "operator_action": null,
+      "outcome": "passed"
+    },
+    {
+      "detail": "the recovery journal and the terminal account are present and bound by digests",
+      "evidence": "operation journal and terminal digests",
+      "id": "recovery_journal",
+      "operator_action": null,
+      "outcome": "passed"
+    },
+    {
+      "detail": "the local storage digest is present; the authority compared it with its own derivation before evaluating this plan",
+      "evidence": "launcher storage facts re-derived by the authority",
+      "id": "storage_evidence",
+      "operator_action": null,
+      "outcome": "passed"
+    },
+    {
+      "detail": "the committed WAL prefix is structurally replayable; row read-back remains a post-recovery acceptance step",
+      "evidence": "WAL committed prefix",
+      "id": "durable_prefix_replayed",
+      "operator_action": null,
+      "outcome": "passed"
+    },
+    {
+      "detail": "the launcher verified the audit chain at the recorded head",
+      "evidence": "audit head and launcher verification result",
+      "id": "audit_reconciled",
+      "operator_action": null,
+      "outcome": "passed"
+    },
+    {
+      "detail": "local evidence proves the WAL committed prefix is replayable; row read-back is a mandatory post-recovery acceptance step, not a recovery-evidence boolean",
+      "evidence": "local backend evidence",
+      "id": "confirmed_writes_readable",
+      "operator_action": null,
+      "outcome": "not_applicable"
+    },
+    {
+      "detail": "5 known operations; no unknown operations remain",
+      "evidence": "known/unknown operation lists",
+      "id": "operations_reconciled",
+      "operator_action": null,
+      "outcome": "passed"
+    },
+    {
+      "detail": "floor_revision=11 root_revision=27 operations_checkpoint=11",
+      "evidence": "platform state floor and authority root revisions",
+      "id": "floor_and_root",
+      "operator_action": null,
+      "outcome": "passed"
+    },
+    {
+      "detail": "old owner is bound to the evidence; a takeover CAS must match etag 8afd7187ca37240568e5503c178a25b866401c54ca90a2cf1c11461e3d34f92f",
+      "evidence": "seal owner and etag recorded before the crash",
+      "id": "old_authority_term",
+      "operator_action": null,
+      "outcome": "passed"
+    },
+    {
+      "detail": "pid 79063 joined the launcher stop; exact argv is bound by its digest",
+      "evidence": "launcher-observed joined process, exact recorded argv digest, exclusive state-directory lock",
+      "id": "old_process_stopped",
+      "operator_action": null,
+      "outcome": "passed"
+    },
+    {
+      "detail": "no old local process can still write this volume; local process proof is not reused for a remote backend",
+      "evidence": "local backend: exclusive state-directory lock and joined old process",
+      "id": "backend_terminal",
+      "operator_action": null,
+      "outcome": "passed"
+    }
+  ],
+  "version": 2
+}

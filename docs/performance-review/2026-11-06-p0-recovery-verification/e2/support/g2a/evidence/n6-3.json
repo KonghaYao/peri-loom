@@ -1,0 +1,2120 @@
+{
+  "attempt1_failed": {
+    "attempt": {
+      "attempt": 1,
+      "created_at": "2026-11-06T11:32:23.269820+00:00",
+      "evidence_sha256": "6d4ab4ee097172973dabdff02454f0ddb6bd59d4d0804c2a6c8e44a38052226d",
+      "generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+      "kind": "launcher_recovery_attempt",
+      "phase": "failed",
+      "plan_sha256": "703fbe754b393ea135dd2e3705b6d8a3828f6c56e7bcd531673b9c645d1a893f",
+      "post": {
+        "authority_pid": 89593,
+        "ready": true,
+        "root": {
+          "checksum": "3d2b657010984040762996fa18741df0e1ff6469e8d03b0d4ef03f37edf2c855",
+          "revision": 18
+        },
+        "seal": {
+          "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+          "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+          "sha256": "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6"
+        }
+      },
+      "pre": {
+        "authority": {
+          "argv_sha256": "8c3496a6bea93e056634c5fec5be0842785b41bfd2412e8e2abb2b46c757b967",
+          "joined": true,
+          "pid": 89572
+        },
+        "known": [
+          "0e78ab7ddb12829281d7e0847d6801ac",
+          "53a4c62c26e5927e72ba0832080edfcc",
+          "71c96f9af7da4c375d727f652cfe8940",
+          "8061024175e01eb7a5e01514a8762afb",
+          "dc30a58e8763b6e28f66173fd8444186"
+        ],
+        "marker": "dirty",
+        "operations_digest": "624337400c30dbad899e4d3c985c188acff5cf67cfe8b1c89f2e5629bd5f738a",
+        "seal": {
+          "clean": false,
+          "etag": "0f78d7d8c5f1bd18e48bc074b9402fc083f7144f9e8851815dbbdfe9a693f0dc",
+          "owner": "f438855d869d83a839d430c42bf05e21af71c95895d4c49efed90154470100a1",
+          "sha256": "cba1507eee260eb7db0ce00774196f1ececa6db208bd3a96519e47d005959b52"
+        },
+        "stop_record_archive_sha256": "716c4d5a082de28ea49285786d21211adfd507a58f69d8afb07c4a51b1ee364b",
+        "stop_record_sha256": "716c4d5a082de28ea49285786d21211adfd507a58f69d8afb07c4a51b1ee364b",
+        "storage_digest": "f7872feb58306faf63e60d37852c49285938703d6ed918145b5d6bf3cc88113d",
+        "unknown": []
+      },
+      "readiness": {
+        "source": "launcher_attempt",
+        "value": "announced"
+      },
+      "result": {
+        "error": "a control-plane service stopped; inspect private logs; launcher cleanup failed: authority exited without a clean proof",
+        "outcome": "failed"
+      },
+      "version": 1
+    },
+    "directory": "attempt-0001",
+    "evidence": {
+      "backend": "local",
+      "generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+      "local_process": {
+        "argv_sha256": "8c3496a6bea93e056634c5fec5be0842785b41bfd2412e8e2abb2b46c757b967",
+        "joined": true,
+        "pid": 89572
+      },
+      "operations": {
+        "audit_head": "53d0178e503c8e44ba4a6b2952a931bc3e85efe5002a50d33a961990d9c80028",
+        "audit_verified": true,
+        "durable_prefix_replayed": true,
+        "floor_revision": 11,
+        "journal_sha256": "6c446669c8e28ea42c4b9499783d77cfde684bf40c6a1400d4428452f81ccedf",
+        "known": [
+          "0e78ab7ddb12829281d7e0847d6801ac",
+          "53a4c62c26e5927e72ba0832080edfcc",
+          "71c96f9af7da4c375d727f652cfe8940",
+          "8061024175e01eb7a5e01514a8762afb",
+          "dc30a58e8763b6e28f66173fd8444186"
+        ],
+        "operations_checkpoint": 11,
+        "readback_verified": false,
+        "root_revision": 18,
+        "terminal_sha256": "566fd5520d12ea271bfa576d6ab1bdbf4a38330da1f038699024628a60cf2488",
+        "unknown": []
+      },
+      "previous_authority": {
+        "etag": "0f78d7d8c5f1bd18e48bc074b9402fc083f7144f9e8851815dbbdfe9a693f0dc",
+        "owner": "f438855d869d83a839d430c42bf05e21af71c95895d4c49efed90154470100a1"
+      },
+      "readiness": "announced",
+      "storage_digest": "f7872feb58306faf63e60d37852c49285938703d6ed918145b5d6bf3cc88113d",
+      "version": 2
+    },
+    "plan": {
+      "backend": "local",
+      "decision": "start_restricted",
+      "decision_detail": {
+        "decision": "start_restricted",
+        "pending_unknown": []
+      },
+      "operator_actions": [],
+      "path": "post_ready_crash",
+      "replay_policy": "never",
+      "seal_expectation": {
+        "etag": "0f78d7d8c5f1bd18e48bc074b9402fc083f7144f9e8851815dbbdfe9a693f0dc",
+        "owner": "f438855d869d83a839d430c42bf05e21af71c95895d4c49efed90154470100a1"
+      },
+      "seal_verified": true,
+      "steps": [
+        {
+          "detail": "marker=dirty; the previous authority did not complete its shutdown path",
+          "evidence": "authority.lock bytes",
+          "id": "startup_marker",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the old state-directory owner is gone; this does not by itself prove a remote terminal",
+          "evidence": "exclusive authority.lock",
+          "id": "state_dir_exclusive",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "readiness was announced; SQL may have been admitted, so a startup rollback is forbidden",
+          "evidence": "launcher readiness record",
+          "id": "readiness",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the recovery journal and the terminal account are present and bound by digests",
+          "evidence": "operation journal and terminal digests",
+          "id": "recovery_journal",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the local storage digest is present; the authority compared it with its own derivation before evaluating this plan",
+          "evidence": "launcher storage facts re-derived by the authority",
+          "id": "storage_evidence",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the committed WAL prefix is structurally replayable; row read-back remains a post-recovery acceptance step",
+          "evidence": "WAL committed prefix",
+          "id": "durable_prefix_replayed",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the launcher verified the audit chain at the recorded head",
+          "evidence": "audit head and launcher verification result",
+          "id": "audit_reconciled",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "local evidence proves the WAL committed prefix is replayable; row read-back is a mandatory post-recovery acceptance step, not a recovery-evidence boolean",
+          "evidence": "local backend evidence",
+          "id": "confirmed_writes_readable",
+          "operator_action": null,
+          "outcome": "not_applicable"
+        },
+        {
+          "detail": "5 known operations; no unknown operations remain",
+          "evidence": "known/unknown operation lists",
+          "id": "operations_reconciled",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "floor_revision=11 root_revision=18 operations_checkpoint=11",
+          "evidence": "platform state floor and authority root revisions",
+          "id": "floor_and_root",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "old owner is bound to the evidence; a takeover CAS must match etag 0f78d7d8c5f1bd18e48bc074b9402fc083f7144f9e8851815dbbdfe9a693f0dc",
+          "evidence": "seal owner and etag recorded before the crash",
+          "id": "old_authority_term",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "pid 89572 joined the launcher stop; exact argv is bound by its digest",
+          "evidence": "launcher-observed joined process, exact recorded argv digest, exclusive state-directory lock",
+          "id": "old_process_stopped",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "no old local process can still write this volume; local process proof is not reused for a remote backend",
+          "evidence": "local backend: exclusive state-directory lock and joined old process",
+          "id": "backend_terminal",
+          "operator_action": null,
+          "outcome": "passed"
+        }
+      ],
+      "version": 2
+    },
+    "platform": {
+      "audit": {
+        "head": "53d0178e503c8e44ba4a6b2952a931bc3e85efe5002a50d33a961990d9c80028",
+        "records": 15,
+        "rotation_pending": false,
+        "verified": true
+      },
+      "failure": null,
+      "journal": {
+        "records": 8,
+        "sha256": "6c446669c8e28ea42c4b9499783d77cfde684bf40c6a1400d4428452f81ccedf",
+        "verified": true
+      },
+      "kind": "platform_recovery_inspection",
+      "operations": {
+        "known": [
+          "0e78ab7ddb12829281d7e0847d6801ac",
+          "53a4c62c26e5927e72ba0832080edfcc",
+          "71c96f9af7da4c375d727f652cfe8940",
+          "8061024175e01eb7a5e01514a8762afb",
+          "dc30a58e8763b6e28f66173fd8444186"
+        ],
+        "pending": 0,
+        "terminal": 5,
+        "terminal_sha256": "566fd5520d12ea271bfa576d6ab1bdbf4a38330da1f038699024628a60cf2488",
+        "total": 5,
+        "unknown": []
+      },
+      "platform_digest": "8da0c3cc3292e79c58c103b4e5293715c8298e619b7fd1119f3629416aa482d5",
+      "state": {
+        "checksum": "36e742183fb400f3882ed8b7690db35cbe1b64ed2d44c18ace1f658aaa09b798",
+        "floor_revision": 11,
+        "operations_checkpoint": "11",
+        "owned_run_generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+        "revision": 11
+      },
+      "version": 1
+    },
+    "storage": {
+      "backend": "local",
+      "counts": {
+        "blobs_verified": 0,
+        "objects_verified": 18
+      },
+      "failure": null,
+      "kind": "storage_verification",
+      "manifest": {
+        "checksum": "96f2ee656e5a420294cce6f7b59b18d5ad5f0f64adaf64d51ba51ec44091476e",
+        "generation": 1,
+        "logical_db_size": 4096,
+        "page_count": 1,
+        "segments": {
+          "0": "d333e8499aa1f2735720289326258d2217818885ff4233813ba623e530c9afd6"
+        }
+      },
+      "root": {
+        "checksum": "3d2b657010984040762996fa18741df0e1ff6469e8d03b0d4ef03f37edf2c855",
+        "incarnation": "99e233d7a473c881e87632d3147038ab9317985698900e29e92f3f63a5fa2823",
+        "revision": 18
+      },
+      "seal": {
+        "clean": false,
+        "etag": "0f78d7d8c5f1bd18e48bc074b9402fc083f7144f9e8851815dbbdfe9a693f0dc",
+        "owner": "f438855d869d83a839d430c42bf05e21af71c95895d4c49efed90154470100a1",
+        "present": true,
+        "sha256": "cba1507eee260eb7db0ce00774196f1ececa6db208bd3a96519e47d005959b52"
+      },
+      "storage_digest": "f7872feb58306faf63e60d37852c49285938703d6ed918145b5d6bf3cc88113d",
+      "version": 1,
+      "wal": {
+        "chunks": 4,
+        "commit_lsn": 4,
+        "frame_count": 4,
+        "index_checksum": "3ea901bdfdfd25da3c51690e41c91754b8918902dcd93d0098a03a164f09dc98",
+        "receipts_verified": true
+      }
+    }
+  },
+  "attempt1_ready": {
+    "attempt": {
+      "attempt": 1,
+      "created_at": "2026-11-06T11:32:23.269820+00:00",
+      "evidence_sha256": "6d4ab4ee097172973dabdff02454f0ddb6bd59d4d0804c2a6c8e44a38052226d",
+      "generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+      "kind": "launcher_recovery_attempt",
+      "phase": "authority_ready",
+      "plan_sha256": "703fbe754b393ea135dd2e3705b6d8a3828f6c56e7bcd531673b9c645d1a893f",
+      "post": {
+        "authority_pid": 89593,
+        "ready": true,
+        "root": {
+          "checksum": "3d2b657010984040762996fa18741df0e1ff6469e8d03b0d4ef03f37edf2c855",
+          "revision": 18
+        },
+        "seal": {
+          "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+          "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+          "sha256": "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6"
+        }
+      },
+      "pre": {
+        "authority": {
+          "argv_sha256": "8c3496a6bea93e056634c5fec5be0842785b41bfd2412e8e2abb2b46c757b967",
+          "joined": true,
+          "pid": 89572
+        },
+        "known": [
+          "0e78ab7ddb12829281d7e0847d6801ac",
+          "53a4c62c26e5927e72ba0832080edfcc",
+          "71c96f9af7da4c375d727f652cfe8940",
+          "8061024175e01eb7a5e01514a8762afb",
+          "dc30a58e8763b6e28f66173fd8444186"
+        ],
+        "marker": "dirty",
+        "operations_digest": "624337400c30dbad899e4d3c985c188acff5cf67cfe8b1c89f2e5629bd5f738a",
+        "seal": {
+          "clean": false,
+          "etag": "0f78d7d8c5f1bd18e48bc074b9402fc083f7144f9e8851815dbbdfe9a693f0dc",
+          "owner": "f438855d869d83a839d430c42bf05e21af71c95895d4c49efed90154470100a1",
+          "sha256": "cba1507eee260eb7db0ce00774196f1ececa6db208bd3a96519e47d005959b52"
+        },
+        "stop_record_archive_sha256": "716c4d5a082de28ea49285786d21211adfd507a58f69d8afb07c4a51b1ee364b",
+        "stop_record_sha256": "716c4d5a082de28ea49285786d21211adfd507a58f69d8afb07c4a51b1ee364b",
+        "storage_digest": "f7872feb58306faf63e60d37852c49285938703d6ed918145b5d6bf3cc88113d",
+        "unknown": []
+      },
+      "readiness": {
+        "source": "launcher_attempt",
+        "value": "announced"
+      },
+      "version": 1
+    },
+    "directory": "attempt-0001",
+    "evidence": {
+      "backend": "local",
+      "generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+      "local_process": {
+        "argv_sha256": "8c3496a6bea93e056634c5fec5be0842785b41bfd2412e8e2abb2b46c757b967",
+        "joined": true,
+        "pid": 89572
+      },
+      "operations": {
+        "audit_head": "53d0178e503c8e44ba4a6b2952a931bc3e85efe5002a50d33a961990d9c80028",
+        "audit_verified": true,
+        "durable_prefix_replayed": true,
+        "floor_revision": 11,
+        "journal_sha256": "6c446669c8e28ea42c4b9499783d77cfde684bf40c6a1400d4428452f81ccedf",
+        "known": [
+          "0e78ab7ddb12829281d7e0847d6801ac",
+          "53a4c62c26e5927e72ba0832080edfcc",
+          "71c96f9af7da4c375d727f652cfe8940",
+          "8061024175e01eb7a5e01514a8762afb",
+          "dc30a58e8763b6e28f66173fd8444186"
+        ],
+        "operations_checkpoint": 11,
+        "readback_verified": false,
+        "root_revision": 18,
+        "terminal_sha256": "566fd5520d12ea271bfa576d6ab1bdbf4a38330da1f038699024628a60cf2488",
+        "unknown": []
+      },
+      "previous_authority": {
+        "etag": "0f78d7d8c5f1bd18e48bc074b9402fc083f7144f9e8851815dbbdfe9a693f0dc",
+        "owner": "f438855d869d83a839d430c42bf05e21af71c95895d4c49efed90154470100a1"
+      },
+      "readiness": "announced",
+      "storage_digest": "f7872feb58306faf63e60d37852c49285938703d6ed918145b5d6bf3cc88113d",
+      "version": 2
+    },
+    "plan": {
+      "backend": "local",
+      "decision": "start_restricted",
+      "decision_detail": {
+        "decision": "start_restricted",
+        "pending_unknown": []
+      },
+      "operator_actions": [],
+      "path": "post_ready_crash",
+      "replay_policy": "never",
+      "seal_expectation": {
+        "etag": "0f78d7d8c5f1bd18e48bc074b9402fc083f7144f9e8851815dbbdfe9a693f0dc",
+        "owner": "f438855d869d83a839d430c42bf05e21af71c95895d4c49efed90154470100a1"
+      },
+      "seal_verified": true,
+      "steps": [
+        {
+          "detail": "marker=dirty; the previous authority did not complete its shutdown path",
+          "evidence": "authority.lock bytes",
+          "id": "startup_marker",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the old state-directory owner is gone; this does not by itself prove a remote terminal",
+          "evidence": "exclusive authority.lock",
+          "id": "state_dir_exclusive",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "readiness was announced; SQL may have been admitted, so a startup rollback is forbidden",
+          "evidence": "launcher readiness record",
+          "id": "readiness",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the recovery journal and the terminal account are present and bound by digests",
+          "evidence": "operation journal and terminal digests",
+          "id": "recovery_journal",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the local storage digest is present; the authority compared it with its own derivation before evaluating this plan",
+          "evidence": "launcher storage facts re-derived by the authority",
+          "id": "storage_evidence",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the committed WAL prefix is structurally replayable; row read-back remains a post-recovery acceptance step",
+          "evidence": "WAL committed prefix",
+          "id": "durable_prefix_replayed",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the launcher verified the audit chain at the recorded head",
+          "evidence": "audit head and launcher verification result",
+          "id": "audit_reconciled",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "local evidence proves the WAL committed prefix is replayable; row read-back is a mandatory post-recovery acceptance step, not a recovery-evidence boolean",
+          "evidence": "local backend evidence",
+          "id": "confirmed_writes_readable",
+          "operator_action": null,
+          "outcome": "not_applicable"
+        },
+        {
+          "detail": "5 known operations; no unknown operations remain",
+          "evidence": "known/unknown operation lists",
+          "id": "operations_reconciled",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "floor_revision=11 root_revision=18 operations_checkpoint=11",
+          "evidence": "platform state floor and authority root revisions",
+          "id": "floor_and_root",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "old owner is bound to the evidence; a takeover CAS must match etag 0f78d7d8c5f1bd18e48bc074b9402fc083f7144f9e8851815dbbdfe9a693f0dc",
+          "evidence": "seal owner and etag recorded before the crash",
+          "id": "old_authority_term",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "pid 89572 joined the launcher stop; exact argv is bound by its digest",
+          "evidence": "launcher-observed joined process, exact recorded argv digest, exclusive state-directory lock",
+          "id": "old_process_stopped",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "no old local process can still write this volume; local process proof is not reused for a remote backend",
+          "evidence": "local backend: exclusive state-directory lock and joined old process",
+          "id": "backend_terminal",
+          "operator_action": null,
+          "outcome": "passed"
+        }
+      ],
+      "version": 2
+    },
+    "platform": {
+      "audit": {
+        "head": "53d0178e503c8e44ba4a6b2952a931bc3e85efe5002a50d33a961990d9c80028",
+        "records": 15,
+        "rotation_pending": false,
+        "verified": true
+      },
+      "failure": null,
+      "journal": {
+        "records": 8,
+        "sha256": "6c446669c8e28ea42c4b9499783d77cfde684bf40c6a1400d4428452f81ccedf",
+        "verified": true
+      },
+      "kind": "platform_recovery_inspection",
+      "operations": {
+        "known": [
+          "0e78ab7ddb12829281d7e0847d6801ac",
+          "53a4c62c26e5927e72ba0832080edfcc",
+          "71c96f9af7da4c375d727f652cfe8940",
+          "8061024175e01eb7a5e01514a8762afb",
+          "dc30a58e8763b6e28f66173fd8444186"
+        ],
+        "pending": 0,
+        "terminal": 5,
+        "terminal_sha256": "566fd5520d12ea271bfa576d6ab1bdbf4a38330da1f038699024628a60cf2488",
+        "total": 5,
+        "unknown": []
+      },
+      "platform_digest": "8da0c3cc3292e79c58c103b4e5293715c8298e619b7fd1119f3629416aa482d5",
+      "state": {
+        "checksum": "36e742183fb400f3882ed8b7690db35cbe1b64ed2d44c18ace1f658aaa09b798",
+        "floor_revision": 11,
+        "operations_checkpoint": "11",
+        "owned_run_generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+        "revision": 11
+      },
+      "version": 1
+    },
+    "storage": {
+      "backend": "local",
+      "counts": {
+        "blobs_verified": 0,
+        "objects_verified": 18
+      },
+      "failure": null,
+      "kind": "storage_verification",
+      "manifest": {
+        "checksum": "96f2ee656e5a420294cce6f7b59b18d5ad5f0f64adaf64d51ba51ec44091476e",
+        "generation": 1,
+        "logical_db_size": 4096,
+        "page_count": 1,
+        "segments": {
+          "0": "d333e8499aa1f2735720289326258d2217818885ff4233813ba623e530c9afd6"
+        }
+      },
+      "root": {
+        "checksum": "3d2b657010984040762996fa18741df0e1ff6469e8d03b0d4ef03f37edf2c855",
+        "incarnation": "99e233d7a473c881e87632d3147038ab9317985698900e29e92f3f63a5fa2823",
+        "revision": 18
+      },
+      "seal": {
+        "clean": false,
+        "etag": "0f78d7d8c5f1bd18e48bc074b9402fc083f7144f9e8851815dbbdfe9a693f0dc",
+        "owner": "f438855d869d83a839d430c42bf05e21af71c95895d4c49efed90154470100a1",
+        "present": true,
+        "sha256": "cba1507eee260eb7db0ce00774196f1ececa6db208bd3a96519e47d005959b52"
+      },
+      "storage_digest": "f7872feb58306faf63e60d37852c49285938703d6ed918145b5d6bf3cc88113d",
+      "version": 1,
+      "wal": {
+        "chunks": 4,
+        "commit_lsn": 4,
+        "frame_count": 4,
+        "index_checksum": "3ea901bdfdfd25da3c51690e41c91754b8918902dcd93d0098a03a164f09dc98",
+        "receipts_verified": true
+      }
+    }
+  },
+  "attempt2": {
+    "attempt": {
+      "attempt": 2,
+      "created_at": "2026-11-06T11:32:23.958340+00:00",
+      "evidence_sha256": "91afc6c8c859bda41c719bdb4354904663de789f736ca99a8acebc9610bd2e03",
+      "generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+      "kind": "launcher_recovery_attempt",
+      "phase": "authority_ready",
+      "plan_sha256": "f7bf6308224a90d2d3c36e3bbdaefe48e7e525beee1bde62d2965b9c666d1137",
+      "post": {
+        "authority_pid": 89605,
+        "ready": true,
+        "root": {
+          "checksum": "3d2b657010984040762996fa18741df0e1ff6469e8d03b0d4ef03f37edf2c855",
+          "revision": 18
+        },
+        "seal": {
+          "etag": "75ca751977120d030981bd7a3333ddea714fbb228c4f95562a0a91cba5c0c180",
+          "owner": "e5d12e60bf12e1d23f77fc7160cba4ceb501edfdde31a3f810fb2297c6930877",
+          "sha256": "575c3986f7856c805aaaea5f4e7844d0d29ae11990e0978bc61fabacfd6ef710"
+        }
+      },
+      "pre": {
+        "authority": {
+          "argv_sha256": "ba4693ed8fd668ed7096bbf58d436c45bc935df49262c6d08ad864ef6dae0dbf",
+          "joined": true,
+          "pid": 89593
+        },
+        "known": [
+          "0e78ab7ddb12829281d7e0847d6801ac",
+          "53a4c62c26e5927e72ba0832080edfcc",
+          "71c96f9af7da4c375d727f652cfe8940",
+          "8061024175e01eb7a5e01514a8762afb",
+          "dc30a58e8763b6e28f66173fd8444186"
+        ],
+        "marker": "dirty",
+        "operations_digest": "624337400c30dbad899e4d3c985c188acff5cf67cfe8b1c89f2e5629bd5f738a",
+        "seal": {
+          "clean": false,
+          "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+          "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+          "sha256": "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6"
+        },
+        "stop_record_archive_sha256": "716c4d5a082de28ea49285786d21211adfd507a58f69d8afb07c4a51b1ee364b",
+        "stop_record_sha256": "75a87a837e3a36fa0730fe1f2d8c5408fab2b46efe7bc9dcac803ac6e069189b",
+        "storage_digest": "89a1d51a4be6abea7808b95600d499c73e09b98f4accafd8e78aeb0f99a3f321",
+        "unknown": []
+      },
+      "readiness": {
+        "source": "operations_inference",
+        "value": "announced"
+      },
+      "version": 1
+    },
+    "directory": "attempt-0002",
+    "evidence": {
+      "backend": "local",
+      "generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+      "local_process": {
+        "argv_sha256": "ba4693ed8fd668ed7096bbf58d436c45bc935df49262c6d08ad864ef6dae0dbf",
+        "joined": true,
+        "pid": 89593
+      },
+      "operations": {
+        "audit_head": "995a97fbf05e5f05cc9e3a8b596853d2a764a60d120bcd1ad86728d3dcd137fa",
+        "audit_verified": true,
+        "durable_prefix_replayed": true,
+        "floor_revision": 13,
+        "journal_sha256": "6c446669c8e28ea42c4b9499783d77cfde684bf40c6a1400d4428452f81ccedf",
+        "known": [
+          "0e78ab7ddb12829281d7e0847d6801ac",
+          "53a4c62c26e5927e72ba0832080edfcc",
+          "71c96f9af7da4c375d727f652cfe8940",
+          "8061024175e01eb7a5e01514a8762afb",
+          "dc30a58e8763b6e28f66173fd8444186"
+        ],
+        "operations_checkpoint": 13,
+        "readback_verified": false,
+        "root_revision": 18,
+        "terminal_sha256": "566fd5520d12ea271bfa576d6ab1bdbf4a38330da1f038699024628a60cf2488",
+        "unknown": []
+      },
+      "previous_authority": {
+        "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+        "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1"
+      },
+      "readiness": "announced",
+      "storage_digest": "89a1d51a4be6abea7808b95600d499c73e09b98f4accafd8e78aeb0f99a3f321",
+      "version": 2
+    },
+    "plan": {
+      "backend": "local",
+      "decision": "start_restricted",
+      "decision_detail": {
+        "decision": "start_restricted",
+        "pending_unknown": []
+      },
+      "operator_actions": [],
+      "path": "post_ready_crash",
+      "replay_policy": "never",
+      "seal_expectation": {
+        "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+        "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1"
+      },
+      "seal_verified": true,
+      "steps": [
+        {
+          "detail": "marker=dirty; the previous authority did not complete its shutdown path",
+          "evidence": "authority.lock bytes",
+          "id": "startup_marker",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the old state-directory owner is gone; this does not by itself prove a remote terminal",
+          "evidence": "exclusive authority.lock",
+          "id": "state_dir_exclusive",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "readiness was announced; SQL may have been admitted, so a startup rollback is forbidden",
+          "evidence": "launcher readiness record",
+          "id": "readiness",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the recovery journal and the terminal account are present and bound by digests",
+          "evidence": "operation journal and terminal digests",
+          "id": "recovery_journal",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the local storage digest is present; the authority compared it with its own derivation before evaluating this plan",
+          "evidence": "launcher storage facts re-derived by the authority",
+          "id": "storage_evidence",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the committed WAL prefix is structurally replayable; row read-back remains a post-recovery acceptance step",
+          "evidence": "WAL committed prefix",
+          "id": "durable_prefix_replayed",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the launcher verified the audit chain at the recorded head",
+          "evidence": "audit head and launcher verification result",
+          "id": "audit_reconciled",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "local evidence proves the WAL committed prefix is replayable; row read-back is a mandatory post-recovery acceptance step, not a recovery-evidence boolean",
+          "evidence": "local backend evidence",
+          "id": "confirmed_writes_readable",
+          "operator_action": null,
+          "outcome": "not_applicable"
+        },
+        {
+          "detail": "5 known operations; no unknown operations remain",
+          "evidence": "known/unknown operation lists",
+          "id": "operations_reconciled",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "floor_revision=13 root_revision=18 operations_checkpoint=13",
+          "evidence": "platform state floor and authority root revisions",
+          "id": "floor_and_root",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "old owner is bound to the evidence; a takeover CAS must match etag e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+          "evidence": "seal owner and etag recorded before the crash",
+          "id": "old_authority_term",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "pid 89593 joined the launcher stop; exact argv is bound by its digest",
+          "evidence": "launcher-observed joined process, exact recorded argv digest, exclusive state-directory lock",
+          "id": "old_process_stopped",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "no old local process can still write this volume; local process proof is not reused for a remote backend",
+          "evidence": "local backend: exclusive state-directory lock and joined old process",
+          "id": "backend_terminal",
+          "operator_action": null,
+          "outcome": "passed"
+        }
+      ],
+      "version": 2
+    },
+    "platform": {
+      "audit": {
+        "head": "995a97fbf05e5f05cc9e3a8b596853d2a764a60d120bcd1ad86728d3dcd137fa",
+        "records": 17,
+        "rotation_pending": false,
+        "verified": true
+      },
+      "failure": null,
+      "journal": {
+        "records": 8,
+        "sha256": "6c446669c8e28ea42c4b9499783d77cfde684bf40c6a1400d4428452f81ccedf",
+        "verified": true
+      },
+      "kind": "platform_recovery_inspection",
+      "operations": {
+        "known": [
+          "0e78ab7ddb12829281d7e0847d6801ac",
+          "53a4c62c26e5927e72ba0832080edfcc",
+          "71c96f9af7da4c375d727f652cfe8940",
+          "8061024175e01eb7a5e01514a8762afb",
+          "dc30a58e8763b6e28f66173fd8444186"
+        ],
+        "pending": 0,
+        "terminal": 5,
+        "terminal_sha256": "566fd5520d12ea271bfa576d6ab1bdbf4a38330da1f038699024628a60cf2488",
+        "total": 5,
+        "unknown": []
+      },
+      "platform_digest": "d52e4a39a512c1afa47fc9e86dfeda3877dd55c5068bda328dadc14b44053293",
+      "state": {
+        "checksum": "cf11d849e353194233754d58e8711aa69116b634bcabb34d1c39138e007899cd",
+        "floor_revision": 13,
+        "operations_checkpoint": "13",
+        "owned_run_generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+        "revision": 13
+      },
+      "version": 1
+    },
+    "storage": {
+      "backend": "local",
+      "counts": {
+        "blobs_verified": 0,
+        "objects_verified": 18
+      },
+      "failure": null,
+      "kind": "storage_verification",
+      "manifest": {
+        "checksum": "96f2ee656e5a420294cce6f7b59b18d5ad5f0f64adaf64d51ba51ec44091476e",
+        "generation": 1,
+        "logical_db_size": 4096,
+        "page_count": 1,
+        "segments": {
+          "0": "d333e8499aa1f2735720289326258d2217818885ff4233813ba623e530c9afd6"
+        }
+      },
+      "root": {
+        "checksum": "3d2b657010984040762996fa18741df0e1ff6469e8d03b0d4ef03f37edf2c855",
+        "incarnation": "99e233d7a473c881e87632d3147038ab9317985698900e29e92f3f63a5fa2823",
+        "revision": 18
+      },
+      "seal": {
+        "clean": false,
+        "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+        "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+        "present": true,
+        "sha256": "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6"
+      },
+      "storage_digest": "89a1d51a4be6abea7808b95600d499c73e09b98f4accafd8e78aeb0f99a3f321",
+      "version": 1,
+      "wal": {
+        "chunks": 4,
+        "commit_lsn": 4,
+        "frame_count": 4,
+        "index_checksum": "3ea901bdfdfd25da3c51690e41c91754b8918902dcd93d0098a03a164f09dc98",
+        "receipts_verified": true
+      }
+    }
+  },
+  "attempt2_final": {
+    "attempt": {
+      "attempt": 2,
+      "created_at": "2026-11-06T11:32:23.958340+00:00",
+      "evidence_sha256": "91afc6c8c859bda41c719bdb4354904663de789f736ca99a8acebc9610bd2e03",
+      "generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+      "kind": "launcher_recovery_attempt",
+      "phase": "stopped",
+      "plan_sha256": "f7bf6308224a90d2d3c36e3bbdaefe48e7e525beee1bde62d2965b9c666d1137",
+      "post": {
+        "authority_pid": 89605,
+        "ready": true,
+        "root": {
+          "checksum": "3d2b657010984040762996fa18741df0e1ff6469e8d03b0d4ef03f37edf2c855",
+          "revision": 18
+        },
+        "seal": {
+          "etag": "75ca751977120d030981bd7a3333ddea714fbb228c4f95562a0a91cba5c0c180",
+          "owner": "e5d12e60bf12e1d23f77fc7160cba4ceb501edfdde31a3f810fb2297c6930877",
+          "sha256": "575c3986f7856c805aaaea5f4e7844d0d29ae11990e0978bc61fabacfd6ef710"
+        }
+      },
+      "pre": {
+        "authority": {
+          "argv_sha256": "ba4693ed8fd668ed7096bbf58d436c45bc935df49262c6d08ad864ef6dae0dbf",
+          "joined": true,
+          "pid": 89593
+        },
+        "known": [
+          "0e78ab7ddb12829281d7e0847d6801ac",
+          "53a4c62c26e5927e72ba0832080edfcc",
+          "71c96f9af7da4c375d727f652cfe8940",
+          "8061024175e01eb7a5e01514a8762afb",
+          "dc30a58e8763b6e28f66173fd8444186"
+        ],
+        "marker": "dirty",
+        "operations_digest": "624337400c30dbad899e4d3c985c188acff5cf67cfe8b1c89f2e5629bd5f738a",
+        "seal": {
+          "clean": false,
+          "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+          "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+          "sha256": "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6"
+        },
+        "stop_record_archive_sha256": "716c4d5a082de28ea49285786d21211adfd507a58f69d8afb07c4a51b1ee364b",
+        "stop_record_sha256": "75a87a837e3a36fa0730fe1f2d8c5408fab2b46efe7bc9dcac803ac6e069189b",
+        "storage_digest": "89a1d51a4be6abea7808b95600d499c73e09b98f4accafd8e78aeb0f99a3f321",
+        "unknown": []
+      },
+      "readiness": {
+        "source": "operations_inference",
+        "value": "announced"
+      },
+      "result": {
+        "outcome": "clean",
+        "stop_sha256": "86dd671ff7b20d4232906963f9bb42427b0feb3516532ca7257ff79bfbb1bab7",
+        "terminal_sha256": "514a0f8340cd2edd8898677634ae88bfbd2466badd9207008ef0465f35881234"
+      },
+      "version": 1
+    },
+    "directory": "attempt-0002",
+    "evidence": {
+      "backend": "local",
+      "generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+      "local_process": {
+        "argv_sha256": "ba4693ed8fd668ed7096bbf58d436c45bc935df49262c6d08ad864ef6dae0dbf",
+        "joined": true,
+        "pid": 89593
+      },
+      "operations": {
+        "audit_head": "995a97fbf05e5f05cc9e3a8b596853d2a764a60d120bcd1ad86728d3dcd137fa",
+        "audit_verified": true,
+        "durable_prefix_replayed": true,
+        "floor_revision": 13,
+        "journal_sha256": "6c446669c8e28ea42c4b9499783d77cfde684bf40c6a1400d4428452f81ccedf",
+        "known": [
+          "0e78ab7ddb12829281d7e0847d6801ac",
+          "53a4c62c26e5927e72ba0832080edfcc",
+          "71c96f9af7da4c375d727f652cfe8940",
+          "8061024175e01eb7a5e01514a8762afb",
+          "dc30a58e8763b6e28f66173fd8444186"
+        ],
+        "operations_checkpoint": 13,
+        "readback_verified": false,
+        "root_revision": 18,
+        "terminal_sha256": "566fd5520d12ea271bfa576d6ab1bdbf4a38330da1f038699024628a60cf2488",
+        "unknown": []
+      },
+      "previous_authority": {
+        "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+        "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1"
+      },
+      "readiness": "announced",
+      "storage_digest": "89a1d51a4be6abea7808b95600d499c73e09b98f4accafd8e78aeb0f99a3f321",
+      "version": 2
+    },
+    "plan": {
+      "backend": "local",
+      "decision": "start_restricted",
+      "decision_detail": {
+        "decision": "start_restricted",
+        "pending_unknown": []
+      },
+      "operator_actions": [],
+      "path": "post_ready_crash",
+      "replay_policy": "never",
+      "seal_expectation": {
+        "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+        "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1"
+      },
+      "seal_verified": true,
+      "steps": [
+        {
+          "detail": "marker=dirty; the previous authority did not complete its shutdown path",
+          "evidence": "authority.lock bytes",
+          "id": "startup_marker",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the old state-directory owner is gone; this does not by itself prove a remote terminal",
+          "evidence": "exclusive authority.lock",
+          "id": "state_dir_exclusive",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "readiness was announced; SQL may have been admitted, so a startup rollback is forbidden",
+          "evidence": "launcher readiness record",
+          "id": "readiness",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the recovery journal and the terminal account are present and bound by digests",
+          "evidence": "operation journal and terminal digests",
+          "id": "recovery_journal",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the local storage digest is present; the authority compared it with its own derivation before evaluating this plan",
+          "evidence": "launcher storage facts re-derived by the authority",
+          "id": "storage_evidence",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the committed WAL prefix is structurally replayable; row read-back remains a post-recovery acceptance step",
+          "evidence": "WAL committed prefix",
+          "id": "durable_prefix_replayed",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the launcher verified the audit chain at the recorded head",
+          "evidence": "audit head and launcher verification result",
+          "id": "audit_reconciled",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "local evidence proves the WAL committed prefix is replayable; row read-back is a mandatory post-recovery acceptance step, not a recovery-evidence boolean",
+          "evidence": "local backend evidence",
+          "id": "confirmed_writes_readable",
+          "operator_action": null,
+          "outcome": "not_applicable"
+        },
+        {
+          "detail": "5 known operations; no unknown operations remain",
+          "evidence": "known/unknown operation lists",
+          "id": "operations_reconciled",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "floor_revision=13 root_revision=18 operations_checkpoint=13",
+          "evidence": "platform state floor and authority root revisions",
+          "id": "floor_and_root",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "old owner is bound to the evidence; a takeover CAS must match etag e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+          "evidence": "seal owner and etag recorded before the crash",
+          "id": "old_authority_term",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "pid 89593 joined the launcher stop; exact argv is bound by its digest",
+          "evidence": "launcher-observed joined process, exact recorded argv digest, exclusive state-directory lock",
+          "id": "old_process_stopped",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "no old local process can still write this volume; local process proof is not reused for a remote backend",
+          "evidence": "local backend: exclusive state-directory lock and joined old process",
+          "id": "backend_terminal",
+          "operator_action": null,
+          "outcome": "passed"
+        }
+      ],
+      "version": 2
+    },
+    "platform": {
+      "audit": {
+        "head": "995a97fbf05e5f05cc9e3a8b596853d2a764a60d120bcd1ad86728d3dcd137fa",
+        "records": 17,
+        "rotation_pending": false,
+        "verified": true
+      },
+      "failure": null,
+      "journal": {
+        "records": 8,
+        "sha256": "6c446669c8e28ea42c4b9499783d77cfde684bf40c6a1400d4428452f81ccedf",
+        "verified": true
+      },
+      "kind": "platform_recovery_inspection",
+      "operations": {
+        "known": [
+          "0e78ab7ddb12829281d7e0847d6801ac",
+          "53a4c62c26e5927e72ba0832080edfcc",
+          "71c96f9af7da4c375d727f652cfe8940",
+          "8061024175e01eb7a5e01514a8762afb",
+          "dc30a58e8763b6e28f66173fd8444186"
+        ],
+        "pending": 0,
+        "terminal": 5,
+        "terminal_sha256": "566fd5520d12ea271bfa576d6ab1bdbf4a38330da1f038699024628a60cf2488",
+        "total": 5,
+        "unknown": []
+      },
+      "platform_digest": "d52e4a39a512c1afa47fc9e86dfeda3877dd55c5068bda328dadc14b44053293",
+      "state": {
+        "checksum": "cf11d849e353194233754d58e8711aa69116b634bcabb34d1c39138e007899cd",
+        "floor_revision": 13,
+        "operations_checkpoint": "13",
+        "owned_run_generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+        "revision": 13
+      },
+      "version": 1
+    },
+    "storage": {
+      "backend": "local",
+      "counts": {
+        "blobs_verified": 0,
+        "objects_verified": 18
+      },
+      "failure": null,
+      "kind": "storage_verification",
+      "manifest": {
+        "checksum": "96f2ee656e5a420294cce6f7b59b18d5ad5f0f64adaf64d51ba51ec44091476e",
+        "generation": 1,
+        "logical_db_size": 4096,
+        "page_count": 1,
+        "segments": {
+          "0": "d333e8499aa1f2735720289326258d2217818885ff4233813ba623e530c9afd6"
+        }
+      },
+      "root": {
+        "checksum": "3d2b657010984040762996fa18741df0e1ff6469e8d03b0d4ef03f37edf2c855",
+        "incarnation": "99e233d7a473c881e87632d3147038ab9317985698900e29e92f3f63a5fa2823",
+        "revision": 18
+      },
+      "seal": {
+        "clean": false,
+        "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+        "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+        "present": true,
+        "sha256": "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6"
+      },
+      "storage_digest": "89a1d51a4be6abea7808b95600d499c73e09b98f4accafd8e78aeb0f99a3f321",
+      "version": 1,
+      "wal": {
+        "chunks": 4,
+        "commit_lsn": 4,
+        "frame_count": 4,
+        "index_checksum": "3ea901bdfdfd25da3c51690e41c91754b8918902dcd93d0098a03a164f09dc98",
+        "receipts_verified": true
+      }
+    }
+  },
+  "checks": {
+    "attempt2.evidence_not_reused": {
+      "detail": {
+        "attempt1_previous_authority": {
+          "etag": "0f78d7d8c5f1bd18e48bc074b9402fc083f7144f9e8851815dbbdfe9a693f0dc",
+          "owner": "f438855d869d83a839d430c42bf05e21af71c95895d4c49efed90154470100a1"
+        },
+        "attempt2_previous_authority": {
+          "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+          "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1"
+        }
+      },
+      "ok": true
+    },
+    "attempt2.evidence_previous_authority": {
+      "detail": [
+        {
+          "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+          "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1"
+        },
+        {
+          "clean": false,
+          "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+          "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+          "sha256": "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6"
+        }
+      ],
+      "ok": true
+    },
+    "attempt2.exists": {
+      "detail": "attempt-0002",
+      "ok": true
+    },
+    "attempt2.final_outcome_clean": {
+      "detail": {
+        "outcome": "clean",
+        "stop_sha256": "86dd671ff7b20d4232906963f9bb42427b0feb3516532ca7257ff79bfbb1bab7",
+        "terminal_sha256": "514a0f8340cd2edd8898677634ae88bfbd2466badd9207008ef0465f35881234"
+      },
+      "ok": true
+    },
+    "attempt2.final_phase": {
+      "detail": "stopped",
+      "ok": true
+    },
+    "attempt2.local_process_is_killed_authority": {
+      "detail": [
+        {
+          "argv_sha256": "ba4693ed8fd668ed7096bbf58d436c45bc935df49262c6d08ad864ef6dae0dbf",
+          "joined": true,
+          "pid": 89593
+        },
+        89593
+      ],
+      "ok": true
+    },
+    "attempt2.plan_decision": {
+      "detail": "start_restricted",
+      "ok": true
+    },
+    "attempt2.plan_path": {
+      "detail": "post_ready_crash",
+      "ok": true
+    },
+    "attempt2.pre_seal_current_etag": {
+      "detail": [
+        "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+        "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1"
+      ],
+      "ok": true
+    },
+    "attempt2.pre_seal_current_owner": {
+      "detail": [
+        "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+        "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1"
+      ],
+      "ok": true
+    },
+    "attempt2.pre_seal_current_sha256": {
+      "detail": [
+        "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6",
+        "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6"
+      ],
+      "ok": true
+    },
+    "attempt2.stop_authority_joined": {
+      "detail": true,
+      "ok": true
+    },
+    "attempt2.stop_outcome_clean": {
+      "detail": "clean",
+      "ok": true
+    },
+    "attempt2.success": {
+      "detail": {
+        "phase": "authority_ready",
+        "result": null
+      },
+      "ok": true
+    },
+    "lock.recovery1_failed_dirty": {
+      "detail": "dirty",
+      "ok": true
+    },
+    "operations.post_recovery1_not_reclassified": {
+      "detail": {
+        "known_equal": true,
+        "terminal_sha256": [
+          "566fd5520d12ea271bfa576d6ab1bdbf4a38330da1f038699024628a60cf2488",
+          "566fd5520d12ea271bfa576d6ab1bdbf4a38330da1f038699024628a60cf2488"
+        ],
+        "unknown": [
+          [],
+          []
+        ]
+      },
+      "ok": true
+    },
+    "recovery1.alive_before_kill": {
+      "detail": true,
+      "ok": true
+    },
+    "recovery1.attempt_phase_failed": {
+      "detail": "failed",
+      "ok": true
+    },
+    "recovery1.attempt_post_seal_present": {
+      "detail": {
+        "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+        "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+        "sha256": "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6"
+      },
+      "ok": true
+    },
+    "recovery1.attempt_result_failed": {
+      "detail": {
+        "error": "a control-plane service stopped; inspect private logs; launcher cleanup failed: authority exited without a clean proof",
+        "outcome": "failed"
+      },
+      "ok": true
+    },
+    "recovery1.authority_pid": {
+      "detail": 89593,
+      "ok": true
+    },
+    "recovery1.dead_after_join": {
+      "detail": {
+        "after_join": false,
+        "after_kill": false,
+        "ps_state_after_kill": null
+      },
+      "ok": true
+    },
+    "recovery1.launcher_failed": {
+      "detail": 1,
+      "ok": true
+    },
+    "recovery1.listens_argv_matches_intent": {
+      "detail": {
+        "ps": "/Users/kk/code/peri-loom/prototypes/v1/target/debug/peri-loom-v1 authority /private/tmp/peri-g2a-n6-3/backend 127.0.0.1:60875 /private/tmp/peri-g2a-n6-3/authority --recovery-evidence /private/tmp/peri-g2a-n6-3/recovery/attempt-0001/evidence.json --recovery-plan-out /private/tmp/peri-g2a-n6-3/recovery/attempt-0001/plan.json",
+        "recorded": [
+          "/Users/kk/code/peri-loom/prototypes/v1/target/debug/peri-loom-v1",
+          "authority",
+          "/private/tmp/peri-g2a-n6-3/backend",
+          "127.0.0.1:60875",
+          "/private/tmp/peri-g2a-n6-3/authority",
+          "--recovery-evidence",
+          "/private/tmp/peri-g2a-n6-3/recovery/attempt-0001/evidence.json",
+          "--recovery-plan-out",
+          "/private/tmp/peri-g2a-n6-3/recovery/attempt-0001/plan.json"
+        ]
+      },
+      "ok": true
+    },
+    "recovery1.ready_printed": {
+      "detail": {
+        "address": "http://127.0.0.1:23212",
+        "connection_file": "/private/tmp/peri-g2a-n6-3/connection.json",
+        "hrana": "disabled",
+        "ready": true,
+        "recovery": true,
+        "service": "recovery",
+        "sql": "disabled"
+      },
+      "ok": true
+    },
+    "recovery1.stop_authority_joined": {
+      "detail": true,
+      "ok": true
+    },
+    "recovery1.stop_authority_signal_killed": {
+      "detail": -9,
+      "ok": true
+    },
+    "recovery1.stop_outcome_unclean": {
+      "detail": "unclean",
+      "ok": true
+    },
+    "rows.after_n6": {
+      "detail": [
+        [
+          1,
+          "ack-before-crash"
+        ],
+        [
+          2,
+          "second-row"
+        ]
+      ],
+      "ok": true
+    },
+    "seal_after_kill_equals_recovery1_post": {
+      "detail": {
+        "after_kill_live": {
+          "envelope_checksum": "5e500526fb0d7d43774a7cb4fea5d50ae200b5ffaa67eeb97641ae9cee1f7902",
+          "envelope_sha256": "4b296194050aee41ffb80bf2cd2fa9bbbbe4ad62a7c2a3df978059d086707252",
+          "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+          "file": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+          "payload_sha256": "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6",
+          "record": {
+            "clean": false,
+            "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+            "version": 1
+          }
+        },
+        "attempt1_post": {
+          "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+          "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+          "sha256": "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6"
+        },
+        "before_attempt2_live": {
+          "envelope_checksum": "5e500526fb0d7d43774a7cb4fea5d50ae200b5ffaa67eeb97641ae9cee1f7902",
+          "envelope_sha256": "4b296194050aee41ffb80bf2cd2fa9bbbbe4ad62a7c2a3df978059d086707252",
+          "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+          "file": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+          "payload_sha256": "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6",
+          "record": {
+            "clean": false,
+            "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+            "version": 1
+          }
+        }
+      },
+      "ok": true
+    },
+    "seal_before_attempt2_is_dirty": {
+      "detail": {
+        "clean": false,
+        "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+        "version": 1
+      },
+      "ok": true
+    },
+    "state.audit_head_not_rewritten": {
+      "detail": [
+        15,
+        17
+      ],
+      "ok": true
+    },
+    "state.crash_inspect_verified": {
+      "detail": {
+        "audit": {
+          "head": "53d0178e503c8e44ba4a6b2952a931bc3e85efe5002a50d33a961990d9c80028",
+          "records": 15,
+          "rotation_pending": false,
+          "verified": true
+        },
+        "journal": {
+          "records": 8,
+          "sha256": "6c446669c8e28ea42c4b9499783d77cfde684bf40c6a1400d4428452f81ccedf",
+          "verified": true
+        }
+      },
+      "ok": true
+    },
+    "state.post_recovery1_inspect_verified": {
+      "detail": {
+        "audit": {
+          "head": "995a97fbf05e5f05cc9e3a8b596853d2a764a60d120bcd1ad86728d3dcd137fa",
+          "records": 17,
+          "rotation_pending": false,
+          "verified": true
+        },
+        "journal": {
+          "records": 8,
+          "sha256": "6c446669c8e28ea42c4b9499783d77cfde684bf40c6a1400d4428452f81ccedf",
+          "verified": true
+        }
+      },
+      "ok": true
+    }
+  },
+  "crash": {
+    "inspect": {
+      "argv": [
+        "/private/tmp/peri-g2a-bin/peri-platform",
+        "recovery-inspect",
+        "--state-dir",
+        "/private/tmp/peri-g2a-evidence/n6-3/crash/platform",
+        "--out",
+        "/private/tmp/peri-g2a-evidence/n6-3/crash-inspect.json"
+      ],
+      "exit_code": 0,
+      "report": {
+        "audit": {
+          "head": "53d0178e503c8e44ba4a6b2952a931bc3e85efe5002a50d33a961990d9c80028",
+          "records": 15,
+          "rotation_pending": false,
+          "verified": true
+        },
+        "failure": null,
+        "journal": {
+          "records": 8,
+          "sha256": "6c446669c8e28ea42c4b9499783d77cfde684bf40c6a1400d4428452f81ccedf",
+          "verified": true
+        },
+        "kind": "platform_recovery_inspection",
+        "operations": {
+          "known": [
+            "0e78ab7ddb12829281d7e0847d6801ac",
+            "53a4c62c26e5927e72ba0832080edfcc",
+            "71c96f9af7da4c375d727f652cfe8940",
+            "8061024175e01eb7a5e01514a8762afb",
+            "dc30a58e8763b6e28f66173fd8444186"
+          ],
+          "pending": 0,
+          "terminal": 5,
+          "terminal_sha256": "566fd5520d12ea271bfa576d6ab1bdbf4a38330da1f038699024628a60cf2488",
+          "total": 5,
+          "unknown": []
+        },
+        "platform_digest": "8da0c3cc3292e79c58c103b4e5293715c8298e619b7fd1119f3629416aa482d5",
+        "state": {
+          "checksum": "36e742183fb400f3882ed8b7690db35cbe1b64ed2d44c18ace1f658aaa09b798",
+          "floor_revision": 11,
+          "operations_checkpoint": "11",
+          "owned_run_generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+          "revision": 11
+        },
+        "version": 1
+      },
+      "stderr_tail": ""
+    },
+    "seal": {
+      "envelope_checksum": "524df028e78067517a901c629136cf0e9fab9eebf4862b3a58e69da56badc061",
+      "envelope_sha256": "89dc70b4c0e76f576fbaad2d28c4e96a3d274aafd00e39bdd3985b62db978641",
+      "etag": "0f78d7d8c5f1bd18e48bc074b9402fc083f7144f9e8851815dbbdfe9a693f0dc",
+      "file": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+      "payload_sha256": "cba1507eee260eb7db0ce00774196f1ececa6db208bd3a96519e47d005959b52",
+      "record": {
+        "clean": false,
+        "owner": "f438855d869d83a839d430c42bf05e21af71c95895d4c49efed90154470100a1",
+        "version": 1
+      }
+    },
+    "verify": {
+      "argv": [
+        "/Users/kk/code/peri-loom/prototypes/v1/target/debug/peri-loom-v1",
+        "authority-verify",
+        "--store",
+        "/private/tmp/peri-g2a-evidence/n6-3/crash/backend",
+        "--state-dir",
+        "/private/tmp/peri-g2a-evidence/n6-3/crash/authority",
+        "--out",
+        "/private/tmp/peri-g2a-evidence/n6-3/crash-verify.json"
+      ],
+      "exit_code": 0,
+      "report": {
+        "backend": "local",
+        "counts": {
+          "blobs_verified": 0,
+          "objects_verified": 18
+        },
+        "failure": null,
+        "kind": "storage_verification",
+        "manifest": {
+          "checksum": "96f2ee656e5a420294cce6f7b59b18d5ad5f0f64adaf64d51ba51ec44091476e",
+          "generation": 1,
+          "logical_db_size": 4096,
+          "page_count": 1,
+          "segments": {
+            "0": "d333e8499aa1f2735720289326258d2217818885ff4233813ba623e530c9afd6"
+          }
+        },
+        "root": {
+          "checksum": "3d2b657010984040762996fa18741df0e1ff6469e8d03b0d4ef03f37edf2c855",
+          "incarnation": "99e233d7a473c881e87632d3147038ab9317985698900e29e92f3f63a5fa2823",
+          "revision": 18
+        },
+        "seal": {
+          "clean": false,
+          "etag": "0f78d7d8c5f1bd18e48bc074b9402fc083f7144f9e8851815dbbdfe9a693f0dc",
+          "owner": "f438855d869d83a839d430c42bf05e21af71c95895d4c49efed90154470100a1",
+          "present": true,
+          "sha256": "cba1507eee260eb7db0ce00774196f1ececa6db208bd3a96519e47d005959b52"
+        },
+        "storage_digest": "f7872feb58306faf63e60d37852c49285938703d6ed918145b5d6bf3cc88113d",
+        "version": 1,
+        "wal": {
+          "chunks": 4,
+          "commit_lsn": 4,
+          "frame_count": 4,
+          "index_checksum": "3ea901bdfdfd25da3c51690e41c91754b8918902dcd93d0098a03a164f09dc98",
+          "receipts_verified": true
+        }
+      },
+      "stderr_tail": ""
+    }
+  },
+  "error": null,
+  "initial_ready": {
+    "address": "http://127.0.0.1:23212",
+    "connection_file": "/private/tmp/peri-g2a-n6-3/connection.json",
+    "ready": true,
+    "service": "local-project",
+    "topology_file": "/private/tmp/peri-g2a-n6-3/topology.json"
+  },
+  "kill_initial": {
+    "alive_after_kill": false,
+    "argv": "/Users/kk/code/peri-loom/prototypes/v1/target/debug/peri-loom-v1 authority /private/tmp/peri-g2a-n6-3/backend 127.0.0.1:60875 /private/tmp/peri-g2a-n6-3/authority",
+    "launcher": {
+      "exit_code": 1,
+      "stderr_tail": "project stopped: a control-plane service stopped; inspect private logs; launcher cleanup failed: authority exited without a clean proof"
+    },
+    "pid": 89572
+  },
+  "listen": "127.0.0.1:23212",
+  "locks": {
+    "crash": "dirty",
+    "normal_stopped": "clean",
+    "ready_before_kill": "dirty",
+    "recovery1_failed": "dirty",
+    "recovery1_ready": "dirty",
+    "recovery2_ready": "dirty",
+    "recovery2_stopped": "clean"
+  },
+  "mode": "n6",
+  "normal_exit": 0,
+  "normal_ready": {
+    "address": "http://127.0.0.1:23212",
+    "connection_file": "/private/tmp/peri-g2a-n6-3/connection.json",
+    "ready": true,
+    "service": "local-project",
+    "topology_file": "/private/tmp/peri-g2a-n6-3/topology.json"
+  },
+  "platform": "/private/tmp/peri-g2a-bin/peri-platform",
+  "platform_sha256": "af73d7dd12e1b7bb10b0a21e258688a06c5af368bfc53009b9a9fabf5045a921",
+  "post_recovery1": {
+    "inspect": {
+      "argv": [
+        "/private/tmp/peri-g2a-bin/peri-platform",
+        "recovery-inspect",
+        "--state-dir",
+        "/private/tmp/peri-g2a-evidence/n6-3/post-recovery1-kill/platform",
+        "--out",
+        "/private/tmp/peri-g2a-evidence/n6-3/post-recovery1-inspect.json"
+      ],
+      "exit_code": 0,
+      "report": {
+        "audit": {
+          "head": "995a97fbf05e5f05cc9e3a8b596853d2a764a60d120bcd1ad86728d3dcd137fa",
+          "records": 17,
+          "rotation_pending": false,
+          "verified": true
+        },
+        "failure": null,
+        "journal": {
+          "records": 8,
+          "sha256": "6c446669c8e28ea42c4b9499783d77cfde684bf40c6a1400d4428452f81ccedf",
+          "verified": true
+        },
+        "kind": "platform_recovery_inspection",
+        "operations": {
+          "known": [
+            "0e78ab7ddb12829281d7e0847d6801ac",
+            "53a4c62c26e5927e72ba0832080edfcc",
+            "71c96f9af7da4c375d727f652cfe8940",
+            "8061024175e01eb7a5e01514a8762afb",
+            "dc30a58e8763b6e28f66173fd8444186"
+          ],
+          "pending": 0,
+          "terminal": 5,
+          "terminal_sha256": "566fd5520d12ea271bfa576d6ab1bdbf4a38330da1f038699024628a60cf2488",
+          "total": 5,
+          "unknown": []
+        },
+        "platform_digest": "d52e4a39a512c1afa47fc9e86dfeda3877dd55c5068bda328dadc14b44053293",
+        "state": {
+          "checksum": "cf11d849e353194233754d58e8711aa69116b634bcabb34d1c39138e007899cd",
+          "floor_revision": 13,
+          "operations_checkpoint": "13",
+          "owned_run_generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+          "revision": 13
+        },
+        "version": 1
+      },
+      "stderr_tail": ""
+    },
+    "seal": {
+      "envelope_checksum": "5e500526fb0d7d43774a7cb4fea5d50ae200b5ffaa67eeb97641ae9cee1f7902",
+      "envelope_sha256": "4b296194050aee41ffb80bf2cd2fa9bbbbe4ad62a7c2a3df978059d086707252",
+      "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+      "file": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+      "payload_sha256": "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6",
+      "record": {
+        "clean": false,
+        "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+        "version": 1
+      }
+    },
+    "verify": {
+      "argv": [
+        "/Users/kk/code/peri-loom/prototypes/v1/target/debug/peri-loom-v1",
+        "authority-verify",
+        "--store",
+        "/private/tmp/peri-g2a-evidence/n6-3/post-recovery1-kill/backend",
+        "--state-dir",
+        "/private/tmp/peri-g2a-evidence/n6-3/post-recovery1-kill/authority",
+        "--out",
+        "/private/tmp/peri-g2a-evidence/n6-3/post-recovery1-verify.json"
+      ],
+      "exit_code": 0,
+      "report": {
+        "backend": "local",
+        "counts": {
+          "blobs_verified": 0,
+          "objects_verified": 18
+        },
+        "failure": null,
+        "kind": "storage_verification",
+        "manifest": {
+          "checksum": "96f2ee656e5a420294cce6f7b59b18d5ad5f0f64adaf64d51ba51ec44091476e",
+          "generation": 1,
+          "logical_db_size": 4096,
+          "page_count": 1,
+          "segments": {
+            "0": "d333e8499aa1f2735720289326258d2217818885ff4233813ba623e530c9afd6"
+          }
+        },
+        "root": {
+          "checksum": "3d2b657010984040762996fa18741df0e1ff6469e8d03b0d4ef03f37edf2c855",
+          "incarnation": "99e233d7a473c881e87632d3147038ab9317985698900e29e92f3f63a5fa2823",
+          "revision": 18
+        },
+        "seal": {
+          "clean": false,
+          "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+          "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+          "present": true,
+          "sha256": "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6"
+        },
+        "storage_digest": "89a1d51a4be6abea7808b95600d499c73e09b98f4accafd8e78aeb0f99a3f321",
+        "version": 1,
+        "wal": {
+          "chunks": 4,
+          "commit_lsn": 4,
+          "frame_count": 4,
+          "index_checksum": "3ea901bdfdfd25da3c51690e41c91754b8918902dcd93d0098a03a164f09dc98",
+          "receipts_verified": true
+        }
+      },
+      "stderr_tail": ""
+    }
+  },
+  "recovery1_launcher": {
+    "exit_code": 1,
+    "stderr_tail": "project stopped: a control-plane service stopped; inspect private logs; launcher cleanup failed: authority exited without a clean proof"
+  },
+  "recovery1_ready": {
+    "address": "http://127.0.0.1:23212",
+    "connection_file": "/private/tmp/peri-g2a-n6-3/connection.json",
+    "hrana": "disabled",
+    "ready": true,
+    "recovery": true,
+    "service": "recovery",
+    "sql": "disabled"
+  },
+  "recovery1_ready_verify": {
+    "argv": [
+      "/Users/kk/code/peri-loom/prototypes/v1/target/debug/peri-loom-v1",
+      "authority-verify",
+      "--store",
+      "/private/tmp/peri-g2a-evidence/n6-3/recovery1-ready/backend",
+      "--state-dir",
+      "/private/tmp/peri-g2a-evidence/n6-3/recovery1-ready/authority",
+      "--out",
+      "/private/tmp/peri-g2a-evidence/n6-3/recovery1-ready-verify.json"
+    ],
+    "exit_code": 0,
+    "report": {
+      "backend": "local",
+      "counts": {
+        "blobs_verified": 0,
+        "objects_verified": 18
+      },
+      "failure": null,
+      "kind": "storage_verification",
+      "manifest": {
+        "checksum": "96f2ee656e5a420294cce6f7b59b18d5ad5f0f64adaf64d51ba51ec44091476e",
+        "generation": 1,
+        "logical_db_size": 4096,
+        "page_count": 1,
+        "segments": {
+          "0": "d333e8499aa1f2735720289326258d2217818885ff4233813ba623e530c9afd6"
+        }
+      },
+      "root": {
+        "checksum": "3d2b657010984040762996fa18741df0e1ff6469e8d03b0d4ef03f37edf2c855",
+        "incarnation": "99e233d7a473c881e87632d3147038ab9317985698900e29e92f3f63a5fa2823",
+        "revision": 18
+      },
+      "seal": {
+        "clean": false,
+        "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+        "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+        "present": true,
+        "sha256": "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6"
+      },
+      "storage_digest": "89a1d51a4be6abea7808b95600d499c73e09b98f4accafd8e78aeb0f99a3f321",
+      "version": 1,
+      "wal": {
+        "chunks": 4,
+        "commit_lsn": 4,
+        "frame_count": 4,
+        "index_checksum": "3ea901bdfdfd25da3c51690e41c91754b8918902dcd93d0098a03a164f09dc98",
+        "receipts_verified": true
+      }
+    },
+    "stderr_tail": ""
+  },
+  "recovery2_exit": 0,
+  "recovery2_failed": false,
+  "recovery2_ready": {
+    "address": "http://127.0.0.1:23212",
+    "connection_file": "/private/tmp/peri-g2a-n6-3/connection.json",
+    "hrana": "disabled",
+    "ready": true,
+    "recovery": true,
+    "service": "recovery",
+    "sql": "disabled"
+  },
+  "recovery2_ready_inspect": {
+    "argv": [
+      "/private/tmp/peri-g2a-bin/peri-platform",
+      "recovery-inspect",
+      "--state-dir",
+      "/private/tmp/peri-g2a-evidence/n6-3/recovery2-ready/platform",
+      "--out",
+      "/private/tmp/peri-g2a-evidence/n6-3/recovery2-ready-inspect.json"
+    ],
+    "exit_code": 0,
+    "report": {
+      "audit": {
+        "head": "909c77c70da5ba56840ca455103596a7b872b8dceec17ec407205a622af2aef4",
+        "records": 19,
+        "rotation_pending": false,
+        "verified": true
+      },
+      "failure": null,
+      "journal": {
+        "records": 8,
+        "sha256": "6c446669c8e28ea42c4b9499783d77cfde684bf40c6a1400d4428452f81ccedf",
+        "verified": true
+      },
+      "kind": "platform_recovery_inspection",
+      "operations": {
+        "known": [
+          "0e78ab7ddb12829281d7e0847d6801ac",
+          "53a4c62c26e5927e72ba0832080edfcc",
+          "71c96f9af7da4c375d727f652cfe8940",
+          "8061024175e01eb7a5e01514a8762afb",
+          "dc30a58e8763b6e28f66173fd8444186"
+        ],
+        "pending": 0,
+        "terminal": 5,
+        "terminal_sha256": "566fd5520d12ea271bfa576d6ab1bdbf4a38330da1f038699024628a60cf2488",
+        "total": 5,
+        "unknown": []
+      },
+      "platform_digest": "40eba410328eea9586b5d51dbc73bbbcbdc1d9ec16323aa549a6494f890a2e2f",
+      "state": {
+        "checksum": "7ceb3bf26019e1e3990935ec5bd67f087c3bafb591f5f561588395875ae9047b",
+        "floor_revision": 14,
+        "operations_checkpoint": "13",
+        "owned_run_generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+        "revision": 14
+      },
+      "version": 1
+    },
+    "stderr_tail": ""
+  },
+  "recovery2_ready_verify": {
+    "argv": [
+      "/Users/kk/code/peri-loom/prototypes/v1/target/debug/peri-loom-v1",
+      "authority-verify",
+      "--store",
+      "/private/tmp/peri-g2a-evidence/n6-3/recovery2-ready/backend",
+      "--state-dir",
+      "/private/tmp/peri-g2a-evidence/n6-3/recovery2-ready/authority",
+      "--out",
+      "/private/tmp/peri-g2a-evidence/n6-3/recovery2-ready-verify.json"
+    ],
+    "exit_code": 0,
+    "report": {
+      "backend": "local",
+      "counts": {
+        "blobs_verified": 0,
+        "objects_verified": 18
+      },
+      "failure": null,
+      "kind": "storage_verification",
+      "manifest": {
+        "checksum": "96f2ee656e5a420294cce6f7b59b18d5ad5f0f64adaf64d51ba51ec44091476e",
+        "generation": 1,
+        "logical_db_size": 4096,
+        "page_count": 1,
+        "segments": {
+          "0": "d333e8499aa1f2735720289326258d2217818885ff4233813ba623e530c9afd6"
+        }
+      },
+      "root": {
+        "checksum": "3d2b657010984040762996fa18741df0e1ff6469e8d03b0d4ef03f37edf2c855",
+        "incarnation": "99e233d7a473c881e87632d3147038ab9317985698900e29e92f3f63a5fa2823",
+        "revision": 18
+      },
+      "seal": {
+        "clean": false,
+        "etag": "75ca751977120d030981bd7a3333ddea714fbb228c4f95562a0a91cba5c0c180",
+        "owner": "e5d12e60bf12e1d23f77fc7160cba4ceb501edfdde31a3f810fb2297c6930877",
+        "present": true,
+        "sha256": "575c3986f7856c805aaaea5f4e7844d0d29ae11990e0978bc61fabacfd6ef710"
+      },
+      "storage_digest": "216dd0fab6b32c477dd10d7b077bb788947f09dbbbf3c324439f30831ac502b5",
+      "version": 1,
+      "wal": {
+        "chunks": 4,
+        "commit_lsn": 4,
+        "frame_count": 4,
+        "index_checksum": "3ea901bdfdfd25da3c51690e41c91754b8918902dcd93d0098a03a164f09dc98",
+        "receipts_verified": true
+      }
+    },
+    "stderr_tail": ""
+  },
+  "recovery_authority": {
+    "alive_after_join": false,
+    "alive_after_kill": false,
+    "alive_before_kill": true,
+    "argv_sha256_expected": "ba4693ed8fd668ed7096bbf58d436c45bc935df49262c6d08ad864ef6dae0dbf",
+    "killed_at_unix": 1793964743.494638,
+    "pid": 89593,
+    "ps_argv": "/Users/kk/code/peri-loom/prototypes/v1/target/debug/peri-loom-v1 authority /private/tmp/peri-g2a-n6-3/backend 127.0.0.1:60875 /private/tmp/peri-g2a-n6-3/authority --recovery-evidence /private/tmp/peri-g2a-n6-3/recovery/attempt-0001/evidence.json --recovery-plan-out /private/tmp/peri-g2a-n6-3/recovery/attempt-0001/plan.json",
+    "ps_state_after_kill": null,
+    "ready_line_seen": true,
+    "recorded_command": [
+      "/Users/kk/code/peri-loom/prototypes/v1/target/debug/peri-loom-v1",
+      "authority",
+      "/private/tmp/peri-g2a-n6-3/backend",
+      "127.0.0.1:60875",
+      "/private/tmp/peri-g2a-n6-3/authority",
+      "--recovery-evidence",
+      "/private/tmp/peri-g2a-n6-3/recovery/attempt-0001/evidence.json",
+      "--recovery-plan-out",
+      "/private/tmp/peri-g2a-n6-3/recovery/attempt-0001/plan.json"
+    ]
+  },
+  "rows": [
+    [
+      1,
+      "ack-before-crash"
+    ],
+    [
+      2,
+      "second-row"
+    ]
+  ],
+  "run_directory": "/private/tmp/peri-g2a-n6-3",
+  "rust": "/Users/kk/code/peri-loom/prototypes/v1/target/debug/peri-loom-v1",
+  "rust_sha256": "ed79fb85638318ae57eab79fc295a838154b29221e2716e9eee167b0dfe234e2",
+  "seal_after_recovery1_kill": {
+    "envelope_checksum": "5e500526fb0d7d43774a7cb4fea5d50ae200b5ffaa67eeb97641ae9cee1f7902",
+    "envelope_sha256": "4b296194050aee41ffb80bf2cd2fa9bbbbe4ad62a7c2a3df978059d086707252",
+    "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+    "file": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+    "payload_sha256": "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6",
+    "record": {
+      "clean": false,
+      "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+      "version": 1
+    }
+  },
+  "seal_before_attempt2": {
+    "envelope_checksum": "5e500526fb0d7d43774a7cb4fea5d50ae200b5ffaa67eeb97641ae9cee1f7902",
+    "envelope_sha256": "4b296194050aee41ffb80bf2cd2fa9bbbbe4ad62a7c2a3df978059d086707252",
+    "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+    "file": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+    "payload_sha256": "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6",
+    "record": {
+      "clean": false,
+      "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+      "version": 1
+    }
+  },
+  "seal_recovery1_ready": {
+    "envelope_checksum": "5e500526fb0d7d43774a7cb4fea5d50ae200b5ffaa67eeb97641ae9cee1f7902",
+    "envelope_sha256": "4b296194050aee41ffb80bf2cd2fa9bbbbe4ad62a7c2a3df978059d086707252",
+    "etag": "e6bf7b3dc41307f78c6ed076381ad03ebf384ebe853dcd0f34f60b41f7f43bf1",
+    "file": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+    "payload_sha256": "bf45b64b80eda163fecf38d09034a72c0063e86ecb623731340e2ea463a8fcb6",
+    "record": {
+      "clean": false,
+      "owner": "bebc3d5126729afdb2491f21ee20a68131c3522af0c14e3ce6378c8e98f84ee1",
+      "version": 1
+    }
+  },
+  "seal_recovery2_ready": {
+    "envelope_checksum": "1308ddc86c03afa2a34e0165528a00bd4b3e86d8cc49a2be791448c92c83a536",
+    "envelope_sha256": "0abe54da69cff2402d0a7a39b378c8adba5b79773ced8fabe213d7d1ec93a788",
+    "etag": "75ca751977120d030981bd7a3333ddea714fbb228c4f95562a0a91cba5c0c180",
+    "file": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+    "payload_sha256": "575c3986f7856c805aaaea5f4e7844d0d29ae11990e0978bc61fabacfd6ef710",
+    "record": {
+      "clean": false,
+      "owner": "e5d12e60bf12e1d23f77fc7160cba4ceb501edfdde31a3f810fb2297c6930877",
+      "version": 1
+    }
+  },
+  "seal_recovery2_stopped": {
+    "envelope_checksum": "dfc34d74891472e7f042bfa87a34043509d62b74dc58fa777650ee59151315aa",
+    "envelope_sha256": "1557e6ad633df05f811fb790777d280ab4bd268f91cedcf54282ce2286175c69",
+    "etag": "8e2039b4068d03ccab7797c8e79281f2b6cb4ca1027a7e5587f06dae87419258",
+    "file": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+    "payload_sha256": "de8016535887eb1fa067d905e4abc71c6dbdd723c72bf4acd92e4530b85463c5",
+    "record": {
+      "clean": true,
+      "owner": "e5d12e60bf12e1d23f77fc7160cba4ceb501edfdde31a3f810fb2297c6930877",
+      "version": 1
+    }
+  },
+  "state_summary": {
+    "crash": {
+      "audit": {
+        "head": "53d0178e503c8e44ba4a6b2952a931bc3e85efe5002a50d33a961990d9c80028",
+        "records": 15,
+        "rotation_pending": false,
+        "verified": true
+      },
+      "journal": {
+        "records": 8,
+        "sha256": "6c446669c8e28ea42c4b9499783d77cfde684bf40c6a1400d4428452f81ccedf",
+        "verified": true
+      },
+      "operations": {
+        "known": [
+          "0e78ab7ddb12829281d7e0847d6801ac",
+          "53a4c62c26e5927e72ba0832080edfcc",
+          "71c96f9af7da4c375d727f652cfe8940",
+          "8061024175e01eb7a5e01514a8762afb",
+          "dc30a58e8763b6e28f66173fd8444186"
+        ],
+        "pending": 0,
+        "terminal": 5,
+        "terminal_sha256": "566fd5520d12ea271bfa576d6ab1bdbf4a38330da1f038699024628a60cf2488",
+        "total": 5,
+        "unknown": []
+      },
+      "state": {
+        "checksum": "36e742183fb400f3882ed8b7690db35cbe1b64ed2d44c18ace1f658aaa09b798",
+        "floor_revision": 11,
+        "operations_checkpoint": "11",
+        "owned_run_generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+        "revision": 11
+      }
+    },
+    "post_recovery1": {
+      "audit": {
+        "head": "995a97fbf05e5f05cc9e3a8b596853d2a764a60d120bcd1ad86728d3dcd137fa",
+        "records": 17,
+        "rotation_pending": false,
+        "verified": true
+      },
+      "journal": {
+        "records": 8,
+        "sha256": "6c446669c8e28ea42c4b9499783d77cfde684bf40c6a1400d4428452f81ccedf",
+        "verified": true
+      },
+      "operations": {
+        "known": [
+          "0e78ab7ddb12829281d7e0847d6801ac",
+          "53a4c62c26e5927e72ba0832080edfcc",
+          "71c96f9af7da4c375d727f652cfe8940",
+          "8061024175e01eb7a5e01514a8762afb",
+          "dc30a58e8763b6e28f66173fd8444186"
+        ],
+        "pending": 0,
+        "terminal": 5,
+        "terminal_sha256": "566fd5520d12ea271bfa576d6ab1bdbf4a38330da1f038699024628a60cf2488",
+        "total": 5,
+        "unknown": []
+      },
+      "state": {
+        "checksum": "cf11d849e353194233754d58e8711aa69116b634bcabb34d1c39138e007899cd",
+        "floor_revision": 13,
+        "operations_checkpoint": "13",
+        "owned_run_generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+        "revision": 13
+      }
+    }
+  },
+  "stop_after_recovery1": {
+    "deadline_ms": 2544058370,
+    "generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+    "outcome": "unclean",
+    "reason": "authority exited without a clean proof",
+    "stages": [
+      {
+        "ack": true,
+        "argv_sha256": "6da1ff88886565ac15134b2d8fbc40cf4708f1b311f5c464d16314976948c380",
+        "authority_lock": "dirty",
+        "cap_ms": 15000,
+        "exit_code": 0,
+        "joined": true,
+        "name": "platform",
+        "pid": 89595,
+        "waited_ms": 78.49833322688937,
+        "waits": [
+          {
+            "operation": "join",
+            "timeout_ms": 14998.94320871681
+          }
+        ]
+      },
+      {
+        "ack": false,
+        "argv_sha256": "ba4693ed8fd668ed7096bbf58d436c45bc935df49262c6d08ad864ef6dae0dbf",
+        "authority_lock": "dirty",
+        "cap_ms": 12000,
+        "exit_code": -9,
+        "joined": true,
+        "name": "authority",
+        "pid": 89593,
+        "waited_ms": 1.2982920743525028,
+        "waits": []
+      }
+    ],
+    "unresolved_operations": "not_verified",
+    "version": 1
+  },
+  "stop_recovery2": {
+    "deadline_ms": 2544058885,
+    "generation": "0740d5292d3e3cd10c555dd47c24b30b3012dfade753a99f687d33255aaadf31",
+    "outcome": "clean",
+    "reason": "terminal_proof_written",
+    "stages": [
+      {
+        "ack": true,
+        "argv_sha256": "6da1ff88886565ac15134b2d8fbc40cf4708f1b311f5c464d16314976948c380",
+        "authority_lock": "dirty",
+        "cap_ms": 15000,
+        "exit_code": 0,
+        "joined": true,
+        "name": "platform",
+        "pid": 89607,
+        "waited_ms": 45.63162522390485,
+        "waits": [
+          {
+            "operation": "join",
+            "timeout_ms": 14999.688291922212
+          }
+        ]
+      },
+      {
+        "ack": true,
+        "argv_sha256": "393efb22667e5d32eea640cd6fc84d8045d7de26423629efab593216fea3d835",
+        "authority_lock": "clean",
+        "cap_ms": 12000,
+        "exit_code": 0,
+        "joined": true,
+        "name": "authority",
+        "pid": 89605,
+        "waited_ms": 16.370499972254038,
+        "waits": [
+          {
+            "operation": "rpc",
+            "timeout_ms": 11999.55533305183
+          },
+          {
+            "operation": "join",
+            "timeout_ms": 11994.192458223552
+          }
+        ]
+      }
+    ],
+    "unresolved_operations": false,
+    "version": 1
+  }
+}

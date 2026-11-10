@@ -1,0 +1,402 @@
+{
+  "attempt_directory": "attempt-0001",
+  "clean_stop_exit": 0,
+  "crash": {
+    "killed_pid": 89396,
+    "launcher_exit": 1,
+    "marker_after_crash": {
+      "bytes": "dirty\n",
+      "present": true,
+      "sha256": "abe9c2071f1d073a4d40678af6637e240a01cc64637e0862ea1c441e0032910e"
+    },
+    "ready": {
+      "address": "http://127.0.0.1:23304",
+      "connection_file": "/private/tmp/peri-g2b-runs/n12-1/connection.json",
+      "ready": true,
+      "service": "local-project",
+      "topology_file": "/private/tmp/peri-g2b-runs/n12-1/topology.json"
+    },
+    "rows_before": [
+      [
+        1,
+        "ack-before-crash"
+      ],
+      [
+        2,
+        "second-row"
+      ]
+    ],
+    "seal_after_crash": {
+      "clean": false,
+      "etag": "505c309373239118f2bf7a8cfdcc1043a33e93b0c20b213eb78f8c1c9870942e",
+      "matches": 1,
+      "name": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+      "owner": "c60b1d0a999d9a6dde2d6dd2f2327e1feb174a11efa98b8b12333eb9a28815c9",
+      "path": "/private/tmp/peri-g2b-runs/n12-1/backend/c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+      "payload_sha256": "1aa0b4b2e76de376b866e18d3a74a462cc912c620047a6db3087142901898adc",
+      "record": {
+        "clean": false,
+        "owner": "c60b1d0a999d9a6dde2d6dd2f2327e1feb174a11efa98b8b12333eb9a28815c9",
+        "version": 1
+      },
+      "sha256": "3da70a8e71aab5416651fa1a55a670ed0ecae25beba6e5a2f26885c03b75f618"
+    },
+    "terminal": {
+      "pending": 0,
+      "terminal": 5,
+      "total": 5
+    }
+  },
+  "live_after": {
+    "marker": {
+      "bytes": "dirty\n",
+      "present": true,
+      "sha256": "abe9c2071f1d073a4d40678af6637e240a01cc64637e0862ea1c441e0032910e"
+    },
+    "seal": {
+      "clean": false,
+      "etag": "de3e559117d4ec0dd6994fe450ccfb7bf730500f6a666bf4562ad7dbe811fdd8",
+      "matches": 1,
+      "name": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+      "owner": "2aefbcbaabe438e28edfed2d6f32b389d76e97335c5f4132f2ed2a36b3118831",
+      "path": "/private/tmp/peri-g2b-runs/n12-1/backend/c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+      "payload_sha256": "0f0745e56d598df83b9b09161377ffe61c4bec5abd93c1e3ee993b8484f29b2e",
+      "record": {
+        "clean": false,
+        "owner": "2aefbcbaabe438e28edfed2d6f32b389d76e97335c5f4132f2ed2a36b3118831",
+        "version": 1
+      },
+      "sha256": "67a5f691ffbfc1f6c72d16b692086fb8d9cad4782d2fe4bdcb5a084c304835d6"
+    }
+  },
+  "old_argv": {
+    "argv": [
+      "/private/tmp/peri-g2b-bin/peri-loom-v1",
+      "authority",
+      "/private/tmp/peri-g2b-runs/n12-1/backend",
+      "127.0.0.1:60732",
+      "/private/tmp/peri-g2b-runs/n12-1/authority"
+    ],
+    "live_seal_after": {
+      "clean": false,
+      "etag": "de3e559117d4ec0dd6994fe450ccfb7bf730500f6a666bf4562ad7dbe811fdd8",
+      "matches": 1,
+      "name": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+      "owner": "2aefbcbaabe438e28edfed2d6f32b389d76e97335c5f4132f2ed2a36b3118831",
+      "path": "/private/tmp/peri-g2b-runs/n12-1/backend/c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+      "payload_sha256": "0f0745e56d598df83b9b09161377ffe61c4bec5abd93c1e3ee993b8484f29b2e",
+      "record": {
+        "clean": false,
+        "owner": "2aefbcbaabe438e28edfed2d6f32b389d76e97335c5f4132f2ed2a36b3118831",
+        "version": 1
+      },
+      "sha256": "67a5f691ffbfc1f6c72d16b692086fb8d9cad4782d2fe4bdcb5a084c304835d6"
+    },
+    "returncode": 1,
+    "stderr": "authority state directory already exclusively locked: lock acquisition failed because the operation would block"
+  },
+  "old_epoch": {
+    "reason": "no supported injection without real worker credentials; worker credential files were not read or reused",
+    "status": "UNVERIFIED"
+  },
+  "old_etag": {
+    "evidence_previous_authority": {
+      "etag": "505c309373239118f2bf7a8cfdcc1043a33e93b0c20b213eb78f8c1c9870942e",
+      "owner": "c60b1d0a999d9a6dde2d6dd2f2327e1feb174a11efa98b8b12333eb9a28815c9"
+    },
+    "evidence_storage_digest_matches": true,
+    "live_seal_etag": "de3e559117d4ec0dd6994fe450ccfb7bf730500f6a666bf4562ad7dbe811fdd8",
+    "live_seal_owner": "2aefbcbaabe438e28edfed2d6f32b389d76e97335c5f4132f2ed2a36b3118831",
+    "marker_bytes": "dirty\n",
+    "marker_sha256_unchanged": true,
+    "plan": {
+      "backend": "local",
+      "decision": "start_restricted",
+      "decision_detail": {
+        "decision": "start_restricted",
+        "pending_unknown": []
+      },
+      "operator_actions": [],
+      "path": "post_ready_crash",
+      "replay_policy": "never",
+      "seal_expectation": {
+        "etag": "505c309373239118f2bf7a8cfdcc1043a33e93b0c20b213eb78f8c1c9870942e",
+        "owner": "c60b1d0a999d9a6dde2d6dd2f2327e1feb174a11efa98b8b12333eb9a28815c9"
+      },
+      "seal_verified": null,
+      "steps": [
+        {
+          "detail": "marker=dirty; the previous authority did not complete its shutdown path",
+          "evidence": "authority.lock bytes",
+          "id": "startup_marker",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the old state-directory owner is gone; this does not by itself prove a remote terminal",
+          "evidence": "exclusive authority.lock",
+          "id": "state_dir_exclusive",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "readiness was announced; SQL may have been admitted, so a startup rollback is forbidden",
+          "evidence": "launcher readiness record",
+          "id": "readiness",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the recovery journal and the terminal account are present and bound by digests",
+          "evidence": "operation journal and terminal digests",
+          "id": "recovery_journal",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the local storage digest is present; the authority compared it with its own derivation before evaluating this plan",
+          "evidence": "launcher storage facts re-derived by the authority",
+          "id": "storage_evidence",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the committed WAL prefix is structurally replayable; row read-back remains a post-recovery acceptance step",
+          "evidence": "WAL committed prefix",
+          "id": "durable_prefix_replayed",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the launcher verified the audit chain at the recorded head",
+          "evidence": "audit head and launcher verification result",
+          "id": "audit_reconciled",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "local evidence proves the WAL committed prefix is replayable; row read-back is a mandatory post-recovery acceptance step, not a recovery-evidence boolean",
+          "evidence": "local backend evidence",
+          "id": "confirmed_writes_readable",
+          "operator_action": null,
+          "outcome": "not_applicable"
+        },
+        {
+          "detail": "7 known operations; no unknown operations remain",
+          "evidence": "known/unknown operation lists",
+          "id": "operations_reconciled",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "floor_revision=11 root_revision=19 operations_checkpoint=11",
+          "evidence": "platform state floor and authority root revisions",
+          "id": "floor_and_root",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "old owner is bound to the evidence; a takeover CAS must match etag 505c309373239118f2bf7a8cfdcc1043a33e93b0c20b213eb78f8c1c9870942e",
+          "evidence": "seal owner and etag recorded before the crash",
+          "id": "old_authority_term",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "pid 89396 joined the launcher stop; exact argv is bound by its digest",
+          "evidence": "launcher-observed joined process, exact recorded argv digest, exclusive state-directory lock",
+          "id": "old_process_stopped",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "no old local process can still write this volume; local process proof is not reused for a remote backend",
+          "evidence": "local backend: exclusive state-directory lock and joined old process",
+          "id": "backend_terminal",
+          "operator_action": null,
+          "outcome": "passed"
+        }
+      ],
+      "version": 2
+    },
+    "returncode": 1,
+    "seal_unchanged": true,
+    "stderr": "authority seal owner/etag changed after the recovery evidence was produced"
+  },
+  "recovery": {
+    "attempt": {
+      "attempt": 1,
+      "created_at": "2026-11-06T11:31:53.713559+00:00",
+      "evidence_sha256": "3f5d69a9ced116865b69d2bf382ef0893545fd3a0798c493b5c5e917ae693c92",
+      "generation": "4c196c9ba076157fe9c5489c978648eb68a3c8efa9c02fb021faf395a862095a",
+      "kind": "launcher_recovery_attempt",
+      "phase": "authority_ready",
+      "plan_sha256": "ffd501039e1f91b96ea9ba6f2747d3645861f5a9ffb66c33b1deb6c6a38d8689",
+      "post": {
+        "authority_pid": 89406,
+        "ready": true,
+        "root": {
+          "checksum": "2637d76260fd677ef2aeb9afbe5367379faa7ec82d190d6288c04b55223483e4",
+          "revision": 19
+        },
+        "seal": {
+          "etag": "de3e559117d4ec0dd6994fe450ccfb7bf730500f6a666bf4562ad7dbe811fdd8",
+          "owner": "2aefbcbaabe438e28edfed2d6f32b389d76e97335c5f4132f2ed2a36b3118831",
+          "sha256": "0f0745e56d598df83b9b09161377ffe61c4bec5abd93c1e3ee993b8484f29b2e"
+        }
+      },
+      "pre": {
+        "authority": {
+          "argv_sha256": "382095d167b6f87ad5bef99be332bce05d834bdae809110283185f1e125d7970",
+          "joined": true,
+          "pid": 89396
+        },
+        "known": [
+          "0e4de3397e901936fac9fc4fbb75ac4e",
+          "21eb017af38ac7d8c77b3901b677b8c7",
+          "5fbefb1e1e09123e5ad911ff2cad897e",
+          "baaf7b3a522edec4afcea89872c251b5",
+          "be8d7a7397a99deb054a5757f5516a1a",
+          "da58c489bca7f92c7ed6c328257289ac",
+          "fb9f615a1b26c0c72ea7d9f708d7a2c9"
+        ],
+        "marker": "dirty",
+        "operations_digest": "bfc06096dc7c2eb3e9459e5367f70f7c53cda680511d1c9a96aa9603f12db673",
+        "seal": {
+          "clean": false,
+          "etag": "505c309373239118f2bf7a8cfdcc1043a33e93b0c20b213eb78f8c1c9870942e",
+          "owner": "c60b1d0a999d9a6dde2d6dd2f2327e1feb174a11efa98b8b12333eb9a28815c9",
+          "sha256": "1aa0b4b2e76de376b866e18d3a74a462cc912c620047a6db3087142901898adc"
+        },
+        "stop_record_archive_sha256": "9fe33fa3172726f995decfadd9f61333b962cdad847ed0b84075bad995223f2a",
+        "stop_record_sha256": "9fe33fa3172726f995decfadd9f61333b962cdad847ed0b84075bad995223f2a",
+        "storage_digest": "e1057e4868606c4d95a0a24d82458c0ed2e0a2d17f5f0a95b4cdaf935512d854",
+        "unknown": []
+      },
+      "readiness": {
+        "source": "launcher_attempt",
+        "value": "announced"
+      },
+      "version": 1
+    },
+    "plan": {
+      "backend": "local",
+      "decision": "start_restricted",
+      "decision_detail": {
+        "decision": "start_restricted",
+        "pending_unknown": []
+      },
+      "operator_actions": [],
+      "path": "post_ready_crash",
+      "replay_policy": "never",
+      "seal_expectation": {
+        "etag": "505c309373239118f2bf7a8cfdcc1043a33e93b0c20b213eb78f8c1c9870942e",
+        "owner": "c60b1d0a999d9a6dde2d6dd2f2327e1feb174a11efa98b8b12333eb9a28815c9"
+      },
+      "seal_verified": true,
+      "steps": [
+        {
+          "detail": "marker=dirty; the previous authority did not complete its shutdown path",
+          "evidence": "authority.lock bytes",
+          "id": "startup_marker",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the old state-directory owner is gone; this does not by itself prove a remote terminal",
+          "evidence": "exclusive authority.lock",
+          "id": "state_dir_exclusive",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "readiness was announced; SQL may have been admitted, so a startup rollback is forbidden",
+          "evidence": "launcher readiness record",
+          "id": "readiness",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the recovery journal and the terminal account are present and bound by digests",
+          "evidence": "operation journal and terminal digests",
+          "id": "recovery_journal",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the local storage digest is present; the authority compared it with its own derivation before evaluating this plan",
+          "evidence": "launcher storage facts re-derived by the authority",
+          "id": "storage_evidence",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the committed WAL prefix is structurally replayable; row read-back remains a post-recovery acceptance step",
+          "evidence": "WAL committed prefix",
+          "id": "durable_prefix_replayed",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "the launcher verified the audit chain at the recorded head",
+          "evidence": "audit head and launcher verification result",
+          "id": "audit_reconciled",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "local evidence proves the WAL committed prefix is replayable; row read-back is a mandatory post-recovery acceptance step, not a recovery-evidence boolean",
+          "evidence": "local backend evidence",
+          "id": "confirmed_writes_readable",
+          "operator_action": null,
+          "outcome": "not_applicable"
+        },
+        {
+          "detail": "7 known operations; no unknown operations remain",
+          "evidence": "known/unknown operation lists",
+          "id": "operations_reconciled",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "floor_revision=11 root_revision=19 operations_checkpoint=11",
+          "evidence": "platform state floor and authority root revisions",
+          "id": "floor_and_root",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "old owner is bound to the evidence; a takeover CAS must match etag 505c309373239118f2bf7a8cfdcc1043a33e93b0c20b213eb78f8c1c9870942e",
+          "evidence": "seal owner and etag recorded before the crash",
+          "id": "old_authority_term",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "pid 89396 joined the launcher stop; exact argv is bound by its digest",
+          "evidence": "launcher-observed joined process, exact recorded argv digest, exclusive state-directory lock",
+          "id": "old_process_stopped",
+          "operator_action": null,
+          "outcome": "passed"
+        },
+        {
+          "detail": "no old local process can still write this volume; local process proof is not reused for a remote backend",
+          "evidence": "local backend: exclusive state-directory lock and joined old process",
+          "id": "backend_terminal",
+          "operator_action": null,
+          "outcome": "passed"
+        }
+      ],
+      "version": 2
+    },
+    "ready": {
+      "address": "http://127.0.0.1:23304",
+      "connection_file": "/private/tmp/peri-g2b-runs/n12-1/connection.json",
+      "hrana": "disabled",
+      "ready": true,
+      "recovery": true,
+      "service": "recovery",
+      "sql": "disabled"
+    }
+  }
+}

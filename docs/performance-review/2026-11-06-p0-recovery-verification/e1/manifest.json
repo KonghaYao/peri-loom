@@ -1,0 +1,380 @@
+{
+  "copied": [
+    {
+      "file": "n1-1-kill-at.txt",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-kill-at.txt",
+      "sha256": "4dc36c61d19d9b9af914c23dcc0993b89e24b5b621855d3924407d2320595cf5"
+    },
+    {
+      "file": "n1-1-launch.err",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-launch.err",
+      "sha256": "4602918efc9695dd2c877b7fb6f96998c5a397dbe1f80ccd7a8ab2aaaa319f4e"
+    },
+    {
+      "file": "n1-1-launch.out",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-launch.out",
+      "sha256": "1890412de716b77671329c9d61035259e5180825d0bb30de270676089551d451"
+    },
+    {
+      "file": "n1-1-normal2.err",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-normal2.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "n1-1-normal2.out",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-normal2.out",
+      "sha256": "1890412de716b77671329c9d61035259e5180825d0bb30de270676089551d451"
+    },
+    {
+      "file": "n1-1-platform-before.json",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-platform-before.json",
+      "sha256": "1101c30d8b9ea6fba79fd626be6cc9b5082baca92e9e4f5a2f2080f976648e11"
+    },
+    {
+      "file": "n1-1-platform-final.json",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-platform-final.json",
+      "sha256": "f96786e22095759c366a8b363ffefb81bd5d84698b2912dac14c0dd90d398013"
+    },
+    {
+      "file": "n1-1-post-kill/authority.lock",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-post-kill/authority.lock",
+      "sha256": "abe9c2071f1d073a4d40678af6637e240a01cc64637e0862ea1c441e0032910e"
+    },
+    {
+      "file": "n1-1-post-kill/launcher-startup-attempt.json",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-post-kill/launcher-startup-attempt.json",
+      "sha256": "e05a3c84809c38cc13ce0394c78a16095ae0e62306208f80fde33268fd2142c8"
+    },
+    {
+      "file": "n1-1-post-kill/launcher-stop.json",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-post-kill/launcher-stop.json",
+      "sha256": "f831dea233d42d49c6c3d7a9e3442124f1647b689bb50bd6eb73b9341f857619"
+    },
+    {
+      "file": "n1-1-post-kill/seal.obj",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-post-kill/seal.obj",
+      "sha256": "710f6d1aece3d41f022d79c5c286dc44ed925ceae6dadaf15cf8efc4a1bce55f"
+    },
+    {
+      "file": "n1-1-pre-kill/authority.lock",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-pre-kill/authority.lock",
+      "sha256": "abe9c2071f1d073a4d40678af6637e240a01cc64637e0862ea1c441e0032910e"
+    },
+    {
+      "file": "n1-1-pre-kill/launcher-startup-attempt.json",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-pre-kill/launcher-startup-attempt.json",
+      "sha256": "e05a3c84809c38cc13ce0394c78a16095ae0e62306208f80fde33268fd2142c8"
+    },
+    {
+      "file": "n1-1-pre-kill/seal.obj",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-pre-kill/seal.obj",
+      "sha256": "710f6d1aece3d41f022d79c5c286dc44ed925ceae6dadaf15cf8efc4a1bce55f"
+    },
+    {
+      "file": "n1-1-pre-kill/topology.json",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-pre-kill/topology.json",
+      "sha256": "69bb2e0bfef92e098d0093c00d2f75dc5e08f0f20d808a81c05ceb87d8e66904"
+    },
+    {
+      "file": "n1-1-recover.err",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-recover.err",
+      "sha256": "e94d8cd97e55aa28af984748c5ca02a89446efb524c0bd35dcd9567663cae829"
+    },
+    {
+      "file": "n1-1-recover.out",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-recover.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "n1-1-recover2.err",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-recover2.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "n1-1-recover2.out",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-recover2.out",
+      "sha256": "5f00ccd6698717f028ed8833a1623983ccb318c918182a3e55698e02da3dbac1"
+    },
+    {
+      "file": "n1-1-snapshot-after-kill.json",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-snapshot-after-kill.json",
+      "sha256": "783a26e1a7d66fcf8c52494b5f33babc6b1f20d7a07b17ec8a59daa53a03faf5"
+    },
+    {
+      "file": "n1-1-snapshot-after-recover-fail.json",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-snapshot-after-recover-fail.json",
+      "sha256": "976f7bf34a40a517f49af39fe67d87ce6a15b21ed23ce8f17aa4bf621bd7bed3"
+    },
+    {
+      "file": "n1-1-snapshot-after-recover2-stop.json",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-snapshot-after-recover2-stop.json",
+      "sha256": "b4b96ce06e92efb317a178fa17a2f2b1cfa30199ed230c4eb926f1d1bcf87173"
+    },
+    {
+      "file": "n1-1-snapshot-before-kill.json",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-snapshot-before-kill.json",
+      "sha256": "9b0132645d0eb825994cd97980578524e9daffbaefea6603b0bcebd0959683c2"
+    },
+    {
+      "file": "n1-1-snapshot-during-recover2.json",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-snapshot-during-recover2.json",
+      "sha256": "947e4a0dc5753f2a50ddaafd899fbcd0bdb8851b6eec28046cd3e3d9dac8227c"
+    },
+    {
+      "file": "n1-1-snapshot-final.json",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-snapshot-final.json",
+      "sha256": "3a87ec4cbb0a4440733d961880ec76b0b4148d8e518b97d76b9a06d72203068c"
+    },
+    {
+      "file": "n1-1-verifier-storage.json",
+      "source": "/private/tmp/peri-w1e1-evidence/n1-1-verifier-storage.json",
+      "sha256": "5e416f2d30de0fc6992ede7268d70dda3ca5d81cbf4489cada1171d7bb0ea55d"
+    },
+    {
+      "file": "n5-1-kill-result.json",
+      "source": "/private/tmp/peri-w1e1-evidence/n5-1-kill-result.json",
+      "sha256": "d996d7180d94235864f42b7c12e9bff603bf2de216d3ea8288ee20c11fd900bb"
+    },
+    {
+      "file": "n5-1-launch.err",
+      "source": "/private/tmp/peri-w1e1-evidence/n5-1-launch.err",
+      "sha256": "4602918efc9695dd2c877b7fb6f96998c5a397dbe1f80ccd7a8ab2aaaa319f4e"
+    },
+    {
+      "file": "n5-1-launch.out",
+      "source": "/private/tmp/peri-w1e1-evidence/n5-1-launch.out",
+      "sha256": "65b8f3c8eb2518a4353160f495b020cc7230e4433cc5af6e2d42a521376a1df5"
+    },
+    {
+      "file": "n5-1-recover1.err",
+      "source": "/private/tmp/peri-w1e1-evidence/n5-1-recover1.err",
+      "sha256": "e94d8cd97e55aa28af984748c5ca02a89446efb524c0bd35dcd9567663cae829"
+    },
+    {
+      "file": "n5-1-recover1.out",
+      "source": "/private/tmp/peri-w1e1-evidence/n5-1-recover1.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "n5-1-snapshot-after-fail.json",
+      "source": "/private/tmp/peri-w1e1-evidence/n5-1-snapshot-after-fail.json",
+      "sha256": "7600524975497791231327fdb00ec6e71b70bff316803beaaa6a330106967025"
+    },
+    {
+      "file": "n5-1-snapshot-before-kill.json",
+      "source": "/private/tmp/peri-w1e1-evidence/n5-1-snapshot-before-kill.json",
+      "sha256": "d7e41fe538c97a03358805bf13a54b2498efe0fa7dc98c404a8c0749a4c9a980"
+    },
+    {
+      "file": "x1-kill-result.json",
+      "source": "/private/tmp/peri-w1e1-evidence/x1-kill-result.json",
+      "sha256": "39cf9646545884f7cb84b2b5d7fc93fdad3e89e8363d738f56f6da0338545d17"
+    },
+    {
+      "file": "x1-launch.err",
+      "source": "/private/tmp/peri-w1e1-evidence/x1-launch.err",
+      "sha256": "4602918efc9695dd2c877b7fb6f96998c5a397dbe1f80ccd7a8ab2aaaa319f4e"
+    },
+    {
+      "file": "x1-launch.out",
+      "source": "/private/tmp/peri-w1e1-evidence/x1-launch.out",
+      "sha256": "06ca6e45ec90e51ed958fe461734f99df41f72643fbb527eaddc8cec9be0b400"
+    },
+    {
+      "file": "x1-recover1.err",
+      "source": "/private/tmp/peri-w1e1-evidence/x1-recover1.err",
+      "sha256": "e94d8cd97e55aa28af984748c5ca02a89446efb524c0bd35dcd9567663cae829"
+    },
+    {
+      "file": "x1-recover1.out",
+      "source": "/private/tmp/peri-w1e1-evidence/x1-recover1.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "x1-snapshot-before-kill.json",
+      "source": "/private/tmp/peri-w1e1-evidence/x1-snapshot-before-kill.json",
+      "sha256": "25f5fde36640cc3746b275ad7e2ff31af297fdcdd67bd0d9ad6e0c037d7bbf95"
+    },
+    {
+      "file": "x2-after-kill.json",
+      "source": "/private/tmp/peri-w1e1-evidence/x2-after-kill.json",
+      "sha256": "a0529e0f59ec20d8d0a4ec57dadd74668551764f6f4b3498f3df326b2253641d"
+    },
+    {
+      "file": "x2-after-recover2.json",
+      "source": "/private/tmp/peri-w1e1-evidence/x2-after-recover2.json",
+      "sha256": "8b1622fd3b918880f1b0be921b81fd991464967a0df2487d878ad9f6ed55e4b8"
+    },
+    {
+      "file": "x2-after-recover3-stop.json",
+      "source": "/private/tmp/peri-w1e1-evidence/x2-after-recover3-stop.json",
+      "sha256": "bde1f6b16f8d352d49836d6075dcb1e89c9268e4ed62f83029fd95aa1bc5076c"
+    },
+    {
+      "file": "x2-kill-result.json",
+      "source": "/private/tmp/peri-w1e1-evidence/x2-kill-result.json",
+      "sha256": "d2a849592f3987dafc4f301736419d991462512868d3a2359bc2cee5863b8933"
+    },
+    {
+      "file": "x2-launch.err",
+      "source": "/private/tmp/peri-w1e1-evidence/x2-launch.err",
+      "sha256": "4602918efc9695dd2c877b7fb6f96998c5a397dbe1f80ccd7a8ab2aaaa319f4e"
+    },
+    {
+      "file": "x2-launch.out",
+      "source": "/private/tmp/peri-w1e1-evidence/x2-launch.out",
+      "sha256": "8545c64d29576e31f59101857460076ceec3b72e4e1ed9672205697042946a8a"
+    },
+    {
+      "file": "x2-normal.err",
+      "source": "/private/tmp/peri-w1e1-evidence/x2-normal.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "x2-normal.out",
+      "source": "/private/tmp/peri-w1e1-evidence/x2-normal.out",
+      "sha256": "8545c64d29576e31f59101857460076ceec3b72e4e1ed9672205697042946a8a"
+    },
+    {
+      "file": "x2-platform-final.json",
+      "source": "/private/tmp/peri-w1e1-evidence/x2-platform-final.json",
+      "sha256": "4e127c5061855d0f1f304b3e7517fb5a36dc811dff2545b6bccbac74f342a7ea"
+    },
+    {
+      "file": "x2-pre-kill.json",
+      "source": "/private/tmp/peri-w1e1-evidence/x2-pre-kill.json",
+      "sha256": "4d088949af23b484a1894597f3dd71a530711b5faa6a4ad7ffd43c3dd123b883"
+    },
+    {
+      "file": "x2-recover1.err",
+      "source": "/private/tmp/peri-w1e1-evidence/x2-recover1.err",
+      "sha256": "d8d0a2355751203f6b983ae326a411b3bddb55e8158eea56b29678b789e5e242"
+    },
+    {
+      "file": "x2-recover1.out",
+      "source": "/private/tmp/peri-w1e1-evidence/x2-recover1.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "x2-recover2.err",
+      "source": "/private/tmp/peri-w1e1-evidence/x2-recover2.err",
+      "sha256": "e94d8cd97e55aa28af984748c5ca02a89446efb524c0bd35dcd9567663cae829"
+    },
+    {
+      "file": "x2-recover2.out",
+      "source": "/private/tmp/peri-w1e1-evidence/x2-recover2.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "x2-recover3.err",
+      "source": "/private/tmp/peri-w1e1-evidence/x2-recover3.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "x2-recover3.out",
+      "source": "/private/tmp/peri-w1e1-evidence/x2-recover3.out",
+      "sha256": "52e765b5b7367b084de0ff5360fd90798a5988dd57ec8998e191900299c0e47a"
+    },
+    {
+      "file": "attempts/n1-1-attempt.json",
+      "source": "/private/tmp/peri-w1e1-n1-1/recovery/attempt-0001/attempt.json",
+      "sha256": "51125e9291f58c88019d911f29b378c0b6a41b743535af66776e1d90a97b738a"
+    },
+    {
+      "file": "attempts/n1-1-plan.json",
+      "source": "/private/tmp/peri-w1e1-n1-1/recovery/attempt-0001/plan.json",
+      "sha256": "25d2247521ff2f7d4c5a1067a37a74eff4a02d2f64da11ee287bc572b6a62fcc"
+    },
+    {
+      "file": "attempts/n1-1-evidence.json",
+      "source": "/private/tmp/peri-w1e1-n1-1/recovery/attempt-0001/evidence.json",
+      "sha256": "3b162ebac46b7b524bbf67e567a76380b0dc146164bcc57cf201a3f20bae75e9"
+    },
+    {
+      "file": "attempts/n1-1-storage.json",
+      "source": "/private/tmp/peri-w1e1-n1-1/recovery/attempt-0001/storage.json",
+      "sha256": "5e416f2d30de0fc6992ede7268d70dda3ca5d81cbf4489cada1171d7bb0ea55d"
+    },
+    {
+      "file": "attempts/n1-1-platform.json",
+      "source": "/private/tmp/peri-w1e1-n1-1/recovery/attempt-0001/platform.json",
+      "sha256": "3733bb884e879575004565b6be4ccd4186318c787ba6ec5458e42123327b9c31"
+    },
+    {
+      "file": "attempts/n5-1-attempt.json",
+      "source": "/private/tmp/peri-w1e1-n5-1/recovery/attempt-0001/attempt.json",
+      "sha256": "a9c7c0ed6793f105558866c34432883c9fb91311f7d2c513f17038781767a8bf"
+    },
+    {
+      "file": "attempts/n5-1-plan.json",
+      "source": "/private/tmp/peri-w1e1-n5-1/recovery/attempt-0001/plan.json",
+      "sha256": "5a41b1d91ac9ac590284a0fcdc7d1cf872fab8563a4eb1b2754cb6dbb97a56f6"
+    },
+    {
+      "file": "attempts/n5-1-evidence.json",
+      "source": "/private/tmp/peri-w1e1-n5-1/recovery/attempt-0001/evidence.json",
+      "sha256": "d8b2f5fad8036ce188a575d3d24b243c48dfa46869e12e52115502a96b573346"
+    },
+    {
+      "file": "attempts/n5-1-storage.json",
+      "source": "/private/tmp/peri-w1e1-n5-1/recovery/attempt-0001/storage.json",
+      "sha256": "ea29777dee5ffdebfda724ac5b7dbc1b887f5ca3b68022b72bc8b913739762ef"
+    },
+    {
+      "file": "attempts/n5-1-platform.json",
+      "source": "/private/tmp/peri-w1e1-n5-1/recovery/attempt-0001/platform.json",
+      "sha256": "386ba4358e7a8919de5a5fcd65341774bc8dfa6b1dbd7af237e125b3b70e332a"
+    },
+    {
+      "file": "attempts/x2-1-attempt.json",
+      "source": "/private/tmp/peri-w1e1-x2/recovery/attempt-0001/attempt.json",
+      "sha256": "41acb9b89b040072d58d2d05cf3fe405697dd987cc16f4b70e56b29fa81e63fc"
+    },
+    {
+      "file": "attempts/x2-1-plan.json",
+      "source": "/private/tmp/peri-w1e1-x2/recovery/attempt-0001/plan.json",
+      "sha256": "f52722d21f0d6fef48c01901fa3562086cc42d9c41a5763948598d338bd83d0c"
+    },
+    {
+      "file": "attempts/x2-1-evidence.json",
+      "source": "/private/tmp/peri-w1e1-x2/recovery/attempt-0001/evidence.json",
+      "sha256": "53a889478394d6a21c24e799900e5905ceebfdcd6626ff322cefec814d42bb1a"
+    },
+    {
+      "file": "attempts/x2-1-storage.json",
+      "source": "/private/tmp/peri-w1e1-x2/recovery/attempt-0001/storage.json",
+      "sha256": "ff8792e1d91332ed493a3c01799082a93eedd1536e0cb84725144b007845c029"
+    },
+    {
+      "file": "attempts/x2-1-platform.json",
+      "source": "/private/tmp/peri-w1e1-x2/recovery/attempt-0001/platform.json",
+      "sha256": "0e99aee22292226b7c4021a95a9f0d21e2ff48a4bd046077445fb334711f69e0"
+    },
+    {
+      "file": "attempts/x2-2-attempt.json",
+      "source": "/private/tmp/peri-w1e1-x2/recovery/attempt-0002/attempt.json",
+      "sha256": "21870ee0cb3e4b51a1cec822955738cacf515cce2362a378de7823a4626f98d9"
+    },
+    {
+      "file": "attempts/x2-2-plan.json",
+      "source": "/private/tmp/peri-w1e1-x2/recovery/attempt-0002/plan.json",
+      "sha256": "6dc97960e4346d9f82c9728136484e717bc322700d6c378d127e2a41abf27e28"
+    },
+    {
+      "file": "attempts/x2-2-evidence.json",
+      "source": "/private/tmp/peri-w1e1-x2/recovery/attempt-0002/evidence.json",
+      "sha256": "c5d7a084f8cdbf1eac807a48b6ed01971c137b849ccb5dc1e8bf9c36b5a5e15f"
+    },
+    {
+      "file": "attempts/x2-2-storage.json",
+      "source": "/private/tmp/peri-w1e1-x2/recovery/attempt-0002/storage.json",
+      "sha256": "4838614c135a1ee81488da7b9251ab6a14f9b9f751cbc73e8a3f4cf77cec7a21"
+    },
+    {
+      "file": "attempts/x2-2-platform.json",
+      "source": "/private/tmp/peri-w1e1-x2/recovery/attempt-0002/platform.json",
+      "sha256": "0e99aee22292226b7c4021a95a9f0d21e2ff48a4bd046077445fb334711f69e0"
+    }
+  ],
+  "skipped_for_redaction": []
+}

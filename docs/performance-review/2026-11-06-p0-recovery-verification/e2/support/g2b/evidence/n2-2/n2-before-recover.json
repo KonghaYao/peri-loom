@@ -1,0 +1,27 @@
+{
+  "kill_signal_delta_ms": 0.007,
+  "launcher_exit": 1,
+  "platform_inspect_exit": 1,
+  "platform_operations": null,
+  "startup_intent_at_kill": {
+    "pid": 90403,
+    "ready": false,
+    "services": [
+      "authority"
+    ],
+    "starting": null
+  },
+  "startup_intent_ready": false,
+  "state": {
+    "backend": {},
+    "marker": {
+      "bytes": "",
+      "present": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "seal": {
+      "matches": []
+    }
+  },
+  "stderr_tail": "project stopped: authority did not become ready; inspect private logs; launcher cleanup failed: authority exited without a clean proof\n"
+}

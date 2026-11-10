@@ -1,0 +1,49 @@
+{
+  "attempt": {
+    "attempt": 1,
+    "created_at": "2026-11-06T11:34:43.024797+00:00",
+    "generation": "6e466840a3c0a6db01a18e04e4c3b2b358f3cd14f50dfbe4b0a5682357daef99",
+    "kind": "launcher_recovery_attempt",
+    "phase": "failed",
+    "pre": {
+      "marker": "invalid"
+    },
+    "readiness": {
+      "source": "launcher_attempt",
+      "value": "not_announced"
+    },
+    "result": {
+      "error": "interrupted startup proof recovery refused: preserved startup snapshot is not recorded; operator: send SIGTERM to any surviving platform and authority, wait for their joined exit so the shutdown checkpoint materializes the operation view, retain all markers, proofs and launcher-restart-staging, then rerun the original configuration with --recover; do not delete or rewrite markers, and keep the volume isolated if the preserved proof no longer matches",
+      "outcome": "refused"
+    },
+    "version": 1
+  },
+  "attempt_directory": "attempt-0001",
+  "backend_unchanged": true,
+  "marker_unchanged": true,
+  "refusal_exit": 1,
+  "seal_unchanged": true,
+  "state_after": {
+    "backend": {},
+    "marker": {
+      "bytes": "",
+      "present": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "seal": {
+      "matches": []
+    }
+  },
+  "state_before": {
+    "backend": {},
+    "marker": {
+      "bytes": "",
+      "present": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "seal": {
+      "matches": []
+    }
+  },
+  "stderr_tail": "project stopped: interrupted startup proof recovery refused: preserved startup snapshot is not recorded; operator: send SIGTERM to any surviving platform and authority, wait for their joined exit so the shutdown checkpoint materializes the operation view, retain all markers, proofs and launcher-restart-staging, then rerun the original configuration with --recover; do not delete or rewrite markers, and keep the volume isolated if the preserved proof no longer matches\n"
+}

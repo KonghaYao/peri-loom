@@ -1,0 +1,119 @@
+{
+  "attempts": [
+    {
+      "directory": "attempt-0001",
+      "files": {
+        "attempt.json": {
+          "present": true,
+          "sha256": "41acb9b89b040072d58d2d05cf3fe405697dd987cc16f4b70e56b29fa81e63fc"
+        },
+        "evidence.json": {
+          "present": true,
+          "sha256": "53a889478394d6a21c24e799900e5905ceebfdcd6626ff322cefec814d42bb1a"
+        },
+        "evidence_sha256": "53a889478394d6a21c24e799900e5905ceebfdcd6626ff322cefec814d42bb1a",
+        "number": 1,
+        "phase": "failed",
+        "plan.json": {
+          "present": true,
+          "sha256": "f52722d21f0d6fef48c01901fa3562086cc42d9c41a5763948598d338bd83d0c"
+        },
+        "plan_sha256": null,
+        "platform.json": {
+          "present": true,
+          "sha256": "0e99aee22292226b7c4021a95a9f0d21e2ff48a4bd046077445fb334711f69e0"
+        },
+        "post": null,
+        "pre_seal": {
+          "clean": false,
+          "etag": "a8049ef8b9c54400a95174da79b9ded3877f0a31784fc492cc84829fba738ab6",
+          "owner": "2a40941a71fe0a3fc3945e20d7fec79c37ee5fc79ee41ed9c06984d927e8e189",
+          "sha256": "ded4bd064a21f803e0ae012eb446e36c8dda4595ba46dab0951a2c4123c08bb5"
+        },
+        "readiness": {
+          "source": "launcher_attempt",
+          "value": "announced"
+        },
+        "result": {
+          "error": "authority did not become ready; inspect private logs; launcher cleanup failed: authority exited without a clean proof",
+          "outcome": "failed"
+        },
+        "result.json": {
+          "present": false,
+          "sha256": null
+        },
+        "storage.json": {
+          "present": true,
+          "sha256": "ff8792e1d91332ed493a3c01799082a93eedd1536e0cb84725144b007845c029"
+        }
+      }
+    }
+  ],
+  "authority_lock": {
+    "bytes": "dirty\n",
+    "present": true,
+    "sha256": "abe9c2071f1d073a4d40678af6637e240a01cc64637e0862ea1c441e0032910e"
+  },
+  "records": {
+    "launcher-startup-attempt.json": {
+      "present": true,
+      "sha256": "58f284e55f00170499f2bc8a916217ecfe255aeb579531e34f93bc7aafa7b423"
+    },
+    "launcher-startup-attempt.pre-recovery.json": {
+      "present": true,
+      "sha256": "ab7e7932688fcea2d5c6c3360395ab2830aab56f64c4c6ec3300f3934607478e"
+    },
+    "launcher-stop.json": {
+      "present": true,
+      "sha256": "a2129d3bf851ec8749b042eb9a37b81868048e7a21f6cfaab19f97e86e3b2557"
+    },
+    "launcher-stop.pre-recovery.json": {
+      "present": true,
+      "sha256": "2a49833a134c9f7053554fbfd40879b48f4e091b4628f3831f86eff665a34eac"
+    },
+    "launcher-terminal.json": {
+      "present": false,
+      "sha256": null
+    }
+  },
+  "run_dir": "/private/tmp/peri-w1e1-x2",
+  "seal_objects": [
+    {
+      "checksum": "70371d7a7d297bff0d1a1a711217f680acd5843d3535c52b96421b0d5a93268a",
+      "etag": "9bdbac035744f2508acb3ab18cb874401140c5e872890869c772d2608c86361b",
+      "file": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+      "file_sha256": "4cfa9238ce03011caa97390ebb20969a3018718ec755bc16f6f38a6fffd2d583"
+    }
+  ],
+  "startup_attempt": {
+    "created_at": "2026-11-06T11:01:51.626030+00:00",
+    "generation": "46a6a013db7dbbb93b7ad7411c65349a6521949eec3c202839ee91ef91af71d7",
+    "kind": "launcher_startup_attempt",
+    "pids": {
+      "authority": 80524
+    },
+    "ready": false,
+    "recovery_attempt": true,
+    "services_started": [
+      "authority"
+    ],
+    "starting": null,
+    "version": 1
+  },
+  "stop_record": {
+    "outcome": "unclean",
+    "reason": "authority exited without a clean proof",
+    "stages": [
+      {
+        "ack": false,
+        "argv_sha256": "d91933228ce80fc8a6fd44b071b86c972f3734db7d758e3209242ed6739fd5b4",
+        "exit_code": -9,
+        "joined": true,
+        "name": "authority",
+        "pid": 80524
+      }
+    ],
+    "unresolved_operations": "not_verified"
+  },
+  "terminal_record": null
+}

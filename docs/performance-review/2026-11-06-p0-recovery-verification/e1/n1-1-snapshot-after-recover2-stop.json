@@ -1,0 +1,140 @@
+{
+  "attempts": [
+    {
+      "directory": "attempt-0001",
+      "files": {
+        "attempt.json": {
+          "present": true,
+          "sha256": "51125e9291f58c88019d911f29b378c0b6a41b743535af66776e1d90a97b738a"
+        },
+        "evidence.json": {
+          "present": true,
+          "sha256": "3b162ebac46b7b524bbf67e567a76380b0dc146164bcc57cf201a3f20bae75e9"
+        },
+        "evidence_sha256": "3b162ebac46b7b524bbf67e567a76380b0dc146164bcc57cf201a3f20bae75e9",
+        "number": 1,
+        "phase": "failed",
+        "plan.json": {
+          "present": true,
+          "sha256": "25d2247521ff2f7d4c5a1067a37a74eff4a02d2f64da11ee287bc572b6a62fcc"
+        },
+        "plan_sha256": null,
+        "platform.json": {
+          "present": true,
+          "sha256": "3733bb884e879575004565b6be4ccd4186318c787ba6ec5458e42123327b9c31"
+        },
+        "post": null,
+        "pre_seal": {
+          "clean": false,
+          "etag": "2abef7da21d7e6102f367909ece6d93630814bf4eac78b6885b1fedb33ecd7da",
+          "owner": "41d3feceea2a0bb570ece1001fa4c9150da826ebaa9a4591594aebef585b4abc",
+          "sha256": "8f39959efd2a79ebfbeadd601177374eb5831aa5b3714a8f7fedc7d1cbfa73ec"
+        },
+        "readiness": {
+          "source": "launcher_attempt",
+          "value": "announced"
+        },
+        "result": {
+          "error": "authority seal is unavailable after takeover",
+          "outcome": "failed"
+        },
+        "result.json": {
+          "present": false,
+          "sha256": null
+        },
+        "storage.json": {
+          "present": true,
+          "sha256": "5e416f2d30de0fc6992ede7268d70dda3ca5d81cbf4489cada1171d7bb0ea55d"
+        }
+      }
+    }
+  ],
+  "authority_lock": {
+    "bytes": "clean\n",
+    "present": true,
+    "sha256": "2e22da2ab13713309ac75219e525b8e06ed02f3f1963b8feef203fa25827f93d"
+  },
+  "records": {
+    "launcher-startup-attempt.json": {
+      "present": true,
+      "sha256": "0497c232306549d317aeff16cd564c7d69c266879ea996bdde34f6cfad80ac9c"
+    },
+    "launcher-startup-attempt.pre-recovery.json": {
+      "present": true,
+      "sha256": "e05a3c84809c38cc13ce0394c78a16095ae0e62306208f80fde33268fd2142c8"
+    },
+    "launcher-stop.json": {
+      "present": true,
+      "sha256": "72e5cd1f8b5a08d3fbdf75b9d87a3f9c816e61b32f5df089f274c7ffce55ff72"
+    },
+    "launcher-stop.pre-recovery.json": {
+      "present": true,
+      "sha256": "f831dea233d42d49c6c3d7a9e3442124f1647b689bb50bd6eb73b9341f857619"
+    },
+    "launcher-terminal.json": {
+      "present": true,
+      "sha256": "eab6f31f609eb234873bd1d48586f7e10005ae6af963f8ded8b7d116bd7bccf4"
+    }
+  },
+  "run_dir": "/private/tmp/peri-w1e1-n1-1",
+  "seal_objects": [
+    {
+      "checksum": "f914446a722af5301c5ae1d125d51764192b82a5314c919a61f711e56bb06135",
+      "etag": "adab354ef2897366cf16ef517521fca5d12517020312a2009b8958ff87ae4a1e",
+      "file": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+      "file_sha256": "a62aa97475d9068602846672b3f46854882b1a7bcd37cabf9e977c7dcf7e3cb1"
+    }
+  ],
+  "startup_attempt": {
+    "created_at": "2026-11-06T10:54:10.683007+00:00",
+    "generation": "19068e9e76195151a0a60b5b3a2a6d86c843eb60a97f368fc793cce19ee02c7e",
+    "kind": "launcher_startup_attempt",
+    "pids": {
+      "authority": 78029
+    },
+    "ready": false,
+    "recovery_attempt": true,
+    "services_started": [
+      "authority"
+    ],
+    "starting": null,
+    "version": 1
+  },
+  "stop_record": {
+    "outcome": "clean",
+    "reason": "terminal_proof_written",
+    "stages": [
+      {
+        "ack": true,
+        "argv_sha256": null,
+        "exit_code": 0,
+        "joined": true,
+        "name": "platform",
+        "pid": 78333
+      },
+      {
+        "ack": true,
+        "argv_sha256": null,
+        "exit_code": 0,
+        "joined": true,
+        "name": "authority",
+        "pid": 78332
+      }
+    ],
+    "unresolved_operations": false
+  },
+  "terminal_record": {
+    "generation": "19068e9e76195151a0a60b5b3a2a6d86c843eb60a97f368fc793cce19ee02c7e",
+    "launch_sha256": "8393a4c74dc03e4003b3b693cc0e8ea9f6149c2b7e3cf08905549bcbc624a082",
+    "platform_sha256": "f55cb556a65c1fee27f330b68a6cfd94cf0859b62f394cd6ff9f6e90042a1b87",
+    "proof_sha256": {
+      "worker-a.identity.json": "2cf3bafa5c32ae6f459c5906145880c86c600dbc081665f8454613c16d1e26b2",
+      "worker-a.stop.json": "828be9d20aa1615e14f36ad334ecf1c30ea2995b7a9b50e3e90d2a49f930b3b6",
+      "worker-b.identity.json": "a8fa19726c89a5ba3a18d2049e5205f9b1881c2a5b13d2ca1a10d1e3c6b3a1e4",
+      "worker-b.stop.json": "4e80af4fe8302849f5211a706fd70522eb222e36d2b82c99a7bd8514995f1ae8"
+    },
+    "state_floor_sha256": "7921cbd840fb67f5c1c309ebcefe878ed2bda60008bdd3e854f2ca6cfad2d081",
+    "state_sha256": "9e95e7bc432e422e9e3558ad52dca0aed4b228bc66ee580af74ace284a12f3e6",
+    "version": 1
+  }
+}

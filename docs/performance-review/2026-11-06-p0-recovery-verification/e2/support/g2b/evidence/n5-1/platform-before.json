@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "kind": "platform_recovery_inspection",
+  "state": {
+    "revision": 10,
+    "checksum": "3f3facb65d47ea59f8c8e287557755319f398aaa24577347cbcd83ad689090c4",
+    "floor_revision": 10,
+    "operations_checkpoint": "0",
+    "owned_run_generation": "dd6b48f1aadb151f6b306fcfac14a75f2f8d24280227dcc46614750185411ea1"
+  },
+  "journal": {
+    "sha256": "215a29adb3880ca904e73e17f1c04fe12283c7ead73851a97eefdab6687d9102",
+    "records": 8,
+    "verified": true
+  },
+  "operations": {
+    "total": 5,
+    "terminal": 5,
+    "pending": 0,
+    "known": [
+      "0f48f5b50b122c55d449c23be0519c2a",
+      "8c033da30312dcd736c9417d8f2efd01",
+      "a4ddace81290940ef2d9e09418ea5ceb",
+      "b1cb13f1473f99913cdf2adfe3c5bb18",
+      "f94998a33fc47ac3b3d06010e9b03de8"
+    ],
+    "unknown": [],
+    "terminal_sha256": "1b538e3ff7ba6f5ac2c8212c5f26c805e10d5ecba68f1f7064e690c784d57d6f"
+  },
+  "audit": {
+    "head": "f8f6a9bedd14c0e2a13f5cdb4362f9401cc198a35f088f99a68144bb1a449e08",
+    "records": 15,
+    "verified": true,
+    "rotation_pending": false
+  },
+  "platform_digest": "cc3c670bf1262cbfde7b2a937476c58fd9a461b9665174653ee11a7c93027b8d",
+  "failure": null
+}

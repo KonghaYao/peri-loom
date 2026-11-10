@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "fixture": {
+    "ddl": "CREATE TABLE IF NOT EXISTS recovery_probe (id INTEGER PRIMARY KEY, body TEXT)",
+    "rows": [
+      [
+        1,
+        "ack-before-crash"
+      ],
+      [
+        2,
+        "second-row"
+      ]
+    ]
+  },
+  "authority_pid_killed": 88193,
+  "operations_before": {
+    "total": 5,
+    "terminal": 5,
+    "pending": 0,
+    "known": [
+      "153afd9c0ed83e71a8e3daa91c7ddb78",
+      "239648f8de0deb563ac004ca25244177",
+      "a2436fa6dc285ed3f54df77306e790ab",
+      "bb55bfdc3bd37ee8c027d818d9803dd2",
+      "fa65cf09cafd43f44da2c898bd4a144b"
+    ],
+    "unknown": [],
+    "terminal_sha256": "bd3f6f1cbe70bc1ebf4e1d056970b044776228916253ec157f090bc20e79b430"
+  },
+  "plan": {
+    "decision": "start_restricted",
+    "path": "post_ready_crash",
+    "replay_policy": "never",
+    "seal_verified": true
+  },
+  "attempt": {
+    "number": 1,
+    "phase": "stopped",
+    "readiness": {
+      "value": "announced",
+      "source": "launcher_attempt"
+    },
+    "pre_seal_etag": "fd13b920ba8e64be092c7187cffcee9b4c07b4155344a7ded6d8ca067dea8ad1",
+    "post_seal_etag": "8726690c70bee9c6dd62a5b436b672cbc36fbecef39f5ed50b1380a4a4c89989",
+    "result": {
+      "outcome": "clean",
+      "terminal_sha256": "e1f6c6431a897de6da1674bf9d261ee60fc6ff50f910222685bc03787d4a67c1",
+      "stop_sha256": "4674680c666c9e77429889ee34f32fc3530bd6a6e0c9ea356d01a8190359c80e"
+    }
+  },
+  "stop": {
+    "outcome": "clean",
+    "authority_joined": true
+  },
+  "rows": [
+    [
+      1,
+      "ack-before-crash"
+    ],
+    [
+      2,
+      "second-row"
+    ]
+  ],
+  "passed": true
+}

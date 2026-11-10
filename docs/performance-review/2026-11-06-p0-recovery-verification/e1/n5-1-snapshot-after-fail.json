@@ -1,0 +1,119 @@
+{
+  "attempts": [
+    {
+      "directory": "attempt-0001",
+      "files": {
+        "attempt.json": {
+          "present": true,
+          "sha256": "a9c7c0ed6793f105558866c34432883c9fb91311f7d2c513f17038781767a8bf"
+        },
+        "evidence.json": {
+          "present": true,
+          "sha256": "d8b2f5fad8036ce188a575d3d24b243c48dfa46869e12e52115502a96b573346"
+        },
+        "evidence_sha256": "d8b2f5fad8036ce188a575d3d24b243c48dfa46869e12e52115502a96b573346",
+        "number": 1,
+        "phase": "failed",
+        "plan.json": {
+          "present": true,
+          "sha256": "5a41b1d91ac9ac590284a0fcdc7d1cf872fab8563a4eb1b2754cb6dbb97a56f6"
+        },
+        "plan_sha256": null,
+        "platform.json": {
+          "present": true,
+          "sha256": "386ba4358e7a8919de5a5fcd65341774bc8dfa6b1dbd7af237e125b3b70e332a"
+        },
+        "post": null,
+        "pre_seal": {
+          "clean": false,
+          "etag": "8afd7187ca37240568e5503c178a25b866401c54ca90a2cf1c11461e3d34f92f",
+          "owner": "ce14a4d6f4b17c0b42f826f5344f133ae3da6725601553ac7be01afc3406a721",
+          "sha256": "d13269a1bb1ddb236828ae6bdc06cc5cf3ed10314d11b1eccc1424d1bb938974"
+        },
+        "readiness": {
+          "source": "launcher_attempt",
+          "value": "announced"
+        },
+        "result": {
+          "error": "authority seal is unavailable after takeover",
+          "outcome": "failed"
+        },
+        "result.json": {
+          "present": false,
+          "sha256": null
+        },
+        "storage.json": {
+          "present": true,
+          "sha256": "ea29777dee5ffdebfda724ac5b7dbc1b887f5ca3b68022b72bc8b913739762ef"
+        }
+      }
+    }
+  ],
+  "authority_lock": {
+    "bytes": "clean\n",
+    "present": true,
+    "sha256": "2e22da2ab13713309ac75219e525b8e06ed02f3f1963b8feef203fa25827f93d"
+  },
+  "records": {
+    "launcher-startup-attempt.json": {
+      "present": true,
+      "sha256": "ef9a93c18e5041798a5d815c7674a784627a2131e543d0cd75f928d8a6b6c016"
+    },
+    "launcher-startup-attempt.pre-recovery.json": {
+      "present": true,
+      "sha256": "5f2b81e967e74b4422b6842602558fc6ef7e85756536abf719638f1cdd39ddb2"
+    },
+    "launcher-stop.json": {
+      "present": true,
+      "sha256": "846bb48a9c8718cc92d00c77a710c03b60d0f68fd548da160314eac0fd2893d1"
+    },
+    "launcher-stop.pre-recovery.json": {
+      "present": true,
+      "sha256": "32a02fdd67aef415d947941ae90d22e81b157771f1a6969923c7be3642331697"
+    },
+    "launcher-terminal.json": {
+      "present": false,
+      "sha256": null
+    }
+  },
+  "run_dir": "/private/tmp/peri-w1e1-n5-1",
+  "seal_objects": [
+    {
+      "checksum": "8e6c460859ee436e21cf5f2212a16621f28931ee8113d935c4d633a974608061",
+      "etag": "272aafb2d5ba4b559c9d6c76d7da6d320ee61fa42269f586111a588b06b4f1ac",
+      "file": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+      "file_sha256": "8ab12f0c65bd202d9fa6118fe7f0664f492fe3040723efd370052158d75a30c9"
+    }
+  ],
+  "startup_attempt": {
+    "created_at": "2026-11-06T10:58:47.602939+00:00",
+    "generation": "1094e2f8a64be2c1490062c5849f0e86a5e1fdb4236c46f30eaf93ab6bb8521f",
+    "kind": "launcher_startup_attempt",
+    "pids": {
+      "authority": 79707
+    },
+    "ready": false,
+    "recovery_attempt": true,
+    "services_started": [
+      "authority"
+    ],
+    "starting": null,
+    "version": 1
+  },
+  "stop_record": {
+    "outcome": "unclean",
+    "reason": "launcher_failed_before_cleanup",
+    "stages": [
+      {
+        "ack": true,
+        "argv_sha256": "f7c3a2e3b9a817375df5e4bdc4b696f710d76b62ceaa3109da052366504a87f3",
+        "exit_code": 0,
+        "joined": true,
+        "name": "authority",
+        "pid": 79707
+      }
+    ],
+    "unresolved_operations": "not_verified"
+  },
+  "terminal_record": null
+}

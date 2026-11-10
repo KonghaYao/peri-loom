@@ -1,0 +1,1548 @@
+{
+  "generated_at": "2026-11-06T11:45:30+00:00",
+  "repository": {
+    "path": "/Users/kk/code/peri-loom",
+    "branch": "feat/p0-post-ready-recovery",
+    "head": "34f2c914657742a07a7b76680cdd99487ad98374"
+  },
+  "source_reports": {
+    "g2a": {
+      "source": "/Users/kk/code/peri-loom/.peri/plans/p0-recovery-g2a-verification.md",
+      "sha256_before": "602595fbabda5d92f1525697c9f8722f0c92c84156c2c39bb3ac97256b8b6f29",
+      "sha256_after_copy": "602595fbabda5d92f1525697c9f8722f0c92c84156c2c39bb3ac97256b8b6f29",
+      "copy": "p0-recovery-g2a-verification.md",
+      "copy_sha256": "602595fbabda5d92f1525697c9f8722f0c92c84156c2c39bb3ac97256b8b6f29",
+      "matches_expected": true
+    },
+    "g2b": {
+      "source": "/Users/kk/code/peri-loom/.peri/plans/p0-recovery-g2b-verification.md",
+      "sha256_before": "424bb97f1a8250bf10f767514cd88562821c038b4bb036001e2a1e1ebc3e6285",
+      "sha256_after_copy": "424bb97f1a8250bf10f767514cd88562821c038b4bb036001e2a1e1ebc3e6285",
+      "copy": "p0-recovery-g2b-verification.md",
+      "copy_sha256": "424bb97f1a8250bf10f767514cd88562821c038b4bb036001e2a1e1ebc3e6285"
+    }
+  },
+  "copied": [
+    {
+      "file": "p0-recovery-g2a-verification.md",
+      "source": "/Users/kk/code/peri-loom/.peri/plans/p0-recovery-g2a-verification.md",
+      "sha256": "602595fbabda5d92f1525697c9f8722f0c92c84156c2c39bb3ac97256b8b6f29",
+      "source_sha256_after_copy": "602595fbabda5d92f1525697c9f8722f0c92c84156c2c39bb3ac97256b8b6f29",
+      "copy_sha256": "602595fbabda5d92f1525697c9f8722f0c92c84156c2c39bb3ac97256b8b6f29",
+      "bytes": 32693
+    },
+    {
+      "file": "p0-recovery-g2b-verification.md",
+      "source": "/Users/kk/code/peri-loom/.peri/plans/p0-recovery-g2b-verification.md",
+      "sha256": "424bb97f1a8250bf10f767514cd88562821c038b4bb036001e2a1e1ebc3e6285",
+      "source_sha256_after_copy": "424bb97f1a8250bf10f767514cd88562821c038b4bb036001e2a1e1ebc3e6285",
+      "copy_sha256": "424bb97f1a8250bf10f767514cd88562821c038b4bb036001e2a1e1ebc3e6285",
+      "bytes": 24929
+    },
+    {
+      "file": "support/g2a/evidence/dev-pack-format.test.py.base.txt",
+      "source": "/private/tmp/peri-g2a-evidence/dev-pack-format.test.py.base.txt",
+      "sha256": "2166ff3d05e0a28efc5daf9604cf05a9cad54a8d83447a2278bc4a9e169619a9",
+      "source_sha256_after_copy": "2166ff3d05e0a28efc5daf9604cf05a9cad54a8d83447a2278bc4a9e169619a9",
+      "copy_sha256": "2166ff3d05e0a28efc5daf9604cf05a9cad54a8d83447a2278bc4a9e169619a9",
+      "bytes": 571
+    },
+    {
+      "file": "support/g2a/evidence/dev-pack-format.test.py.head.txt",
+      "source": "/private/tmp/peri-g2a-evidence/dev-pack-format.test.py.head.txt",
+      "sha256": "2166ff3d05e0a28efc5daf9604cf05a9cad54a8d83447a2278bc4a9e169619a9",
+      "source_sha256_after_copy": "2166ff3d05e0a28efc5daf9604cf05a9cad54a8d83447a2278bc4a9e169619a9",
+      "copy_sha256": "2166ff3d05e0a28efc5daf9604cf05a9cad54a8d83447a2278bc4a9e169619a9",
+      "bytes": 571
+    },
+    {
+      "file": "support/g2a/evidence/dev-runtime-base-failures.txt",
+      "source": "/private/tmp/peri-g2a-evidence/dev-runtime-base-failures.txt",
+      "sha256": "2fa2a2d2701cb38395984ff27f4e5eac07dd26b7a49ea4b0203b174f07d14d86",
+      "source_sha256_after_copy": "2fa2a2d2701cb38395984ff27f4e5eac07dd26b7a49ea4b0203b174f07d14d86",
+      "copy_sha256": "2fa2a2d2701cb38395984ff27f4e5eac07dd26b7a49ea4b0203b174f07d14d86",
+      "bytes": 2462
+    },
+    {
+      "file": "support/g2a/evidence/dev-runtime-head-failures.txt",
+      "source": "/private/tmp/peri-g2a-evidence/dev-runtime-head-failures.txt",
+      "sha256": "2fa2a2d2701cb38395984ff27f4e5eac07dd26b7a49ea4b0203b174f07d14d86",
+      "source_sha256_after_copy": "2fa2a2d2701cb38395984ff27f4e5eac07dd26b7a49ea4b0203b174f07d14d86",
+      "copy_sha256": "2fa2a2d2701cb38395984ff27f4e5eac07dd26b7a49ea4b0203b174f07d14d86",
+      "bytes": 2462
+    },
+    {
+      "file": "support/g2a/evidence/dev-writer-profile.test.py.base.txt",
+      "source": "/private/tmp/peri-g2a-evidence/dev-writer-profile.test.py.base.txt",
+      "sha256": "19b285e2286048326b42441811674cfa81bcae701557163d497d46e652da82b7",
+      "source_sha256_after_copy": "19b285e2286048326b42441811674cfa81bcae701557163d497d46e652da82b7",
+      "copy_sha256": "19b285e2286048326b42441811674cfa81bcae701557163d497d46e652da82b7",
+      "bytes": 248
+    },
+    {
+      "file": "support/g2a/evidence/dev-writer-profile.test.py.head.txt",
+      "source": "/private/tmp/peri-g2a-evidence/dev-writer-profile.test.py.head.txt",
+      "sha256": "19b285e2286048326b42441811674cfa81bcae701557163d497d46e652da82b7",
+      "source_sha256_after_copy": "19b285e2286048326b42441811674cfa81bcae701557163d497d46e652da82b7",
+      "copy_sha256": "19b285e2286048326b42441811674cfa81bcae701557163d497d46e652da82b7",
+      "bytes": 248
+    },
+    {
+      "file": "support/g2a/evidence/n1-1.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-1.json",
+      "sha256": "04d39613567527a516864a0cc961735132e2dcc110ef4c0e0cb68e27fb411e21",
+      "source_sha256_after_copy": "04d39613567527a516864a0cc961735132e2dcc110ef4c0e0cb68e27fb411e21",
+      "copy_sha256": "04d39613567527a516864a0cc961735132e2dcc110ef4c0e0cb68e27fb411e21",
+      "bytes": 63840
+    },
+    {
+      "file": "support/g2a/evidence/n1-1/crash-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-1/crash-inspect.json",
+      "sha256": "3881beb2e0e92b00100641e5a027d61ec736f157a03b77508a820cb13411ff86",
+      "source_sha256_after_copy": "3881beb2e0e92b00100641e5a027d61ec736f157a03b77508a820cb13411ff86",
+      "copy_sha256": "3881beb2e0e92b00100641e5a027d61ec736f157a03b77508a820cb13411ff86",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n1-1/crash-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-1/crash-verify.json",
+      "sha256": "9a7101fd6a27f4d3fbd23e68d71207e1939c937528258e04d8bd18ebf668c820",
+      "source_sha256_after_copy": "9a7101fd6a27f4d3fbd23e68d71207e1939c937528258e04d8bd18ebf668c820",
+      "copy_sha256": "9a7101fd6a27f4d3fbd23e68d71207e1939c937528258e04d8bd18ebf668c820",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n1-1/post-recovery-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-1/post-recovery-inspect.json",
+      "sha256": "5a3e28f3c580b2c1a4e6b48401bf2e8faa99d45ed6cfd94339c84fab571cf0ae",
+      "source_sha256_after_copy": "5a3e28f3c580b2c1a4e6b48401bf2e8faa99d45ed6cfd94339c84fab571cf0ae",
+      "copy_sha256": "5a3e28f3c580b2c1a4e6b48401bf2e8faa99d45ed6cfd94339c84fab571cf0ae",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n1-1/post-recovery-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-1/post-recovery-verify.json",
+      "sha256": "f5926ba780954dce561b62fe7152a7627912b378ffaba647bd71ddedb767bb7b",
+      "source_sha256_after_copy": "f5926ba780954dce561b62fe7152a7627912b378ffaba647bd71ddedb767bb7b",
+      "copy_sha256": "f5926ba780954dce561b62fe7152a7627912b378ffaba647bd71ddedb767bb7b",
+      "bytes": 1233
+    },
+    {
+      "file": "support/g2a/evidence/n1-1/ready-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-1/ready-verify.json",
+      "sha256": "40988fb9641991be430be3112d1d11c23f1a8a1a2ddae50a65bf29e1ff2033b0",
+      "source_sha256_after_copy": "40988fb9641991be430be3112d1d11c23f1a8a1a2ddae50a65bf29e1ff2033b0",
+      "copy_sha256": "40988fb9641991be430be3112d1d11c23f1a8a1a2ddae50a65bf29e1ff2033b0",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n1-2.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-2.json",
+      "sha256": "87550c872d8c0a88271d67dc84cf592aa5f18d4a823204c1103859a587f9ea51",
+      "source_sha256_after_copy": "87550c872d8c0a88271d67dc84cf592aa5f18d4a823204c1103859a587f9ea51",
+      "copy_sha256": "87550c872d8c0a88271d67dc84cf592aa5f18d4a823204c1103859a587f9ea51",
+      "bytes": 63840
+    },
+    {
+      "file": "support/g2a/evidence/n1-2/crash-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-2/crash-inspect.json",
+      "sha256": "bc596ef7749f139a075c6078d5fffd0dbe59d85fe7a2f218d711c5604c0b5907",
+      "source_sha256_after_copy": "bc596ef7749f139a075c6078d5fffd0dbe59d85fe7a2f218d711c5604c0b5907",
+      "copy_sha256": "bc596ef7749f139a075c6078d5fffd0dbe59d85fe7a2f218d711c5604c0b5907",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n1-2/crash-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-2/crash-verify.json",
+      "sha256": "28c02dae53c7473a33102a8013776a33db82a19acd1bd9cb5b89c34c331f47ea",
+      "source_sha256_after_copy": "28c02dae53c7473a33102a8013776a33db82a19acd1bd9cb5b89c34c331f47ea",
+      "copy_sha256": "28c02dae53c7473a33102a8013776a33db82a19acd1bd9cb5b89c34c331f47ea",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n1-2/post-recovery-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-2/post-recovery-inspect.json",
+      "sha256": "4b3da45aba3d3099db976f677dc89e3695bf9d680fb2cf9a56a1105338a15f60",
+      "source_sha256_after_copy": "4b3da45aba3d3099db976f677dc89e3695bf9d680fb2cf9a56a1105338a15f60",
+      "copy_sha256": "4b3da45aba3d3099db976f677dc89e3695bf9d680fb2cf9a56a1105338a15f60",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n1-2/post-recovery-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-2/post-recovery-verify.json",
+      "sha256": "b68d61588148f7f8bde38dc25e3b99ff7daca8920d8792c6cfcf0d76bb45cb3c",
+      "source_sha256_after_copy": "b68d61588148f7f8bde38dc25e3b99ff7daca8920d8792c6cfcf0d76bb45cb3c",
+      "copy_sha256": "b68d61588148f7f8bde38dc25e3b99ff7daca8920d8792c6cfcf0d76bb45cb3c",
+      "bytes": 1233
+    },
+    {
+      "file": "support/g2a/evidence/n1-2/ready-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-2/ready-verify.json",
+      "sha256": "aec6be5431af816d6625678a87d22ceae459be4f71066bfac3436871d23d5ce8",
+      "source_sha256_after_copy": "aec6be5431af816d6625678a87d22ceae459be4f71066bfac3436871d23d5ce8",
+      "copy_sha256": "aec6be5431af816d6625678a87d22ceae459be4f71066bfac3436871d23d5ce8",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n1-3.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-3.json",
+      "sha256": "5d47f4faca2a27726ee1b543675f0bf50094e959241a9482aea6a96d3d5b4a99",
+      "source_sha256_after_copy": "5d47f4faca2a27726ee1b543675f0bf50094e959241a9482aea6a96d3d5b4a99",
+      "copy_sha256": "5d47f4faca2a27726ee1b543675f0bf50094e959241a9482aea6a96d3d5b4a99",
+      "bytes": 63840
+    },
+    {
+      "file": "support/g2a/evidence/n1-3/crash-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-3/crash-inspect.json",
+      "sha256": "5580ea09a6582d0d4c7cd0afa8b743118494e64b8deadaa1cf75b7c267e1c04b",
+      "source_sha256_after_copy": "5580ea09a6582d0d4c7cd0afa8b743118494e64b8deadaa1cf75b7c267e1c04b",
+      "copy_sha256": "5580ea09a6582d0d4c7cd0afa8b743118494e64b8deadaa1cf75b7c267e1c04b",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n1-3/crash-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-3/crash-verify.json",
+      "sha256": "df63c02c8121c50510fb4cd2254ed0a0b1cebe1ab5beb969e524ca2a4e7613c3",
+      "source_sha256_after_copy": "df63c02c8121c50510fb4cd2254ed0a0b1cebe1ab5beb969e524ca2a4e7613c3",
+      "copy_sha256": "df63c02c8121c50510fb4cd2254ed0a0b1cebe1ab5beb969e524ca2a4e7613c3",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n1-3/post-recovery-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-3/post-recovery-inspect.json",
+      "sha256": "758f0e6f96f40cbffe79969006eb71dc5dfa2792f93d63160aacc6240740f689",
+      "source_sha256_after_copy": "758f0e6f96f40cbffe79969006eb71dc5dfa2792f93d63160aacc6240740f689",
+      "copy_sha256": "758f0e6f96f40cbffe79969006eb71dc5dfa2792f93d63160aacc6240740f689",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n1-3/post-recovery-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-3/post-recovery-verify.json",
+      "sha256": "311b16cc1c3c9484c65b6a3fd4c3c90d3d8aab010a1c80a758388b7c27c7a271",
+      "source_sha256_after_copy": "311b16cc1c3c9484c65b6a3fd4c3c90d3d8aab010a1c80a758388b7c27c7a271",
+      "copy_sha256": "311b16cc1c3c9484c65b6a3fd4c3c90d3d8aab010a1c80a758388b7c27c7a271",
+      "bytes": 1233
+    },
+    {
+      "file": "support/g2a/evidence/n1-3/ready-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-3/ready-verify.json",
+      "sha256": "98f8563c8f8b89ed308b58f742cfa4c461de2a7d27dce5133e86982074b6c0f0",
+      "source_sha256_after_copy": "98f8563c8f8b89ed308b58f742cfa4c461de2a7d27dce5133e86982074b6c0f0",
+      "copy_sha256": "98f8563c8f8b89ed308b58f742cfa4c461de2a7d27dce5133e86982074b6c0f0",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n1-4.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-4.json",
+      "sha256": "60dae1052e08ee2377605d55f526a8148840541ef6e78864521825979b57a3c2",
+      "source_sha256_after_copy": "60dae1052e08ee2377605d55f526a8148840541ef6e78864521825979b57a3c2",
+      "copy_sha256": "60dae1052e08ee2377605d55f526a8148840541ef6e78864521825979b57a3c2",
+      "bytes": 63840
+    },
+    {
+      "file": "support/g2a/evidence/n1-4/crash-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-4/crash-inspect.json",
+      "sha256": "a58435a294d8affbed67ffd70e6db65e33fd9527f19b41c0c0fcee05f594d9f1",
+      "source_sha256_after_copy": "a58435a294d8affbed67ffd70e6db65e33fd9527f19b41c0c0fcee05f594d9f1",
+      "copy_sha256": "a58435a294d8affbed67ffd70e6db65e33fd9527f19b41c0c0fcee05f594d9f1",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n1-4/crash-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-4/crash-verify.json",
+      "sha256": "d332ddc836cd14603693972d8fb9c9daaa8c9823ba99f7181066cd366316ce69",
+      "source_sha256_after_copy": "d332ddc836cd14603693972d8fb9c9daaa8c9823ba99f7181066cd366316ce69",
+      "copy_sha256": "d332ddc836cd14603693972d8fb9c9daaa8c9823ba99f7181066cd366316ce69",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n1-4/post-recovery-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-4/post-recovery-inspect.json",
+      "sha256": "f534f1fe75f078feb18e00fb4ddd521ee93567b5599d0d4061f989f2beed1194",
+      "source_sha256_after_copy": "f534f1fe75f078feb18e00fb4ddd521ee93567b5599d0d4061f989f2beed1194",
+      "copy_sha256": "f534f1fe75f078feb18e00fb4ddd521ee93567b5599d0d4061f989f2beed1194",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n1-4/post-recovery-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-4/post-recovery-verify.json",
+      "sha256": "2f04eebbc1b985dd39e600705ca70fbee8c64f14a58ce860e42f015597cdc78e",
+      "source_sha256_after_copy": "2f04eebbc1b985dd39e600705ca70fbee8c64f14a58ce860e42f015597cdc78e",
+      "copy_sha256": "2f04eebbc1b985dd39e600705ca70fbee8c64f14a58ce860e42f015597cdc78e",
+      "bytes": 1233
+    },
+    {
+      "file": "support/g2a/evidence/n1-4/ready-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-4/ready-verify.json",
+      "sha256": "7e75f46349a056b6b36c6a004afa8bd039c4935012ad0c695f4319127c6934d3",
+      "source_sha256_after_copy": "7e75f46349a056b6b36c6a004afa8bd039c4935012ad0c695f4319127c6934d3",
+      "copy_sha256": "7e75f46349a056b6b36c6a004afa8bd039c4935012ad0c695f4319127c6934d3",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n1-5.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-5.json",
+      "sha256": "eaf73d68a049dde4fba3ed7029ad50e49d6f46b97a4d794be21e037434677c47",
+      "source_sha256_after_copy": "eaf73d68a049dde4fba3ed7029ad50e49d6f46b97a4d794be21e037434677c47",
+      "copy_sha256": "eaf73d68a049dde4fba3ed7029ad50e49d6f46b97a4d794be21e037434677c47",
+      "bytes": 63841
+    },
+    {
+      "file": "support/g2a/evidence/n1-5/crash-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-5/crash-inspect.json",
+      "sha256": "c9398c4661e253a5087b6fbb6084c4470b09408de82f9df9bcd657e7d6cf7dfe",
+      "source_sha256_after_copy": "c9398c4661e253a5087b6fbb6084c4470b09408de82f9df9bcd657e7d6cf7dfe",
+      "copy_sha256": "c9398c4661e253a5087b6fbb6084c4470b09408de82f9df9bcd657e7d6cf7dfe",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n1-5/crash-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-5/crash-verify.json",
+      "sha256": "697114117f84958a3f1ff0d974e03ed2375ce23748ea933534d7131d796148d6",
+      "source_sha256_after_copy": "697114117f84958a3f1ff0d974e03ed2375ce23748ea933534d7131d796148d6",
+      "copy_sha256": "697114117f84958a3f1ff0d974e03ed2375ce23748ea933534d7131d796148d6",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n1-5/post-recovery-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-5/post-recovery-inspect.json",
+      "sha256": "5c2d1584da42c161604a280fd12e00347e74077550cbd64e05d43a361b2621fc",
+      "source_sha256_after_copy": "5c2d1584da42c161604a280fd12e00347e74077550cbd64e05d43a361b2621fc",
+      "copy_sha256": "5c2d1584da42c161604a280fd12e00347e74077550cbd64e05d43a361b2621fc",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n1-5/post-recovery-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-5/post-recovery-verify.json",
+      "sha256": "3e9154193afeb1e9176f81cbe24c8fbecf887b26ba61441177e21a818fee6902",
+      "source_sha256_after_copy": "3e9154193afeb1e9176f81cbe24c8fbecf887b26ba61441177e21a818fee6902",
+      "copy_sha256": "3e9154193afeb1e9176f81cbe24c8fbecf887b26ba61441177e21a818fee6902",
+      "bytes": 1233
+    },
+    {
+      "file": "support/g2a/evidence/n1-5/ready-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-5/ready-verify.json",
+      "sha256": "cb78d81411ed4e325be15838d23b84006fc1915217013d6ef6aefc5fa215c56a",
+      "source_sha256_after_copy": "cb78d81411ed4e325be15838d23b84006fc1915217013d6ef6aefc5fa215c56a",
+      "copy_sha256": "cb78d81411ed4e325be15838d23b84006fc1915217013d6ef6aefc5fa215c56a",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n1-v1.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-v1.json",
+      "sha256": "fcfbfe0d2ed12a2416d1c6154deb69f858238ca63c1748cc46dcc7fad58a2077",
+      "source_sha256_after_copy": "fcfbfe0d2ed12a2416d1c6154deb69f858238ca63c1748cc46dcc7fad58a2077",
+      "copy_sha256": "fcfbfe0d2ed12a2416d1c6154deb69f858238ca63c1748cc46dcc7fad58a2077",
+      "bytes": 63465
+    },
+    {
+      "file": "support/g2a/evidence/n1-v1/crash-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-v1/crash-inspect.json",
+      "sha256": "baf5a38632910bc5c1632ae8a9b19fc7d56c8d1d7382e598f6825cbc9ef902c7",
+      "source_sha256_after_copy": "baf5a38632910bc5c1632ae8a9b19fc7d56c8d1d7382e598f6825cbc9ef902c7",
+      "copy_sha256": "baf5a38632910bc5c1632ae8a9b19fc7d56c8d1d7382e598f6825cbc9ef902c7",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n1-v1/crash-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-v1/crash-verify.json",
+      "sha256": "2dfb944df9d4613051d0ccaabfcd6f261f7f5a7ccad8d6e788b3c6b13ed54a21",
+      "source_sha256_after_copy": "2dfb944df9d4613051d0ccaabfcd6f261f7f5a7ccad8d6e788b3c6b13ed54a21",
+      "copy_sha256": "2dfb944df9d4613051d0ccaabfcd6f261f7f5a7ccad8d6e788b3c6b13ed54a21",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n1-v1/post-recovery-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-v1/post-recovery-inspect.json",
+      "sha256": "5e4e8fbd3df471174ef146436713b79aa1c0c76b21e63688b3c0bea05cec4fcb",
+      "source_sha256_after_copy": "5e4e8fbd3df471174ef146436713b79aa1c0c76b21e63688b3c0bea05cec4fcb",
+      "copy_sha256": "5e4e8fbd3df471174ef146436713b79aa1c0c76b21e63688b3c0bea05cec4fcb",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n1-v1/post-recovery-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-v1/post-recovery-verify.json",
+      "sha256": "d7753a8e2b1b2b9cafe2ee6fb104f6c9ea0ec327b719f44bb4f7f4b21f938c08",
+      "source_sha256_after_copy": "d7753a8e2b1b2b9cafe2ee6fb104f6c9ea0ec327b719f44bb4f7f4b21f938c08",
+      "copy_sha256": "d7753a8e2b1b2b9cafe2ee6fb104f6c9ea0ec327b719f44bb4f7f4b21f938c08",
+      "bytes": 1233
+    },
+    {
+      "file": "support/g2a/evidence/n1-v1/ready-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n1-v1/ready-verify.json",
+      "sha256": "85777edc9824e4054f154b3e7a53e870f41c781e301e1ce6dd5dc61cb51a707d",
+      "source_sha256_after_copy": "85777edc9824e4054f154b3e7a53e870f41c781e301e1ce6dd5dc61cb51a707d",
+      "copy_sha256": "85777edc9824e4054f154b3e7a53e870f41c781e301e1ce6dd5dc61cb51a707d",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n6-1.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-1.json",
+      "sha256": "0b0a3dcf0ce62bd3bccf1c7a828caea3ac56ca586bfd5bb7ad48dbbde6f8bca3",
+      "source_sha256_after_copy": "0b0a3dcf0ce62bd3bccf1c7a828caea3ac56ca586bfd5bb7ad48dbbde6f8bca3",
+      "copy_sha256": "0b0a3dcf0ce62bd3bccf1c7a828caea3ac56ca586bfd5bb7ad48dbbde6f8bca3",
+      "bytes": 1115
+    },
+    {
+      "file": "support/g2a/evidence/n6-1/crash-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-1/crash-inspect.json",
+      "sha256": "1533cb2341d9ba16b6586da8b38f3456654d2d529c65ced99a5261ef5e6f7cde",
+      "source_sha256_after_copy": "1533cb2341d9ba16b6586da8b38f3456654d2d529c65ced99a5261ef5e6f7cde",
+      "copy_sha256": "1533cb2341d9ba16b6586da8b38f3456654d2d529c65ced99a5261ef5e6f7cde",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n6-1/crash-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-1/crash-verify.json",
+      "sha256": "57abd59a18504b16b3ff58285db84421d694602a99576c9f94e4f1434a5274e4",
+      "source_sha256_after_copy": "57abd59a18504b16b3ff58285db84421d694602a99576c9f94e4f1434a5274e4",
+      "copy_sha256": "57abd59a18504b16b3ff58285db84421d694602a99576c9f94e4f1434a5274e4",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n6-1/post-recovery1-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-1/post-recovery1-inspect.json",
+      "sha256": "4a1032157642b40bbb877b81e5ed0a43b81c3fad26ad47592d349a8c85d3e570",
+      "source_sha256_after_copy": "4a1032157642b40bbb877b81e5ed0a43b81c3fad26ad47592d349a8c85d3e570",
+      "copy_sha256": "4a1032157642b40bbb877b81e5ed0a43b81c3fad26ad47592d349a8c85d3e570",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n6-1/post-recovery1-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-1/post-recovery1-verify.json",
+      "sha256": "ef9304566c3b965eaf52ad3fc7df56eeee8c1638b2d0e974fa1274f31bd4f843",
+      "source_sha256_after_copy": "ef9304566c3b965eaf52ad3fc7df56eeee8c1638b2d0e974fa1274f31bd4f843",
+      "copy_sha256": "ef9304566c3b965eaf52ad3fc7df56eeee8c1638b2d0e974fa1274f31bd4f843",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n6-1/recovery1-ready-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-1/recovery1-ready-verify.json",
+      "sha256": "ef9304566c3b965eaf52ad3fc7df56eeee8c1638b2d0e974fa1274f31bd4f843",
+      "source_sha256_after_copy": "ef9304566c3b965eaf52ad3fc7df56eeee8c1638b2d0e974fa1274f31bd4f843",
+      "copy_sha256": "ef9304566c3b965eaf52ad3fc7df56eeee8c1638b2d0e974fa1274f31bd4f843",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n6-1/recovery2-ready-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-1/recovery2-ready-inspect.json",
+      "sha256": "5864518ec59aee7f48c96a65cbb99a82463f32bec7b625aebd23e1829de5c514",
+      "source_sha256_after_copy": "5864518ec59aee7f48c96a65cbb99a82463f32bec7b625aebd23e1829de5c514",
+      "copy_sha256": "5864518ec59aee7f48c96a65cbb99a82463f32bec7b625aebd23e1829de5c514",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n6-1/recovery2-ready-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-1/recovery2-ready-verify.json",
+      "sha256": "52ab4e2b64ed880f41262e7adfee48b334e4b32d2f0fd3b5d908bb09d85322fe",
+      "source_sha256_after_copy": "52ab4e2b64ed880f41262e7adfee48b334e4b32d2f0fd3b5d908bb09d85322fe",
+      "copy_sha256": "52ab4e2b64ed880f41262e7adfee48b334e4b32d2f0fd3b5d908bb09d85322fe",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n6-2.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-2.json",
+      "sha256": "062f9778a17970f006e9aa657f10f2da4bc15cd8eae80b7ee3f1494cc60e36f6",
+      "source_sha256_after_copy": "062f9778a17970f006e9aa657f10f2da4bc15cd8eae80b7ee3f1494cc60e36f6",
+      "copy_sha256": "062f9778a17970f006e9aa657f10f2da4bc15cd8eae80b7ee3f1494cc60e36f6",
+      "bytes": 79732
+    },
+    {
+      "file": "support/g2a/evidence/n6-2/crash-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-2/crash-inspect.json",
+      "sha256": "4dd8fcc7b8fc7a7cd07bbc0d1a5ab1a6b2ef34229f380d995f465c7220316e0e",
+      "source_sha256_after_copy": "4dd8fcc7b8fc7a7cd07bbc0d1a5ab1a6b2ef34229f380d995f465c7220316e0e",
+      "copy_sha256": "4dd8fcc7b8fc7a7cd07bbc0d1a5ab1a6b2ef34229f380d995f465c7220316e0e",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n6-2/crash-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-2/crash-verify.json",
+      "sha256": "e2ad27d7376e19007daa39432bdb772f56aa534b114f52a2ffa3dfdeb8397353",
+      "source_sha256_after_copy": "e2ad27d7376e19007daa39432bdb772f56aa534b114f52a2ffa3dfdeb8397353",
+      "copy_sha256": "e2ad27d7376e19007daa39432bdb772f56aa534b114f52a2ffa3dfdeb8397353",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n6-2/post-recovery1-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-2/post-recovery1-inspect.json",
+      "sha256": "e1634f87a3fd744ab373297f3aa885dd03c60ae4f3c125dc20d50ccbc4971b10",
+      "source_sha256_after_copy": "e1634f87a3fd744ab373297f3aa885dd03c60ae4f3c125dc20d50ccbc4971b10",
+      "copy_sha256": "e1634f87a3fd744ab373297f3aa885dd03c60ae4f3c125dc20d50ccbc4971b10",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n6-2/post-recovery1-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-2/post-recovery1-verify.json",
+      "sha256": "56492e37f67542f27a8516d02d6ea87f00daff2ec4370d8880a637860e6719db",
+      "source_sha256_after_copy": "56492e37f67542f27a8516d02d6ea87f00daff2ec4370d8880a637860e6719db",
+      "copy_sha256": "56492e37f67542f27a8516d02d6ea87f00daff2ec4370d8880a637860e6719db",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n6-2/recovery1-ready-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-2/recovery1-ready-verify.json",
+      "sha256": "56492e37f67542f27a8516d02d6ea87f00daff2ec4370d8880a637860e6719db",
+      "source_sha256_after_copy": "56492e37f67542f27a8516d02d6ea87f00daff2ec4370d8880a637860e6719db",
+      "copy_sha256": "56492e37f67542f27a8516d02d6ea87f00daff2ec4370d8880a637860e6719db",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n6-2/recovery2-ready-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-2/recovery2-ready-inspect.json",
+      "sha256": "e090aad93b886ebbda7a9cd862cd8cd86d6156c7589079e546c2ea8d49c69303",
+      "source_sha256_after_copy": "e090aad93b886ebbda7a9cd862cd8cd86d6156c7589079e546c2ea8d49c69303",
+      "copy_sha256": "e090aad93b886ebbda7a9cd862cd8cd86d6156c7589079e546c2ea8d49c69303",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n6-2/recovery2-ready-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-2/recovery2-ready-verify.json",
+      "sha256": "84ba9f8de0ad92af20d67c3a1e2d817577559819c251c01fd5172885588b525d",
+      "source_sha256_after_copy": "84ba9f8de0ad92af20d67c3a1e2d817577559819c251c01fd5172885588b525d",
+      "copy_sha256": "84ba9f8de0ad92af20d67c3a1e2d817577559819c251c01fd5172885588b525d",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n6-3.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-3.json",
+      "sha256": "922eff89d9f2bad65908c6190daa04c663cbc47986b0505b3127f687df1402fc",
+      "source_sha256_after_copy": "922eff89d9f2bad65908c6190daa04c663cbc47986b0505b3127f687df1402fc",
+      "copy_sha256": "922eff89d9f2bad65908c6190daa04c663cbc47986b0505b3127f687df1402fc",
+      "bytes": 79736
+    },
+    {
+      "file": "support/g2a/evidence/n6-3/crash-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-3/crash-inspect.json",
+      "sha256": "96be493a5bf6f6c72f6825ebd218981e807d769d3e4e1a738d677b290cd41f73",
+      "source_sha256_after_copy": "96be493a5bf6f6c72f6825ebd218981e807d769d3e4e1a738d677b290cd41f73",
+      "copy_sha256": "96be493a5bf6f6c72f6825ebd218981e807d769d3e4e1a738d677b290cd41f73",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n6-3/crash-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-3/crash-verify.json",
+      "sha256": "4ba82065185cc7ed0bc572ead5fce4d9cf8d665e7c82dd346b75d502f90fe132",
+      "source_sha256_after_copy": "4ba82065185cc7ed0bc572ead5fce4d9cf8d665e7c82dd346b75d502f90fe132",
+      "copy_sha256": "4ba82065185cc7ed0bc572ead5fce4d9cf8d665e7c82dd346b75d502f90fe132",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n6-3/post-recovery1-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-3/post-recovery1-inspect.json",
+      "sha256": "d777d34ac949749580005b79bc67ff3b9b5e21f7c197043ee18f450cc6f754eb",
+      "source_sha256_after_copy": "d777d34ac949749580005b79bc67ff3b9b5e21f7c197043ee18f450cc6f754eb",
+      "copy_sha256": "d777d34ac949749580005b79bc67ff3b9b5e21f7c197043ee18f450cc6f754eb",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n6-3/post-recovery1-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-3/post-recovery1-verify.json",
+      "sha256": "200fa9b02973666b7bf089d5a303298e01363f5e84fc85c328c5d1de292fedb6",
+      "source_sha256_after_copy": "200fa9b02973666b7bf089d5a303298e01363f5e84fc85c328c5d1de292fedb6",
+      "copy_sha256": "200fa9b02973666b7bf089d5a303298e01363f5e84fc85c328c5d1de292fedb6",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n6-3/recovery1-ready-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-3/recovery1-ready-verify.json",
+      "sha256": "200fa9b02973666b7bf089d5a303298e01363f5e84fc85c328c5d1de292fedb6",
+      "source_sha256_after_copy": "200fa9b02973666b7bf089d5a303298e01363f5e84fc85c328c5d1de292fedb6",
+      "copy_sha256": "200fa9b02973666b7bf089d5a303298e01363f5e84fc85c328c5d1de292fedb6",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n6-3/recovery2-ready-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-3/recovery2-ready-inspect.json",
+      "sha256": "6291d5590a1eb255f6c36b01f7f54f0c29810790075a7b5543b32cba4aa30b99",
+      "source_sha256_after_copy": "6291d5590a1eb255f6c36b01f7f54f0c29810790075a7b5543b32cba4aa30b99",
+      "copy_sha256": "6291d5590a1eb255f6c36b01f7f54f0c29810790075a7b5543b32cba4aa30b99",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n6-3/recovery2-ready-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-3/recovery2-ready-verify.json",
+      "sha256": "bf8e4b84dc55403dd3ba7fc985129bceaff3914a544cfc57e01932d1753b84c8",
+      "source_sha256_after_copy": "bf8e4b84dc55403dd3ba7fc985129bceaff3914a544cfc57e01932d1753b84c8",
+      "copy_sha256": "bf8e4b84dc55403dd3ba7fc985129bceaff3914a544cfc57e01932d1753b84c8",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n6-4.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-4.json",
+      "sha256": "d103bdfdaeac46a84c0298a2ed170ab69d6c685586c573b097fc8fc76272b8e7",
+      "source_sha256_after_copy": "d103bdfdaeac46a84c0298a2ed170ab69d6c685586c573b097fc8fc76272b8e7",
+      "copy_sha256": "d103bdfdaeac46a84c0298a2ed170ab69d6c685586c573b097fc8fc76272b8e7",
+      "bytes": 79740
+    },
+    {
+      "file": "support/g2a/evidence/n6-4/crash-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-4/crash-inspect.json",
+      "sha256": "56703ad25351dd21d76bb687f105767b661c9499308c9ac72fc8afd99dff1886",
+      "source_sha256_after_copy": "56703ad25351dd21d76bb687f105767b661c9499308c9ac72fc8afd99dff1886",
+      "copy_sha256": "56703ad25351dd21d76bb687f105767b661c9499308c9ac72fc8afd99dff1886",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n6-4/crash-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-4/crash-verify.json",
+      "sha256": "1b2b66222d09d588ef80691b6fd2b94880a5a6458ae68fdd085ecb0a42082b28",
+      "source_sha256_after_copy": "1b2b66222d09d588ef80691b6fd2b94880a5a6458ae68fdd085ecb0a42082b28",
+      "copy_sha256": "1b2b66222d09d588ef80691b6fd2b94880a5a6458ae68fdd085ecb0a42082b28",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n6-4/post-recovery1-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-4/post-recovery1-inspect.json",
+      "sha256": "4da29040d7d9b4f1bfc2cfab30e6bd68b82de7061c33dccbc1c226540e10c6f6",
+      "source_sha256_after_copy": "4da29040d7d9b4f1bfc2cfab30e6bd68b82de7061c33dccbc1c226540e10c6f6",
+      "copy_sha256": "4da29040d7d9b4f1bfc2cfab30e6bd68b82de7061c33dccbc1c226540e10c6f6",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n6-4/post-recovery1-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-4/post-recovery1-verify.json",
+      "sha256": "9572fef71db5c280ad0ab485cac567d7d5b4bc019dc848b0b7aa71c6cdf57813",
+      "source_sha256_after_copy": "9572fef71db5c280ad0ab485cac567d7d5b4bc019dc848b0b7aa71c6cdf57813",
+      "copy_sha256": "9572fef71db5c280ad0ab485cac567d7d5b4bc019dc848b0b7aa71c6cdf57813",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n6-4/recovery1-ready-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-4/recovery1-ready-verify.json",
+      "sha256": "9572fef71db5c280ad0ab485cac567d7d5b4bc019dc848b0b7aa71c6cdf57813",
+      "source_sha256_after_copy": "9572fef71db5c280ad0ab485cac567d7d5b4bc019dc848b0b7aa71c6cdf57813",
+      "copy_sha256": "9572fef71db5c280ad0ab485cac567d7d5b4bc019dc848b0b7aa71c6cdf57813",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n6-4/recovery2-ready-inspect.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-4/recovery2-ready-inspect.json",
+      "sha256": "4f7e17412a281c74d906fe05a78541a02eb8a4867ac5024e6e03b127361d9f2a",
+      "source_sha256_after_copy": "4f7e17412a281c74d906fe05a78541a02eb8a4867ac5024e6e03b127361d9f2a",
+      "copy_sha256": "4f7e17412a281c74d906fe05a78541a02eb8a4867ac5024e6e03b127361d9f2a",
+      "bytes": 1173
+    },
+    {
+      "file": "support/g2a/evidence/n6-4/recovery2-ready-verify.json",
+      "source": "/private/tmp/peri-g2a-evidence/n6-4/recovery2-ready-verify.json",
+      "sha256": "ba9b0c32e696c57ed980821d059ffe494dfe84dd1daa7ec870277a2097987950",
+      "source_sha256_after_copy": "ba9b0c32e696c57ed980821d059ffe494dfe84dd1daa7ec870277a2097987950",
+      "copy_sha256": "ba9b0c32e696c57ed980821d059ffe494dfe84dd1daa7ec870277a2097987950",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2a/evidence/n1-v0-result.json",
+      "source": "/private/tmp/peri-g2a-n1-v0-result.json",
+      "sha256": "84d6f91a3bcfb74e5143ea58d8084c9f3474aa3e048bcc0e127b3a0f47ef0d05",
+      "source_sha256_after_copy": "84d6f91a3bcfb74e5143ea58d8084c9f3474aa3e048bcc0e127b3a0f47ef0d05",
+      "copy_sha256": "84d6f91a3bcfb74e5143ea58d8084c9f3474aa3e048bcc0e127b3a0f47ef0d05",
+      "bytes": 1601
+    },
+    {
+      "file": "support/g2a/tools/g2a_driver.py",
+      "source": "/private/tmp/peri-g2a-tools/g2a_driver.py",
+      "sha256": "115a9c38eaf94ad6c11a369847581cae148c63cc3fe168a4e49fcaf949b6a260",
+      "source_sha256_after_copy": "115a9c38eaf94ad6c11a369847581cae148c63cc3fe168a4e49fcaf949b6a260",
+      "copy_sha256": "115a9c38eaf94ad6c11a369847581cae148c63cc3fe168a4e49fcaf949b6a260",
+      "bytes": 48416
+    },
+    {
+      "file": "support/g2b/cas-race/cas-race.json",
+      "source": "/private/tmp/peri-g2b-cas-race/cas-race.json",
+      "sha256": "812947a3b9eb6e699cc04cb16bb197a5e7696418ae9761ce863138d077e53e4f",
+      "source_sha256_after_copy": "812947a3b9eb6e699cc04cb16bb197a5e7696418ae9761ce863138d077e53e4f",
+      "copy_sha256": "812947a3b9eb6e699cc04cb16bb197a5e7696418ae9761ce863138d077e53e4f",
+      "bytes": 12122
+    },
+    {
+      "file": "support/g2b/copies/n12-1/current-storage.json",
+      "source": "/private/tmp/peri-g2b-copies/n12-1/current-storage.json",
+      "sha256": "96edd11078220bbd7aa6e57ead7d7795d54f8dca4c8ad6f3af03b84f5fc19cb0",
+      "source_sha256_after_copy": "96edd11078220bbd7aa6e57ead7d7795d54f8dca4c8ad6f3af03b84f5fc19cb0",
+      "copy_sha256": "96edd11078220bbd7aa6e57ead7d7795d54f8dca4c8ad6f3af03b84f5fc19cb0",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2b/copies/n12-1/old-etag-evidence.json",
+      "source": "/private/tmp/peri-g2b-copies/n12-1/old-etag-evidence.json",
+      "sha256": "e7088384bc48e3cdc71658cfebe1323ae0d5cddf65fc9025c8efde200f64c06c",
+      "source_sha256_after_copy": "e7088384bc48e3cdc71658cfebe1323ae0d5cddf65fc9025c8efde200f64c06c",
+      "copy_sha256": "e7088384bc48e3cdc71658cfebe1323ae0d5cddf65fc9025c8efde200f64c06c",
+      "bytes": 1243
+    },
+    {
+      "file": "support/g2b/copies/n12-1/plan.json",
+      "source": "/private/tmp/peri-g2b-copies/n12-1/plan.json",
+      "sha256": "4520dc606c8ccb0a328940fee1b09b3e53e277e60db7793bb4a962ebef0afe00",
+      "source_sha256_after_copy": "4520dc606c8ccb0a328940fee1b09b3e53e277e60db7793bb4a962ebef0afe00",
+      "copy_sha256": "4520dc606c8ccb0a328940fee1b09b3e53e277e60db7793bb4a962ebef0afe00",
+      "bytes": 4067
+    },
+    {
+      "file": "support/g2b/copies/n12-2/current-storage.json",
+      "source": "/private/tmp/peri-g2b-copies/n12-2/current-storage.json",
+      "sha256": "fc62443b76b6aa58b9d5ce0875e801b648d2b2447fd99579df49aed116e23605",
+      "source_sha256_after_copy": "fc62443b76b6aa58b9d5ce0875e801b648d2b2447fd99579df49aed116e23605",
+      "copy_sha256": "fc62443b76b6aa58b9d5ce0875e801b648d2b2447fd99579df49aed116e23605",
+      "bytes": 1234
+    },
+    {
+      "file": "support/g2b/copies/n12-2/old-etag-evidence.json",
+      "source": "/private/tmp/peri-g2b-copies/n12-2/old-etag-evidence.json",
+      "sha256": "26188342726ab49d9374d88eda07a3e3259e822c9bec9659e9b051f13c2556b2",
+      "source_sha256_after_copy": "26188342726ab49d9374d88eda07a3e3259e822c9bec9659e9b051f13c2556b2",
+      "copy_sha256": "26188342726ab49d9374d88eda07a3e3259e822c9bec9659e9b051f13c2556b2",
+      "bytes": 1243
+    },
+    {
+      "file": "support/g2b/copies/n12-2/plan.json",
+      "source": "/private/tmp/peri-g2b-copies/n12-2/plan.json",
+      "sha256": "5dccb11a222a40c7fa0aa94dbb438f428eed55f54b56924c1a1fce3538bc10d4",
+      "source_sha256_after_copy": "5dccb11a222a40c7fa0aa94dbb438f428eed55f54b56924c1a1fce3538bc10d4",
+      "copy_sha256": "5dccb11a222a40c7fa0aa94dbb438f428eed55f54b56924c1a1fce3538bc10d4",
+      "bytes": 4067
+    },
+    {
+      "file": "support/g2b/evidence/n11-1-driver.err",
+      "source": "/private/tmp/peri-g2b-evidence/n11-1-driver.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256_after_copy": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "support/g2b/evidence/n11-1-driver.json",
+      "source": "/private/tmp/peri-g2b-evidence/n11-1-driver.json",
+      "sha256": "35398c1174f61d59b4512ca67132d2ab22d165198fe8109af19b9d85dd27514f",
+      "source_sha256_after_copy": "35398c1174f61d59b4512ca67132d2ab22d165198fe8109af19b9d85dd27514f",
+      "copy_sha256": "35398c1174f61d59b4512ca67132d2ab22d165198fe8109af19b9d85dd27514f",
+      "bytes": 2959
+    },
+    {
+      "file": "support/g2b/evidence/n11-1/n11-result.json",
+      "source": "/private/tmp/peri-g2b-evidence/n11-1/n11-result.json",
+      "sha256": "cb21aa88195c8f285b3cba4318cc253ad1154fe732acd3b711d8e68d4328a264",
+      "source_sha256_after_copy": "cb21aa88195c8f285b3cba4318cc253ad1154fe732acd3b711d8e68d4328a264",
+      "copy_sha256": "cb21aa88195c8f285b3cba4318cc253ad1154fe732acd3b711d8e68d4328a264",
+      "bytes": 3892
+    },
+    {
+      "file": "support/g2b/evidence/n11-2-driver.err",
+      "source": "/private/tmp/peri-g2b-evidence/n11-2-driver.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256_after_copy": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "support/g2b/evidence/n11-2-driver.json",
+      "source": "/private/tmp/peri-g2b-evidence/n11-2-driver.json",
+      "sha256": "1bf81c0633ffa30f57c36bcb89dfba9d3af24bb4b3cc73b92fd517a9b9c84fb0",
+      "source_sha256_after_copy": "1bf81c0633ffa30f57c36bcb89dfba9d3af24bb4b3cc73b92fd517a9b9c84fb0",
+      "copy_sha256": "1bf81c0633ffa30f57c36bcb89dfba9d3af24bb4b3cc73b92fd517a9b9c84fb0",
+      "bytes": 2957
+    },
+    {
+      "file": "support/g2b/evidence/n11-2/n11-result.json",
+      "source": "/private/tmp/peri-g2b-evidence/n11-2/n11-result.json",
+      "sha256": "f33c7b1828a561711ff8874ae064e8bb94b4a51c4b0176794573a70c8220d777",
+      "source_sha256_after_copy": "f33c7b1828a561711ff8874ae064e8bb94b4a51c4b0176794573a70c8220d777",
+      "copy_sha256": "f33c7b1828a561711ff8874ae064e8bb94b4a51c4b0176794573a70c8220d777",
+      "bytes": 3890
+    },
+    {
+      "file": "support/g2b/evidence/n11-3-driver.err",
+      "source": "/private/tmp/peri-g2b-evidence/n11-3-driver.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256_after_copy": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "support/g2b/evidence/n11-3-driver.json",
+      "source": "/private/tmp/peri-g2b-evidence/n11-3-driver.json",
+      "sha256": "bd884888d6de8cb344039066c3a7a40f4348ccc25977b8f1c7ad463ae2650873",
+      "source_sha256_after_copy": "bd884888d6de8cb344039066c3a7a40f4348ccc25977b8f1c7ad463ae2650873",
+      "copy_sha256": "bd884888d6de8cb344039066c3a7a40f4348ccc25977b8f1c7ad463ae2650873",
+      "bytes": 2959
+    },
+    {
+      "file": "support/g2b/evidence/n11-3/n11-result.json",
+      "source": "/private/tmp/peri-g2b-evidence/n11-3/n11-result.json",
+      "sha256": "8aeea315ad4dbecf550f8dc3d2f9d6c820149a5e0f34df7e067844cbc689a5d2",
+      "source_sha256_after_copy": "8aeea315ad4dbecf550f8dc3d2f9d6c820149a5e0f34df7e067844cbc689a5d2",
+      "copy_sha256": "8aeea315ad4dbecf550f8dc3d2f9d6c820149a5e0f34df7e067844cbc689a5d2",
+      "bytes": 3892
+    },
+    {
+      "file": "support/g2b/evidence/n11-4-driver.err",
+      "source": "/private/tmp/peri-g2b-evidence/n11-4-driver.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256_after_copy": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "support/g2b/evidence/n11-4-driver.json",
+      "source": "/private/tmp/peri-g2b-evidence/n11-4-driver.json",
+      "sha256": "ef0448fc4b42123e2f70c3b4cb86000f879f06fa9a11970a680968243f8f74be",
+      "source_sha256_after_copy": "ef0448fc4b42123e2f70c3b4cb86000f879f06fa9a11970a680968243f8f74be",
+      "copy_sha256": "ef0448fc4b42123e2f70c3b4cb86000f879f06fa9a11970a680968243f8f74be",
+      "bytes": 3021
+    },
+    {
+      "file": "support/g2b/evidence/n11-4/n11-result.json",
+      "source": "/private/tmp/peri-g2b-evidence/n11-4/n11-result.json",
+      "sha256": "59d0f2647e59163f0180bec40d66123af76639f8b9490a97b398e19eef22b54c",
+      "source_sha256_after_copy": "59d0f2647e59163f0180bec40d66123af76639f8b9490a97b398e19eef22b54c",
+      "copy_sha256": "59d0f2647e59163f0180bec40d66123af76639f8b9490a97b398e19eef22b54c",
+      "bytes": 3972
+    },
+    {
+      "file": "support/g2b/evidence/n11-5-driver.err",
+      "source": "/private/tmp/peri-g2b-evidence/n11-5-driver.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256_after_copy": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "support/g2b/evidence/n11-5-driver.json",
+      "source": "/private/tmp/peri-g2b-evidence/n11-5-driver.json",
+      "sha256": "211560352bb698a4b78849ea6a6cb0f1abea05c11b6525aa2430fae049806036",
+      "source_sha256_after_copy": "211560352bb698a4b78849ea6a6cb0f1abea05c11b6525aa2430fae049806036",
+      "copy_sha256": "211560352bb698a4b78849ea6a6cb0f1abea05c11b6525aa2430fae049806036",
+      "bytes": 3024
+    },
+    {
+      "file": "support/g2b/evidence/n11-5/n11-result.json",
+      "source": "/private/tmp/peri-g2b-evidence/n11-5/n11-result.json",
+      "sha256": "532947190e85a141b4e93d89430e0e9eb3383f9fca9b5229b3b117dffc6ed250",
+      "source_sha256_after_copy": "532947190e85a141b4e93d89430e0e9eb3383f9fca9b5229b3b117dffc6ed250",
+      "copy_sha256": "532947190e85a141b4e93d89430e0e9eb3383f9fca9b5229b3b117dffc6ed250",
+      "bytes": 3975
+    },
+    {
+      "file": "support/g2b/evidence/n12-1-driver.err",
+      "source": "/private/tmp/peri-g2b-evidence/n12-1-driver.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256_after_copy": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "support/g2b/evidence/n12-1-driver.json",
+      "source": "/private/tmp/peri-g2b-evidence/n12-1-driver.json",
+      "sha256": "5152492e93078ce592adbcda9bad8e7e24a8f0991c87941dada998888a6a4763",
+      "source_sha256_after_copy": "5152492e93078ce592adbcda9bad8e7e24a8f0991c87941dada998888a6a4763",
+      "copy_sha256": "5152492e93078ce592adbcda9bad8e7e24a8f0991c87941dada998888a6a4763",
+      "bytes": 4001
+    },
+    {
+      "file": "support/g2b/evidence/n12-1/n12-live-after.json",
+      "source": "/private/tmp/peri-g2b-evidence/n12-1/n12-live-after.json",
+      "sha256": "b0ac5b29d43da1bb4c1946f9bdb9394c745aa10efc94d746d260d824fe081a02",
+      "source_sha256_after_copy": "b0ac5b29d43da1bb4c1946f9bdb9394c745aa10efc94d746d260d824fe081a02",
+      "copy_sha256": "b0ac5b29d43da1bb4c1946f9bdb9394c745aa10efc94d746d260d824fe081a02",
+      "bytes": 890
+    },
+    {
+      "file": "support/g2b/evidence/n12-1/n12-old-argv.json",
+      "source": "/private/tmp/peri-g2b-evidence/n12-1/n12-old-argv.json",
+      "sha256": "b3a4e724c8e73eab07db18e8348c24c02e0a1e952251013612ecc1fe6e94c37e",
+      "source_sha256_after_copy": "b3a4e724c8e73eab07db18e8348c24c02e0a1e952251013612ecc1fe6e94c37e",
+      "copy_sha256": "b3a4e724c8e73eab07db18e8348c24c02e0a1e952251013612ecc1fe6e94c37e",
+      "bytes": 1102
+    },
+    {
+      "file": "support/g2b/evidence/n12-1/n12-old-etag.json",
+      "source": "/private/tmp/peri-g2b-evidence/n12-1/n12-old-etag.json",
+      "sha256": "c01cd16f8a46bc30d48efc657b4dc9bf81a88dc54bf3aab5e8a681d81097b3ec",
+      "source_sha256_after_copy": "c01cd16f8a46bc30d48efc657b4dc9bf81a88dc54bf3aab5e8a681d81097b3ec",
+      "copy_sha256": "c01cd16f8a46bc30d48efc657b4dc9bf81a88dc54bf3aab5e8a681d81097b3ec",
+      "bytes": 4917
+    },
+    {
+      "file": "support/g2b/evidence/n12-1/n12-summary.json",
+      "source": "/private/tmp/peri-g2b-evidence/n12-1/n12-summary.json",
+      "sha256": "9328708379a68ed5040dd3c08ba783645f8850542d223cbaf619d54ffbea98c2",
+      "source_sha256_after_copy": "9328708379a68ed5040dd3c08ba783645f8850542d223cbaf619d54ffbea98c2",
+      "copy_sha256": "9328708379a68ed5040dd3c08ba783645f8850542d223cbaf619d54ffbea98c2",
+      "bytes": 16221
+    },
+    {
+      "file": "support/g2b/evidence/n12-1/platform-before.json",
+      "source": "/private/tmp/peri-g2b-evidence/n12-1/platform-before.json",
+      "sha256": "e836af7eef30d0b3fd1ea24d08b3e35debe172740eaae21c0216f08ede7de501",
+      "source_sha256_after_copy": "e836af7eef30d0b3fd1ea24d08b3e35debe172740eaae21c0216f08ede7de501",
+      "copy_sha256": "e836af7eef30d0b3fd1ea24d08b3e35debe172740eaae21c0216f08ede7de501",
+      "bytes": 1172
+    },
+    {
+      "file": "support/g2b/evidence/n12-1/setup-crash.json",
+      "source": "/private/tmp/peri-g2b-evidence/n12-1/setup-crash.json",
+      "sha256": "2fe15923bcc2184f6f896d80100e219e37a99872f2e60bdadd126f7a0bc682b2",
+      "source_sha256_after_copy": "2fe15923bcc2184f6f896d80100e219e37a99872f2e60bdadd126f7a0bc682b2",
+      "copy_sha256": "2fe15923bcc2184f6f896d80100e219e37a99872f2e60bdadd126f7a0bc682b2",
+      "bytes": 1398
+    },
+    {
+      "file": "support/g2b/evidence/n12-2-driver.err",
+      "source": "/private/tmp/peri-g2b-evidence/n12-2-driver.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256_after_copy": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "support/g2b/evidence/n12-2-driver.json",
+      "source": "/private/tmp/peri-g2b-evidence/n12-2-driver.json",
+      "sha256": "5b08c77e09c5a23da6a440d76474a4ec7325a3163f569a32162e1529688bfc3f",
+      "source_sha256_after_copy": "5b08c77e09c5a23da6a440d76474a4ec7325a3163f569a32162e1529688bfc3f",
+      "copy_sha256": "5b08c77e09c5a23da6a440d76474a4ec7325a3163f569a32162e1529688bfc3f",
+      "bytes": 4001
+    },
+    {
+      "file": "support/g2b/evidence/n12-2/n12-live-after.json",
+      "source": "/private/tmp/peri-g2b-evidence/n12-2/n12-live-after.json",
+      "sha256": "0f0c9371393fb6ecb88163799842ee74375f0411c88ef1157421d9bc20e19536",
+      "source_sha256_after_copy": "0f0c9371393fb6ecb88163799842ee74375f0411c88ef1157421d9bc20e19536",
+      "copy_sha256": "0f0c9371393fb6ecb88163799842ee74375f0411c88ef1157421d9bc20e19536",
+      "bytes": 890
+    },
+    {
+      "file": "support/g2b/evidence/n12-2/n12-old-argv.json",
+      "source": "/private/tmp/peri-g2b-evidence/n12-2/n12-old-argv.json",
+      "sha256": "fd536e6c1f8e83a522b23329bfb057acc22d6e004061799b0c3c4e581962da65",
+      "source_sha256_after_copy": "fd536e6c1f8e83a522b23329bfb057acc22d6e004061799b0c3c4e581962da65",
+      "copy_sha256": "fd536e6c1f8e83a522b23329bfb057acc22d6e004061799b0c3c4e581962da65",
+      "bytes": 1102
+    },
+    {
+      "file": "support/g2b/evidence/n12-2/n12-old-etag.json",
+      "source": "/private/tmp/peri-g2b-evidence/n12-2/n12-old-etag.json",
+      "sha256": "9a6445dd3620b6cd75d882a9be5b183afbf15ebe2422a5732ccb8900b9c17e50",
+      "source_sha256_after_copy": "9a6445dd3620b6cd75d882a9be5b183afbf15ebe2422a5732ccb8900b9c17e50",
+      "copy_sha256": "9a6445dd3620b6cd75d882a9be5b183afbf15ebe2422a5732ccb8900b9c17e50",
+      "bytes": 4917
+    },
+    {
+      "file": "support/g2b/evidence/n12-2/n12-summary.json",
+      "source": "/private/tmp/peri-g2b-evidence/n12-2/n12-summary.json",
+      "sha256": "c869781bd4f9c68e8a028b53b96480473c4ecedd0cf0af091c1c8a783632dbfe",
+      "source_sha256_after_copy": "c869781bd4f9c68e8a028b53b96480473c4ecedd0cf0af091c1c8a783632dbfe",
+      "copy_sha256": "c869781bd4f9c68e8a028b53b96480473c4ecedd0cf0af091c1c8a783632dbfe",
+      "bytes": 16221
+    },
+    {
+      "file": "support/g2b/evidence/n12-2/platform-before.json",
+      "source": "/private/tmp/peri-g2b-evidence/n12-2/platform-before.json",
+      "sha256": "e3ae84231c1708a1be2acac5799a76e81685d9eba2768b5752b896b1aa2fb8a0",
+      "source_sha256_after_copy": "e3ae84231c1708a1be2acac5799a76e81685d9eba2768b5752b896b1aa2fb8a0",
+      "copy_sha256": "e3ae84231c1708a1be2acac5799a76e81685d9eba2768b5752b896b1aa2fb8a0",
+      "bytes": 1172
+    },
+    {
+      "file": "support/g2b/evidence/n12-2/setup-crash.json",
+      "source": "/private/tmp/peri-g2b-evidence/n12-2/setup-crash.json",
+      "sha256": "a4305e4faeafd953d47a8ab7c7bdae3b9cfab8bdfab57301911002eb8b9e9a63",
+      "source_sha256_after_copy": "a4305e4faeafd953d47a8ab7c7bdae3b9cfab8bdfab57301911002eb8b9e9a63",
+      "copy_sha256": "a4305e4faeafd953d47a8ab7c7bdae3b9cfab8bdfab57301911002eb8b9e9a63",
+      "bytes": 1398
+    },
+    {
+      "file": "support/g2b/evidence/n2-1-driver.err",
+      "source": "/private/tmp/peri-g2b-evidence/n2-1-driver.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256_after_copy": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "support/g2b/evidence/n2-1-driver.json",
+      "source": "/private/tmp/peri-g2b-evidence/n2-1-driver.json",
+      "sha256": "c00aa2f5e8e2bd39558e371c8ea9c9f40be68de0152076fbd62141792e64cba3",
+      "source_sha256_after_copy": "c00aa2f5e8e2bd39558e371c8ea9c9f40be68de0152076fbd62141792e64cba3",
+      "copy_sha256": "c00aa2f5e8e2bd39558e371c8ea9c9f40be68de0152076fbd62141792e64cba3",
+      "bytes": 1858
+    },
+    {
+      "file": "support/g2b/evidence/n2-1/n2-before-platform.json",
+      "source": "/private/tmp/peri-g2b-evidence/n2-1/n2-before-platform.json",
+      "sha256": "cefbd4d2c646dd86543a70ef4b213e279d71a459cbd1e9351cd94eb1fed5dbd2",
+      "source_sha256_after_copy": "cefbd4d2c646dd86543a70ef4b213e279d71a459cbd1e9351cd94eb1fed5dbd2",
+      "copy_sha256": "cefbd4d2c646dd86543a70ef4b213e279d71a459cbd1e9351cd94eb1fed5dbd2",
+      "bytes": 204
+    },
+    {
+      "file": "support/g2b/evidence/n2-1/n2-before-recover.json",
+      "source": "/private/tmp/peri-g2b-evidence/n2-1/n2-before-recover.json",
+      "sha256": "a30ba08ddb8ccad618ab0e617597965263eb1948832959364466a5de22928c02",
+      "source_sha256_after_copy": "a30ba08ddb8ccad618ab0e617597965263eb1948832959364466a5de22928c02",
+      "copy_sha256": "a30ba08ddb8ccad618ab0e617597965263eb1948832959364466a5de22928c02",
+      "bytes": 670
+    },
+    {
+      "file": "support/g2b/evidence/n2-1/n2-recover-refusal.json",
+      "source": "/private/tmp/peri-g2b-evidence/n2-1/n2-recover-refusal.json",
+      "sha256": "11fce82e487e1ba5fabff48921f9545cce4df95d7df10c4bb9acea7312fe1270",
+      "source_sha256_after_copy": "11fce82e487e1ba5fabff48921f9545cce4df95d7df10c4bb9acea7312fe1270",
+      "copy_sha256": "11fce82e487e1ba5fabff48921f9545cce4df95d7df10c4bb9acea7312fe1270",
+      "bytes": 2021
+    },
+    {
+      "file": "support/g2b/evidence/n2-2-driver.err",
+      "source": "/private/tmp/peri-g2b-evidence/n2-2-driver.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256_after_copy": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "support/g2b/evidence/n2-2-driver.json",
+      "source": "/private/tmp/peri-g2b-evidence/n2-2-driver.json",
+      "sha256": "ca2650ea33adc6edd7f56fddbccd4af070bf798b956ac2972ff64668febb1857",
+      "source_sha256_after_copy": "ca2650ea33adc6edd7f56fddbccd4af070bf798b956ac2972ff64668febb1857",
+      "copy_sha256": "ca2650ea33adc6edd7f56fddbccd4af070bf798b956ac2972ff64668febb1857",
+      "bytes": 1858
+    },
+    {
+      "file": "support/g2b/evidence/n2-2/n2-before-platform.json",
+      "source": "/private/tmp/peri-g2b-evidence/n2-2/n2-before-platform.json",
+      "sha256": "fd804bd4d98ffb66c7da7b23929810eaa5852a70db8e910f87e22bd908859ab8",
+      "source_sha256_after_copy": "fd804bd4d98ffb66c7da7b23929810eaa5852a70db8e910f87e22bd908859ab8",
+      "copy_sha256": "fd804bd4d98ffb66c7da7b23929810eaa5852a70db8e910f87e22bd908859ab8",
+      "bytes": 204
+    },
+    {
+      "file": "support/g2b/evidence/n2-2/n2-before-recover.json",
+      "source": "/private/tmp/peri-g2b-evidence/n2-2/n2-before-recover.json",
+      "sha256": "fa135691db4e62184ebc30b2f69a29c342e0b5e4deaa5936f7e4d50811adb294",
+      "source_sha256_after_copy": "fa135691db4e62184ebc30b2f69a29c342e0b5e4deaa5936f7e4d50811adb294",
+      "copy_sha256": "fa135691db4e62184ebc30b2f69a29c342e0b5e4deaa5936f7e4d50811adb294",
+      "bytes": 670
+    },
+    {
+      "file": "support/g2b/evidence/n2-2/n2-recover-refusal.json",
+      "source": "/private/tmp/peri-g2b-evidence/n2-2/n2-recover-refusal.json",
+      "sha256": "07c749ea29ae72e1640b11cbc830d1bc3c2b42643f5c406e1eabb333c5921f37",
+      "source_sha256_after_copy": "07c749ea29ae72e1640b11cbc830d1bc3c2b42643f5c406e1eabb333c5921f37",
+      "copy_sha256": "07c749ea29ae72e1640b11cbc830d1bc3c2b42643f5c406e1eabb333c5921f37",
+      "bytes": 2021
+    },
+    {
+      "file": "support/g2b/evidence/n2-3-driver.err",
+      "source": "/private/tmp/peri-g2b-evidence/n2-3-driver.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256_after_copy": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "support/g2b/evidence/n2-3-driver.json",
+      "source": "/private/tmp/peri-g2b-evidence/n2-3-driver.json",
+      "sha256": "424197ba5b29ba03e5d538db9fbd75b4431e8ac5a2949958791df00edea84838",
+      "source_sha256_after_copy": "424197ba5b29ba03e5d538db9fbd75b4431e8ac5a2949958791df00edea84838",
+      "copy_sha256": "424197ba5b29ba03e5d538db9fbd75b4431e8ac5a2949958791df00edea84838",
+      "bytes": 1682
+    },
+    {
+      "file": "support/g2b/evidence/n2-3/n2-before-platform.json",
+      "source": "/private/tmp/peri-g2b-evidence/n2-3/n2-before-platform.json",
+      "sha256": "ea7e9863a069e61b0538f68008148a409bc869e3a7491f1111f0d794c0f20be8",
+      "source_sha256_after_copy": "ea7e9863a069e61b0538f68008148a409bc869e3a7491f1111f0d794c0f20be8",
+      "copy_sha256": "ea7e9863a069e61b0538f68008148a409bc869e3a7491f1111f0d794c0f20be8",
+      "bytes": 204
+    },
+    {
+      "file": "support/g2b/evidence/n2-3/n2-before-recover.json",
+      "source": "/private/tmp/peri-g2b-evidence/n2-3/n2-before-recover.json",
+      "sha256": "7324ea9d53ed518de4225f1babd7a4ccce16ee42cf54ee75d1f1039d83691974",
+      "source_sha256_after_copy": "7324ea9d53ed518de4225f1babd7a4ccce16ee42cf54ee75d1f1039d83691974",
+      "copy_sha256": "7324ea9d53ed518de4225f1babd7a4ccce16ee42cf54ee75d1f1039d83691974",
+      "bytes": 567
+    },
+    {
+      "file": "support/g2b/evidence/n2-3/n2-recover-refusal.json",
+      "source": "/private/tmp/peri-g2b-evidence/n2-3/n2-recover-refusal.json",
+      "sha256": "e9f94de4a8582be687ab64e8bb7ff03e6d252a8363fe4719b0416e467bcd46ef",
+      "source_sha256_after_copy": "e9f94de4a8582be687ab64e8bb7ff03e6d252a8363fe4719b0416e467bcd46ef",
+      "copy_sha256": "e9f94de4a8582be687ab64e8bb7ff03e6d252a8363fe4719b0416e467bcd46ef",
+      "bytes": 1821
+    },
+    {
+      "file": "support/g2b/evidence/n4-1-driver.err",
+      "source": "/private/tmp/peri-g2b-evidence/n4-1-driver.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256_after_copy": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "support/g2b/evidence/n4-1-driver.json",
+      "source": "/private/tmp/peri-g2b-evidence/n4-1-driver.json",
+      "sha256": "4dbaace99ce325dccd019018dc79d0469129048a81845bfd7c204c7f0330bac0",
+      "source_sha256_after_copy": "4dbaace99ce325dccd019018dc79d0469129048a81845bfd7c204c7f0330bac0",
+      "copy_sha256": "4dbaace99ce325dccd019018dc79d0469129048a81845bfd7c204c7f0330bac0",
+      "bytes": 4001
+    },
+    {
+      "file": "support/g2b/evidence/n4-1/n4-result.json",
+      "source": "/private/tmp/peri-g2b-evidence/n4-1/n4-result.json",
+      "sha256": "39ce44b82c3ed602dc73f0be3fdb378d5c619bcbd9b704c97457bdd9dbf8346a",
+      "source_sha256_after_copy": "39ce44b82c3ed602dc73f0be3fdb378d5c619bcbd9b704c97457bdd9dbf8346a",
+      "copy_sha256": "39ce44b82c3ed602dc73f0be3fdb378d5c619bcbd9b704c97457bdd9dbf8346a",
+      "bytes": 9335
+    },
+    {
+      "file": "support/g2b/evidence/n4-1/platform-before.json",
+      "source": "/private/tmp/peri-g2b-evidence/n4-1/platform-before.json",
+      "sha256": "79e317143d26f13de08e8eb9c422f603024a78e466c7467d5dafbca8da795466",
+      "source_sha256_after_copy": "79e317143d26f13de08e8eb9c422f603024a78e466c7467d5dafbca8da795466",
+      "copy_sha256": "79e317143d26f13de08e8eb9c422f603024a78e466c7467d5dafbca8da795466",
+      "bytes": 1172
+    },
+    {
+      "file": "support/g2b/evidence/n4-1/setup-crash.json",
+      "source": "/private/tmp/peri-g2b-evidence/n4-1/setup-crash.json",
+      "sha256": "186a2eff11f7725036d32944179825eb78e37fd918ddd05368ca7c4edf1a412e",
+      "source_sha256_after_copy": "186a2eff11f7725036d32944179825eb78e37fd918ddd05368ca7c4edf1a412e",
+      "copy_sha256": "186a2eff11f7725036d32944179825eb78e37fd918ddd05368ca7c4edf1a412e",
+      "bytes": 1395
+    },
+    {
+      "file": "support/g2b/evidence/n4-2-driver.err",
+      "source": "/private/tmp/peri-g2b-evidence/n4-2-driver.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256_after_copy": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "support/g2b/evidence/n4-2-driver.json",
+      "source": "/private/tmp/peri-g2b-evidence/n4-2-driver.json",
+      "sha256": "a13c75df99b0392cb3aef80b6f9e2455f9860220d637e3a9daeed7029edbaeaf",
+      "source_sha256_after_copy": "a13c75df99b0392cb3aef80b6f9e2455f9860220d637e3a9daeed7029edbaeaf",
+      "copy_sha256": "a13c75df99b0392cb3aef80b6f9e2455f9860220d637e3a9daeed7029edbaeaf",
+      "bytes": 4001
+    },
+    {
+      "file": "support/g2b/evidence/n4-2/n4-result.json",
+      "source": "/private/tmp/peri-g2b-evidence/n4-2/n4-result.json",
+      "sha256": "c74b1c5324182318a9e530abfa59c6fa4c34d260965139e3fc881d2ce89d2e0a",
+      "source_sha256_after_copy": "c74b1c5324182318a9e530abfa59c6fa4c34d260965139e3fc881d2ce89d2e0a",
+      "copy_sha256": "c74b1c5324182318a9e530abfa59c6fa4c34d260965139e3fc881d2ce89d2e0a",
+      "bytes": 9335
+    },
+    {
+      "file": "support/g2b/evidence/n4-2/platform-before.json",
+      "source": "/private/tmp/peri-g2b-evidence/n4-2/platform-before.json",
+      "sha256": "78241816b6518871e93f685434158cbc3cae45f90a6c4f4bf54b18109645ca44",
+      "source_sha256_after_copy": "78241816b6518871e93f685434158cbc3cae45f90a6c4f4bf54b18109645ca44",
+      "copy_sha256": "78241816b6518871e93f685434158cbc3cae45f90a6c4f4bf54b18109645ca44",
+      "bytes": 1172
+    },
+    {
+      "file": "support/g2b/evidence/n4-2/setup-crash.json",
+      "source": "/private/tmp/peri-g2b-evidence/n4-2/setup-crash.json",
+      "sha256": "e40bc09b18291f1b8cf7dc9ef85ed66cf1f7576209ee6c9de874b48dc6e68331",
+      "source_sha256_after_copy": "e40bc09b18291f1b8cf7dc9ef85ed66cf1f7576209ee6c9de874b48dc6e68331",
+      "copy_sha256": "e40bc09b18291f1b8cf7dc9ef85ed66cf1f7576209ee6c9de874b48dc6e68331",
+      "bytes": 1395
+    },
+    {
+      "file": "support/g2b/evidence/n4-3-driver.err",
+      "source": "/private/tmp/peri-g2b-evidence/n4-3-driver.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256_after_copy": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "support/g2b/evidence/n4-3-driver.json",
+      "source": "/private/tmp/peri-g2b-evidence/n4-3-driver.json",
+      "sha256": "d978cbd6f1829fa8bdbe1f24d8a9362f82b0b30dc79cd010d6eb0b7255409af5",
+      "source_sha256_after_copy": "d978cbd6f1829fa8bdbe1f24d8a9362f82b0b30dc79cd010d6eb0b7255409af5",
+      "copy_sha256": "d978cbd6f1829fa8bdbe1f24d8a9362f82b0b30dc79cd010d6eb0b7255409af5",
+      "bytes": 4001
+    },
+    {
+      "file": "support/g2b/evidence/n4-3/n4-result.json",
+      "source": "/private/tmp/peri-g2b-evidence/n4-3/n4-result.json",
+      "sha256": "318bac491e13bd22c09e72087a3123026a8bcb72521049e3ee0bb208020b16d0",
+      "source_sha256_after_copy": "318bac491e13bd22c09e72087a3123026a8bcb72521049e3ee0bb208020b16d0",
+      "copy_sha256": "318bac491e13bd22c09e72087a3123026a8bcb72521049e3ee0bb208020b16d0",
+      "bytes": 9335
+    },
+    {
+      "file": "support/g2b/evidence/n4-3/platform-before.json",
+      "source": "/private/tmp/peri-g2b-evidence/n4-3/platform-before.json",
+      "sha256": "b992c81d00bcda44879052889fb33986f4eb4f56925c026d0c494389c321944a",
+      "source_sha256_after_copy": "b992c81d00bcda44879052889fb33986f4eb4f56925c026d0c494389c321944a",
+      "copy_sha256": "b992c81d00bcda44879052889fb33986f4eb4f56925c026d0c494389c321944a",
+      "bytes": 1172
+    },
+    {
+      "file": "support/g2b/evidence/n4-3/setup-crash.json",
+      "source": "/private/tmp/peri-g2b-evidence/n4-3/setup-crash.json",
+      "sha256": "afeece2c145459e25ef32f10dd7dd76651a27e7bdb7a8fc4ee34638204cc4969",
+      "source_sha256_after_copy": "afeece2c145459e25ef32f10dd7dd76651a27e7bdb7a8fc4ee34638204cc4969",
+      "copy_sha256": "afeece2c145459e25ef32f10dd7dd76651a27e7bdb7a8fc4ee34638204cc4969",
+      "bytes": 1395
+    },
+    {
+      "file": "support/g2b/evidence/n5-1/n5-assertions.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-1/n5-assertions.json",
+      "sha256": "62dd2065706f0d4f3abbb736f29490155043834a772184507a3938c06eed1914",
+      "source_sha256_after_copy": "62dd2065706f0d4f3abbb736f29490155043834a772184507a3938c06eed1914",
+      "copy_sha256": "62dd2065706f0d4f3abbb736f29490155043834a772184507a3938c06eed1914",
+      "bytes": 2130
+    },
+    {
+      "file": "support/g2b/evidence/n5-1/n5-attempt1.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-1/n5-attempt1.json",
+      "sha256": "a3e4ca9ec578c77b59596a309d2528891616582c8bf82fc8af041c9ab8dd5c78",
+      "source_sha256_after_copy": "a3e4ca9ec578c77b59596a309d2528891616582c8bf82fc8af041c9ab8dd5c78",
+      "copy_sha256": "a3e4ca9ec578c77b59596a309d2528891616582c8bf82fc8af041c9ab8dd5c78",
+      "bytes": 2517
+    },
+    {
+      "file": "support/g2b/evidence/n5-1/n5-attempt2.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-1/n5-attempt2.json",
+      "sha256": "8c9a020147eee7499fa6db53af64bf8b2ba5414d7bc1e047ecc0121a1cd972bf",
+      "source_sha256_after_copy": "8c9a020147eee7499fa6db53af64bf8b2ba5414d7bc1e047ecc0121a1cd972bf",
+      "copy_sha256": "8c9a020147eee7499fa6db53af64bf8b2ba5414d7bc1e047ecc0121a1cd972bf",
+      "bytes": 6494
+    },
+    {
+      "file": "support/g2b/evidence/n5-1/platform-before.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-1/platform-before.json",
+      "sha256": "ab2eb8cef1692c03c9016c3f74d42521439cf4f16374da6d9592bc23adf4862e",
+      "source_sha256_after_copy": "ab2eb8cef1692c03c9016c3f74d42521439cf4f16374da6d9592bc23adf4862e",
+      "copy_sha256": "ab2eb8cef1692c03c9016c3f74d42521439cf4f16374da6d9592bc23adf4862e",
+      "bytes": 1172
+    },
+    {
+      "file": "support/g2b/evidence/n5-1/setup-crash.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-1/setup-crash.json",
+      "sha256": "99e670af5b38b717ae2cd3cd3798fb4c2d8b1f1bbaafd5dee0d3cd741073ac00",
+      "source_sha256_after_copy": "99e670af5b38b717ae2cd3cd3798fb4c2d8b1f1bbaafd5dee0d3cd741073ac00",
+      "copy_sha256": "99e670af5b38b717ae2cd3cd3798fb4c2d8b1f1bbaafd5dee0d3cd741073ac00",
+      "bytes": 1395
+    },
+    {
+      "file": "support/g2b/evidence/n5-2/n5-assertions.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-2/n5-assertions.json",
+      "sha256": "16647349be37662e22d1cd1e898fa86d17494bf622b2ca1730936bdaf7302d71",
+      "source_sha256_after_copy": "16647349be37662e22d1cd1e898fa86d17494bf622b2ca1730936bdaf7302d71",
+      "copy_sha256": "16647349be37662e22d1cd1e898fa86d17494bf622b2ca1730936bdaf7302d71",
+      "bytes": 2130
+    },
+    {
+      "file": "support/g2b/evidence/n5-2/n5-attempt1.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-2/n5-attempt1.json",
+      "sha256": "fbef17c314a7178e459f8f1380d0821958d6689accef5a9efdc76f5ed0b8c06d",
+      "source_sha256_after_copy": "fbef17c314a7178e459f8f1380d0821958d6689accef5a9efdc76f5ed0b8c06d",
+      "copy_sha256": "fbef17c314a7178e459f8f1380d0821958d6689accef5a9efdc76f5ed0b8c06d",
+      "bytes": 2517
+    },
+    {
+      "file": "support/g2b/evidence/n5-2/n5-attempt2.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-2/n5-attempt2.json",
+      "sha256": "6ce369405d6426f2d6e33a7a97f4e1bc3a3a9a28b5ffdcf2de9282fadd625eac",
+      "source_sha256_after_copy": "6ce369405d6426f2d6e33a7a97f4e1bc3a3a9a28b5ffdcf2de9282fadd625eac",
+      "copy_sha256": "6ce369405d6426f2d6e33a7a97f4e1bc3a3a9a28b5ffdcf2de9282fadd625eac",
+      "bytes": 6494
+    },
+    {
+      "file": "support/g2b/evidence/n5-2/platform-before.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-2/platform-before.json",
+      "sha256": "5e230d40338265364c9911dc7dc18044ef9f92614861e9710bcbd76791cdc896",
+      "source_sha256_after_copy": "5e230d40338265364c9911dc7dc18044ef9f92614861e9710bcbd76791cdc896",
+      "copy_sha256": "5e230d40338265364c9911dc7dc18044ef9f92614861e9710bcbd76791cdc896",
+      "bytes": 1172
+    },
+    {
+      "file": "support/g2b/evidence/n5-2/setup-crash.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-2/setup-crash.json",
+      "sha256": "eac62d4cc63aa502e35530cf2f9b67db43bed21a143bc82f3c06b5511051c3f9",
+      "source_sha256_after_copy": "eac62d4cc63aa502e35530cf2f9b67db43bed21a143bc82f3c06b5511051c3f9",
+      "copy_sha256": "eac62d4cc63aa502e35530cf2f9b67db43bed21a143bc82f3c06b5511051c3f9",
+      "bytes": 1395
+    },
+    {
+      "file": "support/g2b/evidence/n5-3-driver.err",
+      "source": "/private/tmp/peri-g2b-evidence/n5-3-driver.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256_after_copy": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "support/g2b/evidence/n5-3-driver.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-3-driver.json",
+      "sha256": "61dc69e56cb0b2e5c8de1eb2bfcc7ffb3e19b9801015d5a4535852d75925e64d",
+      "source_sha256_after_copy": "61dc69e56cb0b2e5c8de1eb2bfcc7ffb3e19b9801015d5a4535852d75925e64d",
+      "copy_sha256": "61dc69e56cb0b2e5c8de1eb2bfcc7ffb3e19b9801015d5a4535852d75925e64d",
+      "bytes": 4001
+    },
+    {
+      "file": "support/g2b/evidence/n5-3/n5-assertions.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-3/n5-assertions.json",
+      "sha256": "2b9498f89e72b445ecbc6bcb9415bb838980da8a6829a116eb1fadaf4cf604a9",
+      "source_sha256_after_copy": "2b9498f89e72b445ecbc6bcb9415bb838980da8a6829a116eb1fadaf4cf604a9",
+      "copy_sha256": "2b9498f89e72b445ecbc6bcb9415bb838980da8a6829a116eb1fadaf4cf604a9",
+      "bytes": 2130
+    },
+    {
+      "file": "support/g2b/evidence/n5-3/n5-attempt1.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-3/n5-attempt1.json",
+      "sha256": "4b13a5a74b01b9625a9206af9225c526b33624bac76d87d98607159214c58cf2",
+      "source_sha256_after_copy": "4b13a5a74b01b9625a9206af9225c526b33624bac76d87d98607159214c58cf2",
+      "copy_sha256": "4b13a5a74b01b9625a9206af9225c526b33624bac76d87d98607159214c58cf2",
+      "bytes": 2517
+    },
+    {
+      "file": "support/g2b/evidence/n5-3/n5-attempt2.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-3/n5-attempt2.json",
+      "sha256": "a7220a02a3d086a43ec742ffeebc123e6adaa81beb13cbab2b3e364c484bbc2d",
+      "source_sha256_after_copy": "a7220a02a3d086a43ec742ffeebc123e6adaa81beb13cbab2b3e364c484bbc2d",
+      "copy_sha256": "a7220a02a3d086a43ec742ffeebc123e6adaa81beb13cbab2b3e364c484bbc2d",
+      "bytes": 6494
+    },
+    {
+      "file": "support/g2b/evidence/n5-3/platform-before.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-3/platform-before.json",
+      "sha256": "9753a35ddcffeca86c61cbecc22944bbef32e91d6a286cdd9b20bddabd25d1e0",
+      "source_sha256_after_copy": "9753a35ddcffeca86c61cbecc22944bbef32e91d6a286cdd9b20bddabd25d1e0",
+      "copy_sha256": "9753a35ddcffeca86c61cbecc22944bbef32e91d6a286cdd9b20bddabd25d1e0",
+      "bytes": 1172
+    },
+    {
+      "file": "support/g2b/evidence/n5-3/setup-crash.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-3/setup-crash.json",
+      "sha256": "2b56e28f627f1e74f48497f767bc5e343723e8f869e0ee23d7a99e462282cd27",
+      "source_sha256_after_copy": "2b56e28f627f1e74f48497f767bc5e343723e8f869e0ee23d7a99e462282cd27",
+      "copy_sha256": "2b56e28f627f1e74f48497f767bc5e343723e8f869e0ee23d7a99e462282cd27",
+      "bytes": 1395
+    },
+    {
+      "file": "support/g2b/evidence/n5-negative/n5-negative.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-negative/n5-negative.json",
+      "sha256": "ab126838db0c3c21a60495d3c380fa74ff0f7485ddbb68f01983155b9f90c62e",
+      "source_sha256_after_copy": "ab126838db0c3c21a60495d3c380fa74ff0f7485ddbb68f01983155b9f90c62e",
+      "copy_sha256": "ab126838db0c3c21a60495d3c380fa74ff0f7485ddbb68f01983155b9f90c62e",
+      "bytes": 1287
+    },
+    {
+      "file": "support/g2b/evidence/n5-negative/platform-before.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-negative/platform-before.json",
+      "sha256": "e808aa588d97a26bbf934e8a7739ad54ad82c7c46ab8baf8964495f3cd88ae93",
+      "source_sha256_after_copy": "e808aa588d97a26bbf934e8a7739ad54ad82c7c46ab8baf8964495f3cd88ae93",
+      "copy_sha256": "e808aa588d97a26bbf934e8a7739ad54ad82c7c46ab8baf8964495f3cd88ae93",
+      "bytes": 1172
+    },
+    {
+      "file": "support/g2b/evidence/n5-negative/setup-crash.json",
+      "source": "/private/tmp/peri-g2b-evidence/n5-negative/setup-crash.json",
+      "sha256": "f38a11b11baba5ad5e7728071c15276dc1d430003596734bca7bb5b7b2cc79b8",
+      "source_sha256_after_copy": "f38a11b11baba5ad5e7728071c15276dc1d430003596734bca7bb5b7b2cc79b8",
+      "copy_sha256": "f38a11b11baba5ad5e7728071c15276dc1d430003596734bca7bb5b7b2cc79b8",
+      "bytes": 1416
+    },
+    {
+      "file": "support/g2b/scripts/driver.py",
+      "source": "/private/tmp/peri-g2b/driver.py",
+      "sha256": "ffb0fe0d882514da34bc84e8ec152571e6ffed0518e12d7833e2a8ac96c16bf9",
+      "source_sha256_after_copy": "ffb0fe0d882514da34bc84e8ec152571e6ffed0518e12d7833e2a8ac96c16bf9",
+      "copy_sha256": "ffb0fe0d882514da34bc84e8ec152571e6ffed0518e12d7833e2a8ac96c16bf9",
+      "bytes": 40246
+    },
+    {
+      "file": "support/g2b/scripts/negative-post-facts.py",
+      "source": "/private/tmp/peri-g2b/negative-post-facts.py",
+      "sha256": "288f80c42639d22d077826c4b678ee4f5bd28bd6a88fc1a551d35dd6341fff6f",
+      "source_sha256_after_copy": "288f80c42639d22d077826c4b678ee4f5bd28bd6a88fc1a551d35dd6341fff6f",
+      "copy_sha256": "288f80c42639d22d077826c4b678ee4f5bd28bd6a88fc1a551d35dd6341fff6f",
+      "bytes": 3352
+    },
+    {
+      "file": "support/g2b/scripts/race-cas.py",
+      "source": "/private/tmp/peri-g2b/race-cas.py",
+      "sha256": "268840abdd983c2f0d94fed380ab686ed299a0f60175f0e39eee5b32bf5b3434",
+      "source_sha256_after_copy": "268840abdd983c2f0d94fed380ab686ed299a0f60175f0e39eee5b32bf5b3434",
+      "copy_sha256": "268840abdd983c2f0d94fed380ab686ed299a0f60175f0e39eee5b32bf5b3434",
+      "bytes": 3825
+    }
+  ],
+  "copied_files": 169,
+  "copied_bytes": 1084357,
+  "redactions": [],
+  "redaction_total": 0,
+  "scan": {
+    "scanned_files": 169,
+    "patterns": [
+      "Bearer authorization header (case-insensitive)",
+      "api_key / access_key / secret / password / passwd / credential / worker_token / token assignments",
+      "JWT (eyJ...)",
+      "PEM private key blocks",
+      "AWS / GitHub / Slack / OpenAI key prefixes"
+    ],
+    "hits": 0,
+    "notes": "对 e2 内全部副本逐行扫描，0 命中。报告的 “worker token”/“真实 worker 凭据” 仅为文字描述，无值。未读取 /private/tmp/peri-r75/、任何 connection.json、*.pem 或私钥。"
+  },
+  "skipped_for_redaction": [
+    {
+      "source": "/private/tmp/peri-g2a-tools/dev-base.py",
+      "reason": "严格扫描命中 credential 处理代码"
+    },
+    {
+      "source": "/private/tmp/peri-g2a-tools/dev-runtime-base.test.py",
+      "reason": "测试夹具含合成凭据字面量"
+    },
+    {
+      "source": "/private/tmp/peri-g2a-tools/dev-pack-format.test.base.py",
+      "reason": "测试夹具含合成 API key 字面量"
+    },
+    {
+      "source": "/private/tmp/peri-g2a-tools/dev-writer-profile.test.base.py",
+      "reason": "测试夹具含合成 S3 凭据字面量"
+    },
+    {
+      "source": "/private/tmp/peri-g2b-evidence/n12-1/probe-workers.json",
+      "reason": "疑似 worker 凭据文件，未读取"
+    },
+    {
+      "source": "/private/tmp/peri-g2b-evidence/n12-2/probe-workers.json",
+      "reason": "疑似 worker 凭据文件，未读取"
+    },
+    {
+      "source": "/private/tmp/peri-g2b-cas-race/workers.json",
+      "reason": "疑似 worker 凭据文件，未读取"
+    }
+  ],
+  "not_copied": [
+    {
+      "source": "/private/tmp/peri-g2a-bin/peri-platform",
+      "reason": "超限",
+      "detail": "15,611,938 bytes > 256 KiB；可执行二进制"
+    },
+    {
+      "source": "/private/tmp/peri-g2b-bin/peri-platform",
+      "reason": "超限",
+      "detail": "15,611,938 bytes > 256 KiB；可执行二进制"
+    },
+    {
+      "source": "/private/tmp/peri-g2b-bin/peri-loom-v1",
+      "reason": "超限",
+      "detail": "101,369,376 bytes > 256 KiB；可执行二进制"
+    },
+    {
+      "source": "prototypes/v1/target/debug/peri-loom-v1",
+      "reason": "超限",
+      "detail": "报告引用的仓库内构建产物（约 100 MB），且不在允许的 /private/tmp/peri-g2a-* / peri-g2b-* 范围内"
+    },
+    {
+      "source": "/private/tmp/peri-g2a-tools/dev-base.py",
+      "reason": "无法脱敏",
+      "detail": "父提交 dev.py 只读对照；严格关键词扫描命中 credential 处理代码，未确证无凭据，未复制"
+    },
+    {
+      "source": "/private/tmp/peri-g2a-tools/dev-runtime-base.test.py",
+      "reason": "无法脱敏",
+      "detail": "测试夹具含合成凭据字面量，未复制"
+    },
+    {
+      "source": "/private/tmp/peri-g2a-tools/dev-pack-format.test.base.py",
+      "reason": "无法脱敏",
+      "detail": "测试夹具含合成 API key 字面量，未复制"
+    },
+    {
+      "source": "/private/tmp/peri-g2a-tools/dev-writer-profile.test.base.py",
+      "reason": "无法脱敏",
+      "detail": "测试夹具含合成 S3 凭据字面量，未复制"
+    },
+    {
+      "source": "/private/tmp/peri-g2a-tools/dev-pack-format.base.py",
+      "reason": "文件不存在",
+      "detail": "报告按此名引用；实际文件为 dev-pack-format.test.base.py（已列入无法脱敏）"
+    },
+    {
+      "source": "/private/tmp/peri-g2a-tools/dev-writer-profile.base.py",
+      "reason": "文件不存在",
+      "detail": "报告按此名引用；实际文件为 dev-writer-profile.test.base.py（已列入无法脱敏）"
+    },
+    {
+      "source": "/private/tmp/peri-g2a-n1-v0-driver.out",
+      "reason": "报告未显式引用"
+    },
+    {
+      "source": "/private/tmp/peri-g2a-n1-v0-driver.err",
+      "reason": "报告未显式引用"
+    },
+    {
+      "source": "/private/tmp/peri-g2a-scratch/",
+      "reason": "报告未显式引用",
+      "detail": "命令参数中的临时 scratch，非证据"
+    },
+    {
+      "source": "/private/tmp/peri-g2a-n1-{1..5}/, /private/tmp/peri-g2a-n6-{2,3,4}/, /private/tmp/peri-g2a-n1-v0/, /private/tmp/peri-g2a-n1-v1/, /private/tmp/peri-g2a-n6-1/",
+      "reason": "无法脱敏",
+      "detail": "运行目录含 connection.json、launch.json、keys/、authority-workers.json，任务禁止读取"
+    },
+    {
+      "source": "/private/tmp/peri-g2a-evidence/n1-{1..5}/{crash,ready,post-recovery}/, /private/tmp/peri-g2a-evidence/n1-v1/{crash,ready,post-recovery}/, /private/tmp/peri-g2a-evidence/n6-{1..4}/{crash,recovery1-ready,post-recovery1,recovery2-ready,post-attempt2}/",
+      "reason": "超限",
+      "detail": "快照目录含二进制后端对象与完整平台状态，合计约 11.4 MB，超出 e2 2 MiB 预算"
+    },
+    {
+      "source": "/private/tmp/peri-g2b-runs/",
+      "reason": "无法脱敏",
+      "detail": "运行目录含 connection.json、launch.json、keys/、authority-workers.json，任务禁止读取"
+    },
+    {
+      "source": "/private/tmp/peri-g2b-evidence/n12-{1,2}/probe-workers.json",
+      "reason": "无法脱敏",
+      "detail": "84 bytes、mode 600，疑似 worker 凭据文件；未读取"
+    },
+    {
+      "source": "/private/tmp/peri-g2b-cas-race/workers.json",
+      "reason": "无法脱敏",
+      "detail": "84 bytes、mode 600，疑似 worker 凭据文件；未读取"
+    },
+    {
+      "source": "/private/tmp/peri-g2b-evidence/pilot/",
+      "reason": "报告未显式引用"
+    },
+    {
+      "source": "/private/tmp/peri-g2b-copies/n12-{1,2}/{backend,authority}/",
+      "reason": "超限",
+      "detail": "二进制后端对象与权威状态目录"
+    },
+    {
+      "source": "/private/tmp/peri-g2a-tools/__pycache__/, /private/tmp/peri-g2b/__pycache__/",
+      "reason": "报告未显式引用"
+    },
+    {
+      "source": "/private/tmp/peri-r75/",
+      "reason": "禁止读取",
+      "detail": "任务明确禁止读取/复制"
+    },
+    {
+      "source": "**/connection.json",
+      "reason": "禁止读取",
+      "detail": "任务明确禁止读取/复制"
+    },
+    {
+      "source": "**/launch.json",
+      "reason": "禁止读取",
+      "detail": "任务明确禁止读取/复制"
+    },
+    {
+      "source": "**/*.pem, **/keys/**",
+      "reason": "禁止读取",
+      "detail": "任务明确禁止读取/复制"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "marker": {
+    "bytes": "dirty\n",
+    "present": true,
+    "sha256": "abe9c2071f1d073a4d40678af6637e240a01cc64637e0862ea1c441e0032910e"
+  },
+  "seal": {
+    "clean": false,
+    "etag": "de3e559117d4ec0dd6994fe450ccfb7bf730500f6a666bf4562ad7dbe811fdd8",
+    "matches": 1,
+    "name": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+    "owner": "2aefbcbaabe438e28edfed2d6f32b389d76e97335c5f4132f2ed2a36b3118831",
+    "path": "/private/tmp/peri-g2b-runs/n12-1/backend/c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+    "payload_sha256": "0f0745e56d598df83b9b09161377ffe61c4bec5abd93c1e3ee993b8484f29b2e",
+    "record": {
+      "clean": false,
+      "owner": "2aefbcbaabe438e28edfed2d6f32b389d76e97335c5f4132f2ed2a36b3118831",
+      "version": 1
+    },
+    "sha256": "67a5f691ffbfc1f6c72d16b692086fb8d9cad4782d2fe4bdcb5a084c304835d6"
+  }
+}

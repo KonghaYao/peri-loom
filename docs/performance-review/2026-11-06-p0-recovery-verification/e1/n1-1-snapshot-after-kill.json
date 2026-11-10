@@ -1,0 +1,100 @@
+{
+  "attempts": [],
+  "authority_lock": {
+    "bytes": "dirty\n",
+    "present": true,
+    "sha256": "abe9c2071f1d073a4d40678af6637e240a01cc64637e0862ea1c441e0032910e"
+  },
+  "records": {
+    "launcher-startup-attempt.json": {
+      "present": true,
+      "sha256": "e05a3c84809c38cc13ce0394c78a16095ae0e62306208f80fde33268fd2142c8"
+    },
+    "launcher-startup-attempt.pre-recovery.json": {
+      "present": false,
+      "sha256": null
+    },
+    "launcher-stop.json": {
+      "present": true,
+      "sha256": "f831dea233d42d49c6c3d7a9e3442124f1647b689bb50bd6eb73b9341f857619"
+    },
+    "launcher-stop.pre-recovery.json": {
+      "present": false,
+      "sha256": null
+    },
+    "launcher-terminal.json": {
+      "present": false,
+      "sha256": null
+    }
+  },
+  "run_dir": "/private/tmp/peri-w1e1-n1-1",
+  "seal_objects": [
+    {
+      "checksum": "0270238a814405630855c9a2a42fe15afe0bb517ee3639c6d5a1e5de174c5e4f",
+      "etag": "2abef7da21d7e6102f367909ece6d93630814bf4eac78b6885b1fedb33ecd7da",
+      "file": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+      "file_sha256": "710f6d1aece3d41f022d79c5c286dc44ed925ceae6dadaf15cf8efc4a1bce55f"
+    }
+  ],
+  "startup_attempt": {
+    "created_at": "2026-11-06T10:53:23.796153+00:00",
+    "generation": "19068e9e76195151a0a60b5b3a2a6d86c843eb60a97f368fc793cce19ee02c7e",
+    "kind": "launcher_startup_attempt",
+    "pids": {
+      "authority": 77799,
+      "platform": 77806,
+      "worker-a": 77809,
+      "worker-b": 77810
+    },
+    "ready": true,
+    "recovery_attempt": null,
+    "services_started": [
+      "authority",
+      "platform",
+      "worker-a",
+      "worker-b"
+    ],
+    "starting": null,
+    "version": 1
+  },
+  "stop_record": {
+    "outcome": "unclean",
+    "reason": "authority exited without a clean proof",
+    "stages": [
+      {
+        "ack": true,
+        "argv_sha256": "4060fcd47895198713af802783f20715de058b9eab80ff1637341eab0cd77542",
+        "exit_code": 0,
+        "joined": true,
+        "name": "platform",
+        "pid": 77806
+      },
+      {
+        "ack": true,
+        "argv_sha256": "75d65a3142ba723917146a49a1423abd07ebd3c0fb84891161d415c735d79b20",
+        "exit_code": 0,
+        "joined": true,
+        "name": "worker-a",
+        "pid": 77809
+      },
+      {
+        "ack": true,
+        "argv_sha256": "7989db4213a3e0eed3db1844f71413d6fbefaefe10d369211ce74959a19a3293",
+        "exit_code": 0,
+        "joined": true,
+        "name": "worker-b",
+        "pid": 77810
+      },
+      {
+        "ack": false,
+        "argv_sha256": "be0d8a5bae107d77f65984ad9d344a10c1fa7d04252c0ed9989d8755aeb78feb",
+        "exit_code": -9,
+        "joined": true,
+        "name": "authority",
+        "pid": 77799
+      }
+    ],
+    "unresolved_operations": "not_verified"
+  },
+  "terminal_record": null
+}

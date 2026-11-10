@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "kind": "storage_verification",
+  "backend": "local",
+  "root": {
+    "revision": 18,
+    "incarnation": "4fdd437e9af7891748831e6a85c3d69f7f5050d42d5ac1c5e9b24f4f0d1d5a74",
+    "checksum": "abc2dbf349a2a2895f120c1e2cdf72a16e129ec1e02090235a4bbf08b5ac482d"
+  },
+  "seal": {
+    "present": true,
+    "clean": false,
+    "owner": "61dffcc46eb36815e715ee6773f9fbfb7ce1607a9ac793564d35cd8974a38dcb",
+    "etag": "2989292acc00efb6841d504a037bf514610048a950533ebda42ac19173c174ad",
+    "sha256": "eabef3acea2ac57c49e21c58685c4c18bcf9de6ab77d807a8e6f277622bb5ca5"
+  },
+  "manifest": {
+    "generation": 1,
+    "checksum": "031a9150ebdd6a57f3133a8e66428740d07ba1528d779726a701965625ce2318",
+    "logical_db_size": 4096,
+    "page_count": 1,
+    "segments": {
+      "0": "d22e7f038b731e1d994c324be2c0e3dc466d5c7a086d64a10a2d642dfeeb695c"
+    }
+  },
+  "wal": {
+    "index_checksum": "acb42dec5a37e88ac7d959d4dd8984b58911cfb6674fa85e9314ae5c9a442a66",
+    "commit_lsn": 4,
+    "frame_count": 4,
+    "chunks": 4,
+    "receipts_verified": true
+  },
+  "counts": {
+    "objects_verified": 18,
+    "blobs_verified": 0
+  },
+  "storage_digest": "c9e7bc4fcf94834556f3b1cef186586af6ff9d7d65308a85305739f7ae9b5f55",
+  "failure": null
+}

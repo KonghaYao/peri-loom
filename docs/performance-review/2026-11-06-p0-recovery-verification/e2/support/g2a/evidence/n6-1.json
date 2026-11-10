@@ -1,0 +1,12 @@
+{
+  "error": {
+    "message": "collect_n6_checks.<locals>.record() missing 1 required positional argument: 'detail'",
+    "type": "TypeError"
+  },
+  "fatal": {
+    "message": "collect_n6_checks.<locals>.record() missing 1 required positional argument: 'detail'",
+    "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/peri-g2a-tools/g2a_driver.py\", line 898, in main\n    observations = observe_n1(arguments) if arguments.mode == \"n1\" else observe_n6(arguments)\n                                                                        ~~~~~~~~~~^^^^^^^^^^^\n  File \"/private/tmp/peri-g2a-tools/g2a_driver.py\", line 741, in observe_n6\n    observations[\"checks\"] = collect_n6_checks(observations)\n                             ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/private/tmp/peri-g2a-tools/g2a_driver.py\", line 817, in collect_n6_checks\n    record(\"attempt2.exists\", bool(attempt2))\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: collect_n6_checks.<locals>.record() missing 1 required positional argument: 'detail'\n",
+    "type": "TypeError"
+  },
+  "mode": "n6"
+}

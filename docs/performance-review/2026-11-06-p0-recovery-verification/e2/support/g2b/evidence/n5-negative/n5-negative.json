@@ -1,0 +1,27 @@
+{
+  "attempt_phase": "failed",
+  "attempt_result": {
+    "error": "authority did not become ready; inspect private logs; launcher cleanup failed: authority exited without a clean proof",
+    "outcome": "failed"
+  },
+  "has_post_seal": false,
+  "launcher_exit": 1,
+  "post": null,
+  "seal_at_kill": {
+    "clean": false,
+    "etag": "09d05e071f8e26745d3e4cd62ca9ad5a0d269abf11109d7628cc7df3b861db74",
+    "matches": 1,
+    "name": "c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+    "owner": "b6788c12149cd945fe0c0fc41adb051b3717bdae8733b13370b712d349d102bc",
+    "path": "/private/tmp/peri-g2b-runs/n5-negative/backend/c3d5c072ed1f43c5ec9fd9ff7d31af57c275b1ce0fcf7c706bf214f9b8e9b4b2.obj",
+    "payload_sha256": "29c80bf7f88eb639826e736e47346f4a9d832b0f4c87dc99e351a5a31e16afdb",
+    "record": {
+      "clean": false,
+      "owner": "b6788c12149cd945fe0c0fc41adb051b3717bdae8733b13370b712d349d102bc",
+      "version": 1
+    },
+    "sha256": "fea786886e166224149cf367d84d09b1229203b33b5ca91cdc841112317b25f8"
+  },
+  "stderr_tail": "project stopped: authority did not become ready; inspect private logs; launcher cleanup failed: authority exited without a clean proof\n",
+  "tampered_object": "06ce66f18654a0211f5cb52b7cd905e97b72fd344095227c3df38918c5a68258.obj"
+}

@@ -1,0 +1,148 @@
+{
+  "attempts_during_restart": [
+    "attempt-0001",
+    "attempt-0002"
+  ],
+  "marker": {
+    "bytes": "clean\n",
+    "present": true,
+    "sha256": "2e22da2ab13713309ac75219e525b8e06ed02f3f1963b8feef203fa25827f93d"
+  },
+  "planted_attempts": [
+    "attempt-0001",
+    "attempt-0002"
+  ],
+  "planted_unchanged": true,
+  "ready1": {
+    "address": "http://127.0.0.1:23316",
+    "connection_file": "/private/tmp/peri-g2b-runs/n11-5/connection.json",
+    "ready": true,
+    "service": "local-project",
+    "topology_file": "/private/tmp/peri-g2b-runs/n11-5/topology.json"
+  },
+  "ready2": {
+    "address": "http://127.0.0.1:23316",
+    "connection_file": "/private/tmp/peri-g2b-runs/n11-5/connection.json",
+    "ready": true,
+    "service": "local-project",
+    "topology_file": "/private/tmp/peri-g2b-runs/n11-5/topology.json"
+  },
+  "restart_failure_present": false,
+  "rows1": [
+    [
+      1,
+      "ack-before-crash"
+    ],
+    [
+      2,
+      "second-row"
+    ]
+  ],
+  "rows2": [
+    [
+      1,
+      "ack-before-crash"
+    ],
+    [
+      2,
+      "second-row"
+    ]
+  ],
+  "stop1": 0,
+  "stop2": 0,
+  "stop_after_restart": {
+    "deadline_ms": 2544308017,
+    "generation": "82e7dd7e4858eab90698ea8207156e4e542305342a5f19373212f7595d6047f0",
+    "outcome": "clean",
+    "reason": "terminal_proof_written",
+    "stages": [
+      {
+        "ack": true,
+        "argv_sha256": "3e2088b4ca2dd9626958cecaa5843b5c4bd2e95c6c4f6821212ca4d302e63072",
+        "authority_lock": "dirty",
+        "cap_ms": 15000,
+        "exit_code": 0,
+        "joined": true,
+        "name": "platform",
+        "pid": 91658,
+        "waited_ms": 46.619083266705275,
+        "waits": [
+          {
+            "operation": "join",
+            "timeout_ms": 14995.935832615942
+          }
+        ]
+      },
+      {
+        "ack": true,
+        "argv_sha256": "2f13dcbdab0ca956a9077157307b5595b8d91277df02cab7b581f646673465bd",
+        "authority_lock": "dirty",
+        "cap_ms": 13000,
+        "exit_code": 0,
+        "identity_sha256": "51107113998cdc6800a8adc4b3238bf5db703212e15988d3759297aaa0b2782c",
+        "joined": true,
+        "name": "worker-a",
+        "pid": 91659,
+        "waited_ms": 148.81737483665347,
+        "waits": [
+          {
+            "operation": "rpc",
+            "timeout_ms": 12991.064125206321
+          },
+          {
+            "operation": "join",
+            "timeout_ms": 12988.343874923885
+          }
+        ]
+      },
+      {
+        "ack": true,
+        "argv_sha256": "c40deb7ce4c63df90a2bb47715d5779d2f59556951eb02d0ce8954c93c22e27a",
+        "authority_lock": "dirty",
+        "cap_ms": 13000,
+        "exit_code": 0,
+        "identity_sha256": "decb506cec2f0d4ae887754da64651e1a70f3870a1cd4b64fe34444babc295bf",
+        "joined": true,
+        "name": "worker-b",
+        "pid": 91660,
+        "waited_ms": 112.2276671230793,
+        "waits": [
+          {
+            "operation": "rpc",
+            "timeout_ms": 12990.903375204653
+          },
+          {
+            "operation": "join",
+            "timeout_ms": 12985.761083196849
+          }
+        ]
+      },
+      {
+        "ack": true,
+        "argv_sha256": "f78e08bff422976556dc870ce43d041511748768cdbdec5efba2fbadf3cdfd84",
+        "authority_lock": "clean",
+        "cap_ms": 12000,
+        "exit_code": 0,
+        "joined": true,
+        "name": "authority",
+        "pid": 91657,
+        "waited_ms": 29.822416603565216,
+        "waits": [
+          {
+            "operation": "rpc",
+            "timeout_ms": 11999.00516634807
+          },
+          {
+            "operation": "join",
+            "timeout_ms": 11991.632583085448
+          }
+        ]
+      }
+    ],
+    "unresolved_operations": false,
+    "version": 1
+  },
+  "stop_record1": "ba9e2eda28b7f640a9d1d4887434d4a4d64059001607b2e1d350dc60413cdf75",
+  "terminal1": "49737080e7cc75e63b3fabed4e85f8049f9180e34db04a3527dd7d32708a73f3",
+  "terminal2": "bdd555cca47583a1fab3004a25bf8a83f18b21ff611ff0cf6fd09a13b9366590"
+}

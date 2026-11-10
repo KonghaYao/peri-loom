@@ -1,0 +1,1 @@
+{"launcher_pid": 77798, "processes": {"authority": {"pid": 77799}, "platform": {"pid": 77806}, "worker-a": {"pid": 77809}, "worker-b": {"pid": 77810}}, "gateway": "http://127.0.0.1:23000", "authority": "http://127.0.0.1:51082", "broker": "http://127.0.0.1:51083", "workers": {"worker-a": "http://127.0.0.1:51084", "worker-b": "http://127.0.0.1:51085"}}
