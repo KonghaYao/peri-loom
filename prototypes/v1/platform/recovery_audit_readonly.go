@@ -119,6 +119,9 @@ func inspectAuditReadOnly(path string) (readOnlyAudit, error) {
 // resolveAuditPath keeps the launcher layout (`run/platform` plus
 // `run/audit/events.json`) and a self-contained state directory both
 // addressable without adding a CLI flag the frozen contract does not have.
+// A rotation can durably archive the active file before creating its successor.
+// Discover the layout from all audit evidence, then let inspectAuditReadOnly
+// verify that evidence; missing active files must not hide another layout.
 func resolveAuditPath(stateDirectory string) (string, error) {
 	candidates := []string{
 		filepath.Join(stateDirectory, "audit", "events.json"),
@@ -126,16 +129,25 @@ func resolveAuditPath(stateDirectory string) (string, error) {
 	}
 	found := ""
 	for _, candidate := range candidates {
-		_, err := os.Lstat(candidate)
-		switch {
-		case err == nil:
+		entries, err := os.ReadDir(filepath.Dir(candidate))
+		if errors.Is(err, os.ErrNotExist) {
+			continue
+		}
+		if err != nil {
+			return "", err
+		}
+		base := filepath.Base(candidate)
+		for _, entry := range entries {
+			name := entry.Name()
+			if name != base && name != base+".head" && !strings.HasPrefix(name, base+".head.") &&
+				name != base+".rotate" && !strings.HasPrefix(name, base+".segment.") {
+				continue
+			}
 			if found != "" && found != candidate {
 				return "", errors.New("ambiguous audit chain location")
 			}
 			found = candidate
-		case errors.Is(err, os.ErrNotExist):
-		default:
-			return "", err
+			break
 		}
 	}
 	if found == "" {
