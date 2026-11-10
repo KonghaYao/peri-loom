@@ -1,0 +1,15 @@
+== r84 performance-only checker (check.py) ==
+criteria   /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev10/criteria.json  f0fa8cf8f7cf3fa1 / 7357 lines
+thresholds /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev10/checks/thresholds.json  bf17e9a532b780fc / 726 lines (static pin)
+pins       /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev10/checks/check-pins.json
+-- crosscheck vs second_impl.py --
+PASS       X1       linear percentile identical on 8 fixtures x 7 quantiles
+PASS       X2       10% trimmed mean identical on 8 fixtures (incl. the 240-sample B1 shape) and on every n in 1..2000 (trim cut floor(0.10*n) == n*10//100)
+PASS       X3       leg-cluster bootstrap CI identical on a 4x60 synthetic fixture ([0.930693, 1.163464], 2000 iters, seed 20261108)
+PASS       X5       JSON closed-set mask, span order and entry counts identical on 9 bodies including the real 312 B reply (30 masked spans total)
+PASS       X6       pipeline entry counts (execute/close/error/total) identical on 9 JSON bodies including the real 312 B reply
+PASS       X5b      400 illegal-domain JSON bodies (null/string/object/array tokens on the masked keys): both implementations agree on sha and span count (revision-9 divergence closed)
+PASS       X7       protobuf field-8 fixed64 / field-4 varint mask, span scan and entry counts identical on 6 nested bodies including the real 40 B reply (tag and length bytes preserved)
+PASS       X7b      malformed protobuf (truncation, empty StreamResult, out-of-scope StreamResponse) rejected by both implementations
+PASS       X4       both implementations reproduce the legacy R83 p95 and B1 tm10 CI values on the real R83 legs
+VERDICT: PASS

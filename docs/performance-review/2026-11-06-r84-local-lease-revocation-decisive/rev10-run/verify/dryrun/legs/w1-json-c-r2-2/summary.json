@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "dryrun": true
+  },
+  "rows": [
+    {
+      "scenario": "W1.insert",
+      "protocol": "json-pipeline",
+      "arm": "C",
+      "round": 2,
+      "tm10": 10.0,
+      "n_timed": 20
+    }
+  ]
+}

@@ -1,0 +1,741 @@
+{
+  "assertions": [
+    {
+      "desc": "合并结果可 json 往返，且顺序应用 == 独立解析应用",
+      "id": "A01",
+      "ok": true
+    },
+    {
+      "desc": "applies_to 每项在 rule_dispatch 中恰有一条映射，且规则名属于已定义集合",
+      "id": "A02",
+      "ok": true
+    },
+    {
+      "desc": "performance.thresholds 与冻结的字面量表（附录 C 的 thresholds 块 = thresholds.json）逐项相等；比较对象是内联字面量，不得从合并树回填（v6 报告项 R5）",
+      "id": "A03",
+      "ok": true
+    },
+    {
+      "desc": "CC 块：6 段 norm 无分隔符连接 = 1,335 B 且 sha256 = block_sha256；逐项 normalized_sha256 匹配",
+      "id": "A04",
+      "ok": true
+    },
+    {
+      "desc": "percentile 只有一份文本（statistics 与 statistics_v84 逐字相同）",
+      "id": "A05",
+      "ok": true
+    },
+    {
+      "desc": "nearest-rank 只出现 1 次，且位于 statistics_v84.legacy_mode_note",
+      "id": "A06",
+      "ok": true
+    },
+    {
+      "desc": "三组条件的长度：void 9 / void_v84 2 / instrument 1",
+      "id": "A07",
+      "ok": true
+    },
+    {
+      "desc": "V11/V12 与 V10 的 id 不相交，且 V10 带 kind=instrument、不在 void 里",
+      "id": "A08",
+      "ok": true
+    },
+    {
+      "desc": "soak.pass_function 与 R83 逐字相同（clauses.pinned[8] 的哈希钉）",
+      "id": "A09",
+      "ok": true
+    },
+    {
+      "desc": "soak.driver 与 R83 逐字相同",
+      "id": "A10",
+      "ok": true
+    },
+    {
+      "desc": "retest_rule 仍只允许 void 条件重跑、仍点名三个 FAIL 类、上限仍是 2，且指向同槽位布局",
+      "id": "A11",
+      "ok": true
+    },
+    {
+      "desc": "fail_conditions[0..1] 与 void_conditions[0,1,2,5..8] 与 R83 逐字相同；只允许 void_conditions[3]/[4] 变更与 fail_conditions[2] 新增",
+      "id": "A12",
+      "ok": true
+    },
+    {
+      "desc": "addendum 声明 void 并集、V10 非 void、可重跑语义",
+      "id": "A13",
+      "ok": true
+    },
+    {
+      "desc": "round_rules[6] 已删批准通道，且保留 clause 镜像要求的 token",
+      "id": "A14",
+      "ok": true
+    },
+    {
+      "desc": "B1 样本量在三处一致：scenarios[3]=60、sample_sizes.B1=60、sample_count_check 提到 60",
+      "id": "A15",
+      "ok": true
+    },
+    {
+      "desc": "revision_3 的 sample_sizes 被显式声明为历史值（唯一权威 = revision_4）",
+      "id": "A16",
+      "ok": true
+    },
+    {
+      "desc": "threshold_manifest 的 59 条 path 全部可解析（零悬空）",
+      "id": "A17",
+      "ok": true
+    },
+    {
+      "desc": "merge_policy_override_v84 是对象形态、声明优先级、且 superseded_paths 恰为 SC-21 的 ruling 路径（v5，报告项 E4）",
+      "id": "A18",
+      "ok": true
+    },
+    {
+      "desc": "'只有协调者显式批准' 在合并产物中的残留路径集合与 superseded_paths 白名单逐项相等（机检豁免清单，v5 报告项 E4）",
+      "id": "A19",
+      "ok": true
+    },
+    {
+      "desc": "三个门都保留 R83 的键（P27..P41 不再悬空）",
+      "id": "A20",
+      "ok": true
+    },
+    {
+      "desc": "8 个 NP ID 齐全；revision 8 的 6 个 ID 相对次序不变；三门闭集等于 reason_priority 投影到自身集合的子序列；soak 闭集不含 REPORTING/TAIL/EFFICACY",
+      "id": "A21",
+      "ok": true
+    },
+    {
+      "desc": "三门（concurrency_x1 / soak / non_inferiority_latency）的门对象 not_proven_reasons 与 gate_reason_closure 逐项一致（同一闭集，无第二处定义冲突；v5 修 P1：v4 为恒真式且两门缺字段）",
+      "id": "A22",
+      "ok": true
+    },
+    {
+      "desc": "op 清单只含 replace/add，计数 42（revision 8 的 26 + revision 9 的 16）",
+      "id": "A23",
+      "ok": true
+    },
+    {
+      "desc": "阈值清单 40 项，且 0.90/0.80/1.10/1.35/1.30/1.20/1.50 一个不改",
+      "id": "A24",
+      "ok": true
+    },
+    {
+      "desc": "B1 的 legs_order_round1/2 必须是 8 元素，且逐项等于 X1S 的冻结序",
+      "id": "A25",
+      "ok": true
+    },
+    {
+      "desc": "entry 不变量的期望值必须与 B1 的 20 连发 + 1 close 一致，且 fail_conditions 有 3 条",
+      "id": "A26",
+      "ok": true
+    },
+    {
+      "desc": "byte_invariant 的掩码键集合是闭集，且每个 gated 场景都有条目",
+      "id": "A27",
+      "ok": true
+    },
+    {
+      "desc": "reason_priority 必须是全序且含全部 8 个 NP 标签；gate_reason_closure 必须落在其中",
+      "id": "A28",
+      "ok": true
+    }
+  ],
+  "data": [
+    {
+      "evidence": "leg counts match the plan for all 9 scenario keys (total 84)",
+      "id": "G2.8",
+      "status": "PASS"
+    },
+    {
+      "evidence": "campaign legs on disk = 84 == 84",
+      "id": "G2.9",
+      "status": "PASS"
+    },
+    {
+      "evidence": "no top-level <leg_id>-rerunN directory; every rerun lives inside its own slot under void/attempt-k",
+      "id": "G2.13",
+      "status": "PASS"
+    },
+    {
+      "evidence": "84 legs carry exactly the frozen per-leg sample counts",
+      "id": "G2.10",
+      "status": "PASS"
+    },
+    {
+      "evidence": "every (scenario, arm, round) cell has leg_index 1..n contiguous",
+      "id": "G2.11",
+      "status": "PASS"
+    },
+    {
+      "evidence": "every (scenario, round, arm) cell carries exactly the frozen leg count (B1 = 4/arm/round from rule_b1; X1S = 4; total 84)",
+      "id": "G2.12",
+      "status": "PASS"
+    },
+    {
+      "evidence": "84 legs: leg.txt and meta.json agree on scenario/protocol/arm/round",
+      "id": "G2.13",
+      "status": "PASS"
+    },
+    {
+      "evidence": "144 latency statistics recomputed from raw.jsonl == declared (tol 1e-9)",
+      "id": "G3.7",
+      "status": "PASS"
+    },
+    {
+      "evidence": "X1S R_round / slow_rate_ratio / E1 recomputed from soak/summary.json and raw.jsonl agree with the declared artefact [r1 0/0 slow requests on both arms => ratio defined as 1.0 (no tail worsening); r2 0/0 slow requests on both arms => ratio defined as 1.0 (no tail worsening)]",
+      "id": "G3.8",
+      "status": "PASS"
+    },
+    {
+      "evidence": "every declared scenario carries gate_sample_set and (where present) an identical ci_sample_set",
+      "id": "G3.9",
+      "status": "PASS"
+    },
+    {
+      "evidence": "84 legs: no 5xx / outcome_unknown / 503 / audit_unavailable (FAIL-class, never re-runnable)",
+      "id": "G5.1",
+      "status": "PASS"
+    },
+    {
+      "evidence": "84 legs: audit chain continuous (head==tail, 0 gaps, 0 previous-mismatch)",
+      "id": "G5.2",
+      "status": "PASS"
+    },
+    {
+      "evidence": "84 legs: session_seats / active_permits / unknown_held_permits all 0",
+      "id": "G5.3",
+      "status": "PASS"
+    },
+    {
+      "evidence": "84 legs: launcher_stop outcome=clean, reason=terminal_proof_written, unresolved_operations=false",
+      "id": "G5.4",
+      "status": "PASS"
+    },
+    {
+      "evidence": "84 legs: every PERI_DIAG_* / PERI_NATIVE_GATE_TRACE / PERI_DURABILITY_OBSERVER / --sql-open-observer switch is 0",
+      "id": "G5.5",
+      "status": "PASS"
+    },
+    {
+      "evidence": "84 legs: platform/worker sha256 start == end",
+      "id": "G5.6",
+      "status": "PASS"
+    },
+    {
+      "evidence": "6080 timed samples / 7 scenario keys: one masked sha256 per key (mask_spec_id=r84-v9-mask-1, span accounting agrees with the closed set); response_bytes is reported only: {'B1.batch-20|json-pipeline': [4347], 'F1.select-1|json-pipeline': [312]}",
+      "id": "G5.7",
+      "status": "PASS"
+    },
+    {
+      "evidence": "5120 timed pipeline sample(s): execute == request_entries - close, close == 1, error == 0, total == request_entries",
+      "id": "G5.8",
+      "status": "PASS"
+    },
+    {
+      "evidence": "800 timed X1 pipeline sample(s): execute == request_entries - close, close == 1, error == 0, total == request_entries (extension invariant, no platform exemption); 0 X1S sample(s) carry no entry fields (sustained-driver schema)",
+      "id": "G5.9",
+      "status": "PASS"
+    },
+    {
+      "evidence": "freeze (2026-11-09T08:37:58Z) precedes the first leg start (f1-json-a-r1-1, +3600s)",
+      "id": "G6.4",
+      "status": "PASS"
+    },
+    {
+      "evidence": "no file inside any leg directory predates the freeze timestamp",
+      "id": "G6.5",
+      "status": "PASS"
+    },
+    {
+      "evidence": "per-leg stamps constant across 84 legs and leg.txt == meta.stamp for all five fields",
+      "id": "G6.6",
+      "status": "PASS"
+    },
+    {
+      "evidence": "all 6 hard gates reported; none demoted to report-only; all 4 applies_to scenarios present",
+      "id": "G6.7",
+      "status": "PASS"
+    },
+    {
+      "evidence": "LEDGER content anchors disagree: ['h1-json-cursor-c-r1-1: raw_sha256 2aea106b19608f8b != measured 8cc844d3eed91467', 'h1-json-cursor-f-r1-1: raw_sha256 d9469963490cba74 != measured 3f58594aa94ff7c6', 'h1-json-cursor-f-r1-2: raw_sha256 c07f968f45b6d6b6 != measured 75a21b955e601451', 'h1-json-cursor-c-r1-2: raw_sha256 6e374f3f21ec8250 != measured 542c7165a4c883c8']",
+      "id": "G6.8",
+      "status": "FAIL"
+    },
+    {
+      "evidence": "LEDGER start_utc strictly monotonic across 84 lines",
+      "id": "G6.9",
+      "status": "PASS"
+    },
+    {
+      "evidence": "84 legs: every declared void/attempt-k/raw.jsonl matches its recorded sha256 and no undeclared attempt directory exists (0 void attempts)",
+      "id": "G6.14",
+      "status": "PASS"
+    },
+    {
+      "evidence": "84 legs: LEDGER rerun_index == meta.json rerun_index, and len(void_attempts) == rerun_index",
+      "id": "G6.15",
+      "status": "PASS"
+    },
+    {
+      "evidence": "84 legs: ledger commit committer time inside [end_utc, next start_utc)",
+      "id": "G6.10",
+      "status": "PASS"
+    },
+    {
+      "evidence": "84 leg commits and the campaign commit match the frozen rule_8 grammar and agree with meta.json",
+      "id": "G6.11",
+      "status": "PASS"
+    },
+    {
+      "evidence": "git merge-base --is-ancestor 5898cbbe4d64 c437515a0d7d holds",
+      "id": "G6.12",
+      "status": "PASS"
+    },
+    {
+      "evidence": "freeze_tag_object = 'absent' on every leg (rule_3c allows it; disclosed, not a failure)",
+      "id": "G6.13",
+      "status": "PASS"
+    },
+    {
+      "evidence": "84 legs: criteria_sha256 / protocol_sha256 / criteria_commit / freeze_tree / freeze_tag_object all equal the frozen identity (freeze_commit=5898cbbe4d64, tag=absent)",
+      "id": "G6.16",
+      "status": "PASS"
+    },
+    {
+      "evidence": "84 r84-leg commits: every historical blob equals the first k lines of the final LEDGER (84 lines, one leg per commit, raw_sha256 anchors verified by G6.8)",
+      "id": "G6.17",
+      "status": "PASS"
+    }
+  ],
+  "gates": {
+    "concurrency_x1": {
+      "evidence": "PASS r1; PASS r2",
+      "label": "PASS",
+      "reasons": []
+    },
+    "non_inferiority_h1": {
+      "evidence": "H1 r1 tm10 1.0000 ciUp 1.0000 (<=1.25); H1 r2 tm10 1.0000 ciUp 1.0000 (<=1.25)",
+      "label": "PASS",
+      "reasons": []
+    },
+    "non_inferiority_latency": {
+      "evidence": "F1/L1 tm10 + B1 full rule per round",
+      "label": "PASS",
+      "reasons": []
+    },
+    "retention": {
+      "evidence": "retained 1.0000 (>= 0.90) and F <= C + 0.10*(A-C); retained 1.0000 (>= 0.90) and F <= C + 0.10*(A-C)",
+      "label": "PASS",
+      "reasons": []
+    },
+    "soak": {
+      "evidence": "E1/E2/E3 + F/C per round",
+      "label": "PASS",
+      "reasons": []
+    },
+    "write_w1": {
+      "evidence": "W1 r1 platform=1.0000 ciUp=1.0000 (<=1.30) total=1.0000 (<=1.15) [sum ratio 1.0000]; W1 r2 platform=1.0000 ciUp=1.0000 (<=1.30) total=1.0000 (<=1.15) [sum ratio 1.0000]",
+      "label": "PASS",
+      "reasons": []
+    }
+  },
+  "legs": 84,
+  "merge_allowed": false,
+  "mode": "r84",
+  "performance": {
+    "campaign_label": "PASS",
+    "campaign_reasons": [],
+    "evidence": [
+      "Gate 0-X1: Gate 0-X1 pass: repeat=0.0000 (<=0.10), slow_rate 0.0000/0.0000 (<=0.35), gap/refill/calibration inside the frozen bounds",
+      "X1S r1: R=1.0000 p95=1.0000 p50=1.0000 slow=1.0000 fisher_p=1.0000 -> PASS",
+      "X1S r2: R=1.0000 p95=1.0000 p50=1.0000 slow=1.0000 fisher_p=1.0000 -> PASS",
+      "soak r1: F E1=1.0000 E2=1.0000 E3=1.0000 R=1.0000 -> PASS",
+      "soak r2: F E1=1.0000 E2=1.0000 E3=1.0000 R=1.0000 -> PASS",
+      "non_inferiority_latency r1: F1.select-1 tm10=1.0000(tm<=1.10) ciUp=1.0000(ci<=1.20); F1.select-1 pb tm10=1.0000(tm<=1.10) ciUp=1.0000(ci<=1.20); L1.list-20 tm10=1.0000(tm<=1.10) ciUp=1.0000(ci<=1.20); B1.batch-20 tm10=1.0000(tm<=1.10) ciUp(tm)=1.0000(<=1.20) p50=1.0000 ciUp(p50)=1.0000(<=1.20) p75=1.0000 tail+=0.00pp p=1.0000 -> PASS",
+      "non_inferiority_latency r2: F1.select-1 tm10=1.0000(tm<=1.10) ciUp=1.0000(ci<=1.20); F1.select-1 pb tm10=1.0000(tm<=1.10) ciUp=1.0000(ci<=1.20); L1.list-20 tm10=1.0000(tm<=1.10) ciUp=1.0000(ci<=1.20); B1.batch-20 tm10=1.0000(tm<=1.10) ciUp(tm)=1.0000(<=1.20) p50=1.0000 ciUp(p50)=1.0000(<=1.20) p75=1.0000 tail+=0.00pp p=1.0000 -> PASS",
+      "blocking FAIL outside G3/G5 (-> NP-VOID): G6.8"
+    ],
+    "label": "NOT_PROVEN",
+    "reasons": [
+      "NP-VOID"
+    ]
+  },
+  "static": [
+    {
+      "evidence": "freeze identity frame=dryrun (freeze.json override, freeze.txt override)",
+      "id": "G1.0",
+      "status": "PASS"
+    },
+    {
+      "evidence": "criteria.json f0fa8cf8f7cf3fa1 / 7357 lines / 432839 B == pin",
+      "id": "G1.1",
+      "status": "PASS"
+    },
+    {
+      "evidence": "checks/thresholds.json bf17e9a532b780fc / 726 lines == pin (static file, not derived)",
+      "id": "G1.2",
+      "status": "PASS"
+    },
+    {
+      "evidence": "thresholds.json criteria_identity b0ba48200f155296 is the predecessor declared in freeze.json.thresholds_lineage; live criteria.json f0fa8cf8f7cf3fa1/7357/432839 is the pinned tree (freeze.json merged_criteria) and v7 moved no threshold line (G1.7 pins all 40)",
+      "id": "G1.2b",
+      "status": "PASS"
+    },
+    {
+      "evidence": "freeze.json merged_criteria f0fa8cf8f7cf3fa1/7357/432839 == actual",
+      "id": "G1.3",
+      "status": "PASS"
+    },
+    {
+      "evidence": "R83 criteria 9e88918e13740986 / 6319 lines / 356075 B == pin and == freeze.json input (2026-11-08-r83-local-lease-revocation-decisive)",
+      "id": "G1.4",
+      "status": "PASS"
+    },
+    {
+      "evidence": "epoch=r84-rev10 frozen_before_any_leg_of_epoch=true; frozen_before_any_r84_leg=False with 47 archived prior-epoch legs",
+      "id": "G1.5",
+      "status": "PASS"
+    },
+    {
+      "evidence": "merge replay: apply_seq == apply_indep == criteria.json (42 ops, 0 divergence; revision_10 appended after the replay)",
+      "id": "G1.6",
+      "status": "PASS"
+    },
+    {
+      "evidence": "40 threshold pin entries: criteria line literal + parsed value both match (lines 2422-2461)",
+      "id": "G1.7",
+      "status": "PASS"
+    },
+    {
+      "evidence": "appendix-C literal thresholds == checks/thresholds.json thresholds (40 items; THRESHOLDS_JSON source is the literal, not root)",
+      "id": "G1.8",
+      "status": "PASS"
+    },
+    {
+      "evidence": "19 frozen files match check-pins.json frozen_files byte for byte (H-decisions.md, README.md, adversarial.md, checks/README.md, checks/check.py, checks/second_impl.py, checks/thresholds.json, criteria.json, design/r84-rev10-criteria-design.md, gate0.md, gate0/real-bodies/manifest.json, legs/_prior-epoch-r84-rev8/MANIFEST.sha256, legs/_prior-epoch-r84-rev9/MANIFEST.sha256, legs/drivers.sha256, legs/plan.txt, protocol.md, r84-criteria-rev10.md, scripts/make_rev10_criteria.py, thresholds.json)",
+      "id": "G1.9",
+      "status": "PASS"
+    },
+    {
+      "evidence": "append-only files: frozen prefix unchanged and every line parses (legs/LEDGER.jsonl lines=0 bytes=0)",
+      "id": "G1.12",
+      "status": "PASS"
+    },
+    {
+      "evidence": "appendix C: fenced block sha256 e2898895cf24058c == pin, 42 ops / 28 assertions, assertion list + canonical assertion/threshold hashes match",
+      "id": "G1.10",
+      "status": "PASS"
+    },
+    {
+      "evidence": "freeze.json pin block: file sha256, frozen_at_utc, frozen_before_any_r84_leg and merged_criteria identity all match [canonical_sha256 of the merged tree is 5c029427041142fe (reported, not pinned: the revision-9 file is not a canonical round-trip)]",
+      "id": "G1.11",
+      "status": "PASS"
+    },
+    {
+      "evidence": "derived leg plan == pin: B1.batch-20=16 F1.select-1=12 F1.select-1/pb=12 H1.content-20mb=8 L1.list-20=8 SOAK.c8=0 W1.insert=8 X1L.ladder=4 X1S.c8-sustained=16",
+      "id": "G2.1",
+      "status": "PASS"
+    },
+    {
+      "evidence": "campaign legs total 84 (composition B1=16 + SOAK.c8=0, per F-O1/F-O2)",
+      "id": "G2.2",
+      "status": "PASS"
+    },
+    {
+      "evidence": "B1 legs/arm/round = 4 (legs_order has 8 elements / 2 arms); timed/leg = 60; the order array IS the leg order in rev9",
+      "id": "G2.3",
+      "status": "PASS"
+    },
+    {
+      "evidence": "B1 round1 order C,F,F,C,C,F,F,C == X1S frozen order (4 C + 4 F)",
+      "id": "G2.4",
+      "status": "PASS"
+    },
+    {
+      "evidence": "B1 round2 order F,C,C,F,F,C,C,F == X1S frozen order",
+      "id": "G2.4b",
+      "status": "PASS"
+    },
+    {
+      "evidence": "per-leg timed samples B1.batch-20=60 F1.select-1=125 F1.select-1/pb=125 H1.content-20mb=20 L1.list-20=125 W1.insert=20",
+      "id": "G2.5",
+      "status": "PASS"
+    },
+    {
+      "evidence": "X1S: 4000 records / 3200 timed / 16 timed blocks / 8 clients per leg; E1/E2 windows 1-80 and 321-400 (no rounding)",
+      "id": "G2.6",
+      "status": "PASS"
+    },
+    {
+      "evidence": "SOAK.c8 legs = 0 (F-O2: soak gate reads the 16 X1S legs)",
+      "id": "G2.7",
+      "status": "PASS"
+    },
+    {
+      "evidence": "X1S leg pins consistent: X1S lpr pin=4 scenario=4 legs_total pin=16 derived=16",
+      "id": "G2.14",
+      "status": "PASS"
+    },
+    {
+      "evidence": "percentile has exactly one r84 implementation; 'nearest-rank' appears once, only in statistics_v84.legacy_mode_note",
+      "id": "G3.1",
+      "status": "PASS"
+    },
+    {
+      "evidence": "sample-set field whitelist == ['gate_sample_set', 'ci_sample_set'] and no bare 'sample_set' key on any gate",
+      "id": "G3.2",
+      "status": "PASS"
+    },
+    {
+      "evidence": "ci_sample_set == gate_sample_set for every gate that declares both (point estimate / CI / per-leg detail share one sample set)",
+      "id": "G3.3",
+      "status": "PASS"
+    },
+    {
+      "evidence": "bootstrap: 2000 iterations, seed 20261108, leg clusters, 2.5/97.5 percentiles",
+      "id": "G3.4",
+      "status": "PASS"
+    },
+    {
+      "evidence": "tm10 definition pinned at :1766 (floor(0.10*240)=24)",
+      "id": "G3.5",
+      "status": "PASS"
+    },
+    {
+      "evidence": "decay direction pinned: E1/E2 = sum(first)/sum(last) duration ratio; E3 = throughput last/first (all three 'bigger is better')",
+      "id": "G3.6",
+      "status": "PASS"
+    },
+    {
+      "evidence": "three-state vocabulary present: PASS / FAIL / NOT_PROVEN (verdict.performance_statuses delegates to verdict_rules; correctness keeps PASS/PARTIAL/FAIL/UNVERIFIED separately)",
+      "id": "G4.1",
+      "status": "PASS"
+    },
+    {
+      "evidence": "10 NOT_PROVEN triggers, each carrying an NP-ID inside the closed 8-ID set",
+      "id": "G4.2",
+      "status": "PASS"
+    },
+    {
+      "evidence": "reason_priority strictly ordered; gate closures == filtered subsequences and each gate object mirrors its closure (soak=['NP-VOID', 'NP-INSTRUMENT', 'NP-NOT-RUN'])",
+      "id": "G4.3",
+      "status": "PASS"
+    },
+    {
+      "evidence": "reduction = min(set, key=priority.index); round_rules[6] carries no approval channel",
+      "id": "G4.4",
+      "status": "PASS"
+    },
+    {
+      "evidence": "merge policy override: every NOT_PROVEN is non-mergeable; whitelist = ['self_consistency.checked[18].ruling'] (path read from criteria, not hardcoded)",
+      "id": "G4.5",
+      "status": "PASS"
+    },
+    {
+      "evidence": "NP-TAIL band: <=1.20 PASS, >1.50 & p<0.01 FAIL, everything else >1.20 NP-TAIL (1.20 and 1.50 boundaries as written at :1806)",
+      "id": "G4.6",
+      "status": "PASS"
+    },
+    {
+      "evidence": "freeze.json frozen_at_utc parses as UTC: 2026-11-09T08:37:58Z",
+      "id": "G6.1",
+      "status": "PASS"
+    },
+    {
+      "evidence": "no_post_hoc_downgrade pinned at :745 (demoting an unmet literal expectation to a report item is forbidden)",
+      "id": "G6.2",
+      "status": "PASS"
+    },
+    {
+      "evidence": "rule_3a requires the 5 constant per-leg stamps ['criteria_sha256', 'criteria_commit', 'freeze_tree', 'protocol_sha256', 'freeze_tag_object']",
+      "id": "G6.3",
+      "status": "PASS"
+    },
+    {
+      "evidence": "合并结果可 json 往返，且顺序应用 == 独立解析应用",
+      "id": "A01",
+      "status": "PASS"
+    },
+    {
+      "evidence": "applies_to 每项在 rule_dispatch 中恰有一条映射，且规则名属于已定义集合",
+      "id": "A02",
+      "status": "PASS"
+    },
+    {
+      "evidence": "performance.thresholds 与冻结的字面量表（附录 C 的 thresholds 块 = thresholds.json）逐项相等；比较对象是内联字面量，不得从合并树回填（v6 报告项 R5）",
+      "id": "A03",
+      "status": "PASS"
+    },
+    {
+      "evidence": "CC 块：6 段 norm 无分隔符连接 = 1,335 B 且 sha256 = block_sha256；逐项 normalized_sha256 匹配",
+      "id": "A04",
+      "status": "PASS"
+    },
+    {
+      "evidence": "percentile 只有一份文本（statistics 与 statistics_v84 逐字相同）",
+      "id": "A05",
+      "status": "PASS"
+    },
+    {
+      "evidence": "nearest-rank 只出现 1 次，且位于 statistics_v84.legacy_mode_note",
+      "id": "A06",
+      "status": "PASS"
+    },
+    {
+      "evidence": "三组条件的长度：void 9 / void_v84 2 / instrument 1",
+      "id": "A07",
+      "status": "PASS"
+    },
+    {
+      "evidence": "V11/V12 与 V10 的 id 不相交，且 V10 带 kind=instrument、不在 void 里",
+      "id": "A08",
+      "status": "PASS"
+    },
+    {
+      "evidence": "soak.pass_function 与 R83 逐字相同（clauses.pinned[8] 的哈希钉）",
+      "id": "A09",
+      "status": "PASS"
+    },
+    {
+      "evidence": "soak.driver 与 R83 逐字相同",
+      "id": "A10",
+      "status": "PASS"
+    },
+    {
+      "evidence": "retest_rule 仍只允许 void 条件重跑、仍点名三个 FAIL 类、上限仍是 2，且指向同槽位布局",
+      "id": "A11",
+      "status": "PASS"
+    },
+    {
+      "evidence": "fail_conditions[0..1] 与 void_conditions[0,1,2,5..8] 与 R83 逐字相同；只允许 void_conditions[3]/[4] 变更与 fail_conditions[2] 新增",
+      "id": "A12",
+      "status": "PASS"
+    },
+    {
+      "evidence": "addendum 声明 void 并集、V10 非 void、可重跑语义",
+      "id": "A13",
+      "status": "PASS"
+    },
+    {
+      "evidence": "round_rules[6] 已删批准通道，且保留 clause 镜像要求的 token",
+      "id": "A14",
+      "status": "PASS"
+    },
+    {
+      "evidence": "B1 样本量在三处一致：scenarios[3]=60、sample_sizes.B1=60、sample_count_check 提到 60",
+      "id": "A15",
+      "status": "PASS"
+    },
+    {
+      "evidence": "revision_3 的 sample_sizes 被显式声明为历史值（唯一权威 = revision_4）",
+      "id": "A16",
+      "status": "PASS"
+    },
+    {
+      "evidence": "threshold_manifest 的 59 条 path 全部可解析（零悬空）",
+      "id": "A17",
+      "status": "PASS"
+    },
+    {
+      "evidence": "merge_policy_override_v84 是对象形态、声明优先级、且 superseded_paths 恰为 SC-21 的 ruling 路径（v5，报告项 E4）",
+      "id": "A18",
+      "status": "PASS"
+    },
+    {
+      "evidence": "'只有协调者显式批准' 在合并产物中的残留路径集合与 superseded_paths 白名单逐项相等（机检豁免清单，v5 报告项 E4）",
+      "id": "A19",
+      "status": "PASS"
+    },
+    {
+      "evidence": "三个门都保留 R83 的键（P27..P41 不再悬空）",
+      "id": "A20",
+      "status": "PASS"
+    },
+    {
+      "evidence": "8 个 NP ID 齐全；revision 8 的 6 个 ID 相对次序不变；三门闭集等于 reason_priority 投影到自身集合的子序列；soak 闭集不含 REPORTING/TAIL/EFFICACY",
+      "id": "A21",
+      "status": "PASS"
+    },
+    {
+      "evidence": "三门（concurrency_x1 / soak / non_inferiority_latency）的门对象 not_proven_reasons 与 gate_reason_closure 逐项一致（同一闭集，无第二处定义冲突；v5 修 P1：v4 为恒真式且两门缺字段）",
+      "id": "A22",
+      "status": "PASS"
+    },
+    {
+      "evidence": "op 清单只含 replace/add，计数 42（revision 8 的 26 + revision 9 的 16）",
+      "id": "A23",
+      "status": "PASS"
+    },
+    {
+      "evidence": "阈值清单 40 项，且 0.90/0.80/1.10/1.35/1.30/1.20/1.50 一个不改",
+      "id": "A24",
+      "status": "PASS"
+    },
+    {
+      "evidence": "B1 的 legs_order_round1/2 必须是 8 元素，且逐项等于 X1S 的冻结序",
+      "id": "A25",
+      "status": "PASS"
+    },
+    {
+      "evidence": "entry 不变量的期望值必须与 B1 的 20 连发 + 1 close 一致，且 fail_conditions 有 3 条",
+      "id": "A26",
+      "status": "PASS"
+    },
+    {
+      "evidence": "byte_invariant 的掩码键集合是闭集，且每个 gated 场景都有条目",
+      "id": "A27",
+      "status": "PASS"
+    },
+    {
+      "evidence": "reason_priority 必须是全序且含全部 8 个 NP 标签；gate_reason_closure 必须落在其中",
+      "id": "A28",
+      "status": "PASS"
+    }
+  ],
+  "unimplemented": [
+    {
+      "id": "U-1",
+      "item": "rule_7 anchor immutability: git cat-file -p <freeze_commit>:<path> of the 5 content files (criteria.json / thresholds.json / protocol.md / gate0.md / adversarial.md) vs freeze.txt",
+      "needs": "freeze.txt plus the three missing normative files at the freeze commit",
+      "reason": "this evidence dir ships criteria.json + freeze.json, not protocol.md / gate0.md / adversarial.md, and carries no freeze.txt; G1.1/G1.9 hash the files that do exist"
+    },
+    {
+      "id": "U-2",
+      "item": "freeze.json merged_criteria.canonical_sha256 (946d5e31...)",
+      "needs": "the canonical bytes that produced the recorded value, or a corrected freeze.json",
+      "reason": "the recorded canonical sha256 is NOT the sha256 of criteria.json nor of its declared json.dumps(indent=2, ensure_ascii=False)+LF round-trip (that is 424aded1...); an unverifiable pin must not be enforced silently, so it is disclosed instead"
+    },
+    {
+      "id": "U-3",
+      "item": "G8 report front page: round-r84-verdict.md ceiling block + per-gate ceiling_refs",
+      "needs": "round-r84-verdict.md",
+      "reason": "the campaign report does not exist during construction; parsing it would need the frozen BEGIN/END markers and the CC-1..CC-6 normalization"
+    },
+    {
+      "id": "U-4",
+      "item": "concurrency_x1 merged consistency assertions X1-M1/M2/M3 (phase C C4)",
+      "needs": "8-leg pooled throughput/CI (implementable from the same legs; not wired yet)",
+      "reason": "phase_c accepts merged_ok but no merged 8-leg statistic is computed; the frozen note says it does not change the verdict set, only exposes aggregation errors"
+    },
+    {
+      "id": "U-5",
+      "item": "owner_rulings identity (FO-rulings.md / frozen-facts docs)",
+      "needs": "the two ruling documents",
+      "reason": "both documents live outside the repository; only their sha256/lines are pinned"
+    },
+    {
+      "id": "U-6",
+      "item": "X1-F7 per-leg summary cross-check inside the gate",
+      "needs": "a per-leg summary/raw cross-check specification",
+      "reason": "audit-chain continuity is checked globally by G5.2 and per-leg sample counts by G2.10, but the gate itself does not re-derive X1-F7"
+    },
+    {
+      "id": "U-7",
+      "item": "legacy G7 data-source disclosure ('copy legs into the run dir first, record legacy_data_source = <commit>:<path>')",
+      "needs": "a run-directory copy step and the R83 legs commit",
+      "reason": "legacy mode reads the R83 worktree legs in place; the pinned numbers are reproduced but the copy-then-record step of delta 10-G7 is not performed"
+    }
+  ],
+  "verdict": "NOT_PROVEN(NP-VOID)"
+}

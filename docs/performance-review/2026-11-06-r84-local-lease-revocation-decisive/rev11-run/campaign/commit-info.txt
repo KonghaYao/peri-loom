@@ -1,0 +1,16 @@
+worktree: /private/tmp/r84-construction/wt
+branch: round/r84-construction
+head_at_campaign_start: eaa138db3adf4a62135f3332ef0c8f2d8cd50922
+head_after_leg84: 79c86f5256ea5e155f1a104137b6fddc64708633
+head_after_campaign_commit: c2f0b5845fa53b52921707befca60f8eb5487ddf
+main: ea63e9f69ba07458cdf150b1dc1c967faf1c61de
+leg_commits_total_on_first_parent: 131
+leg_commits_of_this_epoch: 84
+first_leg_commit: 8ea57180b1a8e6d61f93246e6bd98d46ed1c231b r84-leg: leg_id=f1-json-pipeline-a-r1-1 scenario=F1.select-1 arm=A round=1 index=1 criteria_sha16=a31caaac7ae7f9c0 freeze=0de49d9aa7ff5863ca2159becbd603f6364ea9fd
+last_leg_commit: 79c86f5256ea5e155f1a104137b6fddc64708633 r84-leg: leg_id=x1s-json-pipeline-f-r2-4 scenario=X1S.c8-sustained arm=F round=2 index=4 criteria_sha16=f0fa8cf8f7cf3fa1 freeze=7f27eb95943efdfb8ec84ac9c1cb8b28a84a63d1
+campaign_commits: ['c2f0b5845fa53b52921707befca60f8eb5487ddf r84-campaign: criteria_sha16=f0fa8cf8f7cf3fa1 freeze=7f27eb95943efdfb8ec84ac9c1cb8b28a84a63d1 legs=84']
+ledger_rows: 84 bytes: 26320 sha256: 37d2e67e69bd7aee4835f980a2efbbd95bc1b915a95c50de62c9e7739e2265f6
+ledger_leg_ids_match_plan_order: ['f1-json-pipeline-a-r1-1', 'f1-json-pipeline-c-r1-1', 'f1-json-pipeline-f-r1-1'] ... ['x1s-json-pipeline-c-r2-4', 'x1s-json-pipeline-f-r2-4']
+ledger_rerun_index_values: [None]
+ledger_raw_sha_null_rows: ['h1-json-cursor-c-r1-1', 'h1-json-cursor-f-r1-1', 'h1-json-cursor-f-r1-2', 'h1-json-cursor-c-r1-2', 'h1-json-cursor-f-r2-1', 'h1-json-cursor-c-r2-1', 'h1-json-cursor-c-r2-2', 'h1-json-cursor-f-r2-2']
+campaign_commit_files: 561

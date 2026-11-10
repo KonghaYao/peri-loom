@@ -1,0 +1,555 @@
+{
+  "schema": "r84-check-pins-v2",
+  "revision": 12,
+  "epoch": "r84-rev12",
+  "thresholds": {
+    "path": "checks/thresholds.json",
+    "sha256": "bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e",
+    "lines": 726,
+    "bytes": 26162
+  },
+  "criteria": {
+    "path": "criteria.json",
+    "sha256": "f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff",
+    "lines": 7357,
+    "bytes": 432839,
+    "prefix": {
+      "lines": 7263,
+      "bytes": 424455,
+      "sha256": "cf1eb46ad4cffa8b0e50589450bc79e62e7d8269a0542c53684adf304218d81e",
+      "rule": "everything above the root's closing brace is the frozen revision-9 file; only the final brace line changed"
+    }
+  },
+  "second_impl": {
+    "path": "checks/second_impl.py",
+    "sha256": "591ff6443cf2fb839ba377efd410f3f6fd03da8d418558840410ec7c5d74e76f",
+    "lines": 482,
+    "bytes": 17846
+  },
+  "freeze_identity_expected": {
+    "epoch": "r84-rev12",
+    "criteria_version": "r84-v10",
+    "revision": 12,
+    "criteria_revision": 10,
+    "frozen_before_any_leg_of_epoch": true,
+    "frozen_before_any_r84_leg": false,
+    "measurement_legs_at_freeze": 0,
+    "measurement_legs_at_freeze_prior_epochs": 47,
+    "prior_epoch_archives": [
+      {
+        "epoch": "r84-rev8",
+        "legs": 35,
+        "manifest": "legs/_prior-epoch-r84-rev8/MANIFEST.sha256"
+      },
+      {
+        "epoch": "r84-rev9",
+        "legs": 12,
+        "incomplete_legs": 1,
+        "manifest": "legs/_prior-epoch-r84-rev9/MANIFEST.sha256"
+      }
+    ],
+    "merged_criteria": {
+      "sha256": "f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff",
+      "lines": 7357,
+      "bytes": 432839
+    },
+    "thresholds": {
+      "sha256": "bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e",
+      "lines": 726,
+      "bytes": 26162
+    },
+    "freeze_tag_object": "absent",
+    "identity_model": "content_commit + package_commit, no git tag"
+  },
+  "r83_criteria": {
+    "glob": "docs/performance-review/*r83-local-lease-revocation-decisive/criteria.json",
+    "date_glob_is_not_assumed": true,
+    "sha256": "9e88918e137409861d82f34b76c44ce69abea7cec37741b813ff080fb5806af3",
+    "lines": 6319,
+    "bytes": 356075
+  },
+  "frozen_files": {
+    "criteria.json": {
+      "sha256": "f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff",
+      "lines": 7357,
+      "bytes": 432839
+    },
+    "thresholds.json": {
+      "sha256": "bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e",
+      "lines": 726,
+      "bytes": 26162
+    },
+    "checks/thresholds.json": {
+      "sha256": "bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e",
+      "lines": 726,
+      "bytes": 26162
+    },
+    "checks/check.py": {
+      "sha256": "ed2c1aeb1cb3b0f21ec038a6ac121839f4c9d9cc3cd46aec8ba626e7c609c8fa",
+      "lines": 9021,
+      "bytes": 470060
+    },
+    "checks/second_impl.py": {
+      "sha256": "591ff6443cf2fb839ba377efd410f3f6fd03da8d418558840410ec7c5d74e76f",
+      "lines": 482,
+      "bytes": 17846
+    },
+    "checks/README.md": {
+      "sha256": "8a9b3daba93408514966ff3bcda54eae246842bff584f9c693705872ad00b239",
+      "lines": 60,
+      "bytes": 3870
+    },
+    "r84-criteria-rev10.md": {
+      "sha256": "f7fdf3effba0a96df20da95d7922a6bb886c166cab32f609f344dd5dca0668ce",
+      "lines": 1718,
+      "bytes": 123412
+    },
+    "protocol.md": {
+      "sha256": "6f60e4376a24db2fc9d5afbd9ea431075c8fb699002e226bd13f48482697d679",
+      "lines": 229,
+      "bytes": 18942
+    },
+    "gate0.md": {
+      "sha256": "ca81f794fd7e3eb157a9a586ad1c04d74e5c19c939ca0ac1d0159efb7aed5fcc",
+      "lines": 43,
+      "bytes": 2780
+    },
+    "adversarial.md": {
+      "sha256": "cc63a3e6da0540d38c0c67665871cd13c95f525805410bd647a4886f5e7b8902",
+      "lines": 46,
+      "bytes": 5517
+    },
+    "README.md": {
+      "sha256": "a9baa40aa5ee9493116aede15339c00412e66c3c59c4e690584538400dfae8df",
+      "lines": 99,
+      "bytes": 6808
+    },
+    "H-decisions.md": {
+      "sha256": "e09879f9ccdf490203678399ad5fa96b5523a4d664da4d3ae836654091dd8cd0",
+      "lines": 280,
+      "bytes": 20838
+    },
+    "legs/plan.txt": {
+      "sha256": "d8f35529361e361b63d503768c1e832042b35a1645d93d856987a9c90acd82b1",
+      "lines": 86,
+      "bytes": 3663
+    },
+    "legs/drivers.sha256": {
+      "sha256": "8c99e7d8df4de6f7fe7867e2773f44adb1fef54174f4868993e29b79236f1cc6",
+      "lines": 29,
+      "bytes": 2898
+    },
+    "legs/_prior-epoch-r84-rev8/MANIFEST.sha256": {
+      "sha256": "f3d35c58af0ca962898bf0edcce98460c1e452cb406abdf236a2e72aec06ecdb",
+      "lines": 39,
+      "bytes": 3657
+    },
+    "legs/_prior-epoch-r84-rev9/MANIFEST.sha256": {
+      "sha256": "a94e580f556f154e0f90c4bb50545099c6e64cbde7839544495de4679d7e6475",
+      "lines": 18,
+      "bytes": 1656
+    },
+    "gate0/real-bodies/manifest.json": {
+      "sha256": "7830c33e3cf6bcbafb8861eba97587d79d7a9bfb87dab6990d1e18adb54e5370",
+      "lines": 795,
+      "bytes": 54621
+    },
+    "gate0/real-bodies/INHERITANCE.json": {
+      "sha256": "d581c3526ff29cc435de5cc8cfb367b0c7415326a08c35d85f497902efc21dc6",
+      "lines": 25,
+      "bytes": 1604
+    },
+    "design/r84-rev10-criteria-design.md": {
+      "sha256": "179d69441b588076207c2539ed037e4c11d3d4acdc8b26d2f6d299867ad3c05e",
+      "lines": 963,
+      "bytes": 67679
+    },
+    "design/r84-rev11-identity-fix-design.md": {
+      "sha256": "88af761953cb57c74454bc35349c8fe7014981def877e1d2163f5e0bff8ad503",
+      "lines": 1384,
+      "bytes": 103299
+    },
+    "design/r84-rev12-instrument-fix-design.md": {
+      "sha256": "b41056e07076a81a1bca58caa7e058a0a723cddd60c0dc437e0c1510f114b978",
+      "lines": 3495,
+      "bytes": 347151
+    },
+    "EPOCH-TERMINATION-rev10.md": {
+      "sha256": "f9a00fbb6652d7e579c311f23182a20ce9c7a1508982a59d78e171543de626e4",
+      "lines": 108,
+      "bytes": 6097
+    },
+    "scripts/make_rev12_freeze.py": {
+      "sha256": "a8a5babf6bcaee396a78a3e3931fcf00d4f30bbfa9ebf834b6f077b2d3195fa7",
+      "lines": 787,
+      "bytes": 38319
+    },
+    "scripts/selfcheck.py": {
+      "sha256": "a9dc221566c0f937a5f8c2bf33fd09a10d6752c30043a1f74da0d37531de3515",
+      "lines": 569,
+      "bytes": 27291
+    },
+    "legs/scripts/aggregate.py": {
+      "sha256": "4b80f37b10f2bf89f6c635743a53c1b01e9b330851cf722f606ae7b161195c5b",
+      "lines": 1846,
+      "bytes": 89968
+    },
+    "legs/scripts/check_invariants.py": {
+      "sha256": "c5e9a4bba3c7aa2d1051286838fd0d13d9d8e043bae0794b33bec8bc53566036",
+      "lines": 106,
+      "bytes": 5450
+    },
+    "legs/scripts/leglib.py": {
+      "sha256": "36a8d679004ec1192c2439b07c88813a44e3025e7245ca511405dc155619532f",
+      "lines": 565,
+      "bytes": 24455
+    },
+    "legs/scripts/legrun.py": {
+      "sha256": "71e843910f0c86a5c51b7b7247a8603b89b6b1b097724f9341c9e90e3f555015",
+      "lines": 807,
+      "bytes": 42153
+    },
+    "legs/scripts/plan.py": {
+      "sha256": "d02bd65580d0bc76e804ae53272ba2383a9aec72d82b1224a660ec8a3f51708f",
+      "lines": 103,
+      "bytes": 4824
+    },
+    "legs/scripts/r84_campaign.py": {
+      "sha256": "889871a7b7cd6bc0d062762affe42eac5dacd664c6f0ada00afaa2e63673edde",
+      "lines": 489,
+      "bytes": 25919
+    },
+    "legs/scripts/resource_check.py": {
+      "sha256": "af2f9f16487dffaff407e2f0aca25d17ddb6ef99a357cee8f1ca6e2919df6e67",
+      "lines": 38,
+      "bytes": 1210
+    },
+    "legs/scripts/run_campaign.sh": {
+      "sha256": "e7bfd2911590083a864c5d28ba58fd6a9fa45984014b74af4e215b4b7ec5aa6f",
+      "lines": 56,
+      "bytes": 2339
+    },
+    "legs/scripts/harness/issue28/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "bytes": 0
+    },
+    "legs/scripts/harness/issue28/contract.py": {
+      "sha256": "1e9c06695c6a2af750005caa5f50b7e484e3059f6a8980ddbbc3ef66a0eef121",
+      "lines": 197,
+      "bytes": 6780
+    },
+    "legs/scripts/harness/issue28/fixture.py": {
+      "sha256": "e67f55317b91424b27617a74f870587ad97c89b9f2d1029217550d0c55f63b61",
+      "lines": 224,
+      "bytes": 8423
+    },
+    "legs/scripts/harness/issue28/hrana.py": {
+      "sha256": "38a87200f1cbf4bd7732696a70f8c0ceff75516fa0cf703f247f6677c4f4cc2d",
+      "lines": 1141,
+      "bytes": 43755
+    },
+    "legs/scripts/harness/issue28/report.py": {
+      "sha256": "773d06d1c56a153a4724970f499e1ac4c2ba4c2793b8cc93d3ca4d7ef3c60800",
+      "lines": 333,
+      "bytes": 14836
+    },
+    "legs/scripts/harness/issue28/run.py": {
+      "sha256": "499ad87f0d6264f8c387209fcc832204274058119604cd6fea0febacaec36676",
+      "lines": 312,
+      "bytes": 12337
+    },
+    "legs/scripts/harness/issue28/runner.py": {
+      "sha256": "20ae53c53e3c2ec599ae0e7e4fb22438c7284e6996b40091c08cd97ad080c5dc",
+      "lines": 891,
+      "bytes": 41741
+    },
+    "checks/fixtures/inject_rev12.py": {
+      "sha256": "b821016929dd72947ec9036f6af929023dbd2ff8771102c2d5fe248ed1b55b5a",
+      "lines": 354,
+      "bytes": 15027
+    },
+    "checks/fixtures/make_campaign_rev12.py": {
+      "sha256": "ac781446ad83fe77dcdf12f1406ca898fcd89d7f6256773ced52842227ded935",
+      "lines": 813,
+      "bytes": 43682
+    },
+    "checks/dryrun-expectations.json": {
+      "sha256": "1ba5cd9f32e6a19e870d54828bd9ff5cc2c026764ad041281b1d85a02fab9769",
+      "lines": 43,
+      "bytes": 1453
+    },
+    "legs/scripts/aggregate_selfcheck.py": {
+      "sha256": "892d148f31f2830721cf407363bb8aa7c64b6536bbd4c9d916e3a6f52c5136e0",
+      "lines": 250,
+      "bytes": 11604
+    },
+    "legs/scripts/gate0_x1.py": {
+      "sha256": "9c1200f9fca0404aea58f8e008c6e63d456ba5d24a1e131c2ff370b72e9d5481",
+      "lines": 140,
+      "bytes": 7098
+    },
+    "legs/scripts/gate0_b1.py": {
+      "sha256": "5cc1d3c7d230a48bf1bf5c7be7bd6aedb9452cbc6ac591cdb7cb1dc824980c1b",
+      "lines": 130,
+      "bytes": 6484
+    },
+    "legs/scripts/tests/test_producer.py": {
+      "sha256": "d728cab5bb40861da24197660d635a1810ca39ceab03d5aea137802d92165f2f",
+      "lines": 245,
+      "bytes": 11446
+    },
+    "legs/scripts/tests/fixtures/real-leg-schema.json": {
+      "sha256": "6dab0ed207cd944578761889a32759c0dab91f5e05071d4f5af6724156d29b41",
+      "lines": 88,
+      "bytes": 2172
+    },
+    "gate0/x1/manifest.json": {
+      "sha256": "b0597c1ead4144d129a8a46953c6651ee15ce1e4ffa940924007e31355be6e52",
+      "lines": 46,
+      "bytes": 1225
+    },
+    "gate0/b1/manifest.json": {
+      "sha256": "8d6fdc955d753bdc8b7e115d7f60acb89e40d6e27462e553092deff01406302a",
+      "lines": 66,
+      "bytes": 1792
+    },
+    "replay-expectations.json": {
+      "sha256": "51eb8059a16b69fa1abbc1160403c3b58a53cf50878e4603f88626a29ff3caf8",
+      "lines": 188,
+      "bytes": 4205
+    }
+  },
+  "append_only_files": {
+    "legs/LEDGER.jsonl": {
+      "baseline_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "baseline_lines": 0,
+      "baseline_bytes": 0,
+      "rule": "append-only campaign evidence: the frozen prefix must never change, one r84-leg commit appends exactly one line (protocol.md §7)",
+      "anchors": [
+        "G1.12",
+        "G6.8",
+        "G6.9",
+        "G6.10",
+        "G6.11",
+        "G6.17"
+      ],
+      "not_a_driver": "revision 9 froze this file at 0 bytes inside frozen_files, so the first legal append failed G1.9; it is no longer a driver and no longer a frozen file"
+    }
+  },
+  "appendix_c": {
+    "path": "r84-criteria-rev10.md",
+    "sha256": "f7fdf3effba0a96df20da95d7922a6bb886c166cab32f609f344dd5dca0668ce",
+    "selector": "single ```json fenced block whose top-level keys include 'post_merge_assertions'",
+    "block_sha256": "e2898895cf24058ca0a097b193646eb1901ccfe53c09020c0dbbba6344fe19b2",
+    "operations": 42,
+    "post_merge_assertions": 28,
+    "assertion_ids": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14",
+      "A15",
+      "A16",
+      "A17",
+      "A18",
+      "A19",
+      "A20",
+      "A21",
+      "A22",
+      "A23",
+      "A24",
+      "A25",
+      "A26",
+      "A27",
+      "A28"
+    ],
+    "assertions_sha256": "b0850b86eac7aa0a035e1154cf7bffbcf09499fc7c6ae5626441677d783c3a56",
+    "inline_thresholds_sha256": "bd1df483f805c4baa7c8cffd51b874e8a42d2ccafb23669b304ddd85a67555a3",
+    "inline_thresholds_equals_pin": true
+  },
+  "legacy_expectations": {
+    "tolerance": 5e-05,
+    "tolerance_note": "任何一项偏差 > 5e-5（4 位小数舍入）即 DRIFT",
+    "soak_k3": {
+      "algorithm": "per leg take blocks[warmup=false]; ratio = mean(last 3 blocks throughput_qps over 2 legs = 6 blocks, block-equal) / mean(first 3 blocks same 6 blocks)",
+      "numbers": [
+        {
+          "id": "soak_C_r1",
+          "expected": 0.8675,
+          "legs": [
+            "soak-json-pipeline-C-r1-1",
+            "soak-json-pipeline-C-r1-4"
+          ],
+          "source": "perf-results.json:3130"
+        },
+        {
+          "id": "soak_F_r1",
+          "expected": 0.8913,
+          "legs": [
+            "soak-json-pipeline-F-r1-2",
+            "soak-json-pipeline-F-r1-3"
+          ],
+          "source": "perf-results.json:3143"
+        },
+        {
+          "id": "soak_C_r2",
+          "expected": 0.9124,
+          "legs": [
+            "soak-json-pipeline-C-r2-2",
+            "soak-json-pipeline-C-r2-3"
+          ],
+          "source": "perf-results.json:3160"
+        },
+        {
+          "id": "soak_F_r2",
+          "expected": 0.9048,
+          "legs": [
+            "soak-json-pipeline-F-r2-1",
+            "soak-json-pipeline-F-r2-4"
+          ],
+          "source": "perf-results.json:3173"
+        }
+      ]
+    },
+    "x1_qps": {
+      "algorithm": "level wall clock: sum of meta.json x1_levels[level==8].harness_line.elapsed_ms over the arm's 2 legs; n=100; qps=n/(sum_ms/1000); ratio=F/C",
+      "forbidden_algorithm": "summing per-request duration_ms gives 0.8405/1.5844 — wrong source field (FREEZE.md:730, F-O4)",
+      "numbers": [
+        {
+          "id": "x1_qps_r1",
+          "expected": 0.8302,
+          "legs_C": [
+            "x1-json-pipeline-C-r1-1",
+            "x1-json-pipeline-C-r1-4"
+          ],
+          "legs_F": [
+            "x1-json-pipeline-F-r1-2",
+            "x1-json-pipeline-F-r1-3"
+          ],
+          "source": "perf-results.json:3044"
+        },
+        {
+          "id": "x1_qps_r2",
+          "expected": 1.5,
+          "legs_C": [
+            "x1-json-pipeline-C-r2-2",
+            "x1-json-pipeline-C-r2-3"
+          ],
+          "legs_F": [
+            "x1-json-pipeline-F-r2-1",
+            "x1-json-pipeline-F-r2-4"
+          ],
+          "source": "perf-results.json:3109"
+        }
+      ]
+    },
+    "x1_p95": {
+      "algorithm": "raw.jsonl rows with phase=='timed' and concurrency==8, both legs merged (n=100), linear-interpolation p95, ratio=F/C",
+      "numbers": [
+        {
+          "id": "x1_p95_r1",
+          "expected": 0.7573,
+          "legs_C": [
+            "x1-json-pipeline-C-r1-1",
+            "x1-json-pipeline-C-r1-4"
+          ],
+          "legs_F": [
+            "x1-json-pipeline-F-r1-2",
+            "x1-json-pipeline-F-r1-3"
+          ],
+          "source": "r84-criteria-delta.md:1290 (G7)"
+        },
+        {
+          "id": "x1_p95_r2",
+          "expected": 0.6877,
+          "legs_C": [
+            "x1-json-pipeline-C-r2-2",
+            "x1-json-pipeline-C-r2-3"
+          ],
+          "legs_F": [
+            "x1-json-pipeline-F-r2-1",
+            "x1-json-pipeline-F-r2-4"
+          ],
+          "source": "r84-criteria-delta.md:1290 (G7)"
+        }
+      ],
+      "self_reported_disclosure": {
+        "note": "R83 self-reported p95 (perf-results.json rounds.<r>.<arm>.c8_p95 ratio) uses a different percentile implementation: 0.7567 / 0.6872 vs the pinned linear interpolation 0.7573 / 0.6877 (delta 0.0006 / 0.0005). legacy mode pins the interpolation reading only; both readings are printed.",
+        "expected_self_reported": [
+          0.7567,
+          0.6872
+        ]
+      }
+    },
+    "b1_tm10": {
+      "algorithm": "per arm: 2 legs x timed duration_ms -> 40 samples; sort; drop floor(0.10*40)=4 each end; mean of middle 32; ratio=F/C; CI = leg-cluster bootstrap, 2000 iters, seed 20261108, 2.5/97.5 pct",
+      "legs_C": [
+        "b1-json-pipeline-C-r2-2",
+        "b1-json-pipeline-C-r2-3"
+      ],
+      "legs_F": [
+        "b1-json-pipeline-F-r2-1",
+        "b1-json-pipeline-F-r2-4"
+      ],
+      "expected_point": 1.0944,
+      "expected_ci": [
+        0.8834,
+        1.3255
+      ],
+      "source": "r84-criteria-delta.md:1290 G7③; perf-results.json:1533-1539 / :2891-2897"
+    },
+    "x1_c16_side_check": {
+      "algorithm": "arithmetic mean of harness_line.qps at the level over all 8 X1 legs; printed at 2 dp",
+      "legs": [
+        "x1-json-pipeline-C-r1-1",
+        "x1-json-pipeline-C-r1-4",
+        "x1-json-pipeline-C-r2-2",
+        "x1-json-pipeline-C-r2-3",
+        "x1-json-pipeline-F-r1-2",
+        "x1-json-pipeline-F-r1-3",
+        "x1-json-pipeline-F-r2-1",
+        "x1-json-pipeline-F-r2-4"
+      ],
+      "expected": 1134.22,
+      "expected_all_levels": {
+        "1": 1531.34,
+        "4": 1050.12,
+        "8": 1148.77,
+        "16": 1134.22
+      },
+      "source": "criteria.json performance.gates.concurrency_x1.instrument_is_not_capacity (1531/1050/1149/1134 qps, 8-leg arithmetic mean of harness_line.qps)"
+    },
+    "verdict": {
+      "soak": "FAIL (F-r1 0.8913 < 0.90)",
+      "concurrency_x1": "FAIL (r1 qps 0.8302 < 0.90)",
+      "non_inferiority_latency_B1": "NOT_PROVEN (r2 tm10 1.0944 point ok, CI upper 1.3255 > 1.20)",
+      "overall": "FAIL"
+    }
+  },
+  "owner_rulings": {
+    "fo_rulings_sha256": "b068dc2625351477d0a4828f25d8b8fd6c8fe571c2ad3f6137ac1dbc094df096",
+    "fo_rulings_lines": 670,
+    "frozen_facts_sha256": "5cd75455a2976baedc2d584158fa772552118302b26b99d4a3837455ba3ff4a1",
+    "frozen_facts_lines": 1846,
+    "note": "read-only ruling/observation documents outside the repo; only their identity is pinned"
+  },
+  "legacy_source": {
+    "note": "legacy_expectations / owner_rulings 逐字继承 revision 8 的 check-pins.json：它们描述的是 R83 的只读回归数字，rev9 一个数字都没改"
+  },
+  "candidate": {
+    "commit": "e5607b143ec2101628c7972a680a6362c9869965",
+    "parent": "5f811433645010a352444c1101f255721a873c5e",
+    "must_remain_untouched": true
+  }
+}

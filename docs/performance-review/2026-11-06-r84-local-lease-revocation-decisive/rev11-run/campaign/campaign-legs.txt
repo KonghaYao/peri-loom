@@ -1,0 +1,309 @@
+  F1.select-1              json-pipeline      n=1   median=   0.70ms p95=   0.70ms
+  F1.select-1              json-pipeline      n=125 median=   0.27ms p95=   0.35ms
+  F1.select-1              json-pipeline      n=1   median=   0.95ms p95=   0.95ms
+  F1.select-1              json-pipeline      n=125 median=   0.29ms p95=   0.49ms
+  F1.select-1              json-pipeline      n=1   median=   0.91ms p95=   0.91ms
+  F1.select-1              json-pipeline      n=125 median=   0.29ms p95=   1.15ms
+  F1.select-1              json-pipeline      n=1   median=   0.81ms p95=   0.81ms
+  F1.select-1              json-pipeline      n=125 median=   0.30ms p95=   0.40ms
+  F1.select-1              json-pipeline      n=1   median=   0.92ms p95=   0.92ms
+  F1.select-1              json-pipeline      n=125 median=   0.40ms p95=   0.67ms
+  F1.select-1              json-pipeline      n=1   median=   0.74ms p95=   0.74ms
+  F1.select-1              json-pipeline      n=125 median=   0.29ms p95=   0.36ms
+  F1.select-1              json-pipeline      n=1   median=   0.79ms p95=   0.79ms
+  F1.select-1              json-pipeline      n=125 median=   0.28ms p95=   0.35ms
+  F1.select-1              json-pipeline      n=1   median=   1.50ms p95=   1.50ms
+  F1.select-1              json-pipeline      n=125 median=   0.42ms p95=   0.62ms
+  F1.select-1              json-pipeline      n=1   median=   0.94ms p95=   0.94ms
+  F1.select-1              json-pipeline      n=125 median=   0.40ms p95=   0.55ms
+  F1.select-1              json-pipeline      n=1   median=   0.79ms p95=   0.79ms
+  F1.select-1              json-pipeline      n=125 median=   0.28ms p95=   0.36ms
+  F1.select-1              json-pipeline      n=1   median=   0.82ms p95=   0.82ms
+  F1.select-1              json-pipeline      n=125 median=   0.28ms p95=   0.42ms
+  F1.select-1              protobuf-pipeline  n=1   median=   1.13ms p95=   1.13ms
+  F1.select-1              protobuf-pipeline  n=125 median=   0.41ms p95=   1.43ms
+  F1.select-1              protobuf-pipeline  n=1   median=   0.67ms p95=   0.67ms
+  F1.select-1              protobuf-pipeline  n=125 median=   0.28ms p95=   0.35ms
+  F1.select-1              protobuf-pipeline  n=1   median=   0.86ms p95=   0.86ms
+  F1.select-1              protobuf-pipeline  n=125 median=   0.28ms p95=   0.43ms
+  F1.select-1              protobuf-pipeline  n=1   median=   0.79ms p95=   0.79ms
+  F1.select-1              protobuf-pipeline  n=125 median=   0.28ms p95=   0.34ms
+  F1.select-1              protobuf-pipeline  n=1   median=   0.75ms p95=   0.75ms
+  F1.select-1              protobuf-pipeline  n=125 median=   0.30ms p95=   0.44ms
+  F1.select-1              protobuf-pipeline  n=1   median=   1.20ms p95=   1.20ms
+  F1.select-1              protobuf-pipeline  n=125 median=   0.41ms p95=   0.59ms
+  F1.select-1              protobuf-pipeline  n=1   median=   0.77ms p95=   0.77ms
+  F1.select-1              protobuf-pipeline  n=125 median=   0.28ms p95=   0.36ms
+  F1.select-1              protobuf-pipeline  n=1   median=   0.75ms p95=   0.75ms
+  F1.select-1              protobuf-pipeline  n=125 median=   0.29ms p95=   0.45ms
+  F1.select-1              protobuf-pipeline  n=1   median=   0.95ms p95=   0.95ms
+  F1.select-1              protobuf-pipeline  n=125 median=   0.41ms p95=   0.53ms
+  F1.select-1              protobuf-pipeline  n=1   median=   1.11ms p95=   1.11ms
+  F1.select-1              protobuf-pipeline  n=125 median=   0.40ms p95=   0.60ms
+  F1.select-1              protobuf-pipeline  n=1   median=   0.88ms p95=   0.88ms
+  F1.select-1              protobuf-pipeline  n=125 median=   0.29ms p95=   0.37ms
+  F1.select-1              protobuf-pipeline  n=1   median=   0.77ms p95=   0.77ms
+  F1.select-1              protobuf-pipeline  n=125 median=   0.29ms p95=   0.46ms
+  L1.list-20               json-pipeline      n=1   median=   1.03ms p95=   1.03ms
+  L1.list-20               json-pipeline      n=125 median=   0.51ms p95=   9.33ms
+  L1.list-20               json-pipeline      n=1   median=   1.04ms p95=   1.04ms
+  L1.list-20               json-pipeline      n=125 median=   0.48ms p95=   8.55ms
+  L1.list-20               json-pipeline      n=1   median=   1.07ms p95=   1.07ms
+  L1.list-20               json-pipeline      n=125 median=   0.52ms p95=   8.40ms
+  L1.list-20               json-pipeline      n=1   median=   1.19ms p95=   1.19ms
+  L1.list-20               json-pipeline      n=125 median=   0.50ms p95=  10.95ms
+  L1.list-20               json-pipeline      n=1   median=   1.08ms p95=   1.08ms
+  L1.list-20               json-pipeline      n=125 median=   0.49ms p95=   7.47ms
+  L1.list-20               json-pipeline      n=1   median=   0.94ms p95=   0.94ms
+  L1.list-20               json-pipeline      n=125 median=   0.48ms p95=   8.67ms
+  L1.list-20               json-pipeline      n=1   median=   1.11ms p95=   1.11ms
+  L1.list-20               json-pipeline      n=125 median=   0.49ms p95=  10.59ms
+  L1.list-20               json-pipeline      n=1   median=   1.09ms p95=   1.09ms
+  L1.list-20               json-pipeline      n=125 median=   0.51ms p95=  11.11ms
+  B1.batch-20              json-pipeline      n=1   median=   2.07ms p95=   2.07ms
+  B1.batch-20              json-pipeline      n=60  median=   8.87ms p95=  58.60ms
+  B1.batch-20              json-pipeline      n=1   median=   2.11ms p95=   2.11ms
+  B1.batch-20              json-pipeline      n=60  median=   9.34ms p95=  72.81ms
+  B1.batch-20              json-pipeline      n=1   median=   2.00ms p95=   2.00ms
+  B1.batch-20              json-pipeline      n=60  median=   9.74ms p95=  53.41ms
+  B1.batch-20              json-pipeline      n=1   median=   2.11ms p95=   2.11ms
+  B1.batch-20              json-pipeline      n=60  median=  11.91ms p95=  56.80ms
+  B1.batch-20              json-pipeline      n=1   median=   2.09ms p95=   2.09ms
+  B1.batch-20              json-pipeline      n=60  median=   4.07ms p95=  51.59ms
+  B1.batch-20              json-pipeline      n=1   median=   2.09ms p95=   2.09ms
+  B1.batch-20              json-pipeline      n=60  median=   8.56ms p95=  72.23ms
+  B1.batch-20              json-pipeline      n=1   median=   2.05ms p95=   2.05ms
+  B1.batch-20              json-pipeline      n=60  median=   3.59ms p95=  54.89ms
+  B1.batch-20              json-pipeline      n=1   median=   2.18ms p95=   2.18ms
+  B1.batch-20              json-pipeline      n=60  median=   8.19ms p95=  53.22ms
+  B1.batch-20              json-pipeline      n=1   median=   2.08ms p95=   2.08ms
+  B1.batch-20              json-pipeline      n=60  median=   8.82ms p95=  60.45ms
+  B1.batch-20              json-pipeline      n=1   median=   2.09ms p95=   2.09ms
+  B1.batch-20              json-pipeline      n=60  median=  10.52ms p95=  62.88ms
+  B1.batch-20              json-pipeline      n=1   median=   2.08ms p95=   2.08ms
+  B1.batch-20              json-pipeline      n=60  median=   7.32ms p95=  70.33ms
+  B1.batch-20              json-pipeline      n=1   median=   2.09ms p95=   2.09ms
+  B1.batch-20              json-pipeline      n=60  median=   4.07ms p95=  49.67ms
+  B1.batch-20              json-pipeline      n=1   median=   2.29ms p95=   2.29ms
+  B1.batch-20              json-pipeline      n=60  median=   9.07ms p95=  72.89ms
+  B1.batch-20              json-pipeline      n=1   median=   2.06ms p95=   2.06ms
+  B1.batch-20              json-pipeline      n=60  median=  10.70ms p95=  50.65ms
+  B1.batch-20              json-pipeline      n=1   median=   2.08ms p95=   2.08ms
+  B1.batch-20              json-pipeline      n=60  median=   6.99ms p95=  53.77ms
+  B1.batch-20              json-pipeline      n=1   median=   2.06ms p95=   2.06ms
+  B1.batch-20              json-pipeline      n=60  median=   8.54ms p95=  74.30ms
+  X1 concurrency=1  n=10/10 elapsed=7ms p50=0.35ms p95=0.58ms p99=0.58ms 429=0
+  X1 concurrency=4  n=10/10 elapsed=20ms p50=0.71ms p95=13.06ms p99=13.06ms 429=0
+  X1 concurrency=8  n=10/10 elapsed=3ms p50=1.35ms p95=2.03ms p99=2.03ms 429=0
+  X1 concurrency=16 n=10/10 elapsed=2ms p50=0.99ms p95=1.38ms p99=1.38ms 429=0
+  X1 concurrency=1  n=50/50 elapsed=17ms p50=0.28ms p95=0.35ms p99=0.64ms 429=0
+  X1 concurrency=4  n=50/50 elapsed=60ms p50=2.08ms p95=21.36ms p99=22.26ms 429=0
+  X1 concurrency=8  n=50/50 elapsed=79ms p50=2.56ms p95=63.15ms p99=63.67ms 429=0
+  X1 concurrency=16 n=50/50 elapsed=39ms p50=5.25ms p95=22.78ms p99=27.45ms 429=0
+  X1 concurrency=1  n=10/10 elapsed=6ms p50=0.29ms p95=0.52ms p99=0.52ms 429=0
+  X1 concurrency=4  n=10/10 elapsed=15ms p50=0.87ms p95=13.54ms p99=13.54ms 429=0
+  X1 concurrency=8  n=10/10 elapsed=11ms p50=9.08ms p95=9.93ms p99=9.93ms 429=0
+  X1 concurrency=16 n=10/10 elapsed=3ms p50=1.50ms p95=2.13ms p99=2.13ms 429=0
+  X1 concurrency=1  n=50/50 elapsed=31ms p50=0.30ms p95=0.36ms p99=12.45ms 429=0
+  X1 concurrency=4  n=50/50 elapsed=81ms p50=1.82ms p95=33.09ms p99=34.44ms 429=0
+  X1 concurrency=8  n=50/50 elapsed=59ms p50=4.15ms p95=33.34ms p99=35.15ms 429=0
+  X1 concurrency=16 n=50/50 elapsed=63ms p50=5.49ms p95=35.82ms p99=37.50ms 429=0
+  X1 concurrency=1  n=10/10 elapsed=6ms p50=0.33ms p95=0.62ms p99=0.62ms 429=0
+  X1 concurrency=4  n=10/10 elapsed=14ms p50=0.66ms p95=12.73ms p99=12.73ms 429=0
+  X1 concurrency=8  n=10/10 elapsed=3ms p50=1.71ms p95=2.17ms p99=2.17ms 429=0
+  X1 concurrency=16 n=10/10 elapsed=2ms p50=1.06ms p95=1.77ms p99=1.77ms 429=0
+  X1 concurrency=1  n=50/50 elapsed=44ms p50=0.33ms p95=0.49ms p99=17.49ms 429=0
+  X1 concurrency=4  n=50/50 elapsed=41ms p50=2.19ms p95=9.60ms p99=10.34ms 429=0
+  X1 concurrency=8  n=50/50 elapsed=35ms p50=4.36ms p95=10.27ms p99=12.45ms 429=0
+  X1 concurrency=16 n=50/50 elapsed=72ms p50=7.32ms p95=43.70ms p99=48.93ms 429=0
+  X1 concurrency=1  n=10/10 elapsed=6ms p50=0.32ms p95=0.52ms p99=0.52ms 429=0
+  X1 concurrency=4  n=10/10 elapsed=21ms p50=0.90ms p95=19.82ms p99=19.82ms 429=0
+  X1 concurrency=8  n=10/10 elapsed=3ms p50=1.46ms p95=1.95ms p99=1.95ms 429=0
+  X1 concurrency=16 n=10/10 elapsed=3ms p50=1.12ms p95=1.60ms p99=1.60ms 429=0
+  X1 concurrency=1  n=50/50 elapsed=38ms p50=0.32ms p95=0.48ms p99=11.38ms 429=0
+  X1 concurrency=4  n=50/50 elapsed=82ms p50=1.98ms p95=43.14ms p99=44.94ms 429=0
+  X1 concurrency=8  n=50/50 elapsed=40ms p50=1.17ms p95=32.19ms p99=33.03ms 429=0
+  X1 concurrency=16 n=50/50 elapsed=38ms p50=6.45ms p95=19.34ms p99=19.92ms 429=0
+  W1.insert                json-pipeline      n=1   median=  34.82ms p95=  34.82ms
+  W1.insert                json-pipeline      n=20  median=  43.71ms p95=  50.99ms
+  W1.insert                json-pipeline      n=1   median=  31.93ms p95=  31.93ms
+  W1.insert                json-pipeline      n=20  median=  35.99ms p95=  42.90ms
+  W1.insert                json-pipeline      n=1   median=  27.93ms p95=  27.93ms
+  W1.insert                json-pipeline      n=20  median=  42.96ms p95=  52.33ms
+  W1.insert                json-pipeline      n=1   median=  32.89ms p95=  32.89ms
+  W1.insert                json-pipeline      n=20  median=  38.67ms p95=  49.40ms
+  W1.insert                json-pipeline      n=1   median=  32.06ms p95=  32.06ms
+  W1.insert                json-pipeline      n=20  median=  44.21ms p95=  53.70ms
+  W1.insert                json-pipeline      n=1   median=  28.88ms p95=  28.88ms
+  W1.insert                json-pipeline      n=20  median=  42.79ms p95=  46.86ms
+  W1.insert                json-pipeline      n=1   median=  33.05ms p95=  33.05ms
+  W1.insert                json-pipeline      n=20  median=  42.70ms p95=  46.71ms
+  W1.insert                json-pipeline      n=1   median=  33.89ms p95=  33.89ms
+  W1.insert                json-pipeline      n=20  median=  42.93ms p95=  58.57ms
+{"leg": "f1-json-pipeline-c-r1-1", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 2, "commit": "18745892ded46aa378b67716f887c1f8cfef8b6a", "status": "OK"}
+{"leg": "f1-json-pipeline-f-r1-1", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 3, "commit": "c9f7396fa8a55cd89fb43483ae96b8376e599fdd", "status": "OK"}
+{"leg": "f1-json-pipeline-f-r1-2", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 4, "commit": "17b7a6f987f3f51521b8f4c7b4ce3e80dc96cc9d", "status": "OK"}
+{"leg": "f1-json-pipeline-c-r1-2", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 5, "commit": "4cba3389fe50afd612ed73ef1ae147f8229b26c3", "status": "OK"}
+{"leg": "f1-json-pipeline-a-r1-2", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 6, "commit": "97b39ca131b823bb9e66eb9e782c897eb8faf7f1", "status": "OK"}
+{"leg": "f1-json-pipeline-f-r2-1", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 7, "commit": "6ca65e671afe8f5bf7b54b4e831efe2fb915c5af", "status": "OK"}
+{"leg": "f1-json-pipeline-c-r2-1", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 8, "commit": "5a2d35571e28cb8286161261a9e18da9f5f51c0c", "status": "OK"}
+{"leg": "f1-json-pipeline-a-r2-1", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 9, "commit": "f412ab4fa76d7fdd670068a75e7a9ab846218d70", "status": "OK"}
+{"leg": "f1-json-pipeline-a-r2-2", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 10, "commit": "ff4435c4db1caf09610eea4db336ebcc962b1be3", "status": "OK"}
+{"leg": "f1-json-pipeline-c-r2-2", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 11, "commit": "3e9e798026c873f7b08517184b9cd6130e0725b1", "status": "OK"}
+{"leg": "f1-json-pipeline-f-r2-2", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 12, "commit": "f59b34e55290b5d034261afebf13532dcda4e5a8", "status": "OK"}
+{"leg": "f1-protobuf-pipeline-a-r1-1", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 13, "commit": "537753f2fbe18697c0eb44ad9703665c8e2a21ce", "status": "OK"}
+{"leg": "f1-protobuf-pipeline-c-r1-1", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 14, "commit": "0bfb834fe1a1ffc3a8911022dcc1233e3678ce22", "status": "OK"}
+{"leg": "f1-protobuf-pipeline-f-r1-1", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 15, "commit": "d5927c7b0fcf531d539ed2307480f8405aa91d01", "status": "OK"}
+{"leg": "f1-protobuf-pipeline-f-r1-2", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 16, "commit": "cd99a87c69f38d054f9d5e50b91df7d26ac652a2", "status": "OK"}
+{"leg": "f1-protobuf-pipeline-c-r1-2", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 17, "commit": "a7c445dc331a49595d2c4b720b688b80760e1071", "status": "OK"}
+{"leg": "f1-protobuf-pipeline-a-r1-2", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 18, "commit": "2a5da698210ded0b583fe74fd64f8ae86f975264", "status": "OK"}
+{"leg": "f1-protobuf-pipeline-f-r2-1", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 19, "commit": "0598db859c4666e84afb42c18642a51c5a437289", "status": "OK"}
+{"leg": "f1-protobuf-pipeline-c-r2-1", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 20, "commit": "972b314a865fc50d7646336be93466d5956297e7", "status": "OK"}
+{"leg": "f1-protobuf-pipeline-a-r2-1", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 21, "commit": "25ab9921728a5d028ee5795cc628e52a70aa17fd", "status": "OK"}
+{"leg": "f1-protobuf-pipeline-a-r2-2", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 22, "commit": "28df1e1ff16a6c5b172d53b11abb0c0154ff37fe", "status": "OK"}
+{"leg": "f1-protobuf-pipeline-c-r2-2", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 23, "commit": "9aad2b29cee407453add797cc7201faebce4029e", "status": "OK"}
+{"leg": "f1-protobuf-pipeline-f-r2-2", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 24, "commit": "af9388b3d5456756c662fa3acd9ae0ad85c885c2", "status": "OK"}
+{"leg": "l1-json-pipeline-c-r1-1", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 25, "commit": "b43f1a9ca060987ea43febef3c12414ca5ccae99", "status": "OK"}
+{"leg": "l1-json-pipeline-f-r1-1", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 26, "commit": "e9a86a819dbd01c720b17e0b4916785153ecfe29", "status": "OK"}
+{"leg": "l1-json-pipeline-f-r1-2", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 27, "commit": "3aeb4bbffcfcb59f838874fa78afa7f97a30804d", "status": "OK"}
+{"leg": "l1-json-pipeline-c-r1-2", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 28, "commit": "7e5d84d679105a04c3b99ed7d9419300a573a414", "status": "OK"}
+{"leg": "l1-json-pipeline-f-r2-1", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 29, "commit": "01aa139e7fd2844e63dd57f4d0445e3f8243565d", "status": "OK"}
+{"leg": "l1-json-pipeline-c-r2-1", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 30, "commit": "8a189270e3ec830ad20a2a51b6ce764fe12751bd", "status": "OK"}
+{"leg": "l1-json-pipeline-c-r2-2", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 31, "commit": "9039372fdca8ab69121683dc2383207c6e620224", "status": "OK"}
+{"leg": "l1-json-pipeline-f-r2-2", "status": "OK", "samples_timed": 125, "void": [], "fail": [], "stop_clean": true}
+{"leg": 32, "commit": "e17645985bf1dfa5c2f27a9a39ec020ee2506e3a", "status": "OK"}
+{"leg": "b1-json-pipeline-c-r1-1", "status": "VOID", "samples_timed": 60, "void": ["http_429", "quota_rejection"], "fail": ["5xx_or_unknown_or_transport"], "stop_clean": true}
+{"leg": 33, "commit": "cef817415e2a7df8ec7f2954130a6da858a8fd0a", "status": "VOID"}
+{"leg": "b1-json-pipeline-f-r1-1", "status": "VOID", "samples_timed": 60, "void": ["quota_rejection"], "fail": [], "stop_clean": true}
+{"leg": 34, "commit": "e0b63d0d16f610a4dd2cc4f6f647927071a05926", "status": "VOID"}
+{"leg": "b1-json-pipeline-f-r1-2", "status": "VOID", "samples_timed": 60, "void": ["http_429", "quota_rejection"], "fail": ["5xx_or_unknown_or_transport"], "stop_clean": true}
+{"leg": 35, "commit": "f5e4f0957ab084bca8c80521b4be75118814d552", "status": "VOID"}
+{"leg": "b1-json-pipeline-c-r1-2", "status": "VOID", "samples_timed": 60, "void": ["quota_rejection"], "fail": [], "stop_clean": true}
+{"leg": 36, "commit": "b39d3d619780111f18fe4f36e29bda23860f6937", "status": "VOID"}
+{"leg": "b1-json-pipeline-c-r1-3", "status": "VOID", "samples_timed": 60, "void": ["http_429", "quota_rejection"], "fail": ["5xx_or_unknown_or_transport"], "stop_clean": true}
+{"leg": 37, "commit": "93983305885664b55807ecb5ea1c1b7f68cea4ef", "status": "VOID"}
+{"leg": "b1-json-pipeline-f-r1-3", "status": "VOID", "samples_timed": 60, "void": ["http_429", "quota_rejection"], "fail": ["5xx_or_unknown_or_transport"], "stop_clean": true}
+{"leg": 38, "commit": "c2d9f02e4e0007e5b5cc7c52ac0f44bf67f40d19", "status": "VOID"}
+{"leg": "b1-json-pipeline-f-r1-4", "status": "VOID", "samples_timed": 60, "void": ["quota_rejection"], "fail": [], "stop_clean": true}
+{"leg": 39, "commit": "f1844cdaaf23d2f37983d462522c7222a4634fbd", "status": "VOID"}
+{"leg": "b1-json-pipeline-c-r1-4", "status": "VOID", "samples_timed": 60, "void": ["quota_rejection"], "fail": [], "stop_clean": true}
+{"leg": 40, "commit": "e1fcd6aebd444bcf92ca53327b95a9a46ead00b4", "status": "VOID"}
+{"leg": "b1-json-pipeline-f-r2-1", "status": "VOID", "samples_timed": 60, "void": ["quota_rejection"], "fail": [], "stop_clean": true}
+{"leg": 41, "commit": "1c4bc8c7ba9a5493bf4ae5c2580b7e89ea77829d", "status": "VOID"}
+{"leg": "b1-json-pipeline-c-r2-1", "status": "VOID", "samples_timed": 60, "void": ["quota_rejection"], "fail": [], "stop_clean": true}
+{"leg": 42, "commit": "9afd102b14399f7d57b55fac107512dbd380a11e", "status": "VOID"}
+{"leg": "b1-json-pipeline-c-r2-2", "status": "VOID", "samples_timed": 60, "void": ["quota_rejection"], "fail": [], "stop_clean": true}
+{"leg": 43, "commit": "1ff1103cf1ccaba2c6a043243e816b0b54218835", "status": "VOID"}
+{"leg": "b1-json-pipeline-f-r2-2", "status": "VOID", "samples_timed": 60, "void": ["http_429", "quota_rejection"], "fail": ["5xx_or_unknown_or_transport"], "stop_clean": true}
+{"leg": 44, "commit": "0c274233448405b418e04a43180ec5c0253eb1f4", "status": "VOID"}
+{"leg": "b1-json-pipeline-f-r2-3", "status": "VOID", "samples_timed": 60, "void": ["quota_rejection"], "fail": [], "stop_clean": true}
+{"leg": 45, "commit": "4e124235a7e879ee5e61f0cc140031cbf2405840", "status": "VOID"}
+{"leg": "b1-json-pipeline-c-r2-3", "status": "VOID", "samples_timed": 60, "void": ["quota_rejection"], "fail": [], "stop_clean": true}
+{"leg": 46, "commit": "f5148b10da35b938e8efe177b3dbf0bc0fdd3174", "status": "VOID"}
+{"leg": "b1-json-pipeline-c-r2-4", "status": "VOID", "samples_timed": 60, "void": ["http_429", "quota_rejection"], "fail": ["5xx_or_unknown_or_transport"], "stop_clean": true}
+{"leg": 47, "commit": "729c6853b2828805920912b28834dceba95091c3", "status": "VOID"}
+{"leg": "b1-json-pipeline-f-r2-4", "status": "VOID", "samples_timed": 60, "void": ["quota_rejection"], "fail": [], "stop_clean": true}
+{"leg": 48, "commit": "88d41763b4de63c17cfbe7badf3384fed6672033", "status": "VOID"}
+{"leg": "h1-json-cursor-c-r1-1", "status": "FAIL", "samples_timed": null, "void": [], "fail": ["harness_exception"], "stop_clean": true}
+{"leg": 49, "commit": "75173180aa6330052a6aae49862e580e0f9ca6e7", "status": "FAIL"}
+{"leg": "h1-json-cursor-f-r1-1", "status": "FAIL", "samples_timed": null, "void": [], "fail": ["harness_exception"], "stop_clean": true}
+{"leg": 50, "commit": "012b7640a6dc0e44bae0d0e9e283d288b1f93828", "status": "FAIL"}
+{"leg": "h1-json-cursor-f-r1-2", "status": "FAIL", "samples_timed": null, "void": [], "fail": ["harness_exception"], "stop_clean": true}
+{"leg": 51, "commit": "1722e9be715e45d99fb7eb19ca383eb15e9202fb", "status": "FAIL"}
+{"leg": "h1-json-cursor-c-r1-2", "status": "FAIL", "samples_timed": null, "void": [], "fail": ["harness_exception"], "stop_clean": true}
+{"leg": 52, "commit": "ea196287895e83e98d0a10dfc8d5458471b04c07", "status": "FAIL"}
+{"leg": "h1-json-cursor-f-r2-1", "status": "FAIL", "samples_timed": null, "void": [], "fail": ["harness_exception"], "stop_clean": true}
+{"leg": 53, "commit": "e4a998f8d9688303f7685b3234222a932f7f477c", "status": "FAIL"}
+{"leg": "h1-json-cursor-c-r2-1", "status": "FAIL", "samples_timed": null, "void": [], "fail": ["harness_exception"], "stop_clean": true}
+{"leg": 54, "commit": "3a749a46acac16521105b61a8b9265ba4558ce0d", "status": "FAIL"}
+{"leg": "h1-json-cursor-c-r2-2", "status": "FAIL", "samples_timed": null, "void": [], "fail": ["harness_exception"], "stop_clean": true}
+{"leg": 55, "commit": "5f1b5b6e20f8ef229ab41aac99bc4efc90734733", "status": "FAIL"}
+{"leg": "h1-json-cursor-f-r2-2", "status": "FAIL", "samples_timed": null, "void": [], "fail": ["harness_exception"], "stop_clean": true}
+{"leg": 56, "commit": "5ced29deabda963eb2993c6309a3f2ae10b3e7b0", "status": "FAIL"}
+{"leg": "x1l-json-pipeline-c-r1-1", "status": "OK", "samples_timed": 200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 57, "commit": "57b1a56bef0f581d9101d6bd25f44fd0ed404773", "status": "OK"}
+{"leg": "x1l-json-pipeline-f-r1-1", "status": "OK", "samples_timed": 200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 58, "commit": "591dfb48173dd3b5592d1fa4eddd8b0c0ac49e32", "status": "OK"}
+{"leg": "x1l-json-pipeline-f-r2-1", "status": "OK", "samples_timed": 200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 59, "commit": "42b0780556e6c86c8ab36fef137a215de645f3e3", "status": "OK"}
+{"leg": "x1l-json-pipeline-c-r2-1", "status": "OK", "samples_timed": 200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 60, "commit": "5b5337ee1f6d95c53c8a6b452195f228ea2f46ec", "status": "OK"}
+{"leg": "w1-json-pipeline-c-r1-1", "status": "OK", "samples_timed": 20, "void": [], "fail": [], "stop_clean": true}
+{"leg": 61, "commit": "89666aae90599cf2cea555a04df9387bb129feb7", "status": "OK"}
+{"leg": "w1-json-pipeline-f-r1-1", "status": "OK", "samples_timed": 20, "void": [], "fail": [], "stop_clean": true}
+{"leg": 62, "commit": "c7eaf09df07f85d7535ec2c1955e4256e379a9b3", "status": "OK"}
+{"leg": "w1-json-pipeline-f-r1-2", "status": "OK", "samples_timed": 20, "void": [], "fail": [], "stop_clean": true}
+{"leg": 63, "commit": "a5c8a9beed7ec1e5180e7e6caaeccd72221c9d46", "status": "OK"}
+{"leg": "w1-json-pipeline-c-r1-2", "status": "OK", "samples_timed": 20, "void": [], "fail": [], "stop_clean": true}
+{"leg": 64, "commit": "404b0f3760906371cb80b6b82aedb73f17e05011", "status": "OK"}
+{"leg": "w1-json-pipeline-f-r2-1", "status": "OK", "samples_timed": 20, "void": [], "fail": [], "stop_clean": true}
+{"leg": 65, "commit": "aadbfec93702bb4e458a8078c13052eb02156aae", "status": "OK"}
+{"leg": "w1-json-pipeline-c-r2-1", "status": "OK", "samples_timed": 20, "void": [], "fail": [], "stop_clean": true}
+{"leg": 66, "commit": "91dfdbeaf4973151ca685578c585183e345797f1", "status": "OK"}
+{"leg": "w1-json-pipeline-c-r2-2", "status": "OK", "samples_timed": 20, "void": [], "fail": [], "stop_clean": true}
+{"leg": 67, "commit": "51ff0badd7087ca659da06fa4fb3d63365ac8895", "status": "OK"}
+{"leg": "w1-json-pipeline-f-r2-2", "status": "OK", "samples_timed": 20, "void": [], "fail": [], "stop_clean": true}
+{"leg": 68, "commit": "01d880b3dd224b8c6c3af4da4a3c58fa4e826210", "status": "OK"}
+{"leg": "x1s-json-pipeline-c-r1-1", "status": "OK", "samples_timed": 3200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 69, "commit": "e42673fd30809bcc75f797158174fe577e0b2107", "status": "OK"}
+{"leg": "x1s-json-pipeline-f-r1-1", "status": "OK", "samples_timed": 3200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 70, "commit": "4ced6054f3d75f12264dc32bac88fc3cad2082b3", "status": "OK"}
+{"leg": "x1s-json-pipeline-f-r1-2", "status": "OK", "samples_timed": 3200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 71, "commit": "c8d6cc4eddbfa4e99971ae8d135725186646a8a7", "status": "OK"}
+{"leg": "x1s-json-pipeline-c-r1-2", "status": "OK", "samples_timed": 3200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 72, "commit": "f12c7f5af8ad97168dec37b5e236aa69c74566a2", "status": "OK"}
+{"leg": "x1s-json-pipeline-c-r1-3", "status": "OK", "samples_timed": 3200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 73, "commit": "e7de3004259de76ff33825c18cc4f100bbc0b0eb", "status": "OK"}
+{"leg": "x1s-json-pipeline-f-r1-3", "status": "OK", "samples_timed": 3200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 74, "commit": "4dc497953d02bbe810f3185c09cdca1a8c156734", "status": "OK"}
+{"leg": "x1s-json-pipeline-f-r1-4", "status": "OK", "samples_timed": 3200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 75, "commit": "f6343c2fb3a650a90855acad3e21a34b5d54c6cc", "status": "OK"}
+{"leg": "x1s-json-pipeline-c-r1-4", "status": "OK", "samples_timed": 3200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 76, "commit": "5e634526e194d246ce4ec4197cdb72259816b63a", "status": "OK"}
+{"leg": "x1s-json-pipeline-f-r2-1", "status": "OK", "samples_timed": 3200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 77, "commit": "8323a06bebf4a8a337eabd4fd78e36f8af977e9a", "status": "OK"}
+{"leg": "x1s-json-pipeline-c-r2-1", "status": "OK", "samples_timed": 3200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 78, "commit": "e5151ca588c9b7cb48b04200bdfe6d575984fdaa", "status": "OK"}
+{"leg": "x1s-json-pipeline-c-r2-2", "status": "OK", "samples_timed": 3200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 79, "commit": "a8857ada8e3f340f8eb22ceef4a38e0b7278842c", "status": "OK"}
+{"leg": "x1s-json-pipeline-f-r2-2", "status": "OK", "samples_timed": 3200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 80, "commit": "f2426c9097de6de1e59de970b7aeaccc5c3ac9fb", "status": "OK"}
+{"leg": "x1s-json-pipeline-f-r2-3", "status": "OK", "samples_timed": 3200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 81, "commit": "1322daab043e0b6ad8350512e2be3aec8406a3fb", "status": "OK"}
+{"leg": "x1s-json-pipeline-c-r2-3", "status": "OK", "samples_timed": 3200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 82, "commit": "46eaf26cdd8cfe9c24182d26398e46e3e34e416e", "status": "OK"}
+{"leg": "x1s-json-pipeline-c-r2-4", "status": "OK", "samples_timed": 3200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 83, "commit": "f0043c0196d81d032d33e2ede4901ffb3bf677a0", "status": "OK"}
+{"leg": "x1s-json-pipeline-f-r2-4", "status": "OK", "samples_timed": 3200, "void": [], "fail": [], "stop_clean": true}
+{"leg": 84, "commit": "79c86f5256ea5e155f1a104137b6fddc64708633", "status": "OK"}
+{"aggregate": "skipped (partial segment 2..84 of 84); run --closing when the whole plan is done"}

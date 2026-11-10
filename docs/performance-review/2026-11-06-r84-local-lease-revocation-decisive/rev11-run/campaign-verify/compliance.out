@@ -1,0 +1,20 @@
+=== compliance ===
+status_lines       48
+HEAD 200d9b2f516ce908631973394a1c18a3faaf6700
+main ea63e9f69ba07458cdf150b1dc1c967faf1c61de
+tags       41
+-- protected diff vs HEAD/preflight --
+docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev10 wt=0 pre..HEAD=0
+docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev10-run wt=0 pre..HEAD=0
+docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9 wt=0 pre..HEAD=0
+docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9-run wt=0 pre..HEAD=0
+docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/deviations.md wt=0 pre..HEAD=0
+docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/round-r84-verdict.md wt=0 pre..HEAD=0
+docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/round-r84-rev9-verdict.md wt=0 pre..HEAD=0
+-- campaign window reflog non-commit ops --
+-- remote branch --
+       0
+-- pycache anywhere --
+       4
+-- pycache under rev11/rev11-run --
+       0

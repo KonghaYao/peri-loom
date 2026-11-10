@@ -1,0 +1,43 @@
+=== §2.2 per-round throughput (warmup=false only) ===
+  C-r1  tp=1176.06 qps
+  C-r2  tp=1164.44 qps
+  F-r1  tp=1300.34 qps
+  F-r2  tp=1108.49 qps
+  doc: C-r1 1176.06  F-r1 1300.34  C-r2 1164.44  F-r2 1108.49
+  r1 F/C = 1.1057 (doc 1.1057)
+  r2 F/C = 0.9519 (doc 0.9519)
+
+=== §2.2 naive check: counting warmup blocks would break it ===
+  C-r1 all-20-blocks tp=1212.08
+  C-r2 all-20-blocks tp=1146.56
+  F-r1 all-20-blocks tp=1218.55
+  F-r2 all-20-blocks tp=1136.89
+
+=== §2.2 merged 8 legs ===
+  pooled C=1170.2199 F=1196.7753  merged F/C = 1.022693 (doc 1.022693 / 1.02269)
+  per-leg mean C=1170.7794 F=1208.3603  ratio = 1.032099 (doc 1.032099 / 1.03210)
+
+=== §2.3 duty cycle (per-leg pairing) ===
+  C-r1-1 timed_wall=2.697s all_wall=3.223s timed_seconds=29.90 duty=9.02% all=10.78%
+  C-r1-4 timed_wall=2.745s all_wall=3.377s timed_seconds=30.05 duty=9.14% all=11.24%
+  C-r2-2 timed_wall=2.827s all_wall=3.449s timed_seconds=30.10 duty=9.39% all=11.46%
+  C-r2-3 timed_wall=2.669s all_wall=3.528s timed_seconds=30.18 duty=8.84% all=11.69%
+  F-r1-2 timed_wall=2.569s all_wall=3.161s timed_seconds=29.79 duty=8.62% all=10.61%
+  F-r1-3 timed_wall=2.353s all_wall=3.404s timed_seconds=30.08 duty=7.82% all=11.32%
+  F-r2-1 timed_wall=2.686s all_wall=3.274s timed_seconds=29.95 duty=8.97% all=10.93%
+  F-r2-4 timed_wall=3.088s all_wall=3.763s timed_seconds=30.42 duty=10.15% all=12.37%
+  doc duty(timed) 7.82%-10.15%   got 7.823%-10.150%
+  doc duty(all)  10.61%-12.37%   got 10.612%-12.370%
+
+=== §2.2 per-level qps arithmetic mean (8 legs) 1531/1050/1149/1134 ===
+  c1   n=8 arithmetic mean qps = 1531.34
+  c4   n=8 arithmetic mean qps = 1050.12
+  c8   n=8 arithmetic mean qps = 1148.77
+  c16  n=8 arithmetic mean qps = 1134.22
+
+=== §2.2 p95 / p99 per round (linear interpolation, pooled per arm-round) ===
+Traceback (most recent call last):
+  File "/private/tmp/r84-spec/verify-v6/scripts/i_x1.py", line 113, in <module>
+    if TIMED(r['block']):
+       ^^^^^
+NameError: name 'TIMED' is not defined

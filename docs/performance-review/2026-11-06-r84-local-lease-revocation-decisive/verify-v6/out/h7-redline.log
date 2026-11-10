@@ -1,0 +1,59 @@
+=== H7a: R83 -> v6 ===
+  changed=23 added=388 deleted=6 (doc: 23 / 62 / 6)
+
+  deleted leaves:
+   performance.scenarios[5].gated_level   (under performance.scenarios[5]: True)
+   performance.scenarios[5].legs_order_round1[2]   (under performance.scenarios[5]: True)
+   performance.scenarios[5].legs_order_round1[3]   (under performance.scenarios[5]: True)
+   performance.scenarios[5].legs_order_round2[2]   (under performance.scenarios[5]: True)
+   performance.scenarios[5].legs_order_round2[3]   (under performance.scenarios[5]: True)
+   performance.scenarios[5].levels_note   (under performance.scenarios[5]: True)
+  all deleted under scenarios[5]: True
+
+  changed leaves:
+   performance.gates.concurrency_x1.note                                    '每级 50 请求、级间 ≥2 s；若某腿出现 429 或任何配额拒绝，该腿作废并' -> '每腿 = X1S.c8-sustained（8 客户端 x 500 请求，100'
+   performance.gates.concurrency_x1.pass_function                           'PASS iff 两轮的 p95 比与 qps 比都满足 rule。' -> 'PASS iff 两轮都满足 rule（含各 CI 条款与 slow_rate '
+   performance.gates.concurrency_x1.rule                                    'p95(F)/p95(C) ≤ 1.10 且 CI 上界 ≤ 1.35；qps(' -> '主统计量 R_round = tp_arm(F)/tp_arm(C)（warmu'
+   performance.gates.non_inferiority_latency.pass_function                  'PASS iff 每一轮每一个 applies_to 场景都满足 rule；否则' -> 'PASS iff 每一轮每一个 applies_to 场景都满足其映射规则。未满'
+   performance.gates.non_inferiority_latency.per_round                      '两轮的比值都必须 ≤ 1.10；两轮同向为正更稳健，但不作为额外门槛。' -> '两轮的比值都必须满足各自规则的固定边距条款；两轮同向只作报告。'
+   performance.gates.non_inferiority_latency.rule                           'trimmed_mean(F)/trimmed_mean(C) ≤ 1.10 且' -> '按 rule_dispatch 把 applies_to 的每个字符串映射到唯一'
+   performance.gates.soak.pacing_rule                                       'R62/R64 的口径：不要为了凑速度而在同一秒内打满 500 rps。冻结 p' -> 'r84 **收紧**（相对 R83）。冻结 pacing = 8 客户端 x 5'
+   performance.gates.soak.rule                                              'F 臂窗口内最后 20% 的每秒吞吐 ≥ 0.90 × 最前 20%；F/C 吞' -> '记录级分类先行（§4.0.3）：任一 fail 类记录 ⇒ 该腿 FAIL 且不'
+   performance.scenario_sample_size_note                                    '本轮样本量在冻结时写死（R82 的同一组数字从未执行，故 R83 对 X1 每级' -> '本轮样本量在冻结时写死（R82 的同一组数字从未执行，故 R83 对 X1 每级'
+   performance.scenarios[3].timed_samples_per_leg                           '20' -> '60'
+   performance.scenarios[5].id                                              'X1.concurrency' -> 'X1L.ladder'
+   performance.scenarios[5].primary                                         'true' -> 'false'
+   performance.statistics.primary_statistic                                 '10% trimmed mean（去掉最高/最低各 10% 后取均值）。**回落' -> '10% trimmed mean（去掉最高/最低各 10% 后取均值）。**回落'
+   performance.statistics.sample_count_check                                'F1 每臂 500 个 timed 样本（2 轮 × 2 leg × 125）。' -> 'F1 每臂 500 个 timed 样本（2 轮 × 2 leg × 125）。'
+   performance.verdict_rules.NOT_PROVEN                                     '点估计通过但 CI 上界超阈值（功效不足）。NOT_PROVEN 不得表述为 P' -> '点估计通过但 CI 上界超阈值（功效不足）；或 merged 一致性不成立；或尾'
+   performance.verdict_rules.NOT_PROVEN_triggers[0]                         '任一硬门槛的 CI 上界超阈值而点估计通过' -> '任一硬门槛的 CI 上界超阈值而点估计通过 => NOT_PROVEN(NP-E'
+   performance.verdict_rules.NOT_PROVEN_triggers[1]                         '同一 (scenario, arm, round) 槽位作废达到重跑上限 2 次' -> '同一 (scenario, arm, round) 槽位作废达到重跑上限 2 次'
+   performance.verdict_rules.NOT_PROVEN_triggers[2]                         'retention 因 (A − C) < 0 不可评估' -> 'retention 因 (A - C) < 0 不可评估 => NOT_PROV'
+   performance.verdict_rules.NOT_PROVEN_triggers[3]                         '关键指标采集缺失（W1 的 query_ms 缺失、SOAK 的分块吞吐缺失、X' -> '关键指标采集缺失（W1 的 query_ms、SOAK 的分块吞吐、X1 的 q'
+   performance.verdict_rules.NOT_PROVEN_triggers[4]                         'performance 从未开跑（construction probe 失败或 ' -> 'performance 从未开跑（construction probe 失败或 '
+   revision_4.numeric_authority.sample_sizes.B1_timed_per_leg               '20' -> '60'
+   revision_4.numeric_authority.sample_sizes.note                           '只允许上调；本表是唯一权威' -> '只允许上调；本表是唯一权威。B1 由 20 上调到 60（R83 note 自授'
+   verdict.round_rules[6]                                                   '**round = NOT_PROVEN（reason = correctnes' -> '**round = NOT_PROVEN（reason = correctnes'
+
+=== H7b: no threshold relaxation ===
+  R83 has a thresholds table: False (r84 ADDS the 40-item table via op18)
+  => there is no R83 threshold table to relax; the 40-item table is new in r84
+  40/40 values equal the appendix-C block: True
+  threshold keys equal: False (n=40)
+  numeric threshold changes: NONE (40/40 identical)
+
+=== H7c: gate-level threshold literals unchanged ===
+  cx1.rule red-line literals (doc: >=0.90 / >=0.80 / <=1.10 / <=1.35): [('>= 0.90', True), ('>= 0.80', True), ('<= 1.10', True), ('<= 1.35', True)]
+  soak.rule >= 0.90: True
+  soak.pacing_rule identical to R83: False (expected False: v5 TIGHTENED it, E8)
+    R83: R62/R64 的口径：不要为了凑速度而在同一秒内打满 500 rps。冻结 pacing = 8 客户端 × 500 请求/腿、100 预热 + 400 计时、块间 1.2 s（driver 见 docs/perfor
+    v6 : r84 **收紧**（相对 R83）。冻结 pacing = 8 客户端 x 500 请求/腿、100 预热 + 400 计时、块间 1.2 s（driver 见 docs/performance-review/2026
+  soak.pass_function identical: True
+  verdict_rules.retest_rule identical: True
+  fail_conditions identical: True
+  void_conditions identical: True
+  retention identical: True
+  round_rules[6] identical: False
+
+=== H7d: old=>new grid over "ceiling/floor" style literals ===
+  numeric string literals: R83=70 v6=225 (not a per-threshold grid; see H7b for the authoritative check)

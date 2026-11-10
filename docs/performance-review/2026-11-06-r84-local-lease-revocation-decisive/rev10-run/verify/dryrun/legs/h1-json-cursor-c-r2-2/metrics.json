@@ -1,0 +1,16 @@
+{
+  "before": {
+    "platform": {
+      "session_seats": 0,
+      "active_permits": 0,
+      "unknown_held_permits": 0
+    }
+  },
+  "after": {
+    "platform": {
+      "session_seats": 0,
+      "active_permits": 0,
+      "unknown_held_permits": 0
+    }
+  }
+}

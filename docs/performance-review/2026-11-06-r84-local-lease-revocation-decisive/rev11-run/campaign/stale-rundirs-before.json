@@ -1,0 +1,108 @@
+{
+ "note": "Prior-epoch r84-rev9 run directories under /private/tmp/r84-stageA-exec/runs were renamed (mv, same filesystem) into runs-prior-epoch-r84-rev9/ before the rev11 campaign, because legs/scripts/leglib.py pins that RUNS path and legrun.py aborts when a leg's run directory already exists. Nothing was deleted or modified; the per-file sha256 rows of both inventories were compared and are identical (see stale-rundirs-move.json). Full per-file inventory kept outside the repo at /private/tmp/r84-rev11-campaign/stale-rundirs-before.json.",
+ "before": {
+  "perf-f1-json-pipeline-a-r1-1": {
+   "files": 4972,
+   "bytes": 116792496,
+   "tree_sha256": "ef082c1f6365a816bc3eff0799730e2a20d9fac6c82dd16f4387489385e58eea"
+  },
+  "perf-f1-json-pipeline-a-r1-2": {
+   "files": 4964,
+   "bytes": 116672037,
+   "tree_sha256": "353bd8bdf03bfd96b797cdb4e2785caf74fabb298effb7c5820cdbe04d7096a6"
+  },
+  "perf-f1-json-pipeline-a-r2-1": {
+   "files": 4995,
+   "bytes": 116587374,
+   "tree_sha256": "cb55e2494b65aa9f99c239aab551aa92fd5df07b52ebd6a99e4059c79a3adb6c"
+  },
+  "perf-f1-json-pipeline-a-r2-2": {
+   "files": 4946,
+   "bytes": 116600773,
+   "tree_sha256": "1db68e3f3ffa8692c88d9ec028761decf7df266a9d923eef0b245a18facd74cc"
+  },
+  "perf-f1-json-pipeline-c-r1-1": {
+   "files": 4937,
+   "bytes": 116299714,
+   "tree_sha256": "8e60f098db9effe9b2e18fe5aa27df8e5be7c29729cfca93e922626e412385ba"
+  },
+  "perf-f1-json-pipeline-c-r1-2": {
+   "files": 4955,
+   "bytes": 116591591,
+   "tree_sha256": "5acc422c74b38fe9c4a0700d49336a32ca4aac4108ee0b24fff2348601d5d400"
+  },
+  "perf-f1-json-pipeline-c-r2-1": {
+   "files": 4966,
+   "bytes": 116707730,
+   "tree_sha256": "0917ff031fd9da2a5fc742b37cf26b47965635890124b387c7324d426d83212e"
+  },
+  "perf-f1-json-pipeline-c-r2-2": {
+   "files": 4954,
+   "bytes": 116415667,
+   "tree_sha256": "6d9d7cc629693d6c9a8752463cff1c05b98636c6e00512485abb46a15ae52e66"
+  },
+  "perf-f1-json-pipeline-f-r1-1": {
+   "files": 4962,
+   "bytes": 116738334,
+   "tree_sha256": "805a9dc7d272c8a8d62bfa2c558cf654f3f83b0a75a5b7b6230946f50fe76e39"
+  },
+  "perf-f1-json-pipeline-f-r1-2": {
+   "files": 4973,
+   "bytes": 116554745,
+   "tree_sha256": "ada0187b7759bd0cf53d04c233d9b1890ed674ac8c7814666c32683e603a405c"
+  },
+  "perf-f1-json-pipeline-f-r2-1": {
+   "files": 4967,
+   "bytes": 116661013,
+   "tree_sha256": "3c684316dc1961e690db1ace5a62430c7d68b2e0dbb447baf3e37ded7d3f7ae5"
+  },
+  "perf-f1-json-pipeline-f-r2-2": {
+   "files": 4962,
+   "bytes": 116418772,
+   "tree_sha256": "85ac6e1dd193ad43b98d7567dda12deeacc5127c25e120c538d18edcd828a67d"
+  },
+  "perf-f1-protobuf-pipeline-a-r1-1": {
+   "files": 4954,
+   "bytes": 116071628,
+   "tree_sha256": "0099974575ad69e04ba782c0ae43457bb4a4d5d9b1ea61e57ecc944a3768def3"
+  }
+ },
+ "before_total_files": 64507,
+ "before_total_bytes": 1515111874,
+ "move": {
+  "moved_from": "/private/tmp/r84-stageA-exec/runs",
+  "moved_to": "/private/tmp/r84-stageA-exec/runs-prior-epoch-r84-rev9",
+  "dirs": 13,
+  "identical": {
+   "perf-f1-json-pipeline-a-r1-1": true,
+   "perf-f1-json-pipeline-a-r1-2": true,
+   "perf-f1-json-pipeline-a-r2-1": true,
+   "perf-f1-json-pipeline-a-r2-2": true,
+   "perf-f1-json-pipeline-c-r1-1": true,
+   "perf-f1-json-pipeline-c-r1-2": true,
+   "perf-f1-json-pipeline-c-r2-1": true,
+   "perf-f1-json-pipeline-c-r2-2": true,
+   "perf-f1-json-pipeline-f-r1-1": true,
+   "perf-f1-json-pipeline-f-r1-2": true,
+   "perf-f1-json-pipeline-f-r2-1": true,
+   "perf-f1-json-pipeline-f-r2-2": true,
+   "perf-f1-protobuf-pipeline-a-r1-1": true
+  },
+  "rows_identical": {
+   "perf-f1-json-pipeline-a-r1-1": true,
+   "perf-f1-json-pipeline-a-r1-2": true,
+   "perf-f1-json-pipeline-a-r2-1": true,
+   "perf-f1-json-pipeline-a-r2-2": true,
+   "perf-f1-json-pipeline-c-r1-1": true,
+   "perf-f1-json-pipeline-c-r1-2": true,
+   "perf-f1-json-pipeline-c-r2-1": true,
+   "perf-f1-json-pipeline-c-r2-2": true,
+   "perf-f1-json-pipeline-f-r1-1": true,
+   "perf-f1-json-pipeline-f-r1-2": true,
+   "perf-f1-json-pipeline-f-r2-1": true,
+   "perf-f1-json-pipeline-f-r2-2": true,
+   "perf-f1-protobuf-pipeline-a-r1-1": true
+  },
+  "all_identical": true
+ }
+}

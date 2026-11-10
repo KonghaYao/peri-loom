@@ -1,0 +1,188 @@
+{
+  "schema": "r84-rev12-v18-meta-shapes-v1",
+  "source": "design §10.11(9.4) / §6.3 item 27",
+  "note": "slot_exhausted must be a bool, rerun_index must be an int (bool excluded); anything else lands on the existing third state -> G2.17 FAIL. 9 shapes tighten accepted->third, 0 shapes loosen third->accepted, 5 legal shapes are unchanged, 2 were already third.",
+  "shapes": [
+    {
+      "name": "rerun_index-absent",
+      "meta": {
+        "status": "OK",
+        "leg_id": "rerun_index-absent"
+      },
+      "void_dirs": [],
+      "expected_v6_state": "accepted",
+      "expected_state": "accepted"
+    },
+    {
+      "name": "rerun_index-0",
+      "meta": {
+        "status": "OK",
+        "leg_id": "rerun_index-0",
+        "rerun_index": 0
+      },
+      "void_dirs": [],
+      "expected_v6_state": "accepted",
+      "expected_state": "accepted"
+    },
+    {
+      "name": "rerun_index-1-with-void",
+      "meta": {
+        "status": "OK",
+        "leg_id": "rerun_index-1-with-void",
+        "rerun_index": 1,
+        "void_attempts": [
+          {
+            "k": 0
+          }
+        ]
+      },
+      "void_dirs": [
+        "attempt-0"
+      ],
+      "expected_v6_state": "accepted",
+      "expected_state": "accepted"
+    },
+    {
+      "name": "rerun_index-empty-dict",
+      "meta": {
+        "status": "OK",
+        "leg_id": "rerun_index-empty-dict",
+        "rerun_index": {}
+      },
+      "void_dirs": [],
+      "expected_v6_state": "accepted",
+      "expected_state": "third"
+    },
+    {
+      "name": "rerun_index-empty-list",
+      "meta": {
+        "status": "OK",
+        "leg_id": "rerun_index-empty-list",
+        "rerun_index": []
+      },
+      "void_dirs": [],
+      "expected_v6_state": "accepted",
+      "expected_state": "third"
+    },
+    {
+      "name": "rerun_index-empty-string",
+      "meta": {
+        "status": "OK",
+        "leg_id": "rerun_index-empty-string",
+        "rerun_index": ""
+      },
+      "void_dirs": [],
+      "expected_v6_state": "accepted",
+      "expected_state": "third"
+    },
+    {
+      "name": "rerun_index-string-zero",
+      "meta": {
+        "status": "OK",
+        "leg_id": "rerun_index-string-zero",
+        "rerun_index": "0"
+      },
+      "void_dirs": [],
+      "expected_v6_state": "accepted",
+      "expected_state": "third"
+    },
+    {
+      "name": "rerun_index-bool-true",
+      "meta": {
+        "status": "OK",
+        "leg_id": "rerun_index-bool-true",
+        "rerun_index": true
+      },
+      "void_dirs": [],
+      "expected_v6_state": "third",
+      "expected_state": "third"
+    },
+    {
+      "name": "rerun_index-float-2",
+      "meta": {
+        "status": "OK",
+        "leg_id": "rerun_index-float-2",
+        "rerun_index": 2.0
+      },
+      "void_dirs": [],
+      "expected_v6_state": "third",
+      "expected_state": "third"
+    },
+    {
+      "name": "slot_exhausted-absent",
+      "meta": {
+        "status": "OK",
+        "leg_id": "slot_exhausted-absent"
+      },
+      "void_dirs": [],
+      "expected_v6_state": "accepted",
+      "expected_state": "accepted"
+    },
+    {
+      "name": "slot_exhausted-false",
+      "meta": {
+        "status": "OK",
+        "leg_id": "slot_exhausted-false",
+        "slot_exhausted": false
+      },
+      "void_dirs": [],
+      "expected_v6_state": "accepted",
+      "expected_state": "accepted"
+    },
+    {
+      "name": "slot_exhausted-yes",
+      "meta": {
+        "status": "OK",
+        "leg_id": "slot_exhausted-yes",
+        "slot_exhausted": "yes"
+      },
+      "void_dirs": [],
+      "expected_v6_state": "accepted",
+      "expected_state": "third"
+    },
+    {
+      "name": "slot_exhausted-1",
+      "meta": {
+        "status": "OK",
+        "leg_id": "slot_exhausted-1",
+        "slot_exhausted": 1
+      },
+      "void_dirs": [],
+      "expected_v6_state": "accepted",
+      "expected_state": "third"
+    },
+    {
+      "name": "slot_exhausted-0",
+      "meta": {
+        "status": "OK",
+        "leg_id": "slot_exhausted-0",
+        "slot_exhausted": 0
+      },
+      "void_dirs": [],
+      "expected_v6_state": "accepted",
+      "expected_state": "third"
+    },
+    {
+      "name": "slot_exhausted-empty-list",
+      "meta": {
+        "status": "OK",
+        "leg_id": "slot_exhausted-empty-list",
+        "slot_exhausted": []
+      },
+      "void_dirs": [],
+      "expected_v6_state": "accepted",
+      "expected_state": "third"
+    },
+    {
+      "name": "slot_exhausted-empty-dict",
+      "meta": {
+        "status": "OK",
+        "leg_id": "slot_exhausted-empty-dict",
+        "slot_exhausted": {}
+      },
+      "void_dirs": [],
+      "expected_v6_state": "accepted",
+      "expected_state": "third"
+    }
+  ]
+}

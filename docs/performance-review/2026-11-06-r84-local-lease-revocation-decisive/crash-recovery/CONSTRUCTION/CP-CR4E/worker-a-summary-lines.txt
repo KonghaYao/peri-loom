@@ -1,0 +1,36 @@
+2774687.694014 NATIVE_LEASE_REVALIDATE pass=1 interval_ms=1000 polled=0 skipped=0 ok=0 revoked=0 mismatch=0 errors=0 elapsed_us=6
+2774687.694014 NATIVE_LEASE_VALIDATED pid=97242 started_ms=2774676267 completed_ms=2774676267 deadline_ms=2774706252 authority_remaining_ms=29990 binding={"database":{"namespace":{"tenant":"local_default","database":"demo"},"branch":"main"},"root_incarnation":"e3181d0a95d984ef15f412993e1b3d27d51c372b466f4d5556b8dfd4273d0faa","authority_term":1,"branch_incarnation":1,"epoch":1,"worker_id":"worker-a","lease_id":"6df427ce192eaabad81d173d33f8313a","grant_id":"3d2ee3767252b532c4573692a4adb447","renewal_sequence":0,"role":"writer"}
+2774687.694014 NATIVE_LEASE_VALIDATED pid=97242 started_ms=2774676353 completed_ms=2774676354 deadline_ms=2774706251 authority_remaining_ms=29903 binding={"database":{"namespace":{"tenant":"local_default","database":"demo"},"branch":"main"},"root_incarnation":"e3181d0a95d984ef15f412993e1b3d27d51c372b466f4d5556b8dfd4273d0faa","authority_term":1,"branch_incarnation":1,"epoch":1,"worker_id":"worker-a","lease_id":"6df427ce192eaabad81d173d33f8313a","grant_id":"3d2ee3767252b532c4573692a4adb447","renewal_sequence":0,"role":"writer"}
+2774687.694014 NATIVE_LEASE_REVALIDATE pass=2 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=5610
+2774687.694014 NATIVE_LEASE_REVALIDATE pass=3 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=2230
+2774687.694014 NATIVE_LEASE_REVALIDATE pass=4 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=1901
+2774687.694014 NATIVE_LEASE_REVALIDATE pass=5 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=1608
+2774687.694014 NATIVE_LEASE_REVALIDATE pass=6 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=5198
+2774687.694014 NATIVE_LEASE_REVALIDATE pass=7 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=1736
+2774687.694014 NATIVE_LEASE_REVALIDATE pass=8 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=8623
+2774687.694014 NATIVE_LEASE_REVALIDATE pass=9 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=11630
+2774687.694014 NATIVE_LEASE_REVALIDATE pass=10 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=6241
+2774687.694014 NATIVE_LEASE_REVALIDATE pass=11 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=4703
+2774687.694014 NATIVE_LEASE_REVALIDATE pass=12 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=5752
+2774687.723174 NATIVE_LEASE_REVALIDATE pass=13 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=1481
+drain NATIVE_LEASE_REVALIDATE pass=14 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=6638
+drain NATIVE_LEASE_REVALIDATE pass=15 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=6483
+drain NATIVE_LEASE_REVALIDATE pass=16 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=5840
+drain NATIVE_LEASE_REVALIDATE pass=17 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=6451
+drain NATIVE_LEASE_REVALIDATE pass=18 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=6182
+2774692.865818 NATIVE_LEASE_VALIDATED pid=97242 started_ms=2774692863 completed_ms=2774692864 deadline_ms=2774722842 authority_remaining_ms=29984 binding={"database":{"namespace":{"tenant":"local_default","database":"demo"},"branch":"main"},"root_incarnation":"e3181d0a95d984ef15f412993e1b3d27d51c372b466f4d5556b8dfd4273d0faa","authority_term":1,"branch_incarnation":1,"epoch":1,"worker_id":"worker-a","lease_id":"6df427ce192eaabad81d173d33f8313a","grant_id":"3d2ee3767252b532c4573692a4adb447","renewal_sequence":1,"role":"writer"}
+2774693.600697 NATIVE_LEASE_REVALIDATE pass=19 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=6230
+2774694.692478 level=warn event=lease_revalidation outcome=error database=local_default/demo error=authority transport failed; outcome may be unknown
+2774694.692478 NATIVE_LEASE_REVALIDATE pass=20 interval_ms=1000 polled=1 skipped=0 ok=0 revoked=0 mismatch=0 errors=1 elapsed_us=253236
+2774695.558354 level=info event=lease_revalidation outcome=recovered databases=1
+2774695.558372 NATIVE_LEASE_REVALIDATE pass=21 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=8079
+2774696.506452 NATIVE_LEASE_REVALIDATE pass=22 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=3808
+2774697.718605 level=warn event=lease_revalidation outcome=error database=local_default/demo error=authority transport failed; outcome may be unknown
+2774697.718605 NATIVE_LEASE_REVALIDATE pass=23 interval_ms=1000 polled=1 skipped=0 ok=0 revoked=0 mismatch=0 errors=1 elapsed_us=252321
+2774698.584880 level=info event=lease_revalidation outcome=recovered databases=1
+2774698.584892 NATIVE_LEASE_REVALIDATE pass=24 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=6777
+2774699.542958 NATIVE_LEASE_REVALIDATE pass=25 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=6009
+2774700.735297 level=warn event=lease_revalidation outcome=error database=local_default/demo error=authority transport failed; outcome may be unknown
+2774700.735297 NATIVE_LEASE_REVALIDATE pass=26 interval_ms=1000 polled=1 skipped=0 ok=0 revoked=0 mismatch=0 errors=1 elapsed_us=251138
+2774701.595249 level=info event=lease_revalidation outcome=recovered databases=1
+2774701.596947 NATIVE_LEASE_REVALIDATE pass=27 interval_ms=1000 polled=1 skipped=0 ok=1 revoked=0 mismatch=0 errors=0 elapsed_us=7072

@@ -1,0 +1,101 @@
+# gate-level extraction: the four pre-crash stages of run_r84(), frozen functions, unmodified code
+# NOT A VERDICT: evaluate_campaign() raises ValueError('no timed samples') right after these stages
+legs_discovered: 84
+histogram: {"FAIL": 6, "NOT_PROVEN": 1, "PASS": 90}
+A01   PASS   合并结果可 json 往返，且顺序应用 == 独立解析应用
+A02   PASS   applies_to 每项在 rule_dispatch 中恰有一条映射，且规则名属于已定义集合
+A03   PASS   performance.thresholds 与冻结的字面量表（附录 C 的 thresholds 块 = thresholds.json）逐项相等；比较对象是内联字面量，不得从合并树回填（v6 报告项 R5）
+A04   PASS   CC 块：6 段 norm 无分隔符连接 = 1,335 B 且 sha256 = block_sha256；逐项 normalized_sha256 匹配
+A05   PASS   percentile 只有一份文本（statistics 与 statistics_v84 逐字相同）
+A06   PASS   nearest-rank 只出现 1 次，且位于 statistics_v84.legacy_mode_note
+A07   PASS   三组条件的长度：void 9 / void_v84 2 / instrument 1
+A08   PASS   V11/V12 与 V10 的 id 不相交，且 V10 带 kind=instrument、不在 void 里
+A09   PASS   soak.pass_function 与 R83 逐字相同（clauses.pinned[8] 的哈希钉）
+A10   PASS   soak.driver 与 R83 逐字相同
+A11   PASS   retest_rule 仍只允许 void 条件重跑、仍点名三个 FAIL 类、上限仍是 2，且指向同槽位布局
+A12   PASS   fail_conditions[0..1] 与 void_conditions[0,1,2,5..8] 与 R83 逐字相同；只允许 void_conditions[3]/[4] 变更与 fail_conditions[2] 新增
+A13   PASS   addendum 声明 void 并集、V10 非 void、可重跑语义
+A14   PASS   round_rules[6] 已删批准通道，且保留 clause 镜像要求的 token
+A15   PASS   B1 样本量在三处一致：scenarios[3]=60、sample_sizes.B1=60、sample_count_check 提到 60
+A16   PASS   revision_3 的 sample_sizes 被显式声明为历史值（唯一权威 = revision_4）
+A17   PASS   threshold_manifest 的 59 条 path 全部可解析（零悬空）
+A18   PASS   merge_policy_override_v84 是对象形态、声明优先级、且 superseded_paths 恰为 SC-21 的 ruling 路径（v5，报告项 E4）
+A19   PASS   '只有协调者显式批准' 在合并产物中的残留路径集合与 superseded_paths 白名单逐项相等（机检豁免清单，v5 报告项 E4）
+A20   PASS   三个门都保留 R83 的键（P27..P41 不再悬空）
+A21   PASS   8 个 NP ID 齐全；revision 8 的 6 个 ID 相对次序不变；三门闭集等于 reason_priority 投影到自身集合的子序列；soak 闭集不含 REPORTING/TAIL/EFFICACY
+A22   PASS   三门（concurrency_x1 / soak / non_inferiority_latency）的门对象 not_proven_reasons 与 gate_reason_closure 逐项一致（同一闭集，无第二处定义冲突；v5 修 P1：v4 为恒真式且两门缺字段）
+A23   PASS   op 清单只含 replace/add，计数 42（revision 8 的 26 + revision 9 的 16）
+A24   PASS   阈值清单 40 项，且 0.90/0.80/1.10/1.35/1.30/1.20/1.50 一个不改
+A25   PASS   B1 的 legs_order_round1/2 必须是 8 元素，且逐项等于 X1S 的冻结序
+A26   PASS   entry 不变量的期望值必须与 B1 的 20 连发 + 1 close 一致，且 fail_conditions 有 3 条
+A27   PASS   byte_invariant 的掩码键集合是闭集，且每个 gated 场景都有条目
+A28   PASS   reason_priority 必须是全序且含全部 8 个 NP 标签；gate_reason_closure 必须落在其中
+G1.0  PASS   freeze identity frame=package (freeze.json package, freeze.txt package)
+G1.1  PASS   criteria.json f0fa8cf8f7cf3fa1 / 7357 lines / 432839 B == pin
+G1.10 PASS   appendix C: fenced block sha256 e2898895cf24058c == pin, 42 ops / 28 assertions, assertion list + canonical assertion/threshold hashes match
+G1.11 PASS   freeze.json pin block: file sha256, frozen_at_utc, frozen_before_any_r84_leg and merged_criteria identity all match [canonical_sha256 of the merged tree is 5c029427041142fe (reported, not pinned: the 
+G1.12 PASS   append-only files: frozen prefix unchanged and every line parses (legs/LEDGER.jsonl lines=84 bytes=26320)
+G1.2  PASS   checks/thresholds.json bf17e9a532b780fc / 726 lines == pin (static file, not derived)
+G1.2b PASS   thresholds.json criteria_identity b0ba48200f155296 is the predecessor declared in freeze.json.thresholds_lineage; live criteria.json f0fa8cf8f7cf3fa1/7357/432839 is the pinned tree (freeze.json merged
+G1.3  PASS   freeze.json merged_criteria f0fa8cf8f7cf3fa1/7357/432839 == actual
+G1.4  PASS   R83 criteria 9e88918e13740986 / 6319 lines / 356075 B == pin and == freeze.json input (2026-11-08-r83-local-lease-revocation-decisive)
+G1.5  PASS   epoch=r84-rev11 frozen_before_any_leg_of_epoch=true; frozen_before_any_r84_leg=False with 47 archived prior-epoch legs
+G1.6  PASS   merge replay: apply_seq == apply_indep == criteria.json (42 ops, 0 divergence; revision_10 appended after the replay)
+G1.7  PASS   40 threshold pin entries: criteria line literal + parsed value both match (lines 2422-2461)
+G1.8  PASS   appendix-C literal thresholds == checks/thresholds.json thresholds (40 items; THRESHOLDS_JSON source is the literal, not root)
+G1.9  PASS   37 frozen files match check-pins.json frozen_files byte for byte (EPOCH-TERMINATION-rev10.md, H-decisions.md, README.md, adversarial.md, checks/README.md, checks/check.py, checks/second_impl.py, check
+G2.1  PASS   derived leg plan == pin: B1.batch-20=16 F1.select-1=12 F1.select-1/pb=12 H1.content-20mb=8 L1.list-20=8 SOAK.c8=0 W1.insert=8 X1L.ladder=4 X1S.c8-sustained=16
+G2.10 FAIL   8 legs with wrong sample counts: ['h1-json-cursor-c-r1-1: 0 timed != 20', 'h1-json-cursor-c-r1-2: 0 timed != 20', 'h1-json-cursor-c-r2-1: 0 timed != 20', 'h1-json-cursor-c-r2-2: 0 timed != 20']
+G2.11 PASS   every (scenario, arm, round) cell has leg_index 1..n contiguous
+G2.12 PASS   every (scenario, round, arm) cell carries exactly the frozen leg count (B1 = 4/arm/round from rule_b1; X1S = 4; total 84)
+G2.13 PASS   no top-level <leg_id>-rerunN directory; every rerun lives inside its own slot under void/attempt-k
+G2.13 PASS   84 legs: leg.txt and meta.json agree on scenario/protocol/arm/round
+G2.14 PASS   X1S leg pins consistent: X1S lpr pin=4 scenario=4 legs_total pin=16 derived=16
+G2.2  PASS   campaign legs total 84 (composition B1=16 + SOAK.c8=0, per F-O1/F-O2)
+G2.3  PASS   B1 legs/arm/round = 4 (legs_order has 8 elements / 2 arms); timed/leg = 60; the order array IS the leg order in rev9
+G2.4  PASS   B1 round1 order C,F,F,C,C,F,F,C == X1S frozen order (4 C + 4 F)
+G2.4b PASS   B1 round2 order F,C,C,F,F,C,C,F == X1S frozen order
+G2.5  PASS   per-leg timed samples B1.batch-20=60 F1.select-1=125 F1.select-1/pb=125 H1.content-20mb=20 L1.list-20=125 W1.insert=20
+G2.6  PASS   X1S: 4000 records / 3200 timed / 16 timed blocks / 8 clients per leg; E1/E2 windows 1-80 and 321-400 (no rounding)
+G2.7  PASS   SOAK.c8 legs = 0 (F-O2: soak gate reads the 16 X1S legs)
+G2.8  PASS   leg counts match the plan for all 9 scenario keys (total 84)
+G2.9  PASS   campaign legs on disk = 84 == 84
+G3.1  PASS   percentile has exactly one r84 implementation; 'nearest-rank' appears once, only in statistics_v84.legacy_mode_note
+G3.2  PASS   sample-set field whitelist == ['gate_sample_set', 'ci_sample_set'] and no bare 'sample_set' key on any gate
+G3.3  PASS   ci_sample_set == gate_sample_set for every gate that declares both (point estimate / CI / per-leg detail share one sample set)
+G3.4  PASS   bootstrap: 2000 iterations, seed 20261108, leg clusters, 2.5/97.5 percentiles
+G3.5  PASS   tm10 definition pinned at :1766 (floor(0.10*240)=24)
+G3.6  PASS   decay direction pinned: E1/E2 = sum(first)/sum(last) duration ratio; E3 = throughput last/first (all three 'bigger is better')
+G3.7  NOT_PROVEN legs/perf-results.json absent => declared values unavailable (NP-INSTRUMENT: collection missing)
+G4.1  PASS   three-state vocabulary present: PASS / FAIL / NOT_PROVEN (verdict.performance_statuses delegates to verdict_rules; correctness keeps PASS/PARTIAL/FAIL/UNVERIFIED separately)
+G4.2  PASS   10 NOT_PROVEN triggers, each carrying an NP-ID inside the closed 8-ID set
+G4.3  PASS   reason_priority strictly ordered; gate closures == filtered subsequences and each gate object mirrors its closure (soak=['NP-VOID', 'NP-INSTRUMENT', 'NP-NOT-RUN'])
+G4.4  PASS   reduction = min(set, key=priority.index); round_rules[6] carries no approval channel
+G4.5  PASS   merge policy override: every NOT_PROVEN is non-mergeable; whitelist = ['self_consistency.checked[18].ruling'] (path read from criteria, not hardcoded)
+G4.6  PASS   NP-TAIL band: <=1.20 PASS, >1.50 & p<0.01 FAIL, everything else >1.20 NP-TAIL (1.20 and 1.50 boundaries as written at :1806)
+G5.1  PASS   84 legs: no 5xx / outcome_unknown / 503 / audit_unavailable (FAIL-class, never re-runnable)
+G5.2  PASS   84 legs: audit chain continuous (head==tail, 0 gaps, 0 previous-mismatch)
+G5.3  FAIL   seats/permits not zero: ['h1-json-cursor-c-r1-1: metrics.after.platform.session_seats absent', 'h1-json-cursor-c-r1-1: metrics.after.platform.active_permits absent', 'h1-json-cursor-c-r1-1: metrics.af
+G5.4  PASS   84 legs: launcher_stop outcome=clean, reason=terminal_proof_written, unresolved_operations=false
+G5.5  PASS   84 legs: every PERI_DIAG_* / PERI_NATIVE_GATE_TRACE / PERI_DURABILITY_OBSERVER / --sql-open-observer switch is 0
+G5.6  PASS   84 legs: platform/worker sha256 start == end
+G5.7  FAIL   masked sha256 differs inside ['B1.batch-20|json-pipeline']: [56]; 8 span/accounting problems: ['b1-json-pipeline-c-r1-1: response_masked_sha256 absent', 'b1-json-pipeline-c-r1-3: response_masked_sha25
+G5.8  PASS   4558 timed pipeline sample(s): execute == request_entries - close, close == 1, error == 0, total == request_entries
+G5.9  PASS   800 timed X1 pipeline sample(s): execute == request_entries - close, close == 1, error == 0, total == request_entries (extension invariant, no platform exemption); 0 X1S sample(s) carry no entry field
+G6.1  PASS   freeze.json frozen_at_utc parses as UTC: 2026-11-09T09:41:46Z
+G6.10 PASS   84 legs: ledger commit committer time inside [end_utc, next start_utc)
+G6.11 PASS   84 leg commits and the campaign commit match the frozen rule_8 grammar and agree with meta.json
+G6.12 PASS   git merge-base --is-ancestor 7f27eb95943e 4db33abba52b holds
+G6.13 PASS   freeze_tag_object = 'absent' on every leg (rule_3c allows it; disclosed, not a failure)
+G6.14 PASS   84 legs: every declared void/attempt-k/raw.jsonl matches its recorded sha256 and no undeclared attempt directory exists (0 void attempts)
+G6.15 PASS   84 legs: LEDGER rerun_index == meta.json rerun_index, and len(void_attempts) == rerun_index
+G6.16 PASS   84 legs: criteria_sha256 / protocol_sha256 / criteria_commit / freeze_tree / freeze_tag_object all equal the frozen identity (freeze_commit=7f27eb95943e, tag=absent)
+G6.17 FAIL   LEDGER history is not append-only: ['8ea57180 (f1-json-pipeline-a-r1-1): LEDGER absent at that commit', '52f4da3b (f1-json-pipeline-c-r1-1): LEDGER absent at that commit', '2072e194 (f1-json-pipeline-
+G6.2  PASS   no_post_hoc_downgrade pinned at :745 (demoting an unmet literal expectation to a report item is forbidden)
+G6.3  PASS   rule_3a requires the 5 constant per-leg stamps ['criteria_sha256', 'criteria_commit', 'freeze_tree', 'protocol_sha256', 'freeze_tag_object']
+G6.4  PASS   freeze (2026-11-09T09:41:46Z) precedes the first leg start (f1-json-pipeline-a-r1-1, +1845s)
+G6.5  PASS   no file inside any leg directory predates the freeze timestamp
+G6.6  PASS   per-leg stamps constant across 84 legs and leg.txt == meta.stamp for all five fields
+G6.7  FAIL   post-hoc downgrade detected: missing gates ['non_inferiority_latency', 'non_inferiority_h1', 'concurrency_x1', 'soak', 'write_w1', 'retention'], demoted [], missing applies_to ['F1 json-pipeline', 'F1
+G6.8  FAIL   LEDGER content anchors disagree: ['h1-json-cursor-c-r1-1: raw_sha256 missing', 'h1-json-cursor-f-r1-1: raw_sha256 missing', 'h1-json-cursor-f-r1-2: raw_sha256 missing', 'h1-json-cursor-c-r1-2: raw_sha
+G6.9  PASS   LEDGER start_utc strictly monotonic across 84 lines

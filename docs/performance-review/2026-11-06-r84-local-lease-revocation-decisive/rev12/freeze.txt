@@ -1,0 +1,140 @@
+r84 判据冻结清单（epoch r84-rev12；criteria revision 10）
+# 机器块：每个 name=value 行一个 token；注释只用 # 行或 key: value 行。
+title: 本地租约撤销的决策关键子集（rev12 仪器最小修复轮；判据文本逐字节等于 rev10）
+kind: 仪器修订轮（无阈值/样本量/统计口径/腿序变更；criteria.json 逐字节等于 rev10）
+round=r84
+epoch=r84-rev12
+revision=12
+criteria_revision=10
+criteria_version=r84-v10
+branch=round/r84-construction
+base_commit=ea63e9f69ba07458cdf150b1dc1c967faf1c61de
+candidate_commit=e5607b143ec2101628c7972a680a6362c9869965
+candidate_parent=5f811433645010a352444c1101f255721a873c5e
+supersedes_revision=11
+supersedes_freeze_sha256=2bdbda18c3e4a83fee3ffbc7e91af06db24478053164a35f223c917adf9966ef
+supersedes_freeze_commit=7f27eb95943efdfb8ec84ac9c1cb8b28a84a63d1
+supersedes_package_commit=8da441ff68ef8ff67c11781dadcb93302d3e05a2
+supersedes_finalize_commit=9adaf113
+supersedes_measurement_legs=0
+# revision_reason: rev11 的 84 腿 campaign 未产出可合入判决；rev12 只修仪器（checker 的 判决可得性与槽位类型判据），判据逐字节不变；Gate 0-REAL 按 R1 继承 rev10。
+frozen_at_utc=2026-11-09T16:57:00Z
+freeze_commit=068b66e20100697aa5250fac876071bed7241121
+package_commit=e1cf61d9e1529d454544fa26335dc8063e3ad35e
+identity_model=content_commit+package_commit
+freeze_tag_object=absent
+criteria_sha256=f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff
+criteria_commit=068b66e20100697aa5250fac876071bed7241121
+freeze_tree=8dd8f19e24229258279644e832046fe356b8626e
+protocol_sha256=6f60e4376a24db2fc9d5afbd9ea431075c8fb699002e226bd13f48482697d679
+frozen_before_any_leg_of_epoch=true
+frozen_before_any_r84_leg=false
+measurement_legs_at_freeze=0
+measurement_legs_at_freeze_prior_epochs=47
+campaign_legs=84
+criteria_lines=7357
+criteria_bytes=432839
+criteria_prefix_lines=7263
+criteria_prefix_bytes=424455
+criteria_prefix_sha256=cf1eb46ad4cffa8b0e50589450bc79e62e7d8269a0542c53684adf304218d81e
+prior_epoch_manifest_rev8=legs/_prior-epoch-r84-rev8/MANIFEST.sha256
+prior_epoch_manifest_rev8_sha256=f3d35c58af0ca962898bf0edcce98460c1e452cb406abdf236a2e72aec06ecdb
+prior_epoch_manifest_rev8_legs=35
+prior_epoch_manifest_rev9=legs/_prior-epoch-r84-rev9/MANIFEST.sha256
+prior_epoch_manifest_rev9_sha256=a94e580f556f154e0f90c4bb50545099c6e64cbde7839544495de4679d7e6475
+prior_epoch_manifest_rev9_legs=12
+prior_epoch_manifest_rev9_incomplete=1
+legs_LEDGER_rows_at_freeze=0
+ledger_append_only=true
+drivers_path=legs/drivers.sha256
+drivers_sha256=8c99e7d8df4de6f7fe7867e2773f44adb1fef54174f4868993e29b79236f1cc6
+drivers_lines=29
+drivers_bytes=2898
+harness_path=legs/scripts/harness/issue28/
+harness_identical=7/7
+candidate_changed=false
+gate0_real_bodies=PASS
+gate0_cases=6
+gate0_manifest_sha256=7830c33e3cf6bcbafb8861eba97587d79d7a9bfb87dab6990d1e18adb54e5370
+gate0_real_source_epoch=r84-rev10
+gate0_real_source_package_commit=ed9695f4fc28f7824430f21f405dcbcb7bb852f7
+gate0_real_inheritance=gate0/real-bodies/INHERITANCE.json
+gate0_dryrun=PASS
+gate0_dryrun_verdict=PASS
+gate0_dryrun_merge_allowed=true
+gate0_dryrun_legs=84
+gate0_dryrun_gates=6/6
+gate0_dryrun_np_instrument=0
+gate0_is_measurement_leg=false
+revision_11_unchanged=true
+revision_11_measurement_legs=0
+checks_pins=checks/check-pins.json
+manifest=MANIFEST.sha256
+checker_sha256=ed2c1aeb1cb3b0f21ec038a6ac121839f4c9d9cc3cd46aec8ba626e7c609c8fa
+second_impl_sha256=591ff6443cf2fb839ba377efd410f3f6fd03da8d418558840410ec7c5d74e76f
+drivers_rows=21
+
+--- 内容文件（sha256 / lines / bytes；一律现算，不抄写）---
+criteria.json                                sha256=f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff lines=7357 bytes=432839
+thresholds.json                              sha256=bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e lines=726 bytes=26162
+checks/thresholds.json                       sha256=bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e lines=726 bytes=26162
+checks/check.py                              sha256=ed2c1aeb1cb3b0f21ec038a6ac121839f4c9d9cc3cd46aec8ba626e7c609c8fa lines=9021 bytes=470060
+checks/second_impl.py                        sha256=591ff6443cf2fb839ba377efd410f3f6fd03da8d418558840410ec7c5d74e76f lines=482 bytes=17846
+checks/README.md                             sha256=8a9b3daba93408514966ff3bcda54eae246842bff584f9c693705872ad00b239 lines=60 bytes=3870
+r84-criteria-rev10.md                        sha256=f7fdf3effba0a96df20da95d7922a6bb886c166cab32f609f344dd5dca0668ce lines=1718 bytes=123412
+protocol.md                                  sha256=6f60e4376a24db2fc9d5afbd9ea431075c8fb699002e226bd13f48482697d679 lines=229 bytes=18942
+gate0.md                                     sha256=ca81f794fd7e3eb157a9a586ad1c04d74e5c19c939ca0ac1d0159efb7aed5fcc lines=43 bytes=2780
+adversarial.md                               sha256=cc63a3e6da0540d38c0c67665871cd13c95f525805410bd647a4886f5e7b8902 lines=46 bytes=5517
+README.md                                    sha256=a9baa40aa5ee9493116aede15339c00412e66c3c59c4e690584538400dfae8df lines=99 bytes=6808
+H-decisions.md                               sha256=e09879f9ccdf490203678399ad5fa96b5523a4d664da4d3ae836654091dd8cd0 lines=280 bytes=20838
+legs/plan.txt                                sha256=d8f35529361e361b63d503768c1e832042b35a1645d93d856987a9c90acd82b1 lines=86 bytes=3663
+legs/drivers.sha256                          sha256=8c99e7d8df4de6f7fe7867e2773f44adb1fef54174f4868993e29b79236f1cc6 lines=29 bytes=2898
+legs/_prior-epoch-r84-rev8/MANIFEST.sha256   sha256=f3d35c58af0ca962898bf0edcce98460c1e452cb406abdf236a2e72aec06ecdb lines=39 bytes=3657
+legs/_prior-epoch-r84-rev9/MANIFEST.sha256   sha256=a94e580f556f154e0f90c4bb50545099c6e64cbde7839544495de4679d7e6475 lines=18 bytes=1656
+gate0/real-bodies/manifest.json              sha256=7830c33e3cf6bcbafb8861eba97587d79d7a9bfb87dab6990d1e18adb54e5370 lines=795 bytes=54621
+gate0/real-bodies/INHERITANCE.json           sha256=d581c3526ff29cc435de5cc8cfb367b0c7415326a08c35d85f497902efc21dc6 lines=25 bytes=1604
+design/r84-rev10-criteria-design.md          sha256=179d69441b588076207c2539ed037e4c11d3d4acdc8b26d2f6d299867ad3c05e lines=963 bytes=67679
+design/r84-rev11-identity-fix-design.md      sha256=88af761953cb57c74454bc35349c8fe7014981def877e1d2163f5e0bff8ad503 lines=1384 bytes=103299
+design/r84-rev12-instrument-fix-design.md    sha256=b41056e07076a81a1bca58caa7e058a0a723cddd60c0dc437e0c1510f114b978 lines=3495 bytes=347151
+EPOCH-TERMINATION-rev10.md                   sha256=f9a00fbb6652d7e579c311f23182a20ce9c7a1508982a59d78e171543de626e4 lines=108 bytes=6097
+scripts/make_rev12_freeze.py                 sha256=a8a5babf6bcaee396a78a3e3931fcf00d4f30bbfa9ebf834b6f077b2d3195fa7 lines=787 bytes=38319
+scripts/selfcheck.py                         sha256=a9dc221566c0f937a5f8c2bf33fd09a10d6752c30043a1f74da0d37531de3515 lines=569 bytes=27291
+legs/scripts/aggregate.py                    sha256=4b80f37b10f2bf89f6c635743a53c1b01e9b330851cf722f606ae7b161195c5b lines=1846 bytes=89968
+legs/scripts/check_invariants.py             sha256=c5e9a4bba3c7aa2d1051286838fd0d13d9d8e043bae0794b33bec8bc53566036 lines=106 bytes=5450
+legs/scripts/leglib.py                       sha256=36a8d679004ec1192c2439b07c88813a44e3025e7245ca511405dc155619532f lines=565 bytes=24455
+legs/scripts/legrun.py                       sha256=71e843910f0c86a5c51b7b7247a8603b89b6b1b097724f9341c9e90e3f555015 lines=807 bytes=42153
+legs/scripts/plan.py                         sha256=d02bd65580d0bc76e804ae53272ba2383a9aec72d82b1224a660ec8a3f51708f lines=103 bytes=4824
+legs/scripts/r84_campaign.py                 sha256=889871a7b7cd6bc0d062762affe42eac5dacd664c6f0ada00afaa2e63673edde lines=489 bytes=25919
+legs/scripts/resource_check.py               sha256=af2f9f16487dffaff407e2f0aca25d17ddb6ef99a357cee8f1ca6e2919df6e67 lines=38 bytes=1210
+legs/scripts/run_campaign.sh                 sha256=e7bfd2911590083a864c5d28ba58fd6a9fa45984014b74af4e215b4b7ec5aa6f lines=56 bytes=2339
+legs/scripts/harness/issue28/__init__.py     sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 lines=0 bytes=0
+legs/scripts/harness/issue28/contract.py     sha256=1e9c06695c6a2af750005caa5f50b7e484e3059f6a8980ddbbc3ef66a0eef121 lines=197 bytes=6780
+legs/scripts/harness/issue28/fixture.py      sha256=e67f55317b91424b27617a74f870587ad97c89b9f2d1029217550d0c55f63b61 lines=224 bytes=8423
+legs/scripts/harness/issue28/hrana.py        sha256=38a87200f1cbf4bd7732696a70f8c0ceff75516fa0cf703f247f6677c4f4cc2d lines=1141 bytes=43755
+legs/scripts/harness/issue28/report.py       sha256=773d06d1c56a153a4724970f499e1ac4c2ba4c2793b8cc93d3ca4d7ef3c60800 lines=333 bytes=14836
+legs/scripts/harness/issue28/run.py          sha256=499ad87f0d6264f8c387209fcc832204274058119604cd6fea0febacaec36676 lines=312 bytes=12337
+legs/scripts/harness/issue28/runner.py       sha256=20ae53c53e3c2ec599ae0e7e4fb22438c7284e6996b40091c08cd97ad080c5dc lines=891 bytes=41741
+checks/fixtures/inject_rev12.py              sha256=b821016929dd72947ec9036f6af929023dbd2ff8771102c2d5fe248ed1b55b5a lines=354 bytes=15027
+checks/fixtures/make_campaign_rev12.py       sha256=ac781446ad83fe77dcdf12f1406ca898fcd89d7f6256773ced52842227ded935 lines=813 bytes=43682
+checks/dryrun-expectations.json              sha256=1ba5cd9f32e6a19e870d54828bd9ff5cc2c026764ad041281b1d85a02fab9769 lines=43 bytes=1453
+legs/scripts/aggregate_selfcheck.py          sha256=892d148f31f2830721cf407363bb8aa7c64b6536bbd4c9d916e3a6f52c5136e0 lines=250 bytes=11604
+legs/scripts/gate0_x1.py                     sha256=9c1200f9fca0404aea58f8e008c6e63d456ba5d24a1e131c2ff370b72e9d5481 lines=140 bytes=7098
+legs/scripts/gate0_b1.py                     sha256=5cc1d3c7d230a48bf1bf5c7be7bd6aedb9452cbc6ac591cdb7cb1dc824980c1b lines=130 bytes=6484
+legs/scripts/tests/test_producer.py          sha256=d728cab5bb40861da24197660d635a1810ca39ceab03d5aea137802d92165f2f lines=245 bytes=11446
+legs/scripts/tests/fixtures/real-leg-schema.json sha256=6dab0ed207cd944578761889a32759c0dab91f5e05071d4f5af6724156d29b41 lines=88 bytes=2172
+gate0/x1/manifest.json                       sha256=b0597c1ead4144d129a8a46953c6651ee15ce1e4ffa940924007e31355be6e52 lines=46 bytes=1225
+gate0/b1/manifest.json                       sha256=8d6fdc955d753bdc8b7e115d7f60acb89e40d6e27462e553092deff01406302a lines=66 bytes=1792
+replay-expectations.json                     sha256=51eb8059a16b69fa1abbc1160403c3b58a53cf50878e4603f88626a29ff3caf8 lines=188 bytes=4205
+
+--- 说明 ---
+revision_11_unchanged: true（rev11 的字节在本轮零改动；rev11 无判决）
+revision_12_is_instrument_only: true（判据/阈值/样本量/统计/腿序/void/fail/NP 语义不变）
+
+--- 复现 ---
+  $ python3 -B rev12/checks/check.py --self-test --crosscheck --self-check-mutation --threshold-liveness --mutation-matrix-rev10 --legacy-r83 --r83-root /private/tmp/r83-construction/wt
+  $ python3 -B rev12/checks/fixtures/make_campaign_rev12.py /private/tmp/r84-rev12-dryrun --force
+  $ python3 -B rev12/checks/check.py --legs /private/tmp/r84-rev12-dryrun/legs --criteria rev12/criteria.json --r83-root /private/tmp/r83-construction/wt --freeze /private/tmp/r84-rev12-dryrun/identity/freeze.json --freeze-txt /private/tmp/r84-rev12-dryrun/identity/freeze.txt --json-out /private/tmp/r84-rev12-dryrun/checker.json
+  $ python3 -B rev12/scripts/dryrun_accept.py /private/tmp/r84-rev12-dryrun/checker.json
+  $ python3 -B rev12/checks/fixtures/inject_rev10.py /private/tmp/r84-rev12-dryrun --out /private/tmp/r84-rev12-neg --report /private/tmp/r84-rev12-neg-report
+  $ python3 -B rev12/scripts/selfcheck.py
+  $ python3 -B rev12/scripts/make_rev12_freeze.py --stage check

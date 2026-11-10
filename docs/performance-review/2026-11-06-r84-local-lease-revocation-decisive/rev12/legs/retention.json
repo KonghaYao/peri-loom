@@ -1,0 +1,57 @@
+{
+  "round": "r84",
+  "kind": "retention",
+  "declared_by": "r84_campaign.py",
+  "generated_utc": "2026-11-09T18:23:08Z",
+  "gate_sample_set": "该轮该臂 2 条腿的全部计时样本（2 x 125 = 250 条 raw.jsonl 中 phase=='timed' 的 duration_ms）。点估计、cluster-bootstrap CI、逐腿明细都用这一组。",
+  "rounds": {
+    "1": {
+      "tm10": {
+        "A": 0.406111675,
+        "C": 0.31810941,
+        "F": 0.291439795
+      },
+      "label": "PASS",
+      "retained": 1.3030560065698307,
+      "note": "retained 1.3031 (>= 0.90) 且 F <= C + 0.10*(A-C)"
+    },
+    "2": {
+      "tm10": {
+        "A": 0.404086675,
+        "C": 0.314776655,
+        "F": 0.28637707500000004
+      },
+      "label": "PASS",
+      "retained": 1.3179887318354646,
+      "note": "retained 1.3180 (>= 0.90) 且 F <= C + 0.10*(A-C)"
+    }
+  },
+  "gate": {
+    "round1": "PASS",
+    "round2": "PASS",
+    "merged": "PASS",
+    "status": "PASS",
+    "reasons": [],
+    "evidence": {
+      "round1": "retained 1.3031 (>= 0.90) 且 F <= C + 0.10*(A-C)",
+      "round2": "retained 1.3180 (>= 0.90) 且 F <= C + 0.10*(A-C)",
+      "merged": "both rounds PASS"
+    },
+    "thresholds": {
+      "retention_floor": 0.9,
+      "retention_band": 0.1
+    },
+    "tm10": {
+      "1": {
+        "A": 0.406111675,
+        "C": 0.31810941,
+        "F": 0.291439795
+      },
+      "2": {
+        "A": 0.404086675,
+        "C": 0.314776655,
+        "F": 0.28637707500000004
+      }
+    }
+  }
+}

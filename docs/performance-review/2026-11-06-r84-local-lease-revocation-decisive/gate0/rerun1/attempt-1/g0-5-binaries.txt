@@ -1,0 +1,5 @@
+# worker symbol counts (strings | grep -c <symbol>)
+candidate /Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-cand sha256=b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61 lease_revalidation=4 NATIVE_LEASE_REVALIDATE=1 PERI_LEASE_REVALIDATE_INTERVAL_MS=3
+base /Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-base sha256=1330e3990042eb5d311fc481e841ba42f78c7777758af76bc8a9883edf467987 lease_revalidation=0 NATIVE_LEASE_REVALIDATE=0 PERI_LEASE_REVALIDATE_INTERVAL_MS=0
+platform cand/base sha256=a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560 / a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560
+launcher dev.py sha256=10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793

@@ -1,0 +1,208 @@
+{
+ "legs": 84,
+ "by_status": {
+  "OK": 60,
+  "VOID": 16,
+  "FAIL": 8
+ },
+ "by_scenario_status": {
+  "F1.select-1|json-pipeline|OK": 12,
+  "F1.select-1|protobuf-pipeline|OK": 12,
+  "L1.list-20|json-pipeline|OK": 8,
+  "B1.batch-20|json-pipeline|VOID": 16,
+  "H1.content-20mb|json-cursor|FAIL": 8,
+  "X1L.ladder|json-pipeline|OK": 4,
+  "W1.insert|json-pipeline|OK": 8,
+  "X1S.c8-sustained|json-pipeline|OK": 16
+ },
+ "ports": {
+  "count": 84,
+  "min": 25000,
+  "max": 25083,
+  "unique": 84,
+  "matches_plan": true
+ },
+ "samples_timed": {
+  "125": 32,
+  "60": 16,
+  "None": 8,
+  "200": 4,
+  "20": 8,
+  "3200": 16
+ },
+ "audit_chain": {
+  "legs_continuous": 84,
+  "records_total": 270754,
+  "legs_with_sequence_gap": [],
+  "legs_with_previous_mismatch": []
+ },
+ "audit_fsync_per_request": {
+  "n_legs": 76,
+  "min": 0.01302,
+  "median": 0.034005,
+  "max": 0.99524,
+  "per_scenario_median": {
+   "B1.batch-20|json-pipeline": 0.09031,
+   "F1.select-1|json-pipeline": 0.01823,
+   "F1.select-1|protobuf-pipeline": 0.01562,
+   "L1.list-20|json-pipeline": 0.03125,
+   "W1.insert|json-pipeline": 0.99524,
+   "X1L.ladder|json-pipeline": 0.04831,
+   "X1S.c8-sustained|json-pipeline": 0.03416
+  }
+ },
+ "seats_permits": {
+  "seats_nonzero": [],
+  "permits_nonzero": [],
+  "unknown_nonzero": []
+ },
+ "durability_source": {
+  "audit_file_v1": 76,
+  "null": 8
+ },
+ "status_codes": {
+  "200": 57112,
+  "429": 8
+ },
+ "outcomes": {
+  "ok": 5358,
+  "error": 300,
+  "mismatch": 254,
+  "http_error": 8
+ },
+ "error_codes": {
+  "quota_exceeded": 308,
+  "masked_bytes_mismatch": 254
+ },
+ "warnings": {},
+ "fatal": {},
+ "response_bytes": {
+  "F1.select-1|json-pipeline": [
+   312
+  ],
+  "F1.select-1|json-pipeline|probe": [
+   311,
+   312,
+   324
+  ],
+  "F1.select-1|protobuf-pipeline": [
+   40
+  ],
+  "F1.select-1|protobuf-pipeline|probe": [
+   40
+  ],
+  "L1.list-20|json-pipeline": [
+   15627
+  ],
+  "L1.list-20|json-pipeline|probe": [
+   15626,
+   15627,
+   15638
+  ],
+  "B1.batch-20|json-pipeline": [
+   4948,
+   4949,
+   4954,
+   4955,
+   4959,
+   4962,
+   4963,
+   4964,
+   4966,
+   4967,
+   4969,
+   4972,
+   4977
+  ],
+  "B1.batch-20|json-pipeline|probe": [
+   211,
+   4620,
+   4632,
+   4634,
+   4637,
+   4645,
+   4769,
+   4770,
+   4787,
+   4790,
+   4793,
+   4794,
+   4795,
+   4796,
+   4800,
+   4807,
+   4808,
+   4809,
+   4810,
+   4816,
+   4819,
+   4833,
+   4839,
+   4842,
+   4849,
+   4936,
+   4946,
+   4950,
+   4958,
+   4959,
+   4971,
+   4984,
+   4986,
+   4987,
+   4996,
+   5004,
+   5007,
+   5008,
+   5023,
+   5045
+  ],
+  "X1L.ladder|json-pipeline|probe": [
+   309,
+   311,
+   312,
+   324
+  ],
+  "W1.insert|json-pipeline": [
+   252
+  ],
+  "W1.insert|json-pipeline|probe": [
+   251,
+   252,
+   261
+  ],
+  "X1S.c8-sustained|json-pipeline|probe": [
+   309,
+   310,
+   311,
+   312,
+   324
+  ]
+ },
+ "rows": {
+  "F1.select-1|json-pipeline": [
+   1
+  ],
+  "F1.select-1|protobuf-pipeline": [
+   1
+  ],
+  "L1.list-20|json-pipeline": [
+   40
+  ],
+  "B1.batch-20|json-pipeline": [
+   20
+  ],
+  "W1.insert|json-pipeline": [
+   0
+  ]
+ },
+ "stop_clean": 84,
+ "observers_clean": 84,
+ "environ_ok": 84,
+ "fixture_complete": 84,
+ "outcome_unknown_count": 0,
+ "http_5xx_count": 0,
+ "http_503_count": 0,
+ "http_429_count": 8,
+ "audit_unavailable_count": 0,
+ "quota_rejected_samples": 308
+}

@@ -1,0 +1,498 @@
+{
+  "active_permits_after": 0,
+  "block_gap_seconds": 1.2,
+  "blocks": [
+    {
+      "block": 0,
+      "failures": 200,
+      "first_failure": {
+        "block": 0,
+        "bytes": 19,
+        "duration_ns": 928625,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 7
+      },
+      "requests": 200,
+      "throughput_qps": 11247.961,
+      "wall_ms": 17.781,
+      "warmup": true
+    },
+    {
+      "block": 1,
+      "failures": 200,
+      "first_failure": {
+        "block": 1,
+        "bytes": 19,
+        "duration_ns": 472875,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 5
+      },
+      "requests": 200,
+      "throughput_qps": 9671.375,
+      "wall_ms": 20.679583,
+      "warmup": true
+    },
+    {
+      "block": 2,
+      "failures": 200,
+      "first_failure": {
+        "block": 2,
+        "bytes": 19,
+        "duration_ns": 748125,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 6
+      },
+      "requests": 200,
+      "throughput_qps": 12110.6,
+      "wall_ms": 16.514458,
+      "warmup": true
+    },
+    {
+      "block": 3,
+      "failures": 200,
+      "first_failure": {
+        "block": 3,
+        "bytes": 19,
+        "duration_ns": 954125,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 2
+      },
+      "requests": 200,
+      "throughput_qps": 13506.783,
+      "wall_ms": 14.807375,
+      "warmup": true
+    },
+    {
+      "block": 4,
+      "failures": 200,
+      "first_failure": {
+        "block": 4,
+        "bytes": 19,
+        "duration_ns": 998875,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 4
+      },
+      "requests": 200,
+      "throughput_qps": 13329.186,
+      "wall_ms": 15.004667,
+      "warmup": false
+    },
+    {
+      "block": 5,
+      "failures": 200,
+      "first_failure": {
+        "block": 5,
+        "bytes": 19,
+        "duration_ns": 704208,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 1
+      },
+      "requests": 200,
+      "throughput_qps": 12262.102,
+      "wall_ms": 16.310417,
+      "warmup": false
+    },
+    {
+      "block": 6,
+      "failures": 200,
+      "first_failure": {
+        "block": 6,
+        "bytes": 19,
+        "duration_ns": 1691250,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 1
+      },
+      "requests": 200,
+      "throughput_qps": 10495.336,
+      "wall_ms": 19.056084,
+      "warmup": false
+    },
+    {
+      "block": 7,
+      "failures": 200,
+      "first_failure": {
+        "block": 7,
+        "bytes": 19,
+        "duration_ns": 418042,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 1
+      },
+      "requests": 200,
+      "throughput_qps": 13385.835,
+      "wall_ms": 14.941167,
+      "warmup": false
+    },
+    {
+      "block": 8,
+      "failures": 200,
+      "first_failure": {
+        "block": 8,
+        "bytes": 19,
+        "duration_ns": 379250,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 2
+      },
+      "requests": 200,
+      "throughput_qps": 13455.593,
+      "wall_ms": 14.863708,
+      "warmup": false
+    },
+    {
+      "block": 9,
+      "failures": 200,
+      "first_failure": {
+        "block": 9,
+        "bytes": 19,
+        "duration_ns": 2692375,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 2
+      },
+      "requests": 200,
+      "throughput_qps": 5131.127,
+      "wall_ms": 38.977792,
+      "warmup": false
+    },
+    {
+      "block": 10,
+      "failures": 200,
+      "first_failure": {
+        "block": 10,
+        "bytes": 19,
+        "duration_ns": 2361625,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 6
+      },
+      "requests": 200,
+      "throughput_qps": 5538.344,
+      "wall_ms": 36.111875,
+      "warmup": false
+    },
+    {
+      "block": 11,
+      "failures": 200,
+      "first_failure": {
+        "block": 11,
+        "bytes": 19,
+        "duration_ns": 2530625,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 4
+      },
+      "requests": 200,
+      "throughput_qps": 6051.628,
+      "wall_ms": 33.048959,
+      "warmup": false
+    },
+    {
+      "block": 12,
+      "failures": 200,
+      "first_failure": {
+        "block": 12,
+        "bytes": 19,
+        "duration_ns": 2519750,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 0
+      },
+      "requests": 200,
+      "throughput_qps": 5124.542,
+      "wall_ms": 39.027875,
+      "warmup": false
+    },
+    {
+      "block": 13,
+      "failures": 200,
+      "first_failure": {
+        "block": 13,
+        "bytes": 19,
+        "duration_ns": 3947875,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 5
+      },
+      "requests": 200,
+      "throughput_qps": 5132.416,
+      "wall_ms": 38.968,
+      "warmup": false
+    },
+    {
+      "block": 14,
+      "failures": 200,
+      "first_failure": {
+        "block": 14,
+        "bytes": 19,
+        "duration_ns": 1900250,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 2
+      },
+      "requests": 200,
+      "throughput_qps": 5456.027,
+      "wall_ms": 36.656708,
+      "warmup": false
+    },
+    {
+      "block": 15,
+      "failures": 200,
+      "first_failure": {
+        "block": 15,
+        "bytes": 19,
+        "duration_ns": 3421875,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 4
+      },
+      "requests": 200,
+      "throughput_qps": 5159.022,
+      "wall_ms": 38.767041,
+      "warmup": false
+    },
+    {
+      "block": 16,
+      "failures": 200,
+      "first_failure": {
+        "block": 16,
+        "bytes": 19,
+        "duration_ns": 1909041,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 5
+      },
+      "requests": 200,
+      "throughput_qps": 6054.834,
+      "wall_ms": 33.031458,
+      "warmup": false
+    },
+    {
+      "block": 17,
+      "failures": 200,
+      "first_failure": {
+        "block": 17,
+        "bytes": 19,
+        "duration_ns": 2317042,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 4
+      },
+      "requests": 200,
+      "throughput_qps": 5319.839,
+      "wall_ms": 37.595125,
+      "warmup": false
+    },
+    {
+      "block": 18,
+      "failures": 200,
+      "first_failure": {
+        "block": 18,
+        "bytes": 19,
+        "duration_ns": 3736917,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 0
+      },
+      "requests": 200,
+      "throughput_qps": 5107.04,
+      "wall_ms": 39.161625,
+      "warmup": false
+    },
+    {
+      "block": 19,
+      "failures": 200,
+      "first_failure": {
+        "block": 19,
+        "bytes": 19,
+        "duration_ns": 1634000,
+        "error": "http_404",
+        "offset": 0,
+        "ok": false,
+        "status": 404,
+        "worker": 0
+      },
+      "requests": 200,
+      "throughput_qps": 5480.121,
+      "wall_ms": 36.495542,
+      "warmup": false
+    }
+  ],
+  "calibration": {
+    "failures": 8,
+    "first_failure": {
+      "bytes": 19,
+      "duration_ns": 2341750,
+      "error": "http_404",
+      "ok": false,
+      "status": 404
+    },
+    "requests": 8
+  },
+  "cleanup_ledger_after": {
+    "isolated_records": {
+      "count": 0,
+      "oldest_age_ms": 0,
+      "state_read": "ok"
+    },
+    "orphan_sessions": {
+      "count": 0,
+      "oldest_age_ms": 0
+    },
+    "pending_close": {
+      "count": 0,
+      "exhausted": 0,
+      "last_failure": "",
+      "oldest_age_ms": 0
+    }
+  },
+  "concurrency": 8,
+  "deferred_session_close": {
+    "enqueued_total": 0,
+    "failed_total": 0,
+    "flushed_total": 0,
+    "inline_total": 0,
+    "maximum": 256,
+    "pending": 0,
+    "pending_max": 0,
+    "per_database_maximum": 4,
+    "retried_total": 0,
+    "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+    "unresolved_total": 0
+  },
+  "initial_refill_seconds": 1.5,
+  "label": "r84-gate0-x1",
+  "leg": "g0-x1-run1",
+  "payload": "f1-select-1-json-pipeline-implicit-open-close-c8",
+  "per_client_block": 25,
+  "requests_per_block": 200,
+  "requests_per_client": 500,
+  "session_seats_after": 0,
+  "timed": {
+    "error_codes": {
+      "http_404": 3200
+    },
+    "failures": 3200,
+    "first_failure": {
+      "block": 4,
+      "bytes": 19,
+      "duration_ns": 998875,
+      "error": "http_404",
+      "offset": 0,
+      "ok": false,
+      "status": 404,
+      "worker": 4
+    },
+    "max_ms": 6.6661,
+    "mean_ms": 1.1489,
+    "min_ms": 0.0887,
+    "p50_ms": 0.9627,
+    "p95_ms": 2.6784,
+    "requests": 3200,
+    "status_counts": {
+      "404": 3200
+    },
+    "throughput_qps": 6557.135,
+    "wall_ms": 488.01804300000003
+  },
+  "timed_blocks": 16,
+  "total_blocks": 20,
+  "warmup": {
+    "failures": 800,
+    "requests": 800
+  },
+  "warmup_blocks": 4,
+  "warmup_per_client": 100,
+  "window": {
+    "action_latency_ns_total": {},
+    "actions_total": {},
+    "active_permits_after": 0,
+    "admitted_requests_total": 0,
+    "cleanup_ledger_after": {
+      "isolated_records": {
+        "count": 0,
+        "oldest_age_ms": 0,
+        "state_read": "ok"
+      },
+      "orphan_sessions": {
+        "count": 0,
+        "oldest_age_ms": 0
+      },
+      "pending_close": {
+        "count": 0,
+        "exhausted": 0,
+        "last_failure": "",
+        "oldest_age_ms": 0
+      }
+    },
+    "close_actions": 0,
+    "close_latency_mean_us": null,
+    "close_latency_ns_total": 0,
+    "deferred_session_close": {
+      "enqueued_total": 0,
+      "failed_total": 0,
+      "flushed_total": 0,
+      "inline_total": 0,
+      "maximum": 256,
+      "pending": 0,
+      "pending_max": 0,
+      "per_database_maximum": 4,
+      "retried_total": 0,
+      "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+      "unresolved_total": 0
+    },
+    "eligibility_ratio": null,
+    "errors_total": {},
+    "rejected_requests_total": 0,
+    "rejection_reasons_total": {},
+    "session_seats_after": 0,
+    "successful_requests_total": 0,
+    "unknown_held_permits_after": 0
+  },
+  "worker_errors": []
+}

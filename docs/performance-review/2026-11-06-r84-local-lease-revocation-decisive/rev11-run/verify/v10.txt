@@ -1,0 +1,52 @@
+OK     criteria.json
+OK     thresholds.json
+OK     checks/thresholds.json
+OK     checks/check.py
+OK     checks/second_impl.py
+OK     checks/README.md
+OK     r84-criteria-rev10.md
+OK     gate0.md
+OK     adversarial.md
+OK     legs/plan.txt
+OK     legs/_prior-epoch-r84-rev8/MANIFEST.sha256
+OK     legs/_prior-epoch-r84-rev9/MANIFEST.sha256
+OK     gate0/real-bodies/manifest.json
+OK     design/r84-rev10-criteria-design.md
+OK     scripts/make_rev10_criteria.py
+pins pointer diffs: 34 (protected-subtree diffs: 0, new frozen_files: 18)
+  DIFF /epoch
+  TYPE /freeze_identity_expected/criteria_revision
+  DIFF /freeze_identity_expected/epoch
+  DIFF /freeze_identity_expected/revision
+  TYPE /frozen_files/EPOCH-TERMINATION-rev10.md
+  DIFF /frozen_files/H-decisions.md/bytes
+  DIFF /frozen_files/H-decisions.md/lines
+  DIFF /frozen_files/H-decisions.md/sha256
+  DIFF /frozen_files/README.md/bytes
+  DIFF /frozen_files/README.md/lines
+  DIFF /frozen_files/README.md/sha256
+  TYPE /frozen_files/design/r84-rev11-identity-fix-design.md
+  DIFF /frozen_files/legs/drivers.sha256/bytes
+  DIFF /frozen_files/legs/drivers.sha256/sha256
+  TYPE /frozen_files/legs/scripts/aggregate.py
+  TYPE /frozen_files/legs/scripts/arm_selfcheck.py
+  TYPE /frozen_files/legs/scripts/check_invariants.py
+  TYPE /frozen_files/legs/scripts/harness/issue28/__init__.py
+  TYPE /frozen_files/legs/scripts/harness/issue28/contract.py
+  TYPE /frozen_files/legs/scripts/harness/issue28/fixture.py
+  TYPE /frozen_files/legs/scripts/harness/issue28/hrana.py
+  TYPE /frozen_files/legs/scripts/harness/issue28/report.py
+  TYPE /frozen_files/legs/scripts/harness/issue28/run.py
+  TYPE /frozen_files/legs/scripts/harness/issue28/runner.py
+  TYPE /frozen_files/legs/scripts/leglib.py
+  TYPE /frozen_files/legs/scripts/legrun.py
+  TYPE /frozen_files/legs/scripts/plan.py
+  TYPE /frozen_files/legs/scripts/r84_campaign.py
+  TYPE /frozen_files/legs/scripts/resource_check.py
+  TYPE /frozen_files/legs/scripts/run_campaign.sh
+  DIFF /frozen_files/protocol.md/bytes
+  DIFF /frozen_files/protocol.md/lines
+  DIFF /frozen_files/protocol.md/sha256
+  DIFF /revision
+DEFAULT_DELTA filename occurrences in check.py: 3 (file is byte-identical to revision 10)
+V10 PASS

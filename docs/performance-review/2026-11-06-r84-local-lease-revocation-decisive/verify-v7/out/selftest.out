@@ -1,0 +1,127 @@
+== r84 performance-only checker (check.py) ==
+criteria   /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/criteria.json  a31caaac7ae7f9c0 / 6841 lines
+thresholds /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/checks/thresholds.json  1613697c2fe602e2 / 676 lines (static pin)
+pins       /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/checks/check-pins.json
+-- self-test --
+PASS       T1       tm10 n=240 drops floor(0.10*240)=24 per end, averages the middle 192; 24 extreme tails on each side have no effect (119.500000 == 119.500000, order-independent)
+PASS       T2       linear interpolation on 1..10: p95=9.5500 p50=5.5000 p0=1.0 p100=10.0
+PASS       T2b      legacy nearest-rank reading p95=10.0 differs from the r84 linear p95=9.5500 (two distinct implementations, only one legal for r84)
+PASS       T3       NP-TAIL band: 1.20->PASS, 1.20+eps->NP-TAIL, 1.50 p=.001->NP-TAIL, 1.50+eps p=.001->FAIL, 1.50+eps p=.5->NP-TAIL, 9.0 p=0->FAIL
+PASS       T4       three states: clean=PASS fail-cond=FAIL ci-over=NOT_PROVEN(['NP-EFFICACY'])
+PASS       T5       NOT_PROVEN never merges; FAIL survives a missing report (FAIL) and NOT_PROVEN text says 一律不得合入
+PASS       T6       rerun cap: exhausted -> NOT_PROVEN(['NP-VOID']); budget left -> PENDING_RERUN
+PASS       T7       A03: true tree True, threshold-mutated tree False (thresholds are compared against the frozen literal, never recomputed from the tree under test)
+PASS       T8       path grammar: seq == indep on replace/add; out-of-range path raises; paths_with -> ['c.e']
+PASS       T9       Fisher one-sided [[3,1],[1,3]] p=0.242857142857 (reference 16/70 + 1/70)
+PASS       T10      bootstrap seed 20261108 reproducible ([0.8333, 1.7500]); different seed differs; only 3 leg pairings exist for 2 legs
+PASS       T11      record classification: 200 ok, 502 fail, concurrency_metrics excluded
+PASS       T12      leg plan: B1=16 from legs_per_arm_per_round=4 while legs_order has 4 elements; SOAK=0; total=84
+PASS       T13      slow rate 0/0 => 1.0 (0/0 slow requests on both arms => ratio defined as 1.0 (no tail worsening)); C=0 & F>0 => inf; zero-slow round verdict PASS; empty arm raises instead of guessing
+PASS       T14      rule_f1_l1: tm10=1.05 & ciUp=1.05 => PASS; ciUp=5.25 => NOT_PROVEN(NP-EFFICACY); tm10=1.12 => FAIL
+PASS       T14b     rule_b1 halves: clean=PASS, p50 ciUp 1.25=NOT_PROVEN, tm10 ciUp 1.25=NOT_PROVEN, tail +5pp p=.5=NOT_PROVEN
+PASS       T15      write_w1: platform 1.00/total 1.00 => PASS; platform 1.00/total 2.00 => FAIL; platform ciUp 1.35 => NOT_PROVEN
+PASS       T16      Gate 0-X1 numeric: good runs => not limited; slow_rate 0.40 => limited (Gate 0-X1 NP-INSTRUMENT: run2 slow_rate 0.4000 > 0.35); block_gap 6.0s => limited (Gate 0-X1 NP-INSTRUMENT: block_gap_seconds 6.000 > 5.0; run2)
+PASS       T17      threshold liveness: 38 thresholds each flip a fixed decision (0 no-flip), 2 exempt
+PASS       T18      unimplemented registry: 7 entries, each with item/reason/needs and a unique id
+PASS       T19      G2.12 per-(scenario,round,arm) counts: clean fixture has 0 violations; moving one L1 C leg to arm A produces 2 (['L1.list-20|json-pipeline r1 arm C: 1 legs != 2'])
+PASS       T20      frozen_files pin: 7 copies match; appending one byte to v6-changelog-corrigendum.md is caught (v6-changelog-corrigendum.md: c2946d51f733fa46/18)
+PASS       T21      G6 git half on a real repo: G6.8=PASS, G6.9=PASS, G6.10=PASS, G6.11=PASS, G6.12=PASS, G6.13=PASS | window injection => G6.10 FAIL
+PASS       T22      gate mapping: PASS + G NOT_PROVEN -> NOT_PROVEN(NP-INSTRUMENT) [not NP-VOID]; PASS + G FAIL -> NOT_PROVEN(NP-VOID); perf NOT_PROVEN + G NOT_PROVEN -> NOT_PROVEN(NP-INSTRUMENT); perf FAIL stays FAIL
+-- self-check-mutation (9 threshold mutations + A03 root mutation) --
+PASS       M1       x1_p95_ceiling 1.1 -> 1.12 flips FAIL -> PASS
+PASS       M2       x1_throughput_floor 0.9 -> 0.85 flips FAIL -> PASS
+PASS       M3       b1_tm10_ceiling 1.1 -> 1.15 flips FAIL -> PASS
+PASS       M4       b1_ci_upper 1.2 -> 1.35 flips NOT_PROVEN -> PASS
+PASS       M5       x1_slow_rate_ratio 1.2 -> 1.1 flips PASS -> NP-TAIL
+PASS       M6       x1_slow_rate_fail 1.5 -> 1.4 flips NP-TAIL -> FAIL
+PASS       M7       soak_decay_floor 0.9 -> 0.8 flips FAIL -> PASS
+PASS       M8       retention_floor 0.9 -> 0.8 flips FAIL -> PASS
+PASS       M10      b1_tail_absolute_ms 4.0 -> 10.0 flips FAIL -> PASS
+PASS       M9       A03: truthful tree True; root-mutated tree False; even with THRESHOLDS_JSON bound to root it stays False (no x == x)
+-- threshold-liveness (each gate threshold must flip its own decision) --
+PASS       L01      x1_throughput_floor 0.9 -> 0.85 flips FAIL -> PASS (concurrency_x1/X1-F1)
+PASS       L02      x1_ci_lower 0.8 -> 0.9 flips PASS -> NOT_PROVEN (concurrency_x1/X1-P2)
+PASS       L03      x1_p95_ceiling 1.1 -> 1.12 flips FAIL -> PASS (concurrency_x1/X1-F2)
+PASS       L04      x1_p95_ci_upper 1.35 -> 1.25 flips PASS -> NOT_PROVEN (concurrency_x1/X1-P4)
+PASS       L05      x1_p50_ceiling 1.1 -> 1.12 flips FAIL -> PASS (concurrency_x1/X1-F4)
+PASS       L06      x1_p50_ci_upper 1.2 -> 1.1 flips PASS -> NOT_PROVEN (concurrency_x1/X1-P6)
+PASS       L07      x1_slow_rate_ratio 1.2 -> 1.3 flips NOT_PROVEN -> PASS (concurrency_x1/X1-P7)
+PASS       L08      x1_slow_rate_fail 1.5 -> 1.4 flips NOT_PROVEN -> FAIL (concurrency_x1/X1-F5)
+PASS       L09      x1_slow_rate_alpha 0.01 -> 0.05 flips NOT_PROVEN -> FAIL (concurrency_x1/X1-F5)
+PASS       L10      soak_decay_floor 0.9 -> 0.8 flips FAIL -> PASS (soak/E1-E3)
+PASS       L11      soak_fc_floor 0.9 -> 0.8 flips FAIL -> PASS (soak/R_round)
+PASS       L12      b1_tm10_ceiling 1.1 -> 1.15 flips FAIL -> PASS (non_inferiority_latency/B1-F1)
+PASS       L13      b1_ci_upper 1.2 -> 1.3 flips NOT_PROVEN -> PASS (non_inferiority_latency/B1-NP-EFFICACY)
+PASS       L14      b1_p50_ceiling 1.1 -> 1.15 flips FAIL -> PASS (non_inferiority_latency/B1-F2)
+PASS       L15      b1_p50_ci_upper 1.2 -> 1.3 flips NOT_PROVEN -> PASS (non_inferiority_latency/B1-P6)
+PASS       L16      b1_p75_ceiling 1.1 -> 1.15 flips FAIL -> PASS (non_inferiority_latency/B1-F3)
+PASS       L17      b1_tail_delta_pp 5.0 -> 7.0 flips NOT_PROVEN -> PASS (non_inferiority_latency/B1-NP-TAIL)
+PASS       L18      b1_tail_alpha 0.05 -> 0.01 flips FAIL -> NOT_PROVEN (non_inferiority_latency/B1-F4)
+PASS       L19      b1_tail_absolute_ms 4.0 -> 10.0 flips FAIL -> PASS (non_inferiority_latency/B1-tail-rate)
+PASS       L20      f1_l1_tm_ratio 1.1 -> 1.15 flips FAIL -> PASS (non_inferiority_latency/F1-L1-tm10)
+PASS       L21      f1_l1_ci_upper 1.2 -> 1.3 flips NOT_PROVEN -> PASS (non_inferiority_latency/F1-L1-ciUp)
+PASS       L22      h1_tm_ratio 1.1 -> 1.15 flips FAIL -> PASS (non_inferiority_h1/tm10)
+PASS       L23      h1_ci_upper 1.25 -> 1.35 flips NOT_PROVEN -> PASS (non_inferiority_h1/ciUp)
+PASS       L24      w1_platform_ratio 1.1 -> 1.15 flips FAIL -> PASS (write_w1/platform)
+PASS       L25      w1_platform_ci_upper 1.3 -> 1.4 flips NOT_PROVEN -> PASS (write_w1/platform-ci)
+PASS       L26      w1_total_ratio 1.15 -> 1.2 flips FAIL -> PASS (write_w1/total)
+PASS       L27      retention_floor 0.9 -> 0.95 flips PASS -> FAIL (retention/floor)
+PASS       L28      retention_band 0.1 -> 0.05 flips PASS -> FAIL (retention/band)
+PASS       L29      gate0_repeat 0.1 -> 0.3 flips FAIL -> PASS (concurrency_x1+soak/NP-INSTRUMENT)
+PASS       L30      gate0_stall 0.35 -> 0.4 flips FAIL -> PASS (concurrency_x1+soak/NP-INSTRUMENT)
+PASS       L31      gate0_idle_gap_max_seconds 5.0 -> 7.0 flips FAIL -> PASS (concurrency_x1+soak/NP-INSTRUMENT)
+PASS       L32      b1_legs_per_arm_per_round 4 -> 3 flips PASS -> FAIL (G2.3)
+PASS       L33      b1_samples_per_leg 60 -> 61 flips PASS -> FAIL (G2.3)
+PASS       L34      x1s_legs_per_arm_per_round 4 -> 3 flips PASS -> FAIL (G2.14)
+PASS       L35      x1s_records_per_leg 4000 -> 3999 flips PASS -> FAIL (G2.6)
+PASS       L36      x1s_timed_requests_per_leg 3200 -> 3199 flips PASS -> FAIL (G2.6)
+PASS       L37      x1s_timed_blocks_per_leg 16 -> 15 flips PASS -> FAIL (G2.6)
+PASS       L38      x1s_clients 8 -> 7 flips PASS -> FAIL (G2.6)
+PASS       L99      every one of the 40 thresholds either flips a fixed decision or is declared redundant by the frozen text (2 exempt)
+-- threshold -> check -> before -> after --
+    x1_throughput_floor            concurrency_x1/X1-F1                   FAIL         -> PASS
+    x1_ci_lower                    concurrency_x1/X1-P2                   PASS         -> NOT_PROVEN
+    x1_p95_ceiling                 concurrency_x1/X1-F2                   FAIL         -> PASS
+    x1_p95_ci_upper                concurrency_x1/X1-P4                   PASS         -> NOT_PROVEN
+    x1_p50_ceiling                 concurrency_x1/X1-F4                   FAIL         -> PASS
+    x1_p50_ci_upper                concurrency_x1/X1-P6                   PASS         -> NOT_PROVEN
+    x1_slow_rate_ratio             concurrency_x1/X1-P7                   NOT_PROVEN   -> PASS
+    x1_slow_rate_fail              concurrency_x1/X1-F5                   NOT_PROVEN   -> FAIL
+    x1_slow_rate_alpha             concurrency_x1/X1-F5                   NOT_PROVEN   -> FAIL
+    soak_decay_floor               soak/E1-E3                             FAIL         -> PASS
+    soak_fc_floor                  soak/R_round                           FAIL         -> PASS
+    b1_tm10_ceiling                non_inferiority_latency/B1-F1          FAIL         -> PASS
+    b1_ci_upper                    non_inferiority_latency/B1-NP-EFFICACY NOT_PROVEN   -> PASS
+    b1_p50_ceiling                 non_inferiority_latency/B1-F2          FAIL         -> PASS
+    b1_p50_ci_upper                non_inferiority_latency/B1-P6          NOT_PROVEN   -> PASS
+    b1_p75_ceiling                 non_inferiority_latency/B1-F3          FAIL         -> PASS
+    b1_tail_delta_pp               non_inferiority_latency/B1-NP-TAIL     NOT_PROVEN   -> PASS
+    b1_tail_alpha                  non_inferiority_latency/B1-F4          FAIL         -> NOT_PROVEN
+    b1_tail_absolute_ms            non_inferiority_latency/B1-tail-rate   FAIL         -> PASS
+    f1_l1_tm_ratio                 non_inferiority_latency/F1-L1-tm10     FAIL         -> PASS
+    f1_l1_ci_upper                 non_inferiority_latency/F1-L1-ciUp     NOT_PROVEN   -> PASS
+    h1_tm_ratio                    non_inferiority_h1/tm10                FAIL         -> PASS
+    h1_ci_upper                    non_inferiority_h1/ciUp                NOT_PROVEN   -> PASS
+    w1_platform_ratio              write_w1/platform                      FAIL         -> PASS
+    w1_platform_ci_upper           write_w1/platform-ci                   NOT_PROVEN   -> PASS
+    w1_total_ratio                 write_w1/total                         FAIL         -> PASS
+    retention_floor                retention/floor                        PASS         -> FAIL
+    retention_band                 retention/band                         PASS         -> FAIL
+    gate0_repeat                   concurrency_x1+soak/NP-INSTRUMENT      FAIL         -> PASS
+    gate0_stall                    concurrency_x1+soak/NP-INSTRUMENT      FAIL         -> PASS
+    gate0_idle_gap_max_seconds     concurrency_x1+soak/NP-INSTRUMENT      FAIL         -> PASS
+    b1_legs_per_arm_per_round      G2.3                                   PASS         -> FAIL
+    b1_samples_per_leg             G2.3                                   PASS         -> FAIL
+    x1s_legs_per_arm_per_round     G2.14                                  PASS         -> FAIL
+    x1s_records_per_leg            G2.6                                   PASS         -> FAIL
+    x1s_timed_requests_per_leg     G2.6                                   PASS         -> FAIL
+    x1s_timed_blocks_per_leg       G2.6                                   PASS         -> FAIL
+    x1s_clients                    G2.6                                   PASS         -> FAIL
+    b1_p50_hard_fail               -                                      EXEMPT: criteria rule_b1.FAIL_cond.B1-F5: 'explicitly redundant, implied by B1-F2'
+    x1_p95_hard_fail               -                                      EXEMPT: criteria concurrency_x1.p95_clause.hard_fail_redundant: '>1.30 also FAIL, implied by 1.10' -- no separate clause reads it
+-- crosscheck vs second_impl.py --
+PASS       X1       linear percentile identical on 8 fixtures x 7 quantiles
+PASS       X2       10% trimmed mean identical on 8 fixtures (incl. the 240-sample B1 shape) and on every n in 1..2000 (trim cut floor(0.10*n) == n*10//100)
+PASS       X3       leg-cluster bootstrap CI identical on a 4x60 synthetic fixture ([0.930693, 1.163464], 2000 iters, seed 20261108)
+PASS       X4       both implementations reproduce the legacy R83 p95 and B1 tm10 CI values on the real R83 legs
+VERDICT: PASS

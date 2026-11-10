@@ -1,0 +1,13 @@
+{
+  "PATH": "/Users/kk/.local/bin:/Users/kk/.local/share/mise/installs/github-kongha-yao-mac-panel/0.4.7:/Users/kk/.local/share/mise/shims:/opt/homebrew/opt/rustup/bin:/Users/kk/.nvm/versions/node/v24.21.0/bin:/Users/kk/.peri:/Users/kk/.bun/bin:/Users/kk/.deno/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/opt/homebrew/bin:/Users/kk/.orbstack/bin",
+  "HOME": "/Users/kk",
+  "TMPDIR": "/var/folders/5x/w4_kp8qn07bb2s0qzk8wtdvc0000gn/T/",
+  "LANG": "zh_CN.UTF-8",
+  "TZ": "UTC",
+  "PERI_COMPLETION_JOURNAL": "0",
+  "PERI_SQL_OPEN_OBSERVER": "0",
+  "PERI_DURABILITY_OBSERVER": "0",
+  "PERI_HRANA_EXPERIMENTAL": "0",
+  "PERI_SHUTDOWN_STAGE_CAP_MS": "15000",
+  "PERI_SHUTDOWN_OUTER_GRACE_MS": "45000"
+}

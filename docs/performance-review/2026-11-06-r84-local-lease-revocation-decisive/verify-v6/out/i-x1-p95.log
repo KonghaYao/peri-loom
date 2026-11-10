@@ -1,0 +1,14 @@
+  c1   n=8 arithmetic mean qps = 1531.34
+  c4   n=8 arithmetic mean qps = 1050.12
+  c8   n=8 arithmetic mean qps = 1148.77
+  c16  n=8 arithmetic mean qps = 1134.22
+
+=== §2.2 p95 / p99 per round (linear interpolation, pooled per arm-round) ===
+  C-r1 n=6400  p95=31251606.2 ns  p99=55976094.3 ns
+  F-r1 n=6400  p95=27724868.1 ns  p99=51491994.0 ns
+  r1 p95 F/C = 0.8872 (doc 0.8872)
+  r1 p99 F/C = 0.9199 (doc 0.9199)
+  C-r2 n=6400  p95=30218312.1 ns  p99=55281436.8 ns
+  F-r2 n=6400  p95=31030710.7 ns  p99=58245879.8 ns
+  r2 p95 F/C = 1.0269 (doc 1.0269)
+  r2 p99 F/C = 1.0536 (doc 1.0536)

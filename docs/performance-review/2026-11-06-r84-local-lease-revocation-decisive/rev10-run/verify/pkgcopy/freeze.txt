@@ -1,0 +1,130 @@
+r84 判据冻结清单（criteria revision 10）
+
+round=r84
+epoch=r84-rev10
+revision=10
+title=本地租约撤销的决策关键子集：修正 rev9 的 7 项仪器缺陷后，重跑 84 腿（性能 A/C/F 三臂 + 保留期）
+kind=仪器修订轮（无阈值/样本量/统计口径/腿序变更；重跑完整 84 腿）
+branch=round/r84-construction
+base_commit=ea63e9f69ba07458cdf150b1dc1c967faf1c61de
+candidate_commit=e5607b143ec2101628c7972a680a6362c9869965
+candidate_parent=5f811433645010a352444c1101f255721a873c5e
+
+revision=10
+supersedes_freeze_sha256=8fb3275f67456df6eceb6f41ade77eba2577fc066d9d2bf60d916393463bff3e
+supersedes_freeze_commit=bda9d3968d2d984eff762503ba2c8a882eaacd46
+revision_reason=rev9 的仪器在 12 条腿上暴露出 5 项阻断（A-E）与 2 项（F/G）；rev10 只修仪器与证据钉法，并要求重跑自己的完整 84 腿
+
+=================================================================================
+一、判据冻结（rule_7 只对本段求值）
+=================================================================================
+
+frozen_at_utc=2026-11-09T08:29:07Z
+freeze_commit=e634bccf94949e0f65b79f0e2639ee07bb92c03c
+package_commit=ed9695f4fc28f7824430f21f405dcbcb7bb852f7
+identity_model=content_commit + package_commit（无 git tag）
+frozen_before_any_leg_of_epoch=true
+frozen_before_any_r84_leg=false（rev8 的 35 条与 rev9 的 12 条腿已存在；本 epoch 一条腿都没有）
+measurement_legs_at_freeze=0
+measurement_legs_at_freeze_prior_epochs=47
+prior_epoch_manifest=legs/_prior-epoch-r84-rev8/MANIFEST.sha256 sha256=f3d35c58af0ca962898bf0edcce98460c1e452cb406abdf236a2e72aec06ecdb legs=35 verdict=none
+prior_epoch_manifest=legs/_prior-epoch-r84-rev9/MANIFEST.sha256 sha256=a94e580f556f154e0f90c4bb50545099c6e64cbde7839544495de4679d7e6475 legs=12 incomplete=1 verdict=none
+legs_LEDGER_rows_at_freeze=0 append_only=true
+campaign_legs=84
+freeze_tag_object=absent（rule_3c 允许；content/package 双提交见 H-decisions H-2）
+
+criteria_version=r84-v10
+criteria_prefix_lines=7263 prefix_bytes=424455 prefix_sha256=cf1eb46ad4cffa8b0e50589450bc79e62e7d8269a0542c53684adf304218d81e
+criteria_identity=f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff lines=7357 bytes=432839
+
+--- 内容文件（sha256 / lines / bytes；一律现算，不抄写）---
+criteria.json                                sha256=f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff lines=7357 bytes=432839
+thresholds.json                              sha256=bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e lines=726 bytes=26162
+checks/thresholds.json                       sha256=bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e lines=726 bytes=26162
+checks/check.py                              sha256=05c1393634d060937a61a14e90a157a1bdec8db4fb75b4ad9518872db476d5f3 lines=6763 bytes=340168
+checks/second_impl.py                        sha256=591ff6443cf2fb839ba377efd410f3f6fd03da8d418558840410ec7c5d74e76f lines=482 bytes=17846
+checks/README.md                             sha256=8a9b3daba93408514966ff3bcda54eae246842bff584f9c693705872ad00b239 lines=60 bytes=3870
+r84-criteria-rev10.md                        sha256=f7fdf3effba0a96df20da95d7922a6bb886c166cab32f609f344dd5dca0668ce lines=1718 bytes=123412
+protocol.md                                  sha256=5280750e59e9e275add6302b2559da2d1415ddd605b2fa4a793b6d39b6d216a1 lines=122 bytes=8326
+gate0.md                                     sha256=ca81f794fd7e3eb157a9a586ad1c04d74e5c19c939ca0ac1d0159efb7aed5fcc lines=43 bytes=2780
+adversarial.md                               sha256=340ba03755070f1197e73b7ff98e35ea5f0ef39516ed1b1debc34aa161d3533c lines=34 bytes=4641
+README.md                                    sha256=20cd59dfe4cdb34cecb2946731ee037b449b9c491a416e376361441bc2621f02 lines=80 bytes=5261
+H-decisions.md                               sha256=7b9a2ea579c187023b4d8e0da566464faec540deb238adbe098caf7038af9148 lines=146 bytes=10184
+legs/plan.txt                                sha256=d8f35529361e361b63d503768c1e832042b35a1645d93d856987a9c90acd82b1 lines=86 bytes=3663
+legs/drivers.sha256                          sha256=354fbee0b9b2847ee1286824ca306a370dbcd463185ed142c4c9f1daae3854f6 lines=23 bytes=2294
+legs/_prior-epoch-r84-rev8/MANIFEST.sha256   sha256=f3d35c58af0ca962898bf0edcce98460c1e452cb406abdf236a2e72aec06ecdb lines=39 bytes=3657
+legs/_prior-epoch-r84-rev9/MANIFEST.sha256   sha256=a94e580f556f154e0f90c4bb50545099c6e64cbde7839544495de4679d7e6475 lines=18 bytes=1656
+gate0/real-bodies/manifest.json              sha256=7830c33e3cf6bcbafb8861eba97587d79d7a9bfb87dab6990d1e18adb54e5370 lines=795 bytes=54621
+design/r84-rev10-criteria-design.md          sha256=179d69441b588076207c2539ed037e4c11d3d4acdc8b26d2f6d299867ad3c05e lines=963 bytes=67679
+scripts/make_rev10_criteria.py               sha256=e6f3c3fdea4d56bfc1211bac38bae109dcbc3664ea996772408abd99476ea3e1 lines=184 bytes=11844
+legs/LEDGER.jsonl                            sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 lines=0 bytes=0   append_only=true baseline_bytes=0
+# freeze.json 不在此列：本文件被 MANIFEST 收录，而 freeze.json 记录 MANIFEST 的 sha，
+# 三者若互相钉住就没有不动点。freeze.json 的身份由 package commit 本身与 MANIFEST 覆盖。
+# freeze.json 的身份见 package commit 与 MANIFEST（本文件不复述它的 sha，否则三者成环）
+
+--- 40 个阈值（逐值与 revision 9 相同）---
+x1_throughput_floor            value=0.9      criteria_line=2422
+x1_ci_lower                    value=0.8      criteria_line=2423
+x1_p95_ceiling                 value=1.1      criteria_line=2424
+x1_p95_ci_upper                value=1.35     criteria_line=2425
+x1_p95_hard_fail               value=1.3      criteria_line=2426
+x1_p50_ceiling                 value=1.1      criteria_line=2427
+x1_p50_ci_upper                value=1.2      criteria_line=2428
+x1_slow_rate_ratio             value=1.2      criteria_line=2429
+x1_slow_rate_fail              value=1.5      criteria_line=2430
+x1_slow_rate_alpha             value=0.01     criteria_line=2431
+soak_decay_floor               value=0.9      criteria_line=2432
+soak_fc_floor                  value=0.9      criteria_line=2433
+b1_tm10_ceiling                value=1.1      criteria_line=2434
+b1_ci_upper                    value=1.2      criteria_line=2435
+b1_p50_ceiling                 value=1.1      criteria_line=2436
+b1_p50_ci_upper                value=1.2      criteria_line=2437
+b1_p75_ceiling                 value=1.1      criteria_line=2438
+b1_p50_hard_fail               value=1.3      criteria_line=2439
+b1_tail_delta_pp               value=5.0      criteria_line=2440
+b1_tail_alpha                  value=0.05     criteria_line=2441
+b1_tail_absolute_ms            value=4.0      criteria_line=2442
+gate0_repeat                   value=0.1      criteria_line=2443
+gate0_stall                    value=0.35     criteria_line=2444
+gate0_idle_gap_max_seconds     value=5.0      criteria_line=2445
+x1s_clients                    value=8        criteria_line=2446
+x1s_timed_requests_per_leg     value=3200     criteria_line=2447
+x1s_timed_blocks_per_leg       value=16       criteria_line=2448
+x1s_records_per_leg            value=4000     criteria_line=2449
+x1s_legs_per_arm_per_round     value=4        criteria_line=2450
+b1_samples_per_leg             value=60       criteria_line=2451
+b1_legs_per_arm_per_round      value=4        criteria_line=2452
+f1_l1_tm_ratio                 value=1.1      criteria_line=2453
+f1_l1_ci_upper                 value=1.2      criteria_line=2454
+h1_tm_ratio                    value=1.1      criteria_line=2455
+h1_ci_upper                    value=1.25     criteria_line=2456
+w1_platform_ratio              value=1.1      criteria_line=2457
+w1_platform_ci_upper           value=1.3      criteria_line=2458
+w1_total_ratio                 value=1.15     criteria_line=2459
+retention_floor                value=0.9      criteria_line=2460
+retention_band                 value=0.1      criteria_line=2461
+
+--- 驱动与二进制 ---
+drivers_sha256=legs/drivers.sha256 sha256=354fbee0b9b2847ee1286824ca306a370dbcd463185ed142c4c9f1daae3854f6 lines=23 bytes=2294
+harness=legs/scripts/harness/issue28/（与源仓库 scripts/perf-reliability/issue28/ 逐字节相同：7/7）
+candidate_changed=false（候选 e5607b14 未改动一个字节）
+
+--- Gate 0-REAL / 干跑 ---
+gate0_real_bodies=PASS cases=6 manifest_sha256=7830c33e3cf6bcbafb8861eba97587d79d7a9bfb87dab6990d1e18adb54e5370
+gate0_dryrun=PASS verdict=PASS merge_allowed=True legs=84 gates=6/6 PASS
+gate0_is_measurement_leg=false
+
+--- 非回溯 ---
+revision_8_unchanged=true（冻结件、35 条腿、判决文档逐字节不变）
+revision_9_unchanged=true（冻结件、12 条腿 + 1 条 incomplete 腿逐字节不变）
+revision_9_reuses_its_own_legs=false（rev10 必须跑自己的 84 腿）
+revision_10_reuses_revision_9_legs=false
+
+--- 复现 ---
+  $ python3 -B rev10/scripts/make_rev10_criteria.py --rev9 rev9/criteria.json --out rev10/criteria.json
+  $ python3 -B rev10/scripts/gate0_real_bodies.py --out rev10/gate0/real-bodies --port 25100
+  $ python3 -B rev10/checks/fixtures/make_campaign_rev10.py /private/tmp/r84-rev10-dryrun
+  $ python3 -B rev10/checks/fixtures/make_campaign_git_rev10.py /private/tmp/r84-rev10-dryrun
+  $ python3 -B rev10/checks/check.py --legs /private/tmp/r84-rev10-dryrun/legs --freeze /private/tmp/r84-rev10-dryrun/identity/freeze.json --freeze-txt /private/tmp/r84-rev10-dryrun/identity/freeze.txt
+  $ python3 -B rev10/scripts/dryrun_accept.py /private/tmp/r84-rev10-dryrun/checker.json
+  $ python3 -B rev10/scripts/selfcheck.py

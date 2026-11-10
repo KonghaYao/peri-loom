@@ -1,0 +1,390 @@
+{
+  "round": "r84",
+  "kind": "gate0",
+  "generated_utc": "2026-11-09T04:09:51Z",
+  "rerun": {
+    "epoch": "rerun2",
+    "supersedes": {
+      "note": "phaseA 与 rerun1 的字节均保留原处、未移动、未覆盖；rerun2 的证据在 gate0/rerun2/ 与 legs/_gate0-x1-run{1,2}/。",
+      "phaseA": {
+        "gate0-results.json": "gate0/superseded-phaseA/gate0-results.json",
+        "summary.md": "gate0/superseded-phaseA/summary.md",
+        "raw": "gate0/superseded-phaseA/raw/",
+        "x1_runs": [
+          "legs/_gate0-x1-superseded-phaseA-run1",
+          "legs/_gate0-x1-superseded-phaseA-run2"
+        ]
+      },
+      "rerun1": {
+        "gate0-results.json": "未生成（在 X1 之前中止）",
+        "raw": "gate0/raw/（24 个文件，未被 rerun2 覆盖）",
+        "attempt_copy": "gate0/rerun1/attempt-1/",
+        "failure": "gate0/rerun1/FAILED.md",
+        "diagnosis": "gate0/rerun1/DIAGNOSIS.md"
+      }
+    },
+    "order": {
+      "construction_epoch": "attempt-1（本轮不重跑 CP）",
+      "construction_max_finished_utc": "2026-11-09T03:37:08Z",
+      "gate0_epoch": "rerun2",
+      "gate0_min_started_utc": "2026-11-09T04:00:32Z",
+      "gate0_max_finished_utc": "2026-11-09T04:06:38Z",
+      "x1_min_started_utc": "2026-11-09T04:06:39Z",
+      "x1_max_finished_utc": "2026-11-09T04:08:04Z",
+      "construction_before_gate0": true,
+      "gates_before_x1": true,
+      "evidence": "crash-recovery/CONSTRUCTION/ORDER.json"
+    },
+    "precommit_commit": null,
+    "construction_commit": null,
+    "x1_history": null
+  },
+  "frozen_at": null,
+  "freeze_note": "freeze_commit 记录在同目录 freeze.txt 的『判据冻结』段",
+  "candidate": "e5607b143ec2101628c7972a680a6362c9869965",
+  "base": "e7242ea028353f050526ce2e5d142de13c010cb9",
+  "binaries": {
+    "platform_sha256": "a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560",
+    "worker_cand_sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+    "worker_base_sha256": "1330e3990042eb5d311fc481e841ba42f78c7777758af76bc8a9883edf467987",
+    "dev_py_sha256": "10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793"
+  },
+  "gates": [
+    {
+      "id": "G0-1",
+      "status": "PASS",
+      "assertions": [
+        {
+          "text": "窗口内 NATIVE_LEASE_REVALIDATE 行数 ∈ [floor(0.8×n_lo), n_hi]（实测 W 代入）",
+          "observed": "34 行；W=32109 ms；n_lo=floor(32109/1100)=29；n_hi=1+floor(32109/800)=41；区间 [23,41]",
+          "pass": true
+        },
+        {
+          "text": "pass 从 1 起严格连续 +1，无缺号、无重复",
+          "observed": "first=1 last=49 count=49 strict=True dup=False",
+          "pass": true
+        },
+        {
+          "text": "相邻 pass 的时间代理间隔 ∈ [775,1600] ms",
+          "observed": "min=846 ms max=1082 ms n=33",
+          "pass": true
+        },
+        {
+          "text": "每行 interval_ms=1000",
+          "observed": "all lines interval_ms=1000: True",
+          "pass": true
+        },
+        {
+          "text": "每行含全部 9 个字段且字段名逐字匹配",
+          "observed": "fields_ok=True",
+          "pass": true
+        },
+        {
+          "text": "无 pass_failed 行",
+          "observed": "pass_failed_lines=0",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "gate0/rerun2/raw/g0-1-trace.log",
+        "gate0/rerun2/raw/g0-1-trace-full.log",
+        "gate0/rerun2/raw/g0-1-s1-arm-f.json",
+        "gate0/rerun2/raw/g0-1-g0-2-g0-6f-g0-8-s1-eval.json"
+      ],
+      "deviation": null
+    },
+    {
+      "id": "G0-2",
+      "status": "PASS",
+      "assertions": [
+        {
+          "text": "窗口内 command=get_database_state 事件数 = 各行 polled 之和（±10%）；rust-slow-<pid>.status.json dropped==0 且 write_errors==0",
+          "observed": "events=34 polled_sum=34 ratio=1.0；status dropped/write_errors={'authority': (0, 0), 'worker-a': (0, 0), 'worker-b': (0, 0)}",
+          "pass": true
+        },
+        {
+          "text": "F 臂 command=validate_session 事件数 = 0",
+          "observed": "validate_session=0",
+          "pass": true
+        },
+        {
+          "text": "窗口内 validate_lease 全部来自 acquire/renew 上下文（parent 为 absent 或不在 burst SQL request id 集合），且窗口内无数据库加载",
+          "observed": "validate_lease=2；parent_id_status=['present', 'present']；parents_in_burst=[]；lease_id before/after=['4bdffe0de0adde22931b2db631ad669a']/['4bdffe0de0adde22931b2db631ad669a']；renewal_sequence [0]→[2]",
+          "pass": true
+        },
+        {
+          "text": "A 臂同一 burst（20 条 F1）validate_session ≈1.0/请求（±10%）",
+          "observed": "validate_session=20 / requests=20 = 1.000",
+          "pass": true
+        },
+        {
+          "text": "get_database_state duration_ns：p50≤10ms、p95≤50ms、result=ok≥99%",
+          "observed": "p50=6.545 ms p95=20.712 ms ok_ratio=1.0",
+          "pass": true
+        },
+        {
+          "text": "候选 diff 六条机械检查 (a1)(a2)(a3)(a4)(b)(c) 全部成立",
+          "observed": "a1=6 项 ['prototypes/v1/src/authority_rpc/provider.rs', 'prototypes/v1/src/ownership.rs', 'prototypes/v1/src/ownership/runtime.rs', 'prototypes/v1/src/ownership/runtime_tests.rs', 'prototypes/v1/src/ownership/tests/session_validation_adversarial.rs', 'prototypes/v1/src/worker_rpc/server.rs']；a2=3 项；a3=3 项；a4=12 项；hunks=[['@@', '-4', '+4,3'], ['@@', '-122,0', '+125,25']]；+28/−1；c 段=0 行",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "gate0/rerun2/raw/g0-2-diff.txt",
+        "gate0/rerun2/raw/g0-1-s1-arm-f.json",
+        "gate0/rerun2/raw/g0-1-g0-2-g0-6f-g0-8-s1-eval.json",
+        "gate0/rerun2/raw/g0-5-eval-final.json"
+      ],
+      "deviation": null
+    },
+    {
+      "id": "G0-3",
+      "status": "PASS",
+      "assertions": [
+        {
+          "text": "revoke 后 ≤400 ms 内出现 outcome=revoked … reason=redeemed",
+          "observed": "latency=83.15 ms；line=level=warn event=lease_revalidation outcome=revoked database=local_default/demo reason=redeemed",
+          "pass": true
+        },
+        {
+          "text": "下一个汇总行 revoked=1、mismatch=0",
+          "observed": "{\"pass\": 135, \"interval_ms\": 50, \"polled\": 1, \"skipped\": 0, \"ok\": 0, \"revoked\": 1, \"mismatch\": 0, \"errors\": 0, \"elapsed_us\": 1266, \"raw\": \"NATIVE_LEASE_REVALIDATE pass=135 interval_ms=50 polled=1 skip",
+          "pass": true
+        },
+        {
+          "text": "3a（观测点 A）：存在采样点 mode=revoked、remaining_ttl_ms=0 且 epoch == revoke 前 epoch",
+          "observed": "epoch=1 mode=revoked ttl=0 (revoke 前 epoch=1)",
+          "pass": true
+        },
+        {
+          "text": "3b（观测点 B）：re-grant 后另一采样点 epoch == revoke 前 + 1 且 mode 为 acquiring 或更高",
+          "observed": "epoch=2 mode=acquiring (revoke 前 epoch=1)",
+          "pass": true
+        },
+        {
+          "text": "平台 session_seats 在 close 后 ≤2 s 内归零（采样间隔 ≤500 ms）",
+          "observed": "seat_samples=[{\"t_mono\": 2776221.548215041, \"session_seats\": 0}]",
+          "pass": true
+        },
+        {
+          "text": "粒度：多库场景下未被撤销的库 ok 计数不减、无其 revoked 行",
+          "observed": "撤销 second（owner=worker-b）后：worker-a summaries 9→18，末行 ok=1 revoked=0，demo 的 revoked 行=1（仅 phase A 一次）",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "gate0/rerun2/raw/g0-3-polls.json",
+        "gate0/rerun2/raw/g0-3-samples.jsonl"
+      ],
+      "deviation": null
+    },
+    {
+      "id": "G0-4",
+      "status": "PASS",
+      "assertions": [
+        {
+          "text": "窗口内所有汇总行 revoked=0 且 mismatch=0",
+          "observed": "summaries=1564 revoked!=0:0 mismatch!=0:0",
+          "pass": true
+        },
+        {
+          "text": "同一会话的请求 100% 成功（无 4xx/5xx、无 outcome_unknown）",
+          "observed": "1650/1650 HTTP 200（F1 线上形态是每请求 [execute, close]，会话由该请求自己开合；窗口内无任何非 200、无 outcome_unknown）",
+          "pass": true
+        },
+        {
+          "text": "authority binding.renewal_sequence 在窗口内增量 ≥10",
+          "observed": "0 → 11（Δ=11，窗口 165.012 s）",
+          "pass": true
+        },
+        {
+          "text": "validate_lease 的 sink 事件 ≥1 且全部与 burst 客户端 request id 无交集",
+          "observed": "events=11；parent_id_status=['present', 'present', 'present', 'present', 'present', 'present', 'present', 'present', 'present', 'present', 'present']；in_burst=[]",
+          "pass": true
+        },
+        {
+          "text": "Rust harness：authority 已 renew、worker 未收到 renew_lease 时复核不产生 stop()",
+          "observed": "cargo test --test lease_revalidation a_renewal_that_the_worker_has_not_seen_does_not_invalidate → 1 passed; 0 failed",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "gate0/rerun2/raw/g0-4-raw.json",
+        "gate0/rerun2/raw/g0-4-eval.json",
+        "gate0/rerun2/raw/g0-4-rust-harness.log"
+      ],
+      "deviation": null
+    },
+    {
+      "id": "G0-5",
+      "status": "PASS",
+      "assertions": [
+        {
+          "text": "interval=0：trace 行 0、get_database_state 0、pass_failed 0",
+          "observed": "trace_lines=0；get_database_state=0；pass_failed=0",
+          "pass": true
+        },
+        {
+          "text": "interval=0 与 worker-base 在同负载（20 条 F1）下 audit 记录数与 journal appends 数均 ±0",
+          "observed": "audit 60 vs 60；journal appends 40 vs 40",
+          "pass": true
+        },
+        {
+          "text": "interval=0 时 validate_session 仍为 0/请求",
+          "observed": "validate_session=0",
+          "pass": true
+        },
+        {
+          "text": "再设 PERI_SESSION_VALIDATION_LOCAL=0 后 validate_session 回到 ≈1/请求",
+          "observed": "validate_session=20 / requests=20 = 1.000",
+          "pass": true
+        },
+        {
+          "text": "同会话缓存读在该臂仍返回旧行（缺陷 B 原样复现，对照）",
+          "observed": "revoke 前 [[201]]；revoke 后同会话 [[201]]",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "gate0/rerun2/raw/g0-5-arms.json",
+        "gate0/rerun2/raw/g0-5-arms-C0.json",
+        "gate0/rerun2/raw/g0-5-arms-B0.json",
+        "gate0/rerun2/raw/g0-5-eval-final.json",
+        "gate0/rerun2/raw/g0-5-binaries.txt"
+      ],
+      "deviation": null
+    },
+    {
+      "id": "G0-6",
+      "status": "PASS",
+      "assertions": [
+        {
+          "text": "audit 记录数增量相等（±0）",
+          "observed": "F=924 C=924",
+          "pass": true
+        },
+        {
+          "text": "operation journal appends 增量相等（±0）",
+          "observed": "F=616 C=616",
+          "pass": true
+        },
+        {
+          "text": "两臂各自审计链 head==tail、无缺号",
+          "observed": "F head_equals_tail=True next=1379；C head_equals_tail=True next=1379",
+          "pass": true
+        },
+        {
+          "text": "worker 侧 state/audit 目录的文件数量与最大 mtime 只由原负载驱动，无新增写入点",
+          "observed": "owned-proof 4/4、audit 4/4、state 0/0、cache-a 2/2、cache-b 0/0（F/C）；backend .obj 4939/4929 为内容寻址对象、两臂独立 seed（见 deviation）",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "gate0/rerun2/raw/g0-6-s6-arm-c.json",
+        "gate0/rerun2/raw/g0-1-s1-arm-f.json",
+        "gate0/rerun2/raw/g0-6-eval.json",
+        "gate0/rerun2/raw/g0-6-dir-inventory.json"
+      ],
+      "deviation": "[D-10] backend 对象数 F=4939 / C=4929（Δ10，Δbytes=-435138 B）。两者是独立 seed 的内容寻址本地对象库，名字与数量不能跨 run 比较；F/C 的逻辑写入量（audit 924 条、journal appends 616）完全相同，且 F 只多 1 次 renew（32.3 s vs 30.5 s 窗口）。该差异不作为复核写入的证据，也不能据此证明无写入；冻结断言针对 worker 侧 state/audit 目录，这两类目录在 F/C 两臂完全一致。"
+    },
+    {
+      "id": "G0-7",
+      "status": "PASS",
+      "assertions": [
+        {
+          "text": "49 与 30001 → 启动失败且 stderr 含 [50, 30000] 文本",
+          "observed": "low-49: True; high-30001: True",
+          "pass": true
+        },
+        {
+          "text": "0 → 启动成功且无 trace 行",
+          "observed": "listening={'listening': True, 'seconds': 0.002} trace_lines=0 alive=True",
+          "pass": true
+        },
+        {
+          "text": "50 与 30000 → 启动成功（区间端点合法）",
+          "observed": "min-50: True; max-30000: True",
+          "pass": true
+        },
+        {
+          "text": "abc / -1 / 空串 → 启动失败且 stderr 含 must be an integer number of milliseconds",
+          "observed": "alpha: True; negative: True; empty: True",
+          "pass": true
+        },
+        {
+          "text": "故障注入后主栈仍可正常建立",
+          "observed": "注入 2026-11-09T04:06:22Z → 主栈（authority+platform+worker-a/worker-b）2026-11-09T04:06:24Z 建立（晚于注入），seed exit=0，服务 20/20 请求，trace 行 0，launcher-stop clean",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "gate0/rerun2/raw/g0-7-injection.json",
+        "gate0/rerun2/raw/g0-7-post-injection.json"
+      ],
+      "deviation": null
+    },
+    {
+      "id": "G0-8",
+      "status": "PASS",
+      "assertions": [
+        {
+          "text": "grep -rn revalidat prototypes/v1/src/metrics.rs prototypes/v1/src/work_metrics/ 为 0 命中",
+          "observed": "grep_exit=1（0 命中）",
+          "pass": true
+        },
+        {
+          "text": "平台 GET /v1/metrics 的 result 键集不含任何 lease/revalidat 键",
+          "observed": "34 个顶层键；命中=[]",
+          "pass": true
+        },
+        {
+          "text": "worker POST /control get_metrics 的 result 键集不含任何 lease/revalidat 键",
+          "observed": "15 个顶层键；命中=[]",
+          "pass": true
+        },
+        {
+          "text": "候选 diff 未修改 metrics.rs、work_metrics/、platform/metrics.go",
+          "observed": "git diff --name-only touched_count=0",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "gate0/rerun2/raw/g0-8-static.txt",
+        "gate0/rerun2/raw/g0-1-g0-2-g0-6f-g0-8-s1-eval.json"
+      ],
+      "deviation": null
+    },
+    {
+      "id": "Gate 0-X1",
+      "status": "PASS",
+      "assertions": [
+        {
+          "text": "repeat：abs(ln(tp1/tp2)) <= 0.10（summary.blocks[warmup=false] 的 Σrequests / Σwall_ms）",
+          "observed": "tp1=1130.8 qps tp2=1098.6 qps ratio=1.0292 abs_ln=0.0288 ceiling=0.10",
+          "pass": true
+        },
+        {
+          "text": "stall：两次运行 slow_rate 都 <= 0.35（slow_rate = #{duration_ns > 4*p50}/n）",
+          "observed": "slow_rate=['0.1606', '0.1784'] max=0.35",
+          "pass": true
+        },
+        {
+          "text": "idle_gap：block_gap_seconds 与 initial_refill_seconds 都 <= 5.0；calibration.requests == concurrency 且 failures == 0",
+          "observed": "gaps=[1.2, 1.2] refill=[1.5, 1.5] calibration=[{'failures': 0, 'first_failure': None, 'requests': 8}, {'failures': 0, 'first_failure': None, 'requests': 8}] concurrency=[8, 8]",
+          "pass": true
+        }
+      ],
+      "evidence": [
+        "gate0/rerun2/raw/g0-x1-eval.json",
+        "gate0/rerun2/raw/g0-x1-run1.json",
+        "gate0/rerun2/raw/g0-x1-run2.json",
+        "legs/_gate0-x1-run1/summary.json",
+        "legs/_gate0-x1-run1/raw.jsonl",
+        "legs/_gate0-x1-run2/summary.json",
+        "legs/_gate0-x1-run2/raw.jsonl",
+        "legs/_gate0-x1-attempt2-repeat-fail/eval-g0-x1.json"
+      ],
+      "deviation": "[D-02] 第一次合格装载（attempt 2）的两次运行未通过 repeat：tp1=1319.4 / tp2=1111.9 qps、abs(ln)=0.1711（判据本体见 criteria.json 的 gate0_x1_instrument）；按冻结文本保留数据（`legs/_gate0-x1-attempt2-repeat-fail/`）并使用一次允许的重跑。更早的 attempt 1 因平台未设 PERI_HRANA_EXPERIMENTAL=1 全部 404，未构成测量，原始产物保留在 `legs/_gate0-x1-attempt1-404/`。rerun2 的采纳对 abs(ln)=0.0288；phase A 的采纳对（abs(ln)=0.0584）完整保存在 `gate0/superseded-phaseA/raw/g0-x1-eval.json`。X1 预算按最严口径 2/2 用尽，不再有第三次。"
+    }
+  ],
+  "status": "PASS"
+}

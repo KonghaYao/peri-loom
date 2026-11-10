@@ -1,0 +1,3 @@
+rewrote 76 metas, freeze_tag_object = bbdad37d2074b034f4508a1057ccc56f367e8fe5
+PASS       G6.6     per-leg stamps constant across 76 legs
+PASS       G6.13    freeze_tag_object bbdad37d2074 resolves to a commit object

@@ -1,0 +1,7 @@
+legs with meta.json: 72
+  (outcome, reason, unresolved_operations):
+    ('clean', 'terminal_proof_written', False)                   72
+  launcher_stop.terminal_proof_written: {None: 72}
+  meta.terminal_proof_written        : {'<absent>': 72}
+  launcher-stop.json files: 0
+  metrics_after.platform.*: session_seats==0 72/72, active_permits==0 72/72, unknown_held_permits==0 72/72

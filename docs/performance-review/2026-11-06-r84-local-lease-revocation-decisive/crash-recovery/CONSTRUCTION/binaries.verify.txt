@@ -1,0 +1,11 @@
+# shasum -a 256 -c MANIFEST.sha256 @ /Users/kk/code/peri-loom/.peri/artifacts/r84-stageA
+# at: 2026-11-09T03:30:39Z
+# command: cd "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA" && shasum -a 256 -c MANIFEST.sha256
+#
+bin/peri: OK
+bin/peri-loom-base: OK
+bin/peri-loom-cand: OK
+bin/peri-platform-base: OK
+bin/peri-platform-cand: OK
+src/cand/prototypes/v1/platform/dev.py: OK
+src/base/prototypes/v1/platform/dev.py: OK

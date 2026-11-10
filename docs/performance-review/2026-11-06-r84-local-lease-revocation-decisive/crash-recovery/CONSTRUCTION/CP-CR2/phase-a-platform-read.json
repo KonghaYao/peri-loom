@@ -1,0 +1,25 @@
+{
+  "open_and_query": {
+    "open_status": 502,
+    "open_ok": false,
+    "open_error": {
+      "code": "upstream_rejected",
+      "execution_completed": false,
+      "may_have_committed": false,
+      "message": "worker rejected the statement before execution"
+    },
+    "error_text": null,
+    "query_status": null
+  },
+  "pre_existing_session": {
+    "status": 502,
+    "rows": null,
+    "error": {
+      "code": "upstream_rejected",
+      "execution_completed": false,
+      "may_have_committed": false,
+      "message": "worker rejected the statement before execution"
+    },
+    "error_text": null
+  }
+}

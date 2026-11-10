@@ -1,0 +1,5 @@
+data-line diff (comments/timestamps excluded):
+exit=0
+     821 rev11-run/verify/rev10-tree.before.sha256
+     821 rev11-run/verify/rev10-tree.after.sha256
+    1642 total

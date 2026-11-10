@@ -1,0 +1,25 @@
+=== H9b: rebuild v6 from v5 using only my own difflib opcodes ===
+  op replace  v5 lines[1:1] -> v6 lines[1:1]
+  op insert   v5 lines[4:3] -> v6 lines[4:12]
+  op insert   v5 lines[82:81] -> v6 lines[91:114]
+  op replace  v5 lines[250:250] -> v6 lines[283:288]
+  op replace  v5 lines[581:581] -> v6 lines[619:619]
+  op replace  v5 lines[615:615] -> v6 lines[653:653]
+  op replace  v5 lines[650:650] -> v6 lines[688:688]
+  op replace  v5 lines[669:669] -> v6 lines[707:707]
+  op insert   v5 lines[1190:1189] -> v6 lines[1228:1236]
+  op replace  v5 lines[1205:1205] -> v6 lines[1252:1252]
+  op replace  v5 lines[1652:1652] -> v6 lines[1699:1699]
+  op replace  v5 lines[1772:1772] -> v6 lines[1819:1819]
+  op replace  v5 lines[1795:1795] -> v6 lines[1842:1842]
+  op replace  v5 lines[1992:1992] -> v6 lines[2039:2039]
+  op replace  v5 lines[2087:2087] -> v6 lines[2134:2134]
+  op replace  v5 lines[2106:2106] -> v6 lines[2153:2153]
+  op replace  v5 lines[2351:2351] -> v6 lines[2398:2398]
+  op replace  v5 lines[2414:2415] -> v6 lines[2461:2462]
+  op replace  v5 lines[2504:2505] -> v6 lines[2551:2552]
+  op replace  v5 lines[2523:2523] -> v6 lines[2570:2570]
+  opcode edits: 20
+  rebuilt bytes=224750 sha256=b92cc3f7d5948e2f9062ffa3cbb5b14ad39d0b75d6f69911481f9b0e6c5c0bec
+  shipped bytes=224750 sha256=b92cc3f7d5948e2f9062ffa3cbb5b14ad39d0b75d6f69911481f9b0e6c5c0bec
+  BYTE-IDENTICAL: True

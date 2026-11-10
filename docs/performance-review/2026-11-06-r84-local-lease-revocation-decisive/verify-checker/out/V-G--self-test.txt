@@ -1,0 +1,19 @@
+== r84 performance-only checker (check.py) ==
+criteria   /private/tmp/r84-verify-checker/base/criteria.json  424aded18d4dfd82 / 6841 lines
+thresholds /private/tmp/r84-verify-checker/base/checks/thresholds.json  1613697c2fe602e2 / 676 lines (static pin)
+pins       /private/tmp/r84-verify-checker/base/checks/check-pins.json
+-- self-test --
+PASS       T1       tm10 n=240 drops floor(0.10*240)=24 per end, averages the middle 192; 24 extreme tails on each side have no effect (119.500000 == 119.500000, order-independent)
+PASS       T2       linear interpolation on 1..10: p95=9.5500 p50=5.5000 p0=1.0 p100=10.0
+PASS       T2b      legacy nearest-rank reading p95=10.0 differs from the r84 linear p95=9.5500 (two distinct implementations, only one legal for r84)
+PASS       T3       NP-TAIL band: 1.20->PASS, 1.20+eps->NP-TAIL, 1.50 p=.001->NP-TAIL, 1.50+eps p=.001->FAIL, 1.50+eps p=.5->NP-TAIL, 9.0 p=0->FAIL
+PASS       T4       three states: clean=PASS fail-cond=FAIL ci-over=NOT_PROVEN(['NP-EFFICACY'])
+PASS       T5       NOT_PROVEN never merges; FAIL survives a missing report (FAIL) and NOT_PROVEN text says 一律不得合入
+PASS       T6       rerun cap: exhausted -> NOT_PROVEN(['NP-VOID']); budget left -> PENDING_RERUN
+PASS       T7       A03: true tree True, threshold-mutated tree False (thresholds are compared against the frozen literal, never recomputed from the tree under test)
+PASS       T8       path grammar: seq == indep on replace/add; out-of-range path raises; paths_with -> ['c.e']
+PASS       T9       Fisher one-sided [[3,1],[1,3]] p=0.242857142857 (reference 16/70 + 1/70)
+PASS       T10      bootstrap seed 20261108 reproducible ([0.8333, 1.7500]); different seed differs; only 3 leg pairings exist for 2 legs
+PASS       T11      record classification: 200 ok, 502 fail, concurrency_metrics excluded
+PASS       T12      leg plan: B1=16 from legs_per_arm_per_round=4 while legs_order has 4 elements; SOAK=0; total=84
+VERDICT: PASS

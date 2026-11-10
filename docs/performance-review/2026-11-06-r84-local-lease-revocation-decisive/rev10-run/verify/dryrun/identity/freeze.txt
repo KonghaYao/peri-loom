@@ -1,0 +1,10 @@
+r84 rev10 dry-run identity
+
+epoch=r84-rev10-dryrun
+frozen_at_utc=2026-11-09T08:37:58Z
+freeze_commit=5898cbbe4d64c0c905c04a705132e427d37031bf
+package_commit=5898cbbe4d64c0c905c04a705132e427d37031bf
+freeze_tag_object=absent
+frozen_before_any_leg_of_epoch=true
+frozen_before_any_r84_leg=false
+measurement_legs_at_freeze=0

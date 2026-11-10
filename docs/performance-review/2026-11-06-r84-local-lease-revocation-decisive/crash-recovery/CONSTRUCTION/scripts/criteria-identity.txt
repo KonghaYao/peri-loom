@@ -1,0 +1,10 @@
+# r84 vs R83 —— criteria.json 的 correctness.construction_probe 整块语义 diff
+# r84 criteria.json sha256: a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56 (6841 lines / 397692 B)
+# R83 源: /private/tmp/r83-construction/wt @ f75ff67a
+# 归一化: json.dumps(sort_keys=True, indent=1)，再 difflib.unified_diff(n=1)
+# block=construction_probe diff_lines=0
+
+# items:
+#   CP-CR2: commands=5 success_criteria=5 on_failure_chars=222
+#   CP-CR3: commands=7 success_criteria=5 on_failure_chars=313
+#   CP-CR4E: commands=6 success_criteria=6 on_failure_chars=271

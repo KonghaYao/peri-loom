@@ -1,0 +1,20 @@
+command: python3 -B checks/fixtures/inject_rev10.py /private/tmp/r84-rev11-v9 --out /private/tmp/r84-rev11-v9-neg --report /private/tmp/r84-rev11-v9-neg-report
+baseline_verdict=PASS total=17 satisfied=17
+N01  delete one execute entry (JSON)                      G5.8   FAIL       satisfied
+N02  replace the execute entry with an error entry (B1)   G5.8   NOT_PROVEN satisfied
+N03  duplicate one execute entry                          G5.8   FAIL       satisfied
+N04  request_entries self-satisfying bypass (rev9 write)  G5.8   FAIL       satisfied
+N05  meta.stamp removed                                   G6.6   FAIL       satisfied
+N06  meta.stamp differs from leg.txt                      G6.6   FAIL       satisfied
+N07  leg.txt stamp key misplaced                          G6.6   FAIL       satisfied
+N08  LEDGER rows out of order                             G6.9   FAIL       satisfied
+N09  LEDGER misses the last row                           G6.8   FAIL       satisfied
+N10  LEDGER carries an unknown leg                        G6.8   FAIL       satisfied
+N11  protobuf mask flattened to the top level (defect F)  G5.7   FAIL       satisfied
+N12  protobuf span outside the closed field set           G5.7   FAIL       satisfied
+N13  cursor structural step count wrong (defect G)        G5.7   FAIL       satisfied
+N14  one of the 40 thresholds edited                      G1.7   FAIL       satisfied
+N15  plan.txt port edited                                 G1.9   FAIL       satisfied
+N16  drivers.sha256 edited                                G1.9   FAIL       satisfied
+N17  a LEDGER row pinned to the wrong commit              G6.10  FAIL       satisfied
+NEGATIVE-CONTROLS 17/17

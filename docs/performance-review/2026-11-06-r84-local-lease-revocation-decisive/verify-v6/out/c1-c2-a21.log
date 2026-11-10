@@ -1,0 +1,32 @@
+=== thresholds block identical v5 vs v6: True (n=40) ===
+=== merged thresholds == appendix-C block: v5=True v6=True ===
+
+=== H1: 24 assertions on both trees ===
+  [v5] 24/24 True  failures=[]
+  [v6] 24/24 True  failures=[]
+
+=== C1: the 7 NP-ID lists vs reason_priority filtered subsequence ===
+  statistics_v84.reason_priority                       = literal priority  ok=True
+  gate_reason_closure.concurrency_x1                   = filtered subseq  ok=True  (['NP-VOID', 'NP-INSTRUMENT', 'NP-NOT-RUN', 'NP-TAIL', 'NP-EFFICACY'])
+  gate_reason_closure.non_inferiority_latency          = filtered subseq  ok=True  (['NP-VOID', 'NP-INSTRUMENT', 'NP-NOT-RUN', 'NP-TAIL', 'NP-EFFICACY'])
+  gate_reason_closure.soak                             = filtered subseq  ok=True  (['NP-VOID', 'NP-INSTRUMENT', 'NP-NOT-RUN'])
+  gates.concurrency_x1.not_proven_reasons              = filtered subseq  ok=True  (['NP-VOID', 'NP-INSTRUMENT', 'NP-NOT-RUN', 'NP-TAIL', 'NP-EFFICACY'])
+  gates.soak.not_proven_reasons                        = filtered subseq  ok=True  (['NP-VOID', 'NP-INSTRUMENT', 'NP-NOT-RUN'])
+  gates.non_inferiority_latency.not_proven_reasons     = filtered subseq  ok=True  (['NP-VOID', 'NP-INSTRUMENT', 'NP-NOT-RUN', 'NP-TAIL', 'NP-EFFICACY'])
+  exceptions: 0 (required 0)
+
+=== C1b: whole-tree sweep for any OTHER ordering definition ===
+  performance.statistics_v84.reason_reduction
+  verdict.merge_policy_override_v84.priority
+  (total 2 text leaves mention ordering/priority)
+
+=== C2: permutation mutations on A21 ===
+  baseline A21: v6=True  v5=True
+  swap NP-TAIL <-> NP-EFFICACY (tail pair)       v6 A21=False  v5 A21=True 
+  swap NP-VOID <-> NP-INSTRUMENT                 v6 A21=False  v5 A21=True 
+  swap NP-REPORTING <-> NP-EFFICACY (ends)       v6 A21=False  v5 A21=True 
+  move NP-NOT-RUN to front                       v6 A21=False  v5 A21=True 
+  reverse whole list                             v6 A21=False  v5 A21=True 
+  swap NP-EFFICACY <-> NP-NOT-RUN                v6 A21=False  v5 A21=True 
+  => v6 flipped to False: 6/6 (required 6/6)
+  => v5 still True      : 6/6 (required 4/6)

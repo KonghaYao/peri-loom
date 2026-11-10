@@ -1,0 +1,58 @@
+[
+  {
+    "bytes": 19,
+    "duration_ns": 3248750,
+    "error": "http_404",
+    "ok": false,
+    "status": 404
+  },
+  {
+    "bytes": 19,
+    "duration_ns": 3253667,
+    "error": "http_404",
+    "ok": false,
+    "status": 404
+  },
+  {
+    "bytes": 19,
+    "duration_ns": 3017625,
+    "error": "http_404",
+    "ok": false,
+    "status": 404
+  },
+  {
+    "bytes": 19,
+    "duration_ns": 2654875,
+    "error": "http_404",
+    "ok": false,
+    "status": 404
+  },
+  {
+    "bytes": 19,
+    "duration_ns": 2534667,
+    "error": "http_404",
+    "ok": false,
+    "status": 404
+  },
+  {
+    "bytes": 19,
+    "duration_ns": 2629041,
+    "error": "http_404",
+    "ok": false,
+    "status": 404
+  },
+  {
+    "bytes": 19,
+    "duration_ns": 2600750,
+    "error": "http_404",
+    "ok": false,
+    "status": 404
+  },
+  {
+    "bytes": 19,
+    "duration_ns": 2219416,
+    "error": "http_404",
+    "ok": false,
+    "status": 404
+  }
+]

@@ -1,0 +1,188 @@
+{
+  "epoch": "rerun2",
+  "round": "r84",
+  "status": "complete",
+  "operative": true,
+  "purpose": "把 rerun1 因驱动时序缺陷（D-13）中止的同一套判据完整重跑一次；判据零改动，不重新冻结。",
+  "supersedes_epochs": [
+    "phaseA",
+    "rerun1"
+  ],
+  "supersedes": {
+    "note": "phaseA 与 rerun1 的字节均保留原处、未移动、未覆盖；rerun2 的证据在 gate0/rerun2/ 与 legs/_gate0-x1-run{1,2}/。",
+    "phaseA": {
+      "gate0-results.json": "gate0/superseded-phaseA/gate0-results.json",
+      "summary.md": "gate0/superseded-phaseA/summary.md",
+      "raw": "gate0/superseded-phaseA/raw/",
+      "x1_runs": [
+        "legs/_gate0-x1-superseded-phaseA-run1",
+        "legs/_gate0-x1-superseded-phaseA-run2"
+      ]
+    },
+    "rerun1": {
+      "gate0-results.json": "未生成（在 X1 之前中止）",
+      "raw": "gate0/raw/（24 个文件，未被 rerun2 覆盖）",
+      "attempt_copy": "gate0/rerun1/attempt-1/",
+      "failure": "gate0/rerun1/FAILED.md",
+      "diagnosis": "gate0/rerun1/DIAGNOSIS.md"
+    }
+  },
+  "order": {
+    "construction_epoch": "attempt-1（本轮不重跑 CP）",
+    "construction_max_finished_utc": "2026-11-09T03:37:08Z",
+    "gate0_epoch": "rerun2",
+    "gate0_min_started_utc": "2026-11-09T04:00:32Z",
+    "gate0_max_finished_utc": "2026-11-09T04:06:38Z",
+    "x1_min_started_utc": "2026-11-09T04:06:39Z",
+    "x1_max_finished_utc": "2026-11-09T04:08:04Z",
+    "construction_before_gate0": true,
+    "gates_before_x1": true,
+    "evidence": "crash-recovery/CONSTRUCTION/ORDER.json"
+  },
+  "precommit": {
+    "commit": "ce0f9cf1b01ef7c18043540c9c8eebbacaa308ea",
+    "committer_time": "2026-11-09T12:00:12+08:00",
+    "committer_time_utc": "2026-11-09T04:00:12Z",
+    "first_stack_started_utc": "2026-11-09T04:00:32Z",
+    "margin_seconds": 20,
+    "before_first_stack": true
+  },
+  "inputs": {
+    "platform_sha256": "a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560",
+    "worker_cand_sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+    "worker_base_sha256": "1330e3990042eb5d311fc481e841ba42f78c7777758af76bc8a9883edf467987",
+    "dev_py_sha256": "10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793",
+    "dev_py_path": "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/src/cand/prototypes/v1/platform/dev.py",
+    "fixture_seed_sha256": "092c2ad78024084cc9364de6b7710276e2fd04a03a552cc61dd1699f86626210",
+    "archive_root": "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA",
+    "manifest_check": "shasum -a 256 -c MANIFEST.sha256 -> 7/7 OK"
+  },
+  "frozen_content_sha256": {
+    "criteria.json": "a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56",
+    "r84-criteria-delta.md": "2f7098273bebd821a62dcb22f165a0a2780789b7ea35e35fc69cbb95160bf66b",
+    "FREEZE.md": "8c58a990e5f2a86caecb77b67e33ef342a4a357f5021437f38e5fcebd6d8c2b9",
+    "thresholds.json": "1613697c2fe602e2398446e03d55e57f6d9e004537f8718c7ceb3d4304757f28",
+    "checks/second_impl.py": "4160cd33a5c15de61547065dd57e6fc4280bc9335bb91aa7901f1b03dd79331e",
+    "gate0.md": "c7f15b7140b37eb3043b90d6809239a9483df41554b9296935af84c6ccb8717c"
+  },
+  "scripts": {
+    "gate0/scripts/build_results.py": "485333a92d459b85fdabbea4b27bfb8c865827bcc272b53ad7ed979568b127c5",
+    "gate0/scripts/eval_rest.py": "f1e29414186d37eaf3c37f220a4b1d1488c97bbd668377d451b56cec3fbc92d2",
+    "gate0/scripts/g01.py": "e3bd6be29465d5630443a75b34301eca30faf8cede383948c7b709217a0fe552",
+    "gate0/scripts/g01_eval.py": "eb70e5789253eeb5570f57dc325158f85f3b4dccdefd1b9534d02a6f38d20e84",
+    "gate0/scripts/g03.py": "4b612dbc09dc65b20a95e57edd8c43f367971f6a5849732ac82d2d54dea77336",
+    "gate0/scripts/g04.py": "035a1f5fcb1d7efd15874b32cf6dcda1b5cb3ea3bfaa49827ff728b82a83ab76",
+    "gate0/scripts/g05.py": "d598af59905ae22c6e8fb656a45a8e317c4252f1bd1e78dc070bf557754bd2cc",
+    "gate0/scripts/g06_c.py": "7e1297ee82c42d28560afb83b01abfb77853dfc361b17679b0abbf57cfa436d3",
+    "gate0/scripts/g07.py": "31d580a2d24593c7987222f5b1396573055a14dd20ce89602ad35ebb373ad1b0",
+    "gate0/scripts/g0_7_post.py": "c268d6b7649884a4008a8ac606de739045b536e7db7c6a11f7abf651ae46dc79",
+    "gate0/scripts/g0_x1.py": "ea5c83c5585f6097980ae5fa17b3dea7b1c22a9abaa03a81a54619a005de9338",
+    "gate0/scripts/g0lib.py": "05e7d28ad110a90696fc2a1418efc7880df17c7160de3a43020bc36ff0aac9bf",
+    "gate0/scripts/run-rerun1.sh": "cef49e53ac6785e8593e7b0c55350cdae788736eab0e12df01402b69b07b788c",
+    "gate0/scripts/run-rerun2.sh": "173f83ff7f8fbda0405bf9622bd7fa73de6bc056dc5d5a1cc50715fb5db1a8ff"
+  },
+  "runtime": {
+    "work_dir": "/private/tmp/r84-stageA-exec/g0-rerun2",
+    "run_dirs": "/private/tmp/r84-stageA-exec/runs-rerun2（8 个栈，全部保留）",
+    "ports_mechanism": "25084–25099（G0-7 的 8 个注入用 25086/25089/25091/25094–25098）",
+    "ports_x1": [
+      25099,
+      25084
+    ],
+    "runner": "gate0/scripts/run-rerun2.sh",
+    "runner_sha256": "173f83ff7f8fbda0405bf9622bd7fa73de6bc056dc5d5a1cc50715fb5db1a8ff",
+    "g07_timing_fix": "run-rerun2.sh 的 g07_timestamp_gap：sleep 2 + 断言 now-g07.started_utc>=2s；g07_post_gap_check：断言 post.started_utc>g07.started_utc",
+    "g07_timestamps": {
+      "g07_started_utc": "2026-11-09T04:06:22Z",
+      "post_started_utc": "2026-11-09T04:06:24Z"
+    }
+  },
+  "x1": {
+    "invocations_of_g0_x1_py": 1,
+    "budget_slot": "复用 rerun1 占用但未使用的第 2/2 个槽位（attempt2-repeat-fail=1，rerun1=2；本轮不是第 3 次）",
+    "on_failure_clause": "criteria.json:2255（重跑上限 2 次；不得重跑到通过）",
+    "verdict": {
+      "status": "PASS",
+      "repeat": {
+        "tp1": 1130.7772773776185,
+        "tp2": 1098.6421581500783,
+        "ratio": 1.029249850817349,
+        "abs_ln_ratio": 0.0288302367248003,
+        "ceiling": 0.1,
+        "pass": true
+      },
+      "stall": {
+        "slow_rate": [
+          0.160625,
+          0.1784375
+        ],
+        "max": 0.35,
+        "pass": true
+      },
+      "idle_gap": {
+        "block_gap_seconds": [
+          1.2,
+          1.2
+        ],
+        "initial_refill_seconds": [
+          1.5,
+          1.5
+        ],
+        "calibration": [
+          {
+            "failures": 0,
+            "first_failure": null,
+            "requests": 8
+          },
+          {
+            "failures": 0,
+            "first_failure": null,
+            "requests": 8
+          }
+        ],
+        "concurrency": [
+          8,
+          8
+        ],
+        "max": 5.0,
+        "pass": true
+      }
+    },
+    "run_dirs": [
+      "legs/_gate0-x1-run1",
+      "legs/_gate0-x1-run2"
+    ],
+    "raw_jsonl_lines": [
+      4000,
+      4000
+    ]
+  },
+  "not_committed": [
+    {
+      "path": "gate0/rerun2/run.log",
+      "reason": ".gitignore:7 的 *.log；用 git add -f 入库（D-11）"
+    },
+    {
+      "path": "gate0/rerun2/raw/*.log",
+      "reason": ".gitignore:7 的 *.log；用 git add -f 入库（D-11）"
+    },
+    {
+      "path": "gate0/rerun2/raw/",
+      "reason": ".gitignore:8 的 raw/；用 git add -f 入库（D-11）"
+    },
+    {
+      "path": "legs/_gate0-x1-run{1,2}/driver.log",
+      "reason": "沿用阶段 A 的入库口径：未入库，仅本清单登记"
+    },
+    {
+      "path": "/private/tmp/r84-stageA-exec/g0-rerun2/ 与 runs-rerun2/",
+      "reason": "scratch：run 目录与诊断，不属证据树"
+    }
+  ],
+  "deviations": [
+    "D-01（superseded）",
+    "D-05（closed）",
+    "D-13（closed：时序缺陷已修正）",
+    "D-14（跨阶段组合）"
+  ]
+}

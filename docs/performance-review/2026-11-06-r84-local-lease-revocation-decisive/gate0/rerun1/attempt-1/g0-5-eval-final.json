@@ -1,0 +1,169 @@
+{
+  "id": "G0-5",
+  "A": {
+    "label": "g05-a",
+    "run_dir": "/private/tmp/r84-stageA-exec/runs-rerun1/g0-s2-a",
+    "port": 25085,
+    "worker_sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+    "requests": 20,
+    "ok": 20,
+    "trace_lines": 0,
+    "sink_commands": {
+      "validate_session": 20,
+      "validate_lease": 1
+    },
+    "sink_events_total": 21,
+    "audit_before": 454,
+    "audit_after": 514,
+    "audit_delta": 60,
+    "journal_before": 881,
+    "journal_after": 921,
+    "journal_delta": 40,
+    "audit_chain_ok": true,
+    "audit_gaps": [],
+    "audit_mismatches": [],
+    "env": {
+      "PERI_SESSION_VALIDATION_LOCAL": "0",
+      "PERI_LEASE_REVALIDATE_INTERVAL_MS": "0",
+      "PERI_HRANA_EXPERIMENTAL": "1",
+      "PERI_NATIVE_GATE_TRACE": "1",
+      "PERI_DIAG_SLOW": "1",
+      "PERI_DIAG_DIR": "/private/tmp/r84-stageA-exec/g0-rerun1/diag-g0-s2-a",
+      "PERI_DIAG_RPC_LINK": "1"
+    },
+    "launcher_stop": {
+      "outcome": "clean",
+      "reason": "terminal_proof_written",
+      "unresolved_operations": false,
+      "terminal_proof_written": null,
+      "hmac_verified": true
+    }
+  },
+  "C0": {
+    "label": "g05-c0d",
+    "run_dir": "/private/tmp/r84-stageA-exec/runs-rerun1/g0-s5-c0d",
+    "port": 25090,
+    "worker_sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+    "requests": 20,
+    "ok": 20,
+    "trace_lines": 0,
+    "sink_commands": {},
+    "sink_events_total": 0,
+    "audit_before": 454,
+    "audit_after": 514,
+    "audit_delta": 60,
+    "journal_before": 881,
+    "journal_after": 921,
+    "journal_delta": 40,
+    "audit_chain_ok": true,
+    "audit_gaps": [],
+    "audit_mismatches": [],
+    "env": {
+      "PERI_LEASE_REVALIDATE_INTERVAL_MS": "0",
+      "PERI_HRANA_EXPERIMENTAL": "1",
+      "PERI_NATIVE_GATE_TRACE": "1",
+      "PERI_DIAG_SLOW": "1",
+      "PERI_DIAG_DIR": "/private/tmp/r84-stageA-exec/g0-rerun1/diag-g0-s5-c0d",
+      "PERI_DIAG_RPC_LINK": "1"
+    },
+    "launcher_stop": {
+      "outcome": "clean",
+      "reason": "terminal_proof_written",
+      "unresolved_operations": false,
+      "terminal_proof_written": null,
+      "hmac_verified": true
+    }
+  },
+  "B0": {
+    "label": "g05-b0b",
+    "run_dir": "/private/tmp/r84-stageA-exec/runs-rerun1/g0-s5-b0b",
+    "port": 25092,
+    "worker_sha256": "1330e3990042eb5d311fc481e841ba42f78c7777758af76bc8a9883edf467987",
+    "requests": 20,
+    "ok": 20,
+    "trace_lines": 0,
+    "sink_commands": {},
+    "sink_events_total": 0,
+    "audit_before": 454,
+    "audit_after": 514,
+    "audit_delta": 60,
+    "journal_before": 881,
+    "journal_after": 921,
+    "journal_delta": 40,
+    "audit_chain_ok": true,
+    "audit_gaps": [],
+    "audit_mismatches": [],
+    "env": {
+      "PERI_LEASE_REVALIDATE_INTERVAL_MS": "0",
+      "PERI_HRANA_EXPERIMENTAL": "1"
+    },
+    "launcher_stop": {
+      "outcome": "clean",
+      "reason": "terminal_proof_written",
+      "unresolved_operations": false,
+      "terminal_proof_written": null,
+      "hmac_verified": true
+    }
+  },
+  "A_validate_session_ratio": 1.0,
+  "G0-2_assert4_PASS": true,
+  "C0_pre_revoke_read": {
+    "error": null,
+    "ok": true,
+    "request_id": "c9a085f0e397d1dcb1158a84428bb80c",
+    "result": [
+      [
+        201
+      ]
+    ],
+    "version": 1
+  },
+  "C0_stale_read": {
+    "status": null,
+    "body": {
+      "error": null,
+      "ok": true,
+      "request_id": "ece4905ad6b694f7a2868c981357573a",
+      "result": [
+        [
+          201
+        ]
+      ],
+      "version": 1
+    },
+    "error": null,
+    "sql": "SELECT count(*) FROM threads"
+  },
+  "C0_revoke": {
+    "status": 200,
+    "body": {
+      "version": 1,
+      "request_id": "c5e0bf74c4264e78a09c30ed118038d8",
+      "ok": true,
+      "result": {
+        "binding": null,
+        "database": {
+          "branch": "main",
+          "namespace": {
+            "database": "demo",
+            "tenant": "local_default"
+          }
+        },
+        "epoch": 1,
+        "mode": "revoked",
+        "remaining_ttl_ms": 0
+      },
+      "error": null,
+      "precondition_failed": false
+    },
+    "error": null,
+    "epoch_before": 1
+  },
+  "comparison": {
+    "audit_delta_equal": true,
+    "journal_delta_equal": true,
+    "trace_zero_C0": true,
+    "get_database_state_zero_C0": true,
+    "validate_session_zero_C0": true
+  }
+}

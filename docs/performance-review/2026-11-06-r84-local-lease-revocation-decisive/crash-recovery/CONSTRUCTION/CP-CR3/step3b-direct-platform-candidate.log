@@ -1,0 +1,2 @@
+{"address":"127.0.0.1:24210","broker_address":"127.0.0.1:56444","ready":true,"service":"platform","tls":false}
+platform stopped: gateway drain: gateway has unresolved upstream outcomes; terminal proof required

@@ -1,0 +1,26 @@
+== pristine (exit 1) ==
+  G6.10  PASS        G6.10    76 legs: ledger commit committer time inside [end_utc, next start_utc)
+  G6.11  PASS        G6.11    76 leg commits and the campaign commit match the frozen rule_8 grammar and agree with meta.json
+  G6.12  PASS        G6.12    git merge-base --is-ancestor c1d047db1b4d bbdad37d2074 holds
+  G6.13  PASS        G6.13    freeze_tag_object = 'absent' on every leg (rule_3c allows it; disclosed, not a failure)
+== window (exit 1) ==
+  G6.10  FAIL        G6.10    per-leg ledger commit window violated: ['f1-json-r2-02-c: committer time 2026-11-09T00:10:58+00:00 not in [2026-11-09T00:11:01+00:
+  G6.11  PASS        G6.11    76 leg commits and the campaign commit match the frozen rule_8 grammar and agree with meta.json
+  G6.12  PASS        G6.12    git merge-base --is-ancestor c1d047db1b4d 47471cd69f30 holds
+  G6.13  PASS        G6.13    freeze_tag_object = 'absent' on every leg (rule_3c allows it; disclosed, not a failure)
+== message (exit 1) ==
+  G6.10  PASS        G6.10    76 legs: ledger commit committer time inside [end_utc, next start_utc)
+  G6.11  FAIL        G6.11    rule_8 commit messages: ['f1-protobuf-r1-02-c: message fields disagree with meta.json']
+  G6.12  PASS        G6.12    git merge-base --is-ancestor c1d047db1b4d 33d286593d90 holds
+  G6.13  PASS        G6.13    freeze_tag_object = 'absent' on every leg (rule_3c allows it; disclosed, not a failure)
+  orphan 131364cea1df on branch main ancestor? True
+== ancestry (exit 1) ==
+  G6.10  PASS        G6.10    76 legs: ledger commit committer time inside [end_utc, next start_utc)
+  G6.11  PASS        G6.11    76 leg commits and the campaign commit match the frozen rule_8 grammar and agree with meta.json
+  G6.12  FAIL        G6.12    freeze commit 131364cea1df is NOT an ancestor of evidence head bbdad37d2074 ()
+  G6.13  PASS        G6.13    freeze_tag_object = 'absent' on every leg (rule_3c allows it; disclosed, not a failure)
+== tag-missing (exit 1) ==
+  G6.10  PASS        G6.10    76 legs: ledger commit committer time inside [end_utc, next start_utc)
+  G6.11  PASS        G6.11    76 leg commits and the campaign commit match the frozen rule_8 grammar and agree with meta.json
+  G6.12  PASS        G6.12    git merge-base --is-ancestor c1d047db1b4d bbdad37d2074 holds
+  G6.13  NOT_PROVEN  G6.13    freeze_tag_object ffffffffffff is not an object in this repo => tag sha not checkable (NP-INSTRUMENT)

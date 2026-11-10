@@ -1,0 +1,4 @@
+  n=2 legs/arm: SE=8.8956%  MDE(2.8xSE)=24.9078%
+  n=4 legs/arm: SE=6.2902%  MDE(2.8xSE)=17.6125%
+  doc: p95 SE 6.29%, MDE 17.6% (uses 4 legs)
+  B1 tm10: CV=9.8082% -> 4-leg SE=4.9041% -> MDE=13.7315% (doc 11.2%..19.4% bounds)

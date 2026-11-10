@@ -1,0 +1,3 @@
+parsed name=value lines: 66; every value is its own split()[0]; 0 truncations
+freeze_tag_object='absent'
+SINGLE-TOKEN ASSERTION PASS

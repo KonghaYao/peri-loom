@@ -1,0 +1,18 @@
+# revision-9 (epoch r84-rev9) leg census taken at the revision-10 freeze
+# read-only: the 13 directories stay in rev9/legs and keep their bytes;
+# this file is the archive anchor G1.5 needs, not a move.
+# verdict=none: round-r84-rev9-verdict.md records NO_VERDICT (blockers A-E).
+# legs=12 complete + 1 incomplete
+a1fd1fb9e9369bfc1ec57fd0afd515d16badfe1b71b78de9527ffbc03558ac8a  134693  f1-json-pipeline-a-r1-1
+0df8525ac3099fc0b25b42cb93505e864e77766cdd280fd553ec5b989d3ba91b  134625  f1-json-pipeline-a-r1-2
+96719b44082d91c2b02eccb943e7857ff601144813264721cdbce4e751611114  134782  f1-json-pipeline-a-r2-1
+b033d34f0709c4895778858953b279f88a98be5dfb73c53d736f85fe6c22a9a0  134759  f1-json-pipeline-a-r2-2
+221dd4853586b580966d417a8b0b2680afef2299bd750044af6865322f997f25  134637  f1-json-pipeline-c-r1-1
+cfbe16d1530df179ffb563c98647e6818b276115bc4404ad3912cf976dd19c67  134702  f1-json-pipeline-c-r1-2
+cf93ce9eb7f787a1e833a0b121db82466ee61ba6d5acd6c032e14c0a097112f6  134539  f1-json-pipeline-c-r2-1
+b09b2d5873399a3b014b951a156c41eb2c3d091faae0303b38719ac5c3207e47  134712  f1-json-pipeline-c-r2-2
+2a133b9adcea0bcb6b28baf0be15ff330bd9ef08853530b35529ffea5bdadfc9  134667  f1-json-pipeline-f-r1-1
+bf3c8af619fbf7577382cee87b9015ff62cb58bb27813f6a707b2188dbe8b365  134738  f1-json-pipeline-f-r1-2
+fc4bc21f3161d2535bf0f5fe0cb1edad9a6c9a770ac6c67a2847a9513ad4479f  134810  f1-json-pipeline-f-r2-1
+1cfa45d130b5ec0d764a5ceca390a8274c1af26e85df69c3593417c2cf29db6f  134676  f1-json-pipeline-f-r2-2
+61217228fe939eaaf67602da10e8e236f02a059e529eb692730222d3a57a3224  137657  f1-protobuf-pipeline-a-r1-1  incomplete(no raw.jsonl; files=leg.txt,meta.json,metrics.json)

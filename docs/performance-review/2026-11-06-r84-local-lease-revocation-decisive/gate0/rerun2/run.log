@@ -1,0 +1,202 @@
+=== rerun2 环境 ===
+EPOCH=rerun2（rerun1 在 G0-7 中止；本 epoch 复用其未使用的 X1 第 2/2 槽位）
+R84_G0_WORK=/private/tmp/r84-stageA-exec/g0-rerun2
+R84_G0_RUNS=/private/tmp/r84-stageA-exec/runs-rerun2
+R84_G0_RAW=/private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/gate0/rerun2/raw
+R84_G0_BIN=/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin
+R84_G0_DEV_PY=/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/src/cand/prototypes/v1/platform/dev.py
+R84_G0_X1_PORTS=25099,25084
+R84_G0_RERUN_DIR=/private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/gate0/rerun2
+R84_G0_EVIDENCE_PREFIX=gate0/rerun2/raw
+R84_G0_RESULTS_OUT=/private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/gate0/rerun2/gate0-results.json
+R84_G0_SUMMARY_OUT=/private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/gate0/rerun2/summary.md
+started_utc=2026-11-09T04:00:32Z
+22f32d099e0499be177a16ee2ddcc3717039e91862b97339a887a9ea18cd3e26  /Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri
+1330e3990042eb5d311fc481e841ba42f78c7777758af76bc8a9883edf467987  /Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-base
+b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61  /Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-cand
+a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560  /Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-platform-base
+a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560  /Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-platform-cand
+10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793  /Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/src/cand/prototypes/v1/platform/dev.py
+==================================================================
+[2026-11-09T04:00:32Z] STEP preflight :: preflight
+--- port scan 25084-25099 ---
+--- port scan 25084-25099 ---
+ports 25084-25099 free
+ports 25084-25099 free
+--- resource ---
+--- resource ---
+reclaimable_gib_with_inactive=9.543 (>=3.0) disk_free_gb=160.000 (>=8.0)
+reclaimable_gib_with_inactive=9.543 (>=3.0) disk_free_gb=160.000 (>=8.0)
+--- dev.py sha（候选 10c44c8a…；禁止用 base 版起栈）---
+--- dev.py sha（候选 10c44c8a…；禁止用 base 版起栈）---
+R84_G0_DEV_PY sha256=10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793
+R84_G0_DEV_PY sha256=10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793
+[2026-11-09T04:00:32Z] STEP preflight exit=0
+==================================================================
+[2026-11-09T04:00:32Z] STEP g01 :: python3 -B /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/gate0/scripts/g01.py
+{"requests": 305, "trace_lines": 34, "sink_events": 36, "stop": {"stopped": true, "exit_code": 0, "signal": "SIGTERM"}}
+[2026-11-09T04:01:19Z] STEP g01 exit=0
+==================================================================
+[2026-11-09T04:01:19Z] STEP g01_eval :: python3 -B /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/gate0/scripts/g01_eval.py
+{
+ "G0-1": "PASS",
+ "count": 34,
+ "range": [
+  23,
+  41
+ ],
+ "W_ms": 32109,
+ "interval_min": 846,
+ "interval_max": 1082,
+ "G0-2": "PASS",
+ "ratio": 1.0,
+ "validate_session": 0,
+ "validate_lease": 2,
+ "p50_ms": 6.5452915,
+ "p95_ms": 20.71191204999997,
+ "ok_ratio": 1.0,
+ "G0-6F": {
+  "audit_records_before": 454,
+  "audit_records_after": 1378,
+  "audit_chain_head_equals_tail": true,
+  "audit_chain_gaps": [],
+  "audit_chain_mismatches": [],
+  "audit_admitted_before": 0,
+  "audit_admitted_after": 0,
+  "journal_appends_before": 881,
+  "journal_appends_after": 1497,
+  "audit_fsync_before": 454,
+  "audit_fsync_after": 1066,
+  "owned_proof_before": {
+   "root": "/private/tmp/r84-stageA-exec/runs-rerun2/g0-s1-f8b/owned-proof",
+   "exists": true,
+   "files": 2,
+   "max_mtime_ns": 1794196833264315347,
+   "digest": "a1287d8ef317c61d357ce7681727339b9a76d16ba59455ad0231657fddcf7f52"
+  },
+  "owned_proof_after": {
+   "root": "/private/tmp/r84-stageA-exec/runs-rerun2/g0-s1-f8b/owned-proof",
+   "exists": true,
+   "files": 2,
+   "max_mtime_ns": 1794196833264315347,
+   "digest": "a1287d8ef317c61d357ce7681727339b9a76d16ba59455ad0231657fddcf7f52"
+  },
+  "audit_delta": 924,
+  "journal_delta": 616
+ },
+ "G0-8": "PASS",
+ "req_failures": 0
+}
+[2026-11-09T04:01:19Z] STEP g01_eval exit=0
+==================================================================
+[2026-11-09T04:01:19Z] STEP g05_all :: python3 -B /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/gate0/scripts/g05.py all
+A {'requests': 20, 'ok': 20, 'trace': 0, 'events': 21, 'audit_delta': 60, 'stop': {'stopped': True, 'exit_code': 0, 'signal': 'SIGTERM'}}
+C0 {'requests': 20, 'ok': 20, 'trace': 0, 'events': 1, 'audit_delta': 60, 'stop': {'stopped': True, 'exit_code': 0, 'signal': 'SIGTERM'}}
+B0 {'requests': 20, 'ok': 20, 'trace': 0, 'events': 0, 'audit_delta': 60, 'stop': {'stopped': True, 'exit_code': 0, 'signal': 'SIGTERM'}}
+[2026-11-09T04:02:12Z] STEP g05_all exit=0
+==================================================================
+[2026-11-09T04:02:12Z] STEP g03 :: python3 -B /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/gate0/scripts/g03.py
+{"revoked_latency_ms": 83.15, "summary_after": {"pass": 135, "interval_ms": 50, "polled": 1, "skipped": 0, "ok": 0, "revoked": 1, "mismatch": 0, "errors": 0, "elapsed_us": 1266, "raw": "NATIVE_LEASE_REVALIDATE pass=135 interval_ms=50 polled=1 skipped=0 ok=0 revoked=1 mismatch=0 errors=0 elapsed_us=1266", "mono": 2776221.193978083}, "3a": true, "regrant": true, "regrant_epoch": 2, "seats_last": {"t_mono": 2776221.548215041, "session_seats": 0}, "owner": "worker-b", "samples": 3714, "cadence_max_ms": 4.976, "stop": {"stopped": true, "exit_code": 0, "signal": "SIGTERM"}}
+[2026-11-09T04:02:30Z] STEP g03 exit=0
+==================================================================
+[2026-11-09T04:02:30Z] STEP g04 :: python3 -B /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/gate0/scripts/g04.py
+{"requests": 1650, "seconds": 165.0, "ok": 1650, "renewal_sequence_before": 0, "renewal_sequence_after": 11, "trace_lines": 1457, "sink_events": 1468, "stop": {"stopped": true, "exit_code": 0, "signal": "SIGTERM"}}
+[2026-11-09T04:05:28Z] STEP g04 exit=0
+==================================================================
+[2026-11-09T04:05:28Z] STEP g04_rust_harness
+
+warning: specialization is experimental
+  --> /private/tmp/r84-stageA-exec/src/cand/prototypes/p0/turso/core/alloc/collections/iterator.rs:43:5
+   |
+43 |     default fn try_from_result_iter(iter: I) -> Result<Self, TryReserveError> {
+   |     ^^^^^^^
+   |
+   = note: see issue #31844 <https://github.com/rust-lang/rust/issues/31844> for more information
+   = warning: unstable syntax can change at any point in the future, causing a hard error!
+   = note: for more information, see issue #154045 <https://github.com/rust-lang/rust/issues/154045>
+
+warning: `turso_core` (lib) generated 9 warnings (run `cargo fix --lib -p turso_core` to apply 3 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.26s
+     Running tests/lease_revalidation.rs (target/release/deps/lease_revalidation-a23fe280e2ef46e2)
+
+running 1 test
+test a_renewal_that_the_worker_has_not_seen_does_not_invalidate ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.37s
+
+[2026-11-09T04:05:29Z] STEP g04_rust_harness exit=0
+==================================================================
+[2026-11-09T04:05:29Z] STEP g06_c :: python3 -B /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/gate0/scripts/g06_c.py
+{"requests": 305, "seconds": 30.51, "audit_before": 454, "audit_after": 1378, "stop": {"stopped": true, "exit_code": 0, "signal": "SIGTERM"}}
+[2026-11-09T04:06:14Z] STEP g06_c exit=0
+==================================================================
+[2026-11-09T04:06:14Z] STEP g07 :: python3 -B /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/gate0/scripts/g07.py
+{"case": "low-49", "pass": true, "exit_code": 1}
+{"case": "high-30001", "pass": true, "exit_code": 1}
+{"case": "zero", "pass": true, "exit_code": -15}
+{"case": "min-50", "pass": true, "exit_code": -15}
+{"case": "max-30000", "pass": true, "exit_code": -15}
+{"case": "alpha", "pass": true, "exit_code": 1}
+{"case": "negative", "pass": true, "exit_code": 1}
+{"case": "empty", "pass": true, "exit_code": 1}
+ALL_PASS=True
+[2026-11-09T04:06:22Z] STEP g07 exit=0
+==================================================================
+[2026-11-09T04:06:22Z] STEP g07_timestamp_gap
+g07_gap: g07.started_utc=2026-11-09T04:06:22Z (epoch=1794197182); sleeping 2 s before the post-injection stack
+g07_gap: now=2026-11-09T04:06:24Z delta=2s (require >= 2 s; i.e. different whole second)
+[2026-11-09T04:06:24Z] STEP g07_timestamp_gap exit=0
+==================================================================
+[2026-11-09T04:06:24Z] STEP g0_7_post :: python3 -B /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/gate0/scripts/g0_7_post.py
+{"ok": 20, "requests": 20, "stop": {"stopped": true, "exit_code": 0, "signal": "SIGTERM"}}
+[2026-11-09T04:06:38Z] STEP g0_7_post exit=0
+==================================================================
+[2026-11-09T04:06:38Z] STEP g07_post_gap_check
+g07_post_gap: g07.started_utc=2026-11-09T04:06:22Z post.started_utc=2026-11-09T04:06:24Z strict_gt=True
+==================================================================
+[2026-11-09T04:06:38Z] STEP eval_rest :: python3 -B /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/gate0/scripts/eval_rest.py
+{"g0-4": 11, "g0-5_ratio": 1.0, "g0-5_audit": [60, 60], "g0-6": {"audit_delta_equal": true, "journal_delta_equal": true, "both_chains_ok": true}, "g0-8": {"grep_exit": 1, "touched": 0}}
+[2026-11-09T04:06:39Z] STEP eval_rest exit=0
+==================================================================
+[2026-11-09T04:06:39Z] STEP gatecheck_8（R84_G0_SKIP_X1=1）
+PARTIAL: G0-1..G0-8 only; canonical gate0-results.json/summary.md untouched
+PASS
+G0-1 PASS
+G0-2 PASS
+G0-3 PASS
+G0-4 PASS
+G0-5 PASS
+G0-6 PASS
+G0-7 PASS
+G0-8 PASS
+gatecheck_8 status=PASS
+==================================================================
+[2026-11-09T04:06:39Z] STEP g0_x1 :: python3 -B /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/gate0/scripts/g0_x1.py
+{"status": "PASS", "repeat": {"tp1": 1130.7772773776185, "tp2": 1098.6421581500783, "ratio": 1.029249850817349, "abs_ln_ratio": 0.0288302367248003, "ceiling": 0.1, "pass": true}, "stall": {"slow_rate": [0.160625, 0.1784375], "max": 0.35, "pass": true}, "idle_gap": {"block_gap_seconds": [1.2, 1.2], "initial_refill_seconds": [1.5, 1.5], "calibration": [{"failures": 0, "first_failure": null, "requests": 8}, {"failures": 0, "first_failure": null, "requests": 8}], "concurrency": [8, 8], "max": 5.0, "pass": true}}
+[2026-11-09T04:08:04Z] STEP g0_x1 exit=0
+==================================================================
+[2026-11-09T04:08:04Z] STEP build_results :: python3 -B /private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/gate0/scripts/build_results.py
+PASS
+G0-1 PASS
+G0-2 PASS
+G0-3 PASS
+G0-4 PASS
+G0-5 PASS
+G0-6 PASS
+G0-7 PASS
+G0-8 PASS
+Gate 0-X1 PASS
+[2026-11-09T04:08:04Z] STEP build_results exit=0
+[2026-11-09T04:08:04Z] RERUN2_DONE
+status: PASS
+gates: [('G0-1', 'PASS'), ('G0-2', 'PASS'), ('G0-3', 'PASS'), ('G0-4', 'PASS'), ('G0-5', 'PASS'), ('G0-6', 'PASS'), ('G0-7', 'PASS'), ('G0-8', 'PASS'), ('Gate 0-X1', 'PASS')]
+PASS
+G0-1 PASS
+G0-2 PASS
+G0-3 PASS
+G0-4 PASS
+G0-5 PASS
+G0-6 PASS
+G0-7 PASS
+G0-8 PASS
+Gate 0-X1 PASS

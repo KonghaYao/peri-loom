@@ -1,0 +1,37 @@
+# freeze.txt 第二段追加的机械核对
+# 时间：2026-11-09T03:51:59Z
+
+## 1) 本任务的提交只动第 102 行之后（HEAD~1=2b87b19f 为任务起点）
+$ git diff -U0 2b87b19f HEAD -- docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/freeze.txt | grep -E "^@@"
+@@ -101,0 +102,15 @@ freeze_txt_final_blob=不写入本文件（会自指）。由验证者用 `git h
+
+## 2) 第 1-101 行与任务起点逐字节相同
+$ git show 2b87b19f:freeze.txt | head -101 | cmp - <(head -101 freeze.txt)
+IDENTICAL (lines 1-101)
+
+## 3) 与冻结内容提交 0de49d9a 的差异全部来自任务开始之前的历史提交
+$ git diff -U0 0de49d9a 2b87b19f -- freeze.txt | grep -E "^@@"
+@@ -11 +10,0 @@ candidate_patch_id=5d3d37c9ebe1c80dd79cdd6786f54063703635b5
+@@ -23,0 +23,4 @@ frozen_by=执行（execution）agent；阶段 A 只冻结测量包与 Gate 0 证
+@@ -47 +49,0 @@ freeze_md=FREEZE.md sha256=8c58a990e5f2a86caecb77b67e33ef342a4a357f5021437f38e5f
+@@ -63 +65 @@ carry_over_reason=verdict_rules_addendum_v84.carry_over_precondition 要求平
+@@ -65,6 +67,6 @@ freeze_txt_self_hash_exemption=本文件不列出自己的 sha256 / 行数 / 字
+@@ -87,0 +90,12 @@ deviation_d_03=Gate 0 的每个栈未逐栈落盘资源门两项（只记录了
+
+说明：plan §五 Step 12 的验收命令写成「git diff -U0 0de49d9a」，但冻结链在 0de49d9a 之后还有 identity 提交 37baf885 与元数据修订，
+那两次提交已经改过第一段的元数据块。因此正确的判据是 (1) 本任务提交的 hunk 起点 >= 102、且 (2) 第 1-101 行与任务起点 2b87b19f 逐字节相同。两条都成立。
+
+## 4) 第一段 19-73 行与任务起点
+$ git show 2b87b19f:freeze.txt | sed -n 19,73p | cmp - <(sed -n 19,73p freeze.txt)
+IDENTICAL (lines 19-73)
+
+## 5) 第二次追加（ORDER.json rev2 的 sha 行）
+$ git diff -U0 2b87b19f HEAD -- freeze.txt | grep -E "^@@"   # 提交后重跑
+预期仍只有 >=102 的 hunk（追加行落在第 117 行）
+
+## 6) 第 1-76 行仍逐字节不变
+IDENTICAL (lines 1-76)
+
+## 7) 当前 freeze.txt 身份
+     117   10700 docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/freeze.txt
+bdaafc72bb1360f68852e7859ece11c98b2f8ca26da454ea1b4fca9ffb661dcf  docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/freeze.txt

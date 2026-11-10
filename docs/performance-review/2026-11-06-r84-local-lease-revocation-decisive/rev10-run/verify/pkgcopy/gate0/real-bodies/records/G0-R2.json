@@ -1,0 +1,75 @@
+{
+  "case": "G0-R2",
+  "scenario": "F1.select-1",
+  "protocol": "protobuf-pipeline",
+  "mode": "pipeline",
+  "port": 25100,
+  "repeats": 5,
+  "status": 200,
+  "request_bytes": [
+    22,
+    22,
+    22,
+    22,
+    22
+  ],
+  "response_bytes": 40,
+  "response_sha256": "60d0c4dbf61f94142a5e798d17fe9a260956f3e2cf3f264c83d20143b6a524b1",
+  "response_sha256_per_repeat": [
+    "60d0c4dbf61f94142a5e798d17fe9a260956f3e2cf3f264c83d20143b6a524b1",
+    "d0bf0dd45f42420cbb2cb9fa41500b3bdc3dbe8326cee47449466fe6cdb98117",
+    "8fadfc25395dfdce8c0d27cbf526e8f9629acc4c89c0945aeec4bac56def59a4",
+    "3fcddb1dd5764b426d1e162c83ac6db1df6db786c245aff3171e6a3bac5edee7",
+    "7b0dd05ab512d1e90b1b83a2621611191b133d4fadd3ce0624391ac306def8d7"
+  ],
+  "entry_counts": {
+    "execute": 1,
+    "close": 1,
+    "error": 0,
+    "other": 0,
+    "total": 2,
+    "baton": false
+  },
+  "expected_counts": [
+    2,
+    1,
+    1,
+    0,
+    2
+  ],
+  "mask_spec_id": "r84-v9-mask-1",
+  "masked_sha256": "33ad433a764767676c0aab9754a0250b1c2d0cf96224cd3275d0c4097a38837f",
+  "mask_span_count": 1,
+  "mask_span_keys": [
+    "field-8-fixed64"
+  ],
+  "mask_spans": [
+    [
+      "field-8-fixed64",
+      26,
+      8
+    ]
+  ],
+  "diff_ranges_union": [
+    [
+      26,
+      33
+    ]
+  ],
+  "diff_inside_declared_spans": true,
+  "masked_sha256_per_repeat": [
+    "33ad433a764767676c0aab9754a0250b1c2d0cf96224cd3275d0c4097a38837f",
+    "33ad433a764767676c0aab9754a0250b1c2d0cf96224cd3275d0c4097a38837f",
+    "33ad433a764767676c0aab9754a0250b1c2d0cf96224cd3275d0c4097a38837f",
+    "33ad433a764767676c0aab9754a0250b1c2d0cf96224cd3275d0c4097a38837f",
+    "33ad433a764767676c0aab9754a0250b1c2d0cf96224cd3275d0c4097a38837f"
+  ],
+  "old_implementation": {
+    "counts": null,
+    "span_count": 0,
+    "error": "UnicodeDecodeError: 'utf-8' codec can't decode bytes in position 26-27: invalid continuation byte"
+  },
+  "response_bytes_base64": "GiAKHhIcChoKAwoBMRIECgIQAhgAMAA4AEHpnnWNlgONPxoECgIKAA==",
+  "response_head_base64": null,
+  "response_tail_base64": null
+}

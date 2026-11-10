@@ -1,0 +1,33 @@
+{
+  "id": "r84-rev12-execution-interruption-leg53",
+  "kind": "execution-interruption",
+  "not_a_void_attempt": true,
+  "void_budget_consumed": 0,
+  "slot": "h1-json-cursor-f-r2-1",
+  "plan_ordinal": 53,
+  "port": 25052,
+  "started_utc": "2026-11-09T17:59:00Z",
+  "interrupted_utc": "2026-11-10T02:01:00+08:00",
+  "observed": {
+    "campaign_process": "terminated by the host's background-task timeout (the tool clamps a positive background timeout to 600000 ms)",
+    "leg_dir": "empty: legrun.py created rev12/legs/h1-json-cursor-f-r2-1/ and was killed before writing any evidence file",
+    "stack": "launcher dev.py pid 27570 + authority/platform/worker-a/worker-b survived (start_new_session=True) and kept listening on 127.0.0.1:25052"
+  },
+  "recovery": {
+    "stop": "SIGTERM to the launcher; exited in 2 s",
+    "launcher_stop": {
+      "outcome": "clean",
+      "reason": "terminal_proof_written",
+      "unresolved_operations": false,
+      "all_children_exit_code": 0
+    },
+    "archived": {
+      "empty_leg_dir": "rev12-run/interrupted/leg-dir-empty-h1-json-cursor-f-r2-1-20261109T180214Z/",
+      "run_dir": "/private/tmp/r84-stageA-exec/runs-interrupted/perf-h1-json-cursor-f-r2-1-20261109T180214Z/ (99 MB)"
+    },
+    "nothing_deleted": true,
+    "rerun": "same slot re-run with rerun_index=0; the interruption is not one of performance.void_conditions, so it is neither a VOID attempt nor a FAIL, and it must not consume the rerun budget"
+  },
+  "why_not_void": "performance.void_conditions is a closed set (9 items). An external kill of the measurement process is not among them, so recording it as a VOID attempt would require inventing a void_reason the criteria do not define. The attempt produced no measurement evidence (the leg dir was empty), so the slot is re-run at attempt 1 of 3.",
+  "needs_coordinator_ruling": true
+}

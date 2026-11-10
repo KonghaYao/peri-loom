@@ -1,0 +1,193 @@
+{
+  "id": "Gate 0-X1",
+  "evaluated_utc": "2026-11-09T02:42:15Z",
+  "driver": "/private/tmp/r84-construction/wt/docs/performance-review/2026-11-05-r72-deferred-close-default-ab/sustained_c8_driver.py",
+  "driver_sha256": "37b89208f4fdaaf817b57156992e2cf1f10cb30ded1418a92b5b0f342d218a4c",
+  "slow_rate_definition": "#{duration_ns > 4*p50}/n over the run's timed records",
+  "runs": [
+    {
+      "timed_blocks": 16,
+      "timed_requests": 3200,
+      "timed_wall_ms": 488.01804300000003,
+      "throughput_qps": 6557.134609877528,
+      "telemetry_throughput_qps": 6557.135,
+      "p50_ns": 962666.5,
+      "slow_threshold_ns": 3850666.0,
+      "slow_count": 34,
+      "slow_rate": 0.010625,
+      "raw_records": 4000,
+      "block_gap_seconds": 1.2,
+      "initial_refill_seconds": 1.5,
+      "calibration": {
+        "failures": 8,
+        "first_failure": {
+          "bytes": 19,
+          "duration_ns": 2341750,
+          "error": "http_404",
+          "ok": false,
+          "status": 404
+        },
+        "requests": 8
+      },
+      "concurrency": 8,
+      "errors": {
+        "timed": 3200,
+        "warmup": 800,
+        "worker_errors": []
+      },
+      "status_counts": {
+        "404": 3200
+      },
+      "error_codes": {
+        "http_404": 3200
+      },
+      "deferred_session_close": {
+        "enqueued_total": 0,
+        "failed_total": 0,
+        "flushed_total": 0,
+        "inline_total": 0,
+        "maximum": 256,
+        "pending": 0,
+        "pending_max": 0,
+        "per_database_maximum": 4,
+        "retried_total": 0,
+        "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+        "unresolved_total": 0
+      },
+      "session_seats_after": 0,
+      "active_permits_after": 0
+    },
+    {
+      "timed_blocks": 16,
+      "timed_requests": 3200,
+      "timed_wall_ms": 521.721124,
+      "throughput_qps": 6133.5450162834495,
+      "telemetry_throughput_qps": 6133.545,
+      "p50_ns": 1052208.5,
+      "slow_threshold_ns": 4208834.0,
+      "slow_count": 24,
+      "slow_rate": 0.0075,
+      "raw_records": 4000,
+      "block_gap_seconds": 1.2,
+      "initial_refill_seconds": 1.5,
+      "calibration": {
+        "failures": 8,
+        "first_failure": {
+          "bytes": 19,
+          "duration_ns": 3248750,
+          "error": "http_404",
+          "ok": false,
+          "status": 404
+        },
+        "requests": 8
+      },
+      "concurrency": 8,
+      "errors": {
+        "timed": 3200,
+        "warmup": 800,
+        "worker_errors": []
+      },
+      "status_counts": {
+        "404": 3200
+      },
+      "error_codes": {
+        "http_404": 3200
+      },
+      "deferred_session_close": {
+        "enqueued_total": 0,
+        "failed_total": 0,
+        "flushed_total": 0,
+        "inline_total": 0,
+        "maximum": 256,
+        "pending": 0,
+        "pending_max": 0,
+        "per_database_maximum": 4,
+        "retried_total": 0,
+        "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+        "unresolved_total": 0
+      },
+      "session_seats_after": 0,
+      "active_permits_after": 0
+    }
+  ],
+  "launcher_stop": [
+    {
+      "outcome": "clean",
+      "reason": "terminal_proof_written",
+      "unresolved_operations": false,
+      "terminal_proof_written": null,
+      "hmac_verified": true
+    },
+    {
+      "outcome": "clean",
+      "reason": "terminal_proof_written",
+      "unresolved_operations": false,
+      "terminal_proof_written": null,
+      "hmac_verified": true
+    }
+  ],
+  "driver_exit_codes": [
+    1,
+    1
+  ],
+  "verdict": {
+    "status": "NP-INSTRUMENT",
+    "repeat": {
+      "tp1": 6557.134609877528,
+      "tp2": 6133.5450162834495,
+      "ratio": 1.0690611371514394,
+      "abs_ln_ratio": 0.06678082138178505,
+      "ceiling": 0.1,
+      "pass": true
+    },
+    "stall": {
+      "slow_rate": [
+        0.010625,
+        0.0075
+      ],
+      "max": 0.35,
+      "pass": true
+    },
+    "idle_gap": {
+      "block_gap_seconds": [
+        1.2,
+        1.2
+      ],
+      "initial_refill_seconds": [
+        1.5,
+        1.5
+      ],
+      "calibration": [
+        {
+          "failures": 8,
+          "first_failure": {
+            "bytes": 19,
+            "duration_ns": 2341750,
+            "error": "http_404",
+            "ok": false,
+            "status": 404
+          },
+          "requests": 8
+        },
+        {
+          "failures": 8,
+          "first_failure": {
+            "bytes": 19,
+            "duration_ns": 3248750,
+            "error": "http_404",
+            "ok": false,
+            "status": 404
+          },
+          "requests": 8
+        }
+      ],
+      "concurrency": [
+        8,
+        8
+      ],
+      "max": 5.0,
+      "pass": false
+    }
+  },
+  "note": "instrument check only; not a gate leg, not counted in the 84 legs"
+}

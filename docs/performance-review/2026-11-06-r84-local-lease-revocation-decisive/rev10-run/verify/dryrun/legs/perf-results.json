@@ -1,0 +1,411 @@
+{
+  "schema": "r84-perf-results-v1",
+  "declared_by": "dryrun-generator",
+  "byte_identity": {
+    "B1.batch-20|json-pipeline": {
+      "consistent": true,
+      "comparisons": 5
+    },
+    "F1.select-1|json-pipeline": {
+      "consistent": true,
+      "comparisons": 5
+    },
+    "F1.select-1|protobuf-pipeline": {
+      "consistent": true,
+      "comparisons": 5
+    },
+    "H1.content-20mb|json-cursor": {
+      "consistent": true,
+      "comparisons": 5
+    },
+    "L1.list-20|json-pipeline": {
+      "consistent": true,
+      "comparisons": 5
+    },
+    "W1.insert|json-pipeline": {
+      "consistent": true,
+      "comparisons": 5
+    },
+    "X1L.ladder|json-pipeline": {
+      "consistent": true,
+      "comparisons": 5
+    },
+    "X1S.c8-sustained|json-pipeline": {
+      "consistent": true,
+      "comparisons": 5
+    }
+  },
+  "generated_utc": "2026-11-09T08:37:58Z",
+  "scenarios": {
+    "B1.batch-20|json-pipeline": {
+      "rounds": {
+        "1": {
+          "F_over_C_tm10": 1.0,
+          "F_over_C_p50": 1.0,
+          "F_over_C_p75": 1.0,
+          "F_over_C_p95": 1.0,
+          "C": {
+            "tm10": 10.00625,
+            "p50": 10.025,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 240
+          },
+          "F": {
+            "tm10": 10.00625,
+            "p50": 10.025,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 240
+          }
+        },
+        "2": {
+          "F_over_C_tm10": 1.0,
+          "F_over_C_p50": 1.0,
+          "F_over_C_p75": 1.0,
+          "F_over_C_p95": 1.0,
+          "C": {
+            "tm10": 10.00625,
+            "p50": 10.025,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 240
+          },
+          "F": {
+            "tm10": 10.00625,
+            "p50": 10.025,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 240
+          }
+        }
+      },
+      "gate_sample_set": "phase=timed samples of every leg in this scenario/arm/round",
+      "ci_sample_set": "phase=timed samples of every leg in this scenario/arm/round",
+      "estimators": {
+        "tm10_ratio": 1.0,
+        "p50_ratio": 1.0,
+        "p95_ratio": 1.0,
+        "R_round": 1.0,
+        "slow_rate_ratio": 1.0
+      }
+    },
+    "F1.select-1|json-pipeline": {
+      "rounds": {
+        "1": {
+          "F_over_C_tm10": 1.0,
+          "F_over_C_p50": 1.0,
+          "F_over_C_p75": 1.0,
+          "F_over_C_p95": 1.0,
+          "C": {
+            "tm10": 10.006,
+            "p50": 10.0,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 250
+          },
+          "F": {
+            "tm10": 10.006,
+            "p50": 10.0,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 250
+          }
+        },
+        "2": {
+          "F_over_C_tm10": 1.0,
+          "F_over_C_p50": 1.0,
+          "F_over_C_p75": 1.0,
+          "F_over_C_p95": 1.0,
+          "C": {
+            "tm10": 10.006,
+            "p50": 10.0,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 250
+          },
+          "F": {
+            "tm10": 10.006,
+            "p50": 10.0,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 250
+          }
+        }
+      },
+      "gate_sample_set": "phase=timed samples of every leg in this scenario/arm/round",
+      "ci_sample_set": "phase=timed samples of every leg in this scenario/arm/round",
+      "estimators": {
+        "tm10_ratio": 1.0,
+        "p50_ratio": 1.0,
+        "p95_ratio": 1.0,
+        "R_round": 1.0,
+        "slow_rate_ratio": 1.0
+      }
+    },
+    "F1.select-1|protobuf-pipeline": {
+      "rounds": {
+        "1": {
+          "F_over_C_tm10": 1.0,
+          "F_over_C_p50": 1.0,
+          "F_over_C_p75": 1.0,
+          "F_over_C_p95": 1.0,
+          "C": {
+            "tm10": 10.006,
+            "p50": 10.0,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 250
+          },
+          "F": {
+            "tm10": 10.006,
+            "p50": 10.0,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 250
+          }
+        },
+        "2": {
+          "F_over_C_tm10": 1.0,
+          "F_over_C_p50": 1.0,
+          "F_over_C_p75": 1.0,
+          "F_over_C_p95": 1.0,
+          "C": {
+            "tm10": 10.006,
+            "p50": 10.0,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 250
+          },
+          "F": {
+            "tm10": 10.006,
+            "p50": 10.0,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 250
+          }
+        }
+      },
+      "gate_sample_set": "phase=timed samples of every leg in this scenario/arm/round",
+      "ci_sample_set": "phase=timed samples of every leg in this scenario/arm/round",
+      "estimators": {
+        "tm10_ratio": 1.0,
+        "p50_ratio": 1.0,
+        "p95_ratio": 1.0,
+        "R_round": 1.0,
+        "slow_rate_ratio": 1.0
+      }
+    },
+    "H1.content-20mb|json-cursor": {
+      "rounds": {
+        "1": {
+          "F_over_C_tm10": 1.0,
+          "F_over_C_p50": 1.0,
+          "F_over_C_p75": 1.0,
+          "F_over_C_p95": 1.0,
+          "C": {
+            "tm10": 10.00625,
+            "p50": 10.025,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 40
+          },
+          "F": {
+            "tm10": 10.00625,
+            "p50": 10.025,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 40
+          }
+        },
+        "2": {
+          "F_over_C_tm10": 1.0,
+          "F_over_C_p50": 1.0,
+          "F_over_C_p75": 1.0,
+          "F_over_C_p95": 1.0,
+          "C": {
+            "tm10": 10.00625,
+            "p50": 10.025,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 40
+          },
+          "F": {
+            "tm10": 10.00625,
+            "p50": 10.025,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 40
+          }
+        }
+      },
+      "gate_sample_set": "phase=timed samples of every leg in this scenario/arm/round",
+      "ci_sample_set": "phase=timed samples of every leg in this scenario/arm/round",
+      "estimators": {
+        "tm10_ratio": 1.0,
+        "p50_ratio": 1.0,
+        "p95_ratio": 1.0,
+        "R_round": 1.0,
+        "slow_rate_ratio": 1.0
+      }
+    },
+    "L1.list-20|json-pipeline": {
+      "rounds": {
+        "1": {
+          "F_over_C_tm10": 1.0,
+          "F_over_C_p50": 1.0,
+          "F_over_C_p75": 1.0,
+          "F_over_C_p95": 1.0,
+          "C": {
+            "tm10": 10.006,
+            "p50": 10.0,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 250
+          },
+          "F": {
+            "tm10": 10.006,
+            "p50": 10.0,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 250
+          }
+        },
+        "2": {
+          "F_over_C_tm10": 1.0,
+          "F_over_C_p50": 1.0,
+          "F_over_C_p75": 1.0,
+          "F_over_C_p95": 1.0,
+          "C": {
+            "tm10": 10.006,
+            "p50": 10.0,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 250
+          },
+          "F": {
+            "tm10": 10.006,
+            "p50": 10.0,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 250
+          }
+        }
+      },
+      "gate_sample_set": "phase=timed samples of every leg in this scenario/arm/round",
+      "ci_sample_set": "phase=timed samples of every leg in this scenario/arm/round",
+      "estimators": {
+        "tm10_ratio": 1.0,
+        "p50_ratio": 1.0,
+        "p95_ratio": 1.0,
+        "R_round": 1.0,
+        "slow_rate_ratio": 1.0
+      }
+    },
+    "W1.insert|json-pipeline": {
+      "rounds": {
+        "1": {
+          "F_over_C_tm10": 1.0,
+          "F_over_C_p50": 1.0,
+          "F_over_C_p75": 1.0,
+          "F_over_C_p95": 1.0,
+          "C": {
+            "tm10": 10.00625,
+            "p50": 10.025,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 40
+          },
+          "F": {
+            "tm10": 10.00625,
+            "p50": 10.025,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 40
+          }
+        },
+        "2": {
+          "F_over_C_tm10": 1.0,
+          "F_over_C_p50": 1.0,
+          "F_over_C_p75": 1.0,
+          "F_over_C_p95": 1.0,
+          "C": {
+            "tm10": 10.00625,
+            "p50": 10.025,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 40
+          },
+          "F": {
+            "tm10": 10.00625,
+            "p50": 10.025,
+            "p75": 10.2,
+            "p95": 10.4,
+            "n": 40
+          }
+        }
+      },
+      "gate_sample_set": "phase=timed samples of every leg in this scenario/arm/round",
+      "ci_sample_set": "phase=timed samples of every leg in this scenario/arm/round",
+      "estimators": {
+        "tm10_ratio": 1.0,
+        "p50_ratio": 1.0,
+        "p95_ratio": 1.0,
+        "R_round": 1.0,
+        "slow_rate_ratio": 1.0
+      }
+    },
+    "X1L.ladder|json-pipeline": {
+      "rounds": {
+        "1": {},
+        "2": {}
+      },
+      "gate_sample_set": "phase=timed samples of every leg in this scenario/arm/round",
+      "ci_sample_set": "phase=timed samples of every leg in this scenario/arm/round",
+      "estimators": {
+        "tm10_ratio": 1.0,
+        "p50_ratio": 1.0,
+        "p95_ratio": 1.0,
+        "R_round": 1.0,
+        "slow_rate_ratio": 1.0
+      }
+    },
+    "X1S.c8-sustained|json-pipeline": {
+      "rounds": {
+        "1": {},
+        "2": {}
+      },
+      "gate_sample_set": "phase=timed samples of every leg in this scenario/arm/round",
+      "ci_sample_set": "phase=timed samples of every leg in this scenario/arm/round",
+      "estimators": {
+        "tm10_ratio": 1.0,
+        "p50_ratio": 1.0,
+        "p95_ratio": 1.0,
+        "R_round": 1.0,
+        "slow_rate_ratio": 1.0
+      }
+    }
+  },
+  "gates": {
+    "non_inferiority_latency": {
+      "status": "PASS"
+    },
+    "non_inferiority_h1": {
+      "status": "PASS"
+    },
+    "concurrency_x1": {
+      "status": "PASS"
+    },
+    "soak": {
+      "status": "PASS"
+    },
+    "write_w1": {
+      "status": "PASS"
+    },
+    "retention": {
+      "status": "PASS"
+    }
+  },
+  "estimators": {},
+  "note": "synthetic constants (A=20.0, C=F=10.0 ms); rehearsal, not evidence"
+}

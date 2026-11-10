@@ -1,0 +1,17 @@
+diff content..package (3):
+  docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev11/MANIFEST.sha256
+  docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev11/freeze.json
+  docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev11/freeze.txt
+diff package..finalize (3):
+  docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev11/MANIFEST.sha256
+  docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev11/freeze.json
+  docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev11/freeze.txt
+git log:
+9adaf113 2026-11-09 17:49:25 +0800 docs(r84-rev11)：回写 package_commit=8da441ff 并重算身份（finalize）
+8da441ff 2026-11-09 17:49:17 +0800 docs(r84-rev11)：冻结身份（content=7f27eb95，package 占位）
+7f27eb95 2026-11-09 17:49:10 +0800 fix(r84-rev11)：V15 执行器按仓库内包路径克隆校验（content 修正，重建身份）
+gate0_at=2026-11-09T08:11:23Z dryrun_at=2026-11-09T09:40:00Z frozen_at=2026-11-09T09:41:46Z content_committer_epoch=1794217750
+time order holds: True
+rev11/legs dirs: ['_prior-epoch-r84-rev8', '_prior-epoch-r84-rev9', 'scripts']
+tags=41 r84_tags=0
+V14 PASS

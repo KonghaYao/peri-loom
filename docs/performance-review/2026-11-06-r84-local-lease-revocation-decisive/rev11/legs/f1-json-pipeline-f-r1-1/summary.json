@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "platform_label": "native-local",
+    "py": "3.14.7",
+    "head": "18745892ded46aa378b67716f887c1f8cfef8b6a",
+    "samples": 125,
+    "warmup": 0,
+    "rounds": 1
+  },
+  "fixture": {
+    "threads": 201,
+    "messages": 8625,
+    "content_chars": 20177069,
+    "content_bytes": 20177069,
+    "focus_thread": "issue28-focus",
+    "focus_messages": 8625,
+    "focus_content_bytes": 20177069,
+    "list_cwd": "/workspace/issue28",
+    "list_threads": 40,
+    "empty_cwd": "/workspace/issue28/__issue28_missing__",
+    "projection_non_null": 0,
+    "projection_bytes": 0,
+    "quotas": {
+      "max_databases": 8,
+      "max_sessions": 16,
+      "max_concurrent": 100,
+      "requests_per_second": 500,
+      "max_sql_bytes": 65536,
+      "max_result_bytes": 4194304
+    },
+    "complete": true,
+    "checks": [
+      {
+        "name": "threads",
+        "expected": 201,
+        "actual": 201,
+        "ok": true
+      },
+      {
+        "name": "messages",
+        "expected": 8625,
+        "actual": 8625,
+        "ok": true
+      },
+      {
+        "name": "content_chars",
+        "expected": 20177069,
+        "actual": 20177069,
+        "ok": true
+      },
+      {
+        "name": "focus_messages",
+        "expected": 8625,
+        "actual": 8625,
+        "ok": true
+      }
+    ]
+  },
+  "rows": [
+    {
+      "scenario": "F1.select-1",
+      "title": "固定开销 select 1（返回 1 行）",
+      "protocol": "json-pipeline",
+      "kind": "read",
+      "samples": 125,
+      "median_ms": 0.291417,
+      "p95_ms": 0.492875,
+      "min_ms": 0.260916,
+      "max_ms": 23.450125,
+      "round_medians_ms": [
+        0.291417
+      ],
+      "rows": 1,
+      "response_bytes": 312,
+      "query_ms": 0.005666,
+      "status_counts": {
+        "200": 125
+      },
+      "error_codes": {},
+      "outcomes": {
+        "ok": 125
+      },
+      "verdict": "PASS",
+      "verdict_detail": ""
+    }
+  ],
+  "concurrency": [],
+  "warnings": [],
+  "fatal": ""
+}

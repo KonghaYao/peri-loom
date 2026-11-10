@@ -1,0 +1,98 @@
+{
+ "gate": "Gate 0 (post-leg-1, REAL leg evidence, frozen checker, frozen criteria)",
+ "leg": "f1-json-pipeline-a-r1-1",
+ "port": 25000,
+ "ledger_rows_at_check": 1,
+ "head_at_check": "7be6a78dec777c80c9dcfb263ee3af77bc17b64f",
+ "checker_command": "python3 -B checks/check.py --legs legs --criteria criteria.json --r83-root /private/tmp/r83-construction/wt --json-out /private/tmp/r84-rev11-campaign/gate0-leg1.json",
+ "checker_exit": 1,
+ "required": {
+  "G6.13": {
+   "evidence": "freeze_tag_object = 'absent' on every leg (rule_3c allows it; disclosed, not a failure)",
+   "id": "G6.13",
+   "status": "PASS"
+  },
+  "G6.16": {
+   "evidence": "1 legs: criteria_sha256 / protocol_sha256 / criteria_commit / freeze_tree / freeze_tag_object all equal the frozen identity (freeze_commit=7f27eb95943e, tag=absent)",
+   "id": "G6.16",
+   "status": "PASS"
+  },
+  "NP_INSTRUMENT_items": 0
+ },
+ "gate_items_total": 97,
+ "gate_status_histogram": {
+  "FAIL": 7,
+  "NOT_PROVEN": 3,
+  "PASS": 87
+ },
+ "other_identity_gates": {
+  "G6.6": {
+   "evidence": "per-leg stamps constant across 1 legs and leg.txt == meta.stamp for all five fields",
+   "id": "G6.6",
+   "status": "PASS"
+  },
+  "G6.10": {
+   "evidence": "per-leg ledger commit window violated: ['f1-json-pipeline-a-r1-1: right edge unavailable (campaign close commit)']",
+   "id": "G6.10",
+   "status": "FAIL"
+  },
+  "G6.11": {
+   "evidence": "rule_8 commit messages: ['no commit message matches the r84-campaign regex']",
+   "id": "G6.11",
+   "status": "FAIL"
+  },
+  "G6.12": {
+   "evidence": "git merge-base --is-ancestor 7f27eb95943e 7be6a78dec77 holds",
+   "id": "G6.12",
+   "status": "PASS"
+  },
+  "G6.17": {
+   "evidence": "LEDGER history is not append-only: ['8ea57180 (f1-json-pipeline-a-r1-1): LEDGER absent at that commit', '52f4da3b (f1-json-pipeline-c-r1-1): LEDGER absent at that commit', '2072e194 (f1-json-pipeline-f-r1-1): LEDGER absent at that commit']",
+   "id": "G6.17",
+   "status": "FAIL"
+  },
+  "G1.12": {
+   "evidence": "append-only files: frozen prefix unchanged and every line parses (legs/LEDGER.jsonl lines=1 bytes=306)",
+   "id": "G1.12",
+   "status": "PASS"
+  }
+ },
+ "verdict_at_gate0": "NOT_PROVEN(NP-VOID)",
+ "merge_allowed_at_gate0": false,
+ "leg1_files": {
+  "leg.txt": {
+   "sha256": "6f9505916dd01b2a8e66146840ea82c7c7c00aefa382e232f0215d00d5c9a9a6",
+   "bytes": 2180
+  },
+  "meta.json": {
+   "sha256": "5bc92bdb105bf0ae4a04efeaab2c6d414659abcfbd6482717359410b41f97e33",
+   "bytes": 137476
+  },
+  "metrics.json": {
+   "sha256": "593f110f0394547c30f1f54e94a00e63ff94574d9ce21e0c917fc0351dc90987",
+   "bytes": 129215
+  },
+  "raw.jsonl": {
+   "sha256": "18b429c4021ddc60c3639e0b1ba11f091ef3d03e7440512028e55a61716502bd",
+   "bytes": 130558
+  },
+  "summary.json": {
+   "sha256": "9062787ff327abab0d6a484267156734e61043e493b5b52ff2dfeddfaae5eaac",
+   "bytes": 1976
+  },
+  "summary.md": {
+   "sha256": "77c223bee5660a10a25a51b820d7806d29782df9cd03d072fdc9b651d1f169e5",
+   "bytes": 1586
+  }
+ },
+ "gate0_verdict": "PASS (G6.13=PASS, G6.16=PASS, NP-INSTRUMENT=0)",
+ "instrument_finding_F_G6_17": {
+  "observed": "LEDGER history is not append-only: ['8ea57180 (f1-json-pipeline-a-r1-1): LEDGER absent at that commit', '52f4da3b (f1-json-pipeline-c-r1-1): LEDGER absent at that commit', '2072e194 (f1-json-pipeline-f-r1-1): LEDGER absent at that commit']",
+  "root_cause_A": "check.py:3641 replays `git show <sha>:legs/LEDGER.jsonl` relative to the repo root; the real ledger is docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev11/legs/LEDGER.jsonl, and no commit in this repo has legs/LEDGER.jsonl at the root (git log --all -- legs/LEDGER.jsonl = 0 commits). The dry-run layout (repo root == dryrun dir, legs/ directly under it) is the only layout where that path resolves.",
+  "root_cause_B": "check.py:3619-3636 enumerates every `r84-leg:` commit on the first-parent chain; 47 prior-epoch (rev8 35 + rev9 12) `r84-leg:` commits are reachable, so even with a correct path the k-th index and the `len(lines) == len(leg_commits)` check (line 3670) cannot hold for an 84-row rev11 ledger.",
+  "prior_epoch_rule8_commits_on_first_parent": 47,
+  "commits_touching_legs_LEDGER_at_root": 0,
+  "consequence": "G6.17 can never PASS for this epoch => G6 group FAIL => NOT_PROVEN(NP-VOID) / MERGE_ALLOWED false, independent of the measurements",
+  "not_fixed": "the frozen package is immutable for the campaign executor; recorded, not patched"
+ }
+}

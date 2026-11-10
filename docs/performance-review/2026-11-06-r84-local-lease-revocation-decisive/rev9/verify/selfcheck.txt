@@ -1,0 +1,34 @@
+== S1  40 thresholds ==
+PASS  S1.1 entries (name,value) multiset identical: 40 pairs, 0 differ
+PASS  S1.2 thresholds dict byte-identical (40 keys)
+PASS  S1.3 criteria_line_text identical for all 40 entries
+PASS  S1.4 line numbers moved by insertion for 40/40 entries (allowed: the literal is unchanged)
+
+== S2  sample sizes / statistics / quotas ==
+PASS  S2.1 per-scenario timed samples identical: [('B1.batch-20', 60), ('F1.select-1', 125), ('F1.select-1', 125), ('H1.content-20mb', 20), ('L1.list-20', 125), ('W1.insert', 20)]
+PASS  S2.2 derived_limits: 19/19 keys unchanged (new keys: ['b1_leg_order_source', 'b1_pacing', 'entry_invariant_mode', 'mask_spec_id', 'np_reason_priority_prev_revision_8', 'rev9_note'])
+PASS  S2.3 performance.statistics identical (tm10 / percentile / bootstrap / primary_statistic / reported)
+PASS  S2.4 statistics_v84 unchanged except the NP vocabulary (16 keys compared)
+PASS  S2.5 identity.quotas identical: {"mode": "平台默认值，不放宽", "values": {"max_sessions": 16, "max_concurrent": 100, "requests_per_second": 500, "max_r
+PASS  S2.6 rule_b1 unchanged for ('timed_samples_per_leg', 'legs_per_arm_per_round', 'statistics', 'rule', 'PASS_cond_round', 'FAIL_cond', 'gate_sample_set')
+PASS  S2.7 non_inferiority_latency.applies_to identical
+
+== S3  plan.txt ==
+PASS  S3.1 plan.txt byte-identical: d8f35529361e361b63d503768c1e832042b35a1645d93d856987a9c90acd82b1 (84 leg lines)
+PASS  S3.2 84 leg slots, ports 25000-25083
+      revision 8 order  ==  revision 9 order : True
+
+== S4  PASS-set inclusion (structural superset of the revision-8 gate ids) ==
+PASS  S4.1 every revision-8 check id is still emitted (61 ids); missing=[]
+PASS  S4.2 revision 9 adds 4 ids: ['A25', 'A26', 'A27', 'A28']
+
+== S5  revision 8 chain replays to revision 8 bytes (non-retroactivity) ==
+PASS  S5.1 apply_seq(R83, revision-8 ops) == ../criteria.json (26 ops, sha a31caaac7ae7f9c0)
+PASS  S5.2 design document archived byte-identically
+
+== S6  the 35 revision-8 leg directories ==
+PASS  S6.1 census: 35 declared, 35 on disk, identical name sets
+PASS  S6.2 every raw.jsonl sha256 still matches the freeze-time census (35/35)
+PASS  S6.3 git status --porcelain: 35 untracked entries at self-check time
+
+OVERALL: PASS

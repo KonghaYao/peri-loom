@@ -1,0 +1,122 @@
+r84 判据冻结清单（criteria revision 9）
+
+round=r84
+epoch=r84-rev9
+title=本地租约撤销的决策关键子集：修正 R82 的 6 项判据缺陷后，执行性能 A/C/F 三臂、retention 与崩溃恢复 CR-1…CR-4（含 CR-2）
+kind=独立验证轮（判据修复 + 性能三臂 + retention + 崩溃恢复子集；不做全矩阵重跑）
+branch=fix/r82-local-lease-revocation
+base_commit=ea63e9f69ba07458cdf150b1dc1c967faf1c61de
+candidate_commit=e5607b143ec2101628c7972a680a6362c9869965
+candidate_parent=5f811433645010a352444c1101f255721a873c5e
+
+revision=9
+supersedes_freeze_sha256=a6b30dbb9c5ca11b89523d1165953633bc31c79cb0bcea3a1d52288e7cd76acf
+supersedes_freeze_commit=0de49d9aa7ff5863ca2159becbd603f6364ea9fd
+revision_reason=revision 8 的 campaign 在 35/84 腿终止且三条独立充分理由判不可合入（round-r84-verdict.md）；revision 9 修 G5.7（checker 自增约束）、恢复 void_conditions[1] 可达性、给出同槽位 rerun 布局，并要求重跑自己的完整 84 腿
+user_authorization_quote=/perf-iteration 不用问我，你能自动执行，就自动执行，所有的能力都授权你执行
+
+=================================================================================
+一、判据冻结（rule_7 只对本段求值）
+=================================================================================
+
+frozen_at_utc=2026-11-09T06:48:58Z
+freeze_commit=bda9d3968d2d984eff762503ba2c8a882eaacd46
+frozen_before_any_leg_of_epoch=true
+frozen_before_any_r84_leg=false（revision 8 的 35 条腿已存在；本 epoch 一条腿都没有）
+measurement_legs_at_freeze=0
+measurement_legs_at_freeze_prior_epochs=35
+prior_epoch_manifest=legs/_prior-epoch-r84-rev8/MANIFEST.sha256 sha256=f3d35c58af0ca962898bf0edcce98460c1e452cb406abdf236a2e72aec06ecdb legs=35
+legs_LEDGER_rows_at_freeze=0
+campaign_legs=84
+
+criteria_version=r84-v9
+merge_version=r84-v9
+ops_total=42 replace=21 add=21 delete=0
+leaf_diff_r83_to_merged=changed=39 added=669 deleted=6
+leaf_diff_revision_8_to_merged=changed=29 added=281 deleted=0
+
+--- 内容文件（sha256 / lines / bytes；一律现算，不抄写）---
+criteria.json                sha256=b0ba48200f155296c2f2b6f87c43e71a50ed6d8e8c4135959b10afc74bf5a4b5 lines=7264 bytes=424457
+thresholds.json              sha256=bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e lines=726 bytes=26162
+checks/thresholds.json       sha256=bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e lines=726 bytes=26162
+checks/check.py              sha256=f0887432f3b9a62fe25093980733c7f9ee9876c57751527649f25f9c188b1c95 lines=5540 bytes=270313
+checks/second_impl.py        sha256=7498b7193f5f2fc45c75925e2ddf24be2acdd71040f6b10dfc0bd78ed20fd45f lines=317 bytes=10655
+checks/check-pins.json       sha256=e9d382fecc00435327663ad103c3928d3ec22d481bc75cb4997df51d0e6e2cb8 lines=365 bytes=11723
+r84-criteria-rev9.md         sha256=ce642f78711d78fc6be4215ad6ec675497e4930ce7305773a4bb5b40ff45384b lines=1666 bytes=115741
+protocol.md                  sha256=2b78e239d9ab852ad6f16f279f4edea4a908271d5596d7924c1a1340e75cab20 lines=124 bytes=6767
+gate0.md                     sha256=d1bfa927cc54e1bf33afa0417b4c69e95901ece7779aa255c680e9c1f3cec9f2 lines=92 bytes=5688
+adversarial.md               sha256=ce5ae0ddb75e54a37b2d81cde23863539a0321ef29de517518816bf96312e0f6 lines=75 bytes=4451
+README.md                    sha256=041d27224d54bcd7d667ba9680629a275154e8bce2bc365d5282781539b23b43 lines=96 bytes=6752
+H-decisions.md               sha256=792e1340d4033ac753c1c190e19828a1340fde3bda42619fa646ea7d37b39089 lines=39 bytes=7905
+legs/plan.txt                sha256=d8f35529361e361b63d503768c1e832042b35a1645d93d856987a9c90acd82b1 lines=86 bytes=3663
+legs/drivers.sha256          sha256=c8c38dce6fc67fcb18335b5600b0d5061bdb8f987aae8b375a9da019c2a75629 lines=31 bytes=3381
+legs/LEDGER.jsonl            sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 lines=0 bytes=0
+freeze.json                  sha256=a6697ad35277d967366540e4a6d657a1e2d1a8d7b4476f26d37d33e712700951 lines=184 bytes=7083
+
+criteria_identity=b0ba48200f155296c2f2b6f87c43e71a50ed6d8e8c4135959b10afc74bf5a4b5 lines=7264 bytes=424457
+delta_sha256=ce642f78711d78fc6be4215ad6ec675497e4930ce7305773a4bb5b40ff45384b
+appendix_c_block_sha256=e2898895cf24058ca0a097b193646eb1901ccfe53c09020c0dbbba6344fe19b2 ops=42 assertions=28
+
+--- 40 个阈值（逐值与 revision 8 相同）---
+x1_throughput_floor            value=0.9      criteria_line=2422  
+x1_ci_lower                    value=0.8      criteria_line=2423  
+x1_p95_ceiling                 value=1.1      criteria_line=2424  
+x1_p95_ci_upper                value=1.35     criteria_line=2425  
+x1_p95_hard_fail               value=1.3      criteria_line=2426  
+x1_p50_ceiling                 value=1.1      criteria_line=2427  
+x1_p50_ci_upper                value=1.2      criteria_line=2428  
+x1_slow_rate_ratio             value=1.2      criteria_line=2429  
+x1_slow_rate_fail              value=1.5      criteria_line=2430  
+x1_slow_rate_alpha             value=0.01     criteria_line=2431  
+soak_decay_floor               value=0.9      criteria_line=2432  
+soak_fc_floor                  value=0.9      criteria_line=2433  
+b1_tm10_ceiling                value=1.1      criteria_line=2434  
+b1_ci_upper                    value=1.2      criteria_line=2435  
+b1_p50_ceiling                 value=1.1      criteria_line=2436  
+b1_p50_ci_upper                value=1.2      criteria_line=2437  
+b1_p75_ceiling                 value=1.1      criteria_line=2438  
+b1_p50_hard_fail               value=1.3      criteria_line=2439  
+b1_tail_delta_pp               value=5.0      criteria_line=2440  
+b1_tail_alpha                  value=0.05     criteria_line=2441  
+b1_tail_absolute_ms            value=4.0      criteria_line=2442  
+gate0_repeat                   value=0.1      criteria_line=2443  
+gate0_stall                    value=0.35     criteria_line=2444  
+gate0_idle_gap_max_seconds     value=5.0      criteria_line=2445  
+x1s_clients                    value=8        criteria_line=2446  
+x1s_timed_requests_per_leg     value=3200     criteria_line=2447  
+x1s_timed_blocks_per_leg       value=16       criteria_line=2448  
+x1s_records_per_leg            value=4000     criteria_line=2449  
+x1s_legs_per_arm_per_round     value=4        criteria_line=2450  
+b1_samples_per_leg             value=60       criteria_line=2451  
+b1_legs_per_arm_per_round      value=4        criteria_line=2452  
+f1_l1_tm_ratio                 value=1.1      criteria_line=2453  
+f1_l1_ci_upper                 value=1.2      criteria_line=2454  
+h1_tm_ratio                    value=1.1      criteria_line=2455  
+h1_ci_upper                    value=1.25     criteria_line=2456  
+w1_platform_ratio              value=1.1      criteria_line=2457  
+w1_platform_ci_upper           value=1.3      criteria_line=2458  
+w1_total_ratio                 value=1.15     criteria_line=2459  
+retention_floor                value=0.9      criteria_line=2460  
+retention_band                 value=0.1      criteria_line=2461  
+
+--- 驱动与二进制 ---
+drivers_sha256=legs/drivers.sha256 sha256=c8c38dce6fc67fcb18335b5600b0d5061bdb8f987aae8b375a9da019c2a75629 lines=31 bytes=3381
+harness=legs/scripts/harness/issue28/（rev9 自有副本；runner.py 已修 batch 分类顺序）
+candidate_changed=false（候选 e5607b14 未改动一个字节）
+
+--- Gate 0-ENTRY / Gate 0-BYTE ---
+gate0_entry=PASS cases=14 manifest_sha256=48f8e4889bcc70d675055eeffdec71f73a0426d8bcb230fefe82a4256a3fb245
+gate0_byte=PASS cases=8 manifest_sha256=b979b8abe9e0f85fe7565eee7c299331690243dddaea5950af53d8ec816a4ed3
+gate0_is_measurement_leg=false
+
+--- 非回溯 ---
+revision_8_unchanged=true（冻结件、35 条腿、round-r84-verdict.md、corrigendum-1.md 逐字节不变）
+revision_9_reuses_revision_8_legs=false（必须跑自己的 84 腿）
+
+--- 复现 ---
+  $ python3 -B rev9/scripts/make_rev9_criteria.py --r83 <R83 criteria.json> --delta rev9/r84-criteria-rev9.md --out rev9/criteria.json   # twice, same sha256
+  $ python3 -B rev9/scripts/make_rev9_thresholds.py --v8 ../thresholds.json --criteria rev9/criteria.json --v8-criteria ../criteria.json --out rev9/thresholds.json
+  $ cmp rev9/thresholds.json rev9/checks/thresholds.json
+  $ python3 -B rev9/scripts/make_rev9_freeze.py --frozen-at <UTC> ...
+  $ python3 -B rev9/checks/check.py --mutation-matrix-v9 --self-test --crosscheck --legacy-r83 --r83-root /private/tmp/r83-construction/wt
+  $ python3 -B rev9/scripts/selfcheck.py

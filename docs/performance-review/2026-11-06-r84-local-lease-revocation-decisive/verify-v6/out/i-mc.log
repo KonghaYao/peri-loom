@@ -1,0 +1,15 @@
+=== analytic (exact, normal p^2) ===
+  SE(ratio) = 0.043837
+  P(R>=0.90 | theta=0.90) = 0.5  => P(both rounds) = 25.0%
+  5% boundary under analytic normal: theta* = 0.90 - z*SE = 0.86667  (degradation 3.333%)
+
+=== parametric MC (stated model, seed 20261108) ===
+  theta=0.9000  P(PASS)=0.2513
+  theta=0.8950  P(PASS)=0.2023
+  theta=0.8900  P(PASS)=0.1611
+  theta=0.8850  P(PASS)=0.1247
+  theta=0.8800  P(PASS)=0.0952
+  theta=0.8750  P(PASS)=0.0691
+  theta=0.8706  P(PASS)=0.0509
+  theta=0.8700  P(PASS)=0.0488
+  doc: theta=0.90 -> 24.45%% ; 5%% boundary theta*=0.8706 -> 12.94%% degradation

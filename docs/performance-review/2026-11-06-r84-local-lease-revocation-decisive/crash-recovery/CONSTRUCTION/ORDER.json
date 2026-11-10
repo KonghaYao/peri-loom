@@ -1,0 +1,176 @@
+{
+  "probe": "r84 construction probe ordering",
+  "epoch": "phaseA-fix / rerun1 / rerun2",
+  "authority": [
+    "criteria.json correctness.construction_probe.position（在 Gate 0 之前、在任何性能腿之前）",
+    "criteria.json correctness.construction_probe.ordering_note（CP-CR2 → CP-CR3 → CP-CR4E，各自独立 run-dir 与卷）",
+    "criteria.json:62 correctness.construction_probe.rule_on_failure（CONSTRUCTION_FAILED 阻止进入 Gate 0）",
+    "protocol.md §13 / protocol.md:18（执行顺序固定：构造探针 → Gate 0 → 性能腿）",
+    "adversarial.md §7 / :5"
+  ],
+  "construction": {
+    "order": [
+      "CP-CR2",
+      "CP-CR3-base-control",
+      "CP-CR3-candidate",
+      "CP-CR4E"
+    ],
+    "items": [
+      {
+        "id": "CP-CR2",
+        "status": "CONSTRUCTED",
+        "attempt": 1,
+        "started_utc": "2026-11-09T03:33:21Z",
+        "finished_utc": "2026-11-09T03:33:39Z",
+        "port": 24200,
+        "run_dir": "/private/tmp/r84-stageA-exec/cp/CP-CR2/run",
+        "evidence_dir": "CP-CR2",
+        "criteria_all_true": true
+      },
+      {
+        "id": "CP-CR3-base-control",
+        "status": "CONSTRUCTED",
+        "attempt": 1,
+        "started_utc": "2026-11-09T03:34:23Z",
+        "finished_utc": "2026-11-09T03:34:41Z",
+        "port": 24211,
+        "run_dir": "/private/tmp/r84-stageA-exec/cp/CP-CR3-base/run",
+        "evidence_dir": "CP-CR3/base-control",
+        "criteria_all_true": true
+      },
+      {
+        "id": "CP-CR3",
+        "status": "CONSTRUCTED",
+        "attempt": 1,
+        "started_utc": "2026-11-09T03:35:16Z",
+        "finished_utc": "2026-11-09T03:35:33Z",
+        "port": 24210,
+        "run_dir": "/private/tmp/r84-stageA-exec/cp/CP-CR3-candidate/run",
+        "evidence_dir": "CP-CR3",
+        "criteria_all_true": true
+      },
+      {
+        "id": "CP-CR4E",
+        "status": "CONSTRUCTED",
+        "attempt": 1,
+        "started_utc": "2026-11-09T03:36:42Z",
+        "finished_utc": "2026-11-09T03:37:08Z",
+        "port": 24212,
+        "run_dir": "/private/tmp/r84-stageA-exec/cp/CP-CR4E/run",
+        "evidence_dir": "CP-CR4E",
+        "criteria_all_true": true,
+        "kill9_count": 0,
+        "request_bytes": 386
+      }
+    ],
+    "max_finished_utc": "2026-11-09T03:37:08Z",
+    "all_constructed": true,
+    "all_criteria_true": true
+  },
+  "gate0": {
+    "epoch": "rerun1",
+    "canonical_results": "gate0/gate0-results.json",
+    "items": {
+      "status": "failed_before_x1",
+      "passed": [
+        "G0-1",
+        "G0-2",
+        "G0-3",
+        "G0-4",
+        "G0-5",
+        "G0-6",
+        "G0-8"
+      ],
+      "failed": [
+        "G0-7"
+      ],
+      "x1": "not_run；rerun1 占用第 2/2 个槽位但本次未使用，重执行只能复用该槽位，不得新增第 3 次"
+    },
+    "min_started_utc": "2026-11-09T03:41:27Z",
+    "note": "当前状态（2026-11-09T03:47Z）：rerun1 在 Gate 0-X1 之前中止，8 门中 7 PASS / G0-7 FAIL；canonical 的 gate0/gate0-results.json 尚未生成。construction 段的两条 both 条件已成立；pass=false 表示「构造 → Gate 0」的顺序证明尚未完成，见 gate0/rerun1/FAILED.md 与 DIAGNOSIS.md  后续：rerun2（2026-11-09T04:08:04Z）在同一套判据下 9/9 PASS，见 gate0_epochs.rerun2 与 gate0_operative；本段保留 rerun1 的历史结论。",
+    "outcome": "rerun1 aborted before Gate 0-X1: 7/8 gates PASS, G0-7 FAIL on the whole-second timestamp clause of the post-injection assertion (see gate0/rerun1/FAILED.md and DIAGNOSIS.md)"
+  },
+  "pass": true,
+  "pass_rule": "construction.all_constructed 且 construction.all_criteria_true 且 max(CP.finished_utc) < min(gate0_epochs.rerun2 各机制门.started_utc) 且 gate0_epochs.rerun2 的 9/9 全 PASS 且 cross_epoch_ordering.all_three",
+  "commits": {
+    "construction_order_json_first_added": "af90c154669ee3e6eb664211cac5b7780a997208",
+    "precommit": "bebea21bd6870144a5d6a1cdaa971d66c005013c",
+    "gate0_rerun_attempt1_failed": "ddf6994bdd52166076f7358d6d19a28059955678",
+    "note": "ORDER.json 自身后续的修订提交无法自指；以 git log --oneline 为准",
+    "precommit_rerun2": "ce0f9cf1b01ef7c18043540c9c8eebbacaa308ea"
+  },
+  "written_utc": "2026-11-09T04:09:51Z",
+  "pass_rule_note": "pass=true 表示「构造探针（attempt-1）→ Gate 0（rerun2）」的顺序证明成立且 9/9 PASS。phaseA 与 rerun1 的结论作为历史事实原样保留在 gate0 段与 gate0_epochs 里，不因 pass=true 被撤销。",
+  "operative_epoch": "rerun2",
+  "superseded_epochs": [
+    "phaseA",
+    "rerun1"
+  ],
+  "epoch_note": "顶层 epoch 字段按时间累积；`gate0` 段保留 rerun1 的历史结论（7 PASS / G0-7 FAIL）作为历史事实，不得据其撤销。operative 结论只看 `gate0_epochs.rerun2` / `gate0_operative`。",
+  "gate0_epochs": {
+    "phaseA": {
+      "status": "superseded",
+      "reason": "阶段 A 的 Gate 0 早于构造探针（D-01）",
+      "artifacts": "gate0/superseded-phaseA/；legs/_gate0-x1-superseded-phaseA-run{1,2}/",
+      "gate0_results_sha256": "5626d27e5cc102696128cc756c5a55daa5935e89974e0c11103fefcf94006d1c",
+      "summary_sha256": "5073d4379ea2c8a855222e604a76b0b45266c61a196c93ad6364ae32d2de7d35"
+    },
+    "rerun1": {
+      "status": "aborted_before_x1",
+      "result": "8 项机制门 7 PASS / G0-7 FAIL（整秒时间戳子句）",
+      "artifacts": "gate0/rerun1/（FAILED.md、DIAGNOSIS.md、attempt-1/、run.log、manifest.json）；gate0/raw/（24 个文件，未被 rerun2 覆盖）",
+      "x1_invocations": 0,
+      "historical_fact": true
+    },
+    "rerun2": {
+      "status": "operative",
+      "result": "9/9 PASS（G0-1…G0-8 + Gate 0-X1）",
+      "artifacts": "gate0/rerun2/（PRECOMMIT.md、SUPERSEDES.md、manifest.json、x1_history.json、run.log、raw/、gate0-results.json、summary.md）；legs/_gate0-x1-run{1,2}/",
+      "gate0_results_sha256": "f9c7631899ce7186f84886283cb4057f53cbf4c942261419bd131b1ba1d70651",
+      "summary_sha256": "4dc64a601505a46b650c8eaee985d66743b78e6b3f2b56dcdd09f52a433cb5f8",
+      "generated_utc": "2026-11-09T04:09:51Z",
+      "gates": {
+        "G0-1": "PASS",
+        "G0-2": "PASS",
+        "G0-3": "PASS",
+        "G0-4": "PASS",
+        "G0-5": "PASS",
+        "G0-6": "PASS",
+        "G0-7": "PASS",
+        "G0-8": "PASS",
+        "Gate 0-X1": "PASS"
+      },
+      "x1_invocations": 1,
+      "x1_budget_slot": "复用 rerun1 占用但未使用的第 2/2 槽位（不是第 3 次）",
+      "timing_fix": "run-rerun2.sh 在 g07.py 与注入后主栈之间插入 >=2 s 真实间隔并断言不落同一整秒；未改任何断言表达式"
+    }
+  },
+  "gate0_operative": {
+    "epoch": "rerun2",
+    "canonical_results": "gate0/rerun2/gate0-results.json",
+    "canonical_summary": "gate0/rerun2/summary.md",
+    "status": "PASS",
+    "gates_total": 9,
+    "gates_passed": 9
+  },
+  "cross_epoch_ordering": {
+    "note": "CP 取自 attempt-1（本轮不重跑，裁定 3），Gate 0 取自 rerun2。下面三条是跨阶段排序证明，不是子集拼接：每条都给出两侧的原始时间戳与来源文件。",
+    "construction_max_finished_utc": "2026-11-09T03:37:08Z",
+    "construction_source": "construction.items[*].finished_utc（本文件 construction 段）",
+    "rerun2_gates_min_started_utc": "2026-11-09T04:00:32Z",
+    "rerun2_gates_min_started_source": "gate0/rerun2/raw/g0-1-s1-arm-f.json.started_utc",
+    "construction_before_rerun2_gates": true,
+    "rerun2_gates_max_finished_utc": "2026-11-09T04:06:38Z",
+    "rerun2_gates_max_finished_source": "gate0/rerun2/raw/g0-7-post-injection.json.finished_utc（最后一个带栈的机制门；G0-8 为静态门，其 raw 不带时钟）",
+    "rerun2_x1_min_started_utc": "2026-11-09T04:06:39Z",
+    "rerun2_x1_min_started_source": "gate0/rerun2/raw/g0-x1-run1.json.started_utc",
+    "rerun2_gates_before_x1": true,
+    "rerun2_x1_max_finished_utc": "2026-11-09T04:08:04Z",
+    "rerun2_x1_max_finished_source": "gate0/rerun2/raw/g0-x1-run2.json.finished_utc",
+    "precommit_committer_time_utc": "2026-11-09T04:00:12Z",
+    "precommit_committer_time_source": "git log -1 --format=%cI ce0f9cf1（PRECOMMIT 提交）",
+    "precommit_before_first_stack": true,
+    "precommit_margin_seconds": 20,
+    "all_three": true
+  }
+}

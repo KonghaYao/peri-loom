@@ -1,0 +1,2 @@
+r84 rev10 dry-run identity (the macOS default filesystem is case-insensitive, so the
+marker file must not be named IDENTITY: it would collide with identity/)

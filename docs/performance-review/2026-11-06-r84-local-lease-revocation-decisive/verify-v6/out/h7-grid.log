@@ -1,0 +1,7 @@
+=== H7: old(v5) => new(v6) truth-grid over (slow_ratio, p) ===
+  semantics: "true" = the band fires (NP-TAIL) or the catastrophe gate fires (FAIL)
+  pairs = 501501
+  old-true / new-false (RELAXATIONS) = 0  []
+  old-false / new-true (TIGHTENINGS) = 297300
+  both true                          = 64061
+  doc claims relaxations 0 (its own grid yields 6600 tightenings; grid shape unpublished)

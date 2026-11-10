@@ -1,0 +1,9 @@
+# G0-8 static checks (r84)
+grep_command=grep -rn revalidat prototypes/v1/src/metrics.rs prototypes/v1/src/work_metrics/
+grep_exit=1
+grep_output_start
+<empty>
+grep_output_end
+git_command=git diff --name-only 5f811433 e5607b14 -- prototypes/v1/src/metrics.rs prototypes/v1/src/work_metrics prototypes/v1/platform/metrics.go
+touched_count=0
+touched=<empty>

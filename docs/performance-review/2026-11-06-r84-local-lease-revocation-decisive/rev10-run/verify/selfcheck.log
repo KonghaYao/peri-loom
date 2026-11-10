@@ -1,0 +1,11 @@
+PASS   S1  17 driver(s) verified
+PASS   S2  19 frozen file(s)
+PASS   S3  40 manifest row(s)
+PASS   S4  prefix 424455 bytes sha256 cf1eb46ad4cffa8b (frozen revision-9 bytes)
+PASS   S5  legs/plan.txt sha256 d8f35529361e361b == revision-9
+PASS   S6  thresholds.json == checks/thresholds.json (bf17e9a532b780fc), 40 entries, all literals agree
+PASS   S7  prior-epoch censuses present and their leg counts match the pin
+PASS   S8  7/7 harness module(s) byte-identical to /private/tmp/r84-construction/wt/scripts/perf-reliability/issue28
+PASS   S9  legs/LEDGER.jsonl present (0 bytes at freeze)
+PASS   S10 revision_10 is the last top-level key (revision_10); threshold literals inside: none
+SELFCHECK PASS (10/10)

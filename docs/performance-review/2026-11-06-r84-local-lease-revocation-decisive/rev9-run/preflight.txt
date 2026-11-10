@@ -1,0 +1,119 @@
+# r84 rev9 执行轮 — 预检记录（第一条测量腿之前）
+
+- 记录时间（UTC）：2026-11-09T07:15Z 起（本文件在第一条腿之前写入并提交）
+- 工作树：`/private/tmp/r84-construction/wt`，分支 `round/r84-construction`
+- 冻结包：`$D/rev9/`（`$D = docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive`）
+- 本文件与 `DISCLOSURES.md` 均落在 **`$D/rev9-run/`**（冻结子树之外），不触碰 `rev9/` 字节。
+
+## 1. 资源门（双采样，两个值都落盘）
+
+`legs/scripts/resource_check.py`（门槛：`reclaimable_gib_with_inactive ≥ 3.0` 且 `disk_free_gb ≥ 8.0`）：
+
+```
+SAMPLE1 2026-11-09T07:15:12Z
+{"free_gib_strict": 0.2, "reclaimable_gib_with_inactive": 9.69, "disk_free_gb": 153.73,
+ "min_memory_gib": 3.0, "min_disk_gib": 8.0, "ok": true}    rc=0
+SAMPLE2 2026-11-09T07:15:17Z
+{"free_gib_strict": 0.23, "reclaimable_gib_with_inactive": 9.73, "disk_free_gb": 153.73,
+ "min_memory_gib": 3.0, "min_disk_gib": 8.0, "ok": true}    rc=0
+```
+
+- 判定：**两项均达标**（reclaimable 9.69 / 9.73 GiB ≥ 3.0；disk 153.73 GB ≥ 8.0）⇒ 允许起栈。
+- 宿主：`Darwin arm64`，`load averages: 2.18 2.00 1.88`（外部负载：OrbStack VM 约 108% CPU/45% 内存、
+  Chrome 辅助进程、WindowServer；本轮不启停它们）。`df`：`/System/Volumes/Data 460Gi 283Gi 154Gi 65%`。
+
+## 2. 端口预检
+
+```
+lsof -nP -iTCP:25000-25083 -sTCP:LISTEN  →  0 条
+```
+
+25000–25083 全部空闲；每条腿另有 `legrun.py` 自己的 `port_listening_before` 记录。
+
+## 3. 二进制与 launcher（5 件）
+
+| 文件 | 实测 sha256 | 冻结/驱动声明 |
+|---|---|---|
+| `bin/peri-platform-cand` | `a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560` | `leglib.SHA_PLATFORM` 同值 ✓ |
+| `bin/peri-loom-cand` | `b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61` | `leglib.SHA_WORKER_CAND` 同值 ✓ |
+| `bin/peri-loom-base` | `1330e3990042eb5d311fc481e841ba42f78c7777758af76bc8a9883edf467987` | `leglib.SHA_WORKER_BASE` 同值 ✓ |
+| `bin/peri-platform-base` | `a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560` | 与 cand 平台同一字节 ✓ |
+| `bin/peri`（CLI，腿不使用） | `22f32d099e0499be177a16ee2ddcc3717039e91862b97339a887a9ea18cd3e26` | 无冻结钉；本轮不用于测量 |
+
+launcher：`/private/tmp/r84-stageA-exec/src/cand/prototypes/v1/platform/dev.py`
+= `10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793`，
+与 `git show e5607b14…:prototypes/v1/platform/dev.py` 的实测 sha **相同**（`leglib.SHA_DEV_PY` 按同一来源现算）。
+
+seed fixture：`docs/performance-review/2026-11-04-r56-cursor-page-pipeline/fixture/seed_fixture.py`
+= `092c2ad78024084cc9364de6b7710276e2fd04a03a552cc61dd1699f86626210`，
+与 `criteria.json identity.fixture.script_sha256` **相同** ✓。
+
+## 4. 驱动清单（`legs/drivers.sha256`，27 项）
+
+逐项重算 `sha256 + lines + bytes`（自写只读脚本，未调用执行者脚本）：
+
+```
+drivers: OK=27 BAD=0 TOTAL=27
+```
+
+其中包含 `legs/LEDGER.jsonl`（0 行 / 0 B / `e3b0c442…`）与 `legs/plan.txt`
+（`d8f35529…` / 86 行 / 3663 B）。
+
+## 5. checker 与 pins
+
+```
+checks/check-pins.json  frozen_files: 19/19 OK
+  criteria / thresholds / second_impl / freeze_json（含 frozen_at_utc 与 epoch/r84-rev9 钉）: 4/4 OK
+checks/check.py --self-test --quiet  →  VERDICT: PASS（T01–T29 全 PASS），rc=0
+```
+
+`checks/thresholds.json` 与 `thresholds.json` 同 sha `bf17e9a5…`（冻结件）。
+
+## 6. 冻结身份（实测，不抄写）
+
+| 文件 | sha256（实测） | freeze.txt 声明 |
+|---|---|---|
+| `criteria.json` | `b0ba48200f155296c2f2b6f87c43e71a50ed6d8e8c4135959b10afc74bf5a4b5` | 同 ✓ |
+| `thresholds.json` | `bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e` | 同 ✓ |
+| `checks/check.py` | `f0887432f3b9a62fe25093980733c7f9ee9876c57751527649f25f9c188b1c95` | 同 ✓ |
+| `checks/second_impl.py` | `7498b7193f5f2fc45c75925e2ddf24be2acdd71040f6b10dfc0bd78ed20fd45f` | 同 ✓ |
+| `protocol.md` | `2b78e239d9ab852ad6f16f279f4edea4a908271d5596d7924c1a1340e75cab20` | 同 ✓ |
+| `freeze.json` | `a6697ad35277d967366540e4a6d657a1e2d1a8d7b4476f26d37d33e712700951` | 同 ✓ |
+| `freeze.txt` | `8fb3275f67456df6eceb6f41ade77eba2577fc066d9d2bf60d916393463bff3e` | （自哈希不入 MANIFEST） |
+| `legs/plan.txt` | `d8f35529361e361b63d503768c1e832042b35a1645d93d856987a9c90acd82b1` | 同 ✓ |
+| `legs/drivers.sha256` | `c8c38dce6fc67fcb18335b5600b0d5061bdb8f987aae8b375a9da019c2a75629` | 同 ✓ |
+
+`MANIFEST.sha256` 校验（**开跑前基线**）：`shasum -a 256 -c MANIFEST.sha256` → **66/66 OK，0 FAILED**。
+
+## 7. 运行目录处置（不删证据）
+
+- 冻结驱动 `leglib.RUNS = /private/tmp/r84-stageA-exec/runs`，`legrun.py` 的 preflight 要求
+  `run_dir_exists == false`（每条腿必须全新 run 目录/全新卷）。
+- 该目录里有 rev8 纪元遗留的 35 个 `perf-<leg>` run 目录 + 1 个 `perf-selfcheck-a`（共 36 个，
+  178,607 个文件，5.6 GB），与本 epoch 的 35 个槽位同名 ⇒ 直接运行会 preflight 失败。
+- 处置：**整体改名保留，不删除、不覆盖**——
+  `/private/tmp/r84-stageA-exec/runs/perf-*` → `/private/tmp/r84-stageA-exec/runs-prior-epoch-r84-rev8/perf-*`
+  （11 个 `g0-*` 目录原地不动）。
+- 完整性：移动前后各做一次「相对路径 + 字节数 + sha256」清单（178,607 行），
+  `cmp` 结果 **逐字节相同**；清单文件 `/private/tmp/r84-preflight-runmanifest{,-after}.txt`
+  （sha256 `c6bfe86c408588231eb2fd52d53f531fd93b77fd653e84659d0e55a13550ecea`）。
+- 说明：rev8 的腿证据本体在 `$D/legs/<leg>/`（未跟踪、字节不变，复验已核 35/35），
+  run 目录是可丢弃的中间运行目录；改名只影响其路径引用。
+
+## 8. 开跑前现场
+
+- `git rev-parse --short HEAD` = `b2c70056`（采样时的 HEAD：披露记录提交；其父 `79015b1a`）。
+  本预检记录本身在此后立即提交（提交 sha 见回传报告），**早于第一条测量腿**。
+- `git status --porcelain | wc -l` = **35**（全部是 rev8 纪元未跟踪腿目录，不含任何 rev9 腿）。
+- `rev9/legs/` 下 0 个腿目录；`rev9/legs/LEDGER.jsonl` 0 字节。
+- 无 `dev.py` / `legrun.py` / `r84_campaign.py` 进程；`peri-r71-diag` 容器未触碰；
+  一个 r81 worker 进程常驻（`127.0.0.1:60126/60128`，不在测量端口段，见 DISCLOSURES R11）。
+
+## 9. 运行方式（与冻结协议一致）
+
+- 逐腿调用冻结驱动：`python3 -B rev9/legs/scripts/r84_campaign.py --first N --last N`
+  （`--first/--last` 是冻结脚本自带参数；每条腿仍由 `legrun.py` 执行、`append_ledger` 追加、
+  `git commit r84-leg:` 提交、`GAP_SECONDS=2.0`）。
+- 逐腿调用的目的只有一个：**VOID 时能在下一条槽位开始前停下**（stageB-fix §12.4；
+  `r84_campaign.py` 自身在 VOID 后仍会前进）。腿序、槽位、端口、样本量、统计口径全部不变。
+- 收尾：`r84_campaign.py --closing`（聚合 + 腿证据入库 + `r84-campaign:` 提交）。

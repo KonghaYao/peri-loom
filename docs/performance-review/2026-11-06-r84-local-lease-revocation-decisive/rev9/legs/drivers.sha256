@@ -1,0 +1,31 @@
+# r84 revision 9 driver + harness manifest
+# every file the campaign actually executes, plus the one-shot construction scripts
+# verify with rev9/scripts/selfcheck.py, or recompute sha256 of each listed path
+#
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  legs/LEDGER.jsonl  lines=0 bytes=0
+d8f35529361e361b63d503768c1e832042b35a1645d93d856987a9c90acd82b1  legs/plan.txt  lines=86 bytes=3663
+f4ff2195c483fa33f23a8b0db146d44d37cc88aae9e72e85e1a0182363e907a1  legs/scripts/aggregate.py  lines=1695 bytes=81715
+07720dff339e47baa31283a37797ba1d4d2a6aeda8cd6826f93669323f954342  legs/scripts/arm_selfcheck.py  lines=99 bytes=4141
+c5e9a4bba3c7aa2d1051286838fd0d13d9d8e043bae0794b33bec8bc53566036  legs/scripts/check_invariants.py  lines=106 bytes=5450
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  legs/scripts/harness/issue28/__init__.py  lines=0 bytes=0
+1e9c06695c6a2af750005caa5f50b7e484e3059f6a8980ddbbc3ef66a0eef121  legs/scripts/harness/issue28/contract.py  lines=197 bytes=6780
+e67f55317b91424b27617a74f870587ad97c89b9f2d1029217550d0c55f63b61  legs/scripts/harness/issue28/fixture.py  lines=224 bytes=8423
+dd9242ac00e0ff3293afa3bfd7d2a8d6701ef6595b9a6c056e7d32f96ba568f1  legs/scripts/harness/issue28/hrana.py  lines=634 bytes=22939
+773d06d1c56a153a4724970f499e1ac4c2ba4c2793b8cc93d3ca4d7ef3c60800  legs/scripts/harness/issue28/report.py  lines=333 bytes=14836
+499ad87f0d6264f8c387209fcc832204274058119604cd6fea0febacaec36676  legs/scripts/harness/issue28/run.py  lines=312 bytes=12337
+025c3ea72081792539dd95b5edd0180cff27f7827576c8b74ea3e73ae83670c4  legs/scripts/harness/issue28/runner.py  lines=956 bytes=41554
+1d18a093c326f477f8443caffba2c757853af387494a4b50ae8064607a2d1ddd  legs/scripts/leglib.py  lines=476 bytes=20338
+35afafb77ff585577bc65acccefd1e6f1d0f447c1ccca3d30fafa328084b3791  legs/scripts/legrun.py  lines=731 bytes=37493
+c28170c5174143e70f1092da7fd20a993642f5f332650a0f1e7003743e0dc578  legs/scripts/plan.py  lines=103 bytes=4823
+4ddfd14910dbb3e61b37361d8bc3137865e75952bb87433de3c0a63d9d4c6a31  legs/scripts/r84_campaign.py  lines=328 bytes=16871
+af2f9f16487dffaff407e2f0aca25d17ddb6ef99a357cee8f1ca6e2919df6e67  legs/scripts/resource_check.py  lines=38 bytes=1210
+e7bfd2911590083a864c5d28ba58fd6a9fa45984014b74af4e215b4b7ec5aa6f  legs/scripts/run_campaign.sh  lines=56 bytes=2339
+b6ec9242c0f07829ce1a0224f8ba2b49d184b5c09e6aff29ad07cbf8457598e3  scripts/build_rev9_delta.py  lines=775 bytes=54045
+94c4dcda3aaf888d4f360e532821c06cb42470b66fdde9014947b9ca53a7f569  scripts/gate0_entry_byte.py  lines=345 bytes=16814
+79308eb7ffee9edc772c92ae1cefbd018cbd8c91f1a3d13848c0a007e24aeca8  scripts/make_rev9_criteria.py  lines=295 bytes=11779
+2e0b5848401a90f99196e106ec253693ed00bb7c9af4a554f0bce13d30a82416  scripts/make_rev9_freeze.py  lines=480 bytes=25838
+0d3adaef120d56ffa6f8e2351ea1aeca5f816b55ad27d4e8122c24d98327d520  scripts/make_rev9_thresholds.py  lines=177 bytes=8610
+bba94ae85394dffe1c369a68a4ccec0a5f01a625e0a86b6480cb181c7bfd6856  scripts/patch_check_1.py  lines=152 bytes=8013
+a7b834d57916a02fd4f0825299c5be3b2fb11b9a1cc9c47edc93e9250b3f0510  scripts/patch_check_2.py  lines=559 bytes=24184
+01b28f2235e3e5297e6065296fe93c979b8b7fa8223d1e0347f6dadd73af3445  scripts/patch_check_3.py  lines=365 bytes=17895
+bfdf6309cf526d51bb2eaaef5d420acdfcb8a717d9679a1b1681f8ea3fb45179  scripts/selfcheck.py  lines=251 bytes=12036

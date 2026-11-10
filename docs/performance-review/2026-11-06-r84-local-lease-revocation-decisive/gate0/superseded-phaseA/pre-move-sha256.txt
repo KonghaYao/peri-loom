@@ -1,0 +1,32 @@
+# phase A 的 sha256 清单（在 mv 之前采集：路径仍是 gate0/raw/* 与 gate0/{gate0-results.json,summary.md}）
+# 采集时间：2026-11-09T03:38Z（迁移前）
+# 采集命令：find gate0/raw -type f | sort | xargs shasum -a 256; shasum -a 256 gate0/gate0-results.json gate0/summary.md
+929d2ad9cdb50203c0656c06d3447c370bf4f15d71b9fb36b630708b860c95c7  gate0/raw/g0-1-g0-2-g0-6f-g0-8-s1-eval.json
+bf1f32b284b90aca0ffe6f966bf60a44c7e69c595f0af1d5dab65106356cd9a5  gate0/raw/g0-1-s1-arm-f.json
+979d291bb7a6e8ba56074af940a436180df21c35d8266c7745e2e8b6ce664703  gate0/raw/g0-1-trace-full.log
+a02a3dbd05540b3bca7d8832cfbd47219d0f04834da391c6ce3d27988bc78a70  gate0/raw/g0-1-trace.log
+6ff7ed79afeb3be3d3b7f3c368d37d5b8899bc475e14166ec52c102a99d2a230  gate0/raw/g0-2-diff.txt
+55fcc29e4dd71ff516fe5101266de7c4654985e3d83f0418b2350867a4c375b2  gate0/raw/g0-3-polls.json
+29b622d5130834c5051daf7a454701312e65ca317ba3a8ca1730c5bb757cb380  gate0/raw/g0-3-samples.jsonl
+5742a3e4dc8aa1bbfa274ee239a339e1a46b28cd49dbf10d8b72b3cd43e1521a  gate0/raw/g0-4-eval.json
+93dfddcf849b3b6840b9bd2bb1a6314c99a3833131e5daf10ea35300cd9f2e5b  gate0/raw/g0-4-raw.json
+071d62e53f654e18f582c4aa1ab22c7ab1cf7996c8b8b42c22236376224f5c6e  gate0/raw/g0-4-rust-harness.log
+69add054c9eb3d000ba68caaa00dc192db6ebfff958cc68d9ccfeea412016bc1  gate0/raw/g0-5-arms-A.json
+56c54a30a2d22a938886edd5a3704e69f568504fd3633704e868413abc4e0614  gate0/raw/g0-5-arms-all.json
+c1e78017af098ca36b14559df06e2b5d5cb53b5c9d1a0161879db892ff6c3f81  gate0/raw/g0-5-arms-B0.json
+698b2861b0a15d6dcad77c84173cbed88b0882e460f0fdb608522670e0a8eb23  gate0/raw/g0-5-arms-C0.json
+56c54a30a2d22a938886edd5a3704e69f568504fd3633704e868413abc4e0614  gate0/raw/g0-5-arms.json
+46a4fa329e0327c94a6f7cce6526334e4c3e805fb02b1b8b3799c6b2bcae65ef  gate0/raw/g0-5-binaries.json
+7241986757fc3278bf5e892394b9527bb7de0e14e2976856bc3d13e5b3e33625  gate0/raw/g0-5-binaries.txt
+f25306819db9d7e151ef01b85a4c1f1e252990a74e0eeb9057fd059bfa377f08  gate0/raw/g0-5-eval-final.json
+9b0f91a00f6a4abd42284994bfc185cb4c7bb23fe19f2905cd673bbd23adaf8b  gate0/raw/g0-6-dir-inventory.json
+eb61244ad17fdbade71e8709b91693ff6acfa2610af469141a860c0b3a64c2c8  gate0/raw/g0-6-eval.json
+709b26773bd6022eae3f9e56b9452bb922c9c9777d945697c3f13564074a685b  gate0/raw/g0-6-s6-arm-c.json
+9a8351c5f65044a9fe95d84ca51dc72763ea3faf00597f2004c70a40bcfeaa9f  gate0/raw/g0-7-injection.json
+aec4f13ab262b22b3349f1d809b184c61ba74a4423c8744bd9a24d532e70116c  gate0/raw/g0-7-post-injection.json
+328ec7ab573e23352006d1e79008d714de2c06be8a4cc7aba10c9de12bf167ba  gate0/raw/g0-8-static.txt
+ef5195cb647a554e97b9d66aedbe8a58c74f8c048446e44ac77b9aaf6b8df4c8  gate0/raw/g0-x1-eval.json
+8c8ea4d77718f1c4ea8463834a797175bd90f2f54ca02b0fccb91bad399c9457  gate0/raw/g0-x1-run1.json
+8466cd24e9950397e23fced19e3a8ab1bbe31fdb4fe36a52911a2d8b38df7d82  gate0/raw/g0-x1-run2.json
+5626d27e5cc102696128cc756c5a55daa5935e89974e0c11103fefcf94006d1c  gate0/gate0-results.json
+5073d4379ea2c8a855222e604a76b0b45266c61a196c93ad6364ae32d2de7d35  gate0/summary.md

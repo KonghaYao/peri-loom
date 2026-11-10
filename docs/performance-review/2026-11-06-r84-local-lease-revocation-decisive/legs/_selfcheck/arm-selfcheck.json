@@ -1,0 +1,141 @@
+{
+  "kind": "arm-selfcheck",
+  "measurement_leg": false,
+  "arm": "A",
+  "requests": 20,
+  "port": 24699,
+  "run_dir": "/private/tmp/r84-stageA-exec/runs/perf-selfcheck-a",
+  "env": {
+    "PERI_HRANA_EXPERIMENTAL": "1",
+    "PERI_SESSION_VALIDATION_LOCAL": "0",
+    "PERI_LEASE_REVALIDATE_INTERVAL_MS": "0",
+    "PERI_DIAG_SLOW": "1",
+    "PERI_DIAG_DIR": "/private/tmp/r84-stageA-exec/perf/diag-selfcheck",
+    "PERI_DIAG_RPC_LINK": "1"
+  },
+  "started_utc": "2026-11-09T05:12:44Z",
+  "worker_environ": {
+    "worker-a": {
+      "PERI_SESSION_VALIDATION_LOCAL": "0",
+      "PERI_LEASE_REVALIDATE_INTERVAL_MS": "0"
+    },
+    "worker-b": {
+      "PERI_SESSION_VALIDATION_LOCAL": "0",
+      "PERI_LEASE_REVALIDATE_INTERVAL_MS": "0"
+    }
+  },
+  "seed": {
+    "exit_code": 0,
+    "stdout_tail": [
+      "verify threads=201 messages=8625 chars=20177069 focus=8625"
+    ],
+    "stderr_tail": [
+      "inserted 8620/8625 messages",
+      "inserted 8625/8625 messages"
+    ]
+  },
+  "requests_ok": 20,
+  "statuses": [
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    },
+    {
+      "status": 200,
+      "error": null
+    }
+  ],
+  "sink_commands": {
+    "validate_session": 20,
+    "get": 1
+  },
+  "validate_session_per_request": 1.0,
+  "sink_events": 21,
+  "within_ten_percent": true,
+  "pass": true,
+  "stop": {
+    "stopped": true,
+    "exit_code": 0,
+    "signal": "SIGTERM"
+  },
+  "launcher_stop": {
+    "outcome": "clean",
+    "reason": "terminal_proof_written",
+    "unresolved_operations": false,
+    "terminal_proof_written": null,
+    "hmac_verified": true
+  },
+  "end_utc": "2026-11-09T05:13:00Z"
+}

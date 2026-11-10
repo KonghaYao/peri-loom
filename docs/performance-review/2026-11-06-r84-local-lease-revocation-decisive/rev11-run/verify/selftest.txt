@@ -1,0 +1,39 @@
+-- self-test --
+PASS       T1       tm10 n=240 drops floor(0.10*240)=24 per end, averages the middle 192; 24 extreme tails on each side have no effect (119.500000 == 119.500000, order-independent)
+PASS       T2       linear interpolation on 1..10: p95=9.5500 p50=5.5000 p0=1.0 p100=10.0
+PASS       T2b      legacy nearest-rank reading p95=10.0 differs from the r84 linear p95=9.5500 (two distinct implementations, only one legal for r84)
+PASS       T3       NP-TAIL band: 1.20->PASS, 1.20+eps->NP-TAIL, 1.50 p=.001->NP-TAIL, 1.50+eps p=.001->FAIL, 1.50+eps p=.5->NP-TAIL, 9.0 p=0->FAIL
+PASS       T4       three states: clean=PASS fail-cond=FAIL ci-over=NOT_PROVEN(['NP-EFFICACY'])
+PASS       T5       NOT_PROVEN never merges; FAIL survives a missing report (FAIL) and NOT_PROVEN text says 一律不得合入
+PASS       T6       rerun cap: exhausted -> NOT_PROVEN(['NP-VOID']); budget left -> PENDING_RERUN
+PASS       T7       A03: true tree True, threshold-mutated tree False (thresholds are compared against the frozen literal, never recomputed from the tree under test)
+PASS       T8       path grammar: seq == indep on replace/add; out-of-range path raises; paths_with -> ['c.e']
+PASS       T9       Fisher one-sided [[3,1],[1,3]] p=0.242857142857 (reference 16/70 + 1/70)
+PASS       T10      bootstrap seed 20261108 reproducible ([0.8333, 1.7500]); different seed differs; only 3 leg pairings exist for 2 legs
+PASS       T11      record classification: 200 ok, 502 fail, concurrency_metrics excluded
+PASS       T12      leg plan: B1=16 (4 legs/arm/round x 2 arms x 2 rounds) from an 8-element legs_order; SOAK=0; total=84
+PASS       T13      slow rate 0/0 => 1.0 (0/0 slow requests on both arms => ratio defined as 1.0 (no tail worsening)); C=0 & F>0 => inf; zero-slow round verdict PASS; empty arm raises instead of guessing
+PASS       T14      rule_f1_l1: tm10=1.05 & ciUp=1.05 => PASS; ciUp=5.25 => NOT_PROVEN(NP-EFFICACY); tm10=1.12 => FAIL
+PASS       T14b     rule_b1 halves: clean=PASS, p50 ciUp 1.25=NOT_PROVEN, tm10 ciUp 1.25=NOT_PROVEN, tail +5pp p=.5=NOT_PROVEN
+PASS       T15      write_w1: platform 1.00/total 1.00 => PASS; platform 1.00/total 2.00 => FAIL; platform ciUp 1.35 => NOT_PROVEN
+PASS       T16      Gate 0-X1 numeric: good runs => not limited; slow_rate 0.40 => limited (Gate 0-X1 NP-INSTRUMENT: run2 slow_rate 0.4000 > 0.35); block_gap 6.0s => limited (Gate 0-X1 NP-INSTRUMENT: block_gap_seconds 6.000 > 5.0; run2)
+PASS       T17      threshold liveness: 38 thresholds each flip a fixed decision (0 no-flip), 2 exempt
+PASS       T18      unimplemented registry: 7 entries, each with item/reason/needs and a unique id
+PASS       T19      G2.12 per-(scenario,round,arm) counts: clean fixture has 0 violations; moving one L1 C leg to arm A produces 2 (['L1.list-20|json-pipeline r1 arm C: 1 legs != 2'])
+PASS       T20      frozen_files pin: 37 copies match; appending one byte to EPOCH-TERMINATION-rev10.md is caught (EPOCH-TERMINATION-rev10.md: b3ae9c2f352bd42d/109)
+PASS       T21      G6 git half on a real repo: G6.8=PASS, G6.9=PASS, G6.10=PASS, G6.11=PASS, G6.12=PASS, G6.13=PASS | window injection => G6.10 FAIL
+PASS       T22      gate mapping: PASS + G NOT_PROVEN -> NOT_PROVEN(NP-INSTRUMENT) [not NP-VOID]; PASS + G FAIL -> NOT_PROVEN(NP-VOID); perf NOT_PROVEN + G NOT_PROVEN -> NOT_PROVEN(NP-INSTRUMENT); perf FAIL stays FAIL
+PASS       T23      G5 FAIL folds into the label: G5.1 -> FAIL, G5.1+G5.3 -> FAIL, merge_allowed=False (was VERDICT: PASS + MERGE_ALLOWED: true + exit 1)
+PASS       T24      G3 FAIL -> NOT_PROVEN(NP-EFFICACY); with a G1 FAIL the NP-VOID arm wins (NP-VOID); a G6 NOT_PROVEN cannot weaken it (NP-EFFICACY); a missing declaration is NP-INSTRUMENT (NP-INSTRUMENT, not a failure)
+PASS       T25      G8 FAIL -> NOT_PROVEN(NP-REPORTING); G8 + G3 FAIL -> NOT_PROVEN(NP-EFFICACY) (v7b precedence: EFFICACY before REPORTING)
+PASS       T26      G4 FAIL raises CheckerError instead of producing a label: G4 decision-procedure check failed (G4.3): r84-criteria-delta.md 10 maps G4 to a checker error, 
+PASS       T27      A-series (appendix-C assertion) FAIL -> NOT_PROVEN(NP-VOID); V4 combination G5 FAIL + G1 FAIL -> FAIL regardless of order (FAIL)
+PASS       T28      hard FAIL dominates: perf FAIL + G3 FAIL -> FAIL; perf NOT_PROVEN + G5 FAIL -> FAIL
+PASS       T29      merge_permitted() is the single source: true only for (PASS, []); all 17 non-PASS combinations above are false
+PASS       T30      G1.12: legal append PASS; half line FAIL; untouched prefix PASS; rewritten prefix FAIL
+PASS       T31      G1.0: dry-run override PASS; override without the frame marker FAIL; the package freeze claiming dryrun FAIL
+PASS       T32      G6.16: faithful stamps PASS; forged criteria_sha256 FAIL
+PASS       T33      G6.17: legal history PASS; rewritten line FAIL; a commit that no longer grows by exactly one line FAIL
+PASS       T34      G5.9: extension invariant present for ['X1L.ladder|json-pipeline', 'X1S.c8-sustained|json-pipeline']; intact X1 sample PASS; error entry FAIL (no NP-PLATFORM exemption)
+PASS       T35      G5.7 cursor premise: intact cursor sample clean; dropped step / invented duration span / zero rows each report 1/1/1 problem(s)
+VERDICT: PASS

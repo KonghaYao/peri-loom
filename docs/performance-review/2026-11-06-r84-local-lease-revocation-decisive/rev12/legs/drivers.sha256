@@ -1,0 +1,29 @@
+# r84 revision 12 driver + harness manifest
+# every file the campaign actually executes, plus the one-shot scripts
+# verify with rev12/scripts/selfcheck.py, or recompute sha256 of each listed path
+# legs/LEDGER.jsonl is append-only evidence, not a driver; see check-pins.json
+# append_only_files
+# arm_selfcheck.py was removed in revision 12 (design §1.N7: it imports a module the
+# package does not ship, references a rule revision 11 does not contain, and no gate reads it)
+
+d8f35529361e361b63d503768c1e832042b35a1645d93d856987a9c90acd82b1  plan.txt  lines=86 bytes=3663
+4b80f37b10f2bf89f6c635743a53c1b01e9b330851cf722f606ae7b161195c5b  scripts/aggregate.py  lines=1846 bytes=89968
+c5e9a4bba3c7aa2d1051286838fd0d13d9d8e043bae0794b33bec8bc53566036  scripts/check_invariants.py  lines=106 bytes=5450
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  scripts/harness/issue28/__init__.py  lines=0 bytes=0
+1e9c06695c6a2af750005caa5f50b7e484e3059f6a8980ddbbc3ef66a0eef121  scripts/harness/issue28/contract.py  lines=197 bytes=6780
+e67f55317b91424b27617a74f870587ad97c89b9f2d1029217550d0c55f63b61  scripts/harness/issue28/fixture.py  lines=224 bytes=8423
+38a87200f1cbf4bd7732696a70f8c0ceff75516fa0cf703f247f6677c4f4cc2d  scripts/harness/issue28/hrana.py  lines=1141 bytes=43755
+773d06d1c56a153a4724970f499e1ac4c2ba4c2793b8cc93d3ca4d7ef3c60800  scripts/harness/issue28/report.py  lines=333 bytes=14836
+499ad87f0d6264f8c387209fcc832204274058119604cd6fea0febacaec36676  scripts/harness/issue28/run.py  lines=312 bytes=12337
+20ae53c53e3c2ec599ae0e7e4fb22438c7284e6996b40091c08cd97ad080c5dc  scripts/harness/issue28/runner.py  lines=891 bytes=41741
+36a8d679004ec1192c2439b07c88813a44e3025e7245ca511405dc155619532f  scripts/leglib.py  lines=565 bytes=24455
+71e843910f0c86a5c51b7b7247a8603b89b6b1b097724f9341c9e90e3f555015  scripts/legrun.py  lines=807 bytes=42153
+d02bd65580d0bc76e804ae53272ba2383a9aec72d82b1224a660ec8a3f51708f  scripts/plan.py  lines=103 bytes=4824
+889871a7b7cd6bc0d062762affe42eac5dacd664c6f0ada00afaa2e63673edde  scripts/r84_campaign.py  lines=489 bytes=25919
+af2f9f16487dffaff407e2f0aca25d17ddb6ef99a357cee8f1ca6e2919df6e67  scripts/resource_check.py  lines=38 bytes=1210
+e7bfd2911590083a864c5d28ba58fd6a9fa45984014b74af4e215b4b7ec5aa6f  scripts/run_campaign.sh  lines=56 bytes=2339
+892d148f31f2830721cf407363bb8aa7c64b6536bbd4c9d916e3a6f52c5136e0  scripts/aggregate_selfcheck.py  lines=250 bytes=11604
+5cc1d3c7d230a48bf1bf5c7be7bd6aedb9452cbc6ac591cdb7cb1dc824980c1b  scripts/gate0_b1.py  lines=130 bytes=6484
+9c1200f9fca0404aea58f8e008c6e63d456ba5d24a1e131c2ff370b72e9d5481  scripts/gate0_x1.py  lines=140 bytes=7098
+d728cab5bb40861da24197660d635a1810ca39ceab03d5aea137802d92165f2f  scripts/tests/test_producer.py  lines=245 bytes=11446
+6dab0ed207cd944578761889a32759c0dab91f5e05071d4f5af6724156d29b41  scripts/tests/fixtures/real-leg-schema.json  lines=88 bytes=2172

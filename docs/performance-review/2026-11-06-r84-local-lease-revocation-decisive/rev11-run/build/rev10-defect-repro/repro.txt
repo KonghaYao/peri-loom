@@ -1,0 +1,9 @@
+$ grep -n freeze_tag_object freeze.txt
+34:freeze_tag_object=absent（rule_3c 允许；content/package 双提交见 H-decisions H-2）
+$ python3 -B -c check._freeze_txt_fields
+'absent（rule_3c'
+$ python3 -B -c leglib.frozen_identity
+'absent（rule_3c'
+$ git cat-file -t
+fatal: Not a valid object name absent（rule_3c
+exit=128

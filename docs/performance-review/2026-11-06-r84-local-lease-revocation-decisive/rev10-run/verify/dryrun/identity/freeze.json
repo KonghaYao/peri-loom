@@ -1,0 +1,87 @@
+{
+  "schema_version": "r84-freeze-v2-dryrun",
+  "identity_frame": "dryrun",
+  "dryrun": true,
+  "epoch": "r84-rev10",
+  "criteria_version": "r84-v10",
+  "revision": 10,
+  "frozen_at_utc": "2026-11-09T08:37:58Z",
+  "freeze_commit": "5898cbbe4d64c0c905c04a705132e427d37031bf",
+  "package_commit": "5898cbbe4d64c0c905c04a705132e427d37031bf",
+  "frozen_before_any_leg_of_epoch": true,
+  "frozen_before_any_r84_leg": false,
+  "measurement_legs_at_freeze": 0,
+  "measurement_legs_at_freeze_prior_epochs": 47,
+  "prior_epoch_archives": [
+    {
+      "epoch": "r84-rev8",
+      "legs": 35,
+      "manifest": "legs/_prior-epoch-r84-rev8/MANIFEST.sha256",
+      "manifest_sha256": "f3d35c58af0ca962898bf0edcce98460c1e452cb406abdf236a2e72aec06ecdb"
+    },
+    {
+      "epoch": "r84-rev9",
+      "legs": 12,
+      "incomplete_legs": 1,
+      "manifest": "legs/_prior-epoch-r84-rev9/MANIFEST.sha256",
+      "manifest_sha256": "a94e580f556f154e0f90c4bb50545099c6e64cbde7839544495de4679d7e6475"
+    }
+  ],
+  "thresholds_lineage": {
+    "path": "checks/thresholds.json",
+    "sha256": "bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e",
+    "lines": 726,
+    "bytes": 26162,
+    "recorded_criteria_identity": {
+      "sha256": "b0ba48200f155296c2f2b6f87c43e71a50ed6d8e8c4135959b10afc74bf5a4b5",
+      "lines": 7264,
+      "bytes": 424457
+    },
+    "superseded_criteria_identities": [
+      {
+        "sha256": "b0ba48200f155296c2f2b6f87c43e71a50ed6d8e8c4135959b10afc74bf5a4b5",
+        "lines": 7264,
+        "bytes": 424457,
+        "label": "r84-v9"
+      },
+      {
+        "sha256": "a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56",
+        "lines": 6841,
+        "bytes": 397692,
+        "label": "r84-v8"
+      },
+      {
+        "sha256": "424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df",
+        "lines": 6841,
+        "bytes": 397691,
+        "label": "r84-v6/v7"
+      }
+    ]
+  },
+  "inputs": {
+    "r83_criteria": {
+      "path": "/private/tmp/r83-construction/wt/docs/performance-review/2026-11-08-r83-local-lease-revocation-decisive/criteria.json",
+      "sha256": "9e88918e137409861d82f34b76c44ce69abea7cec37741b813ff080fb5806af3",
+      "lines": 6319,
+      "bytes": 356075
+    }
+  },
+  "merged_criteria": {
+    "sha256": "f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff",
+    "lines": 7357,
+    "bytes": 432839
+  },
+  "identity": {
+    "pins": {
+      "path": "checks/check-pins.json",
+      "sha256": "297bfa95dbeec6b450728e7b221942cd0bce51b7d5377285ce8884af9381a12a",
+      "lines": 399,
+      "bytes": 13011
+    },
+    "manifest": {
+      "path": "MANIFEST.sha256",
+      "sha256": "8752681a182c17242690318fcf14ac42d3fb4b2cb17110c8123d00fe90f4e75d"
+    }
+  },
+  "note": "throw-away identity for the pre-freeze dry run (G1.0 identity_frame=dryrun)"
+}

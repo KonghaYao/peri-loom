@@ -1,0 +1,726 @@
+{
+  "schema": "r84-thresholds-pin-v1",
+  "purpose": "Static, pre-written threshold pin — NEVER derived from the merged criteria.json at run time. Deriving it there would make A03 degenerate into `x == x` (criteria tampering and threshold tampering would then occur together and A03 could not detect either). Values were extracted once from the frozen literal tables and are checked four ways at run time: (a) this file's own sha256 == check-pins.json; (b) the literal text on the recorded criteria.json line == `criteria_line_text` and its parsed value == `value` (byte-level line check, so a moved/changed line is caught); (c) criteria.json whole-file sha256/lines/bytes == check-pins.json; (d) value equality against the appendix-C literal `thresholds` block of r84-criteria-delta.md (the only legal THRESHOLDS_JSON source per the frozen assertion_eval_contract).",
+  "criteria_identity": {
+    "path": "criteria.json",
+    "sha256": "b0ba48200f155296c2f2b6f87c43e71a50ed6d8e8c4135959b10afc74bf5a4b5",
+    "lines": 7264,
+    "bytes": 424457,
+    "revision": 9,
+    "prev_revision": {
+      "sha256": "a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56",
+      "lines": 6841,
+      "bytes": 397692
+    }
+  },
+  "thresholds": {
+    "x1_throughput_floor": 0.9,
+    "x1_ci_lower": 0.8,
+    "x1_p95_ceiling": 1.1,
+    "x1_p95_ci_upper": 1.35,
+    "x1_p95_hard_fail": 1.3,
+    "x1_p50_ceiling": 1.1,
+    "x1_p50_ci_upper": 1.2,
+    "x1_slow_rate_ratio": 1.2,
+    "x1_slow_rate_fail": 1.5,
+    "x1_slow_rate_alpha": 0.01,
+    "soak_decay_floor": 0.9,
+    "soak_fc_floor": 0.9,
+    "b1_tm10_ceiling": 1.1,
+    "b1_ci_upper": 1.2,
+    "b1_p50_ceiling": 1.1,
+    "b1_p50_ci_upper": 1.2,
+    "b1_p75_ceiling": 1.1,
+    "b1_p50_hard_fail": 1.3,
+    "b1_tail_delta_pp": 5.0,
+    "b1_tail_alpha": 0.05,
+    "b1_tail_absolute_ms": 4.0,
+    "gate0_repeat": 0.1,
+    "gate0_stall": 0.35,
+    "gate0_idle_gap_max_seconds": 5.0,
+    "x1s_clients": 8,
+    "x1s_timed_requests_per_leg": 3200,
+    "x1s_timed_blocks_per_leg": 16,
+    "x1s_records_per_leg": 4000,
+    "x1s_legs_per_arm_per_round": 4,
+    "b1_samples_per_leg": 60,
+    "b1_legs_per_arm_per_round": 4,
+    "f1_l1_tm_ratio": 1.1,
+    "f1_l1_ci_upper": 1.2,
+    "h1_tm_ratio": 1.1,
+    "h1_ci_upper": 1.25,
+    "w1_platform_ratio": 1.1,
+    "w1_platform_ci_upper": 1.3,
+    "w1_total_ratio": 1.15,
+    "retention_floor": 0.9,
+    "retention_band": 0.1
+  },
+  "entries": [
+    {
+      "name": "x1_throughput_floor",
+      "value": 0.9,
+      "criteria_line": 2422,
+      "criteria_line_text": "      \"x1_throughput_floor\": 0.9,",
+      "freeze_md_line": 290,
+      "freeze_md_literal": "0.9",
+      "source": "FREEZE.md:290 (§5.1 row 1)"
+    },
+    {
+      "name": "x1_ci_lower",
+      "value": 0.8,
+      "criteria_line": 2423,
+      "criteria_line_text": "      \"x1_ci_lower\": 0.8,",
+      "freeze_md_line": 291,
+      "freeze_md_literal": "0.8",
+      "source": "FREEZE.md:291 (§5.1 row 2)"
+    },
+    {
+      "name": "x1_p95_ceiling",
+      "value": 1.1,
+      "criteria_line": 2424,
+      "criteria_line_text": "      \"x1_p95_ceiling\": 1.1,",
+      "freeze_md_line": 292,
+      "freeze_md_literal": "1.1",
+      "source": "FREEZE.md:292 (§5.1 row 3)"
+    },
+    {
+      "name": "x1_p95_ci_upper",
+      "value": 1.35,
+      "criteria_line": 2425,
+      "criteria_line_text": "      \"x1_p95_ci_upper\": 1.35,",
+      "freeze_md_line": 293,
+      "freeze_md_literal": "1.35",
+      "source": "FREEZE.md:293 (§5.1 row 4)"
+    },
+    {
+      "name": "x1_p95_hard_fail",
+      "value": 1.3,
+      "criteria_line": 2426,
+      "criteria_line_text": "      \"x1_p95_hard_fail\": 1.3,",
+      "freeze_md_line": 294,
+      "freeze_md_literal": "1.3",
+      "source": "FREEZE.md:294 (§5.1 row 5)"
+    },
+    {
+      "name": "x1_p50_ceiling",
+      "value": 1.1,
+      "criteria_line": 2427,
+      "criteria_line_text": "      \"x1_p50_ceiling\": 1.1,",
+      "freeze_md_line": 295,
+      "freeze_md_literal": "1.1",
+      "source": "FREEZE.md:295 (§5.1 row 6)"
+    },
+    {
+      "name": "x1_p50_ci_upper",
+      "value": 1.2,
+      "criteria_line": 2428,
+      "criteria_line_text": "      \"x1_p50_ci_upper\": 1.2,",
+      "freeze_md_line": 296,
+      "freeze_md_literal": "1.2",
+      "source": "FREEZE.md:296 (§5.1 row 7)"
+    },
+    {
+      "name": "x1_slow_rate_ratio",
+      "value": 1.2,
+      "criteria_line": 2429,
+      "criteria_line_text": "      \"x1_slow_rate_ratio\": 1.2,",
+      "freeze_md_line": 297,
+      "freeze_md_literal": "1.2",
+      "source": "FREEZE.md:297 (§5.1 row 8)"
+    },
+    {
+      "name": "x1_slow_rate_fail",
+      "value": 1.5,
+      "criteria_line": 2430,
+      "criteria_line_text": "      \"x1_slow_rate_fail\": 1.5,",
+      "freeze_md_line": 298,
+      "freeze_md_literal": "1.5",
+      "source": "FREEZE.md:298 (§5.1 row 9)"
+    },
+    {
+      "name": "x1_slow_rate_alpha",
+      "value": 0.01,
+      "criteria_line": 2431,
+      "criteria_line_text": "      \"x1_slow_rate_alpha\": 0.01,",
+      "freeze_md_line": 299,
+      "freeze_md_literal": "0.01",
+      "source": "FREEZE.md:299 (§5.1 row 10)"
+    },
+    {
+      "name": "soak_decay_floor",
+      "value": 0.9,
+      "criteria_line": 2432,
+      "criteria_line_text": "      \"soak_decay_floor\": 0.9,",
+      "freeze_md_line": 300,
+      "freeze_md_literal": "0.9",
+      "source": "FREEZE.md:300 (§5.1 row 11)"
+    },
+    {
+      "name": "soak_fc_floor",
+      "value": 0.9,
+      "criteria_line": 2433,
+      "criteria_line_text": "      \"soak_fc_floor\": 0.9,",
+      "freeze_md_line": 301,
+      "freeze_md_literal": "0.9",
+      "source": "FREEZE.md:301 (§5.1 row 12)"
+    },
+    {
+      "name": "b1_tm10_ceiling",
+      "value": 1.1,
+      "criteria_line": 2434,
+      "criteria_line_text": "      \"b1_tm10_ceiling\": 1.1,",
+      "freeze_md_line": 302,
+      "freeze_md_literal": "1.1",
+      "source": "FREEZE.md:302 (§5.1 row 13)"
+    },
+    {
+      "name": "b1_ci_upper",
+      "value": 1.2,
+      "criteria_line": 2435,
+      "criteria_line_text": "      \"b1_ci_upper\": 1.2,",
+      "freeze_md_line": 303,
+      "freeze_md_literal": "1.2",
+      "source": "FREEZE.md:303 (§5.1 row 14)"
+    },
+    {
+      "name": "b1_p50_ceiling",
+      "value": 1.1,
+      "criteria_line": 2436,
+      "criteria_line_text": "      \"b1_p50_ceiling\": 1.1,",
+      "freeze_md_line": 304,
+      "freeze_md_literal": "1.1",
+      "source": "FREEZE.md:304 (§5.1 row 15)"
+    },
+    {
+      "name": "b1_p50_ci_upper",
+      "value": 1.2,
+      "criteria_line": 2437,
+      "criteria_line_text": "      \"b1_p50_ci_upper\": 1.2,",
+      "freeze_md_line": 305,
+      "freeze_md_literal": "1.2",
+      "source": "FREEZE.md:305 (§5.1 row 16)"
+    },
+    {
+      "name": "b1_p75_ceiling",
+      "value": 1.1,
+      "criteria_line": 2438,
+      "criteria_line_text": "      \"b1_p75_ceiling\": 1.1,",
+      "freeze_md_line": 306,
+      "freeze_md_literal": "1.1",
+      "source": "FREEZE.md:306 (§5.1 row 17)"
+    },
+    {
+      "name": "b1_p50_hard_fail",
+      "value": 1.3,
+      "criteria_line": 2439,
+      "criteria_line_text": "      \"b1_p50_hard_fail\": 1.3,",
+      "freeze_md_line": 307,
+      "freeze_md_literal": "1.3",
+      "source": "FREEZE.md:307 (§5.1 row 18)"
+    },
+    {
+      "name": "b1_tail_delta_pp",
+      "value": 5.0,
+      "criteria_line": 2440,
+      "criteria_line_text": "      \"b1_tail_delta_pp\": 5.0,",
+      "freeze_md_line": 308,
+      "freeze_md_literal": "5.0",
+      "source": "FREEZE.md:308 (§5.1 row 19)"
+    },
+    {
+      "name": "b1_tail_alpha",
+      "value": 0.05,
+      "criteria_line": 2441,
+      "criteria_line_text": "      \"b1_tail_alpha\": 0.05,",
+      "freeze_md_line": 309,
+      "freeze_md_literal": "0.05",
+      "source": "FREEZE.md:309 (§5.1 row 20)"
+    },
+    {
+      "name": "b1_tail_absolute_ms",
+      "value": 4.0,
+      "criteria_line": 2442,
+      "criteria_line_text": "      \"b1_tail_absolute_ms\": 4.0,",
+      "freeze_md_line": 310,
+      "freeze_md_literal": "4.0",
+      "source": "FREEZE.md:310 (§5.1 row 21)"
+    },
+    {
+      "name": "gate0_repeat",
+      "value": 0.1,
+      "criteria_line": 2443,
+      "criteria_line_text": "      \"gate0_repeat\": 0.1,",
+      "freeze_md_line": 311,
+      "freeze_md_literal": "0.1",
+      "source": "FREEZE.md:311 (§5.1 row 22)"
+    },
+    {
+      "name": "gate0_stall",
+      "value": 0.35,
+      "criteria_line": 2444,
+      "criteria_line_text": "      \"gate0_stall\": 0.35,",
+      "freeze_md_line": 312,
+      "freeze_md_literal": "0.35",
+      "source": "FREEZE.md:312 (§5.1 row 23)"
+    },
+    {
+      "name": "gate0_idle_gap_max_seconds",
+      "value": 5.0,
+      "criteria_line": 2445,
+      "criteria_line_text": "      \"gate0_idle_gap_max_seconds\": 5.0,",
+      "freeze_md_line": 313,
+      "freeze_md_literal": "5.0",
+      "source": "FREEZE.md:313 (§5.1 row 24)"
+    },
+    {
+      "name": "x1s_clients",
+      "value": 8,
+      "criteria_line": 2446,
+      "criteria_line_text": "      \"x1s_clients\": 8,",
+      "freeze_md_line": 314,
+      "freeze_md_literal": "8",
+      "source": "FREEZE.md:314 (§5.1 row 25)"
+    },
+    {
+      "name": "x1s_timed_requests_per_leg",
+      "value": 3200,
+      "criteria_line": 2447,
+      "criteria_line_text": "      \"x1s_timed_requests_per_leg\": 3200,",
+      "freeze_md_line": 315,
+      "freeze_md_literal": "3200",
+      "source": "FREEZE.md:315 (§5.1 row 26)"
+    },
+    {
+      "name": "x1s_timed_blocks_per_leg",
+      "value": 16,
+      "criteria_line": 2448,
+      "criteria_line_text": "      \"x1s_timed_blocks_per_leg\": 16,",
+      "freeze_md_line": 316,
+      "freeze_md_literal": "16",
+      "source": "FREEZE.md:316 (§5.1 row 27)"
+    },
+    {
+      "name": "x1s_records_per_leg",
+      "value": 4000,
+      "criteria_line": 2449,
+      "criteria_line_text": "      \"x1s_records_per_leg\": 4000,",
+      "freeze_md_line": 317,
+      "freeze_md_literal": "4000",
+      "source": "FREEZE.md:317 (§5.1 row 28)"
+    },
+    {
+      "name": "x1s_legs_per_arm_per_round",
+      "value": 4,
+      "criteria_line": 2450,
+      "criteria_line_text": "      \"x1s_legs_per_arm_per_round\": 4,",
+      "freeze_md_line": 318,
+      "freeze_md_literal": "4",
+      "source": "FREEZE.md:318 (§5.1 row 29)"
+    },
+    {
+      "name": "b1_samples_per_leg",
+      "value": 60,
+      "criteria_line": 2451,
+      "criteria_line_text": "      \"b1_samples_per_leg\": 60,",
+      "freeze_md_line": 319,
+      "freeze_md_literal": "60",
+      "source": "FREEZE.md:319 (§5.1 row 30); FO-rulings.md §6.1 row `B1 timed 样本/腿`"
+    },
+    {
+      "name": "b1_legs_per_arm_per_round",
+      "value": 4,
+      "criteria_line": 2452,
+      "criteria_line_text": "      \"b1_legs_per_arm_per_round\": 4,",
+      "freeze_md_line": 320,
+      "freeze_md_literal": "4",
+      "source": "FREEZE.md:320 (§5.1 row 31); FO-rulings.md §6.1 row `B1 腿数/臂/轮`"
+    },
+    {
+      "name": "f1_l1_tm_ratio",
+      "value": 1.1,
+      "criteria_line": 2453,
+      "criteria_line_text": "      \"f1_l1_tm_ratio\": 1.1,",
+      "freeze_md_line": 321,
+      "freeze_md_literal": "1.1",
+      "source": "FREEZE.md:321 (§5.1 row 32)"
+    },
+    {
+      "name": "f1_l1_ci_upper",
+      "value": 1.2,
+      "criteria_line": 2454,
+      "criteria_line_text": "      \"f1_l1_ci_upper\": 1.2,",
+      "freeze_md_line": 322,
+      "freeze_md_literal": "1.2",
+      "source": "FREEZE.md:322 (§5.1 row 33)"
+    },
+    {
+      "name": "h1_tm_ratio",
+      "value": 1.1,
+      "criteria_line": 2455,
+      "criteria_line_text": "      \"h1_tm_ratio\": 1.1,",
+      "freeze_md_line": 323,
+      "freeze_md_literal": "1.1",
+      "source": "FREEZE.md:323 (§5.1 row 34)"
+    },
+    {
+      "name": "h1_ci_upper",
+      "value": 1.25,
+      "criteria_line": 2456,
+      "criteria_line_text": "      \"h1_ci_upper\": 1.25,",
+      "freeze_md_line": 324,
+      "freeze_md_literal": "1.25",
+      "source": "FREEZE.md:324 (§5.1 row 35)"
+    },
+    {
+      "name": "w1_platform_ratio",
+      "value": 1.1,
+      "criteria_line": 2457,
+      "criteria_line_text": "      \"w1_platform_ratio\": 1.1,",
+      "freeze_md_line": 325,
+      "freeze_md_literal": "1.1",
+      "source": "FREEZE.md:325 (§5.1 row 36)"
+    },
+    {
+      "name": "w1_platform_ci_upper",
+      "value": 1.3,
+      "criteria_line": 2458,
+      "criteria_line_text": "      \"w1_platform_ci_upper\": 1.3,",
+      "freeze_md_line": 326,
+      "freeze_md_literal": "1.3",
+      "source": "FREEZE.md:326 (§5.1 row 37)"
+    },
+    {
+      "name": "w1_total_ratio",
+      "value": 1.15,
+      "criteria_line": 2459,
+      "criteria_line_text": "      \"w1_total_ratio\": 1.15,",
+      "freeze_md_line": 327,
+      "freeze_md_literal": "1.15",
+      "source": "FREEZE.md:327 (§5.1 row 38)"
+    },
+    {
+      "name": "retention_floor",
+      "value": 0.9,
+      "criteria_line": 2460,
+      "criteria_line_text": "      \"retention_floor\": 0.9,",
+      "freeze_md_line": 328,
+      "freeze_md_literal": "0.9",
+      "source": "FREEZE.md:328 (§5.1 row 39)"
+    },
+    {
+      "name": "retention_band",
+      "value": 0.1,
+      "criteria_line": 2461,
+      "criteria_line_text": "      \"retention_band\": 0.1",
+      "freeze_md_line": 329,
+      "freeze_md_literal": "0.1",
+      "source": "FREEZE.md:329 (§5.1 row 40)"
+    }
+  ],
+  "criteria_anchors": {
+    "749": "\"no_post_hoc_downgrade\": \"冻结后不得把未达的字面期望改写为「报告项」，不得改阈值、样本量、腿序或统计口径；唯一允许的补跑见 performance.verdict_rules.retest_rule。\",",
+    "850": "\"B1_timed_per_leg\": 20,",
+    "980": "\"sample_sizes_superseded_by\": \"revision_4.numeric_authority.sample_sizes（r84 的唯一权威）；本对象是 R83 的历史记录，其 B1_timed_per_leg=20 不得作为 r84 的样本量依据\"",
+    "1448": "\"timed_samples_per_leg\": 125,",
+    "1475": "\"timed_samples_per_leg\": 125,",
+    "1501": "\"timed_samples_per_leg\": 125,",
+    "1523": "\"timed_samples_per_leg\": 60,",
+    "1525": "\"legs_order_round1\": [",
+    "1535": "\"legs_order_round2\": [",
+    "1553": "\"timed_samples_per_leg\": 20,",
+    "1582": "\"requests_per_level\": 50,",
+    "1584": "\"records_per_leg\": 204,",
+    "1605": "\"timed_samples_per_leg\": 20,",
+    "1621": "\"id\": \"SOAK.c8\",",
+    "1632": "\"primary\": true,",
+    "1663": "\"records_per_leg\": 4000,",
+    "1666": "\"legs_total\": 16,",
+    "1717": "\"primary_statistic\": \"10% trimmed mean（去掉最高/最低各 10% 后取均值）。**回落规则的作用域（revision 3 明确）**：仅当某个（场景, 臂, 轮）的**合并 timed 样本数 < 20** 时，该格改用 median 并在报告里注明；其余格一律 trimmed mean。r84 的门禁场景都不触发回落（每（场景,臂,轮）合并样本：F1/L1 = 2x125=250、**B1 = 4x60=240**、W1 = 2x20=40、H1 = 2x20=40、X1S/soak = 4 腿 x 3,200、X1L = 50/级）。\",",
+    "1733": "\"confidence_interval\": \"对 leg 做 cluster bootstrap（重采样 leg，2,000 次，95% 百分位），不在样本级重采样；必须用纯 Python 实现（环境无 numpy/scipy）\",",
+    "1734": "\"sample_count_check\": \"F1 每臂 500 个 timed 样本（2 轮 × 2 leg × 125）。H1 每臂每轮 40 个（2 leg × 20，revision 3 由 5 上调到 20，见 revision_3.changes）。**B1 每臂每轮 4 leg × 60 = 240 个 timed 样本**（r84 由 20 上调到 60，见 revision_4.numeric_authority.sample_sizes.note）；**X1S 每腿 4,000 条记录、其中计时 3,200 条、16 个计时块**。R67 已证明 <5ms 场景不能用腿中位数做验收；主统计量用合并样本的 trimmed mean，CI 用 cluster bootstrap 反映 leg 的不确定度。「成本为 0」的证据由 Gate 0 的机制核验承担。\",",
+    "1736": "\"percentile\": \"线性插值：pos=(n-1)*q；lo=floor(pos)；hi=min(lo+1, n-1)；frac=pos-lo；result=sorted[lo]*(1-frac)+sorted[hi]*frac。r84 的判定、报告与复算只允许这一实现。\",",
+    "1737": "\"bootstrap\": {",
+    "1738": "\"iterations\": 2000,",
+    "1739": "\"seed\": 20261108,",
+    "1741": "\"percentile\": \"2.5/97.5\"",
+    "1776": "\"gate_sample_set\": \"该轮该臂 4 条腿的全部计时样本（4 x 60 = 240 条 raw.jsonl 中 phase=='timed' 的 duration_ms）。点估计、CI、尾率都用这一组。\",",
+    "1777": "\"timed_samples_per_leg\": 60,",
+    "1778": "\"legs_per_arm_per_round\": 4,",
+    "1780": "\"tm10\": \"10% trimmed mean：合并该臂 240 个样本后排序，去掉两端各 floor(0.10*240)=24 个，取中间 192 个的算术平均（与 R83 statistics.primary_statistic 同定义）\",",
+    "1785": "\"rule\": \"同时满足：(a) tm10(F)/tm10(C) <= 1.10 且其 4 腿 cluster-bootstrap 95% CI 上界 <= 1.20；(b) p50 比 <= 1.10 且其 CI 上界 <= 1.20；(c) p75 比 <= 1.10；(d) 不满足『tail_rate(F)-tail_rate(C) >= +5pp 且单侧 Fisher p < 0.05』。\",",
+    "1909": "\"scenario\": \"X1S.c8-sustained（与 concurrency_x1 共用 16 条腿）\",",
+    "1977": "\"PASS\": \"所有硬门槛（non_inferiority_latency / non_inferiority_h1 / concurrency_x1 / soak / write_w1 / retention）通过，且 correctness 也 PASS。\",",
+    "2364": "\"shared_leg_group\": \"X1S.c8-sustained 的 16 条腿同时服务 concurrency_x1 与 soak。两门各自独立计算 NOT_PROVEN；报告不得把同一批 0 错误当作两条独立证据；某腿 void 时两门同时损失该腿，失败说明必须引用同一 leg_id；若某轮 instrument_limited，两门同时记 NOT_PROVEN(NP-INSTRUMENT)，且不得引用任一门的 PASS 作为合入依据。\",",
+    "2421": "\"thresholds\": {",
+    "2461": "\"retention_band\": 0.1"
+  },
+  "derived_limits": {
+    "_note": "Non-40 structural limits the checker needs; each pinned to the frozen text by line.",
+    "rounds_per_scenario": {
+      "value": 2,
+      "source": "FO-rulings.md §6.2 (rounds = 2 for every scenario)"
+    },
+    "campaign_legs_total": {
+      "value": 84,
+      "source": "FO-rulings.md §3.1 / §6.2 (composition B1=16 + SOAK=0)"
+    },
+    "campaign_legs_total_if_soak_run": {
+      "value": 92,
+      "source": "FO-rulings.md §3.1"
+    },
+    "scenario_legs": {
+      "F1.select-1|json-pipeline": {
+        "value": 12,
+        "source": "FO-rulings.md §6.2 row 0; criteria.json:1446 legs_order_round1 has 6 elems / 3 arms"
+      },
+      "F1.select-1|protobuf-pipeline": {
+        "value": 12,
+        "source": "FO-rulings.md §6.2 row 1; criteria.json:1473"
+      },
+      "L1.list-20|json-pipeline": {
+        "value": 8,
+        "source": "FO-rulings.md §6.2 row 2"
+      },
+      "B1.batch-20|json-pipeline": {
+        "value": 16,
+        "source": "FO-rulings.md §2.1 / §6.2 row 3; criteria.json:1764 legs_per_arm_per_round=4"
+      },
+      "H1.content-20mb|json-cursor": {
+        "value": 8,
+        "source": "FO-rulings.md §6.2 row 4"
+      },
+      "X1L.ladder|json-pipeline": {
+        "value": 4,
+        "source": "FO-rulings.md §6.2 row 5"
+      },
+      "W1.insert|json-pipeline": {
+        "value": 8,
+        "source": "FO-rulings.md §6.2 row 6"
+      },
+      "SOAK.c8|json-pipeline": {
+        "value": 0,
+        "source": "FO-rulings.md §3.1 / §6.2 row 7 (F-O2: not run at all)"
+      },
+      "X1S.c8-sustained|json-pipeline": {
+        "value": 16,
+        "source": "FO-rulings.md §6.2 row 8; criteria.json:1654 legs_total=16"
+      }
+    },
+    "b1_legs_per_arm_per_round_source_lines": {
+      "rule_b1": 1764,
+      "thresholds": 2410,
+      "sample_count_check": 1722,
+      "must_not_use_as_leg_count": {
+        "scenarios3_legs_order_round1": 1521,
+        "scenarios3_legs_order_round2": 1527
+      },
+      "why": "those arrays hold only the 4-element arm-interleave pattern; the leg count comes from rule_b1/thresholds"
+    },
+    "b1_expanded_leg_order": {
+      "round1": [
+        "C",
+        "F",
+        "F",
+        "C",
+        "C",
+        "F",
+        "F",
+        "C"
+      ],
+      "round2": [
+        "F",
+        "C",
+        "C",
+        "F",
+        "F",
+        "C",
+        "C",
+        "F"
+      ],
+      "source": "FO-rulings.md §2.1 / §2.5 (periodic expansion; identical to X1S legs_order)"
+    },
+    "timed_samples_per_leg": {
+      "F1.select-1|json-pipeline": {
+        "value": 125,
+        "line": 1444
+      },
+      "F1.select-1|protobuf-pipeline": {
+        "value": 125,
+        "line": 1471
+      },
+      "L1.list-20|json-pipeline": {
+        "value": 125,
+        "line": 1497
+      },
+      "B1.batch-20|json-pipeline": {
+        "value": 60,
+        "line": 1519
+      },
+      "H1.content-20mb|json-cursor": {
+        "value": 20,
+        "line": 1541
+      },
+      "W1.insert|json-pipeline": {
+        "value": 20,
+        "line": 1593
+      }
+    },
+    "x1l": {
+      "records_per_leg": {
+        "value": 204,
+        "line": 1572
+      },
+      "concurrency_metrics_records": {
+        "value": 4,
+        "source": "r84-criteria-delta.md:1284 (G2): 204 incl. 4 record_type=='concurrency_metrics'"
+      },
+      "requests_per_level": {
+        "value": 50,
+        "line": 1570
+      }
+    },
+    "x1s": {
+      "clients": 8,
+      "records_per_leg": 4000,
+      "timed_requests_per_leg": 3200,
+      "timed_blocks_per_leg": 16,
+      "warmup_blocks": 4,
+      "per_client_timed": 400,
+      "window_requests": 80,
+      "window_first": "1-80",
+      "window_last": "321-400",
+      "source": "criteria.json:1640-1670 scenarios[8]; :2404-2408 thresholds; gates.soak.window_definition; gates.soak.estimators"
+    },
+    "tm10": {
+      "trim_fraction": 0.1,
+      "line": 1766,
+      "note": "B1: floor(0.10*240)=24 dropped each end, middle 192 averaged"
+    },
+    "percentile_linear": {
+      "line": 1724,
+      "formula": "pos=(n-1)*q; lo=floor(pos); hi=min(lo+1,n-1); frac=pos-lo; sorted[lo]*(1-frac)+sorted[hi]*frac"
+    },
+    "bootstrap": {
+      "iterations": 2000,
+      "seed": 20261108,
+      "percentile_low": 2.5,
+      "percentile_high": 97.5,
+      "cluster": "legs resampled with replacement",
+      "lines": [
+        1725,
+        1726,
+        1727,
+        1728,
+        1729
+      ],
+      "source": "criteria.json statistics.bootstrap"
+    },
+    "retest": {
+      "max_reruns": 2,
+      "max_attempts": 3,
+      "source": "performance.verdict_rules.retest_rule"
+    },
+    "tail_rate_abs_ms": {
+      "value": 4.0,
+      "source": "criteria.json:1767 rule_b1.statistics.tail_rate / :2400"
+    },
+    "cc_block": {
+      "bytes": 1335,
+      "items": 6,
+      "sha256": "0c35cbd98c2d79cdfdbbacb9b6cda00e434a9ce4667b3abd1027c6f50071873d",
+      "source": "criteria.json performance.conclusion_ceiling_display"
+    },
+    "np_reason_priority": [
+      "NP-REPORTING",
+      "NP-VOID",
+      "NP-PLATFORM",
+      "NP-BYTE",
+      "NP-INSTRUMENT",
+      "NP-NOT-RUN",
+      "NP-TAIL",
+      "NP-EFFICACY"
+    ],
+    "gate_reason_closure": {
+      "concurrency_x1": [
+        "NP-VOID",
+        "NP-INSTRUMENT",
+        "NP-NOT-RUN",
+        "NP-TAIL",
+        "NP-EFFICACY"
+      ],
+      "non_inferiority_latency": [
+        "NP-VOID",
+        "NP-PLATFORM",
+        "NP-BYTE",
+        "NP-INSTRUMENT",
+        "NP-NOT-RUN",
+        "NP-TAIL",
+        "NP-EFFICACY"
+      ],
+      "soak": [
+        "NP-VOID",
+        "NP-INSTRUMENT",
+        "NP-NOT-RUN"
+      ],
+      "non_inferiority_h1": [
+        "NP-VOID",
+        "NP-BYTE",
+        "NP-INSTRUMENT",
+        "NP-NOT-RUN",
+        "NP-TAIL",
+        "NP-EFFICACY"
+      ]
+    },
+    "phase_b_gates": [
+      "concurrency_x1",
+      "soak",
+      "non_inferiority_latency"
+    ],
+    "hard_gates": [
+      "non_inferiority_latency",
+      "non_inferiority_h1",
+      "concurrency_x1",
+      "soak",
+      "write_w1",
+      "retention"
+    ],
+    "np_tail_band": {
+      "pass_when": "ratio <= x1_slow_rate_ratio (1.20)  — equality is on the PASS side",
+      "fail_when": "ratio > x1_slow_rate_fail (1.50) AND one-sided Fisher p < x1_slow_rate_alpha (0.01)",
+      "not_proven_when": "ratio > 1.20 and not FAIL (includes ratio > 1.50 with p >= 0.01); band has no upper bound",
+      "source": "criteria.json:1806 gates.concurrency_x1.rule; :2323ff statistics_v84.not_proven_reasons['NP-TAIL']; thresholds lines 2387-2389"
+    },
+    "np_reason_priority_prev_revision_8": [
+      "NP-REPORTING",
+      "NP-VOID",
+      "NP-INSTRUMENT",
+      "NP-NOT-RUN",
+      "NP-TAIL",
+      "NP-EFFICACY"
+    ],
+    "b1_leg_order_source": {
+      "round1": "criteria.json performance.scenarios[3].legs_order_round1 (8 elements, rev9)",
+      "round2": "criteria.json performance.scenarios[3].legs_order_round2 (8 elements, rev9)",
+      "rule": "rev9 起 B1 的 legs_order_round1/2 就是 8 元素的**腿序本身**，不再需要周期展开；它必须逐项等于 b1_expanded_leg_order 与 X1S 的冻结序",
+      "superseded_note": "revision 8 把 4 元素数组当作『臂交错模式』、由 rule_b1 的 legs_per_arm_per_round 展开成 16 条腿；表达方式变了，腿数（16）与每臂每轮腿数（4）没变"
+    },
+    "b1_pacing": {
+      "blocks": 3,
+      "block_samples": 20,
+      "block_pause_seconds": 2.0,
+      "warmup_samples": 1,
+      "payload_probe": "置于最后一块之后，且与上一块间隔 2.0 s",
+      "classification": "测量条件变更（pre-freeze），**不是放宽**：阈值、样本量（60/腿）、统计口径、配额、腿数与 legs_order 全部不变",
+      "source": "performance.b1_pacing",
+      "max_reruns_unchanged": 2
+    },
+    "mask_spec_id": "r84-v9-mask-1",
+    "entry_invariant_mode": "platform_known_gap_error_entry_signature",
+    "rev9_note": "revision 9 只新增本段的键；四个既有段（rounds_per_scenario / campaign_legs_total / scenario_legs / timed_samples_per_leg / x1l / x1s / tm10 / percentile_linear / bootstrap / retest / tail_rate_abs_ms / cc_block / phase_b_gates / hard_gates / np_tail_band）的值一个都没改"
+  },
+  "criteria_anchor_names": {
+    "no_post_hoc_downgrade": 749,
+    "tm10_definition": 1780,
+    "note": "语义名 -> rev9 criteria 行号。revision 9 起 checker 用语义名查锚点，不再硬编码 revision 8 的行号（G3.5 / G6.2）"
+  }
+}

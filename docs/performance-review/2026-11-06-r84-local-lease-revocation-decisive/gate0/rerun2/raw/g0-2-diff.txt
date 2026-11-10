@@ -1,0 +1,77 @@
+== (a1) prototypes/v1/src  [git ['-C', '/Users/kk/code/peri-loom', 'diff', '--name-only', '5f811433', 'e5607b14', '--', 'prototypes/v1/src']]
+prototypes/v1/src/authority_rpc/provider.rs
+prototypes/v1/src/ownership.rs
+prototypes/v1/src/ownership/runtime.rs
+prototypes/v1/src/ownership/runtime_tests.rs
+prototypes/v1/src/ownership/tests/session_validation_adversarial.rs
+prototypes/v1/src/worker_rpc/server.rs
+[end]
+# exit=0
+== (a2) prototypes/v1/tests  [git ['-C', '/Users/kk/code/peri-loom', 'diff', '--name-only', '5f811433', 'e5607b14', '--', 'prototypes/v1/tests']]
+prototypes/v1/tests/lease_revalidation.rs
+prototypes/v1/tests/p4_runtime_helpers/remote.rs
+prototypes/v1/tests/statement_worker.rs
+[end]
+# exit=0
+== (a3) prototypes/v1/platform  [git ['-C', '/Users/kk/code/peri-loom', 'diff', '--name-only', '5f811433', 'e5607b14', '--', 'prototypes/v1/platform']]
+prototypes/v1/platform/dev.py
+prototypes/v1/platform/gateway_fenced_write_evidence_test.go
+prototypes/v1/platform/test_dev_sql_observer.py
+[end]
+# exit=0
+== (a4) no pathspec  [git ['-C', '/Users/kk/code/peri-loom', 'diff', '--name-only', '5f811433', 'e5607b14']]
+prototypes/v1/platform/dev.py
+prototypes/v1/platform/gateway_fenced_write_evidence_test.go
+prototypes/v1/platform/test_dev_sql_observer.py
+prototypes/v1/src/authority_rpc/provider.rs
+prototypes/v1/src/ownership.rs
+prototypes/v1/src/ownership/runtime.rs
+prototypes/v1/src/ownership/runtime_tests.rs
+prototypes/v1/src/ownership/tests/session_validation_adversarial.rs
+prototypes/v1/src/worker_rpc/server.rs
+prototypes/v1/tests/lease_revalidation.rs
+prototypes/v1/tests/p4_runtime_helpers/remote.rs
+prototypes/v1/tests/statement_worker.rs
+[end]
+# exit=0
+== (b) provider.rs -U0  [git ['-C', '/Users/kk/code/peri-loom', 'diff', '-U0', '5f811433', 'e5607b14', '--', 'prototypes/v1/src/authority_rpc/provider.rs']]
+diff --git a/prototypes/v1/src/authority_rpc/provider.rs b/prototypes/v1/src/authority_rpc/provider.rs
+index 8103c9b4..828f2fc2 100644
+--- a/prototypes/v1/src/authority_rpc/provider.rs
++++ b/prototypes/v1/src/authority_rpc/provider.rs
+@@ -4 +4,3 @@ use crate::object_store::{ObjectStore, PutCondition, StoredObject};
+-use crate::ownership::types::{validate_label, AccessRole, GrantReply, LeaseBinding};
++use crate::ownership::types::{
++    validate_label, AccessRole, DatabaseOwnership, GrantReply, LeaseBinding,
++};
+@@ -122,0 +125,25 @@ impl RemoteAuthorityProvider {
++
++    /// The authority's view of one database's lease, read through the existing
++    /// `get_database_state` command.
++    ///
++    /// Deliberately uncached: the caller is the background lease revalidation pass, and a
++    /// cache would push the detection bound out by the cache lifetime. The deadline comes
++    /// from that pass so one slow authority cannot hold the whole pass.
++    pub(crate) fn database_state(
++        &self,
++        database: &DatabaseId,
++        deadline: std::time::Instant,
++    ) -> Result<DatabaseOwnership> {
++        database.validate()?;
++        let state: DatabaseOwnership = serde_json::from_value(self.client.call_until(
++            AuthorityCommand::GetDatabaseState {
++                database: database.clone(),
++            },
++            deadline,
++        )?)?;
++        ensure!(
++            state.database == *database,
++            "authority database state mismatch"
++        );
++        Ok(state)
++    }
+[end]
+# exit=0
+== (c) untouched ownership/session  [git ['-C', '/Users/kk/code/peri-loom', 'diff', '--stat', '5f811433', 'e5607b14', '--', 'prototypes/v1/src/ownership/provider.rs', 'prototypes/v1/src/ownership/context.rs', 'prototypes/v1/src/session']]
+[end]
+# exit=0

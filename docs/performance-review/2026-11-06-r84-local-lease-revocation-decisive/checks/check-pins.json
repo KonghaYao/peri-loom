@@ -1,0 +1,285 @@
+{
+  "schema": "r84-check-pins-v1",
+  "thresholds": {
+    "path": "checks/thresholds.json",
+    "sha256": "1613697c2fe602e2398446e03d55e57f6d9e004537f8718c7ceb3d4304757f28",
+    "lines": 676,
+    "bytes": 23815
+  },
+  "criteria": {
+    "path": "criteria.json",
+    "sha256": "a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56",
+    "lines": 6841,
+    "bytes": 397692
+  },
+  "freeze_json": {
+    "path": "freeze.json",
+    "sha256": "39a5969941ba40994af190b610b29044ffb9b034ca8429e364e40c54fc75cc7a",
+    "lines": 414,
+    "bytes": 21589,
+    "frozen_at_utc": "2026-11-09T01:23:26Z",
+    "frozen_before_any_r84_leg": true,
+    "merged_criteria": {
+      "path": "criteria.json",
+      "sha256": "a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56",
+      "lines": 6841,
+      "bytes": 397692,
+      "canonical_sha256": "c14d972fce7594a097ff9530f79bbb53d2cd9eadc18a0a810057e7db034e5427",
+      "serialization": "json.dumps(indent=2, ensure_ascii=False) + one trailing LF (byte-identical round-trip of the R83 file)"
+    },
+    "r83_input": {
+      "path": "/private/tmp/r83-construction/wt/docs/performance-review/2026-11-08-r83-local-lease-revocation-decisive/criteria.json",
+      "sha256": "9e88918e137409861d82f34b76c44ce69abea7cec37741b813ff080fb5806af3",
+      "lines": 6319,
+      "bytes": 356075,
+      "worktree_head": "f75ff67a3fc3bf833403cf70f807e065f6c5eae2"
+    }
+  },
+  "r83_criteria": {
+    "glob": "docs/performance-review/*r83-local-lease-revocation-decisive/criteria.json",
+    "date_glob_is_not_assumed": true,
+    "sha256": "9e88918e137409861d82f34b76c44ce69abea7cec37741b813ff080fb5806af3",
+    "lines": 6319,
+    "bytes": 356075
+  },
+  "appendix_c": {
+    "path": "r84-criteria-delta.md",
+    "sha256": "2f7098273bebd821a62dcb22f165a0a2780789b7ea35e35fc69cbb95160bf66b",
+    "selector": "single ```json fenced block whose top-level keys include 'post_merge_assertions'",
+    "block_sha256": "d03e0993fa474b65901dbfbb13bd5a4e9ece4dec5307f792b764e7271f255a5d",
+    "operations": 26,
+    "post_merge_assertions": 24,
+    "assertion_ids": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14",
+      "A15",
+      "A16",
+      "A17",
+      "A18",
+      "A19",
+      "A20",
+      "A21",
+      "A22",
+      "A23",
+      "A24"
+    ],
+    "assertions_sha256": "c22b795193dda14a5e7283d0e8056fe0035632c2c8a259f513a9d36a5832d45f",
+    "inline_thresholds_sha256": "bd1df483f805c4baa7c8cffd51b874e8a42d2ccafb23669b304ddd85a67555a3",
+    "inline_thresholds_equals_pin": true
+  },
+  "frozen_files": {
+    "criteria.json": {
+      "sha256": "a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56",
+      "lines": 6841,
+      "bytes": 397692
+    },
+    "freeze.json": {
+      "sha256": "39a5969941ba40994af190b610b29044ffb9b034ca8429e364e40c54fc75cc7a",
+      "lines": 414,
+      "bytes": 21589
+    },
+    "FREEZE.md": {
+      "sha256": "8c58a990e5f2a86caecb77b67e33ef342a4a357f5021437f38e5fcebd6d8c2b9",
+      "lines": 1078,
+      "bytes": 74766
+    },
+    "r84-criteria-delta.md": {
+      "sha256": "2f7098273bebd821a62dcb22f165a0a2780789b7ea35e35fc69cbb95160bf66b",
+      "lines": 2593,
+      "bytes": 226756
+    },
+    "v6-changelog.md": {
+      "sha256": "4a67b7e11e783135222210bc62da16bb00a40668662f06d858f27047b2bf8139",
+      "lines": 244,
+      "bytes": 23383
+    },
+    "v6-changelog-corrigendum.md": {
+      "sha256": "a20145d94e224c3d879ff1f2d6f748fa9cd796d1be764e666ebe3fd6612e958d",
+      "lines": 182,
+      "bytes": 10869
+    },
+    "make_r84_criteria.py": {
+      "sha256": "c03049d28ec970401920b9d8de21489c184995f38adaba44f871d9271a785547",
+      "lines": 282,
+      "bytes": 11025
+    }
+  },
+  "owner_rulings": {
+    "fo_rulings_sha256": "b068dc2625351477d0a4828f25d8b8fd6c8fe571c2ad3f6137ac1dbc094df096",
+    "fo_rulings_lines": 670,
+    "frozen_facts_sha256": "5cd75455a2976baedc2d584158fa772552118302b26b99d4a3837455ba3ff4a1",
+    "frozen_facts_lines": 1846,
+    "note": "read-only ruling/observation documents outside the repo; only their identity is pinned"
+  },
+  "legacy_expectations": {
+    "tolerance": 5e-05,
+    "tolerance_note": "任何一项偏差 > 5e-5（4 位小数舍入）即 DRIFT",
+    "soak_k3": {
+      "algorithm": "per leg take blocks[warmup=false]; ratio = mean(last 3 blocks throughput_qps over 2 legs = 6 blocks, block-equal) / mean(first 3 blocks same 6 blocks)",
+      "numbers": [
+        {
+          "id": "soak_C_r1",
+          "expected": 0.8675,
+          "legs": [
+            "soak-json-pipeline-C-r1-1",
+            "soak-json-pipeline-C-r1-4"
+          ],
+          "source": "perf-results.json:3130"
+        },
+        {
+          "id": "soak_F_r1",
+          "expected": 0.8913,
+          "legs": [
+            "soak-json-pipeline-F-r1-2",
+            "soak-json-pipeline-F-r1-3"
+          ],
+          "source": "perf-results.json:3143"
+        },
+        {
+          "id": "soak_C_r2",
+          "expected": 0.9124,
+          "legs": [
+            "soak-json-pipeline-C-r2-2",
+            "soak-json-pipeline-C-r2-3"
+          ],
+          "source": "perf-results.json:3160"
+        },
+        {
+          "id": "soak_F_r2",
+          "expected": 0.9048,
+          "legs": [
+            "soak-json-pipeline-F-r2-1",
+            "soak-json-pipeline-F-r2-4"
+          ],
+          "source": "perf-results.json:3173"
+        }
+      ]
+    },
+    "x1_qps": {
+      "algorithm": "level wall clock: sum of meta.json x1_levels[level==8].harness_line.elapsed_ms over the arm's 2 legs; n=100; qps=n/(sum_ms/1000); ratio=F/C",
+      "forbidden_algorithm": "summing per-request duration_ms gives 0.8405/1.5844 — wrong source field (FREEZE.md:730, F-O4)",
+      "numbers": [
+        {
+          "id": "x1_qps_r1",
+          "expected": 0.8302,
+          "legs_C": [
+            "x1-json-pipeline-C-r1-1",
+            "x1-json-pipeline-C-r1-4"
+          ],
+          "legs_F": [
+            "x1-json-pipeline-F-r1-2",
+            "x1-json-pipeline-F-r1-3"
+          ],
+          "source": "perf-results.json:3044"
+        },
+        {
+          "id": "x1_qps_r2",
+          "expected": 1.5,
+          "legs_C": [
+            "x1-json-pipeline-C-r2-2",
+            "x1-json-pipeline-C-r2-3"
+          ],
+          "legs_F": [
+            "x1-json-pipeline-F-r2-1",
+            "x1-json-pipeline-F-r2-4"
+          ],
+          "source": "perf-results.json:3109"
+        }
+      ]
+    },
+    "x1_p95": {
+      "algorithm": "raw.jsonl rows with phase=='timed' and concurrency==8, both legs merged (n=100), linear-interpolation p95, ratio=F/C",
+      "numbers": [
+        {
+          "id": "x1_p95_r1",
+          "expected": 0.7573,
+          "legs_C": [
+            "x1-json-pipeline-C-r1-1",
+            "x1-json-pipeline-C-r1-4"
+          ],
+          "legs_F": [
+            "x1-json-pipeline-F-r1-2",
+            "x1-json-pipeline-F-r1-3"
+          ],
+          "source": "r84-criteria-delta.md:1290 (G7)"
+        },
+        {
+          "id": "x1_p95_r2",
+          "expected": 0.6877,
+          "legs_C": [
+            "x1-json-pipeline-C-r2-2",
+            "x1-json-pipeline-C-r2-3"
+          ],
+          "legs_F": [
+            "x1-json-pipeline-F-r2-1",
+            "x1-json-pipeline-F-r2-4"
+          ],
+          "source": "r84-criteria-delta.md:1290 (G7)"
+        }
+      ],
+      "self_reported_disclosure": {
+        "note": "R83 self-reported p95 (perf-results.json rounds.<r>.<arm>.c8_p95 ratio) uses a different percentile implementation: 0.7567 / 0.6872 vs the pinned linear interpolation 0.7573 / 0.6877 (delta 0.0006 / 0.0005). legacy mode pins the interpolation reading only; both readings are printed.",
+        "expected_self_reported": [
+          0.7567,
+          0.6872
+        ]
+      }
+    },
+    "b1_tm10": {
+      "algorithm": "per arm: 2 legs x timed duration_ms -> 40 samples; sort; drop floor(0.10*40)=4 each end; mean of middle 32; ratio=F/C; CI = leg-cluster bootstrap, 2000 iters, seed 20261108, 2.5/97.5 pct",
+      "legs_C": [
+        "b1-json-pipeline-C-r2-2",
+        "b1-json-pipeline-C-r2-3"
+      ],
+      "legs_F": [
+        "b1-json-pipeline-F-r2-1",
+        "b1-json-pipeline-F-r2-4"
+      ],
+      "expected_point": 1.0944,
+      "expected_ci": [
+        0.8834,
+        1.3255
+      ],
+      "source": "r84-criteria-delta.md:1290 G7③; perf-results.json:1533-1539 / :2891-2897"
+    },
+    "x1_c16_side_check": {
+      "algorithm": "arithmetic mean of harness_line.qps at the level over all 8 X1 legs; printed at 2 dp",
+      "legs": [
+        "x1-json-pipeline-C-r1-1",
+        "x1-json-pipeline-C-r1-4",
+        "x1-json-pipeline-C-r2-2",
+        "x1-json-pipeline-C-r2-3",
+        "x1-json-pipeline-F-r1-2",
+        "x1-json-pipeline-F-r1-3",
+        "x1-json-pipeline-F-r2-1",
+        "x1-json-pipeline-F-r2-4"
+      ],
+      "expected": 1134.22,
+      "expected_all_levels": {
+        "1": 1531.34,
+        "4": 1050.12,
+        "8": 1148.77,
+        "16": 1134.22
+      },
+      "source": "criteria.json performance.gates.concurrency_x1.instrument_is_not_capacity (1531/1050/1149/1134 qps, 8-leg arithmetic mean of harness_line.qps)"
+    },
+    "verdict": {
+      "soak": "FAIL (F-r1 0.8913 < 0.90)",
+      "concurrency_x1": "FAIL (r1 qps 0.8302 < 0.90)",
+      "non_inferiority_latency_B1": "NOT_PROVEN (r2 tm10 1.0944 point ok, CI upper 1.3255 > 1.20)",
+      "overall": "FAIL"
+    }
+  }
+}

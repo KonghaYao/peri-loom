@@ -1,0 +1,76 @@
+clean          exit=1 VERDICT: PASS
+    GATES: concurrency_x1=PASS non_inferiority_h1=PASS non_inferiority_latency=PASS retention=PASS soak=PASS write_w1=PASS
+    Gate 0-X1: Gate 0-X1 pass: repeat=0.0000 (<=0.10), slow_rate 0.0000/0.0000 (<=0.35), gap/refill/calibration inside the frozen bounds
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.
+f1ci-json      exit=1 VERDICT: NOT_PROVEN(NP-EFFICACY)
+    GATES: concurrency_x1=PASS non_inferiority_h1=PASS non_inferiority_latency=NOT_PROVEN retention=PASS soak=PASS write_w1=PASS
+    Gate 0-X1: Gate 0-X1 pass: repeat=0.0000 (<=0.10), slow_rate 0.0000/0.0000 (<=0.35), gap/refill/calibration inside the frozen bounds
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.5750(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.
+f1ci-pb        exit=1 VERDICT: NOT_PROVEN(NP-EFFICACY)
+    GATES: concurrency_x1=PASS non_inferiority_h1=PASS non_inferiority_latency=NOT_PROVEN retention=PASS soak=PASS write_w1=PASS
+    Gate 0-X1: Gate 0-X1 pass: repeat=0.0000 (<=0.10), slow_rate 0.0000/0.0000 (<=0.35), gap/refill/calibration inside the frozen bounds
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.5750(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.
+f1ci-l1        exit=1 VERDICT: NOT_PROVEN(NP-EFFICACY)
+    GATES: concurrency_x1=PASS non_inferiority_h1=PASS non_inferiority_latency=NOT_PROVEN retention=PASS soak=PASS write_w1=PASS
+    Gate 0-X1: Gate 0-X1 pass: repeat=0.0000 (<=0.10), slow_rate 0.0000/0.0000 (<=0.35), gap/refill/calibration inside the frozen bounds
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.5750(ci<=1.20); B1.batch-20 tm10=1.
+f1tm10         exit=1 VERDICT: FAIL
+    GATES: concurrency_x1=PASS non_inferiority_h1=PASS non_inferiority_latency=FAIL retention=FAIL soak=PASS write_w1=PASS
+    Gate 0-X1: Gate 0-X1 pass: repeat=0.0000 (<=0.10), slow_rate 0.0000/0.0000 (<=0.35), gap/refill/calibration inside the frozen bounds
+    non_inferiority_latency r1: F1.select-1 tm10=1.1500(tm<=1.10) ciUp=1.1500(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.
+f1ci-eq        exit=1 VERDICT: PASS
+    GATES: concurrency_x1=PASS non_inferiority_h1=PASS non_inferiority_latency=PASS retention=PASS soak=PASS write_w1=PASS
+    Gate 0-X1: Gate 0-X1 pass: repeat=0.0000 (<=0.10), slow_rate 0.0000/0.0000 (<=0.35), gap/refill/calibration inside the frozen bounds
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.2000(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.
+f1ci-eps       exit=1 VERDICT: NOT_PROVEN(NP-EFFICACY)
+    GATES: concurrency_x1=PASS non_inferiority_h1=PASS non_inferiority_latency=NOT_PROVEN retention=PASS soak=PASS write_w1=PASS
+    Gate 0-X1: Gate 0-X1 pass: repeat=0.0000 (<=0.10), slow_rate 0.0000/0.0000 (<=0.35), gap/refill/calibration inside the frozen bounds
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.2007(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.
+w1total        exit=1 VERDICT: FAIL
+    GATES: concurrency_x1=PASS non_inferiority_h1=PASS non_inferiority_latency=PASS retention=PASS soak=PASS write_w1=FAIL
+    Gate 0-X1: Gate 0-X1 pass: repeat=0.0000 (<=0.10), slow_rate 0.0000/0.0000 (<=0.35), gap/refill/calibration inside the frozen bounds
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.
+w1eq           exit=1 VERDICT: PASS
+    GATES: concurrency_x1=PASS non_inferiority_h1=PASS non_inferiority_latency=PASS retention=PASS soak=PASS write_w1=PASS
+    Gate 0-X1: Gate 0-X1 pass: repeat=0.0000 (<=0.10), slow_rate 0.0000/0.0000 (<=0.35), gap/refill/calibration inside the frozen bounds
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.
+w1eps          exit=1 VERDICT: FAIL
+    GATES: concurrency_x1=PASS non_inferiority_h1=PASS non_inferiority_latency=PASS retention=PASS soak=PASS write_w1=FAIL
+    Gate 0-X1: Gate 0-X1 pass: repeat=0.0000 (<=0.10), slow_rate 0.0000/0.0000 (<=0.35), gap/refill/calibration inside the frozen bounds
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.
+w1plat         exit=1 VERDICT: FAIL
+    GATES: concurrency_x1=PASS non_inferiority_h1=PASS non_inferiority_latency=PASS retention=PASS soak=PASS write_w1=FAIL
+    Gate 0-X1: Gate 0-X1 pass: repeat=0.0000 (<=0.10), slow_rate 0.0000/0.0000 (<=0.35), gap/refill/calibration inside the frozen bounds
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.
+b1tailf        exit=1 VERDICT: FAIL
+    GATES: concurrency_x1=PASS non_inferiority_h1=PASS non_inferiority_latency=FAIL retention=PASS soak=PASS write_w1=PASS
+    Gate 0-X1: Gate 0-X1 pass: repeat=0.0000 (<=0.10), slow_rate 0.0000/0.0000 (<=0.35), gap/refill/calibration inside the frozen bounds
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.
+zero-slow      exit=1 VERDICT: PASS
+    GATES: concurrency_x1=PASS non_inferiority_h1=PASS non_inferiority_latency=PASS retention=PASS soak=PASS write_w1=PASS
+    Gate 0-X1: Gate 0-X1 pass: repeat=0.0000 (<=0.10), slow_rate 0.0000/0.0000 (<=0.35), gap/refill/calibration inside the frozen bounds
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.
+arm-swap       exit=1 VERDICT: NOT_PROVEN(NP-VOID)
+    GATES: concurrency_x1=PASS non_inferiority_h1=PASS non_inferiority_latency=PASS retention=PASS soak=PASS write_w1=PASS
+    Gate 0-X1: Gate 0-X1 pass: repeat=0.0000 (<=0.10), slow_rate 0.0000/0.0000 (<=0.35), gap/refill/calibration inside the frozen bounds
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.
+legtxt-arm     exit=1 VERDICT: NOT_PROVEN(NP-VOID)
+    GATES: concurrency_x1=PASS non_inferiority_h1=PASS non_inferiority_latency=PASS retention=PASS soak=PASS write_w1=PASS
+    Gate 0-X1: Gate 0-X1 pass: repeat=0.0000 (<=0.10), slow_rate 0.0000/0.0000 (<=0.35), gap/refill/calibration inside the frozen bounds
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0354(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.
+gate0-repeat   exit=1 VERDICT: NOT_PROVEN(NP-INSTRUMENT)
+    GATES: concurrency_x1=NOT_PROVEN non_inferiority_h1=PASS non_inferiority_latency=PASS retention=PASS soak=NOT_PROVEN write_w1=PASS
+    Gate 0-X1: Gate 0-X1 NP-INSTRUMENT: repeat |ln(tp1/tp2)| = 0.4055 > 0.10
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.
+gate0-stall    exit=1 VERDICT: NOT_PROVEN(NP-INSTRUMENT)
+    GATES: concurrency_x1=NOT_PROVEN non_inferiority_h1=PASS non_inferiority_latency=PASS retention=PASS soak=NOT_PROVEN write_w1=PASS
+    Gate 0-X1: Gate 0-X1 NP-INSTRUMENT: run1 slow_rate 0.3600 > 0.35
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.
+gate0-gap      exit=1 VERDICT: NOT_PROVEN(NP-INSTRUMENT)
+    GATES: concurrency_x1=NOT_PROVEN non_inferiority_h1=PASS non_inferiority_latency=PASS retention=PASS soak=NOT_PROVEN write_w1=PASS
+    Gate 0-X1: Gate 0-X1 NP-INSTRUMENT: block_gap_seconds 6.000 > 5.0; block_gap_seconds 6.000 > 5.0
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.
+gate0-empty    exit=1 VERDICT: NOT_PROVEN(NP-INSTRUMENT)
+    GATES: concurrency_x1=NOT_PROVEN non_inferiority_h1=PASS non_inferiority_latency=PASS retention=PASS soak=NOT_PROVEN write_w1=PASS
+    Gate 0-X1: Gate 0-X1 NP-INSTRUMENT: _gate0-x1-run1: summary.json missing
+    non_inferiority_latency r1: F1.select-1 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); F1.select-1 pb tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); L1.list-20 tm10=1.0500(tm<=1.10) ciUp=1.0500(ci<=1.20); B1.batch-20 tm10=1.

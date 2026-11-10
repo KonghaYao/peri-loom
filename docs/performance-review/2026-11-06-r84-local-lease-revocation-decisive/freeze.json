@@ -1,0 +1,414 @@
+{
+  "schema_version": "r84-freeze-v1",
+  "round": "R84",
+  "criteria_version": "r84-v7",
+  "directory": "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive",
+  "frozen_at_utc": "2026-11-09T01:23:26Z",
+  "frozen_before_any_r84_leg": true,
+  "r84_measurement_data_in_repo": false,
+  "inputs": {
+    "r83_criteria": {
+      "path": "/private/tmp/r83-construction/wt/docs/performance-review/2026-11-08-r83-local-lease-revocation-decisive/criteria.json",
+      "sha256": "9e88918e137409861d82f34b76c44ce69abea7cec37741b813ff080fb5806af3",
+      "lines": 6319,
+      "bytes": 356075,
+      "worktree_head": "f75ff67a3fc3bf833403cf70f807e065f6c5eae2"
+    },
+    "delta": {
+      "path": "r84-criteria-delta.md",
+      "source_path": "/private/tmp/r84-spec/r84-criteria-delta-v6.md",
+      "revision": "v7 (local copy revised from the read-only v6 source; v7 只改 rule_8 的臂字符类)",
+      "sha256": "2f7098273bebd821a62dcb22f165a0a2780789b7ea35e35fc69cbb95160bf66b",
+      "lines": 2593,
+      "bytes": 226756
+    },
+    "changelog": {
+      "path": "v6-changelog.md",
+      "sha256": "4a67b7e11e783135222210bc62da16bb00a40668662f06d858f27047b2bf8139",
+      "lines": 244,
+      "bytes": 23383
+    },
+    "audit": {
+      "path": "verify-v6/v6-audit.md",
+      "sha256": "ec55e7c865e9a9d6630184c24ba273ef8acb5bc9a617f6c76bf8617c0bf16c80",
+      "lines": 259,
+      "bytes": 25615,
+      "verdict": "PARTIAL",
+      "blocking": 0,
+      "report_items": [
+        "R-A",
+        "R-B",
+        "R-C",
+        "R-D",
+        "R-E",
+        "R-F",
+        "R-G"
+      ]
+    },
+    "changelog_v7": {
+      "path": "v7-changelog.md",
+      "sha256": "9a4249e4e6e56b726780f253c27013e05efe7bd4b4499b6f1aff97576af7e3cd",
+      "lines": 377,
+      "bytes": 26111
+    }
+  },
+  "merged_criteria": {
+    "path": "criteria.json",
+    "sha256": "a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56",
+    "lines": 6841,
+    "bytes": 397692,
+    "canonical_sha256": "c14d972fce7594a097ff9530f79bbb53d2cd9eadc18a0a810057e7db034e5427",
+    "serialization": "json.dumps(indent=2, ensure_ascii=False) + one trailing LF (byte-identical round-trip of the R83 file)"
+  },
+  "generator": {
+    "path": "make_r84_criteria.py",
+    "sha256": "c03049d28ec970401920b9d8de21489c184995f38adaba44f871d9271a785547",
+    "runs": 2,
+    "deterministic": true
+  },
+  "ops": {
+    "total": 26,
+    "replace": 13,
+    "add": 13,
+    "delete": 0
+  },
+  "leaf_counts": {
+    "r83": {
+      "scalar": 4001,
+      "empty_containers": 46,
+      "total_including_empty": 4047
+    },
+    "merged": {
+      "scalar": 4383,
+      "empty_containers": 46,
+      "total_including_empty": 4429
+    }
+  },
+  "leaf_diff_r83_to_merged": {
+    "changed": 23,
+    "deleted": 6,
+    "added": 388,
+    "deleted_paths": [
+      "performance.scenarios[5].gated_level",
+      "performance.scenarios[5].legs_order_round1[2]",
+      "performance.scenarios[5].legs_order_round1[3]",
+      "performance.scenarios[5].legs_order_round2[2]",
+      "performance.scenarios[5].legs_order_round2[3]",
+      "performance.scenarios[5].levels_note"
+    ],
+    "all_deleted_under": "performance.scenarios[5]",
+    "replacement_scenario_report_only": true,
+    "replacement_scenario_gate_owner": "X1S.c8-sustained"
+  },
+  "leaf_diff_v5_to_v6": {
+    "changed": 6,
+    "added": 0,
+    "deleted": 0,
+    "v5_canonical_sha256": "2f17c0387663d0a6bd8b94622576acf98e0e7d71557b031fdeafd874859421c9",
+    "v6_canonical_sha256": "946d5e31a10487dca471df44c38c21088dc412de9b31c07fdb6e2009ca5ed80f",
+    "changes": [
+      {
+        "path": "performance.gates.concurrency_x1.rule",
+        "v5": "主统计量 R_round = tp_arm(F)/tp_arm(C)（warmup=false 的计时块）；两轮都 >= 0.90；吞吐的 4 腿 cluster-bootstrap 95% CI 下界 >= 0.80（X1-P2，v5 报告项 E7 补回该字面）。p95 比 <= 1.10 且其 4 腿 cluster-bootstrap 95% CI 上界 <= 1.35；p95 比 > 1.10 无条件 FAIL。p50 比 <= 1.10 且 CI 上界 <= 1.20。slow_rate 比 <= 1.20 通过；(1.20,1.50] 记 NOT_PROVEN(NP-TAIL)；> 1.50 且单侧 Fisher p < 0.01 判 FAIL。c1/c4/c16 只报告（X1L.ladder）。",
+        "v6": "主统计量 R_round = tp_arm(F)/tp_arm(C)（warmup=false 的计时块）；两轮都 >= 0.90；吞吐的 4 腿 cluster-bootstrap 95% CI 下界 >= 0.80（X1-P2，v5 报告项 E7 补回该字面）。p95 比 <= 1.10 且其 4 腿 cluster-bootstrap 95% CI 上界 <= 1.35；p95 比 > 1.10 无条件 FAIL。p50 比 <= 1.10 且 CI 上界 <= 1.20。slow_rate 比 <= 1.20 通过；> 1.50 且单侧 Fisher p < 0.01 判 FAIL（灾难闸，B4 先于归约）；其余 slow_rate 比 > 1.20（含 > 1.50 但单侧 Fisher p >= 0.01）一律记 NOT_PROVEN(NP-TAIL)，该带没有上界（v6 报告项 R1）。c1/c4/c16 只报告（X1L.ladder）。",
+        "declared_by_op": 4,
+        "source_line_v6_doc": 1819,
+        "reason": "R1 band: slow_rate >1.20 without catastrophe gate => NP-TAIL, no upper bound"
+      },
+      {
+        "path": "performance.gates.concurrency_x1.slow_rate_clause.middle",
+        "v5": "1.20 < 比 <= 1.50 => 记入 unmet 的 NP-TAIL；与 NP-EFFICACY 同时命中时按 4.0.4 序取 NP-TAIL",
+        "v6": "比 > 1.20 且未触发灾难闸（> 1.50 且单侧 Fisher p < 0.01 判 FAIL，B4 先于 B6）=> 记入 unmet 的 NP-TAIL（该带无上界；含 > 1.50 但 p >= 0.01）；与 NP-EFFICACY 同时命中时按 4.0.4 序取 NP-TAIL",
+        "declared_by_op": 4,
+        "source_line_v6_doc": 1842,
+        "reason": "R1 band: same change in the clause copy"
+      },
+      {
+        "path": "performance.statistics.sample_count_check",
+        "v5": "F1 每臂 500 个 timed 样本（2 轮 x 2 leg x 125）。H1 每臂每轮 40 个（2 leg x 20，revision 3 由 5 上调到 20，见 revision_3.changes）。**B1 每臂每轮 4 leg x 60 = 240 个 timed 样本**（r84 由 20 上调到 60，见 revision_4.numeric_authority.sample_sizes.note）；**X1S 每腿 4,000 条记录、其中计时 3,200 条、16 个计时块**。R67 已证明 <5ms 场景不能用腿中位数做验收；主统计量用合并样本的 trimmed mean，CI 用 cluster bootstrap 反映 leg 的不确定度。「成本为 0」的证据由 Gate 0 的机制核验承担。",
+        "v6": "F1 每臂 500 个 timed 样本（2 轮 × 2 leg × 125）。H1 每臂每轮 40 个（2 leg × 20，revision 3 由 5 上调到 20，见 revision_3.changes）。**B1 每臂每轮 4 leg × 60 = 240 个 timed 样本**（r84 由 20 上调到 60，见 revision_4.numeric_authority.sample_sizes.note）；**X1S 每腿 4,000 条记录、其中计时 3,200 条、16 个计时块**。R67 已证明 <5ms 场景不能用腿中位数做验收；主统计量用合并样本的 trimmed mean，CI 用 cluster bootstrap 反映 leg 的不确定度。「成本为 0」的证据由 Gate 0 的机制核验承担。",
+        "declared_by_op": 9,
+        "source_line_v6_doc": 2039,
+        "reason": "R3 typography: ASCII x -> U+00D7 (4 places); no numeric change"
+      },
+      {
+        "path": "performance.statistics_v84.not_proven_reasons.NP-TAIL",
+        "v5": "slow_rate 比 ∈(1.20,1.50]；B1 尾率差 >=+5pp 但 Fisher p >=0.05（B6）",
+        "v6": "slow_rate 比 >1.20 且未触发灾难闸（>1.50 且单侧 Fisher p <0.01，由 X1-F5 在 B4 先判 FAIL；含 >1.50 但 p >=0.01）；B1 尾率差 >=+5pp 但 Fisher p >=0.05（B6）",
+        "declared_by_op": 15,
+        "source_line_v6_doc": 2153,
+        "reason": "R1 band: NP-TAIL definition copy"
+      },
+      {
+        "path": "performance.statistics_v84.version",
+        "v5": "r84-stats-v5",
+        "v6": "r84-stats-v6",
+        "declared_by_op": 15,
+        "source_line_v6_doc": 2134,
+        "reason": "version self-reference: r84-stats-v5 -> r84-stats-v6"
+      },
+      {
+        "path": "performance.verdict_rules.NOT_PROVEN_triggers[6]",
+        "v5": "slow_rate 比 ∈ (1.20,1.50] 或 B1 尾率差 >= +5pp 但 p >= 0.05 => NOT_PROVEN(NP-TAIL)",
+        "v6": "slow_rate 比 > 1.20（含 > 1.50 但 p >= 0.01；> 1.50 且 p < 0.01 先由 X1-F5 判 FAIL）或 B1 尾率差 >= +5pp 但 p >= 0.05 => NOT_PROVEN(NP-TAIL)",
+        "declared_by_op": 22,
+        "source_line_v6_doc": 2398,
+        "reason": "R1 band: trigger copy"
+      }
+    ]
+  },
+  "audit_hard_gates": {
+    "A1_A2_leaf_diff": {
+      "changed": 6,
+      "added": 0,
+      "deleted": 0,
+      "status": "PASS"
+    },
+    "B1_truth_table": {
+      "v6": "28/28",
+      "v5": "27/28",
+      "status": "PASS"
+    },
+    "H9_reproducibility": {
+      "sha256": "b92cc3f7d5948e2f9062ffa3cbb5b14ad39d0b75d6f69911481f9b0e6c5c0bec",
+      "status": "PASS"
+    }
+  },
+  "thresholds": {
+    "count": 40,
+    "canonical_sha256": "bd1df483f805c4baa7c8cffd51b874e8a42d2ccafb23669b304ddd85a67555a3",
+    "equals_appendix_c": true,
+    "numeric_changes_vs_r83": 0,
+    "grid": {
+      "pairs": 501501,
+      "relaxations": 0,
+      "tightenings": 297300,
+      "both_true": 64061
+    }
+  },
+  "conclusion_ceiling": {
+    "block_sha256": "0c35cbd98c2d79cdfdbbacb9b6cda00e434a9ce4667b3abd1027c6f50071873d",
+    "block_bytes": 1335,
+    "items": 6,
+    "version": "r84-cc-v4"
+  },
+  "legacy_r83": {
+    "eight_numbers": {
+      "soak_k3_last_over_first": {
+        "C_r1": 0.8675,
+        "F_r1": 0.8913,
+        "C_r2": 0.9124,
+        "F_r2": 0.9048,
+        "source": "legs/perf-results.json:3130,3143,3160,3173",
+        "algorithm": "per arm-round: two legs; take each leg soak/summary.json blocks[warmup=false]; mean(throughput_qps of last 3 blocks across both legs) / mean(first 3 blocks across both legs); block-equal weight; 6 blocks per round-arm, 12 blocks over both rounds",
+        "inputs": "legs/soak-json-pipeline-{C,F}-r{1,2}-*/soak/summary.json",
+        "recomputed": {
+          "C_r1": 0.8675,
+          "F_r1": 0.8913,
+          "C_r2": 0.9124,
+          "F_r2": 0.9048
+        }
+      },
+      "x1_c8_qps_ratio": {
+        "r1": 0.8302,
+        "r2": 1.5,
+        "source": "legs/perf-results.json:3044,3109 (c8_requests=100; c8_elapsed_ms 88/106 and 111/74 at :2994,:3018,:3059,:3083)",
+        "algorithm": "per arm-round: sum meta.json x1_levels[level==8].harness_line.elapsed_ms over the two legs; n=100; qps=n/(sum_ms/1000); ratio=F/C",
+        "inputs": "legs/x1-json-pipeline-{C,F}-r{1,2}-*/meta.json (x1_levels level=8) and perf-results.json c8_requests/c8_elapsed_ms",
+        "per_cell": {
+          "C_r1": 1136.364,
+          "F_r1": 943.396,
+          "C_r2": 900.901,
+          "F_r2": 1351.351
+        },
+        "recomputed": {
+          "r1": 0.8302,
+          "r2": 1.5
+        }
+      },
+      "x1_c8_p95_ratio": {
+        "r1": 0.7573,
+        "r2": 0.6877,
+        "source": "r84-criteria-delta-v6.md:1290 (G7); recomputed from legs/x1-json-pipeline-{C,F}-r{1,2}-*/raw.jsonl (c8 timed records, linear interpolation). R83 perf-results declares 0.7567/0.6872 at :3037,:3102 from summary.c8_p95; the 0.0006/0.0005 difference is percentile implementation, not a data change.",
+        "algorithm": "per arm-round: pool raw.jsonl records with phase==\"timed\" and concurrency==8 across the two legs (n=100); sort duration_ms; linear interpolation pos=(n-1)*0.95; ratio=F/C",
+        "inputs": "legs/x1-json-pipeline-{C,F}-r{1,2}-*/raw.jsonl",
+        "per_cell": {
+          "C_r1": 39.6418,
+          "F_r1": 30.0189,
+          "C_r2": 31.3381,
+          "F_r2": 21.5522
+        },
+        "recomputed": {
+          "r1": 0.7573,
+          "r2": 0.6877
+        }
+      }
+    },
+    "g7_third_item": {
+      "b1_r2_tm10": 1.0944,
+      "b1_r2_ci_upper": 1.3255,
+      "source": "r84-criteria-delta-v6.md:1290; legs/perf-results.json B1 block; audit i-stats.log",
+      "algorithm": "B1 r2 10% trimmed mean over 160 timed samples (8 legs x 20) and 2,000-iteration cluster/bootstrap CI; audit i-stats.log gives point 1.094390 and CI [0.5614,1.9663] for the raw clustering; R83 perf-results declares CI [0.8834,1.3255] for its own 2,000-iteration scheme (seed 20261108). G7③ only requires that the checker must not output PASS; both readings have CI upper > 1.20."
+    }
+  },
+  "report_items": {
+    "R-A": {
+      "summary": "changelog calls the v5:2106 copy 'op01'; it is actually inside op14 (performance.statistics_v84)",
+      "affects_merged_leaves": false,
+      "affects_thresholds": false,
+      "affects_assertion_expressions": false,
+      "basis": "v6-changelog.md:24,32,206; r84-criteria-delta-v6.md:2131 (op15 path), :2153 (copied NP-TAIL text)"
+    },
+    "R-B": {
+      "summary": "changelog says added=62; independent flatten gives 388 (counting convention)",
+      "affects_merged_leaves": false,
+      "affects_thresholds": false,
+      "affects_assertion_expressions": false,
+      "basis": "v6-changelog.md:179; verify-v6/out/h7-redline.log (H7a: changed=23 added=388 deleted=6)"
+    },
+    "R-C": {
+      "summary": "'entire R83 paragraph byte-identical' is imprecise; R83 prefix and R67 suffix are preserved with an r84 clause inserted between",
+      "affects_merged_leaves": false,
+      "affects_thresholds": false,
+      "affects_assertion_expressions": false,
+      "basis": "v6-changelog.md:69; verify-v6/out/e-r4-e3.log"
+    },
+    "R-D": {
+      "summary": "'8 order combinations' is not definable; only 4 (B2/B3 x B6/B7); truth table itself is 28/28",
+      "affects_merged_leaves": false,
+      "affects_thresholds": false,
+      "affects_assertion_expressions": false,
+      "basis": "r84-criteria-delta-v6.md:1149; verify-v6/out/c1-c2-a21.log"
+    },
+    "R-E": {
+      "summary": "Monte-Carlo-derived numbers (24.45%, 15.19%/15.38%, 11.03%) are model-dependent and not bit-reproducible; 12.94% boundary is reproducible",
+      "affects_merged_leaves": false,
+      "affects_thresholds": false,
+      "affects_assertion_expressions": false,
+      "basis": "r84-criteria-delta-v6.md:387-388,789,1896; verify-v6/out/i-mc.log, i-mc2.log, i-p95-se.log"
+    },
+    "R-F": {
+      "summary": "clause counts 101 mirrors / 22 pins are not reproducible under the auditor's counting convention; relative result (0 clause regression across R83/v5/v6) holds",
+      "affects_merged_leaves": false,
+      "affects_thresholds": false,
+      "affects_assertion_expressions": false,
+      "basis": "r84-criteria-delta-v6.md:155; verify-v6/out/h3-clauses.log"
+    },
+    "R-G": {
+      "summary": "audit hygiene event: two __pycache__ files were created and deleted; no content changes",
+      "affects_merged_leaves": false,
+      "affects_thresholds": false,
+      "affects_assertion_expressions": false,
+      "basis": "v6-audit.md §7"
+    }
+  },
+  "freeze_time_observations": [
+    {
+      "id": "F-O1",
+      "severity": "non-blocking-to-freeze; must be resolved before measurement",
+      "summary": "B1 leg count is inconsistent inside the frozen tree: performance.scenarios[3].legs_order_round1/2 each contain 4 legs (2 per arm per round), while performance.gates.non_inferiority_latency.rule_b1 says legs_per_arm_per_round=4 and gate_sample_set says 4 legs x 60 = 240 samples per arm-round. §9 of the delta plans 16 B1 legs (4 per arm per round).",
+      "paths": [
+        "performance.scenarios[3].legs_order_round1",
+        "performance.scenarios[3].legs_order_round2",
+        "performance.gates.non_inferiority_latency.rule_b1.legs_per_arm_per_round",
+        "performance.gates.non_inferiority_latency.rule_b1.gate_sample_set"
+      ]
+    },
+    {
+      "id": "F-O2",
+      "severity": "non-blocking-to-freeze; must be resolved before measurement",
+      "summary": "performance.scenarios[7] (SOAK.c8) is an R83 legacy scenario retained in the tree; gates.soak.scenario points to X1S.c8-sustained and the shared_leg_group rule says X1S's 16 legs serve both concurrency_x1 and soak. §9's 36/84 leg counts do not include a separate SOAK.c8 leg set.",
+      "paths": [
+        "performance.scenarios[7]",
+        "performance.gates.soak.scenario",
+        "performance.statistics_v84.shared_leg_group"
+      ]
+    },
+    {
+      "id": "F-O3",
+      "severity": "naming only",
+      "summary": "Directory name follows the task assignment (2026-11-06). The wall-clock freeze is 2026-11-08 UTC, matching the R83 directory's 2026-11-08 prefix; if the campaign date should drive the name, rename to 2026-11-08-r84-local-lease-revocation-decisive before the first leg.",
+      "paths": [
+        "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive"
+      ]
+    },
+    {
+      "id": "F-O4",
+      "severity": "checker-implementation note; no criteria change",
+      "summary": "The 8 legacy numbers use two different fields: X1 qps comes from the level wall-clock (sum of meta.json x1_levels[level==8].harness_line.elapsed_ms; integer ms), while X1 p95 comes from raw duration_ms pooled with linear interpolation. Recomputing qps from raw duration sums yields 0.8405/1.5844 (see verify-v6/out/i-stats.log), which does not match the G7 pins 0.8302/1.5000. The G7 formula \"qps = n_total / sum(elapsed_ms/1000)\" is satisfied by the level wall-clock reading.",
+      "paths": [
+        "r84-criteria-delta-v6.md:1290 (G7)",
+        "legs/perf-results.json c8_elapsed_ms",
+        "legs/x1-json-pipeline-*/meta.json x1_levels[].harness_line.elapsed_ms"
+      ]
+    },
+    {
+      "id": "F-O5",
+      "severity": "metadata note; no criteria change",
+      "summary": "The merged tree still carries round=\"R83\", title and kind from the R83 base; none of the 26 ops changes them. The r84 identity is carried by the delta merge_version \"r84-v7\" (v6: \"r84-v6\"), statistics_v84.version \"r84-stats-v6\", and this freeze. If the campaign or report expects criteria.round == \"R84\", that is a metadata change not included in v6 and must be decided before measurement.",
+      "paths": [
+        "round",
+        "title",
+        "kind",
+        "performance.statistics_v84.version"
+      ]
+    }
+  ],
+  "verify_v6_manifest_sha256": "992124c1faa5dac30113ff8445262946bcd74e9a8036a1234b908ef8b6138e49",
+  "reproduction": "python3 make_r84_criteria.py --base <R83 criteria.json> --delta r84-criteria-delta.md --out criteria.json",
+  "leaf_diff_v6_to_v7": {
+    "changed": 1,
+    "added": 0,
+    "deleted": 0,
+    "v6_canonical_sha256": "946d5e31a10487dca471df44c38c21088dc412de9b31c07fdb6e2009ca5ed80f",
+    "v7_canonical_sha256": "c14d972fce7594a097ff9530f79bbb53d2cd9eadc18a0a810057e7db034e5427",
+    "changes": [
+      {
+        "path": "performance.preregistration_v84.rule_8_commit_message",
+        "v6": "arm character class [CF] (allowed C or F only)",
+        "v7": "arm character class [ACF] (allows the mandatory A arm; every other character of the regex is unchanged)",
+        "declared_by_op": 18,
+        "source_line_v7_doc": "§0 top v7 note / appendix C op18",
+        "reason": "v6 rule_8 was mutually exclusive with scenarios[0]/[1].arms = [A,C,F]: 8 of 84 legs are A legs and must stay; a faithful campaign failed G6.10/G6.11"
+      }
+    ]
+  },
+  "thresholds_lineage": {
+    "path": "checks/thresholds.json",
+    "sha256": "1613697c2fe602e2398446e03d55e57f6d9e004537f8718c7ceb3d4304757f28",
+    "lines": 676,
+    "bytes": 23815,
+    "recorded_criteria_identity": {
+      "sha256": "424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df",
+      "lines": 6841,
+      "bytes": 397691
+    },
+    "superseded_criteria_identities": [
+      {
+        "sha256": "424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df",
+        "lines": 6841,
+        "bytes": 397691,
+        "label": "r84-v6"
+      }
+    ],
+    "rule": "G1.2b accepts thresholds.json.criteria_identity iff it equals the live criteria.json, or it appears verbatim (sha256+lines+bytes) in this list AND the live criteria.json is the tree pinned by merged_criteria; thresholds.json is byte-frozen (G1.2) and v7 moved no threshold line, so it was not re-cut",
+    "v7_evidence": "G1.7 pins all 40 threshold entries' criteria_line + literal + parsed value against the live criteria.json; the 40 values and line numbers are identical in v6 and v7 (v7 only moved one string inside preregistration_v84)"
+  },
+  "checker": {
+    "path": "checks/check.py",
+    "sha256": "f42d6f4ff05acf8b23bcadd1444f4fe2adee49c225441b9913bb24ba4f038d13",
+    "lines": 4629,
+    "bytes": 225579,
+    "thresholds_sha256_unchanged": "1613697c2fe602e2398446e03d55e57f6d9e004537f8718c7ceb3d4304757f28",
+    "second_impl_sha256_unchanged": "4160cd33a5c15de61547065dd57e6fc4280bc9335bb91aa7901f1b03dd79331e",
+    "v7_changes": [
+      "G1/G2/G6 NOT_PROVEN now downgrades a would-be PASS to NOT_PROVEN(<the item's own NP id>) and sets merge_allowed=false (FAIL still maps to NP-VOID)",
+      "G1.2b accepts the thresholds.json criteria_identity declared in freeze.json.thresholds_lineage (v7 lineage only; any other mismatch is still FAIL)"
+    ],
+    "v7b_changes": [
+      "v7b B-1: gate_mapping now folds EVERY evaluated check line (G1-G6 + A01-A24) into the one campaign label, and merge_allowed / the process exit code read only that label (merge_permitted()); a G3 FAIL -> NOT_PROVEN(NP-EFFICACY), a G5 FAIL -> FAIL, a G4 FAIL -> CheckerError (exit 2, no MERGE_ALLOWED line), a G8 FAIL -> NOT_PROVEN(NP-REPORTING) (unreachable while G8 is U-3)",
+      "v7b B-1: deterministic precedence written into checks/README.md and v7-changelog.md 9.4 -- G4 error > FAIL (performance or G5) > NP-VOID > NP-EFFICACY > NP-REPORTING; multiple NOT_PROVEN reasons still reduce by the frozen statistics_v84.reason_priority",
+      "v7b: --self-test T23-T29 cover the four foldings, the A-series case, the G5+G1 combination, the G4 error path and the single-source predicate (PASS 77 -> 84)"
+    ]
+  }
+}

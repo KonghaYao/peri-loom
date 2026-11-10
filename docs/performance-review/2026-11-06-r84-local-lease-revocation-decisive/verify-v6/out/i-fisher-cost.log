@@ -1,0 +1,36 @@
+=== R-10: exact hypergeometric (N=25600, n_arm=12800, baseline=0.15) ===
+  K_C = 1920
+  critical k* = 1987  null size P(X>=k*) = 0.00995266 (doc 0.009953)
+  null size at k=1987 = 0.00995266
+
+  power at true ratio r: F slow = 0.15*r*12800
+   r=1.0800  K_F=2074  power=0.641210  (64.1210%)
+   r=1.1400  K_F=2189  power=0.989714  (98.9714%)
+   r=1.1404  K_F=2190  power=0.990164  (99.0164%)
+   r=1.1500  K_F=2208  power=0.995786  (99.5786%)
+  doc: F=2074 -> 64.12% ; F=2073 -> 63.48% ; F=2072 -> 62.83% ; >99% needs ~1.1404
+   F=2072 -> power=0.628285
+   F=2073 -> power=0.634767
+   F=2074 -> power=0.641210
+  ratio for >=99% power: 1.1404 (doc 1.1404)
+
+=== §9: cost decomposition from campaign.log ===
+  legs seen: 72 (starts=72 ends=72)
+  n legs with both boundaries = 72
+  sum of per-leg durations = 1415.0 s = 23.583 min (doc 1415.0 s = 23.583 min)
+  first leg start -> last leg end = 1566.0 s = 26.100 min (doc 1566.0 s = 26.100 min)
+  difference = 151.0 s = 2.517 min (doc 151.0 s = 2.517 min)
+  gaps n=71 median=2.00 min=2.00 max=3.00 sum=151.0
+
+  meta.*_utc cross-check
+  per-leg diff histogram (leg-boundary minus meta) = {0.0: 66, 1.0: 2}
+  meta sum = 1347.0 s ; leg-boundary sum = 1349.0 s ; diff = 2.0 s (doc 1409.0 / 1415.0 / 6.0)
+
+=== §2.1 note: pooled last8/first8 and leg-mean ===
+  (window = first80/last80 per client; the "last8/first8 blocks" variant needs block-level windows)
+  pooled per-request last/first (inverse of E1) = 1.092168
+  leg mean = 1.096306  sd = 0.102030  (doc 1.0168 +- 0.0965 for the block variant)
+
+  block-level first8/last8 (doc: pooled 1.0126, leg mean 1.0168 sd 0.0965)
+  leg-mean of normalised last8/first8 = 1.016766 sd=0.096475
+  NOTE: pooled variant needs normalisation convention; see report

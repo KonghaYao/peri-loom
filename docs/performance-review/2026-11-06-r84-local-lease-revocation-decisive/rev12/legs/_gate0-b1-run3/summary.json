@@ -1,0 +1,35 @@
+{
+  "scenario": "b1",
+  "synthetic": false,
+  "blocks": [
+    {
+      "block": 0,
+      "requests": 20,
+      "wall_ms": 63.62075,
+      "warmup": false,
+      "failures": 0
+    },
+    {
+      "block": 1,
+      "requests": 20,
+      "wall_ms": 112.079918,
+      "warmup": false,
+      "failures": 0
+    },
+    {
+      "block": 2,
+      "requests": 20,
+      "wall_ms": 92.020212,
+      "warmup": false,
+      "failures": 0
+    }
+  ],
+  "warmup_blocks": 0,
+  "block_gap_seconds": 2.0,
+  "initial_refill_seconds": 0.0,
+  "calibration": {
+    "requests": 60,
+    "failures": 0
+  },
+  "concurrency": 1
+}

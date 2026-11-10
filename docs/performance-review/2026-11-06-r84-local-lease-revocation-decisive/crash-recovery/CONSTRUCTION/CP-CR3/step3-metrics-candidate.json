@@ -1,0 +1,247 @@
+{
+  "status": 200,
+  "isolation": {
+    "/cleanup_ledger/isolated_records/count": 1,
+    "/cleanup_ledger/isolated_records/oldest_age_ms": 42,
+    "/cleanup_ledger/isolated_records/state_read": "ok",
+    "/errors_total/database_isolated": 1,
+    "/projects/default/unknown_held": 1,
+    "/rejected_requests_total": 1,
+    "/rejection_reasons_total/quarantine": 1,
+    "/unknown_held_permits": 1,
+    "/unknown_recovery": "operator_worker_terminal_proof_required_no_automatic_release"
+  },
+  "full": {
+    "error": null,
+    "ok": true,
+    "request_id": "",
+    "result": {
+      "action_latency_ns_total": {
+        "open": 6179083
+      },
+      "action_latency_semantics": "all_answered_requests_including_refusals",
+      "actions_total": {
+        "open": 1
+      },
+      "active_permits": 1,
+      "admitted_requests_semantics": "held_an_admission_permit_a_refusal_after_the_permit_counts_as_admitted_and_rejected",
+      "admitted_requests_total": 1,
+      "audit": {
+        "admitted_by_class": {
+          "completion": 0,
+          "rejection": 0,
+          "request": 0
+        },
+        "admitted_bytes": 0,
+        "admitted_bytes_by_class": {
+          "completion": 0,
+          "rejection": 0,
+          "request": 0
+        },
+        "admitted_count": 0,
+        "dropped_by_class": {
+          "completion": 0,
+          "rejection": 0,
+          "request": 0
+        },
+        "dropped_semantics": "records refused before admission; accepted records are never dropped",
+        "dropped_total": 0,
+        "durability_source": "audit_file_v1",
+        "fsync_count": 1,
+        "fsync_ns_max": 4406208,
+        "fsync_ns_total": 4406208,
+        "fsync_scope": "audit_file",
+        "head_checkpoint_attempts_total": 0,
+        "head_checkpoint_failures_total": 0,
+        "head_checkpoint_in_progress": false,
+        "head_checkpoint_ns_total": 0,
+        "in_flight_count": 0,
+        "limits": {
+          "completion_bytes": 4194304,
+          "completion_slot_bytes": 4096,
+          "completion_slots": 1024,
+          "queue_bytes": 8388608,
+          "queue_count": 4096,
+          "rejection_bytes": 524288,
+          "rejection_count": 256,
+          "request_bytes": 2097152,
+          "request_count": 1024
+        },
+        "observed_admitted_bytes_max": 4096,
+        "observed_admitted_max": 1,
+        "queue_age_ms": 0,
+        "queue_bytes": 0,
+        "queue_count": 0,
+        "reserved_completion_bytes": 0,
+        "reserved_completion_slots": 0
+      },
+      "cleanup_age_semantics": "in_process_observation_durable_operation_records_carry_no_timestamp",
+      "cleanup_ledger": {
+        "isolated_records": {
+          "count": 1,
+          "oldest_age_ms": 42,
+          "state_read": "ok"
+        },
+        "orphan_sessions": {
+          "count": 0,
+          "oldest_age_ms": 0
+        },
+        "pending_close": {
+          "count": 0,
+          "exhausted": 0,
+          "last_failure": "",
+          "oldest_age_ms": 0
+        }
+      },
+      "cleanup_retry": "bounded_close_retry_no_sql_replay",
+      "cold_load_instrumentation": "not_exposed_by_worker_sql_protocol",
+      "deferred_durability": {
+        "enqueued_total": 0,
+        "inline_total": 0,
+        "maximum": 4096,
+        "pending": 0,
+        "pending_max": 0,
+        "semantics": "completion barriers paid after the reply; a record beyond the bound pays its barrier inline before the reply is flushed"
+      },
+      "deferred_session_close": {
+        "enqueued_total": 0,
+        "failed_total": 0,
+        "flushed_total": 0,
+        "inline_total": 0,
+        "maximum": 256,
+        "pending": 0,
+        "pending_max": 0,
+        "per_database_maximum": 4,
+        "retried_total": 0,
+        "semantics": "read-only stateless session worker closes dispatched after the reply; a session beyond the bound closes inline before the reply, a failed close retries through the cleanup ledger",
+        "unresolved_total": 0
+      },
+      "errors_total": {
+        "database_isolated": 1
+      },
+      "execute_latency_semantics": "execute_not_all_commits",
+      "native": {
+        "authority": {
+          "status": "unavailable"
+        },
+        "scope": "actual_process_metrics_not_cluster_HA",
+        "workers": {
+          "worker-a": {
+            "status": "unavailable"
+          },
+          "worker-b": {
+            "status": "unavailable"
+          }
+        }
+      },
+      "observed_workers": {
+        "worker-a": {
+          "healthy": false,
+          "last_heartbeat_ms": 1794195317184,
+          "observed_load": 0
+        },
+        "worker-b": {
+          "healthy": false,
+          "last_heartbeat_ms": 1794195317184,
+          "observed_load": 0
+        }
+      },
+      "operation_settle": {
+        "exhausted_total": 0,
+        "refusal_values": [
+          "queue_full",
+          "state_closed",
+          "state_uncertain",
+          "state_frozen",
+          "operation_refused",
+          "other"
+        ],
+        "refused_total": {},
+        "retry_budget_ms": 300,
+        "retry_success_total": 0,
+        "retry_total": 0,
+        "semantics": "only a local journal queue refusal before any write is retried; the SQL call is never replayed and no lock is held across a backoff"
+      },
+      "projects": {
+        "default": {
+          "active": 1,
+          "classifying": 0,
+          "control_active": 0,
+          "observed_rate_tokens": "<REDACTED>",
+          "owner_active": 1,
+          "owner_rate_tokens": "<REDACTED>",
+          "sessions": 1,
+          "unknown_held": 1,
+          "writer_admission": false
+        }
+      },
+      "quota_scope": "single_gateway_process",
+      "rejected_requests_total": 1,
+      "rejection_reason_semantics": "named_platform_refusals_recorded_at_the_refusal_site_the_client_reply_keeps_its_published_code_and_fields",
+      "rejection_reason_values": [
+        "session_limit",
+        "concurrency_limit",
+        "rate_limit",
+        "writer_busy",
+        "classify_limit",
+        "close_lane_busy",
+        "quarantine",
+        "placement_unavailable",
+        "memory_budget",
+        "sql_bytes",
+        "deadline",
+        "operation_capacity",
+        "operation_queue_full",
+        "audit_capacity"
+      ],
+      "rejection_reasons_total": {
+        "quarantine": 1
+      },
+      "request_id_semantics": "correlation_only_not_sql_deduplication",
+      "session_seats": 1,
+      "session_seats_semantics": "occupied_session_seats_not_concurrency_permits_an_open_keeps_its_seat_until_close_or_idle_expiry",
+      "state_operation_cost": {
+        "operation_commits_total": 0,
+        "operation_index_entries_total": 0,
+        "operation_index_rebuilds_total": 0,
+        "operation_journal_appends_total": 0,
+        "operation_journal_assemble_ns_total": 0,
+        "operation_journal_batch_limit": 32,
+        "operation_journal_batch_max": 0,
+        "operation_journal_coalesced_total": 0,
+        "operation_journal_compact_record_limit": 4096,
+        "operation_journal_compaction_failures_total": 0,
+        "operation_journal_compaction_max_ns": 0,
+        "operation_journal_compaction_ns_total": 0,
+        "operation_journal_compaction_snapshot_ns_total": 0,
+        "operation_journal_compaction_sync_ns_total": 0,
+        "operation_journal_compaction_truncate_ns_total": 0,
+        "operation_journal_compactions_total": 0,
+        "operation_journal_encode_ns_total": 0,
+        "operation_journal_maximum_bytes": 8388608,
+        "operation_journal_ordered_total": 0,
+        "operation_journal_queue_limit": 256,
+        "operation_journal_queue_max": 0,
+        "operation_journal_queued": 0,
+        "operation_journal_records": 881,
+        "operation_journal_sync_ns_total": 0,
+        "operation_journal_syncs_total": 0,
+        "operation_journal_verify_ns_total": 0,
+        "operation_journal_wait_max_ns": 0,
+        "operation_journal_wait_ns_total": 0,
+        "operation_journal_witness_ns_total": 0,
+        "operation_journal_write_ns_total": 0,
+        "state_lock_wait_max_ns": 167,
+        "state_lock_wait_ns_total": 376,
+        "state_lock_waits_total": 10
+      },
+      "streaming_semantics": "bounded_worker_response_then_ndjson",
+      "successful_latency_ns_total": {},
+      "successful_latency_semantics": "successful_requests_only_refusals_never_enter_this_account",
+      "successful_requests_total": 0,
+      "unknown_held_permits": 1,
+      "unknown_recovery": "operator_worker_terminal_proof_required_no_automatic_release"
+    },
+    "version": 1
+  }
+}

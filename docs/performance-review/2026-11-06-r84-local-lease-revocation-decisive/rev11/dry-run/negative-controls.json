@@ -1,0 +1,177 @@
+{
+  "baseline_verdict": "PASS",
+  "controls": [
+    {
+      "control": "N01",
+      "title": "delete one execute entry (JSON)",
+      "expected_check": "G5.8",
+      "check_status": "FAIL",
+      "verdict": "FAIL",
+      "satisfied": true,
+      "evidence": "125 timed sample(s) break the entry invariant: [\"f1-json-a-r1-1: ['execute 0 != request_entries 2 - close 1']\", \"f1-json-a-r1-1: ['execute 0 != request_entries 2 - close 1']\", \"f1-json-a-r1-1: ['execute 0 != request_entries 2 - close 1']\"]",
+      "baseline_status": "PASS"
+    },
+    {
+      "control": "N02",
+      "title": "replace the execute entry with an error entry (B1)",
+      "expected_check": "G5.8",
+      "check_status": "NOT_PROVEN",
+      "verdict": "FAIL",
+      "satisfied": true,
+      "evidence": "60 sample(s) carry the platform error-entry signature (execute entries replaced by type=error entries): [\"b1-json-c-r1-1: ['error 1 != 0']\", \"b1-json-c-r1-1: ['error 1 != 0']\"]",
+      "baseline_status": "PASS"
+    },
+    {
+      "control": "N03",
+      "title": "duplicate one execute entry",
+      "expected_check": "G5.8",
+      "check_status": "FAIL",
+      "verdict": "FAIL",
+      "satisfied": true,
+      "evidence": "125 timed sample(s) break the entry invariant: [\"f1-json-a-r1-2: ['execute 2 != request_entries 2 - close 1']\", \"f1-json-a-r1-2: ['execute 2 != request_entries 2 - close 1']\", \"f1-json-a-r1-2: ['execute 2 != request_entries 2 - close 1']\"]",
+      "baseline_status": "PASS"
+    },
+    {
+      "control": "N04",
+      "title": "request_entries self-satisfying bypass (rev9 write)",
+      "expected_check": "G5.8",
+      "check_status": "FAIL",
+      "verdict": "FAIL",
+      "satisfied": true,
+      "evidence": "125 timed sample(s) break the entry invariant: [\"f1-json-c-r1-1: ['request_entries 1 != 2']\", \"f1-json-c-r1-1: ['request_entries 1 != 2']\", \"f1-json-c-r1-1: ['request_entries 1 != 2']\"]",
+      "baseline_status": "PASS"
+    },
+    {
+      "control": "N05",
+      "title": "meta.stamp removed",
+      "expected_check": "G6.6",
+      "check_status": "FAIL",
+      "verdict": "NOT_PROVEN(NP-VOID)",
+      "satisfied": true,
+      "evidence": "1 leg(s) carry a missing/mismatched stamp: ['l1-json-c-r1-1: meta.json.stamp missing criteria_sha256; meta.json.stamp missing criteria_commit']",
+      "baseline_status": "PASS"
+    },
+    {
+      "control": "N06",
+      "title": "meta.stamp differs from leg.txt",
+      "expected_check": "G6.6",
+      "check_status": "FAIL",
+      "verdict": "NOT_PROVEN(NP-VOID)",
+      "satisfied": true,
+      "evidence": "1 leg(s) carry a missing/mismatched stamp: [\"l1-json-c-r1-2: criteria_sha256: leg.txt 'f0fa8cf8f7cf3fa159e694bce98ab7d39abf7729441f5199c273a7c95f8a56ff' != meta.stamp 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'\"]",
+      "baseline_status": "PASS"
+    },
+    {
+      "control": "N07",
+      "title": "leg.txt stamp key misplaced",
+      "expected_check": "G6.6",
+      "check_status": "FAIL",
+      "verdict": "NOT_PROVEN(NP-VOID)",
+      "satisfied": true,
+      "evidence": "1 leg(s) carry a missing/mismatched stamp: ['l1-json-f-r1-1: leg.txt missing freeze_tree']",
+      "baseline_status": "PASS"
+    },
+    {
+      "control": "N08",
+      "title": "LEDGER rows out of order",
+      "expected_check": "G6.9",
+      "check_status": "FAIL",
+      "verdict": "NOT_PROVEN(NP-VOID)",
+      "satisfied": true,
+      "evidence": "ledger start_utc is not strictly monotonic: ['f1-json-f-r1-1 (2026-11-09T10:40:20+00:00) <= f1-json-f-r1-2 (2026-11-09T10:40:30+00:00)']",
+      "baseline_status": "PASS"
+    },
+    {
+      "control": "N09",
+      "title": "LEDGER misses the last row",
+      "expected_check": "G6.8",
+      "check_status": "FAIL",
+      "verdict": "NOT_PROVEN(NP-VOID)",
+      "satisfied": true,
+      "evidence": "LEDGER content anchors disagree: [\"1 legs have no ledger line: ['x1s-json-f-r2-4']\"]",
+      "baseline_status": "PASS"
+    },
+    {
+      "control": "N10",
+      "title": "LEDGER carries an unknown leg",
+      "expected_check": "G6.8",
+      "check_status": "FAIL",
+      "verdict": "NOT_PROVEN(NP-VOID)",
+      "satisfied": true,
+      "evidence": "LEDGER content anchors disagree: [\"1 ledger lines name unknown legs: ['l1-json-c-r1-99']\"]",
+      "baseline_status": "PASS"
+    },
+    {
+      "control": "N11",
+      "title": "protobuf mask flattened to the top level (defect F)",
+      "expected_check": "G5.7",
+      "check_status": "FAIL",
+      "verdict": "FAIL",
+      "satisfied": true,
+      "evidence": "125 span/accounting problems: ['f1-protobuf-a-r1-1: duration spans 0 != expected execute entries 1', 'f1-protobuf-a-r1-1: duration spans 0 != expected execute entries 1']",
+      "baseline_status": "PASS"
+    },
+    {
+      "control": "N12",
+      "title": "protobuf span outside the closed field set",
+      "expected_check": "G5.7",
+      "check_status": "FAIL",
+      "verdict": "FAIL",
+      "satisfied": true,
+      "evidence": "250 span/accounting problems: [\"f1-protobuf-c-r1-1: span keys outside the closed set: ['field-3-varint']\", 'f1-protobuf-c-r1-1: duration spans 0 != expected execute entries 1']",
+      "baseline_status": "PASS"
+    },
+    {
+      "control": "N13",
+      "title": "cursor structural step count wrong (defect G)",
+      "expected_check": "G5.7",
+      "check_status": "FAIL",
+      "verdict": "FAIL",
+      "satisfied": true,
+      "evidence": "20 span/accounting problems: ['h1-json-cursor-c-r1-1: structural step count 2 != request batch steps 1', 'h1-json-cursor-c-r1-1: structural step count 2 != request batch steps 1']",
+      "baseline_status": "PASS"
+    },
+    {
+      "control": "N14",
+      "title": "one of the 40 thresholds edited",
+      "expected_check": "G1.7",
+      "check_status": "FAIL",
+      "verdict": "NOT_PROVEN(NP-VOID)",
+      "satisfied": true,
+      "evidence": "1 line mismatches / 1 value mismatches: ['x1_throughput_floor: line 2422 moved/changed (\\'\"x1_throughput_floor\": 0.91,\\')', 'x1_throughput_floor: criteria 0.91 != pin 0.9']",
+      "baseline_status": "PASS"
+    },
+    {
+      "control": "N15",
+      "title": "plan.txt port edited",
+      "expected_check": "G1.9",
+      "check_status": "FAIL",
+      "verdict": "NOT_PROVEN(NP-VOID)",
+      "satisfied": true,
+      "evidence": "1 frozen file(s) drifted from check-pins.json frozen_files: ['legs/plan.txt: 04a6c5a94ea10b6b/86/3663 != pin d8f35529361e361b/86/3663']",
+      "baseline_status": "PASS"
+    },
+    {
+      "control": "N16",
+      "title": "drivers.sha256 edited",
+      "expected_check": "G1.9",
+      "check_status": "FAIL",
+      "verdict": "NOT_PROVEN(NP-VOID)",
+      "satisfied": true,
+      "evidence": "1 frozen file(s) drifted from check-pins.json frozen_files: ['legs/drivers.sha256: 6a56737ad7a28a27/23/2243 != pin 5a2b80741ec055c8/23/2242']",
+      "baseline_status": "PASS"
+    },
+    {
+      "control": "N17",
+      "title": "a LEDGER row pinned to the wrong commit",
+      "expected_check": "G6.10",
+      "check_status": "FAIL",
+      "verdict": "NOT_PROVEN(NP-VOID)",
+      "satisfied": true,
+      "evidence": "per-leg ledger commit window violated: ['f1-json-a-r1-1: committer time 2026-11-09T10:54:05+00:00 not in [2026-11-09T10:40:02+00:00, 2026-11-09T10:40:10+00:00)']",
+      "baseline_status": "PASS"
+    }
+  ],
+  "satisfied": 17,
+  "total": 17
+}

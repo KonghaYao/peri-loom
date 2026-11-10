@@ -1,0 +1,10 @@
+== r84 performance-only checker (check.py) ==
+criteria   /private/tmp/r84-verify-checker/base/criteria.json  424aded18d4dfd82 / 6841 lines
+thresholds /private/tmp/r84-verify-checker/base/checks/thresholds.json  1613697c2fe602e2 / 676 lines (static pin)
+pins       /private/tmp/r84-verify-checker/base/checks/check-pins.json
+-- crosscheck vs second_impl.py --
+PASS       X1       linear percentile identical on 8 fixtures x 7 quantiles
+PASS       X2       10% trimmed mean identical on 8 fixtures (incl. the 240-sample B1 shape) and on every n in 1..2000 (trim cut floor(0.10*n) == n*10//100)
+PASS       X3       leg-cluster bootstrap CI identical on a 4x60 synthetic fixture ([0.930693, 1.163464], 2000 iters, seed 20261108)
+PASS       X4       both implementations reproduce the legacy R83 p95 and B1 tm10 CI values on the real R83 legs
+VERDICT: PASS

@@ -1,0 +1,29 @@
+{
+  "read": {
+    "source": "direct-platform",
+    "open_status": 409,
+    "open_ok": false,
+    "open_error": {
+      "business_outcome": "completed",
+      "cleanup_outcome": "unknown",
+      "code": "database_isolated",
+      "execution_proven": true,
+      "operation_id": "10337aec38f316b11a9462f8406ae6d3",
+      "possible_commit": true,
+      "retry_allowed": false,
+      "stage": "open_session"
+    },
+    "error_text": null
+  },
+  "isolation_metrics": {
+    "/cleanup_ledger/isolated_records/count": 1,
+    "/cleanup_ledger/isolated_records/oldest_age_ms": 24,
+    "/cleanup_ledger/isolated_records/state_read": "ok",
+    "/errors_total/database_isolated": 1,
+    "/projects/default/unknown_held": 1,
+    "/rejected_requests_total": 1,
+    "/rejection_reasons_total/quarantine": 1,
+    "/unknown_held_permits": 1,
+    "/unknown_recovery": "operator_worker_terminal_proof_required_no_automatic_release"
+  }
+}

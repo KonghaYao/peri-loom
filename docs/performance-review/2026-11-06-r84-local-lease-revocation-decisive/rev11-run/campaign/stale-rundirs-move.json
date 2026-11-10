@@ -1,0 +1,36 @@
+{
+ "moved_from": "/private/tmp/r84-stageA-exec/runs",
+ "moved_to": "/private/tmp/r84-stageA-exec/runs-prior-epoch-r84-rev9",
+ "dirs": 13,
+ "identical": {
+  "perf-f1-json-pipeline-a-r1-1": true,
+  "perf-f1-json-pipeline-a-r1-2": true,
+  "perf-f1-json-pipeline-a-r2-1": true,
+  "perf-f1-json-pipeline-a-r2-2": true,
+  "perf-f1-json-pipeline-c-r1-1": true,
+  "perf-f1-json-pipeline-c-r1-2": true,
+  "perf-f1-json-pipeline-c-r2-1": true,
+  "perf-f1-json-pipeline-c-r2-2": true,
+  "perf-f1-json-pipeline-f-r1-1": true,
+  "perf-f1-json-pipeline-f-r1-2": true,
+  "perf-f1-json-pipeline-f-r2-1": true,
+  "perf-f1-json-pipeline-f-r2-2": true,
+  "perf-f1-protobuf-pipeline-a-r1-1": true
+ },
+ "rows_identical": {
+  "perf-f1-json-pipeline-a-r1-1": true,
+  "perf-f1-json-pipeline-a-r1-2": true,
+  "perf-f1-json-pipeline-a-r2-1": true,
+  "perf-f1-json-pipeline-a-r2-2": true,
+  "perf-f1-json-pipeline-c-r1-1": true,
+  "perf-f1-json-pipeline-c-r1-2": true,
+  "perf-f1-json-pipeline-c-r2-1": true,
+  "perf-f1-json-pipeline-c-r2-2": true,
+  "perf-f1-json-pipeline-f-r1-1": true,
+  "perf-f1-json-pipeline-f-r1-2": true,
+  "perf-f1-json-pipeline-f-r2-1": true,
+  "perf-f1-json-pipeline-f-r2-2": true,
+  "perf-f1-protobuf-pipeline-a-r1-1": true
+ },
+ "all_identical": true
+}

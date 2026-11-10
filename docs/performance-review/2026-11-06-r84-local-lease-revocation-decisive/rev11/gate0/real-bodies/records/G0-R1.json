@@ -1,0 +1,75 @@
+{
+  "case": "G0-R1",
+  "scenario": "F1.select-1",
+  "protocol": "json-pipeline",
+  "mode": "pipeline",
+  "port": 25100,
+  "repeats": 5,
+  "status": 200,
+  "request_bytes": [
+    102,
+    102,
+    102,
+    102,
+    102
+  ],
+  "response_bytes": 312,
+  "response_sha256": "91595c5a4edafecd5fc3666ba3377d61dfe9384e360ae2a9e3c29c022a77db9c",
+  "response_sha256_per_repeat": [
+    "91595c5a4edafecd5fc3666ba3377d61dfe9384e360ae2a9e3c29c022a77db9c",
+    "d572e509158b09d31e8fb7d6ba72e39dec36890234358ea5445f268fd1e1ed54",
+    "dc4f66bbf10eeff31505c7b686a8ca064523cd21e12de09f8dc64102307c27ed",
+    "25005aadd442b65a846c7d620931c85f85d721694af0b9cb63af9c71036bc594",
+    "77ab0803c0df5571c6af95b343d6ae2224b9f18801aaf3270110c0c513564eb0"
+  ],
+  "entry_counts": {
+    "execute": 1,
+    "close": 1,
+    "error": 0,
+    "other": 0,
+    "total": 2,
+    "baton": false
+  },
+  "expected_counts": [
+    2,
+    1,
+    1,
+    0,
+    2
+  ],
+  "mask_spec_id": "r84-v9-mask-1",
+  "masked_sha256": "f6d316830bc075fc88bdaf3d97da31aa190af863c93a820cfc2c6f1c8e95eee5",
+  "mask_span_count": 1,
+  "mask_span_keys": [
+    "query_duration_ms"
+  ],
+  "mask_spans": [
+    [
+      "query_duration_ms",
+      154,
+      8
+    ]
+  ],
+  "diff_ranges_union": null,
+  "diff_inside_declared_spans": true,
+  "masked_sha256_per_repeat": [
+    "f6d316830bc075fc88bdaf3d97da31aa190af863c93a820cfc2c6f1c8e95eee5",
+    "f6d316830bc075fc88bdaf3d97da31aa190af863c93a820cfc2c6f1c8e95eee5",
+    "f6d316830bc075fc88bdaf3d97da31aa190af863c93a820cfc2c6f1c8e95eee5",
+    "f6d316830bc075fc88bdaf3d97da31aa190af863c93a820cfc2c6f1c8e95eee5",
+    "f6d316830bc075fc88bdaf3d97da31aa190af863c93a820cfc2c6f1c8e95eee5"
+  ],
+  "old_implementation": {
+    "counts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "span_count": null,
+    "error": null
+  },
+  "response_bytes_base64": "eyJiYXRvbiI6bnVsbCwicmVzdWx0cyI6W3sicmVzcG9uc2UiOnsicmVzdWx0Ijp7ImFmZmVjdGVkX3Jvd19jb3VudCI6MCwiY29scyI6W3siZGVjbHR5cGUiOm51bGwsIm5hbWUiOiIxIn1dLCJsYXN0X2luc2VydF9yb3dpZCI6bnVsbCwicXVlcnlfZHVyYXRpb25fbXMiOjAuMDIzOTE2LCJyb3dzIjpbW3sidHlwZSI6ImludGVnZXIiLCJ2YWx1ZSI6IjEifV1dLCJyb3dzX3JlYWQiOjAsInJvd3Nfd3JpdHRlbiI6MH0sInR5cGUiOiJleGVjdXRlIn0sInR5cGUiOiJvayJ9LHsicmVzcG9uc2UiOnsidHlwZSI6ImNsb3NlIn0sInR5cGUiOiJvayJ9XX0K",
+  "response_head_base64": null,
+  "response_tail_base64": null
+}

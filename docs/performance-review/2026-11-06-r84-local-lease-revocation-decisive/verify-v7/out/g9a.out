@@ -1,0 +1,2 @@
+ERROR     SRC  cannot load frozen sources: JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)
+VERDICT: CHECKER_ERROR

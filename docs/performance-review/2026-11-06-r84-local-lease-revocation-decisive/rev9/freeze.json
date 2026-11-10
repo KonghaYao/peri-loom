@@ -1,0 +1,184 @@
+{
+  "schema_version": "r84-freeze-v1",
+  "round": "R84",
+  "criteria_version": "r84-v9",
+  "revision": 9,
+  "epoch": "r84-rev9",
+  "directory": "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev9",
+  "frozen_at_utc": "2026-11-09T06:48:58Z",
+  "freeze_commit": "bda9d3968d2d984eff762503ba2c8a882eaacd46",
+  "frozen_before_any_leg_of_epoch": true,
+  "frozen_before_any_r84_leg": false,
+  "measurement_legs_at_freeze": 0,
+  "measurement_legs_at_freeze_prior_epochs": 35,
+  "r84_measurement_data_in_repo": false,
+  "supersedes": {
+    "revision": 8,
+    "freeze_txt": {
+      "path": "freeze.txt",
+      "sha256": "a6b30dbb9c5ca11b89523d1165953633bc31c79cb0bcea3a1d52288e7cd76acf",
+      "lines": 131,
+      "bytes": 12568
+    },
+    "criteria": {
+      "path": "criteria.json",
+      "sha256": "a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56",
+      "lines": 6841,
+      "bytes": 397692
+    },
+    "freeze_commit": "0de49d9aa7ff5863ca2159becbd603f6364ea9fd",
+    "verdict_document": "docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/round-r84-verdict.md",
+    "note": "revision 8 的冻结件、35 条腿与判决文档逐字节不变；rev9 不重评它们，也不把它们并入本 epoch 的 PASS/FAIL 集合"
+  },
+  "prior_epoch_archive": {
+    "epoch": "r84-rev8",
+    "legs": 35,
+    "manifest": "legs/_prior-epoch-r84-rev8/MANIFEST.sha256",
+    "manifest_sha256": "f3d35c58af0ca962898bf0edcce98460c1e452cb406abdf236a2e72aec06ecdb",
+    "read_only": true,
+    "note": "35 个腿目录仍在原处、仍为未跟踪状态、字节未改；本文件只是它们的 sha 清单，供 G1.5 的纪元断言与人工复核使用"
+  },
+  "inputs": {
+    "r83_criteria": {
+      "path": "/private/tmp/r83-construction/wt/docs/performance-review/2026-11-08-r83-local-lease-revocation-decisive/criteria.json",
+      "sha256": "9e88918e137409861d82f34b76c44ce69abea7cec37741b813ff080fb5806af3",
+      "lines": 6319,
+      "bytes": 356075,
+      "role": "base tree every appendix-C op resolves against"
+    },
+    "revision_8_criteria": {
+      "path": "criteria.json",
+      "sha256": "a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56",
+      "lines": 6841,
+      "bytes": 397692,
+      "role": "leaf-diff baseline"
+    },
+    "delta": {
+      "sha256": "ce642f78711d78fc6be4215ad6ec675497e4930ce7305773a4bb5b40ff45384b",
+      "lines": 1666,
+      "bytes": 115741,
+      "role": "appendix C (41 ops) + literal thresholds"
+    }
+  },
+  "merged_criteria": {
+    "sha256": "b0ba48200f155296c2f2b6f87c43e71a50ed6d8e8c4135959b10afc74bf5a4b5",
+    "lines": 7264,
+    "bytes": 424457,
+    "canonical_sha256": "6a9dae5caddf4f37ff6cbea96dc951f3d057a2e87ca4f3227db4f9440cea2a3b",
+    "serialization": "json.dumps(indent=2, ensure_ascii=False) + one trailing LF (byte-identical round-trip of the R83 file)"
+  },
+  "generator": {
+    "path": "scripts/make_rev9_criteria.py",
+    "sha256": "79308eb7ffee9edc772c92ae1cefbd018cbd8c91f1a3d13848c0a007e24aeca8",
+    "runs": 2,
+    "deterministic": true,
+    "merge_version": "r84-v9"
+  },
+  "ops": {
+    "total": 42,
+    "replace": 21,
+    "add": 21,
+    "delete": 0,
+    "note": "revision 8 的 26 个 op 中 op[5] / op[14] / op[21] 的取值已折叠进 rev9 的扩展；apply_indep 把每个路径解析到 R83，无法对 revision 8 自己新增的节点再追加"
+  },
+  "leaf_counts": {
+    "merged": {
+      "lines": 7264,
+      "bytes": 424457
+    }
+  },
+  "leaf_diff_r83_to_merged": {
+    "changed": 39,
+    "added": 669,
+    "deleted": 6
+  },
+  "leaf_diff_revision_8_to_merged": {
+    "changed": 29,
+    "added": 281,
+    "deleted": 0,
+    "deleted_paths": [],
+    "note": "0 deleted：rev9 不删除任何 revision 8 的叶子（只改文本、加节点、加数组元素）"
+  },
+  "thresholds": {
+    "sha256": "bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e",
+    "lines": 726,
+    "bytes": 26162
+  },
+  "thresholds_lineage": {
+    "path": "checks/thresholds.json",
+    "sha256": "bf17e9a532b780fc58fd63fb8596c5b2e47cf7b7730bd827dc29c5856df7655e",
+    "lines": 726,
+    "bytes": 26162,
+    "recorded_criteria_identity": {
+      "sha256": "b0ba48200f155296c2f2b6f87c43e71a50ed6d8e8c4135959b10afc74bf5a4b5",
+      "lines": 7264,
+      "bytes": 424457
+    },
+    "superseded_criteria_identities": [
+      {
+        "sha256": "a31caaac7ae7f9c043bb57de1595dd61b9b88945bcb51909c4ce4c6455ab2d56",
+        "lines": 6841,
+        "bytes": 397692,
+        "label": "r84-v8"
+      },
+      {
+        "sha256": "424aded18d4dfd82ba57b142d17525c6dc776e6092871276f4c35356d60e75df",
+        "lines": 6841,
+        "bytes": 397691,
+        "label": "r84-v6/v7"
+      }
+    ],
+    "rule": "40 个阈值逐值不变；rev9 只重新计算 criteria_line（插入导致的行号漂移）并新增 b1_pacing / b1_leg_order_source / 两个 NP id"
+  },
+  "checker": {
+    "path": "checks/check.py",
+    "sha256": "f0887432f3b9a62fe25093980733c7f9ee9876c57751527649f25f9c188b1c95",
+    "lines": 5540,
+    "bytes": 270313,
+    "second_impl": {
+      "sha256": "7498b7193f5f2fc45c75925e2ddf24be2acdd71040f6b10dfc0bd78ed20fd45f",
+      "lines": 317,
+      "bytes": 10655
+    },
+    "rev9_changes": [
+      "G5.7 重写为闭集掩码比较 + span 独立扫描 + payload_probe 三态",
+      "G5.8 新增：pipeline entry 记账",
+      "G6.14 / G6.15 新增：void/attempt-k 锚与 rerun_index 锚",
+      "G2.3 / G2.4 / G2.13：B1 的 8 元素腿序；禁止顶层 -rerunN",
+      "G1.5 / G1.11：纪元作用域的冻结断言 + 前置纪元归档清单",
+      "G3.5 / G6.2：锚点改按语义名查找（不再硬编码行号）",
+      "NP-PLATFORM / NP-BYTE 加入闭集",
+      "--mutation-matrix-v9：12 条 + 1 条折叠用例"
+    ]
+  },
+  "gate0_entry_byte": {
+    "entry": {
+      "status": "PASS",
+      "manifest": "rev9/gate0/entry-parity/manifest.json",
+      "manifest_sha256": "48f8e4889bcc70d675055eeffdec71f73a0426d8bcb230fefe82a4256a3fb245",
+      "cases": 14,
+      "mismatches": []
+    },
+    "byte": {
+      "status": "PASS",
+      "manifest": "rev9/gate0/byte-spans/manifest.json",
+      "manifest_sha256": "b979b8abe9e0f85fe7565eee7c299331690243dddaea5950af53d8ec816a4ed3",
+      "cases": 8,
+      "mismatches": []
+    },
+    "is_a_measurement_leg": false,
+    "consumes_rerun_budget": false,
+    "must_not_write": [
+      "legs/<leg>",
+      "legs/LEDGER.jsonl"
+    ]
+  },
+  "reproduction": [
+    "python3 -B rev9/scripts/make_rev9_criteria.py --r83 <R83 criteria.json> --delta rev9/r84-criteria-rev9.md --out rev9/criteria.json   # twice, same sha256",
+    "python3 -B rev9/scripts/make_rev9_thresholds.py --v8 ../thresholds.json --criteria rev9/criteria.json --v8-criteria ../criteria.json --out rev9/thresholds.json",
+    "cmp rev9/thresholds.json rev9/checks/thresholds.json",
+    "python3 -B rev9/scripts/make_rev9_freeze.py --frozen-at <UTC> ...",
+    "python3 -B rev9/checks/check.py --mutation-matrix-v9 --self-test --crosscheck --legacy-r83 --r83-root /private/tmp/r83-construction/wt",
+    "python3 -B rev9/scripts/selfcheck.py"
+  ]
+}

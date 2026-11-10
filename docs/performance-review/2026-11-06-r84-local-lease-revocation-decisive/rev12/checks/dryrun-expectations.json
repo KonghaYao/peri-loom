@@ -1,0 +1,43 @@
+{
+  "schema": "r84-rev12-dryrun-expectations/v1",
+  "purpose": "Declared composition of the rehearsal tree. The dry run is a rehearsal, never a verdict: what it must prove is that the *instrument* sees 84 legs, produces perf-results.json through the real producer, and reaches a complete decision on synthetic data. Any deviation from these numbers is reported by --stage dryrun.",
+  "legs": 84,
+  "legs_per_scenario": {
+    "F1.select-1": 24,
+    "L1.list-20": 8,
+    "B1.batch-20": 16,
+    "H1.content-20mb": 8,
+    "W1.insert": 8,
+    "X1L.ladder": 4,
+    "X1S.c8-sustained": 16,
+    "SOAK.c8": 0
+  },
+  "min_files": 480,
+  "h1_timed_samples_per_leg": 20,
+  "expected_rows": {
+    "G1.9": "PASS",
+    "G1.13": "PASS",
+    "G1.14": "PASS",
+    "G1.15": "PASS",
+    "G2.10": "PASS",
+    "G2.15": "PASS",
+    "G2.16": "PASS",
+    "G2.17": "PASS",
+    "G3.7": "PASS",
+    "G5.7": "PASS",
+    "G5.8": "PASS",
+    "G6.17": "PASS",
+    "G6.19": "PASS",
+    "G6.20": "PASS"
+  },
+  "expected_gates": {
+    "concurrency_x1": "PASS",
+    "non_inferiority_latency": "PASS",
+    "non_inferiority_h1": "PASS",
+    "soak": "PASS",
+    "write_w1": "PASS",
+    "retention": "PASS"
+  },
+  "expected_verdict": "PASS",
+  "note": "Rows that depend on the package identity (G1.9 / G1.15's MANIFEST half) can only pass once checks/check-pins.json and MANIFEST.sha256 have been rebuilt; --stage dryrun runs after both, so a failure there is a real defect, not staleness."
+}

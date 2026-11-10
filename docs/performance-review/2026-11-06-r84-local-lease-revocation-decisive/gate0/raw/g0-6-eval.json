@@ -1,0 +1,70 @@
+{
+  "id": "G0-6",
+  "F_run_dir": "/private/tmp/r84-stageA-exec/runs-rerun1/g0-s1-f8b",
+  "C_run_dir": "/private/tmp/r84-stageA-exec/runs-rerun1/g0-s6-c",
+  "F": {
+    "audit_before": 454,
+    "audit_after": 1378,
+    "audit_delta": 924,
+    "journal_before": 881,
+    "journal_after": 1497,
+    "journal_delta": 616,
+    "head_equals_tail": true,
+    "next_expected": 1379,
+    "gaps": [],
+    "window_seconds": 32.321,
+    "requests": 305
+  },
+  "C": {
+    "audit_before": 454,
+    "audit_after": 1378,
+    "audit_delta": 924,
+    "journal_before": 881,
+    "journal_after": 1497,
+    "journal_delta": 616,
+    "head_equals_tail": true,
+    "next_expected": 1379,
+    "gaps": null,
+    "window_seconds": 30.513,
+    "requests": 305
+  },
+  "comparison": {
+    "audit_delta_equal": true,
+    "journal_delta_equal": true,
+    "both_chains_ok": true
+  },
+  "worker_state_metrics": {
+    "F": {
+      "owned_proof": {
+        "root": "/private/tmp/r84-stageA-exec/runs-rerun1/g0-s1-f8b/owned-proof",
+        "exists": true,
+        "files": 2,
+        "max_mtime_ns": 1794195687867158304,
+        "digest": "1f7450721e2ca10951a2df3d0a30d3741ec52f3bd8b1514f48b73a31d4452264"
+      },
+      "audit_after": {
+        "root": "/private/tmp/r84-stageA-exec/runs-rerun1/g0-s1-f8b/owned-proof",
+        "exists": true,
+        "files": 2,
+        "max_mtime_ns": 1794195687867158304,
+        "digest": "1f7450721e2ca10951a2df3d0a30d3741ec52f3bd8b1514f48b73a31d4452264"
+      }
+    },
+    "C": {
+      "owned_proof": {
+        "root": "/private/tmp/r84-stageA-exec/runs-rerun1/g0-s6-c/owned-proof",
+        "exists": true,
+        "files": 2,
+        "max_mtime_ns": 1794195983807241962,
+        "digest": "0132bd759b39054c26d610e2857175b16590b508b0ed03999ce92d3bed60e928"
+      },
+      "audit_after": {
+        "root": "/private/tmp/r84-stageA-exec/runs-rerun1/g0-s6-c/owned-proof",
+        "exists": true,
+        "files": 2,
+        "max_mtime_ns": 1794195983807241962,
+        "digest": "0132bd759b39054c26d610e2857175b16590b508b0ed03999ce92d3bed60e928"
+      }
+    }
+  }
+}

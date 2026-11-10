@@ -1,0 +1,1 @@
+{"ready": true, "service": "recovery", "recovery": true, "sql": "disabled", "hrana": "disabled", "address": "http://127.0.0.1:24211", "connection_file": "/private/tmp/r84-stageA-exec/cp/CP-CR3-base/run/connection.json"}

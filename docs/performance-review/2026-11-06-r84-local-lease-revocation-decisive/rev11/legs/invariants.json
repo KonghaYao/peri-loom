@@ -1,0 +1,776 @@
+{
+  "legs": 84,
+  "checks_per_leg": [
+    20
+  ],
+  "problems": {
+    "status_ok": 24,
+    "no_429": 6,
+    "durability_v1": 8,
+    "samples_match_frozen": 8,
+    "root_raw_present": 8
+  },
+  "problem_detail": [
+    {
+      "leg": "b1-json-pipeline-c-r1-1",
+      "check": "status_ok",
+      "status_counts": {
+        "200": 59,
+        "429": 1
+      },
+      "outcome_counts": {
+        "ok": 25,
+        "error": 20,
+        "mismatch": 14,
+        "http_error": 1
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-c-r1-1",
+      "check": "no_429",
+      "status_counts": {
+        "200": 59,
+        "429": 1
+      },
+      "outcome_counts": {
+        "ok": 25,
+        "error": 20,
+        "mismatch": 14,
+        "http_error": 1
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-c-r1-2",
+      "check": "status_ok",
+      "status_counts": {
+        "200": 60
+      },
+      "outcome_counts": {
+        "ok": 25,
+        "error": 17,
+        "mismatch": 18
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-c-r1-3",
+      "check": "status_ok",
+      "status_counts": {
+        "200": 58,
+        "429": 2
+      },
+      "outcome_counts": {
+        "ok": 24,
+        "error": 24,
+        "mismatch": 10,
+        "http_error": 2
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-c-r1-3",
+      "check": "no_429",
+      "status_counts": {
+        "200": 58,
+        "429": 2
+      },
+      "outcome_counts": {
+        "ok": 24,
+        "error": 24,
+        "mismatch": 10,
+        "http_error": 2
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-c-r1-4",
+      "check": "status_ok",
+      "status_counts": {
+        "200": 60
+      },
+      "outcome_counts": {
+        "ok": 25,
+        "error": 19,
+        "mismatch": 16
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-c-r2-1",
+      "check": "status_ok",
+      "status_counts": {
+        "200": 60
+      },
+      "outcome_counts": {
+        "ok": 25,
+        "error": 17,
+        "mismatch": 18
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-c-r2-2",
+      "check": "status_ok",
+      "status_counts": {
+        "200": 60
+      },
+      "outcome_counts": {
+        "ok": 24,
+        "error": 20,
+        "mismatch": 16
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-c-r2-3",
+      "check": "status_ok",
+      "status_counts": {
+        "200": 60
+      },
+      "outcome_counts": {
+        "ok": 26,
+        "error": 20,
+        "mismatch": 14
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-c-r2-4",
+      "check": "status_ok",
+      "status_counts": {
+        "200": 59,
+        "429": 1
+      },
+      "outcome_counts": {
+        "ok": 25,
+        "http_error": 1,
+        "mismatch": 17,
+        "error": 17
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-c-r2-4",
+      "check": "no_429",
+      "status_counts": {
+        "200": 59,
+        "429": 1
+      },
+      "outcome_counts": {
+        "ok": 25,
+        "http_error": 1,
+        "mismatch": 17,
+        "error": 17
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-f-r1-1",
+      "check": "status_ok",
+      "status_counts": {
+        "200": 60
+      },
+      "outcome_counts": {
+        "ok": 25,
+        "error": 15,
+        "mismatch": 20
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-f-r1-2",
+      "check": "status_ok",
+      "status_counts": {
+        "200": 58,
+        "429": 2
+      },
+      "outcome_counts": {
+        "ok": 25,
+        "error": 19,
+        "mismatch": 14,
+        "http_error": 2
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-f-r1-2",
+      "check": "no_429",
+      "status_counts": {
+        "200": 58,
+        "429": 2
+      },
+      "outcome_counts": {
+        "ok": 25,
+        "error": 19,
+        "mismatch": 14,
+        "http_error": 2
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-f-r1-3",
+      "check": "status_ok",
+      "status_counts": {
+        "200": 59,
+        "429": 1
+      },
+      "outcome_counts": {
+        "ok": 25,
+        "error": 15,
+        "mismatch": 19,
+        "http_error": 1
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-f-r1-3",
+      "check": "no_429",
+      "status_counts": {
+        "200": 59,
+        "429": 1
+      },
+      "outcome_counts": {
+        "ok": 25,
+        "error": 15,
+        "mismatch": 19,
+        "http_error": 1
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-f-r1-4",
+      "check": "status_ok",
+      "status_counts": {
+        "200": 60
+      },
+      "outcome_counts": {
+        "ok": 24,
+        "error": 24,
+        "mismatch": 12
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-f-r2-1",
+      "check": "status_ok",
+      "status_counts": {
+        "200": 60
+      },
+      "outcome_counts": {
+        "ok": 25,
+        "error": 18,
+        "mismatch": 17
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-f-r2-2",
+      "check": "status_ok",
+      "status_counts": {
+        "200": 59,
+        "429": 1
+      },
+      "outcome_counts": {
+        "ok": 25,
+        "error": 23,
+        "mismatch": 11,
+        "http_error": 1
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-f-r2-2",
+      "check": "no_429",
+      "status_counts": {
+        "200": 59,
+        "429": 1
+      },
+      "outcome_counts": {
+        "ok": 25,
+        "error": 23,
+        "mismatch": 11,
+        "http_error": 1
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-f-r2-3",
+      "check": "status_ok",
+      "status_counts": {
+        "200": 60
+      },
+      "outcome_counts": {
+        "ok": 25,
+        "error": 16,
+        "mismatch": 19
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "b1-json-pipeline-f-r2-4",
+      "check": "status_ok",
+      "status_counts": {
+        "200": 60
+      },
+      "outcome_counts": {
+        "ok": 25,
+        "error": 16,
+        "mismatch": 19
+      },
+      "samples_timed": 60,
+      "expected": 60
+    },
+    {
+      "leg": "h1-json-cursor-c-r1-1",
+      "check": "status_ok",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-c-r1-1",
+      "check": "durability_v1",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-c-r1-1",
+      "check": "samples_match_frozen",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-c-r1-1",
+      "check": "root_raw_present",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-c-r1-2",
+      "check": "status_ok",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-c-r1-2",
+      "check": "durability_v1",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-c-r1-2",
+      "check": "samples_match_frozen",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-c-r1-2",
+      "check": "root_raw_present",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-c-r2-1",
+      "check": "status_ok",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-c-r2-1",
+      "check": "durability_v1",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-c-r2-1",
+      "check": "samples_match_frozen",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-c-r2-1",
+      "check": "root_raw_present",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-c-r2-2",
+      "check": "status_ok",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-c-r2-2",
+      "check": "durability_v1",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-c-r2-2",
+      "check": "samples_match_frozen",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-c-r2-2",
+      "check": "root_raw_present",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-f-r1-1",
+      "check": "status_ok",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-f-r1-1",
+      "check": "durability_v1",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-f-r1-1",
+      "check": "samples_match_frozen",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-f-r1-1",
+      "check": "root_raw_present",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-f-r1-2",
+      "check": "status_ok",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-f-r1-2",
+      "check": "durability_v1",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-f-r1-2",
+      "check": "samples_match_frozen",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-f-r1-2",
+      "check": "root_raw_present",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-f-r2-1",
+      "check": "status_ok",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-f-r2-1",
+      "check": "durability_v1",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-f-r2-1",
+      "check": "samples_match_frozen",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-f-r2-1",
+      "check": "root_raw_present",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-f-r2-2",
+      "check": "status_ok",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-f-r2-2",
+      "check": "durability_v1",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-f-r2-2",
+      "check": "samples_match_frozen",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    },
+    {
+      "leg": "h1-json-cursor-f-r2-2",
+      "check": "root_raw_present",
+      "status_counts": {},
+      "outcome_counts": {},
+      "samples_timed": null,
+      "expected": 20
+    }
+  ],
+  "all_ok": false,
+  "ports": [
+    25000,
+    25001,
+    25002,
+    25003,
+    25004,
+    25005,
+    25006,
+    25007,
+    25008,
+    25009,
+    25010,
+    25011,
+    25012,
+    25013,
+    25014,
+    25015,
+    25016,
+    25017,
+    25018,
+    25019,
+    25020,
+    25021,
+    25022,
+    25023,
+    25024,
+    25025,
+    25026,
+    25027,
+    25028,
+    25029,
+    25030,
+    25031,
+    25032,
+    25033,
+    25034,
+    25035,
+    25036,
+    25037,
+    25038,
+    25039,
+    25040,
+    25041,
+    25042,
+    25043,
+    25044,
+    25045,
+    25046,
+    25047,
+    25048,
+    25049,
+    25050,
+    25051,
+    25052,
+    25053,
+    25054,
+    25055,
+    25056,
+    25057,
+    25058,
+    25059,
+    25060,
+    25061,
+    25062,
+    25063,
+    25064,
+    25065,
+    25066,
+    25067,
+    25068,
+    25069,
+    25070,
+    25071,
+    25072,
+    25073,
+    25074,
+    25075,
+    25076,
+    25077,
+    25078,
+    25079,
+    25080,
+    25081,
+    25082,
+    25083
+  ],
+  "run_dirs": [
+    "b1-json-pipeline-c-r1-1 -> 127.0.0.1:25032",
+    "b1-json-pipeline-c-r1-2 -> 127.0.0.1:25035",
+    "b1-json-pipeline-c-r1-3 -> 127.0.0.1:25036",
+    "b1-json-pipeline-c-r1-4 -> 127.0.0.1:25039",
+    "b1-json-pipeline-c-r2-1 -> 127.0.0.1:25041",
+    "b1-json-pipeline-c-r2-2 -> 127.0.0.1:25042",
+    "b1-json-pipeline-c-r2-3 -> 127.0.0.1:25045",
+    "b1-json-pipeline-c-r2-4 -> 127.0.0.1:25046",
+    "b1-json-pipeline-f-r1-1 -> 127.0.0.1:25033",
+    "b1-json-pipeline-f-r1-2 -> 127.0.0.1:25034",
+    "b1-json-pipeline-f-r1-3 -> 127.0.0.1:25037",
+    "b1-json-pipeline-f-r1-4 -> 127.0.0.1:25038",
+    "b1-json-pipeline-f-r2-1 -> 127.0.0.1:25040",
+    "b1-json-pipeline-f-r2-2 -> 127.0.0.1:25043",
+    "b1-json-pipeline-f-r2-3 -> 127.0.0.1:25044",
+    "b1-json-pipeline-f-r2-4 -> 127.0.0.1:25047",
+    "f1-json-pipeline-a-r1-1 -> 127.0.0.1:25000",
+    "f1-json-pipeline-a-r1-2 -> 127.0.0.1:25005",
+    "f1-json-pipeline-a-r2-1 -> 127.0.0.1:25008",
+    "f1-json-pipeline-a-r2-2 -> 127.0.0.1:25009",
+    "f1-json-pipeline-c-r1-1 -> 127.0.0.1:25001",
+    "f1-json-pipeline-c-r1-2 -> 127.0.0.1:25004",
+    "f1-json-pipeline-c-r2-1 -> 127.0.0.1:25007",
+    "f1-json-pipeline-c-r2-2 -> 127.0.0.1:25010",
+    "f1-json-pipeline-f-r1-1 -> 127.0.0.1:25002",
+    "f1-json-pipeline-f-r1-2 -> 127.0.0.1:25003",
+    "f1-json-pipeline-f-r2-1 -> 127.0.0.1:25006",
+    "f1-json-pipeline-f-r2-2 -> 127.0.0.1:25011",
+    "f1-protobuf-pipeline-a-r1-1 -> 127.0.0.1:25012",
+    "f1-protobuf-pipeline-a-r1-2 -> 127.0.0.1:25017",
+    "f1-protobuf-pipeline-a-r2-1 -> 127.0.0.1:25020",
+    "f1-protobuf-pipeline-a-r2-2 -> 127.0.0.1:25021",
+    "f1-protobuf-pipeline-c-r1-1 -> 127.0.0.1:25013",
+    "f1-protobuf-pipeline-c-r1-2 -> 127.0.0.1:25016",
+    "f1-protobuf-pipeline-c-r2-1 -> 127.0.0.1:25019",
+    "f1-protobuf-pipeline-c-r2-2 -> 127.0.0.1:25022",
+    "f1-protobuf-pipeline-f-r1-1 -> 127.0.0.1:25014",
+    "f1-protobuf-pipeline-f-r1-2 -> 127.0.0.1:25015",
+    "f1-protobuf-pipeline-f-r2-1 -> 127.0.0.1:25018",
+    "f1-protobuf-pipeline-f-r2-2 -> 127.0.0.1:25023",
+    "h1-json-cursor-c-r1-1 -> 127.0.0.1:25048",
+    "h1-json-cursor-c-r1-2 -> 127.0.0.1:25051",
+    "h1-json-cursor-c-r2-1 -> 127.0.0.1:25053",
+    "h1-json-cursor-c-r2-2 -> 127.0.0.1:25054",
+    "h1-json-cursor-f-r1-1 -> 127.0.0.1:25049",
+    "h1-json-cursor-f-r1-2 -> 127.0.0.1:25050",
+    "h1-json-cursor-f-r2-1 -> 127.0.0.1:25052",
+    "h1-json-cursor-f-r2-2 -> 127.0.0.1:25055",
+    "l1-json-pipeline-c-r1-1 -> 127.0.0.1:25024",
+    "l1-json-pipeline-c-r1-2 -> 127.0.0.1:25027",
+    "l1-json-pipeline-c-r2-1 -> 127.0.0.1:25029",
+    "l1-json-pipeline-c-r2-2 -> 127.0.0.1:25030",
+    "l1-json-pipeline-f-r1-1 -> 127.0.0.1:25025",
+    "l1-json-pipeline-f-r1-2 -> 127.0.0.1:25026",
+    "l1-json-pipeline-f-r2-1 -> 127.0.0.1:25028",
+    "l1-json-pipeline-f-r2-2 -> 127.0.0.1:25031",
+    "w1-json-pipeline-c-r1-1 -> 127.0.0.1:25060",
+    "w1-json-pipeline-c-r1-2 -> 127.0.0.1:25063",
+    "w1-json-pipeline-c-r2-1 -> 127.0.0.1:25065",
+    "w1-json-pipeline-c-r2-2 -> 127.0.0.1:25066",
+    "w1-json-pipeline-f-r1-1 -> 127.0.0.1:25061",
+    "w1-json-pipeline-f-r1-2 -> 127.0.0.1:25062",
+    "w1-json-pipeline-f-r2-1 -> 127.0.0.1:25064",
+    "w1-json-pipeline-f-r2-2 -> 127.0.0.1:25067",
+    "x1l-json-pipeline-c-r1-1 -> 127.0.0.1:25056",
+    "x1l-json-pipeline-c-r2-1 -> 127.0.0.1:25059",
+    "x1l-json-pipeline-f-r1-1 -> 127.0.0.1:25057",
+    "x1l-json-pipeline-f-r2-1 -> 127.0.0.1:25058",
+    "x1s-json-pipeline-c-r1-1 -> 127.0.0.1:25068",
+    "x1s-json-pipeline-c-r1-2 -> 127.0.0.1:25071",
+    "x1s-json-pipeline-c-r1-3 -> 127.0.0.1:25072",
+    "x1s-json-pipeline-c-r1-4 -> 127.0.0.1:25075",
+    "x1s-json-pipeline-c-r2-1 -> 127.0.0.1:25077",
+    "x1s-json-pipeline-c-r2-2 -> 127.0.0.1:25078",
+    "x1s-json-pipeline-c-r2-3 -> 127.0.0.1:25081",
+    "x1s-json-pipeline-c-r2-4 -> 127.0.0.1:25082",
+    "x1s-json-pipeline-f-r1-1 -> 127.0.0.1:25069",
+    "x1s-json-pipeline-f-r1-2 -> 127.0.0.1:25070",
+    "x1s-json-pipeline-f-r1-3 -> 127.0.0.1:25073",
+    "x1s-json-pipeline-f-r1-4 -> 127.0.0.1:25074",
+    "x1s-json-pipeline-f-r2-1 -> 127.0.0.1:25076",
+    "x1s-json-pipeline-f-r2-2 -> 127.0.0.1:25079",
+    "x1s-json-pipeline-f-r2-3 -> 127.0.0.1:25080",
+    "x1s-json-pipeline-f-r2-4 -> 127.0.0.1:25083"
+  ]
+}

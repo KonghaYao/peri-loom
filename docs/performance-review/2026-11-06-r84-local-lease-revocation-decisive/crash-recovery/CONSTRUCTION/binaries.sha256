@@ -1,0 +1,13 @@
+# r84 阶段 A 二进制归档清单（非腿证据）
+# archive_root=/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA
+# 校验：cd $archive_root && shasum -a 256 -c MANIFEST.sha256（输出见同目录 binaries.verify.txt）
+# 下列 sha256 与 freeze.txt:53-57 逐字相同；platform base 与 cand 逐字节相同。
+# 校验时间：2026-11-09（归档后立即执行）
+#
+22f32d099e0499be177a16ee2ddcc3717039e91862b97339a887a9ea18cd3e26  bin/peri
+1330e3990042eb5d311fc481e841ba42f78c7777758af76bc8a9883edf467987  bin/peri-loom-base
+b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61  bin/peri-loom-cand
+a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560  bin/peri-platform-base
+a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560  bin/peri-platform-cand
+10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793  src/cand/prototypes/v1/platform/dev.py
+9ef52b881f294de02f45e700322c2b8ba82cb8e4296c1db5d004b3568fb12d60  src/base/prototypes/v1/platform/dev.py

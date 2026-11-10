@@ -1,0 +1,38 @@
+=== B0: parse the band literally from each document ===
+  [v5] rule text (NP-TAIL segment):
+      ...slow_rate 比 <= 1.20 通过；(1.20,1.50] 记 NOT_PROVEN(NP-TAIL)；> 1.50 且单侧 Fisher p < 0.01 判 FAIL。c1/c4/c16 只报告（X1L.ladder）。
+      parsed: pass_le=1.2  catastrophe=(slow>1.5 and p<0.01)  band=(1.2, 1.5]
+  [v6] rule text (NP-TAIL segment):
+      ...slow_rate 比 <= 1.20 通过；> 1.50 且单侧 Fisher p < 0.01 判 FAIL（灾难闸，B4 先于归约）；其余 slow_rate 比 > 1.20（含 > 1.50 但单侧 Fisher p >= 0.01）一律记 NOT_PROVEN(NP-TAIL)，该带没有上界（v6 报告项 R1）。c1/c4/c16 只报告（X1L.ladder）。
+      parsed: pass_le=1.2  catastrophe=(slow>1.5 and p<0.01)  band=(1.2, inf]
+
+=== thresholds must be character-identical (1.20/1.50/0.01) ===
+  pass_le    v5=1.2 v6=1.2  equal=True
+  cat_hi     v5=1.5 v6=1.5  equal=True
+  cat_alpha  v5=0.01 v6=0.01  equal=True
+
+=== running 28-row truth table against v6 band ===
+  v6 RESULT: 28/28 match
+
+=== running 28-row truth table against v5 band ===
+  row  6  EXPECT NOT_PROVEN:NP-TAIL         GOT PASS                        <-- MISMATCH  (slow=1.60, p=0.02)
+  v5 RESULT: 27/28 match
+
+=== B1 verdict ===
+  v6: 28/28  (required 28/28)  -> PASS
+  v5: 27/28  (required 27/28)  -> PASS
+  v5 differences: [(6, 'NOT_PROVEN:NP-TAIL', 'PASS')]
+  only-difference-is-row-6: True
+  row6 detail: expected=NOT_PROVEN:NP-TAIL got=PASS  (slow=1.60, p=0.02)
+  => v5 literal implementation gives PASS for slow=1.60,p=0.02 (self-contradiction vs its own truth table)
+
+=== B2: §6.2 truth table byte-identical? ===
+  v5 §6.2 bytes=2861 sha256=d734152d8a6451e806fedf8c2202a7b6
+  v6 §6.2 bytes=2861 sha256=d734152d8a6451e806fedf8c2202a7b6
+  byte-identical: True
+  token 1.20  v5_count=3 v6_count=3
+  token 1.50  v5_count=2 v6_count=2
+  token 0.01  v5_count=1 v6_count=1
+  token 1.30  v5_count=2 v6_count=2
+  token 1.35  v5_count=2 v6_count=2
+  token 1.10  v5_count=2 v6_count=2

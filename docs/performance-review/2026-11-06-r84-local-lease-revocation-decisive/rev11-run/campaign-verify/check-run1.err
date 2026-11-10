@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/private/tmp/r84-rev11-campaign-verify/wt-clone/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev11/checks/check.py", line 6759, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/private/tmp/r84-rev11-campaign-verify/wt-clone/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev11/checks/check.py", line 6716, in main
+    static, data, report, perf_label, gate_results = run_r84(src, args.legs, args.r83_root)
+                                                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/r84-rev11-campaign-verify/wt-clone/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev11/checks/check.py", line 4745, in run_r84
+    gate_results, perf_label, lines = evaluate_campaign(src, legs)
+                                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/private/tmp/r84-rev11-campaign-verify/wt-clone/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev11/checks/check.py", line 4616, in evaluate_campaign
+    mc = arm_latency_metrics(arms["C"], src.thr)
+  File "/private/tmp/r84-rev11-campaign-verify/wt-clone/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/rev11/checks/check.py", line 1423, in arm_latency_metrics
+    raise ValueError("no timed samples")
+ValueError: no timed samples

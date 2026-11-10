@@ -1,0 +1,639 @@
+{
+  "probe": "CP-CR2",
+  "started_utc": "2026-11-09T03:33:21Z",
+  "steps": [
+    {
+      "name": "stack_launch",
+      "at_utc": "2026-11-09T03:33:21Z",
+      "value": {
+        "command": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/src/cand/prototypes/v1/platform/dev.py",
+          "--run-dir",
+          "/private/tmp/r84-stageA-exec/cp/CP-CR2/run",
+          "--no-build",
+          "--listen",
+          "127.0.0.1:24200"
+        ],
+        "launcher_pid": 96240,
+        "environment_names": [
+          "HOME",
+          "LANG",
+          "PATH",
+          "PERI_LEASE_REVALIDATE_INTERVAL_MS",
+          "PERI_NATIVE_GATE_TRACE",
+          "PERI_PLATFORM_BINARY",
+          "PERI_RUST_BINARY",
+          "TMPDIR",
+          "TZ"
+        ]
+      }
+    },
+    {
+      "name": "stack_ready",
+      "at_utc": "2026-11-09T03:33:23Z",
+      "value": {
+        "ready": true,
+        "seconds": 2.49
+      }
+    },
+    {
+      "name": "fixture_seed",
+      "at_utc": "2026-11-09T03:33:35Z",
+      "value": {
+        "exit_code": 0,
+        "stdout": [
+          "verify threads=201 messages=8625 chars=20177069 focus=8625"
+        ],
+        "stderr_tail": [
+          "inserted 8600/8625 messages",
+          "inserted 8620/8625 messages",
+          "inserted 8625/8625 messages"
+        ]
+      }
+    },
+    {
+      "name": "baseline_open",
+      "at_utc": "2026-11-09T03:33:36Z",
+      "value": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "error_text": null
+      }
+    },
+    {
+      "name": "baseline_read",
+      "at_utc": "2026-11-09T03:33:36Z",
+      "value": {
+        "status": 200,
+        "rows": 201,
+        "error": null,
+        "error_text": null
+      }
+    },
+    {
+      "name": "worker_a_state_before",
+      "at_utc": "2026-11-09T03:33:36Z",
+      "value": {
+        "status": 200,
+        "error_text": null,
+        "result": {
+          "databases": [
+            {
+              "binding": {
+                "authority_term": 1,
+                "branch_incarnation": 1,
+                "database": {
+                  "branch": "main",
+                  "namespace": {
+                    "database": "demo",
+                    "tenant": "local_default"
+                  }
+                },
+                "epoch": 1,
+                "grant_id": "abf1162c7b39d084313d2d6598e89757",
+                "lease_id": "217f014325e9b9b9547e3c49cc63a92d",
+                "renewal_sequence": 0,
+                "role": "writer",
+                "root_incarnation": "161740aa5d5e6633908f6f3c113fd1bea83cdd9b676962159da2e6863e6f349b",
+                "worker_id": "worker-a"
+              },
+              "database": {
+                "branch": "main",
+                "namespace": {
+                  "database": "demo",
+                  "tenant": "local_default"
+                }
+              },
+              "epoch": 1,
+              "mode": "writer",
+              "remaining_ttl_ms": 17429
+            }
+          ],
+          "failures": [],
+          "resources": {
+            "active_sessions": 1,
+            "databases": [
+              {
+                "active_sessions": 1,
+                "epoch": 1,
+                "identifier": {
+                  "branch": "main",
+                  "namespace": {
+                    "database": "demo",
+                    "tenant": "local_default"
+                  }
+                },
+                "idle_ms": null,
+                "lifecycle": "open",
+                "resource_error": null,
+                "resources": {
+                  "activation": {
+                    "elapsed_ms": 12555,
+                    "epoch": 1,
+                    "phase": "ready",
+                    "replayed_bytes": 0,
+                    "waiters": 0
+                  },
+                  "dirty_segment_bytes": 0,
+                  "pending_wal_bytes": 0,
+                  "segment_cache_evictions": 0,
+                  "segment_cache_hit_ratio": 0.0,
+                  "segment_cache_hits_disk": 0,
+                  "segment_cache_hits_ram": 0,
+                  "segment_cache_lookups": 1,
+                  "segment_cache_misses": 1,
+                  "segment_disk_bytes": 131072,
+                  "segment_loads": 1,
+                  "segment_ram_bytes": 131072,
+                  "wal_bytes": 42164112,
+                  "wal_capacity_bytes": 0,
+                  "wal_pressure": false
+                }
+              }
+            ],
+            "loaded_databases": 1,
+            "loading_databases": 0,
+            "oldest_quarantined_age_ms": 0,
+            "oldest_resident_age_ms": 12555,
+            "quarantined_count": 0,
+            "resident_count": 1
+          },
+          "worker_id": "worker-a"
+        }
+      }
+    },
+    {
+      "name": "epoch_before",
+      "at_utc": "2026-11-09T03:33:36Z",
+      "value": {
+        "entry": {
+          "binding": {
+            "authority_term": 1,
+            "branch_incarnation": 1,
+            "database": {
+              "branch": "main",
+              "namespace": {
+                "database": "demo",
+                "tenant": "local_default"
+              }
+            },
+            "epoch": 1,
+            "grant_id": "abf1162c7b39d084313d2d6598e89757",
+            "lease_id": "217f014325e9b9b9547e3c49cc63a92d",
+            "renewal_sequence": 0,
+            "role": "writer",
+            "root_incarnation": "161740aa5d5e6633908f6f3c113fd1bea83cdd9b676962159da2e6863e6f349b",
+            "worker_id": "worker-a"
+          },
+          "database": {
+            "branch": "main",
+            "namespace": {
+              "database": "demo",
+              "tenant": "local_default"
+            }
+          },
+          "epoch": 1,
+          "mode": "writer",
+          "remaining_ttl_ms": 17429
+        }
+      }
+    },
+    {
+      "name": "argv_and_environment",
+      "at_utc": "2026-11-09T03:33:36Z",
+      "value": {
+        "argv": [
+          "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-cand",
+          "owned-worker",
+          "http://127.0.0.1:55043",
+          "/private/tmp/r84-stageA-exec/cp/CP-CR2/run/cache-a",
+          "worker-a",
+          "127.0.0.1:55045"
+        ],
+        "shape_ok": true,
+        "binary_matches": true,
+        "expectation_source": "criteria.json revision_4.numeric_authority.cp_cr2.env",
+        "expected_count": 16,
+        "observed_count": 16,
+        "missing_in_process": [],
+        "extra_in_process": [],
+        "value_mismatch_names": []
+      }
+    },
+    {
+      "name": "authority_sigstop",
+      "at_utc": "2026-11-09T03:33:36Z",
+      "value": {
+        "pid": 96242,
+        "at_unix_ms": 1794195216016
+      }
+    },
+    {
+      "name": "worker_a_sigkill",
+      "at_utc": "2026-11-09T03:33:36Z",
+      "value": {
+        "pid": 96255,
+        "at_unix_ms": 1794195216016,
+        "identity": "worker-a"
+      }
+    },
+    {
+      "name": "replacement_worker",
+      "at_utc": "2026-11-09T03:33:36Z",
+      "value": {
+        "command": [
+          "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-cand",
+          "owned-worker",
+          "http://127.0.0.1:55043",
+          "/private/tmp/r84-stageA-exec/cp/CP-CR2/run/cache-a",
+          "worker-a",
+          "127.0.0.1:55045"
+        ],
+        "pid": 96310,
+        "listen_within_10s": {
+          "listening": true,
+          "seconds": 0.06,
+          "attempts": 2
+        },
+        "log_path": "/private/tmp/r84-construction/wt/docs/performance-review/2026-11-06-r84-local-lease-revocation-decisive/crash-recovery/CONSTRUCTION/CP-CR2/replacement-worker.log"
+      }
+    },
+    {
+      "name": "phase_a_worker_state",
+      "at_utc": "2026-11-09T03:33:36Z",
+      "value": {
+        "status": 200,
+        "worker_id": "worker-a",
+        "databases": [],
+        "error_text": null
+      }
+    },
+    {
+      "name": "phase_a_authority_get_database_state",
+      "at_utc": "2026-11-09T03:33:38Z",
+      "value": {
+        "status": null,
+        "error_text": "TimeoutError: timed out",
+        "result": null
+      }
+    },
+    {
+      "name": "phase_a_platform_read",
+      "at_utc": "2026-11-09T03:33:38Z",
+      "value": {
+        "open_status": 502,
+        "open_ok": false,
+        "open_error": {
+          "code": "upstream_rejected",
+          "execution_completed": false,
+          "may_have_committed": false,
+          "message": "worker rejected the statement before execution"
+        },
+        "error_text": null,
+        "query_status": null
+      }
+    },
+    {
+      "name": "phase_a_pre_existing_session_read",
+      "at_utc": "2026-11-09T03:33:38Z",
+      "value": {
+        "status": 502,
+        "rows": null,
+        "error": {
+          "code": "upstream_rejected",
+          "execution_completed": false,
+          "may_have_committed": false,
+          "message": "worker rejected the statement before execution"
+        },
+        "error_text": null
+      }
+    },
+    {
+      "name": "authority_sigcont",
+      "at_utc": "2026-11-09T03:33:38Z",
+      "value": {
+        "pid": 96242,
+        "at_unix_ms": 1794195218118
+      }
+    },
+    {
+      "name": "phase_b_regrant",
+      "at_utc": "2026-11-09T03:33:39Z",
+      "value": {
+        "epoch_expected": 2,
+        "samples": [
+          {
+            "at_utc": "2026-11-09T03:33:38Z",
+            "status": 200,
+            "entry": null,
+            "wake_open_status": 502,
+            "wake_open_error": {
+              "code": "upstream_rejected",
+              "execution_completed": false,
+              "may_have_committed": false,
+              "message": "worker rejected the statement before execution"
+            },
+            "wake_error_text": null,
+            "database_count": 0
+          },
+          {
+            "at_utc": "2026-11-09T03:33:39Z",
+            "status": 200,
+            "entry": {
+              "binding": {
+                "authority_term": 1,
+                "branch_incarnation": 1,
+                "database": {
+                  "branch": "main",
+                  "namespace": {
+                    "database": "demo",
+                    "tenant": "local_default"
+                  }
+                },
+                "epoch": 2,
+                "grant_id": "886e0f00c06f2e5393a193903b8413ad",
+                "lease_id": "dd5f04fb1004bccfd9c7a2d64ff0ea15",
+                "renewal_sequence": 0,
+                "role": "writer",
+                "root_incarnation": "161740aa5d5e6633908f6f3c113fd1bea83cdd9b676962159da2e6863e6f349b",
+                "worker_id": "worker-a"
+              },
+              "database": {
+                "branch": "main",
+                "namespace": {
+                  "database": "demo",
+                  "tenant": "local_default"
+                }
+              },
+              "epoch": 2,
+              "mode": "writer",
+              "remaining_ttl_ms": 29793
+            },
+            "wake_open_status": 200,
+            "wake_open_error": null,
+            "wake_error_text": null,
+            "database_count": 1
+          }
+        ],
+        "reached": true,
+        "wake_note": "the controller activates an idle placement on the next request, so each poll round sends one /v1/sql/open to wake it",
+        "seconds": 1.26,
+        "final_entry": {
+          "binding": {
+            "authority_term": 1,
+            "branch_incarnation": 1,
+            "database": {
+              "branch": "main",
+              "namespace": {
+                "database": "demo",
+                "tenant": "local_default"
+              }
+            },
+            "epoch": 2,
+            "grant_id": "886e0f00c06f2e5393a193903b8413ad",
+            "lease_id": "dd5f04fb1004bccfd9c7a2d64ff0ea15",
+            "renewal_sequence": 0,
+            "role": "writer",
+            "root_incarnation": "161740aa5d5e6633908f6f3c113fd1bea83cdd9b676962159da2e6863e6f349b",
+            "worker_id": "worker-a"
+          },
+          "database": {
+            "branch": "main",
+            "namespace": {
+              "database": "demo",
+              "tenant": "local_default"
+            }
+          },
+          "epoch": 2,
+          "mode": "writer",
+          "remaining_ttl_ms": 29793
+        }
+      }
+    },
+    {
+      "name": "phase_b_platform_read",
+      "at_utc": "2026-11-09T03:33:39Z",
+      "value": {
+        "open_status": 200,
+        "open_ok": true,
+        "open_error": null,
+        "error_text": null,
+        "query_status": 200,
+        "query_rows": 201,
+        "query_error": null,
+        "query_error_text": null
+      }
+    }
+  ],
+  "run_dir": "/private/tmp/r84-stageA-exec/cp/CP-CR2/run",
+  "port": 24200,
+  "host": {
+    "uname": "Darwin 25.5.0 arm64",
+    "load_average": [
+      2.04931640625,
+      1.8544921875,
+      1.81787109375
+    ],
+    "disk_free": "/dev/disk3s5   460Gi   275Gi   162Gi    64%    6.1M  1.7G    0%   /System/Volumes/Data"
+  },
+  "binaries": {
+    "worker": {
+      "path": "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-loom-cand",
+      "sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61"
+    },
+    "platform": {
+      "path": "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/bin/peri-platform-cand",
+      "sha256": "a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560"
+    },
+    "dev_py": {
+      "path": "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/src/cand/prototypes/v1/platform/dev.py",
+      "sha256": "10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793"
+    }
+  },
+  "environment_requested": {
+    "PATH": "/Users/kk/.local/bin:/Users/kk/.local/share/mise/installs/github-kongha-yao-mac-panel/0.4.7:/Users/kk/.local/share/mise/shims:/opt/homebrew/opt/rustup/bin:/Users/kk/.nvm/versions/node/v24.21.0/bin:/Users/kk/.peri:/Users/kk/.bun/bin:/Users/kk/.deno/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/opt/homebrew/bin:/Users/kk/.orbstack/bin",
+    "HOME": "/Users/kk",
+    "TMPDIR": "/var/folders/5x/w4_kp8qn07bb2s0qzk8wtdvc0000gn/T/",
+    "LANG": "zh_CN.UTF-8"
+  },
+  "replacement_stderr_startup_failures": [],
+  "criteria": {
+    "phase_a_listening_within_10s": true,
+    "phase_a_stderr_without_startup_failure": true,
+    "phase_a_get_worker_state_200": true,
+    "phase_a_databases_empty": true,
+    "phase_a_worker_id_matches": true,
+    "phase_a_authority_database_state_unavailable": true,
+    "phase_a_read_determinate_non_200": true,
+    "phase_b_databases_contain_target": true,
+    "phase_b_epoch_is_before_plus_one": true,
+    "phase_b_read_200": true
+  },
+  "epoch_before": 1,
+  "phase_a": {
+    "worker_state": {
+      "status": 200,
+      "error_text": null,
+      "result": {
+        "databases": [],
+        "failures": [],
+        "resources": {
+          "active_sessions": 0,
+          "databases": [],
+          "loaded_databases": 0,
+          "loading_databases": 0,
+          "oldest_quarantined_age_ms": 0,
+          "oldest_resident_age_ms": 0,
+          "quarantined_count": 0,
+          "resident_count": 0
+        },
+        "worker_id": "worker-a"
+      }
+    },
+    "authority": {
+      "status": null,
+      "error_text": "TimeoutError: timed out",
+      "result": null
+    },
+    "read": {
+      "open_status": 502,
+      "open_ok": false,
+      "open_error": {
+        "code": "upstream_rejected",
+        "execution_completed": false,
+        "may_have_committed": false,
+        "message": "worker rejected the statement before execution"
+      },
+      "error_text": null,
+      "query_status": null
+    },
+    "pre_existing_session": {
+      "status": 502,
+      "rows": null,
+      "error": {
+        "code": "upstream_rejected",
+        "execution_completed": false,
+        "may_have_committed": false,
+        "message": "worker rejected the statement before execution"
+      },
+      "error_text": null
+    }
+  },
+  "phase_b": {
+    "regrant": {
+      "epoch_expected": 2,
+      "samples": [
+        {
+          "at_utc": "2026-11-09T03:33:38Z",
+          "status": 200,
+          "entry": null,
+          "wake_open_status": 502,
+          "wake_open_error": {
+            "code": "upstream_rejected",
+            "execution_completed": false,
+            "may_have_committed": false,
+            "message": "worker rejected the statement before execution"
+          },
+          "wake_error_text": null,
+          "database_count": 0
+        },
+        {
+          "at_utc": "2026-11-09T03:33:39Z",
+          "status": 200,
+          "entry": {
+            "binding": {
+              "authority_term": 1,
+              "branch_incarnation": 1,
+              "database": {
+                "branch": "main",
+                "namespace": {
+                  "database": "demo",
+                  "tenant": "local_default"
+                }
+              },
+              "epoch": 2,
+              "grant_id": "886e0f00c06f2e5393a193903b8413ad",
+              "lease_id": "dd5f04fb1004bccfd9c7a2d64ff0ea15",
+              "renewal_sequence": 0,
+              "role": "writer",
+              "root_incarnation": "161740aa5d5e6633908f6f3c113fd1bea83cdd9b676962159da2e6863e6f349b",
+              "worker_id": "worker-a"
+            },
+            "database": {
+              "branch": "main",
+              "namespace": {
+                "database": "demo",
+                "tenant": "local_default"
+              }
+            },
+            "epoch": 2,
+            "mode": "writer",
+            "remaining_ttl_ms": 29793
+          },
+          "wake_open_status": 200,
+          "wake_open_error": null,
+          "wake_error_text": null,
+          "database_count": 1
+        }
+      ],
+      "reached": true,
+      "wake_note": "the controller activates an idle placement on the next request, so each poll round sends one /v1/sql/open to wake it",
+      "seconds": 1.26,
+      "final_entry": {
+        "binding": {
+          "authority_term": 1,
+          "branch_incarnation": 1,
+          "database": {
+            "branch": "main",
+            "namespace": {
+              "database": "demo",
+              "tenant": "local_default"
+            }
+          },
+          "epoch": 2,
+          "grant_id": "886e0f00c06f2e5393a193903b8413ad",
+          "lease_id": "dd5f04fb1004bccfd9c7a2d64ff0ea15",
+          "renewal_sequence": 0,
+          "role": "writer",
+          "root_incarnation": "161740aa5d5e6633908f6f3c113fd1bea83cdd9b676962159da2e6863e6f349b",
+          "worker_id": "worker-a"
+        },
+        "database": {
+          "branch": "main",
+          "namespace": {
+            "database": "demo",
+            "tenant": "local_default"
+          }
+        },
+        "epoch": 2,
+        "mode": "writer",
+        "remaining_ttl_ms": 29793
+      }
+    },
+    "read": {
+      "open_status": 200,
+      "open_ok": true,
+      "open_error": null,
+      "error_text": null,
+      "query_status": 200,
+      "query_rows": 201,
+      "query_error": null,
+      "query_error_text": null
+    }
+  },
+  "result": "CONSTRUCTED",
+  "finished_utc": "2026-11-09T03:33:39Z",
+  "cleanup": {
+    "replacement_exit": -15,
+    "launcher_exit": 1,
+    "launcher_stop": {
+      "outcome": "unclean",
+      "reason": "platform exited without a clean proof; worker-a exited without a clean proof",
+      "unresolved_operations": "not_verified",
+      "terminal_proof_written": null
+    },
+    "launcher_log_tail": "{\"ready\": true, \"service\": \"local-project\", \"address\": \"http://127.0.0.1:24200\", \"connection_file\": \"/private/tmp/r84-stageA-exec/cp/CP-CR2/run/connection.json\", \"topology_file\": \"/private/tmp/r84-stageA-exec/cp/CP-CR2/run/topology.json\"}\n{\"degraded\": true, \"service\": \"worker-a\", \"reason\": \"worker_stopped_controller_reconciles_remaining_capacity\"}\nproject stopped: platform exited without a clean proof; worker-a exited without a clean proof\n"
+  }
+}

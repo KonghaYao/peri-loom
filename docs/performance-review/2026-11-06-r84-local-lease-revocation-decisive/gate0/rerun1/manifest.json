@@ -1,0 +1,255 @@
+{
+  "epoch": "rerun1",
+  "round": "r84",
+  "status": "failed_before_x1",
+  "purpose": "只修复 D-01 的顺序偏离：在构造探针 CONSTRUCTED 之后重跑 Gate 0 的 8 项机制门 + Gate 0-X1。判据零改动。",
+  "supersedes": {
+    "gate0-results.json": {
+      "from": "gate0/gate0-results.json",
+      "to": "gate0/superseded-phaseA/gate0-results.json",
+      "sha256": "5626d27e5cc102696128cc756c5a55daa5935e89974e0c11103fefcf94006d1c"
+    },
+    "summary.md": {
+      "from": "gate0/summary.md",
+      "to": "gate0/superseded-phaseA/summary.md",
+      "sha256": "5073d4379ea2c8a855222e604a76b0b45266c61a196c93ad6364ae32d2de7d35"
+    },
+    "raw": {
+      "from": "gate0/raw/",
+      "to": "gate0/superseded-phaseA/raw/",
+      "files": 27
+    },
+    "x1_runs": [
+      {
+        "from": "legs/_gate0-x1-run1",
+        "to": "legs/_gate0-x1-superseded-phaseA-run1"
+      },
+      {
+        "from": "legs/_gate0-x1-run2",
+        "to": "legs/_gate0-x1-superseded-phaseA-run2"
+      }
+    ],
+    "unchanged_attempts": [
+      "legs/_gate0-x1-attempt1-404",
+      "legs/_gate0-x1-attempt2-repeat-fail"
+    ]
+  },
+  "order": {
+    "construction_max_finished_utc": "2026-11-09T03:37:08Z",
+    "gate0_min_started_utc": "2026-11-09T03:41:27Z",
+    "construction_before_gate0": true,
+    "evidence": "crash-recovery/CONSTRUCTION/ORDER.json"
+  },
+  "inputs": {
+    "platform_sha256": "a51b572545818b4ec399e7545a378a102dc0f9a96919920383f4f55c23224560",
+    "worker_cand_sha256": "b6952052ea304e377295bd3024ef049f28b90b6856ed1b2898b41fa0b1429d61",
+    "worker_base_sha256": "1330e3990042eb5d311fc481e841ba42f78c7777758af76bc8a9883edf467987",
+    "peri_sha256": "22f32d099e0499be177a16ee2ddcc3717039e91862b97339a887a9ea18cd3e26",
+    "dev_py_sha256": "10c44c8a047f9c88c543fffd5e6fd5dd45817abe382a89fc3f1b4995b580c793",
+    "dev_py_path": "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/src/cand/prototypes/v1/platform/dev.py",
+    "fixture_seed_sha256": "092c2ad78024084cc9364de6b7710276e2fd04a03a552cc61dd1699f86626210",
+    "archive_root": "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA"
+  },
+  "scripts": {
+    "gate0/scripts/build_results.py": "d5243e2e9b95ca1d15077d11d271c1c094be929ac116ac8ae85160c9a27372c4",
+    "gate0/scripts/eval_rest.py": "f1e29414186d37eaf3c37f220a4b1d1488c97bbd668377d451b56cec3fbc92d2",
+    "gate0/scripts/g01.py": "e3bd6be29465d5630443a75b34301eca30faf8cede383948c7b709217a0fe552",
+    "gate0/scripts/g01_eval.py": "eb70e5789253eeb5570f57dc325158f85f3b4dccdefd1b9534d02a6f38d20e84",
+    "gate0/scripts/g03.py": "4b612dbc09dc65b20a95e57edd8c43f367971f6a5849732ac82d2d54dea77336",
+    "gate0/scripts/g04.py": "035a1f5fcb1d7efd15874b32cf6dcda1b5cb3ea3bfaa49827ff728b82a83ab76",
+    "gate0/scripts/g05.py": "d598af59905ae22c6e8fb656a45a8e317c4252f1bd1e78dc070bf557754bd2cc",
+    "gate0/scripts/g06_c.py": "7e1297ee82c42d28560afb83b01abfb77853dfc361b17679b0abbf57cfa436d3",
+    "gate0/scripts/g07.py": "31d580a2d24593c7987222f5b1396573055a14dd20ce89602ad35ebb373ad1b0",
+    "gate0/scripts/g0_7_post.py": "c268d6b7649884a4008a8ac606de739045b536e7db7c6a11f7abf651ae46dc79",
+    "gate0/scripts/g0_x1.py": "ea5c83c5585f6097980ae5fa17b3dea7b1c22a9abaa03a81a54619a005de9338",
+    "gate0/scripts/g0lib.py": "05e7d28ad110a90696fc2a1418efc7880df17c7160de3a43020bc36ff0aac9bf",
+    "gate0/scripts/run-rerun1.sh": "cef49e53ac6785e8593e7b0c55350cdae788736eab0e12df01402b69b07b788c"
+  },
+  "run_dirs": {
+    "root": "/private/tmp/r84-stageA-exec/runs-rerun1",
+    "work": "/private/tmp/r84-stageA-exec/g0-rerun1",
+    "stacks": [
+      "g0-s1-f8b",
+      "g0-s2-a",
+      "g0-s3d",
+      "g0-s4",
+      "g0-s5-c0d",
+      "g0-s5-b0b",
+      "g0-s6-c",
+      "g0-s7-post"
+    ]
+  },
+  "ports": {
+    "gate0_block": [
+      25084,
+      25099
+    ],
+    "used": [
+      25084,
+      25085,
+      25087,
+      25088,
+      25090,
+      25092,
+      25093,
+      25086,
+      25089,
+      25091,
+      25094,
+      25095,
+      25096,
+      25097,
+      25098
+    ],
+    "x1_ports": [
+      25099,
+      25084
+    ],
+    "x1_used": false
+  },
+  "raw_files": {
+    "count": 24,
+    "sha256": {
+      "g0-1-g0-2-g0-6f-g0-8-s1-eval.json": "b0bc23930437111fe8378a42e2eda8bfe3961d216abab8be9dd25ae90208b320",
+      "g0-1-s1-arm-f.json": "9a6cc8f67b45f4f5fc57c75b3acb4c05db1fa46f931e0a590f77542d89c9ade4",
+      "g0-1-trace-full.log": "100ec07c23d02808d610ebd8b25086e97ee7bd3d02509f7c684e508c334480b5",
+      "g0-1-trace.log": "f037c5fc9e7bd332c8aece5ad274ed9d4db81096cea9b116325e04d46e213a2f",
+      "g0-2-diff.txt": "6ff7ed79afeb3be3d3b7f3c368d37d5b8899bc475e14166ec52c102a99d2a230",
+      "g0-3-polls.json": "200a76207d3a3be67bfc06761d32866fc3623b04e995985eddc60863c82692ab",
+      "g0-3-samples.jsonl": "c84b036e64a9929672b1dcefba149ec7b600ed2414927fc3e212e401469111c0",
+      "g0-4-eval.json": "522527c613f74f0e1fa3a95b59a881ce9174aaa9d04f6f94c6ca4b258cbc7033",
+      "g0-4-raw.json": "a6d3173177690352dd12d08ad11b07134b285218e9248fc5941a99c597d1fca0",
+      "g0-4-rust-harness.log": "090f5ee2071c2d80935d326b8999ff27dc4da60b3997e1a750b80d1c21f06e21",
+      "g0-5-arms-A.json": "020020f71b4b8a8863baa65b9ca285942771e71334b35e64dee810f39a6d30e5",
+      "g0-5-arms-B0.json": "71b991acb9adfe372dd910046031d9bb1268e9c2aa8f62a5e22c262d4ae66f0b",
+      "g0-5-arms-C0.json": "35b1d4a5051fb6af1c41df6fbc7f8a64eb7e174fcabf128eedd86ac1c0e73358",
+      "g0-5-arms-all.json": "2df6474dc22823b522069d276f6fe34d846e876552b19f0fcc2f9d2db92cb2e0",
+      "g0-5-arms.json": "2df6474dc22823b522069d276f6fe34d846e876552b19f0fcc2f9d2db92cb2e0",
+      "g0-5-binaries.json": "efc5917bc909509cd78074e20c9e1dfa9cc1a04f6c76e50a8fa9b3170178a94e",
+      "g0-5-binaries.txt": "55b158d8eefd3dbf42a71006741e4b956af1343751b8f84cad15ac29bdb96194",
+      "g0-5-eval-final.json": "d6ebb02d003aadbe20c8eb39f9575e2685868cc1007f6a2d430b0c022f5265ca",
+      "g0-6-dir-inventory.json": "065fa6dddc794d636234cf454ba4a3e87807e3f224c629064fd1dcf0eace24ac",
+      "g0-6-eval.json": "7284dcd28fc9e515aa67b6463265f2cb22f613b1a6900227f521d20105decc04",
+      "g0-6-s6-arm-c.json": "f5ae1df36ddc2456d414448cb86d60fce698004da593ae42f2f25239a24f808d",
+      "g0-7-injection.json": "f607b2d32737ba0f08ca0524f89809aa1dea3738c7376cd075c7399cda3daf3b",
+      "g0-7-post-injection.json": "0fcdb2ed781cccfffca4ee7bcfe7a43dbf062f71b52dcab221fa1b1d2d749138",
+      "g0-8-static.txt": "328ec7ab573e23352006d1e79008d714de2c06be8a4cc7aba10c9de12bf167ba"
+    }
+  },
+  "stale_phaseA_files_in_raw": [],
+  "stale_check": {
+    "rule": "raw/ 在 rerun1 开始前被清空（phase A 整体 mv 到 superseded-phaseA/raw，随后 mkdir 空目录）；因此任何现存文件都是本轮写入",
+    "mtime_range_utc": [
+      "2026-11-09T03:42:14Z",
+      "2026-11-09T03:47:28Z"
+    ],
+    "byte_identical_to_phaseA": [
+      "g0-2-diff.txt",
+      "g0-8-static.txt"
+    ],
+    "byte_identical_reason": "两者都由 eval_rest.py 从固定的 git diff / grep 结果确定性地重新生成，内容与 phase A 相同属预期，不是遗留文件（mtime 均为 2026-11-09T03:47:28Z）"
+  },
+  "not_committed": [
+    {
+      "path": "legs/_gate0-x1-superseded-phaseA-run{1,2}/driver.log",
+      "reason": ".gitignore:7 (*.log)；阶段 A 口径，见 deviations.md D-11"
+    },
+    {
+      "path": "/private/tmp/r84-stageA-exec/runs-rerun1/**",
+      "reason": "run 目录（backend/cache/logs/keys/connection.json）体积大且含凭据，只留在 scratch"
+    },
+    {
+      "path": "/private/tmp/r84-stageA-exec/g0-rerun1/**",
+      "reason": "诊断目录与 launcher 日志，只留在 scratch"
+    },
+    {
+      "path": "无 X1 采纳对",
+      "reason": "rerun1 在 Gate 0-X1 之前停止，未生成 legs/_gate0-x1-run{1,2}"
+    }
+  ],
+  "timeline": [
+    {
+      "at_utc": "2026-11-09T03:41:27Z",
+      "event": "g01 首栈启动（rerun1 起点）"
+    },
+    {
+      "at_utc": "2026-11-09T03:42:14Z",
+      "event": "g01/g01_eval 完成"
+    },
+    {
+      "at_utc": "2026-11-09T03:43:07Z",
+      "event": "g05 三臂完成"
+    },
+    {
+      "at_utc": "2026-11-09T03:43:22Z",
+      "event": "g03 完成"
+    },
+    {
+      "at_utc": "2026-11-09T03:46:22Z",
+      "event": "g04 完成；03:46:23 Rust harness 1 passed"
+    },
+    {
+      "at_utc": "2026-11-09T03:47:07Z",
+      "event": "g06_c 完成"
+    },
+    {
+      "at_utc": "2026-11-09T03:47:14Z",
+      "event": "g07 八次注入完成"
+    },
+    {
+      "at_utc": "2026-11-09T03:47:27Z",
+      "event": "g0_7_post 主栈完成（20/20，clean）"
+    },
+    {
+      "at_utc": "2026-11-09T03:47:28Z",
+      "event": "eval_rest 完成；开跑前筛查 status=FAIL（G0-7）"
+    },
+    {
+      "at_utc": "2026-11-09T03:47:28Z",
+      "event": "按 PRECOMMIT 停止规则中止；X1 未开跑；写 FAILED.md/DIAGNOSIS.md"
+    }
+  ],
+  "outcome": {
+    "gates": {
+      "G0-1": "PASS",
+      "G0-2": "PASS",
+      "G0-3": "PASS",
+      "G0-4": "PASS",
+      "G0-5": "PASS",
+      "G0-6": "PASS",
+      "G0-7": "FAIL",
+      "G0-8": "PASS",
+      "Gate 0-X1": "not_run"
+    },
+    "failed_assertion": "G0-7 assert[5]「故障注入后主栈仍可正常建立」的整秒时间戳子句",
+    "frozen_criterion_substance_met": true,
+    "action_taken": "未修改任何断言；未开跑 X1；见 gate0/rerun1/FAILED.md 与 DIAGNOSIS.md",
+    "practice_artifact": "gate0/rerun1/attempt-1/gate0-results.partial.json"
+  },
+  "x1_budget": {
+    "allowed_reruns": 2,
+    "accounting": "最严口径 2/2 已用尽：attempt2-repeat-fail 记 1，rerun1 记 2",
+    "rerun1_slot_used": false,
+    "note": "rerun1 的 X1 本次未开跑，但它占用的就是最后一个槽位；重执行只能复用该槽位，不得新增第 3 次"
+  },
+  "commits": {
+    "construction_scripts": "124e22b0d8cfea266a19ec71585e86c952737466",
+    "cp_cr2": "b717a8adb5ca1dac5c0fc1d6ca5befc69bf1ffdf",
+    "cp_cr2_log": "9022b18c134a0d692ccff55a8a4fdb1f599c6ca0",
+    "cp_cr3": "93a9ecb5488c383861dfd3a998b87c1a577a4f96",
+    "cp_cr4e_order": "af90c154669ee3e6eb664211cac5b7780a997208",
+    "snapshot_scripts_precommit": "bebea21bd6870144a5d6a1cdaa971d66c005013c",
+    "x1_run_dir_moves": "447d548f35dc956ccf209fb6a7179f0375d3d18c",
+    "rerun1_runner": "5901c4b0416dc188f3b954045a4266ae3b5fa8b2",
+    "gate0_rerun_attempt1_failed": "ddf6994bdd52166076f7358d6d19a28059955678"
+  },
+  "freeze_txt_append": {
+    "file": "freeze.txt",
+    "rule": "只在第 77 行之后追加；第 1-76 行（含两段分隔线）逐字节不变",
+    "this_task_hunk": "@@ -101,0 +102,15 @@（起点 102 >= 77）",
+    "lines_1_101_identical_to_pretask_head": true,
+    "pretask_head": "2b87b19f66e6924643cc8ec87b9feadb8d8711fe",
+    "note": "plan Step 12 的验收命令用 0de49d9a 作基准，但 0de49d9a 之后还有 identity 提交 37baf885 与元数据修订，第一段元数据块已被那两次提交改过；正确判据见 freeze-append-verification.txt",
+    "verification": "gate0/rerun1/freeze-append-verification.txt"
+  }
+}

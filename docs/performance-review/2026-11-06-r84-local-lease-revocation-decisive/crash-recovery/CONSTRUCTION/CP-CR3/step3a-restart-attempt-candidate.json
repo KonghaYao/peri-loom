@@ -1,0 +1,105 @@
+{
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "/Users/kk/code/peri-loom/.peri/artifacts/r84-stageA/src/cand/prototypes/v1/platform/dev.py",
+    "--run-dir",
+    "/private/tmp/r84-stageA-exec/cp/CP-CR3-candidate/run",
+    "--no-build",
+    "--listen",
+    "127.0.0.1:24210"
+  ],
+  "ready": {
+    "ready": false,
+    "exit_code": 1,
+    "log_tail": "project stopped: interrupted startup may have changed state; operator recovery required: stop and join surviving services, retain all markers, then run --recover for evidence-proven startup rollback if launcher-startup-attempt.json and its preserved snapshot exist; see README release-volume compatibility\n"
+  },
+  "exit_code": 1,
+  "launcher_stop": {
+    "deadline_ms": 2774642662,
+    "generation": "d29f1555deb1f2c38840fb628d3383b948c1629399e38e4bcb60ef0b75edcad5",
+    "outcome": "unclean",
+    "reason": "platform exited without a clean proof",
+    "stages": [
+      {
+        "ack": false,
+        "argv_sha256": "5b055567728e551793f94d361cef9a63ae0f7a3da3e11ad47d8ad8663c49af51",
+        "authority_lock": "dirty",
+        "cap_ms": 15000,
+        "exit_code": -9,
+        "joined": true,
+        "name": "platform",
+        "pid": 96746,
+        "waited_ms": 0.38787536323070526,
+        "waits": []
+      },
+      {
+        "ack": true,
+        "argv_sha256": "a9ffad3c9fb2cda5619a9bf59101bca6d04d45a44bc4b9255ff78e171a8ea1c0",
+        "authority_lock": "dirty",
+        "cap_ms": 13000,
+        "exit_code": 0,
+        "identity_sha256": "16ef15c58e04ef103ba04ae34efd6c9d3e0d61bdf0f187196590dadafb6ebba5",
+        "joined": true,
+        "name": "worker-a",
+        "pid": 96747,
+        "waited_ms": 29.6999579295516,
+        "waits": [
+          {
+            "operation": "rpc",
+            "timeout_ms": 12998.908707872033
+          },
+          {
+            "operation": "join",
+            "timeout_ms": 12993.269249796867
+          }
+        ]
+      },
+      {
+        "ack": true,
+        "argv_sha256": "1c448473869f0a029d73962c617d02c98881f1cb954bb6a271d4b56688ad8750",
+        "authority_lock": "dirty",
+        "cap_ms": 13000,
+        "exit_code": 0,
+        "identity_sha256": "f709d528dec160b595175b90164129dfceb2be487eb592372b490fa53927fc96",
+        "joined": true,
+        "name": "worker-b",
+        "pid": 96748,
+        "waited_ms": 90.60383308678865,
+        "waits": [
+          {
+            "operation": "rpc",
+            "timeout_ms": 12998.859582934529
+          },
+          {
+            "operation": "join",
+            "timeout_ms": 12992.985416669399
+          }
+        ]
+      },
+      {
+        "ack": true,
+        "argv_sha256": "ae75680ef7f987ce2db60f748aa5d879c7d6a609eb65a49cad6ae3bdce3aabc1",
+        "authority_lock": "clean",
+        "cap_ms": 12000,
+        "exit_code": 0,
+        "joined": true,
+        "name": "authority",
+        "pid": 96745,
+        "waited_ms": 34.43962521851063,
+        "waits": [
+          {
+            "operation": "rpc",
+            "timeout_ms": 11998.720374889672
+          },
+          {
+            "operation": "join",
+            "timeout_ms": 11988.210207782686
+          }
+        ]
+      }
+    ],
+    "unresolved_operations": "not_verified",
+    "version": 1
+  },
+  "log_tail": "project stopped: interrupted startup may have changed state; operator recovery required: stop and join surviving services, retain all markers, then run --recover for evidence-proven startup rollback if launcher-startup-attempt.json and its preserved snapshot exist; see README release-volume compatibility\n"
+}

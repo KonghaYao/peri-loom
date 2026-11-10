@@ -1,0 +1,12 @@
+=== G6.17 mechanism ===
+-- repo-root path at a leg commit --
+rc=128
+fatal: path 'legs/LEDGER.jsonl' does not exist in '79c86f52'
+-- real path at same commit --
+      84
+-- commits touching repo-root legs/LEDGER.jsonl --
+       0
+-- first-parent r84-leg commit counts by criteria_sha16 --
+  35 a31caaac7ae7f9c0
+  12 b0ba48200f155296
+  84 f0fa8cf8f7cf3fa1
