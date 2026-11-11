@@ -11,6 +11,12 @@ import unittest
 from types import SimpleNamespace
 
 PERF_ROOT = pathlib.Path(__file__).resolve().parent
+# rev12 D1: the campaign kept a snapshot of the keys a real leg record carries.  Resolve it
+# from the repository root (not an absolute path) so a checkout in another directory still
+# works; the test skips itself when the evidence directory is absent.
+REAL_LEG_SCHEMA = (PERF_ROOT.parent.parent / "docs" / "performance-review"
+                   / "2026-11-06-r84-local-lease-revocation-decisive" / "rev12" / "legs"
+                   / "scripts" / "tests" / "fixtures" / "real-leg-schema.json")
 if str(PERF_ROOT) not in sys.path:
     sys.path.insert(0, str(PERF_ROOT))
 
@@ -662,6 +668,66 @@ class Revision10ScalarEncodingTests(unittest.TestCase):
                     b',"query_duration_ms":1.0},"type":"execute"},"type":"ok"}]}')
             masked, spans, _keys = hrana.mask_response(body, "json")
             self.assertEqual([span[0] for span in spans], ["query_duration_ms"], token)
+
+
+class Revision12MeasurementSchemaTests(unittest.TestCase):
+    """rev12 D1: the cursor collector passed ``response_cursor_rows`` into a ``Measurement``
+    that did not declare it, so every cursor record raised ``TypeError``; the sample pool
+    stayed empty and the frozen checker crashed after 84/84 legs produced no verdict.  The
+    dataclass must cover the keys the real producer writes, and a cursor record carrying the
+    row count must stay constructible.
+    """
+
+    def setUp(self):
+        if not REAL_LEG_SCHEMA.is_file():
+            self.skipTest("real leg schema fixture is outside this checkout: %s"
+                          % REAL_LEG_SCHEMA)
+        self.schema = json.loads(REAL_LEG_SCHEMA.read_text())
+
+    def test_measurement_covers_the_real_record_keys(self):
+        keys = self.schema.get("measurement_keys")
+        self.assertTrue(keys, "real-leg-schema.json carries no measurement_keys")
+        # Subset, not equality: optional fields are allowed.  The rev11 crash was a *missing*
+        # field, which ``Measurement(..., **cextra)`` turns into a TypeError at construction.
+        missing = sorted(set(keys) - set(Measurement.__dataclass_fields__))
+        self.assertEqual(missing, [],
+                         "Measurement misses real record keys: %s" % ", ".join(missing))
+
+    def test_a_cursor_record_keeps_its_row_count(self):
+        record = Measurement(
+            scenario="H1.content-20mb", protocol="json-cursor", kind="cursor",
+            phase="timed", round_index=1, sample_index=1, status=200,
+            duration_ms=1.0, ttfb_ms=1.0, request_bytes=1, response_bytes=1,
+            rows=8625, rows_read=0, rows_written=0, affected_row_count=0,
+            query_ms=None, outcome="ok", response_cursor_rows=8625)
+        self.assertEqual(record.response_cursor_rows, 8625)
+        self.assertEqual(record.as_record()["response_cursor_rows"], 8625)
+
+    def test_the_cursor_collector_writes_the_row_count_into_the_record(self):
+        # A null baton keeps the collector offline: no cursor close is attempted.  This is
+        # the exact path that raised TypeError in rev11 (``cextra`` expanded into the
+        # dataclass constructor), so it also fails if the assignment is dropped.
+        body = b"\n".join([
+            b'{"baton":null}',
+            b'{"type":"step_begin","step":0,"cols":[{"name":"content"}]}',
+            b'{"type":"row","row":["a"]}',
+            b'{"type":"row","row":["b"]}',
+            b'{"type":"step_end","affected_row_count":0,"last_insert_rowid":null}',
+        ]) + b"\n"
+        spec = contract.ScenarioSpec(
+            key="H1.content-20mb", title="H1", kind="cursor",
+            protocols=(contract.JSON_CURSOR,), expected_rows=2)
+        run = runner.Runner(target=_FakeTarget.build(), fixture=None, scenarios=[spec],
+                            metrics=_FakeMetrics(), concurrency_requests=1)
+        raw = hrana.RawResponse(
+            status=200, headers={}, body=body, started_ns=0, headers_ns=1,
+            completed_ns=2, request_bytes=10, connection_id=1, connection_reused=True)
+        measurement = run._cursor_measurement(
+            spec, contract.JSON_CURSOR, None, raw, hrana.parse_cursor_json(body),
+            "timed", 1, 1, "", 0)
+        self.assertEqual(measurement.outcome, "ok")
+        self.assertEqual(measurement.response_cursor_rows, 2)
+        self.assertEqual(measurement.as_record()["response_cursor_rows"], 2)
 
 
 if __name__ == "__main__":

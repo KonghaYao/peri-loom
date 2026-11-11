@@ -314,6 +314,11 @@ localhost、无 TLS；201 threads / 8,625 messages / 20,177,069 chars；配额 `
 | R77 | `perf/r77-w1-effect-size` / `dfbbe5b`…`1ee118e`（merge `a21d0c2`） | W1 效应量复测（120 腿 × 3 臂，判据先冻结） | `R=1.00386（95% CI 0.95785–1.05373）、R0=1.01846（CI 0.97293–1.06682）、MW p=0.919；120/120 腿有效；回归门 B1 pb 1.108（复测 1.194）判「不可确认」` | 合入：W1 无 ≥10% 回退证据；R76 FAIL 保持原样（判据功效不足） |
 | R78 | `test/r77-session-validation-adversarial` / `34b4ff30`（merge `d87ec178`） | R75 会话校验本地化的安全对抗测试：4 类断言（authority 不可达、撤销/取代、错误分类、flag 语义）+ 两处独立变异 | 无性能 A/B。`cargo test --lib` 709 passed / 0 failed / 12 ignored（首次全量 708/1/12，失败为已知 flaky，单跑 3/3 通过后第二次全量 709/0/12）；`cargo test --test statement_worker` 44 passed / 1 ignored；`cargo fmt --check` 与 `clippy -D warnings` 退码 0；独立验证 PASS（两处变异「变异后 FAIL、还原后 PASS」均独立复现） | 合入 `main`；暴露的两个缺陷记为已知缺口、未修（见 R78 小节） |
 | R79 | `fix/r79-fenced-write-evidence`（8 提交，基于 `3b9d7caa`；merge `5348596b`） | R78 缺陷 A 的文档更正 + native execute 预派发拒绝附加 `NotExecuted` 证据；新增 3 个测试（1 Rust / 2 Go）与 2 次变异验证 | 非性能轮，无 A/B。平台分类实测：缺 `execution_completed` → 502 `outcome_unknown`、`may_have_committed=true`、隔离（`/v1/sql/open` → 409）；`execution_completed=false` + 本地撤销文本 → 503 `sql_unavailable`；+ `authority operation rejected` → 502 `upstream_rejected`；两者 `terminal/not_executed`、不隔离。独立验证 PASS；`cargo test --lib` 710/0/12、`statement_worker` 44/0/1、`go test .` ok 180.509s | 本次修复（已合入 `main`，merge `5348596b`） |
+| R80 | `fix/r80-local-lease-revocation` / `d8f6e20a`（**未合入，留证**） | worker watchdog 周期复核本地租约：按库周期调用 `get_database_state`，`revoked`/`detached` 或 binding 身份不符即整库 `stop(Revoked)`；提交记新增 16 项测试（diff 复核为顶层 17 项），不新增 RPC、不碰请求路径 | 非性能轮，无 A/B。Gate 0 六项 PASS（38 条周期调用、请求路径零新增、零 durable 写入）；对抗 6 PASS / 5 PARTIAL / 1 UNVERIFIED，崩溃恢复 CR-2 PASS、CR-1/CR-4 PARTIAL、CR-3 PARTIAL 且子项 FAIL；质量门 `cargo test --lib` 715/0/12、`statement_worker` 48/0/5、`go test .` ok 178.173s | **PARTIAL（不合入）**：核心机制成立，但语句路径 503、AM-4 无会话丢失、AM-6、CR-3 不隔离、CR-1/CR-4 clean stop 未达；分支与提交留证 |
+| R81 | `fix/r81-predispatch-rejection-classification` / `0f5aa7ec`→`03ba3433`→`1083aab4`（**未合入，留证**） | 派发前确定性拒绝分类：短语表新增 5 条 → 503 `sql_unavailable`；只读 cursor 预检查补 `NotExecuted`；Hrana `step_error` 发布完整失败契约 | 非性能轮，`performance`/`retention` 均 `applicable=false`，无 A/B。Gate 0 六项：2 PASS（G0-3/G0-4）+ 4 PARTIAL（G0-1/G0-2/G0-5/G0-6）；对抗与崩溃恢复：CX-4/CX-7/CX-8/CX-10/CR-1/CR-2/CR-I PASS，CX-1/CX-2/CX-6/CX-9 PARTIAL，CX-3 FAIL，CX-5/CR-3/T1–T6 UNVERIFIED；质量门 `cargo test --lib` 712/0/12、`statement_worker` 47/0/1、`go test .` ok 175.351s | **PARTIAL（不合入）**：CX-3 实测 502 而非 503、R-C2 用例缺失、protobuf 无法携带 5 布尔、两处判据互斥；分支与三轮提交留证 |
+| R82 | `fix/r82-local-lease-revocation` / `e5607b14`（**未合入，留证**） | R80 候选的纯 rebase 重放（patch-id `5d3d37c9…` 与 `d8f6e20a` 相同），12 文件 +1511/−12；correctness 按可达性修正后重测，R80 冻结但未执行的性能三臂仍未开跑 | 非性能轮，无 A/B。Gate 0 八项：6 PASS + G0-3「不予 PASS」（`generation` 不可观测）+ G0-4「不予 PASS」（`renew` sink 结构性不可达）；对抗与崩溃恢复 18 项：8 PASS / 8 PARTIAL / 2 UNVERIFIED（**CR-2 未执行**）；安全侧未被破（无隔离、无 `outcome_unknown`、`may_have_committed=false`） | **NOT PASS（不合入）**：Gate 0 未全绿、8 项对抗 PARTIAL、2 项 UNVERIFIED、性能从未开跑；分支与提交留证 |
+| R83 | `round/r83-construction`（证据分支）/ 候选 `e5607b14`（基线 `e7242ea0`；**未合入，留证**） | 修正 R82 的 6 项判据缺陷后，首次执行性能 A/C/F 三臂、retention 与 CR-1/CR-1r/CR-2/CR-3/CR-4e | correctness PARTIAL：CR-1/CR-1r/CR-2/CR-3/CR-4/CR-4e 全 PASS、Gate 0 8/8 PASS、AM-1/AM-2/AM-9/AM-12 PASS、AM-5 PARTIAL；performance FAIL：F1 json 1.0190/0.9899、pb 0.9989/0.9846，L1 1.0006/1.0118，B1 0.9183/1.0944，H1 0.9905/0.9838，W1 1.0124/1.0268，retention 0.9619/1.0262/1.0026/1.0375 PASS；**X1 c8 r1 qps 比 0.8302 < 0.90（CI 下界 0.5522）**、soak r1 F 0.8913 < 0.90 两门 FAIL | **FAIL（不合入）**：correctness=PARTIAL + performance=FAIL ⇒ round=FAIL；证据分支与候选提交留证 |
+| R84 | `round/r84-construction`（证据分支）/ 候选 `e5607b14`（基线 `main@ea63e9f6`；**未合入，留证**） | 84 腿性能 campaign（rev12 冻结包，84/84 腿有效）：门级六项中 `non_inferiority_latency`（B1）与 `soak` FAIL；rev13 判据设计仍在修订，未重新冻结、未重测 | B1 tm10 1.2413/1.1772、p50 1.0348/1.1229、p75 1.5241/1.2688（两轮 tm10/p75 越界）；F1 json 0.9162/0.9098、pb 1.0016/0.9966；L1 0.9357/1.0766；H1/W1/retention 门 PASS；soak r2 基线 C 臂 E1 0.8969、E3 0.8557 < 0.90（F 臂 1.04–1.13 健康）；concurrency_x1 PASS | **FAIL（不合入）**：`MERGE_ALLOWED=false`、`EPOCH_DECISION=close-with-FAIL`；rev13 未重新冻结/未重测；分支与证据留证 |
 
 - R1 的 H1 主指标为 −8.5%，未达 10%；同路径 H3 达 −11.2%，且消除了“protobuf 比 JSON 慢”的回归。
   wire 字节 H1 25,162,268/23,600,883、H2 336,595/60,440、H3 25,300,319/23,635,410 与基线逐字节一致；
@@ -4038,6 +4043,36 @@ operation prevents clean restart`，pending open 的 worker cleanup 从未被证
 并把上述 cursor/fetch 无 cursor 的 502 + 隔离纳入同一分类修复；同时以**可达成判据**重新冻结
 R81（含 R80 未跑的性能 A/C/F 与 retention）。R80 分支保持原样，不重置、不删除。
 
+#### R81：派发前确定性拒绝的分类修复（2026-11-08，非性能轮，PARTIAL，未合入）
+
+**性质**：分支 `fix/r81-predispatch-rejection-classification`，三轮提交
+`0f5aa7ec`→`03ba3433`→`1083aab4`，**不合入**。把 worker 已用 `execution_completed=false` 证明的
+派发前拒绝从 502 改为 **503 `sql_unavailable`**；无 A/B、无主指标、无耐久语义变更。
+
+**实现边界**：短语表新增 5 条（`unknown worker session`、`worker session closing`、
+`worker session already closed`、`read cursor not open`、`database ownership unknown`）；
+`fetch_read_cursor`/`close_read_cursor` 预检查补 `NotExecuted`，已证明拒绝的只读 cursor 页写
+`step_error` 而非 abort。**明确未改**：`Ambiguous`/`!Proven()` 证据门、CloseSession 未决语义、耐久时点与审计顺序、隔离状态机、配额、写游标。
+
+**判据冻结**：`base_commit` `21800e88`，`frozen_at_utc=2026-11-08T04:28:00Z`，冻结时测量腿 **0**；
+五文件 sha256 见 `freeze.txt`（`criteria.json` `005e7cb4…`、`protocol.md` `23360d0c…`、
+`gate0.md` `dcd413f0…`、`adversarial.md` `dea7342c…`、`freeze.txt` `b5388dff…`），收尾未修改。
+
+**Gate 0 与对抗**：Gate 0 2 PASS（G0-3/G0-4）+ 4 PARTIAL（G0-1/G0-2/G0-5/G0-6）；
+CX-4/CX-7/CX-8/CX-10/CR-1/CR-2/CR-I PASS，CX-1/CX-2/CX-6/CX-9 PARTIAL，
+**CX-3 FAIL**（authority revoke 后 `/v1/sql/open` 实测 502 `upstream_rejected`，期望 503），
+CX-5/CR-3/T1–T6 UNVERIFIED；首轮两条 FAIL（JSON `step_error` 字段缺失、C4 流 abort）由 `1083aab4` 复验确认修复。
+
+**质量门与判决**：`cargo test --lib` 712/0/12、`statement_worker` 47/0/1、`go test .` ok 175.351s；
+`gofmt`/`go vet`/`go build` 干净。按 `verdict.literal_expectation` 判 **PARTIAL，不合入 `main`、不 reset**；
+分支与三轮提交留证；CX-3 与既有 502 钉（`gateway_fenced_write_evidence_test.go:64`）冲突，未改判据、未改测试。
+
+**未闭合**：G0-1/G0-2 未按冻结插桩；G0-5 fsync 计数未测；`fetch_read_cursor` lock 分支无独立
+用例；protobuf 5 布尔与 `adversarial.md:37` 两处判据矛盾待裁定；官方 Hrana 客户端、真实掉电、
+隔离释放路径未跑。
+
+**下一步：R82**——在新 main 上重放 R80 候选并修正 6 项判据缺陷；R81 分支保持原样。
+
 #### R82：本地租约撤销候选在新 main 上的重评（2026-11-08，非性能轮，未达 PASS，不合入）
 
 **性质**：分支 `fix/r82-local-lease-revocation` @ `e5607b143ec2`（父 `5f811433`），**不合入 `main`**。
@@ -4146,13 +4181,77 @@ Gate 0 的绝对数值（trace 间隔、gds p50/p95、audit/journal 增量）是
 复验栈单库；AM-2 的 E2E supersede 四元组采信执行者 raw；单机 macOS arm64 + 127.0.0.1 + 无 TLS +
 默认配额，不构成容量/SLA 或掉电安全结论。
 
-**表格未收录说明（覆盖 R80–R82）**：「实验记录」表不为 R80、R81、R82 建行，因为这三轮都**没有
-产出受控 A/B 数字**——R80 明写「没有做任何性能测量」；R81 是派发前拒绝分类修复的判据轮
-（`performance` 段 `applicable=false`，判决 PARTIAL、未合入）；R82 的性能三臂与 retention 从未开跑。
-表格行按各轮的实测数字填写，没有数字就不补行；**不得为这三轮编造任何实测值**。
-各自的完整证据在 `docs/performance-review/2026-11-08-r80-local-lease-revocation/`、
-`…-r81-predispatch-rejection-classification/`、`…-r82-local-lease-revocation/`。
-（此前各小节没有单独的「表格未收录说明」，本条即为 R80–R82 的统一说明；它不改变这三轮已记录的任何事实。）
+**表格索引说明（覆盖 R80–R84）**：「实验记录」表为 R80–R84 建立索引行，但这些轮次都**没有
+产出可合入的受控 A/B 结论**——R80 明写「没有做任何性能测量」；R81 是派发前拒绝分类修复的判据轮
+（`performance` 段 `applicable=false`，判决 PARTIAL、未合入）；R82 的性能三臂与 retention 从未开跑；
+R83/R84 的门级比值是正确性/性能门禁的比值与冻结判决，不是新增的受控 A/B 结论。
+索引行的「受控 A/B 结果」列只写各轮已记录的机制/门级事实，不补任何实测值；
+**不得为这些轮次编造任何实测值**。各自的完整证据在
+`docs/performance-review/2026-11-08-r80-local-lease-revocation/`、
+`…-r81-predispatch-rejection-classification/`、`…-r82-local-lease-revocation/`、
+`…-r83-local-lease-revocation-decisive/`、`2026-11-06-r84-local-lease-revocation-decisive/`。
+（此前各小节没有单独的「表格未收录说明」，本条即为 R80–R84 的统一说明；它不改变这些轮次已记录的任何事实。）
+
+#### R83：本地租约撤销候选的首次性能三臂与 round FAIL（2026-11-08，性能轮，FAIL，不合入）
+
+**性质**：证据分支 `round/r83-construction`（落定前 HEAD `18d8288a`），候选 `e5607b14`
+（= R80/R82 的纯 rebase 重放），基线 `e7242ea0`；判据冻结树 `ea63e9f6`（= `main`，本轮未改
+`main`）。**不合入**。修正 R82 的 6 项判据缺陷后，首次执行性能 A/C/F 三臂、retention、SOAK
+与 CR-1/CR-1r/CR-2/CR-3/CR-4e；正式性能腿 72 条全部 OK。判决由两名独立验证者给出，
+协调者未推翻、未降级、未改判。
+
+**Gate 0 与正确性**：Gate 0 八项全 PASS；CR-1/CR-1r/CR-2/CR-3/CR-4/CR-4e 全 PASS；
+9 条审计链从原始 journal 独立重算全 PASS；AM-1/AM-2/AM-9/AM-12 PASS，**AM-5 PARTIAL**
+（115 条 trace 中 4 条 `errors=0`，断言「全部 errors>0」字面不成立）。correctness 合成 **PARTIAL**。
+
+**性能（A/C/F 比值，两轮）**：F1 json 1.0190 / 0.9899，protobuf 0.9989 / 0.9846；
+L1 1.0006 / 1.0118；B1 0.9183 / 1.0944；H1 0.9905 / 0.9838；W1 1.0124 / 1.0268。
+retention 0.9619 / 1.0262（json）、1.0026 / 1.0375（protobuf），四格全 PASS。
+
+**两处硬门 FAIL**：`concurrency_x1` 的 r1 c8 qps 比 **0.8302 < 0.90**（CI 下界 0.5522），
+r2 的 1.5000 不能抵消；`soak` 的 r1 F 臂最后/最前 20% 吞吐 **0.8913 < 0.90**（k=3 读法），
+r2 F 0.9048。`non_inferiority_latency` 的 B1 r2 点估计 1.0944 过、CI 上界 1.3255 > 1.20
+⇒ NOT_PROVEN，两种读法都不是 PASS。
+
+**判决**：`criteria.json:719/735` 规定 performance=FAIL 即 round=FAIL，**round r83 = FAIL**，
+候选不合入 `main`。判决与两份验证报告逐字节归档，位于证据分支 `round/r83-construction`
+（提交 `f75ff67a`，**未合入 `main`**，`main` 检出中无这三个文件）：`round-r83-verdict.md`、
+`verification-round-r83-correctness.md`、`verification-round-r83-performance.md`，未做脱敏或改写。
+
+**未闭合**：soak 的 20% 取整读法未冻结（k=3 判 FAIL、k=4 判 PASS）；B1 的 CI 与「否则 FAIL」
+条款冲突；CR-1/1r/2/3/4 未被独立复验；复验栈单库、单机 macOS arm64，不构成容量/SLA 结论。
+
+**下一步：R84**——修正 G5.7 producer 与 B1 harness 分类后重新冻结，并跑满 84 腿。
+
+#### R84：84 腿 campaign 的 close-with-FAIL 与 rev13 未闭合（2026-11-06 起，判决 2026-11-09，性能轮，FAIL，不合入）
+
+**性质**：证据分支 `round/r84-construction`，起点 `main@ea63e9f6`（未改动），候选 `e5607b14`；
+**不合入**。rev12 冻结身份：`criteria.json` `f0fa8cf8…`（7,357 行）、`checks/check.py` `ed2c1aeb…`、
+`frozen_at_utc=2026-11-09T16:57:00Z`。
+
+**演进与终态**：rev8 在 **35/84 腿**终止（G5.7 自增约束、B1 仅 3/16 腿、无合规重跑路径）；
+rev9 因 5 项仪器阻断（entry 记账、dataclass `.get()`、五戳位置、LEDGER 空文件钉、protobuf 无 entry 计数）
+**无判决**；rev12 跑满 84 腿，终态 `VERDICT: FAIL`、`MERGE_ALLOWED: false`、`CAMPAIGN_EVIDENCE: VALID`、
+`EPOCH_DECISION: close-with-FAIL`、`RELAXATIONS_FOUND: none`。
+
+**门级取值**（`checker.json` 的 `gates`，六个门键、两处 FAIL）：`concurrency_x1=PASS`、
+`non_inferiority_h1=PASS`、`non_inferiority_latency=FAIL`、`retention=PASS`、`soak=FAIL`、
+`write_w1=PASS`；另有仪器门 G5.7 producer 与 G6.17 checker FAIL，需重新冻结。
+
+**FAIL 细节**：B1 round1 tm10 **1.2413**、p75 **1.5241**；round2 tm10 **1.1772**、p50 **1.1229**、
+p75 **1.2688**，两轮 tm10/p75 越界，按点估计判 FAIL；F1（json 0.9162/0.9098、pb 1.0016/0.9966）
+与 L1（0.9357/1.0766）不构成 FAIL。`soak` round2 **基线 C 臂** E1 **0.8969**、E3 **0.8557** < 0.90，
+F 臂两轮 1.04–1.13 健康；归因为基线自身衰减而非候选回归，但按两臂口径仍是门 FAIL。
+
+**rev13**：设计 v1–v21 仍在修订；v1 核验 FAIL（5 blockers）、v2 核验 FAIL（3 blockers）、
+v4 核验 FAIL（3 blockers）；v21 声明 v20 核验 PASS / BLOCKERS 0，但 **rev13 尚未重新冻结、未实现、
+未重测**，rev12 的 close-with-FAIL 保持有效。
+
+**判决与未闭合**：**FAIL，不合入 `main`**；`rev12/` 与 `rev12-run/` 证据零字节改动保留；
+84 腿证据完整可信，但 2 个真实性能门 + 2 个仪器门不能改判或互相抵消。未闭合：rev13 重新冻结与重测；
+soak 两臂口径与 C 臂归因；B1 harness 分类（`runner.py:538-541` 覆盖 `error_code`）；无历史响应 body、真实掉电未测。
+
+**下一步：rev13**——先闭合设计核验的 BLOCKER，再重新冻结并跑满 84 腿；未重新冻结前不得重跑或改判。
 
 ## 代码约定
 
